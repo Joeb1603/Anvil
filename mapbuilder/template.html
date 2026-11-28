@@ -706,7 +706,13 @@ function init(D) {
   }
   const relayout = () => { layoutNow = null; };
   addEventListener("resize", relayout); addEventListener("scroll", relayout, true);
+  // Names are placed for the whole map, not just the part on screen, so panning never moves them: a name
+  // simply scrolls off the edge like the land under it. Only zooming (and the season, selection and modes)
+  // changes where names go.
   function visArea(scale) {
+    const B = 1e6; return { x0: -B, y0: -B, x1: B, y1: B, fx0: -B * scale, fy0: -B * scale, fx1: B * scale, fy1: B * scale, obs: [] };
+  }
+  function visAreaOnScreen(scale) {
     const lay = layout(), b = lay.b, m = Math.min(b.width / vw, b.height / vh), ox = (b.width - vw * m) / 2, oy = (b.height - vh * m) / 2;
     const mx = X => ((X - b.left - ox) / m + vx - st.x) / st.k, my = Y => ((Y - b.top - oy) / m + vy - st.y) / st.k;
     let L = b.left, R = b.right, T0 = b.top, B = b.bottom; const obs = [];
@@ -1091,11 +1097,11 @@ function init(D) {
   svg.addEventListener("pointermove", ev => {
     if (!ptrs.has(ev.pointerId)) return; const prev = ptrs.get(ev.pointerId); ptrs.set(ev.pointerId, ev);
     if (ptrs.size === 1) { const a = toMap(prev), b = toMap(ev); if (Math.abs(ev.clientX - prev.clientX) + Math.abs(ev.clientY - prev.clientY) > 2) { moved = true; svg.classList.add("drag"); grab(ev); }
-      st.x += b[0] - a[0]; st.y += b[1] - a[1]; clamp(); vp.setAttribute("transform", `translate(${st.x} ${st.y}) scale(${st.k})`); labelsSoon(); }
+      st.x += b[0] - a[0]; st.y += b[1] - a[1]; clamp(); vp.setAttribute("transform", `translate(${st.x} ${st.y}) scale(${st.k})`); }
     else if (ptrs.size === 2) { const [p, q] = [...ptrs.values()], d = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY); moved = true; grab(ev);
       if (pinch) { const c = toMap({ clientX: (p.clientX + q.clientX) / 2, clientY: (p.clientY + q.clientY) / 2 }); zoomAt(c[0], c[1], d / pinch); } pinch = d; }
   });
-  const up = ev => { if (moved) labelsSoon(); ptrs.delete(ev.pointerId); pinch = 0; svg.classList.remove("drag"); setTimeout(() => { moved = false; }, 0); };
+  const up = ev => { ptrs.delete(ev.pointerId); pinch = 0; svg.classList.remove("drag"); setTimeout(() => { moved = false; }, 0); };
   svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
   $("zin").onclick = () => zoomAt(vx + vw / 2, vy + vh / 2, 1.25);  // same step as one wheel notch
   $("zout").onclick = () => zoomAt(vx + vw / 2, vy + vh / 2, 1 / 1.25);
@@ -1604,8 +1610,7 @@ function init(D) {
     if (on) try { $("nkey").open = true; } catch (e) {} };
   svg.addEventListener("pointerdown", () => { if (!phone()) return; closeMenus(); $("mapwrap").classList.remove("keys-open"); $("ph-key").setAttribute("aria-expanded", false); });
   const LEVELS = ["closed", "half", "full"];
-  const setSheet = v => { st.sheet = v; panel.dataset.sheet = v; relayout(); labelsSoon(); };
-  panel.addEventListener("transitionend", e => { if (e.target === panel) labelsSoon(); });  // names make way for the sheet once it has moved
+  const setSheet = v => { st.sheet = v; panel.dataset.sheet = v; relayout(); };
   { let y0 = null;
     $("handle").addEventListener("pointerdown", e => { y0 = e.clientY; try { $("handle").setPointerCapture(e.pointerId); } catch (x) {} });
     $("handle").addEventListener("pointerup", e => { if (y0 === null) return; const dy = e.clientY - y0, i = LEVELS.indexOf(st.sheet); y0 = null;

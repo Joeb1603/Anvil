@@ -33,7 +33,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   - Each name sits where it can be largest inside its land, measured in the page's own font, on one line or,
     for long names, on two (IRON / CONFEDERACY). It shrinks to fit.
   - **Nations:** names are worked out from each season's nation borders. Up to 18px, down to 7px.
-    - Every Imperial nation is named whenever any of its land is on screen, if need be in small type. If even
+    - Every Imperial nation is named whenever it has enough land to carry a name, if need be in small type. If even
       that doesn't fit, it goes over its land where it overlaps least.
     - Other powers are named only if the name fits, or nearly fits, over their own land.
     - A power's other blocks of land are named too when the name fits inside them and isn't right beside another
@@ -48,9 +48,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     lighter, and only use the room left over. Names never touch: there is always a little gap.
   - Event counts sit beside their name: below it, or else to its right, above it or to its left, wherever there
     is room (over the name's own land if possible).
-  - Names stay on the visible map: one whose region is partly off screen (or under the phone's info sheet) moves
-    into the part you can see, and none sit under the zoom buttons, the Fighting key, the phone's Key button or
-    an open card. The translucent Nations key is the exception: names show through it, as the map does.
+  - Names are placed for the whole map, so they never move while you pan: a name scrolls off the edge with its
+    land. Only zooming, the season, a selection or the label mode changes where names go.
 - **Clicking and hovering:** follow the label mode in force. In Nations mode a hover describes the
   nation, a click opens it in the Info tab, and each nation shows one event count beside its name; Territories and Regions modes count per
   territory and per region, beside the name;
