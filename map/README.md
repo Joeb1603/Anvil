@@ -104,7 +104,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   opens it (or the first one), Esc closes the list. An event opens on its own in the Info tab (its season,
   summary and full article), with every territory and region it touches listed with what happened there;
   the map frames them all and fades the rest, and picking one opens its card.
-- **On phones** the map fills the screen. ⌕ opens search and ☰ the map options (with the credits);
+- **On phones** the map fills the screen. The season bar is one slim row, ◀ season ▶: tap the season's name for
+  a list of every season to jump to (Play and the slider are left to bigger screens). ⌕ opens search and ☰ the map options (with the credits);
   the Key button shows the keys. Tapping a place or nation selects and outlines it and names it in the
   info sheet's title, without opening the sheet; tap the handle for its information (half height, so the map
   stays in view); a search result opens the sheet straight away; drag or tap the handle for full height or to put

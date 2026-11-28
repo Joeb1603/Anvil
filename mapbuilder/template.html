@@ -281,12 +281,25 @@ details.hist summary { cursor: pointer; font-weight: 700; }
   .tabs button { padding: 7px 4px; min-height: 44px; }
   .pbody { overflow: auto; overscroll-behavior: contain; padding-bottom: 24px; }
   /* compact season bar */
-  .rail { position: static; grid-template-columns: minmax(0, 1fr) auto; padding: 6px 10px 5px; gap: 3px 10px; }
-  .now { grid-column: 1; grid-row: 1; font-size: 1.05rem; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* season bar: one slim row,  ◀  season ▾  ▶  (no Play or slider; tap the season to pick another) */
+  .rail { position: relative; z-index: 30; grid-template-columns: auto minmax(0, 1fr) auto; padding: 4px 6px; gap: 6px; }  /* its season list opens over the info sheet */
+  .now { grid-column: 2; grid-row: 1; font-size: 1.05rem; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-align: center; cursor: pointer; border-radius: 6px; padding: 8px 4px; }
+  .now::after { content: " ▾"; font-size: .8em; color: var(--muted); }
+  .now[aria-expanded="true"] { background: var(--sunk); }
   .now small { display: none; }
-  .transport { grid-column: 2; grid-row: 1; }
+  .transport { display: contents; }
+  #prev { grid-column: 1; grid-row: 1; } #next { grid-column: 3; grid-row: 1; } #play { display: none; }
   .transport button { min-width: 44px; height: 44px; padding: 0 10px; }
-  .track { grid-column: 1 / -1; grid-row: 2; }
+  .track { display: none; }
+  .spick:not([hidden]) { position: absolute; left: 6px; right: 6px; bottom: calc(100% + 6px); z-index: 45; max-height: min(60vh, 420px); overflow: auto;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 -8px 28px rgb(0 0 0 / .25); padding: 4px 6px 6px; display: block; }
+  .spick .y { font-family: var(--display); font-weight: 700; color: var(--muted); font-size: .8rem; letter-spacing: .06em; padding: 8px 6px 2px; position: sticky; top: -4px; background: var(--surface); }
+  .spick button { display: flex; justify-content: space-between; width: 100%; border: 0; background: none; padding: 10px 8px; border-radius: 6px; font: inherit; color: var(--ink); cursor: pointer; text-align: left; }
+  .spick button small { color: var(--muted); }
+  .spick button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+  .spick button[aria-selected="true"] small { color: inherit; }
+  .spick .brkrow { color: var(--muted); font-size: .78rem; text-align: center; border-top: 1px dashed var(--muted); margin: 6px 4px; padding-top: 4px; }
   #hist, #years { display: none; }  /* the year chart is left to bigger screens */
 }
 /* phones on their side (also wide ones, e.g. 844×390, by the short touch screen): a single-row season bar and a slimmer header, so the map keeps its height */
@@ -294,11 +307,10 @@ details.hist summary { cursor: pointer; font-weight: 700; }
   .app { gap: 4px; padding-block: 4px max(4px, env(safe-area-inset-bottom, 0px)); }
   .brand { font-size: 1rem; }
   .phbtns button { height: 30px; width: 36px; font-size: 1rem; }
-  .rail { grid-template-columns: auto minmax(0, 1fr) auto; padding: 3px 8px; }
-  .now { grid-column: 1; grid-row: 1; font-size: .95rem; }
-  .track { grid-column: 2; grid-row: 1; }
-  .transport { grid-column: 3; grid-row: 1; }
+  .rail { padding: 2px 6px; }
+  .now { font-size: .95rem; padding: 6px 4px; }
   .transport button { height: 40px; min-width: 42px; }
+  .spick:not([hidden]) { max-height: 70vh; }
   #hist, #years { display: none; }
   .zoom button { width: 34px; height: 34px; }
   /* closed, the sheet is just its handle and title; the tabs appear when it opens */
@@ -368,6 +380,7 @@ details.hist summary { cursor: pointer; font-weight: 700; }
 
   <footer class="rail">
     <div class="now" id="now"></div>
+    <div class="spick" id="spick" role="listbox" aria-label="Choose a season" hidden></div>
     <div class="track">
       <div id="hist" aria-label="Located events per season"></div>
       <div id="years" aria-hidden="true"></div>
@@ -1536,6 +1549,31 @@ function init(D) {
   }
   const range = $("season"); range.max = last; range.value = st.s;
   range.addEventListener("input", () => setSeason(+range.value));
+  // phones: the season name opens a list of every season to jump to
+  const nowEl = $("now"), spick = $("spick");
+  function seasonPicker(open) {
+    if (open === undefined) open = spick.hidden;
+    if (open && !spick.childElementCount) {
+      let yr = null;
+      S.forEach((name, i) => {
+        for (const br of D.breaks || []) if (br.i === i) spick.append(h("div", { className: "brkrow", textContent: br.label }));
+        const y = name.split(" ")[0]; if (y !== yr) { yr = y; spick.append(h("div", { className: "y", textContent: y })); }
+        const b = h("button", { onclick: () => { setSeason(i); seasonPicker(false); nowEl.focus(); } }, name.replace(y + " ", ""), h("small", { textContent: `${evBySeason[i].length} event${evBySeason[i].length === 1 ? "" : "s"}` }));
+        b.setAttribute("role", "option"); b.dataset.i = i; spick.append(b);
+      });
+    }
+    spick.hidden = !open; nowEl.setAttribute("aria-expanded", open);
+    if (open) { for (const b of spick.querySelectorAll("button")) b.setAttribute("aria-selected", +b.dataset.i === st.s);
+      const cur = spick.querySelector('[aria-selected="true"]'); if (cur) { cur.scrollIntoView({ block: "center" }); cur.focus({ preventScroll: true }); } }
+  }
+  nowEl.addEventListener("click", () => { if (phone()) seasonPicker(); });
+  nowEl.addEventListener("keydown", e => { if (phone() && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); seasonPicker(); } });
+  spick.addEventListener("keydown", e => { const bs = [...spick.querySelectorAll("button")], i = bs.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const n = bs[Math.max(0, Math.min(bs.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))]; if (n) n.focus(); }
+    else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); seasonPicker(false); nowEl.focus(); } });
+  document.addEventListener("click", e => { if (!spick.hidden && !spick.contains(e.target) && !nowEl.contains(e.target)) seasonPicker(false); }, true);
+  const phoneNow = () => { if (phone()) { nowEl.setAttribute("role", "button"); nowEl.tabIndex = 0; nowEl.setAttribute("aria-haspopup", "listbox"); nowEl.setAttribute("aria-label", "Season: " + S[st.s] + ". Choose another"); }
+    else { nowEl.removeAttribute("role"); nowEl.removeAttribute("tabindex"); nowEl.removeAttribute("aria-haspopup"); nowEl.removeAttribute("aria-label"); if (!spick.hidden) seasonPicker(false); } };
   function setSeason(i) { st.s = Math.max(0, Math.min(last, i)); range.value = st.s; render(); announceSeason(); }
   // screen readers hear the season once the timeline settles (not on every step of a drag, nor while playing)
   let annT = 0;
@@ -1633,6 +1671,7 @@ function init(D) {
     const sheet = phone() ? st.sheet : "closed"; if (panel.dataset.sheet !== sheet) { panel.dataset.sheet = sheet; relayout(); }
     $("htitle").textContent = st.sel ? (st.sel.r || st.sel.t) : st.iso ? hname(st.iso) : st.ev && st.tab === "place" ? st.ev.ti : (st.tab === "holders" ? "Nations in " : st.tab === "history" ? "Earlier history" : "") + (st.tab === "history" ? "" : S[st.s]);
     const re = (D.real || [])[st.s];
+    phoneNow();
     $("now").innerHTML = `${esc(S[st.s])}<small>${re ? esc(re.n) + " · " : ""}${evBySeason[st.s].length} located events</small>`;
     bars.forEach((r, i) => r.classList.toggle("on", i === st.s));
     $("tab-place").textContent = st.sel ? (st.sel.r || st.sel.t) : st.feat && !st.iso ? st.feat.name.replace(/^The /, "") : st.ev && !st.iso ? "Event" : st.iso && st.isoFrom === "map" ? hname(st.iso).replace(/\s*\(.*\)$/, "") : "Info";
