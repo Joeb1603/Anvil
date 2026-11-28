@@ -435,8 +435,11 @@ function init(D) {
   const countAt = (t, s) => evBySeason[s].reduce((n, e) => n + (e.pl[t] && st.types.has(e.ty) ? 1 : 0), 0);
   const regionCount = (t, r, s) => evBySeason[s].reduce((n, e) => n + (e.pl[t] && e.pl[t].includes(r) && st.types.has(e.ty) ? 1 : 0), 0);
   // which territories show an event count: all, or only what is selected (a nation's lands, one territory)
-  const markFor = t => st.iso ? (t.regions.length ? t.regions.some(r => holderAt(t.name, r.name, st.s) === st.iso) : holderAt(t.name, "", st.s) === st.iso)
-    : st.sel ? (st.sel.t === t.name && !st.sel.r) : true;
+  // event counts show everywhere, whatever is selected; only while a Nations-tab journey fades the rest of the
+  // map do they follow the fading
+  const faded = () => st.fromList || (st.iso && st.isoFrom === "list");
+  const markFor = t => !faded() ? true : st.iso ? (t.regions.length ? t.regions.some(r => holderAt(t.name, r.name, st.s) === st.iso) : holderAt(t.name, "", st.s) === st.iso)
+    : st.sel ? st.sel.t === t.name : true;
   // label mode in force: one the Nations tab set while following its selection, else the chosen one; Auto follows the zoom
   const autoLab = () => st.k < 2.2 ? "nations" : st.k < 4.5 ? "territories" : "regions";
   // what a click or hover picks: the label mode, or with Labels set to None, whatever the zoom suggests
@@ -935,7 +938,7 @@ function init(D) {
         g: () => natMark(nm++), undo: () => nm--, done: (g, where) => { if (g) g.id = b.id; rep.count = where; } })).filter(it => it.n);
       for (const b of order) {
         if (counts.length && first.get(b.id) !== b) later = usualMarks(countItems());  // main names done: counts in their usual spots
-        const prim = first.get(b.id) === b, imp = isImp(b.id), wantN = st.marks && prim && (!st.iso || st.iso === b.id);
+        const prim = first.get(b.id) === b, imp = isImp(b.id), wantN = st.marks && prim && (!faded() || !st.iso || st.iso === b.id);
         const whole = b.box[0] >= va.x0 && b.box[2] <= va.x1 && b.box[1] >= va.y0 && b.box[3] <= va.y1, fits = natFits(b);
         const rep = { id: b.id, prim, imp, visPx: Math.round(b.vArea * scale * scale), roomPx: whole ? Math.max(...fits.map(c => c.f * scale)) : null, named: 0 };
         report.nations.push(rep);
@@ -995,7 +998,7 @@ function init(D) {
         const got = placeName(cands, rings, a.fit.box, imp ? top : top - 1, 8, imp ? 6.5 : 0);
         if (got) { placed.push(got.bb);
           setName(a.el, got.c.lines, got.c.x, got.c.y); a.el.style.fontSize = got.f * u + "px"; a.el.style.strokeWidth = Math.min(2.5, got.f * 0.28) * u + "px";
-          const want = st.marks && (st.iso ? holderAt(a.t.name, a.r.name, st.s) === st.iso : st.sel ? (st.sel.t === a.t.name && (!st.sel.r || st.sel.r === a.r.name)) : true);
+          const want = st.marks && (!faded() ? true : st.iso ? holderAt(a.t.name, a.r.name, st.s) === st.iso : st.sel ? (st.sel.t === a.t.name && (!st.sel.r || st.sel.r === a.r.name)) : true);
           const c = want ? regionCount(a.t.name, a.r.name, st.s) : 0;
           if (c) rCounts.push([a, got.bb, c, rings]); }
         a.el.style.display = got ? "" : "none";

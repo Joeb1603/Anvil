@@ -50,6 +50,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     is room (over the name's own land if possible).
   - Names are placed for the whole map, so they never move while you pan: a name scrolls off the edge with its
     land. Only zooming, the season, a selection or the label mode changes where names go.
+- **Event counts** stay on for every place whatever is selected; only during a Nations-tab journey, when the
+  rest of the map is faded, do they show just for the chosen nation's lands.
 - **Clicking and hovering:** follow the label mode in force. In Nations mode a hover describes the
   nation, a click opens it in the Info tab, and each nation shows one event count beside its name; Territories and Regions modes count per
   territory and per region, beside the name;
