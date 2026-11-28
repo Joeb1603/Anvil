@@ -103,10 +103,11 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   summary and full article), with every territory and region it touches listed with what happened there;
   the map frames them all and fades the rest, and picking one opens its card.
 - **On phones** the map fills the screen. ⌕ opens search and ☰ the map options (with the credits);
-  the Key button shows the keys. Tapping a place or nation slides its information up from the
-  bottom (half height, so the map stays in view); drag or tap the handle for full height or to put
+  the Key button shows the keys. Tapping a place or nation selects and outlines it and names it in the
+  info sheet's title, without opening the sheet; tap the handle for its information (half height, so the map
+  stays in view); a search result opens the sheet straight away; drag or tap the handle for full height or to put
   it away, and tap empty sea to clear. On a phone held sideways (any touch screen under 500 px tall, however wide)
-  the phone layout stays, with a one-row season bar; the closed panel is just its handle and title, and it opens
+  the phone layout stays, with a one-row season bar (phones leave out the year chart); the closed panel is just its handle and title, and it opens
   down the right-hand side instead. On phones the buttons, tabs and handle are at least 44px, and each event count
   has a tap area at least 32px across. Double-tap zooms in one step; pinch and drag as usual. Tablets and computers keep
   the side-by-side layout.
