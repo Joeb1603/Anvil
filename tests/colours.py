@@ -50,9 +50,9 @@ def palettes():
     return out
 
 
-def neighbours():
+def neighbours(powers=None):
     d = json.loads((ROOT / 'map' / 'data.json').read_text())
-    imp = {h['id'] for h in d['holders'] if h['group'] == 'Imperial nations' and h['id'] in KEY.values()}
+    imp = powers or {h['id'] for h in d['holders'] if h['group'] == 'Imperial nations' and h['id'] in KEY.values()}
     tl = d['control']['timeline']
     def holder(t, r, s):
         h = None
@@ -92,7 +92,19 @@ def main():
         w = min((dE(v, pal[n], k), n, k or 'normal') for n in near for k in [None, *M])
         print(f'{name:19} vallorn {v}: closest {w[0]:5.1f} ({w[1]}, {w[2]})')
         if w[0] < 7: bad.append(f'{name}: vallorn {w[0]:.1f} from {w[1]} ({w[2]}) is below 7')
-    print(f'{len(nb)} neighbouring pairs checked')
+    # every power that borders another: Imperial nations, barbarians, the vallorn (hatched powers included)
+    BKEY = {'Jotun': 'jotun', 'Thule': 'thule', 'Grendel': 'grendel', 'Druj': 'druj', 'Vallorn': 'vallorn'}
+    blkre = {'normal light': r'^:root \{(.*?)\}', 'normal dark': r':root\[data-theme="dark"\] \{(.*?)\}',
+             'colour-blind light': r':root\[data-cb\] \{(.*?)\}', 'colour-blind dark': r':root\[data-cb\]\[data-theme="dark"\] \{(.*?)\}'}
+    allnb = neighbours(set(KEY.values()) | set(BKEY))
+    for name, pal in palettes().items():
+        v = dict(re.findall(r'--(\w+): (#[0-9a-fA-F]{6});', re.search(blkre['normal light' if name == 'colour-blind light' else 'normal dark' if name == 'colour-blind dark' else name], css, re.S | re.M).group(1)))
+        v.update(dict(re.findall(r'--(\w+): (#[0-9a-fA-F]{6});', re.search(blkre[name], css, re.S | re.M).group(1))))
+        full = dict(pal, **{n: v[k] for n, k in BKEY.items()})
+        w = min((dE(full[a], full[b], k), a, b, k or 'normal') for a, b in allnb if a in BKEY or b in BKEY for k in [None, *M])
+        print(f'{name:19} barbarians and vallorn vs their neighbours: closest {w[0]:5.1f} ({w[1]}/{w[2]}, {w[3]})')
+        if w[0] < 5.5: bad.append(f'{name}: {w[1]}/{w[2]} {w[0]:.1f} ({w[3]}) is below 5.5')
+    print(f'{len(nb)} neighbouring Imperial pairs, {len(allnb)} neighbouring pairs in all checked')
     if bad:
         print('\n'.join('FAIL ' + b for b in bad)); sys.exit(1)
 

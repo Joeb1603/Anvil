@@ -19,7 +19,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   taken from the wiki's costume guides (the look-and-feel pages):
   - Dawn rose ("bright, floral, heraldic colours");
   - Highguard white stone ("stark black and white"; black can't be a map colour);
-  - the League Venetian purple (the guide names no colour: city-state wealth);
+  - the League deep lagoon teal (the guide names no colour; purple went to the Grendel, whose colour it is);
   - the Brass Coast flame orange ("the colours of flames");
   - the Marches ochre-brown ("earthy, natural dyes, rich autumnal colours");
   - Navarr forest green ("primarily greens and browns");
@@ -29,9 +29,16 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   - the Imperial Orcs dark earth brown ("dull or dark natural shades, particularly brown").
 
   Nations that border each other stay clearly apart, for colour-blind eyes too (checked by `tests/colours.py`).
-  Imperial land not yet given to a nation is gold. Barbarians and foreign powers are hatched with diagonal lines
-  (the Jotun rust, Thule violet, Grendel sea green, the Druj brown, the vallorn a sickly yellow-green: the wiki's "sick, infectious wave of life" and green miasma, kept well apart from Navarr's deep forest green it grows inside); minor foreign powers are
-  grey and hatched. Uncontrolled land is plain stone grey. Dark mode has its own set, tuned the same way.
+  Imperial land not yet given to a nation is gold. Barbarians and foreign powers are hatched with diagonal lines,
+  also in the colours of the wiki's costume guides:
+  - the Jotun blood red ("Red is the traditional tribal colour… dark or blood red");
+  - the Grendel purple ("bright colours, especially purple");
+  - the Druj dark poison green ("Green is the tribal colour", with acid greens);
+  - Thule a cold winter blue (no colour in the guides; cold warlocks of Winter magic);
+  - the vallorn a sickly chartreuse (the wiki's "sick, infectious wave of life" and green miasma).
+
+  Minor foreign powers are grey and hatched. Uncontrolled land is plain stone grey. Every power is checked
+  against every power it borders, Imperial or not (`tests/colours.py`).
 - **Colour-blind mode** (in the map options), remembered in this browser:
   - The nation colours switch to a set tuned so that *any* two Imperial nations stay apart for colour-blind eyes,
     not just neighbours. The worst pair under simulated deuteranopia, protanopia or tritanopia goes from 2.9 to
