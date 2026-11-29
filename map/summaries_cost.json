@@ -1,5 +1,5 @@
 {
-"dollars": 67.7377,
+"dollars": 72.4694,
 "runs": [
 {
 "direct": true,
@@ -16,6 +16,12 @@
 "direct": true,
 "dollars": 0.492,
 "places": 12
+},
+{
+"batch": "msgbatch_01MmudvvahRhPS8tugX1QrbW",
+"dollars": 4.7317,
+"failed": 0,
+"places": 392
 }
 ]
 }

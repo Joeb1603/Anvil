@@ -1,12 +1,6 @@
 {
  "failures": [],
- "warnings": [
-  {
-   "check": "place-summary-missing",
-   "key": "count",
-   "msg": "364 of 371 territories and regions have no place summary yet (e.g. Ayereed, Bastion, Bregasland); run the 'Summarise events' workflow with what=places."
-  }
- ],
+ "warnings": [],
  "accepted": [
   {
    "check": "previous-holder",
