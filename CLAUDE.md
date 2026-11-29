@@ -42,6 +42,8 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
   - no year chart;
   - the season bar is ◀ season ▶ (tap the season for a list), with no Play or slider.
 - **Place summaries:** Overview plus a folded Key history, in both the panel and the card.
+- **Nation colours** follow the wiki's costume guides (see `map/README.md`); colour-blind mode swaps in a set
+  where any two nations stay apart. After any colour change, run `python3 tests/colours.py`.
 
 ## Testing (see tests/ui/README.md)
 - Test the way a person uses it.

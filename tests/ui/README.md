@@ -24,5 +24,9 @@ not the `__atlas` helpers); test the moments around the change, not just the cha
 phone turned sideways, a panel open); look at every screen after every action, not only the ones you expect to
 change; and ask "would someone using this be happy right now", not only "did my change work".
 
+`tests/colours.py` (no browser needed) checks the nation colours in all four sets (normal and colour-blind mode,
+light and dark) stay distinct for neighbours and, in colour-blind mode, for any two nations, under simulated
+colour blindness. Run it after any colour change.
+
 The page exposes `window.__atlas` for these scripts: `view(k, cx, cy)`, `setSeason(i)`, `select(t, r)`,
 `pickNation(id, from)`, `peek(target)`, `closePeek()` and `labels()` (a report of the last name placement).

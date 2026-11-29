@@ -15,19 +15,28 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Map:** 62 territories and seas, 312 regions. Pan, zoom, click a territory or region. Click
   empty sea or background to clear the selection.
 - **Timeline:** 49 seasons. Step through them or press Play to watch control change.
-- **Colours:** each region shows who holds it that season. Imperial nations are solid colours, each its own
-  and chosen for its character: Dawn rose, Highguard white-stone gold, the League Venetian purple, the Brass Coast
-  brass orange, the Marches meadow green, Navarr forest green, Varushka crimson, Wintermark ice blue, Urizen
-  sky teal, the Imperial Orcs olive. They were tuned so that nations that border each other stay clearly apart,
-  for colour-blind eyes too (checked by simulating the three common kinds). Imperial land not yet given to a
-  nation is gold. Barbarians and foreign powers are hatched with diagonal lines (the Jotun rust, Thule violet,
-  Grendel sea green, the Druj brown, the vallorn plum); minor foreign powers are grey and hatched. Uncontrolled
-  land is plain stone grey.
+- **Colours:** each region shows who holds it that season. Imperial nations are solid colours, each its own,
+  taken from the wiki's costume guides (the look-and-feel pages):
+  - Dawn rose ("bright, floral, heraldic colours");
+  - Highguard white stone ("stark black and white"; black can't be a map colour);
+  - the League Venetian purple (the guide names no colour: city-state wealth);
+  - the Brass Coast flame orange ("the colours of flames");
+  - the Marches ochre-brown ("earthy, natural dyes, rich autumnal colours");
+  - Navarr forest green ("primarily greens and browns");
+  - Varushka crimson ("brilliant red");
+  - Wintermark smoky ice blue ("greys, duns, smoke", pale "to blend with the icy landscape");
+  - Urizen pastel lilac ("light or pastel colours");
+  - the Imperial Orcs dark earth brown ("dull or dark natural shades, particularly brown").
+
+  Nations that border each other stay clearly apart, for colour-blind eyes too (checked by `tests/colours.py`).
+  Imperial land not yet given to a nation is gold. Barbarians and foreign powers are hatched with diagonal lines
+  (the Jotun rust, Thule violet, Grendel sea green, the Druj brown, the vallorn plum); minor foreign powers are
+  grey and hatched. Uncontrolled land is plain stone grey. Dark mode has its own set, tuned the same way.
 - **Colour-blind mode** (in the map options), remembered in this browser:
   - The nation colours switch to a set tuned so that *any* two Imperial nations stay apart for colour-blind eyes,
     not just neighbours. The worst pair under simulated deuteranopia, protanopia or tritanopia goes from 2.9 to
-    7.5 apart (OKLab ×100), with neighbours 16.8 apart for normal vision. Each keeps its character where it can;
-    the biggest changes are Wintermark (cornflower blue), Highguard (stronger gold) and the Imperial Orcs (khaki).
+    8.4 apart (OKLab ×100; 7.4 on the dark page). Each keeps its character where it can;
+    the colours stay close to the normal ones, so each keeps its character.
   - Every Imperial nation except Dawn also gets a texture of its own (lines, dots, rings, crosses, chequers,
     zigzags…), on the map and in the keys, so no two can be confused whatever colours you see. Barbarians keep
     their diagonal stripes. The textures are softer on the dark page.
