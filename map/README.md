@@ -101,7 +101,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   names open a card on the map, beside the panel (across the top of the map on phones, with the info sheet folded down until you close it), with who holds
   it, any fighting and that season's events there; the map moves to it, outlines it with a dashed
   line and fades everything else. The panel is untouched. Close the card (×, Esc or empty map) and the view goes back to where
-  it was; "Open in Info" selects it instead. The card always describes the season on the timeline:
+  it was; "Open in Info" selects it instead. Following a place name inside the card opens that place in the card,
+  with "← Back to …" at the top to step back through the places you opened. The card always describes the season on the timeline:
   step or play the timeline and it updates in place.
 - **Nations:** picking a nation in the Nations tab or the key moves the map to show all its land as
   large as fits.

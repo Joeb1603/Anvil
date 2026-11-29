@@ -137,6 +137,7 @@ a { color: var(--accent); }
   background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgb(0 0 0 / .22); padding: 10px 12px 12px; font-size: .9rem; }
 .peek .ph { display: flex; align-items: flex-start; gap: 8px; }
 .peek h3 { font-family: var(--display); font-size: 1.15rem; margin: 0; flex: 1; letter-spacing: .03em; text-transform: none; color: var(--ink); }
+.peek .pback { border: 0; background: none; padding: 0 0 6px; color: var(--accent); cursor: pointer; font: inherit; font-size: .85rem; text-decoration: underline; text-underline-offset: 2px; }
 .peek .x { border: 1px solid var(--line); background: var(--sunk); border-radius: 6px; width: 28px; height: 28px; cursor: pointer; flex: none; }
 .peek .sub { color: var(--muted); font-size: .82rem; }
 .peek .pev { border-top: 1px solid var(--line); padding: 6px 0; }
@@ -1288,14 +1289,21 @@ function init(D) {
   let peekState = null;  // {target, cam: {k,x,y}, sheet}
   // the card always describes the season on the timeline: render() calls peek(target, true) after a season
   // change, which rebuilds it for that season and leaves the camera where it is
-  function peek(target, refresh) {
+  // back: opened by the card's own Back button (so it isn't added to the trail again)
+  function peek(target, refresh, back) {
     const pk = $("peek");
-    if (!peekState) peekState = { cam: { k: st.k, x: st.x, y: st.y }, sheet: st.sheet };
+    if (!peekState) peekState = { cam: { k: st.k, x: st.x, y: st.y }, sheet: st.sheet, trail: [] };
+    // a link followed from inside an open card: remember where we were, for the Back button
+    else if (!refresh && !back && peekState.target && (peekState.target.kind !== target.kind || peekState.target.name !== target.name || peekState.target.t !== target.t || peekState.target.r !== target.r))
+      peekState.trail.push(peekState.target);
     peekState.target = target;
     if (!refresh && phone() && st.sheet !== "closed") { st.sheet = "closed"; $("panel").dataset.sheet = "closed"; }  // room for the map
     const hadFocus = pk.contains(document.activeElement);
     if (!refresh && !hadFocus) peekState.from = document.activeElement;  // focus goes back here when the card closes
     pk.innerHTML = ""; pk.hidden = false; $("mapwrap").classList.add("peeking"); relayout();
+    const prev = peekState.trail[peekState.trail.length - 1];
+    if (prev) pk.append(h("button", { className: "pback", textContent: "← Back to " + (prev.kind === "r" ? prev.r : prev.name),
+      onclick: () => peek(peekState.trail.pop(), false, true) }));
     const ph = h("h3", { id: "peek-h", tabIndex: -1, textContent: target.kind === "r" ? target.r : target.name });
     const head = h("div", { className: "ph" }, ph);
     const x = h("button", { className: "x", textContent: "×", title: "Close", onclick: closePeek }); x.setAttribute("aria-label", "Close"); head.append(x);
