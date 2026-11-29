@@ -1,0 +1,51 @@
+# Working on this repository
+
+An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, an interactive map
+(`mapbuilder/`, built into `map/`, published at test.joe-bainbridge.com). `README.md`, `map/README.md` and
+`tests/ui/README.md` describe how everything works; read them first.
+
+## Workflow
+- Commit and push straight to `main`; no pull requests.
+- Never name AI models in commits, code or docs.
+- After changing the atlas:
+  - run `python3 -m mapbuilder.build`, which must report 0 failures;
+  - push, and check the "Publish atlas" Pages run succeeds;
+  - republish the private artifact https://claude.ai/artifact/8hmWmMBvVJ2qV6tb2Jq6rM from
+    `python3 -m mapbuilder.build --artifact <dir>`, sending `data.json`, plus `place_summaries.json` and
+    `summaries/*` when they change, as extra files.
+- Keep `map/README.md` up to date with every feature change.
+
+## Content, data and money
+- Wiki images belong to their artists: view them, never commit or embed them. Keep music out of the repo.
+- The Anthropic API key lives only in the `ANTHROPIC_API_KEY` repository secret, so summaries run in GitHub
+  Actions.
+- Summary spending is capped at $95 in total (`mapbuilder/summarise.py` BUDGET; about $72.47 spent so far,
+  recorded in `map/summaries_cost.json`).
+  - Don't run `summarise` or `summarise_places` without asking.
+  - The monthly "Check place summaries" workflow runs on its own.
+- Roadmap: the "This season" box in `map/README.md`, planned for when there's more API credit.
+
+## Settled design decisions (don't reopen them without asking)
+- **Labels:** Auto changes by zoom (nations, then territories from k 2.2, then regions from k 4.5). Nations shows
+  only nation names. None shows no lines and no names.
+- **Imperial names come first.**
+  - Imperial nations are always named; small text is fine.
+  - A name may spill over a border if it's obviously its own.
+  - Names never move while panning: they scroll off with the map.
+- **Nations key:** stays translucent, and names show through it.
+- **Event counts:** sit anywhere beside their name, never on another name, and stay visible whatever is
+  selected.
+- **Phones:**
+  - tapping the map selects without opening the info panel;
+  - no year chart;
+  - the season bar is ◀ season ▶ (tap the season for a list), with no Play or slider.
+- **Place summaries:** Overview plus a folded Key history, in both the panel and the card.
+
+## Testing (see tests/ui/README.md)
+- Test the way a person uses it.
+  - Use real clicks and taps, not the `window.__atlas` helpers.
+  - Test the moments around a change: a card or event open, a phone turned sideways, a panel open.
+  - Look at every screenshot after every action, asking "would someone using this be happy right now?"
+- Before calling a change done, run `node tests/ui/explore.js <dir> 30 <seed>` with several seeds and
+  `node tests/ui/card_links.js`. Check each run actually wrote its report.
+- When the user finds a problem, fix it, then work out why testing missed it and improve the tests to match.
