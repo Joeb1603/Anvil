@@ -30,7 +30,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 
   Nations that border each other stay clearly apart, for colour-blind eyes too (checked by `tests/colours.py`).
   Imperial land not yet given to a nation is gold. Barbarians and foreign powers are hatched with diagonal lines
-  (the Jotun rust, Thule violet, Grendel sea green, the Druj brown, the vallorn plum); minor foreign powers are
+  (the Jotun rust, Thule violet, Grendel sea green, the Druj brown, the vallorn a sickly yellow-green: the wiki's "sick, infectious wave of life" and green miasma, kept well apart from Navarr's deep forest green it grows inside); minor foreign powers are
   grey and hatched. Uncontrolled land is plain stone grey. Dark mode has its own set, tuned the same way.
 - **Colour-blind mode** (in the map options), remembered in this browser:
   - The nation colours switch to a set tuned so that *any* two Imperial nations stay apart for colour-blind eyes,

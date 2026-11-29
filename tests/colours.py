@@ -82,6 +82,16 @@ def main():
               f'  colour-blind any pair {n3[0]:5.1f} ({n3[1]}/{n3[2]}, {n3[3]})')
         for v, fl, what in ((n1[0], f[0], 'neighbours'), (n2[0], f[1], 'colour-blind neighbours'), (n3[0], f[2], 'colour-blind any pair')):
             if v < fl: bad.append(f'{name}: {what} {v:.1f} is below {fl}')
+    # the vallorn (sickly green, inside Navarr's forests) must stay apart from everything it borders
+    css = (ROOT / 'mapbuilder' / 'template.html').read_text()
+    for name, pal in palettes().items():
+        blk = {'normal light': r'^:root \{(.*?)\}', 'normal dark': r':root\[data-theme="dark"\] \{(.*?)\}',
+               'colour-blind light': r':root\[data-cb\] \{(.*?)\}', 'colour-blind dark': r':root\[data-cb\]\[data-theme="dark"\] \{(.*?)\}'}[name]
+        v = re.search(r'--vallorn: (#[0-9a-fA-F]{6});', re.search(blk, css, re.S | re.M).group(1)).group(1)
+        near = ['Navarr', 'The Marches', 'Imperial Orcs', 'Dawn', 'Highguard']
+        w = min((dE(v, pal[n], k), n, k or 'normal') for n in near for k in [None, *M])
+        print(f'{name:19} vallorn {v}: closest {w[0]:5.1f} ({w[1]}, {w[2]})')
+        if w[0] < 7: bad.append(f'{name}: vallorn {w[0]:.1f} from {w[1]} ({w[2]}) is below 7')
     print(f'{len(nb)} neighbouring pairs checked')
     if bad:
         print('\n'.join('FAIL ' + b for b in bad)); sys.exit(1)
