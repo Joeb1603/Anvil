@@ -2,7 +2,13 @@
 
 Written by every build (`python3 -m mapbuilder.run`). Failures mean the map probably shows something wrong; warnings mean something may be missing. Explained exceptions go in `checks_accepted.json`.
 
-**0 failures, 0 warnings, 12 accepted.**
+**0 failures, 1 warnings, 12 accepted.**
+
+## Warnings
+
+### place-summary-missing (1)
+
+- 364 of 371 territories and regions have no place summary yet (e.g. Ayereed, Bastion, Bregasland); run the 'Summarise events' workflow with what=places.
 
 ## Accepted
 
