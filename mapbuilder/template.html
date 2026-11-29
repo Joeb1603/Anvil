@@ -108,6 +108,13 @@ a { color: var(--accent); }
 @media (max-width: 380px) { .brand small { display: block; margin-left: 0; } .seg button { padding: 4px 5px; font-size: .85rem; } .labgroup { gap: 3px; } }
 .nkey .nk { overflow-y: auto; max-height: 220px; padding: 2px 6px 2px 0; display: flex; flex-direction: column; }
 .nkey .nkg { grid-column: 1 / -1; }
+/* desktop: drag the grip at the key's foot to make the list taller or shorter */
+.nkgrip { display: none; }
+@media (pointer: fine) {
+  .nkgrip { display: block; height: 10px; margin: 2px -9px -4px; cursor: ns-resize; touch-action: none; position: relative; border-radius: 0 0 6px 6px; }
+  .nkgrip::after { content: ""; position: absolute; left: 50%; top: 4px; width: 28px; height: 3px; margin-left: -14px; border-radius: 2px; background: var(--line); }
+  .nkgrip:hover::after, .nkgrip:focus-visible::after, .nkgrip.on::after { background: var(--accent); }
+}
 .nkey .nkg { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; margin-top: 5px; }
 .nkey button { display: flex; align-items: center; gap: 5px; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; font-size: .76rem; width: 100%; white-space: nowrap; }
 .nkey button:hover span:not(.sw) { text-decoration: underline; }
@@ -123,6 +130,7 @@ a { color: var(--accent); }
 .row[aria-pressed="true"] { background: var(--sunk); outline: 2px solid var(--hl); outline-offset: -2px; }
 .natdetail { margin: 2px 0 10px 26px; padding-left: 10px; border-left: 2px solid var(--hl); }
 .labgroup { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+body.dragging, body.dragging * { user-select: none !important; -webkit-user-select: none !important; }
 .zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; }
 .mapwrap.peeking .zoom { right: 322px; }
 /* the peek card: a place's details on the map, beside the Info panel, without touching the panel */
@@ -269,7 +277,7 @@ details.hist summary { cursor: pointer; font-weight: 700; }
   #map { flex: 1; aspect-ratio: auto; min-height: 0; }
   .note, .tip { display: none !important; }
   .peek { top: 52px; left: 8px; right: 8px; width: auto; max-height: 38%; }
-  .mapwrap.peeking .zoom { right: 8px; top: auto; bottom: 8px; flex-direction: row; }
+  .mapwrap.peeking .zoom { right: 8px; top: auto; bottom: 102px; flex-direction: row; }  /* above the closed info sheet */
   .mapwrap.peeking .keybtn { display: none; }
   .zoom { top: 8px; right: 8px; }
   .zoom button { width: 40px; height: 40px; font-size: 1.25rem; }
@@ -327,6 +335,9 @@ details.hist summary { cursor: pointer; font-weight: 700; }
   /* open, the panel sits down the right-hand side, leaving the map visible on the left */
   .panel[data-sheet="half"], .panel[data-sheet="full"] { top: 0; left: auto; width: 50%; height: 100%; border-radius: 12px 0 0 12px; box-shadow: -6px 0 24px rgb(0 0 0 / .22); }
   .panel[data-sheet="full"] { width: 72%; }
+  .mapwrap.side-open .zoom { right: auto; left: 8px; top: 52px; }
+  .mapwrap.peeking .zoom { bottom: auto; top: 52px; right: auto; left: 8px; flex-direction: column; }
+  .peek { top: 8px; bottom: 52px; left: auto; right: 8px; width: 46%; max-height: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -364,7 +375,7 @@ details.hist summary { cursor: pointer; font-weight: 700; }
       <svg id="map" role="img" tabindex="0" aria-label="Map of the Empire and neighbouring territories. Keys: arrows pan, plus and minus zoom, 0 resets, [ and ] change season, / searches."></svg>
       <button class="keybtn ph" id="ph-key" aria-expanded="false">Key</button>
       <div class="keys"><div class="flegend" id="flegend"><span class="xkey"><i class="fightkey"></i>Fighting reported</span></div>
-        <details class="nkey" id="nkey"><summary>Nations</summary><div class="nk" id="nk"></div></details></div>
+        <details class="nkey" id="nkey"><summary>Nations</summary><div class="nk" id="nk"></div><div class="nkgrip" id="nkgrip" role="separator" aria-orientation="horizontal" aria-label="Drag to make the Nations key taller or shorter" tabindex="0" title="Drag to resize · double-click to reset"></div></details></div>
       <div class="zoom">
         <button id="zin" aria-label="Zoom in">+</button>
         <button id="zout" aria-label="Zoom out">−</button>
@@ -486,7 +497,10 @@ function init(D) {
       cells.push(c); cellOf.set(base, c);
       if (!t.sea) {
         base.addEventListener("click", () => { if (moved) return;
-          if (base.classList.contains("dim")) { leaveList(); st.back = []; st.sel = null; st.iso = null; if (phone()) st.sheet = "closed"; render(); return; }
+          // a card or an event fades the rest of the map, but a click on it still picks the place clicked
+          if (peekState) endPeek(false);
+          const fadedBy = st.ev && !st.sel && !st.iso;
+          if (base.classList.contains("dim") && !fadedBy && !peekState) { leaveList(); st.back = []; st.sel = null; st.iso = null; if (phone()) st.sheet = "closed"; render(); return; }
           const m = act(); leaveList();
           const same = st.sel && st.sel.t === t.name && (m === "regions" ? st.sel.r === r.name : m === "territories" && !st.sel.r);
           if (same) { select(null); return; }  // clicking what's already selected clears it
@@ -1130,12 +1144,12 @@ function init(D) {
   svg.addEventListener("pointerdown", ev => { ptrs.set(ev.pointerId, ev); moved = false; });
   svg.addEventListener("pointermove", ev => {
     if (!ptrs.has(ev.pointerId)) return; const prev = ptrs.get(ev.pointerId); ptrs.set(ev.pointerId, ev);
-    if (ptrs.size === 1) { const a = toMap(prev), b = toMap(ev); if (Math.abs(ev.clientX - prev.clientX) + Math.abs(ev.clientY - prev.clientY) > 2) { moved = true; svg.classList.add("drag"); grab(ev); }
+    if (ptrs.size === 1) { const a = toMap(prev), b = toMap(ev); if (Math.abs(ev.clientX - prev.clientX) + Math.abs(ev.clientY - prev.clientY) > 2) { moved = true; svg.classList.add("drag"); document.body.classList.add("dragging"); grab(ev); try { getSelection().removeAllRanges(); } catch (e) {} }
       st.x += b[0] - a[0]; st.y += b[1] - a[1]; clamp(); vp.setAttribute("transform", `translate(${st.x} ${st.y}) scale(${st.k})`); }
     else if (ptrs.size === 2) { const [p, q] = [...ptrs.values()], d = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY); moved = true; grab(ev);
       if (pinch) { const c = toMap({ clientX: (p.clientX + q.clientX) / 2, clientY: (p.clientY + q.clientY) / 2 }); zoomAt(c[0], c[1], d / pinch); } pinch = d; }
   });
-  const up = ev => { ptrs.delete(ev.pointerId); pinch = 0; svg.classList.remove("drag"); setTimeout(() => { moved = false; }, 0); };
+  const up = ev => { ptrs.delete(ev.pointerId); pinch = 0; svg.classList.remove("drag"); document.body.classList.remove("dragging"); setTimeout(() => { moved = false; }, 0); };
   svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
   $("zin").onclick = () => zoomAt(vx + vw / 2, vy + vh / 2, 1.25);  // same step as one wheel notch
   $("zout").onclick = () => zoomAt(vx + vw / 2, vy + vh / 2, 1 / 1.25);
@@ -1189,9 +1203,16 @@ function init(D) {
     if (!boxes.length) return;
     const x0 = Math.min(...boxes.map(b => b[0])), y0 = Math.min(...boxes.map(b => b[1]));
     const x1 = Math.max(...boxes.map(b => b[0] + b[2])), y1 = Math.max(...boxes.map(b => b[1] + b[3]));
-    const pad = 0.08; frameBox([x0 - (x1 - x0) * pad / 2, y0 - (y1 - y0) * pad / 2, (x1 - x0) * (1 + pad), (y1 - y0) * (1 + pad)], 14, 1);
+    const pad = 0.08; frameBox([x0 - (x1 - x0) * pad / 2, y0 - (y1 - y0) * pad / 2, (x1 - x0) * (1 + pad), (y1 - y0) * (1 + pad)], 7, 1);  // a tiny power: still show its surroundings
   }
   addEventListener("resize", paint);
+  // after turning a phone (or resizing the window), bring the selected place back into view if it slipped out
+  { let t = 0; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { relayout();
+      const r = st.sel && byName[st.sel.t] && (st.sel.r ? byName[st.sel.t].regions.find(x => x.name === st.sel.r) : null);
+      const box = st.sel ? bboxOf(r ? (r.curPolys || r.polys) : (byName[st.sel.t].curPolys || byName[st.sel.t].polys)) : null;
+      if (!box) return; const [ax, ay, aw, ah] = viewArea();
+      const sx = (box[0] + box[2] / 2) * st.k + st.x, sy = (box[1] + box[3] / 2) * st.k + st.y;  // its centre, in view units
+      if (sx < ax || sx > ax + aw || sy < ay || sy > ay + ah) frameBox(box, Math.max(st.k, 1), 0.5); }, 250); }); }
 
   // ---- selection and panel
   // fromMap: picked by tapping the map, which on phones leaves the info sheet as it is (its title names the pick)
@@ -1667,6 +1688,9 @@ function init(D) {
   const q = $("q"), res = $("results");
   const index = []; for (const t of T) { if (t.sea) continue; index.push({ label: t.name, sub: "Territory", place: true, go: () => { select(t.name, ""); focusOn(t); } });
     for (const r of t.regions) index.push({ label: r.name, sub: "Region of " + t.name, place: true, go: () => { select(t.name, r.name); focusOn(t); } }); }
+  for (const x of D.holders) if (!/^(Unknown|Uncontrolled)$/i.test(x.id) && cells.some(c => !c.t.sea))
+    index.push({ label: x.name, sub: x.group === "Imperial nations" ? "Imperial nation" : x.group === "Barbarian powers" ? "Barbarian power" : "Power", place: true,
+      go: () => { st.iso = null; pickNation(x.id, "key"); if (phone()) { st.sheet = st.sheet === "full" ? "full" : "half"; render(); } } });
   D.events.forEach(e => index.push({ label: e.ti, sub: `${e.ty}, ${S[e.s]}`, go: () => openEvent(e) }));
   // results: places before events, best match first; ↑/↓ move, Enter opens (the first result if none is picked), Esc closes
   res.setAttribute("role", "listbox"); q.setAttribute("aria-controls", "results"); q.setAttribute("aria-autocomplete", "list");
@@ -1676,7 +1700,8 @@ function init(D) {
     xs.forEach((b, j) => { b.classList.toggle("act", j === resAt); b.setAttribute("aria-selected", j === resAt); });
     if (resAt >= 0) { xs[resAt].scrollIntoView({ block: "nearest" }); q.setAttribute("aria-activedescendant", xs[resAt].id); } else q.removeAttribute("aria-activedescendant"); };
   q.addEventListener("input", () => { const v = q.value.trim().toLowerCase(); res.innerHTML = ""; resAt = -1; q.removeAttribute("aria-activedescendant"); if (v.length < 2) { res.hidden = true; return; }
-    const hits = index.filter(x => x.label.toLowerCase().includes(v)).sort((a, b) => (!a.place - !b.place) || a.label.toLowerCase().indexOf(v) - b.label.toLowerCase().indexOf(v)).slice(0, 14);
+    const hits = index.filter(x => x.label.toLowerCase().includes(v)).sort((a, b) => (!a.place - !b.place) || (b.label.toLowerCase() === v) - (a.label.toLowerCase() === v)
+      || a.label.toLowerCase().indexOf(v) - b.label.toLowerCase().indexOf(v) || a.label.length - b.label.length).slice(0, 14);
     if (!hits.length) res.append(h("div", { className: "empty", textContent: "No place or event matches.", style: "padding:6px 8px" }));
     hits.forEach((x, i) => { const b = h("button", { id: "res" + i, onclick: () => { res.hidden = true; q.value = ""; closeMenus(); x.go(); announce(`Opened ${x.label}, ${x.sub}`); } }, x.label, h("small", { textContent: x.sub }));
       b.setAttribute("role", "option"); b.setAttribute("aria-selected", false); b.tabIndex = -1; res.append(b); });
@@ -1691,13 +1716,26 @@ function init(D) {
   // the nation colour key: every power holding land this season, by group; click one to open it
   const nk = $("nk"); let nkSeason = -1;
   try { $("nkey").open = innerWidth > 700; } catch (e) {}
+  // the key's list height: dragged with the grip (desktop), remembered in this browser, double-click resets
+  { const grip = $("nkgrip"), keyEl = document.querySelector(".keys");
+    const room = () => keyEl.getBoundingClientRect().bottom - nk.getBoundingClientRect().top - 16;  // down to the map's foot
+    const setH = hh => { hh = Math.max(90, Math.min(room(), hh)); nk.style.maxHeight = hh + "px"; try { localStorage.setItem("atlas.keyH", Math.round(hh)); } catch (e) {} };
+    try { const saved = +localStorage.getItem("atlas.keyH"); if (saved > 0) nk.style.maxHeight = saved + "px"; } catch (e) {}
+    let y0 = null, h0 = 0;
+    grip.addEventListener("pointerdown", e => { e.preventDefault(); y0 = e.clientY; h0 = nk.getBoundingClientRect().height; grip.classList.add("on"); grip.setPointerCapture(e.pointerId); });
+    grip.addEventListener("pointermove", e => { if (y0 !== null) setH(h0 + e.clientY - y0); });
+    const end = () => { y0 = null; grip.classList.remove("on"); };
+    grip.addEventListener("pointerup", end); grip.addEventListener("pointercancel", end);
+    grip.addEventListener("dblclick", () => { nk.style.maxHeight = ""; try { localStorage.removeItem("atlas.keyH"); } catch (e) {} });
+    grip.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); setH(nk.getBoundingClientRect().height + (e.key === "ArrowDown" ? 20 : -20)); } }); }
   function nationKey() {
     if (nkSeason === st.s) return; nkSeason = st.s; nk.innerHTML = "";
     const n = {}; for (const t of T) { if (t.sea) continue; for (const r of (t.regions.length ? t.regions.map(x => x.name) : [""])) { const x = holderAt(t.name, r, st.s); n[x] = (n[x] || 0) + 1; } }
     for (const g of ["Imperial nations", "Barbarian powers", "Others"]) {
       const hs = D.holders.filter(x => x.group === g && n[x.id]).sort((a, c) => n[c.id] - n[a.id]); if (!hs.length) continue;
       nk.append(h("div", { className: "nkg", textContent: g === "Others" ? "Neutral and others" : g }));
-      for (const x of hs) nk.append(h("button", { title: `${x.name}: ${n[x.id]} region${n[x.id] === 1 ? "" : "s"}`, onclick: () => { leaveList(); pickNation(x.id, "key"); } },
+      for (const x of hs) nk.append(h("button", { title: `${x.name}: ${n[x.id]} region${n[x.id] === 1 ? "" : "s"}`, onclick: () => { leaveList(); pickNation(x.id, "key");
+        if (phone()) { $("mapwrap").classList.remove("keys-open"); $("ph-key").setAttribute("aria-expanded", false); } } },
         swatch(x.id), h("span", { textContent: x.name }), h("small", { className: "nkn", textContent: n[x.id], ariaHidden: "true" })));
     }
   }
@@ -1711,7 +1749,7 @@ function init(D) {
     if (on) try { $("nkey").open = true; } catch (e) {} };
   svg.addEventListener("pointerdown", () => { if (!phone()) return; closeMenus(); $("mapwrap").classList.remove("keys-open"); $("ph-key").setAttribute("aria-expanded", false); });
   const LEVELS = ["closed", "half", "full"];
-  const setSheet = v => { st.sheet = v; panel.dataset.sheet = v; relayout(); };
+  const setSheet = v => { if (v !== "closed" && peekState) endPeek(false); st.sheet = v; panel.dataset.sheet = v; $("mapwrap").classList.toggle("side-open", phone() && v !== "closed"); relayout(); };
   { let y0 = null;
     $("handle").addEventListener("pointerdown", e => { y0 = e.clientY; try { $("handle").setPointerCapture(e.pointerId); } catch (x) {} });
     $("handle").addEventListener("pointerup", e => { if (y0 === null) return; const dy = e.clientY - y0, i = LEVELS.indexOf(st.sheet); y0 = null;
@@ -1727,7 +1765,9 @@ function init(D) {
   phoneMQ.addEventListener("change", () => { if (!phone()) { closeMenus(); setSheet("closed"); } render(); });
   function render() {
     nationKey();
+    if (phone() && st.sheet !== "closed" && peekState) endPeek(false);  // the panel opening over a card closes the card
     const sheet = phone() ? st.sheet : "closed"; if (panel.dataset.sheet !== sheet) { panel.dataset.sheet = sheet; relayout(); }
+    $("mapwrap").classList.toggle("side-open", sheet !== "closed");
     $("htitle").textContent = st.sel ? (st.sel.r || st.sel.t) : st.iso ? hname(st.iso) : st.ev && st.tab === "place" ? st.ev.ti : (st.tab === "holders" ? "Nations in " : st.tab === "history" ? "Earlier history" : "") + (st.tab === "history" ? "" : S[st.s]);
     const re = (D.real || [])[st.s];
     phoneNow();

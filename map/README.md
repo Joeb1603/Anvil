@@ -22,6 +22,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Keys:** the line key and, under it, a Nations key: a short scrollable list of every power's colour
   that season (click one to open it). The keys are slightly see-through and the map draws under them as usual. The
   Nations key folds away, and is folded on phones.
+- **Resizing the Nations key** (desktop): drag the bar at its foot to make the list taller or shorter (or use the
+  arrow keys on it); the size is remembered in this browser, and a double-click puts it back.
 - **Nation names** are on by default; untick the box to rely on the key alone.
 - **Labels (Auto by default):** Auto shows nation names for the first three wheel notches (every Imperial nation is
   always named), territory names in between
@@ -108,7 +110,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   step or play the timeline and it updates in place.
 - **Nations:** picking a nation in the Nations tab or the key moves the map to show all its land as
   large as fits.
-- **Search** for a territory, region or event title (places are listed first). ↑ and ↓ pick a result, Enter
+- **Search** for a nation, territory, region or event title (places and nations first, an exact name before the rest). ↑ and ↓ pick a result, Enter
   opens it (or the first one), Esc closes the list. An event opens on its own in the Info tab (its season,
   summary and full article), with every territory and region it touches listed with what happened there;
   the map frames them all and fades the rest, and picking one opens its card.

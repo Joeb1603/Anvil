@@ -11,5 +11,18 @@ misses. Serve the map first, then run a check:
   outlined, sits inside the visible part of the map (not under the card or sheet), is roughly centred and big
   enough to see, and that the card's Back button returns to the card before. About 1,700 checks, a few minutes.
 
+- `explore.js <outdir> [steps] [seed]` is a wandering session: real taps, clicks, drags, searches, season
+  changes, rotations, cards, tabs and the key, in a random (seeded) order on a phone and a desktop, the way
+  someone uses the atlas for a while. After every step it saves a screenshot and flags what a user would notice:
+  page errors, sideways scrolling, text cut off, controls overlapping or too small to tap, the panel naming
+  something other than what's selected, the selection off screen. Then look through the screenshots too: the
+  flags catch the mechanical problems, your eye catches the rest. Check it wrote `<outdir>/report.json`; a run
+  that died early must not pass for a clean one. Run several seeds after any change.
+
+How to test a change (what these were built from): drive the page the way a person does (real clicks and taps,
+not the `__atlas` helpers); test the moments around the change, not just the change (a card or event open, a
+phone turned sideways, a panel open); look at every screen after every action, not only the ones you expect to
+change; and ask "would someone using this be happy right now", not only "did my change work".
+
 The page exposes `window.__atlas` for these scripts: `view(k, cx, cy)`, `setSeason(i)`, `select(t, r)`,
 `pickNation(id, from)`, `peek(target)`, `closePeek()` and `labels()` (a report of the last name placement).

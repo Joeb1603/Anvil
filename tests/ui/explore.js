@@ -1,0 +1,114 @@
+// A wandering session: realistic actions in a random (seeded) order, on a phone and a desktop, the way someone
+// uses the atlas for a while with no particular aim. After every action it saves a screenshot (to look at, one
+// by one) and checks what any user would notice:
+//   page errors; the page scrolling sideways; text cut off or overlapping in the panel, card or header;
+//   controls too small to tap (phone); the card or panel naming something other than what was picked;
+//   the picked place not visible on the map.
+//   cd map && python3 -m http.server 8767 &      then      node tests/ui/explore.js <outdir> [steps] [seed]
+const { chromium, devices } = require('playwright');
+const fs = require('fs');
+const OUT = process.argv[2] || 'explore-out', STEPS = +(process.argv[3] || 40), SEED = +(process.argv[4] || 7), PORT = process.env.PORT || 8767;
+fs.mkdirSync(OUT, { recursive: true });
+let seed = SEED; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+
+function invariants(phone) {  // runs in the page
+  const out = [], vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    if (!(r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && e.closest('[hidden]') === null)) return false;
+    for (let a = e.parentElement; a; a = a.parentElement) { const o = getComputedStyle(a).overflowY;  // scrolled out of view inside a panel
+      if (o === 'auto' || o === 'scroll' || o === 'hidden') { const c = a.getBoundingClientRect(); if (r.bottom < c.top + 2 || r.top > c.bottom - 2) return false; } }
+    return true; };
+  if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`page scrolls sideways (${document.documentElement.scrollWidth}px)`);
+  // text cut off: elements in the UI whose content is wider than they are (ellipsis on purpose excepted)
+  for (const e of document.querySelectorAll('#pbody *, #peek *, .top *, .rail *, .tabs button, #htitle')) {
+    if (!vis(e) || !e.childElementCount && !e.textContent.trim()) continue;
+    const s = getComputedStyle(e); if (s.textOverflow === 'ellipsis' || s.overflowX === 'auto' || s.overflowX === 'scroll') continue;
+    if (e.scrollWidth > e.clientWidth + 2 && s.overflowX === 'hidden') out.push(`cut off: "${e.textContent.trim().slice(0, 40)}"`);
+  }
+  // overlapping controls: buttons/links/inputs in the chrome (not the map) that overlap each other
+  // (inline links in running text are left out: one that wraps onto two lines has a box spanning both)
+  const ctl = [...document.querySelectorAll('.top button, .top input, .rail button, .rail input, .zoom button, #ph-key, .tabs button, #handle, #peek button, #peek a')]
+    .filter(e => vis(e) && !e.classList.contains('plink') && !e.closest('p, .src'));
+  for (let i = 0; i < ctl.length; i++) for (let j = i + 1; j < ctl.length; j++) {
+    const a = ctl[i].getBoundingClientRect(), b = ctl[j].getBoundingClientRect();
+    if (ctl[i].contains(ctl[j]) || ctl[j].contains(ctl[i])) continue;
+    const mapCtl = e => e.closest('.zoom') || e.id === 'ph-key';  // the open info panel covers the map's own buttons on purpose
+    if ((mapCtl(ctl[i]) && ctl[j].closest('#panel')) || (mapCtl(ctl[j]) && ctl[i].closest('#panel'))) continue;
+    const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    if (w > 3 && h > 3) {
+      // a control covered by the card or sheet is fine if it's under it, not on top
+      const top = document.elementFromPoint((Math.max(a.left, b.left) + Math.min(a.right, b.right)) / 2, (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2);
+      if (top && (ctl[i].contains(top) || ctl[j].contains(top))) out.push(`controls overlap: "${(ctl[i].textContent || ctl[i].ariaLabel || ctl[i].id).trim().slice(0, 20)}" / "${(ctl[j].textContent || ctl[j].ariaLabel || ctl[j].id).trim().slice(0, 20)}"`);
+    }
+  }
+  // tap targets on phones (inline text links excepted)
+  if (phone) for (const e of document.querySelectorAll('button, input, [role="button"], a')) {
+    if (!vis(e) || e.closest('p') || e.classList.contains('plink') || e.closest('#map')) continue;
+    const r = e.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    if (!top || !e.contains(top) && top !== e) continue;  // hidden under something
+    if (Math.max(r.width, r.height) < 32 && Math.min(r.width, r.height) < 24) out.push(`small tap target: "${(e.textContent || e.ariaLabel || e.id).trim().slice(0, 24)}" ${Math.round(r.width)}×${Math.round(r.height)}`);
+  }
+  // things off screen that should be on it
+  for (const e of [document.getElementById('peek'), document.querySelector('.rail'), document.querySelector('.top')]) {
+    if (!e || !vis(e)) continue; const r = e.getBoundingClientRect();
+    if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) out.push(`${e.id || e.className.split(' ')[0]} runs off screen`);
+  }
+  // the selection, the panel and the card agree, and what's picked can be seen
+  const A = window.__atlas, st = A.st, svg = document.getElementById('map').getBoundingClientRect();
+  if (st.sel) { const name = st.sel.r || st.sel.t, h2 = document.querySelector('#pbody h2');
+    if (st.tab === 'place' && h2 && h2.textContent !== name && !(phone && st.sheet === 'closed')) out.push(`panel says "${h2.textContent}" but "${name}" is selected`);
+    const sl = document.querySelector('.selline'); const r = sl && sl.getBoundingClientRect();
+    if (r && r.width && (r.right < svg.left || r.left > svg.right || r.bottom < svg.top || r.top > svg.bottom)) out.push(`selected "${name}" is off the map view`); }
+  return out;
+}
+
+const ACTIONS = {
+  'tap the map': async (p, ph) => { const r = await p.evaluate(() => { const b = document.getElementById('map').getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; });
+    const x = r[0] + r[2] * (0.15 + 0.7 * rnd()), y = r[1] + r[3] * (0.15 + 0.55 * rnd()); ph ? await p.touchscreen.tap(x, y) : await p.mouse.click(x, y); return `at ${Math.round(x)},${Math.round(y)}`; },
+  'open the panel': async (p, ph) => { if (!ph) return null; await p.tap('#handle'); return ''; },
+  'follow a link in the panel': async p => { const n = await p.locator('#pbody .plink:visible').count(); if (!n) return null; const l = p.locator('#pbody .plink:visible').nth(Math.floor(rnd() * Math.min(n, 12))); const t = await l.textContent(); await l.click(); return t; },
+  'follow a link in the card': async p => { const n = await p.locator('#peek .plink:visible').count(); if (!n) return null; const l = p.locator('#peek .plink:visible').nth(Math.floor(rnd() * n)); const t = await l.textContent(); await l.click(); return t; },
+  'card: Back': async p => { if (!await p.locator('#peek .pback:visible').count()) return null; await p.click('#peek .pback'); return ''; },
+  'card: close': async p => { if (!await p.locator('#peek .x:visible').count()) return null; await p.click('#peek .x'); return ''; },
+  'card: Open in Info': async p => { if (!await p.locator('#peek .open:visible').count()) return null; await p.click('#peek .open'); return ''; },
+  'next season': async p => { await p.click('#next'); return ''; },
+  'previous season': async p => { await p.click('#prev'); return ''; },
+  'pick a season from the list (phone)': async (p, ph) => { if (!ph) return null; await p.tap('#now'); await p.waitForTimeout(150); const n = await p.locator('#spick button').count(); const i = Math.floor(rnd() * n); await p.locator('#spick button').nth(i).scrollIntoViewIfNeeded(); await p.locator('#spick button').nth(i).tap(); return `#${i}`; },
+  'zoom in': async p => { await p.click('#zin'); await p.click('#zin'); return ''; },
+  'zoom out': async p => { await p.click('#zout'); return ''; },
+  'drag the map': async (p, ph) => { const r = await p.evaluate(() => { const b = document.getElementById('map').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; });
+    const dx = (rnd() - 0.5) * 300, dy = (rnd() - 0.5) * 250; await p.mouse.move(r[0], r[1]); await p.mouse.down(); await p.mouse.move(r[0] + dx, r[1] + dy, { steps: 6 }); await p.mouse.up(); return `by ${Math.round(dx)},${Math.round(dy)}`; },
+  'Nations tab': async (p, ph) => { if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) await p.tap('#handle'); await p.click('#tab-holders'); return ''; },
+  'pick a nation in the Nations tab': async p => { const n = await p.locator('#pbody .row:visible, #pbody button.nrow:visible').count(); if (!n) return null; const l = p.locator('#pbody .row:visible, #pbody button.nrow:visible').nth(Math.floor(rnd() * Math.min(n, 10))); await l.click(); return ''; },
+  'Earlier history tab': async (p, ph) => { if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) await p.tap('#handle'); await p.click('#tab-history'); return ''; },
+  'search for a place': async (p, ph) => { const q = pick(['hol', 'wint', 'mourn', 'the c', 'dawn', 'reik', 'sky', 'wood']); if (ph) await p.tap('#ph-search'); await p.fill('#q', q); await p.waitForTimeout(150); await p.keyboard.press('Enter'); return q; },
+  'search for an event': async (p, ph) => { const q = pick(['grendel', 'senate', 'jotun', 'winds of war', 'synod']); if (ph) await p.tap('#ph-search'); await p.fill('#q', q); await p.waitForTimeout(150); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); return q; },
+  'change the label mode': async (p, ph) => { const m = pick(['auto', 'nations', 'territories', 'regions', 'none']); if (ph) { await p.tap('#ph-opts'); await p.waitForTimeout(100); } await p.click('#lab-' + m); if (ph) await p.tap('#ph-opts'); return m; },
+  'open the key and pick a nation': async (p, ph) => { if (ph) { await p.tap('#ph-key'); await p.waitForTimeout(150); } const n = await p.locator('#nk button:visible').count(); if (!n) return null; await p.locator('#nk button:visible').nth(Math.floor(rnd() * n)).click(); return ''; },
+  'Escape': async p => { await p.keyboard.press('Escape'); return ''; },
+  'turn the phone sideways': async (p, ph, o) => { if (!ph) return null; await p.setViewportSize({ width: o.viewport.height + 180, height: o.viewport.width }); await p.waitForTimeout(250); return 'sideways'; },
+  'turn the phone upright': async (p, ph, o) => { if (!ph) return null; await p.setViewportSize(o.viewport); return ''; },
+};
+
+(async () => {
+  const b = await chromium.launch(); const report = [];
+  // a session that dies early must not look like a clean one: the report is only written at the end
+  for (const [dev, opts] of [['phone', { ...devices['iPhone 13'] }], ['desktop', { viewport: { width: 1366, height: 768 } }]]) {
+    const ph = dev === 'phone', p = await b.newPage(opts); const errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle');
+    const names = Object.keys(ACTIONS);
+    for (let i = 1; i <= STEPS; i++) {
+      let name, did = null;
+      for (let tries = 0; tries < 6 && did === null; tries++) { name = pick(names); try { did = await ACTIONS[name](p, ph, opts); } catch (e) { did = `FAILED: ${e.message.split('\n')[0]}`; } }
+      await p.waitForTimeout(450);
+      const probs = [...await p.evaluate(invariants, ph), ...errs.splice(0).map(e => 'page error: ' + e)];
+      const file = `${OUT}/${dev}-${String(i).padStart(2, '0')}.png`; await p.screenshot({ path: file });
+      report.push({ dev, step: i, action: name + (did ? ' (' + did + ')' : ''), problems: probs, file });
+      console.log(`${dev} ${i}: ${name}${did ? ' (' + did + ')' : ''}${probs.length ? '\n    ! ' + probs.join('\n    ! ') : ''}`);
+    }
+    await p.close();
+  }
+  fs.writeFileSync(`${OUT}/report.json`, JSON.stringify(report, null, 1));
+  await b.close();
+})();
