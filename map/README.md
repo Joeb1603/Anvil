@@ -92,9 +92,11 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   season is shown. Until it arrives a box shows the overview.
   Spending is recorded in `summaries_cost.json` and capped at $95 in total (the full history cost
   $67.25: a 20-event pilot plus one batch of 1,951).
-- **Place summaries:** a nation, territory or region opened in the Info panel or a card starts with a short guide
-  entry written by Claude from its wiki page and its story so far (`map/place_summaries.json`,
-  `mapbuilder/summarise_places.py`), marked as an AI summary, with a link to the wiki page.
+- **Place summaries:** a nation, territory or region opened in the Info panel starts with an **Overview** (what
+  the place is, from its wiki page) and a **Key history** (who holds it and the few most important events so far),
+  written by Claude (`map/place_summaries.json`, `mapbuilder/summarise_places.py`), marked as an AI summary, with
+  a link to the wiki page. Both stay the same whatever season is shown; in a card the key history is folded away.
+  A monthly check keeps the histories up to date.
 - **Place names in text are links:** in event summaries and control notes, territory, region and nation
   names open a card on the map, beside the panel (across the top of the map on phones, with the info sheet folded down until you close it), with who holds
   it, any fighting and that season's events there; the map moves to it, outlines it with a dashed
@@ -274,3 +276,13 @@ Requires the archive in `wiki/` and `data/`, plus `numpy` and `opencv-python-hea
   with its artists and allow non-commercial reuse, so that part of the data is **not** under
   CC BY-SA: use it non-commercially and credit Profound Decisions and the map artists.
 - No map image from the wiki is included here.
+
+## Roadmap
+
+- **This season box** (planned for next month, when there is more API credit): a third box under Overview and
+  Key history, summing up everything a place saw in the selected season. 3,255 place-and-season pairs have two or
+  more events (1,581 have four or more); where there is only one, its own line would be shown. Options and rough
+  costs: a cheaper model for all of them (about $4–6); the current model only where there are four or more events
+  (about $10–12); no AI, just the place's own event lines (free); or the current model for all (about $20–25,
+  which needs the $95 cap raised).
+

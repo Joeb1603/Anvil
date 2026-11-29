@@ -53,10 +53,12 @@ Actions). Run the "Summarise events" workflow from the Actions tab: `limit 20, m
 pilot, then `limit 0, mode batch` for everything (half price). After that the daily update summarises
 new and edited events. `python3 -m mapbuilder.summarise --dry-run` shows what would be sent and the
 estimated cost; the script refuses to go past $95 of recorded spending in total.
-Place summaries: `python3 -m mapbuilder.summarise_places` writes a short guide entry for every nation, territory
-and region (what it is, from its wiki page, and its story so far, from the event summaries and the control
-history) to `map/place_summaries.json`, under the same $95 cap. Run the same workflow with `what: places`; a rerun
-only sends places whose page or story changed, so refresh it by hand now and then rather than daily.
+Place summaries: `python3 -m mapbuilder.summarise_places` writes two short texts for every nation, territory and
+region to `map/place_summaries.json`: an Overview (what the place is, from its wiki page) and a Key history (who
+holds it and the few most important events, from the event summaries and the control history), under the same
+$95 cap. Run it with the same workflow and `what: places`. The "Check place summaries" workflow runs on the 1st of
+each month: it writes new places and re-checks the history of places with new events, keeping it word for word
+unless something major happened (usually well under $2 a month).
 
 `map/summaries.json` is the master copy; each build splits it into `map/summaries/` (an index plus one
 file per season), which is what the page downloads.

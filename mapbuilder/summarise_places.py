@@ -1,16 +1,22 @@
-"""A short summary for every nation, territory and region on the map: what the place is (from its wiki
-page) and its story in the game so far (from the event summaries and the control history).
+"""Two short texts for every nation, territory and region on the map:
 
-    python3 -m mapbuilder.summarise_places --dry-run          # what would be sent, and the estimated cost
-    python3 -m mapbuilder.summarise_places --limit 12         # a pilot, direct calls
-    python3 -m mapbuilder.summarise_places --batch --wait     # everything outstanding, as one batch (half price)
+- Overview: what the place is (land, people, character, notable sites), from its wiki page only.
+- Key history: who holds it and has held it, and the few most important events, from the event summaries
+  and the control history.
 
-Rerunning only sends places whose page or story changed. Each new season adds story lines to many places,
-so refreshing is done by hand (the "Summarise events" workflow with what=places), not by the daily update.
+Both are the same whatever season the map shows.
 
-Results go to map/place_summaries.json, keyed "n:<holder id>", "t:<territory>" or "r:<territory>/<region>".
-A place is only sent again when its inputs change. Spending is shared with the event summaries: it is added
-to map/summaries_cost.json and capped by summarise.BUDGET.
+    python3 -m mapbuilder.summarise_places --dry-run            # what would be sent, and the estimated cost
+    python3 -m mapbuilder.summarise_places --limit 12           # a pilot, direct calls
+    python3 -m mapbuilder.summarise_places --batch --wait       # new places, and places whose wiki page changed
+    python3 -m mapbuilder.summarise_places --revise --batch --wait
+        # the monthly check: places with new events since their history was written get it re-checked; the
+        # model keeps it word for word unless something major happened
+
+Results go to map/place_summaries.json, keyed "n:<holder id>", "t:<territory>" or "r:<territory>/<region>",
+as {o: overview, h: history, okey: hash of the page text, upto: newest season the history has seen}.
+Spending is shared with the event summaries: it is added to map/summaries_cost.json and capped by
+summarise.BUDGET.
 """
 from __future__ import annotations
 
@@ -27,7 +33,7 @@ from scraper.common import DATA, read_json
 from .geometry import MAP_DIR
 from .summarise import (BUDGET, COST, EFFORT, MODEL, PRICE, BATCH_DISCOUNT, cost_of, load, page_text, save)
 
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 OUT = MAP_DIR / "place_summaries.json"
 PENDING = MAP_DIR / "place_summaries_batch.json"
 MAX_PAGE = 14000       # characters of wiki text per page
@@ -37,15 +43,29 @@ SYSTEM = """You write short, accurate guide entries for places in the Empire LAR
 
 You are given a nation, territory or region: text from its wiki page(s), and its story in the game so far (dated lines from event summaries, newest first, and changes of who held it).
 
-Write summary: two to four sentences of plain, neutral British English, like a good guidebook entry.
-- First what the place is: for a nation, its people, land, character and values; for a territory or region, its landscape, people, notable sites and what it is known for.
-- Then, briefly, its story so far: who holds it now and has held it, and the most important wars, events or changes. Pick the few that matter most; do not list everything.
+Write two separate texts, in plain, neutral British English, like a good guidebook:
+- overview: two or three sentences, about 40 to 70 words, saying what the place is. For a nation: its people, land, character and values. For a territory or region: its landscape, people, notable sites and what it is known for. Use the wiki text only. No events, wars or dates here.
+- history: two to four sentences, about 50 to 90 words: who holds it now and who has held it, and only the few most important events of its story so far (conquests, changes of hands, great battles, lasting consequences). Leave out minor events. Never try to list everything; pick what matters most. If little has happened, say so briefly.
+
+Rules for both:
 - Use only what you are given. Never invent names, numbers or events. If the material says little, write less.
 - Stay neutral: no praise or criticism of any nation or player character.
-- Use the setting's own terms. No headings, lists or markdown. Do not start with "This page" or repeat the place's name awkwardly."""
+- Use the setting's own terms. No headings, lists or markdown. Do not start with "This page"."""
 
-SCHEMA = {"type": "object", "additionalProperties": False, "required": ["summary"],
-          "properties": {"summary": {"type": "string"}}}
+SCHEMA = {"type": "object", "additionalProperties": False, "required": ["overview", "history"],
+          "properties": {"overview": {"type": "string"}, "history": {"type": "string"}}}
+
+REVISE = """You keep the key-history entries of an interactive map of the Empire LARP setting up to date.
+
+You are given a place's current key history (two to four sentences of neutral British English) and what has happened to it since that was written (dated lines from event summaries, and changes of who held it).
+
+Decide whether anything new is major enough to belong in the key history: a change of hands, a conquest or liberation, a great battle, or a lasting consequence. Most new events are not.
+- If nothing is, set changed to false and return the history exactly as given.
+- If something is, set changed to true and return the history rewritten to include it, still two to four sentences and at most about 90 words, dropping the least important older detail if needed to stay short.
+Use only what you are given. Never invent names, numbers or events. No headings, lists or markdown."""
+
+REVISE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["history", "changed"],
+                 "properties": {"history": {"type": "string"}, "changed": {"type": "boolean"}}}
 
 
 def _trim(text: str, n: int = MAX_PAGE) -> str:
@@ -80,7 +100,7 @@ def jobs() -> list[dict]:
             if line and not line.get("p") and ti in season_of:
                 rows.append((season_of[ti], f"{S[season_of[ti]]}: {ti}: {line['t']}"))
         rows.sort(key=lambda r: -r[0])
-        return [r[1] for r in rows[:MAX_LINES]]
+        return rows[:MAX_LINES]
 
     def control(pred) -> list[str]:
         out = []
@@ -89,8 +109,8 @@ def jobs() -> list[dict]:
                 who = names.get(c["h"], c["h"])
                 was = f" (from {names.get(c['ph'], c['ph'])})" if c.get("ph") else ""
                 where = c["t"] + (f"/{c['r']}" if c.get("r") else "")
-                out.append(f"{S[c['s']]}: {where}: {'held by' if c['kind'] == 'status' else 'taken by'} {who}{was}"
-                           + (f" - {c['note']}" if c.get("note") else ""))
+                out.append((c["s"], f"{S[c['s']]}: {where}: {'held by' if c['kind'] == 'status' else 'taken by'} {who}{was}"
+                           + (f" - {c['note']}" if c.get("note") else "")))
         return out[-40:]
 
     out = []
@@ -121,39 +141,59 @@ def jobs() -> list[dict]:
                         "text": txt, "story": story("r", f"{t['name']}/{r['name']}"),
                         "control": control(lambda c, n=t["name"], rn=r["name"]: c["t"] == n and (c.get("r") in (None, "", rn)))})
     for j in out:
-        j["key"] = hashlib.sha1(json.dumps([j["text"], j["story"], j["control"], PROMPT_VERSION]).encode()).hexdigest()[:16]
+        j["okey"] = hashlib.sha1(json.dumps([j["text"], PROMPT_VERSION]).encode()).hexdigest()[:16]
+        j["top"] = max([r[0] for r in j["story"]] + [c[0] for c in j["control"]] + [-1])
     # a place with nothing at all to say is skipped
     return [j for j in out if j["text"] or j["story"]]
 
 
-def request(job: dict) -> dict:
+def _lines(rows, since=-1):
+    return "\n".join(t for k, t in rows if k > since)
+
+
+def request(job: dict, current: dict | None = None) -> dict:
+    """The first writing (overview and history), or with `current`, the monthly re-check of its history."""
     what = {"nation": "Nation or power", "territory": "Territory", "region": "Region"}[job["kind"]]
     ctx = {"nation": f" ({job['group']})", "territory": f" (a territory of {job['group']})" if job["group"] else "",
            "region": f" (a region of {job['group']})"}[job["kind"]]
-    user = (f"{what}: {job['name']}{ctx}\n\n{job['text'] or '(no wiki page)'}\n\n"
-            "<story newest_first=\"true\">\n" + ("\n".join(job["story"]) or "(no events recorded)") + "\n</story>\n"
-            "<control_changes>\n" + ("\n".join(job["control"]) or "(none recorded)") + "\n</control_changes>")
+    if current is None:
+        system, schema = SYSTEM, SCHEMA
+        user = (f"{what}: {job['name']}{ctx}\n\n{job['text'] or '(no wiki page)'}\n\n"
+                "<story newest_first=\"true\">\n" + (_lines(job["story"]) or "(no events recorded)") + "\n</story>\n"
+                "<control_changes>\n" + (_lines(job["control"]) or "(none recorded)") + "\n</control_changes>")
+    else:
+        system, schema, since = REVISE, REVISE_SCHEMA, current.get("upto", -1)
+        user = (f"{what}: {job['name']}{ctx}\n\n<current_history>\n{current['h']}\n</current_history>\n\n"
+                "<new_since newest_first=\"true\">\n" + (_lines(job["story"], since) or "(no new events)") + "\n"
+                + _lines(job["control"], since) + "\n</new_since>")
     return {"model": MODEL, "max_tokens": 16000,
-            "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
+            "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": user}],
-            "output_config": {"effort": EFFORT, "format": {"type": "json_schema", "schema": SCHEMA}}}
+            "output_config": {"effort": EFFORT, "format": {"type": "json_schema", "schema": schema}}}
 
 
 def estimate(js: list[dict], batch: bool) -> float:
-    tin = sum((len(j["text"]) + sum(map(len, j["story"])) + sum(map(len, j["control"]))) / 3.6 + 700 for j in js)
+    tin = sum((len(j["text"]) + sum(len(t) for _, t in j["story"]) + sum(len(t) for _, t in j["control"])) / 3.6 + 700 for j in js)
     think = {"low": 300, "medium": 900, "high": 1800, "xhigh": 3000, "max": 5000}.get(EFFORT, 1800)
     tout = len(js) * (think + 160)
     return (tin * PRICE["in"] + tout * PRICE["out"]) / 1e6 * (BATCH_DISCOUNT if batch else 1)
 
 
-def store(out: dict, job: dict, text: str) -> bool:
+def store(out: dict, job: dict, text: str, revise: bool = False) -> bool:
     try:
-        s = json.loads(text)["summary"].strip()
+        r = json.loads(text)
+        if revise:
+            x = out[job["id"]]
+            if r.get("changed") and r["history"].strip():
+                x["h"] = r["history"].strip()
+            x["upto"] = job["top"]
+            return True
+        o, h = r["overview"].strip(), r["history"].strip()
     except (ValueError, KeyError, TypeError):
         return False
-    if not s:
+    if not o:
         return False
-    out[job["id"]] = {"key": job["key"], "s": s}
+    out[job["id"]] = {"o": o, "h": h, "okey": job["okey"], "upto": job["top"]}
     return True
 
 
@@ -177,18 +217,22 @@ def main(argv=None):
     ap.add_argument("--collect", action="store_true")
     ap.add_argument("--wait", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--changed", action="store_true", help="only places whose inputs changed (the daily run); same as the default")
+    ap.add_argument("--revise", action="store_true", help="the monthly check of histories against events since they were written")
     a = ap.parse_args(argv)
 
     done = load(OUT, {})
     spent = load(COST, {"dollars": 0.0, "runs": []})
-    todo = [j for j in jobs() if done.get(j["id"], {}).get("key") != j["key"]]
+    allj = jobs()
+    if a.revise:  # written places with new events since their history was written
+        todo = [j for j in allj if done.get(j["id"], {}).get("h") and j["top"] > done[j["id"]].get("upto", -1)]
+    else:  # new places, pilot-style entries, and places whose wiki page changed
+        todo = [j for j in allj if "o" not in done.get(j["id"], {}) or done[j["id"]].get("okey") != j["okey"]]
     if a.limit and not a.batch:
         todo = pilot(todo, a.limit)
     elif a.limit:
         todo = todo[: a.limit]
     est = estimate(todo, a.batch)
-    print(f"{len(todo)} places to summarise | estimated ${est:.2f} | spent so far ${spent['dollars']:.2f} of ${BUDGET:.0f}")
+    print(f"{len(todo)} places to {'re-check' if a.revise else 'summarise'} | estimated ${est:.2f} | spent so far ${spent['dollars']:.2f} of ${BUDGET:.0f}")
     if a.dry_run:
         return 0
     if not todo and not a.collect and not (a.batch and PENDING.exists()):
@@ -212,7 +256,7 @@ def main(argv=None):
             time.sleep(90)
         if b.processing_status != "ended":
             print(f"Batch {pend['id']} still {b.processing_status}."); return 0
-        byid = {j["cid"]: j for j in pend["jobs"]}
+        byid = {j["cid"]: j for j in pend["jobs"]}; revise = pend.get("revise", False)
         ok = bad = 0; run_cost = 0.0
         for res in client.messages.batches.results(pend["id"]):
             job = byid.get(res.custom_id)
@@ -220,11 +264,11 @@ def main(argv=None):
                 msg = res.result.message
                 run_cost += cost_of(msg.usage, True)
                 text = next((c.text for c in msg.content if c.type == "text"), "")
-                if job and msg.stop_reason != "refusal" and store(done, job, text):
+                if job and msg.stop_reason != "refusal" and store(done, job, text, revise):
                     ok += 1; continue
             bad += 1
         spent["dollars"] = round(spent["dollars"] + run_cost, 4)
-        spent["runs"].append({"batch": pend["id"], "places": ok, "failed": bad, "dollars": round(run_cost, 4)})
+        spent["runs"].append({"batch": pend["id"], "places" + ("_revised" if revise else ""): ok, "failed": bad, "dollars": round(run_cost, 4)})
         save(OUT, done); save(COST, spent); PENDING.unlink()
         print(f"collected {ok} place summaries, {bad} failed | this batch ${run_cost:.2f} | total ${spent['dollars']:.2f}")
         return 0
@@ -235,9 +279,11 @@ def main(argv=None):
     if a.batch:
         from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
         from anthropic.types.messages.batch_create_params import Request
-        reqs = [Request(custom_id=f"p{i}", params=MessageCreateParamsNonStreaming(**request(j))) for i, j in enumerate(todo)]
+        reqs = [Request(custom_id=f"p{i}", params=MessageCreateParamsNonStreaming(**request(j, done[j["id"]] if a.revise else None)))
+                for i, j in enumerate(todo)]
         b = client.messages.batches.create(requests=reqs)
-        save(PENDING, {"id": b.id, "jobs": [{"cid": f"p{i}", "id": j["id"], "key": j["key"]} for i, j in enumerate(todo)]})
+        save(PENDING, {"id": b.id, "revise": a.revise,
+                       "jobs": [{"cid": f"p{i}", "id": j["id"], "okey": j["okey"], "top": j["top"]} for i, j in enumerate(todo)]})
         print(f"submitted batch {b.id} with {len(reqs)} places")
         return main(["--collect", "--wait"]) if a.wait else 0
 
@@ -246,15 +292,15 @@ def main(argv=None):
         if spent["dollars"] + run_cost > BUDGET:
             print("Budget reached; stopping."); break
         try:
-            with client.messages.stream(**request(j)) as s:
+            with client.messages.stream(**request(j, done[j["id"]] if a.revise else None)) as s:
                 msg = s.get_final_message()
         except anthropic.APIStatusError as exc:
             print(f"failed: {j['id']}: {exc.status_code}"); continue
         run_cost += cost_of(msg.usage, False)
         text = next((c.text for c in msg.content if c.type == "text"), "")
-        if msg.stop_reason != "refusal" and store(done, j, text):
+        if msg.stop_reason != "refusal" and store(done, j, text, a.revise):
             ok += 1
-            print(f"ok ${cost_of(msg.usage, False):.3f}  {j['id']}: {done[j['id']]['s']}\n"); sys.stdout.flush()
+            print(f"ok ${cost_of(msg.usage, False):.3f}  {j['id']}\n  {done[j['id']].get('o', '')}\n  {done[j['id']]['h']}\n"); sys.stdout.flush()
     spent["dollars"] = round(spent["dollars"] + run_cost, 4)
     spent["runs"].append({"direct": True, "places": ok, "dollars": round(run_cost, 4)})
     save(OUT, done); save(COST, spent)
