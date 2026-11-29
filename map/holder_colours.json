@@ -1,58 +1,58 @@
 {
  "Dawn": [
-  "s1",
+  "dawn",
   null
  ],
  "Highguard": [
-  "s5",
+  "highguard",
   null
  ],
  "Imperial Orcs": [
-  "s9",
+  "orcs",
   null
  ],
  "Navarr": [
-  "s6",
+  "navarr",
   null
  ],
  "The Brass Coast": [
-  "s7",
+  "brass",
   null
  ],
  "The League": [
-  "s4",
+  "league",
   null
  ],
  "The Marches": [
-  "s2",
+  "marches",
   null
  ],
  "Urizen": [
-  "s10",
+  "urizen",
   null
  ],
  "Varushka": [
-  "s8",
+  "varushka",
   null
  ],
  "Wintermark": [
-  "s3",
+  "wintermark",
   null
  ],
  "Jotun": [
-  "s8",
+  "jotun",
   "hatch"
  ],
  "Druj": [
-  "s11",
+  "druj",
   "hatch"
  ],
  "Grendel": [
-  "s6",
+  "grendel",
   "hatch"
  ],
  "Thule": [
-  "s7",
+  "thule",
   "hatch"
  ],
  "The Empire": [

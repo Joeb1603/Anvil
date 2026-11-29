@@ -463,8 +463,13 @@ def build(archive_links=True):
     # colours of their own for the holders that matter on the map, so only minor foreign powers are grey
     # Imperial nations are solid colours; everyone else (barbarians, foreign powers) is hatched. Imperial
     # Orcs and Urizen get colours of their own (s9, s10) rather than sharing one with a dot pattern.
-    special = {"Vallorn": ["vallorn", "hatch"], "Druj": ["s11", "hatch"], "Uncontrolled": ["free", None], "The Empire": ["emp", None],
-               "Imperial Orcs": ["s9", None], "Urizen": ["s10", None]}
+    # every Imperial nation and the four barbarian powers have a colour of their own (variables in template.html,
+    # chosen for each nation's character and kept well apart from its neighbours, including for colour-blind eyes)
+    special = {"Vallorn": ["vallorn", "hatch"], "Uncontrolled": ["free", None], "The Empire": ["emp", None],
+               "Dawn": ["dawn", None], "Highguard": ["highguard", None], "Imperial Orcs": ["orcs", None], "Navarr": ["navarr", None],
+               "The Brass Coast": ["brass", None], "The League": ["league", None], "The Marches": ["marches", None],
+               "Urizen": ["urizen", None], "Varushka": ["varushka", None], "Wintermark": ["wintermark", None],
+               "Jotun": ["jotun", "hatch"], "Thule": ["thule", "hatch"], "Grendel": ["grendel", "hatch"], "Druj": ["druj", "hatch"]}
     for hd in holders:
         if hd["id"] in special:
             lock[hd["id"]] = special[hd["id"]]

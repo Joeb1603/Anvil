@@ -86,6 +86,7 @@ const ACTIONS = {
   'change the label mode': async (p, ph) => { const m = pick(['auto', 'nations', 'territories', 'regions', 'none']); if (ph) { await p.tap('#ph-opts'); await p.waitForTimeout(100); } await p.click('#lab-' + m); if (ph) await p.tap('#ph-opts'); return m; },
   'open the key and pick a nation': async (p, ph) => { if (ph) { await p.tap('#ph-key'); await p.waitForTimeout(150); } const n = await p.locator('#nk button:visible').count(); if (!n) return null; await p.locator('#nk button:visible').nth(Math.floor(rnd() * n)).click(); return ''; },
   'Escape': async p => { await p.keyboard.press('Escape'); return ''; },
+  'toggle colour-blind patterns': async (p, ph) => { if (ph) { await p.tap('#ph-opts'); await p.waitForTimeout(100); } await p.click('#show-cb'); if (ph) await p.tap('#ph-opts'); return ''; },
   'turn the phone sideways': async (p, ph, o) => { if (!ph) return null; await p.setViewportSize({ width: o.viewport.height + 180, height: o.viewport.width }); await p.waitForTimeout(250); return 'sideways'; },
   'turn the phone upright': async (p, ph, o) => { if (!ph) return null; await p.setViewportSize(o.viewport); return ''; },
 };

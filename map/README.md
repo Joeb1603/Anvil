@@ -15,10 +15,17 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Map:** 62 territories and seas, 312 regions. Pan, zoom, click a territory or region. Click
   empty sea or background to clear the selection.
 - **Timeline:** 49 seasons. Step through them or press Play to watch control change.
-- **Colours:** each region shows who holds it that season. Imperial nations are solid colours (each
-  its own; Imperial land not yet given to a nation is solid gold). Barbarians and foreign powers are
-  hatched with diagonal lines (the Druj in brown, the vallorn in plum); minor foreign powers are grey
-  and hatched. Uncontrolled land (parchment) is solid.
+- **Colours:** each region shows who holds it that season. Imperial nations are solid colours, each its own
+  and chosen for its character: Dawn rose, Highguard white-stone gold, the League Venetian purple, the Brass Coast
+  brass orange, the Marches meadow green, Navarr forest green, Varushka crimson, Wintermark ice blue, Urizen
+  sky teal, the Imperial Orcs olive. They were tuned so that nations that border each other stay clearly apart,
+  for colour-blind eyes too (checked by simulating the three common kinds). Imperial land not yet given to a
+  nation is gold. Barbarians and foreign powers are hatched with diagonal lines (the Jotun rust, Thule violet,
+  Grendel sea green, the Druj brown, the vallorn plum); minor foreign powers are grey and hatched. Uncontrolled
+  land is plain stone grey.
+- **Colour-blind patterns** (in the map options): every Imperial nation also gets a texture of its own (lines,
+  dots, rings, crosses, chequers, zigzags…), on the map and in the keys, so no two can be confused whatever
+  colours you see. Barbarians keep their diagonal stripes. The choice is remembered in this browser.
 - **Keys:** the line key and, under it, a Nations key: a short scrollable list of every power's colour
   that season (click one to open it). The keys are slightly see-through and the map draws under them as usual. The
   Nations key folds away, and is folded on phones.
