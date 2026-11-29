@@ -35,6 +35,12 @@
   --n1: #66727f; --n2: #414c59; --gold: #e3b341; --barb: #ff4f73; --neu: #e7ecf2;
   --vallorn: #9a5b95; --hl: #ffffff; --bline: #05080b;
   --dawn: #d9627f; --highguard: #cebd7e; --orcs: #a29b59; --navarr: #4c813f; --brass: #e68428; --league: #9e5abe; --marches: #9bbb72; --urizen: #2aa1be; --varushka: #bd4d54; --wintermark: #6ab2cf; --jotun: #b15840; --thule: #6f5dcb; --grendel: #379b7d; --druj: #9f6f43; --free: #5a574e; --emp: #b79340; color-scheme: dark }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cbl: #e9eef4; --cbd: #05080b; --cbo: .5; } }
+:root[data-theme="dark"] { --cbl: #e9eef4; --cbd: #05080b; --cbo: .5; }
+/* colour-blind mode: nation colours tuned so that any two nations stay apart for colour-blind eyes too */
+:root[data-cb] { --dawn: #d8506e; --highguard: #fbc63c; --orcs: #b69975; --navarr: #567d1b; --brass: #e88512; --league: #8a44ad; --marches: #a6c289; --urizen: #1fc2dc; --varushka: #981c3a; --wintermark: #6992e0; }
+@media (prefers-color-scheme: dark) { :root[data-cb]:not([data-theme="light"]) { --dawn: #d5546f; --highguard: #d8a619; --orcs: #b59977; --navarr: #6b923a; --brass: #e58725; --league: #9e5cc1; --marches: #97b27c; --urizen: #11b1c9; --varushka: #ad394e; --wintermark: #6b92dc; } }
+:root[data-cb][data-theme="dark"] { --dawn: #d5546f; --highguard: #d8a619; --orcs: #b59977; --navarr: #6b923a; --brass: #e58725; --league: #9e5cc1; --marches: #97b27c; --urizen: #11b1c9; --varushka: #ad394e; --wintermark: #6b92dc; }
 
 html, body { height: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.4; }
@@ -371,7 +377,7 @@ details.hist summary { cursor: pointer; font-weight: 700; }
         </div>
       </div>
       <label class="check"><input type="checkbox" id="show-names" checked> Nation names</label>
-      <label class="check" title="A different texture for each Imperial nation, so they can be told apart without relying on colour"><input type="checkbox" id="show-cb"> Colour-blind patterns</label>
+      <label class="check" title="Colours chosen to stay distinct for colour-blind eyes, and a different texture for each Imperial nation"><input type="checkbox" id="show-cb"> Colour-blind mode</label>
       <label class="check"><input type="checkbox" id="show-fight" checked> Fighting</label>
       <label class="check"><input type="checkbox" id="show-marks" checked> Event counts</label>
       <div class="search">
@@ -503,12 +509,14 @@ function init(D) {
     "The Brass Coast": "M4.5 2.4a2.1 2.1 0 1 0 .01 0", "The League": "M4.5 1.5V7.5M1.5 4.5H7.5", "The Marches": "M0 0h4.5v4.5H0zM4.5 4.5H9V9H4.5z",
     "Urizen": "M1 7L4.5 2L8 7", "Varushka": "M0 6L2.25 3L4.5 6L6.75 3L9 6", "Wintermark": "M2 2L7 7M7 2L2 7" };
   const cbFill = { "The Marches": true };
-  const cbMarks = (d, fill) => fill ? `<path d="${d}" style="fill:var(--surface);opacity:.55"/><path d="${d}" style="fill:none;stroke:var(--bline);stroke-width:.7;opacity:.55"/>`
-    : `<path d="${d}" style="fill:none;stroke:var(--surface);stroke-width:2.4;stroke-linecap:round;opacity:.75"/><path d="${d}" style="fill:none;stroke:var(--bline);stroke-width:1;stroke-linecap:round;opacity:.7"/>`;
+  // light marks with a dark core, in colours of their own (--cbl, --cbd, --cbo: softer on the dark page)
+  const cbMarks = (d, fill) => fill ? `<g style="opacity:var(--cbo,1)"><path d="${d}" style="fill:var(--cbl,#fff);opacity:.55"/><path d="${d}" style="fill:none;stroke:var(--cbd,#1d232b);stroke-width:.7;opacity:.55"/></g>`
+    : `<g style="opacity:var(--cbo,1)"><path d="${d}" style="fill:none;stroke:var(--cbl,#fff);stroke-width:2.4;stroke-linecap:round;opacity:.75"/><path d="${d}" style="fill:none;stroke:var(--cbd,#1d232b);stroke-width:1;stroke-linecap:round;opacity:.7"/></g>`;
   Object.entries(CB).forEach(([id, d], i) => { const p = el("pattern", { id: "cb" + i, width: 9, height: 9, patternUnits: "userSpaceOnUse" }, defs); p.innerHTML = cbMarks(d, cbFill[id]); CB[id] = { d, pat: "cb" + i }; });
-  const cbSwatch = id => { const x = CB[id]; if (!x) return ""; const svgs = `<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9">${cbMarks(x.d, cbFill[id]).replace(/var\(--surface\)/g, "#fff").replace(/var\(--bline\)/g, "#111")}</svg>`;
+  const cbSwatch = id => { const x = CB[id]; if (!x) return ""; const svgs = `<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9">${cbMarks(x.d, cbFill[id]).replace(/var\(--cbl,#fff\)/g, "#fff").replace(/var\(--cbd,#1d232b\)/g, "#111").replace(/var\(--cbo,1\)/g, "1")}</svg>`;
     return `url("data:image/svg+xml,${encodeURIComponent(svgs)}")`; };
   let cbOn = false; try { cbOn = localStorage.getItem("atlas.cb") === "1"; } catch (e) {}
+  document.documentElement.toggleAttribute("data-cb", cbOn);  // swaps in the colour-blind palette (CSS)
   const vp = el("g", {}, svg), gLand = el("g", {}, vp), gOut = el("g", {}, vp), natLine = el("path", { class: "natline" }, vp), gFront = el("g", {}, vp), gFight = el("g", {}, vp), gFeat = el("g", {}, vp), gSel = el("g", {}, vp), gLab = el("g", {}, vp), gNat = el("g", {}, vp), gMark = el("g", {}, vp);
   const cells = [];
   for (const t of T) {
@@ -1711,7 +1719,7 @@ function init(D) {
   for (const m of LABS) $("lab-" + m).onclick = () => { st.lab = m; st.labOverride = null; for (const x of LABS) $("lab-" + x).setAttribute("aria-pressed", x === m); paint(); };
   $("show-names").onchange = e => { st.names = e.target.checked; paint(); };
   $("show-cb").checked = cbOn;
-  $("show-cb").onchange = e => { cbOn = e.target.checked; try { localStorage.setItem("atlas.cb", cbOn ? "1" : "0"); } catch (x) {} nkSeason = -1; render(); };
+  $("show-cb").onchange = e => { cbOn = e.target.checked; document.documentElement.toggleAttribute("data-cb", cbOn); try { localStorage.setItem("atlas.cb", cbOn ? "1" : "0"); } catch (x) {} nkSeason = -1; render(); };
   $("show-fight").onchange = e => { st.fight = e.target.checked; frontiers(); paint(); };
   for (const [id, tab] of [["tab-place", "place"], ["tab-holders", "holders"], ["tab-history", "history"]]) $(id).onclick = () => { if (phone() && st.sheet === "closed") st.sheet = "half"; if (tab !== st.tab) { st.iso = null; if (tab !== "place") st.sel = null; st.back = []; leaveList(); } st.tab = tab; render(); };
   const q = $("q"), res = $("results");

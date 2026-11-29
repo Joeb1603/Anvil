@@ -103,7 +103,9 @@ const ACTIONS = {
       let name, did = null;
       for (let tries = 0; tries < 6 && did === null; tries++) { name = pick(names); try { did = await ACTIONS[name](p, ph, opts); } catch (e) { did = `FAILED: ${e.message.split('\n')[0]}`; } }
       await p.waitForTimeout(450);
-      const probs = [...await p.evaluate(invariants, ph), ...errs.splice(0).map(e => 'page error: ' + e)];
+      // the selection may leave the screen when you zoom, drag or change a setting yourself; only picking something should show it
+      const moving = /zoom|drag|toggle|label mode|season|Escape/.test(name);
+      const probs = [...(await p.evaluate(invariants, ph)).filter(x => !(moving && /off the map view/.test(x))), ...errs.splice(0).map(e => 'page error: ' + e)];
       const file = `${OUT}/${dev}-${String(i).padStart(2, '0')}.png`; await p.screenshot({ path: file });
       report.push({ dev, step: i, action: name + (did ? ' (' + did + ')' : ''), problems: probs, file });
       console.log(`${dev} ${i}: ${name}${did ? ' (' + did + ')' : ''}${probs.length ? '\n    ! ' + probs.join('\n    ! ') : ''}`);

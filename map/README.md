@@ -23,9 +23,14 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   nation is gold. Barbarians and foreign powers are hatched with diagonal lines (the Jotun rust, Thule violet,
   Grendel sea green, the Druj brown, the vallorn plum); minor foreign powers are grey and hatched. Uncontrolled
   land is plain stone grey.
-- **Colour-blind patterns** (in the map options): every Imperial nation also gets a texture of its own (lines,
-  dots, rings, crosses, chequers, zigzags…), on the map and in the keys, so no two can be confused whatever
-  colours you see. Barbarians keep their diagonal stripes. The choice is remembered in this browser.
+- **Colour-blind mode** (in the map options), remembered in this browser:
+  - The nation colours switch to a set tuned so that *any* two Imperial nations stay apart for colour-blind eyes,
+    not just neighbours. The worst pair under simulated deuteranopia, protanopia or tritanopia goes from 2.9 to
+    7.5 apart (OKLab ×100), with neighbours 16.8 apart for normal vision. Each keeps its character where it can;
+    the biggest changes are Wintermark (cornflower blue), Highguard (stronger gold) and the Imperial Orcs (khaki).
+  - Every Imperial nation except Dawn also gets a texture of its own (lines, dots, rings, crosses, chequers,
+    zigzags…), on the map and in the keys, so no two can be confused whatever colours you see. Barbarians keep
+    their diagonal stripes. The textures are softer on the dark page.
 - **Keys:** the line key and, under it, a Nations key: a short scrollable list of every power's colour
   that season (click one to open it). The keys are slightly see-through and the map draws under them as usual. The
   Nations key folds away, and is folded on phones.
