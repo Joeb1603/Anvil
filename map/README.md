@@ -95,14 +95,16 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Place summaries:** a nation, territory or region opened in the Info panel starts with an **Overview** (what
   the place is, from its wiki page) and a **Key history** (who holds it and the few most important events so far),
   written by Claude (`map/place_summaries.json`, `mapbuilder/summarise_places.py`), marked as an AI summary, with
-  a link to the wiki page. Both stay the same whatever season is shown; in a card the key history is folded away.
+  a link to the wiki page. Both stay the same whatever season is shown; Key history is folded (tap to read it) in
+  the panel and in cards, and in the panel it stays open once you open it.
   A monthly check keeps the histories up to date.
 - **Place names in text are links:** in event summaries and control notes, territory, region and nation
   names open a card on the map, beside the panel (across the top of the map on phones, with the info sheet folded down until you close it), with who holds
   it, any fighting and that season's events there; the map moves to it, outlines it with a dashed
   line and fades everything else. The panel is untouched. Close the card (×, Esc or empty map) and the view goes back to where
   it was; "Open in Info" selects it instead. Following a place name inside the card opens that place in the card,
-  with "← Back to …" at the top to step back through the places you opened. The card always describes the season on the timeline:
+  with "← Back to …" at the top to step back through the places you opened. The map moves each place into the
+  middle of the part you can see beside the card (or below it on phones), sliding past its edges if needed. The card always describes the season on the timeline:
   step or play the timeline and it updates in place.
 - **Nations:** picking a nation in the Nations tab or the key moves the map to show all its land as
   large as fits.
