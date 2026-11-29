@@ -203,6 +203,10 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   padding: 0 4px; border-radius: 3px; white-space: nowrap; }
 details.hist { margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--sunk); }
 details.hist summary { cursor: pointer; font-weight: 700; }
+.psum { margin: 8px 0 2px; }
+.psum p { margin: 0; font-size: .95rem; line-height: 1.45; }
+.psum .src { font-size: .78rem; color: var(--muted); margin-top: 3px; }
+.peek .psum p { font-size: .88rem; }
 .callout { border: 1px solid var(--line); border-left: 3px solid var(--muted); background: var(--sunk); border-radius: 4px; padding: 8px 10px; margin-top: 10px; font-size: .92rem; }
 .callout b { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 2px; }
 @media (max-width: 520px) { .brk span { display: none; } }
@@ -1216,6 +1220,20 @@ function init(D) {
       .then(() => { st.keep = true; render(); st.keep = false; });
   }
   const moreOpen = new Set();  // "Read more" sections the reader has opened
+  // a short summary of each nation, territory and region (place_summaries.json, written by summarise_places.py)
+  let PLACE = {};
+  if (canFetch) fetch("place_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { PLACE = x || {}; st.keep = true; render(); st.keep = false; }).catch(() => {});
+  const WIKI = "https://www.profounddecisions.co.uk/empire-wiki/";
+  // the summary block for "n:<id>", "t:<territory>" or "r:<territory>/<region>"; nothing if there is none yet
+  function placeSummary(key, url) {
+    const x = PLACE[key]; if (!x || !x.s) return document.createDocumentFragment();
+    const d = h("div", { className: "psum" }); d.append(para("", x.s, { pl: {} }));
+    const src = h("div", { className: "src" }, "Summary written by AI from the wiki. ");
+    if (url) src.append(h("a", { href: url, target: "_blank", rel: "noopener", textContent: "Read the wiki page →" }));
+    d.append(src); return d;
+  }
+  const nationUrl = id => WIKI + hname(id).replace(/ /g, "_");
+  const placeUrl = (t, r) => (t.u || WIKI + t.name.replace(/ /g, "_")) + (r ? "#" + r.replace(/ /g, "_") : "");
   const sumOf = e => { need(e.s); return SUM[e.ti]; };  // the summary, asking for its season's texts if not here yet
   const lineFor = (e, ctx) => { const x = sumOf(e); if (!x || !x.o) return null; if (!ctx) return { t: x.o, p: false };
     const l = (x[ctx.k] || {})[ctx.id]; return l ? { t: l.t || x.o, p: !!l.p } : null; };
@@ -1270,6 +1288,7 @@ function init(D) {
     if (target.kind === "n") {
       const id = target.name, hold = nationHoldings(id);
       pk.append(h("div", { className: "holder" }, swatch(id), h("span", { textContent: `${(H[id] || {}).group || ""} · ${hold.regions} region${hold.regions === 1 ? "" : "s"} in ${hold.territories} territor${hold.territories === 1 ? "y" : "ies"} in ${S[st.s]}` })));
+      pk.append(placeSummary("n:" + id, nationUrl(id)));
       const ch = D.control.changes.filter(c => c.kind !== "status" && c.s <= st.s && (c.h === id || c.ph === id)).sort((a, c) => c.s - a.s).slice(0, 3);
       if (ch.length) { pk.append(h("div", { className: "sub", textContent: "Latest gains and losses" })); ch.forEach(c => pk.append(changeItem(c, true))); }
       const mine = evs.filter(e => SUM[e.ti] && (SUM[e.ti].n || {})[hname(id)] && !(SUM[e.ti].n[hname(id)].p)).slice(0, 3);
@@ -1281,6 +1300,7 @@ function init(D) {
       const hid = r ? holderAt(t.name, r, st.s) : majority(t.name, st.s);
       pk.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r ? heldBy(hid) : territoryHolder(t)} in ${S[st.s]}` })));
       if (t.nation) pk.append(h("div", { className: "sub", textContent: (t.imperial ? "Imperial territory, " : "Outside the Empire, ") + t.nation }));
+      pk.append(placeSummary(r ? `r:${t.name}/${r}` : "t:" + t.name, placeUrl(t, r)));
       const fl = r ? fightAt(t.name, r, st.s) : t.regions.some(x => fightAt(t.name, x.name, st.s));
       if (fl) pk.append(h("div", { className: "sub", textContent: "⚔ Fighting reported this season" }));
       const ctx = r ? { k: "r", id: t.name + "/" + r } : { k: "t", id: t.name };
@@ -1421,6 +1441,7 @@ function init(D) {
     if (!st.sel && st.iso) {
       b.append(h("div", { className: "crumb" }, h("button", { textContent: "Season overview", onclick: () => { st.iso = null; render(); } })),
         h("h2", { textContent: hname(st.iso) }), h("div", { className: "holder" }, swatch(st.iso), h("span", { textContent: (H[st.iso] || {}).group || "" })));
+      b.append(placeSummary("n:" + st.iso, nationUrl(st.iso)));
       nationDetail(b);
       const ch = D.control.changes.filter(c => c.kind !== "status" && (c.h === st.iso || c.ph === st.iso)).sort((a, c) => c.s - a.s);
       const id = st.iso, mine = e => Object.entries(e.pl).some(([t, rs]) => byName[t] && (rs.length ? rs.some(r => holderAt(t, r, e.s) === id) : majority(t, e.s) === id));
@@ -1439,6 +1460,7 @@ function init(D) {
     const hid = r ? holderAt(t.name, r, st.s) : majority(t.name, st.s);
     b.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r ? heldBy(hid) : territoryHolder(t)} in ${S[st.s]}` })));
     if (t.nation) b.append(h("div", { className: "crumb", textContent: (t.imperial ? "Imperial territory, " : "Outside the Empire, ") + t.nation }));
+    b.append(placeSummary(r ? `r:${t.name}/${r}` : "t:" + t.name, placeUrl(t, r)));
     const fr = r ? [[r, fightAt(t.name, r, st.s)]] : t.regions.map(x => [x.name, fightAt(t.name, x.name, st.s)]);
     const fl = fr.filter(x => x[1]);
     if (fl.length) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Fighting reported in " + S[st.s] }),

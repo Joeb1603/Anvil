@@ -199,6 +199,17 @@ def run(data, ctl, pages=None):
             if e["from"] not in idx:
                 fail("nation-history", f"{t}@{e['from']}", f"nation_history.json: {t} uses unknown season {e['from']}.")
 
+    # 8a. Place summaries (once they have been written): every territory and region should have one.
+    pp = MAP_DIR / "place_summaries.json"
+    if pp.exists():
+        places = json.loads(pp.read_text())
+        want = [f"t:{t['name']}" for t in data["territories"] if not t.get("sea")] + \
+               [f"r:{t['name']}/{r['name']}" for t in data["territories"] for r in t["regions"]]
+        gone = [k for k in want if k not in places]
+        if gone:
+            warn("place-summary-missing", "count", f"{len(gone)} of {len(want)} territories and regions have no place summary "
+                 f"yet (e.g. {', '.join(k[2:] for k in gone[:3])}); run the 'Summarise events' workflow with what=places.")
+
     # 8b. Written summaries: every event should have one, naming only the places the atlas gives it.
     sp = MAP_DIR / "summaries.json"
     summ = json.loads(sp.read_text()) if sp.exists() else {}

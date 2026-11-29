@@ -1,4 +1,5 @@
-# Writes the event summaries shown in the atlas's Info panel (mapbuilder/summarise.py), with Claude via
+# Writes the event summaries (mapbuilder/summarise.py) or the place summaries (mapbuilder/summarise_places.py)
+# shown in the atlas's Info panel, with Claude via
 # the ANTHROPIC_API_KEY repository secret. Run it by hand from the Actions tab:
 #   limit 20, mode direct  -> a pilot of 20 events, a few minutes
 #   limit 0,  mode batch   -> everything outstanding, as one batch at half price (up to a few hours)
@@ -9,6 +10,9 @@ name: Summarise events
 on:
   workflow_dispatch:
     inputs:
+      what:
+        description: "events or places"
+        default: "events"
       limit:
         description: "Most events to summarise (0 = all outstanding)"
         default: "20"
@@ -49,11 +53,14 @@ jobs:
           SUMMARY_EFFORT: ${{ inputs.effort }}
           LIMIT: ${{ inputs.limit }}
           MODE: ${{ inputs.mode }}
+          WHAT: ${{ inputs.what }}
         run: |
+          mod=mapbuilder.summarise
+          if [ "$WHAT" = "places" ]; then mod=mapbuilder.summarise_places; fi
           if [ "$MODE" = "batch" ]; then
-            python3 -m mapbuilder.summarise --limit "$LIMIT" --batch --wait
+            python3 -m $mod --limit "$LIMIT" --batch --wait
           else
-            python3 -m mapbuilder.summarise --limit "$LIMIT"
+            python3 -m $mod --limit "$LIMIT"
           fi
       - name: Rebuild the atlas
         run: python3 -m mapbuilder.build
@@ -67,7 +74,7 @@ jobs:
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          msg=$(python3 -c "import json; s=json.load(open('map/summaries.json')); c=json.load(open('map/summaries_cost.json')); print(f'Event summaries: {len(s)} written, {c[\"dollars\"]:.2f} USD spent in total')")
+          msg=$(python3 -c "import json; s=json.load(open('map/summaries.json')); c=json.load(open('map/summaries_cost.json')); print(f'Summaries ($WHAT): {len(s)} events summarised, {c[\"dollars\"]:.2f} USD spent in total')")
           git commit -q -m "$msg"
           for i in 1 2 3; do
             if git push origin HEAD:main; then
