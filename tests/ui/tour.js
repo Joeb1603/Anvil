@@ -25,6 +25,7 @@ fs.mkdirSync(OUT, { recursive: true });
       const clip = !phone && await p.locator(area).first().boundingBox().catch(() => null);
       await p.screenshot(clip && clip.width > 50 ? { path: file, clip } : { path: file });
       shots.push(file);
+      if (clip && clip.width > 50) { const whole = file.replace(/\.png$/, '_whole.png'); await p.screenshot({ path: whole }); shots.push(whole); }
     };
     const sheet = async () => { if (!phone) return; for (let i = 0; i < 2; i++) { if (await p.evaluate(() => document.getElementById('panel').dataset.sheet) === 'full') return; await p.tap('#htitle'); await p.waitForTimeout(350); } };
     const search = async (q) => { if (phone) await p.tap('#ph-search'); await p.locator('#q').fill(q); await p.waitForTimeout(500); await p.locator('#results > *').first().click(); await p.waitForTimeout(1000); await sheet(); };
@@ -81,6 +82,29 @@ fs.mkdirSync(OUT, { recursive: true });
     if (phone) { await p.tap('#ph-key').catch(() => {}); await p.waitForTimeout(400); }
     const k = p.locator('.nkey :text("Dawn"):visible, #nkey :text("Dawn"):visible, .legend :text("Dawn"):visible').first();
     if (await k.count()) { await k.click(); await p.waitForTimeout(1000); await shot('nation_from_key', null, (await p.locator('#peek:visible').count()) ? '#peek' : '#panel'); }
+    // journeys: chains of links the way people use the atlas, with the whole screen saved at every hop and the
+    // map's outlines checked against what the card and panel show (the bugs live in what's carried between hops)
+    const lit = async (where) => { const r = await p.evaluate(() => { const pk = document.getElementById('peek'), sl = document.querySelector('.selline'), pl = document.querySelector('.peekline');
+        if (!pk.hidden && pl.getAttribute('d') && sl.getAttribute('d') && sl.getAttribute('d') !== pl.getAttribute('d') && getComputedStyle(sl).display !== 'none') return (pk.querySelector('h3') || {}).textContent; return null; });
+      if (r) errors.push(`${name}: ${where}: the card shows ${r} but another place is still outlined`); };
+    const hop = async (what) => { await p.waitForTimeout(700); await lit(what); const file = `${OUT}/${name}_${String(++n).padStart(2, '0')}_journey_${what}.png`; await p.screenshot({ path: file }); shots.push(file); };
+    const tapLink = async (scope) => { const l = p.locator(`${scope} button.plink:visible`); const k = await l.count(); if (!k) return null;
+      const b = l.nth(Math.min(k - 1, 2)); const t = (await b.textContent()).trim(); await b.scrollIntoViewIfNeeded(); phone ? await b.tap() : await b.click(); return t; };
+    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
+    // 1: a nation picked on the map, then links from card to card, Back, close
+    if (phone) { await p.tap('#ph-opts'); await p.waitForTimeout(150); } await p.click('#lab-nations'); if (phone) await p.tap('#ph-opts'); await p.waitForTimeout(400);
+    const wm = await p.evaluate(() => { const L = [...document.querySelectorAll('text')].find(x => /^Wintermark$/i.test(x.textContent.trim())); const r = L.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height + 12]; });
+    phone ? await p.touchscreen.tap(...wm) : await p.mouse.click(...wm); await hop('1_wintermark_on_map');
+    await sheet(); const kh = p.locator('#pbody details.khist > summary'); if (await kh.count()) { await kh.scrollIntoViewIfNeeded(); await kh.click(); }
+    const a1 = await tapLink('#pbody details.khist'); await hop('2_card_' + a1);
+    const a2 = await tapLink('#peek'); await hop('3_card_' + a2);
+    const a3 = await tapLink('#peek'); await hop('4_card_' + a3);
+    if (await p.locator('#peek .pback').count()) { await p.locator('#peek .pback').click(); await hop('5_card_back'); }
+    if (await p.locator('#peek .x').count()) { await p.locator('#peek .x').click(); await hop('6_card_closed'); }
+    // 2: an event, a place in it, its card, then Open in Info
+    await search('Only forward'); await hop('7_event');
+    const a4 = await tapLink('#pbody'); await hop('8_card_' + a4);
+    if (await p.locator('#peek .open').count()) { await p.locator('#peek .open').click(); await sheet(); await hop('9_open_in_info'); }
     await ctx.close();
   }
   await b.close();

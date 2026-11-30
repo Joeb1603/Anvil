@@ -66,6 +66,12 @@ function invariants(phone) {  // runs in the page
     // while a card shows another place, the map frames the card's place, so the panel's selection may be out of view
     const pk = document.getElementById('peek'), card = pk && !pk.hidden ? (pk.querySelector('h3') || {}).textContent : '';
     if (r && r.width && (!card || card === name) && (r.right < svg.left || r.left > svg.right || r.bottom < svg.top || r.top > svg.bottom)) out.push(`selected "${name}" is off the map view`); }
+  // one place lit at a time: while a card shows a place, the panel's outline of another place mustn't stay on the map
+  { const pk = document.getElementById('peek'), sl = document.querySelector('.selline'), pl = document.querySelector('.peekline');
+    if (pk && !pk.hidden && pl && pl.getAttribute('d') && sl && sl.getAttribute('d') && sl.getAttribute('d') !== pl.getAttribute('d')) {
+      const cs = getComputedStyle(sl), r = sl.getBoundingClientRect();
+      if (cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05 && r.width > 0)
+        out.push(`two places lit: the card shows "${(pk.querySelector('h3') || {}).textContent}" but "${st.sel ? (st.sel.town || st.sel.r || st.sel.t) : st.iso}" is still outlined`); } }
   // a place reached from another place or nation offers a way back to it
   if (st.sel && st.tab === 'place' && st.back.length && !(phone && st.sheet === 'closed') && !document.querySelector('#pbody button.back'))
     out.push(`no Back button on "${st.sel.town || st.sel.r || st.sel.t}", reached from another place`);
@@ -150,12 +156,17 @@ const ACTIONS = {
     const names = Object.keys(ACTIONS);
     for (let i = 1; i <= STEPS; i++) {
       let name, did = null;
-      for (let tries = 0; tries < 6 && did === null; tries++) { name = pick(names); try { did = await ACTIONS[name](p, ph, opts); } catch (e) { did = `FAILED: ${e.message.split('\n')[0]}`; } }
+      // half the time, carry on from what just opened (a link in the card or panel), so long chains of links happen
+      const chain = ['follow a link in the card', 'follow a link in the panel', 'card: Back', 'open a town from Towns and places'];
+      for (let tries = 0; tries < 6 && did === null; tries++) { name = rnd() < 0.5 ? pick(chain) : pick(names); try { did = await ACTIONS[name](p, ph, opts); } catch (e) { did = `FAILED: ${e.message.split('\n')[0]}`; } }
       await p.waitForTimeout(450);
       // the selection may leave the screen when you zoom, drag or change a setting yourself; only picking something should show it
       const moving = /zoom|drag|toggle c|label mode|season|Escape/.test(name);
       const probs = [...(await p.evaluate(invariants, ph)).filter(x => !(moving && /off the map view/.test(x))), ...errs.splice(0).map(e => 'page error: ' + e)];
       if (townMiss) { probs.push(townMiss); townMiss = null; }
+      // a card that has just opened on another place starts at its top, its title in view
+      if (/link in the (card|panel)|card: Back/.test(name) && did) { const top = await p.evaluate(() => { const pk = document.getElementById('peek'); return pk.hidden ? 0 : pk.scrollTop; });
+        if (top > 4) probs.push(`a card opened scrolled ${Math.round(top)}px down, its title out of view`); }
       if (anchor) { const a = anchor; anchor = null;
         const y = await p.evaluate(({ sel, text, nth }) => { const e = [...document.querySelectorAll(sel.replace(/:visible/g, ''))].filter(x => x.offsetParent && x.textContent.trim() === text)[Math.max(0, nth)];
           return e ? e.getBoundingClientRect().y : null; }, a);

@@ -168,6 +168,7 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
 .evprow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-weight: 600; }
 .evplace p { margin: 4px 0 0; }
 .plink:hover { color: var(--accent); text-decoration-style: solid; }
+.mapwrap.peek-other .selline, .mapwrap.peek-other .selhalo { display: none; }  /* a card on another place: only it is outlined */
 .peekline { fill: none; stroke: var(--hl); stroke-width: 3px; stroke-dasharray: 7 4; vector-effect: non-scaling-stroke; pointer-events: none; }
 .zoom button { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; font-size: 1.1rem; line-height: 1; }
 .note { padding: 4px 10px; font-size: .8rem; color: var(--muted); background: var(--surface); border-top: 1px solid var(--line); }
@@ -1476,6 +1477,7 @@ function init(D) {
     if (!refresh && phone() && st.sheet !== "closed") { st.sheet = "closed"; $("panel").dataset.sheet = "closed"; }  // room for the map
     const hadFocus = pk.contains(document.activeElement);
     if (!refresh && !hadFocus) peekState.from = document.activeElement;  // focus goes back here when the card closes
+    const pkTop = pk.scrollTop;
     pk.innerHTML = ""; pk.hidden = false; $("mapwrap").classList.add("peeking"); relayout();
     const prev = peekState.trail[peekState.trail.length - 1];
     if (prev) pk.append(h("button", { className: "pback", textContent: "← Back to " + (prev.kind === "p" ? prev.town : prev.kind === "r" ? prev.r : prev.name),
@@ -1531,13 +1533,16 @@ function init(D) {
     pk.append(h("button", { className: "open", textContent: "Open in Info", onclick: () => {
       const tg = peekState.target; endPeek(false);
       if (tg.kind === "n") pickNation(tg.name, "map"); else { select(tg.t, tg.kind === "r" || tg.kind === "p" ? tg.r : "", false, false, tg.kind === "p" ? tg.town : ""); } } }));
+    pk.scrollTop = refresh ? pkTop : 0;  // a new place starts at its top; a redraw (a season change) stays put
+    // one place lit at a time: the card's place, not also the panel's selection of somewhere else
+    $("mapwrap").classList.toggle("peek-other", !!peekLine.getAttribute("d") && peekLine.getAttribute("d") !== selLine.getAttribute("d"));
     if (!refresh || hadFocus) try { ph.focus({ preventScroll: true }); } catch (e) {}
   }
   function endPeek(restore) {
     if (!peekState) return;
     const ps = peekState; peekState = null;
     const inCard = $("peek").contains(document.activeElement);
-    $("peek").hidden = true; $("mapwrap").classList.remove("peeking"); relayout(); peekLine.setAttribute("d", ""); paint();
+    $("peek").hidden = true; $("mapwrap").classList.remove("peeking", "peek-other"); relayout(); peekLine.setAttribute("d", ""); paint();
     if (inCard) { const back = ps.from && ps.from.isConnected && ps.from !== document.body ? ps.from : svg; try { back.focus({ preventScroll: true }); } catch (e) {} }
     if (phone() && restore) { st.sheet = ps.sheet; $("panel").dataset.sheet = ps.sheet; }
     if (restore) moveTo(ps.cam.k, ps.cam.x, ps.cam.y);

@@ -56,4 +56,7 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
 - Before calling a change done, run `node tests/ui/tour.js <dir>` and read every screenshot in full (not only the
   new part, and never only as thumbnails), then `node tests/ui/explore.js <dir> 30 <seed>` with several seeds and
   `node tests/ui/card_links.js`. Check each run actually wrote its report.
+- Read each screenshot as the person would (see tests/ui/README.md): say what they're looking at and expect, check
+  the map, card, panel and title agree, then the layout. Look at whole screens, and at chains of links, not single
+  hops.
 - When the user finds a problem, fix it, then work out why testing missed it and improve the tests to match.

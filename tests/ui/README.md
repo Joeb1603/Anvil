@@ -41,6 +41,24 @@ misses. Serve the map first, then run a check:
   flags catch the mechanical problems, your eye catches the rest. Check it wrote `<outdir>/report.json`; a run
   that died early must not pass for a clean one. Run several seeds after any change.
 
+How to read a screenshot. For each one, first say in a sentence what the person is looking at and what they
+expect to see lit up, named and selected. Then check that the map's outlines, the card, the panel, the tab and the
+title all agree with that, and only then look at the layout. Judge the whole screen (the tour saves every desktop
+shot uncropped as `*_whole.png` beside the readable crop), never a crop or a thumbnail alone, and note what's odd,
+not only what's broken.
+
+Why problems got past testing, and what changed:
+- The map was out of shot: desktop tour shots were cropped to the panel, so a wrong outline on the map couldn't
+  be seen. Now every shot is also saved whole.
+- Screens were checked for layout, not meaning: nothing compared what the map lit up with what the card showed.
+  explore.js now fails on "two places lit" (a card on one place while the panel's selection of another is still
+  outlined), and on a card that opens scrolled down, its title out of view.
+- Journeys were short: one or two hops from a fresh page, while people chain links from card to card. The tour
+  now runs journeys (a nation on the map, then card after card, Back, close; an event, a place in it, its card,
+  Open in Info) with the whole screen saved at every hop. In explore.js, half the steps carry on from what just
+  opened. Run against the page before the fix, these found the outline problem 9 times and the scrolled card 9
+  times in two sessions.
+
 How to test a change (what these were built from): drive the page the way a person does (real clicks and taps,
 not the `__atlas` helpers); test the moments around the change, not just the change (a card or event open, a
 phone turned sideways, a panel open); look at every screen after every action, not only the ones you expect to
