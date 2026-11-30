@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: "events, places, seasons or towns"
+        description: "events, places, seasons, towns (find them) or town-summaries"
         default: "events"
       limit:
         description: "Most events to summarise (0 = all outstanding)"
@@ -59,6 +59,7 @@ jobs:
           if [ "$WHAT" = "places" ]; then mod=mapbuilder.summarise_places; fi
           if [ "$WHAT" = "seasons" ]; then mod=mapbuilder.summarise_seasons; fi
           if [ "$WHAT" = "towns" ]; then mod=mapbuilder.extract_places; fi
+          if [ "$WHAT" = "town-summaries" ]; then mod=mapbuilder.summarise_towns; fi
           if [ "$MODE" = "batch" ]; then
             python3 -m $mod --limit "$LIMIT" --batch --wait
           else
