@@ -1,0 +1,4092 @@
+{
+"Astolat": {
+"key": "61e2d7604705e8a9",
+"places": [
+{
+"k": "landmark",
+"n": "Castle of Thorns",
+"note": "Seat of old Dawnish monarchs; academy for civil servants, rose-engulfed",
+"r": "Withy"
+},
+{
+"k": "landmark",
+"n": "River of Sighs",
+"note": "Wide fast river, site of First Empress' legendary leap",
+"r": "Withy"
+},
+{
+"k": "town",
+"n": "Oldheart",
+"note": "Ancient lakeside town famed for juniper brandies and willow weaving",
+"r": "Withy"
+},
+{
+"k": "town",
+"n": "Laroc",
+"note": "Town famous for its grand tournament ground",
+"r": "The Chase"
+},
+{
+"k": "landmark",
+"n": "Rosered Woods",
+"note": "Mysterious forest southeast of Laroc; sleepers dream of true love",
+"r": "The Chase"
+},
+{
+"k": "landmark",
+"n": "Kethry's Glade",
+"note": "Glade dedicated to paragon Kethry; place of vigil for Pride",
+"r": "The Chase"
+},
+{
+"k": "village",
+"n": "Caer Faucon",
+"note": "Prosperous village, seat of House de Gauvain, near southern border",
+"r": "Coombe"
+},
+{
+"k": "village",
+"n": "Brightway",
+"note": "Peaceful settlement in glades on edge of Miaren",
+"r": "Grovesyard"
+},
+{
+"k": "landmark",
+"n": "Aurelie's Rest",
+"note": "Dawnish centre of healing in Brightway",
+"r": "Grovesyard"
+},
+{
+"k": "landmark",
+"n": "Aurelie's Garden",
+"note": "Series of beautiful herb gardens near Brightway",
+"r": "Grovesyard"
+},
+{
+"k": "landmark",
+"n": "Flame of the Phoenix",
+"note": "Mithril basin with eternal flame near Brightway, forms mana crystals",
+"r": "Grovesyard"
+},
+{
+"k": "town",
+"n": "Weaving",
+"note": "Waymeet town of inns, centre of ritual magic learning",
+"r": "Winterbourne"
+},
+{
+"k": "landmark",
+"n": "Boar's Hollow",
+"note": "Hollow with great Terunael-inscribed boar statue; fertility pilgrimage site",
+"r": "Winterbourne"
+}
+]
+},
+"Ayereed": {
+"key": "62df6c2ab0b2e1c7",
+"places": [
+{
+"k": "landmark",
+"n": "Amphitheatre of Salt and Sand",
+"note": "Arena on the river, once a great market, now gladiatorial games.",
+"r": "Cornaghan"
+},
+{
+"k": "town",
+"n": "Coulport",
+"note": "Fishing town, home of the Sand Pipers sept remnants.",
+"r": "Dorghcoul"
+},
+{
+"k": "city",
+"n": "Gainmeachdubh",
+"note": "Largest coastal settlement on the Broken Shore, with shipyard.",
+"r": "Gainmeachdubh"
+},
+{
+"k": "landmark",
+"n": "Beynagahoyne",
+"note": "Fortification garrisoned by Salt Lord Aszura's household troops.",
+"r": "Gainmeachdubh"
+},
+{
+"k": "village",
+"n": "Ayelintane",
+"note": "Small village atop a dormant volcano; home of Bone Nautilus sept.",
+"r": "Lainteen Strait"
+},
+{
+"k": "landmark",
+"n": "Ironhold",
+"note": "Dozen squat towers in the mountains; home of the Iron Gulls.",
+"r": "Montbeghal"
+},
+{
+"k": "landmark",
+"n": "Whispers",
+"note": "Deep quarry producing black-veined white granite.",
+"r": "Skillahg Hills"
+},
+{
+"k": "landmark",
+"n": "Stormlord's Rise",
+"note": "Garrisoned site in the south-eastern hills.",
+"r": "Skillahg Hills"
+},
+{
+"k": "landmark",
+"n": "Stormlord's Path",
+"note": "Mountain pass leading to Claudeehl.",
+"r": "Skillahg Hills"
+}
+]
+},
+"Bastion": {
+"key": "928c9c427b7e3425",
+"places": [
+{
+"k": "city",
+"n": "Bastion",
+"note": "The White City, sacred marble city and pilgrimage site",
+"r": "Bastion Rounds"
+},
+{
+"k": "landmark",
+"n": "Ravensfell",
+"note": "Chapterhouse on rocky outcrop north of city over river Couros",
+"r": "Bastion Rounds"
+},
+{
+"k": "landmark",
+"n": "Couros",
+"note": "River north of Bastion city; crossing defended from Druj",
+"r": "Bastion Rounds"
+},
+{
+"k": "landmark",
+"n": "Elmwood Forest",
+"note": "Wildest part of Bastion, home to martial chapters",
+"r": "The Elms"
+},
+{
+"k": "landmark",
+"n": "Haros",
+"note": "River across which Druj were driven back",
+"r": "The Elms"
+},
+{
+"k": "landmark",
+"n": "Burden of Inga Tarn",
+"note": "Great rune-carved rock, basilica of the Exemplars, pilgrimage site",
+"r": "Stoneside"
+},
+{
+"k": "town",
+"n": "Sybela",
+"note": "Rich trading town and crossroads with many inns",
+"r": "Sybella Cross"
+},
+{
+"k": "landmark",
+"n": "White Tower",
+"note": "Ruined fortification destroyed by Druj in 369YE, partly restored",
+"r": "Sybella Cross"
+},
+{
+"k": "landmark",
+"n": "Sybella Cross Physician's Hall",
+"note": "Medical academy that purchases herbs, focusing on herbal medicine",
+"r": "Sybella Cross"
+}
+]
+},
+"Bregasland": {
+"key": "b67f49a1e8ae29f8",
+"places": [
+{
+"k": "landmark",
+"n": "Graven Rock",
+"note": "Huge flat grey-stone plateau with old mine workings and sinecure",
+"r": "Gravenmarch"
+},
+{
+"k": "town",
+"n": "Graven",
+"note": "Largest settlement in Bregasland, known for stone and garrison",
+"r": "Gravenmarch"
+},
+{
+"k": "village",
+"n": "Eel's Landing",
+"note": "Fishing village market town with reputation for smugglers",
+"r": "North Fens"
+},
+{
+"k": "landmark",
+"n": "Fisher's Rock",
+"note": "Black stone mound with haunted ruined tower near Greywater",
+"r": "North Fens"
+},
+{
+"k": "town",
+"n": "Greywater",
+"note": "Largest North Fens settlement, eel-fishing and pure water market",
+"r": "North Fens"
+},
+{
+"k": "landmark",
+"n": "Bill Sabbey",
+"note": "Ruined monastery of brewers and apothecaries, fell to Jotun",
+"r": "Ottermire"
+},
+{
+"k": "landmark",
+"n": "Sabbey's Mound",
+"note": "Jotun burial mound over fallen, crowned by standing stone",
+"r": "Ottermire"
+},
+{
+"k": "landmark",
+"n": "Rushring",
+"note": "Partially submerged stone circle in a dead mere",
+"r": "Grey Fens"
+},
+{
+"k": "landmark",
+"n": "Ullsmere Rock",
+"note": "Dolmen whose stone Jotun dragged off, raising Grey Walkers",
+"r": "Grey Fens"
+},
+{
+"k": "landmark",
+"n": "Westmere",
+"note": "Deep waters along whose shores Ottermire stretches",
+"r": "Ottermire"
+},
+{
+"k": "town",
+"n": "Ottery",
+"note": "Most populous Ottermire settlement, small fishing port",
+"r": "Ottermire"
+},
+{
+"k": "landmark",
+"n": "Odd's Way",
+"note": "Causeway road from Ottery to Odd's End",
+"r": "Ottermire"
+},
+{
+"k": "landmark",
+"n": "Sallow Walk",
+"note": "Causeway road linking Ottery to Sallow in the south",
+"r": "Ottermire"
+},
+{
+"k": "town",
+"n": "Sallow",
+"note": "Only settlement of note in the Rushes, insular rush-cutters",
+"r": "The Rushes"
+}
+]
+},
+"Brocéliande": {
+"key": "eb601ef530c0be39",
+"places": [
+{
+"k": "landmark",
+"n": "The Broch",
+"note": "Largest, heavily fortified collection of Navarr steadings inside the vallorn miasma.",
+"r": "Black Boughs"
+},
+{
+"k": "village",
+"n": "Eleri’s Stead",
+"note": "Former peaceable steading studying herbs; swept away by orcs.",
+"r": "Elerael"
+},
+{
+"k": "village",
+"n": "Greenstead",
+"note": "Stone-walled steading built with support from Rucastle.",
+"r": "Boar's Dell"
+},
+{
+"k": "landmark",
+"n": "Terunael",
+"note": "Ruins of the ancient Terunael capital around the vallorn heart.",
+"r": "Terunael"
+}
+]
+},
+"Casinea": {
+"key": "3ab82b63977c245c",
+"places": [
+{
+"k": "town",
+"n": "Anvil",
+"note": "Site of the Senate and Sentinel Gate; de facto Imperial capital",
+"r": "Mareholm"
+},
+{
+"k": "landmark",
+"n": "Silent Sentinel",
+"note": "Ugly but strong castle in north-eastern Mareholm; pilgrimage site",
+"r": "Mareholm"
+},
+{
+"k": "landmark",
+"n": "Vigilant Shield",
+"note": "Dawnish-style manor house, headquarters of the Throne Guard",
+"r": "Mareholm"
+},
+{
+"k": "town",
+"n": "Syrene",
+"note": "Quiet small town built around the magical Pool of Syrene",
+"r": "Syrwatch"
+},
+{
+"k": "landmark",
+"n": "Pool of Syrene",
+"note": "Magical pool granting longevity, guarded by Wintergard chapter",
+"r": "Syrwatch"
+},
+{
+"k": "landmark",
+"n": "Syrene's Wisdom",
+"note": "Great quarry and Bourse resource producing ilium",
+"r": "Syrwatch"
+},
+{
+"k": "landmark",
+"n": "Mount Uphaz",
+"note": "Mountain overshadowing Syrene in the hills west of Anvil",
+"r": "Syrwatch"
+},
+{
+"k": "village",
+"n": "Casca's Fall",
+"note": "Settlement built around a shrine to Loyalty honouring Casca",
+"r": "Casfall"
+}
+]
+},
+"Feroz": {
+"key": "eac3e41cd65edc75",
+"places": [
+{
+"k": "town",
+"n": "Oran",
+"note": "Largest trading port in Feroz, former seat of Governor Rahab",
+"r": "Oranseri"
+},
+{
+"k": "landmark",
+"n": "Temple of Balo and the Black Bull",
+"note": "Asavean temple in Oran, now standing without tenants",
+"r": "Oranseri"
+},
+{
+"k": "landmark",
+"n": "Celesti Lighthouse",
+"note": "Huge lighthouse near Oran, rebuilt with unquenchable watchstone lamp",
+"r": "Oranseri"
+},
+{
+"k": "landmark",
+"n": "Scorrero Crossing",
+"note": "Crossing west of Oran over the river Scorrero",
+"r": "Oranseri"
+},
+{
+"k": "landmark",
+"n": "Scorrero",
+"note": "Wide deep river between Feroz and Madruga; bridges washed away",
+"r": "Oranseri"
+},
+{
+"k": "town",
+"n": "Joharra",
+"note": "Port south of Oran famed for cloth and dye-work",
+"r": "Oranseri"
+},
+{
+"k": "landmark",
+"n": "Mora's Rock",
+"note": "Fortification above Mora held by Grendel protectorate garrison",
+"r": "Morajasse"
+},
+{
+"k": "town",
+"n": "Mora",
+"note": "Largest town of Morajasse, former spice market",
+"r": "Morajasse"
+},
+{
+"k": "landmark",
+"n": "Spice Gardens of Feroz",
+"note": "Walled enclosures in western Morajasse growing the Empire's finest spices",
+"r": "Morajasse"
+},
+{
+"k": "town",
+"n": "Shantarim",
+"note": "Ruined corsair stronghold town in the southern islands",
+"r": "Cazar Straits"
+},
+{
+"k": "landmark",
+"n": "Isle of the Osseini",
+"note": "Foggy haunted island, former justicar sanctuary, now abandoned",
+"r": "Cazar Straits"
+},
+{
+"k": "town",
+"n": "Cazar",
+"note": "High-cliffed port town, largest settlement of the Straits",
+"r": "Cazar Straits"
+},
+{
+"k": "town",
+"n": "Afar",
+"note": "Quiet hakima town near a potent Night regio",
+"r": "Afarjasse"
+},
+{
+"k": "town",
+"n": "Bramar",
+"note": "Trading port amid cornfields and vineyards, wine trade hub",
+"r": "Fontargenta"
+}
+]
+},
+"Forest of Ulnak": {
+"key": "f707c053176066c8",
+"places": [
+{
+"k": "city",
+"n": "Shadowmere",
+"note": "Largest settlement, sprawling across the marshlake on pilings and stilts",
+"r": "Shifting Basin"
+},
+{
+"k": "landmark",
+"n": "Sacred Grove",
+"note": "Weirwood grove used for Druj ceremonies, tended by slaves",
+"r": "Deathsgate"
+},
+{
+"k": "landmark",
+"n": "The Great Pit",
+"note": "Deep white granite mine at foot of north-eastern mountain",
+"r": "The Bonewall"
+},
+{
+"k": "landmark",
+"n": "Cassad Ûln",
+"note": "Imposing Druj fortress controlling the only pass north",
+"r": "Deathsgate"
+},
+{
+"k": "landmark",
+"n": "Ring of Trials",
+"note": "Cleared space with planted bones where Arkad test recruits",
+"r": "Ghul'thak Forest"
+},
+{
+"k": "landmark",
+"n": "The Broken Crater",
+"note": "Deep lake from fallen star, claimed by Night magic ghulai",
+"r": "Shifting Basin"
+},
+{
+"k": "landmark",
+"n": "The Chained Trees",
+"note": "Five immense trees bound by unmoving magical chains",
+"r": "Ghul'thak Forest"
+},
+{
+"k": "landmark",
+"n": "Thistle of Barbs",
+"note": "Mass of thorny interwoven branches along the Nameless River",
+"r": "Ghul'thak Forest"
+}
+]
+},
+"Hahnmark": {
+"key": "666d338df22212c2",
+"places": [
+{
+"k": "village",
+"n": "Turelva",
+"note": "Famous fishing hamlet across Kronevann from Kronehal",
+"r": "Bruckland"
+},
+{
+"k": "city",
+"n": "Kalpaheim",
+"note": "Largest settlement in Wintermark, former national capital guarding pass",
+"r": "Kalpamark"
+},
+{
+"k": "landmark",
+"n": "Face of King Ulmo",
+"note": "Immense mountain carving of Wintermark's first monarch",
+"r": "Kalpamark"
+},
+{
+"k": "landmark",
+"n": "Gulnar’s Deeps",
+"note": "Old copper mines opening into vast unmapped cave network",
+"r": "Kalpamark"
+},
+{
+"k": "landmark",
+"n": "Garden of Falling Snow",
+"note": "Built in high peaks around bubbling hot springs",
+"r": "Kalpamark"
+},
+{
+"k": "landmark",
+"n": "Kronevann",
+"note": "Icy lake with large settlements along its shore",
+"r": "Kronemark"
+},
+{
+"k": "town",
+"n": "Kronehal",
+"note": "Best known Kronevann settlement, home of Sigrid Alvsdottir",
+"r": "Kronemark"
+},
+{
+"k": "landmark",
+"n": "Tower of the Eagle",
+"note": "Former hilltop beacon tower; now deadly blasted Day regio",
+"r": "Kronemark"
+},
+{
+"k": "landmark",
+"n": "Runegrott",
+"note": "Ancient rune-carved ice labyrinth housing Wintermark runeforge",
+"r": "Northspires"
+},
+{
+"k": "landmark",
+"n": "Stormspire",
+"note": "Remote fortress and watchtower watching northern traffic",
+"r": "Northspires"
+},
+{
+"k": "landmark",
+"n": "Guildhouse of the Artisans",
+"note": "Hub of Guild of Artisans overlooking Runegrott caves",
+"r": "Northspires"
+},
+{
+"k": "village",
+"n": "Moot",
+"note": "Small trading settlement where Winterfolk-Marcher peace treaty was signed",
+"r": "Southridge"
+},
+{
+"k": "landmark",
+"n": "Valashal",
+"note": "Steinr hall dedicated to training the nation's greatest warriors",
+"r": "Valasmark"
+},
+{
+"k": "town",
+"n": "Woodhall",
+"note": "Former logging town swallowed by sinkhole in 381YE",
+"r": "Wood Heath"
+},
+{
+"k": "town",
+"n": "Arnburh",
+"note": "Settlement swallowed by the 381YE sinkhole",
+"r": "Wood Heath"
+},
+{
+"k": "town",
+"n": "New Dunhall",
+"note": "New trading town housing those displaced by collapse",
+"r": "Wood Heath"
+},
+{
+"k": "landmark",
+"n": "Fallsheart Cave",
+"note": "Cavern exposed by sinkhole, rich source of crystal mana",
+"r": "Wood Heath"
+},
+{
+"k": "landmark",
+"n": "Lorenzo's Deep Pockets",
+"note": "Massive sinkhole with lake, commonly called The Dunsfall",
+"r": "Wood Heath"
+}
+]
+},
+"Hercynia": {
+"key": "dff8e286d559d37d",
+"places": [
+{
+"k": "village",
+"n": "Treji",
+"note": "Stone-built Navarr steading with forges; liberated by Imperial orcs 377YE",
+"r": "The Glen of Shadows"
+},
+{
+"k": "landmark",
+"n": "Shadowglyn Distillery",
+"note": "Famous distillery destroyed in battle; production recently restarted",
+"r": "The Glen of Shadows"
+},
+{
+"k": "landmark",
+"n": "The Heartwood of the Great Vale",
+"note": "Bourse resource producing weirwood in northern Summersend",
+"r": "Summersend"
+},
+{
+"k": "landmark",
+"n": "The Blade of Thorn",
+"note": "Knot of paths and menhirs memorialising the Empire's fallen",
+"r": "Old Ranging"
+},
+{
+"k": "landmark",
+"n": "The Gate of Summer",
+"note": "Moss-covered stone gateway carved with game and summer symbols",
+"r": "Summersend"
+},
+{
+"k": "landmark",
+"n": "House of Barbs",
+"note": "Commissioned by senator Rhain Winters Vigil",
+"r": "Northpines"
+},
+{
+"k": "landmark",
+"n": "Hacynian",
+"note": "Ruined ancient Terunael city within the vallorn",
+"r": "Deer's Folly"
+},
+{
+"k": "village",
+"n": "Bont Goch",
+"note": "Small but ancient steading, oldest in the region",
+"r": "Deer's Folly"
+},
+{
+"k": "landmark",
+"n": "Mourning Hollow",
+"note": "Formerly haunted old battlefield on south-eastern borders",
+"r": "Summersend"
+},
+{
+"k": "landmark",
+"n": "Great Library of Hacynian",
+"note": "Library located at Mourning Hollow",
+"r": "Summersend"
+},
+{
+"k": "village",
+"n": "High Pines Steading",
+"note": "Great Forest Orc community near the weirwood forest",
+"r": "Summersend"
+}
+]
+},
+"Holberg": {
+"key": "45b1a8ddf40c37b7",
+"places": [
+{
+"k": "city",
+"n": "Holberg",
+"note": "Great fortified city, never fallen; fourth city of the League",
+"r": "Holfried"
+},
+{
+"k": "landmark",
+"n": "Walls of Holberg",
+"note": "Peerless fortification walls of Holberg, a wonder of the world",
+"r": "Holfried"
+},
+{
+"k": "landmark",
+"n": "The Great Pits of Ennerlund",
+"note": "Mithril mine and Bourse resource, kept operational by pumps",
+"r": "Ennerlund"
+},
+{
+"k": "landmark",
+"n": "Uitgang",
+"note": "New mine opened after the Druj left",
+"r": "Ennerlund"
+},
+{
+"k": "landmark",
+"n": "Ennerlund Wastes",
+"note": "Treeless area surrounding the mithril mine works",
+"r": "Ennerlund"
+},
+{
+"k": "landmark",
+"n": "The Flaxen Pillars",
+"note": "Stand of weirwood trees; national Bourse resource",
+"r": "Misericorde"
+},
+{
+"k": "landmark",
+"n": "Holmauer Park",
+"note": "Great parkland built on ruined suburbs, later cursed",
+"r": "Holmauer"
+},
+{
+"k": "landmark",
+"n": "Wunderkind Woods",
+"note": "Woods at park's heart, now a Winter regio",
+"r": "Holmauer"
+},
+{
+"k": "landmark",
+"n": "Looking Glass Lake",
+"note": "Lake in the park with the Pavilion of defiance",
+"r": "Holmauer"
+},
+{
+"k": "landmark",
+"n": "Splintered House",
+"note": "Navarr wayhouse and trading hub for travellers",
+"r": "Utterlund"
+},
+{
+"k": "landmark",
+"n": "Sorensdromen",
+"note": "Beautiful cultivated woodland preserve producing raw materials",
+"r": "Utterlund"
+},
+{
+"k": "landmark",
+"n": "Kröger Steading",
+"note": "Drowned farm known for old pear orchards",
+"r": "The Morass"
+}
+]
+},
+"Hordalant": {
+"key": "723474efc6534539",
+"places": [
+{
+"k": "landmark",
+"n": "Hjatter",
+"note": "Small river whose mouth hosts a Feni population",
+"r": "Blutgahn"
+},
+{
+"k": "landmark",
+"n": "Volg",
+"note": "Much larger river estuary in the Blutgahn marshes",
+"r": "Blutgahn"
+},
+{
+"k": "town",
+"n": "Dalvi",
+"note": "Large heavily fortified port ruled by the Jarl of Alsterbo",
+"r": "Alsterbo"
+},
+{
+"k": "town",
+"n": "Raufarhöfn",
+"note": "Less prosperous rival port with a large Grendel embassy",
+"r": "Alsterbo"
+},
+{
+"k": "landmark",
+"n": "Forest of the Mures",
+"note": "Dense forest of tall dark pines beginning south of Kalmar",
+"r": "Kalmar"
+},
+{
+"k": "town",
+"n": "Álftanes",
+"note": "Busy trading town, seat of the Jarl of Álftanes",
+"r": "Kalmar"
+},
+{
+"k": "village",
+"n": "Bjark",
+"note": "Coastal fishing settlement of predominantly human thralls",
+"r": "Kalmar"
+},
+{
+"k": "village",
+"n": "Foss",
+"note": "Coastal fishing settlement of predominantly human thralls",
+"r": "Kalmar"
+},
+{
+"k": "landmark",
+"n": "White Shore",
+"note": "Salt flats south of Foss where thralls farm salt",
+"r": "Kalmar"
+},
+{
+"k": "landmark",
+"n": "Fortress of the Pale Queen",
+"note": "Rank two fortress guarding the pass; Skjaldir Kirkja",
+"r": "Ashahon"
+},
+{
+"k": "landmark",
+"n": "Ash Mountains",
+"note": "Tall grey mountains running north-south through the territory",
+"r": "Ashahon"
+},
+{
+"k": "town",
+"n": "Sig",
+"note": "Town near the southern border of Narkyst on South Road",
+"r": "Sigla"
+},
+{
+"k": "landmark",
+"n": "the Lion Palace",
+"note": "Stone fort residence and embassy for Eleonaris, Lion of Summer",
+"r": "Sigla"
+},
+{
+"k": "landmark",
+"n": "the Hawk Eyrie",
+"note": "Mithril and white granite tower built for Hawk Lord Hayaak",
+"r": "Angfors"
+},
+{
+"k": "town",
+"n": "Geets",
+"note": "Mining town supplying ore to the Jarl of Álftanes",
+"r": "Angfors"
+},
+{
+"k": "town",
+"n": "Flud",
+"note": "Mining town supplying ore to the Jarl of Álftanes",
+"r": "Angfors"
+},
+{
+"k": "town",
+"n": "Hekla",
+"note": "Mining town supplying ore to the Jarl of Álftanes",
+"r": "Angfors"
+},
+{
+"k": "landmark",
+"n": "Hellis",
+"note": "Northern river with cleared farmland around it",
+"r": "Vallorberg"
+},
+{
+"k": "landmark",
+"n": "Green Iron Eye",
+"note": "Metal monoliths shaped like an iris over Winter regio",
+"r": "Vallorberg"
+},
+{
+"k": "landmark",
+"n": "Dead Forest",
+"note": "Massive forest gripping Vallorberg, extending into Liathaven",
+"r": "Vallorberg"
+}
+]
+},
+"Kahraman": {
+"key": "d63b271c6f59524b",
+"places": [
+{
+"k": "landmark",
+"n": "Fort Braydon",
+"note": "Ancient fortress guarding miners, torn down after Jotun capture 385YE",
+"r": "Braydon's Jasse"
+},
+{
+"k": "landmark",
+"n": "Azure Chorus",
+"note": "Temple-cum-performance space near Fort Braydon's ruins",
+"r": "Braydon's Jasse"
+},
+{
+"k": "village",
+"n": "Rojota",
+"note": "Settlement in rock depression, famed for wood-weathering divination",
+"r": "Gambit"
+},
+{
+"k": "landmark",
+"n": "Sand Forest",
+"note": "Sparse woodlands of gnarled red-wood trees in western Gambit",
+"r": "Gambit"
+},
+{
+"k": "town",
+"n": "Nestor’s Bounty",
+"note": "Largest plains settlement, known for precious stone and jade mines",
+"r": "Jade Range"
+},
+{
+"k": "town",
+"n": "Briante",
+"note": "Mining town in Briante valley, home to displaced Navarr steadings",
+"r": "Serra Briante"
+},
+{
+"k": "landmark",
+"n": "The Great Mine of Briante",
+"note": "Bourse mithril mine, a great wonder of the Empire",
+"r": "Serra Briante"
+},
+{
+"k": "town",
+"n": "Damata",
+"note": "Trading centre famed for walls covered in calligraphed stories",
+"r": "Serra Damata"
+},
+{
+"k": "landmark",
+"n": "The Damatian Cliffs",
+"note": "Bourse resource producing white granite near Damata",
+"r": "Serra Damata"
+},
+{
+"k": "landmark",
+"n": "Red Pinnacle",
+"note": "Mountain peak ripped asunder in 385YE, revealing mineral wealth",
+"r": "Serra Damata"
+},
+{
+"k": "landmark",
+"n": "Redgate Pass",
+"note": "Pass to Beacon's Point, blocked by Red Pinnacle's collapse",
+"r": "Serra Damata"
+},
+{
+"k": "landmark",
+"n": "The Red Depths",
+"note": "Bourse resource producing mithril in Damata",
+"r": "Serra Damata"
+}
+]
+},
+"Kallavesa": {
+"key": "e7591f60a8d95576",
+"places": [
+{
+"k": "town",
+"n": "Masi",
+"note": "Largest settlement in region, home to the dead and guardians",
+"r": "Kallavesa Marsh"
+},
+{
+"k": "town",
+"n": "Rundhal",
+"note": "Former capital, largest permanent settlement, centre of mystic learning",
+"r": "Rundhal Marsh"
+},
+{
+"k": "town",
+"n": "Ishal",
+"note": "Settlement where the wise read the future in birds",
+"r": "Skymark"
+},
+{
+"k": "landmark",
+"n": "Hyljehal",
+"note": "Floating hall on the Rikkivesi, meeting place with Suaq",
+"r": "Skymark"
+},
+{
+"k": "town",
+"n": "Westerhal",
+"note": "Coastal town, home to Kallavesi fleet guarding against Jotun",
+"r": "West Marsh"
+},
+{
+"k": "landmark",
+"n": "Trencher's Shining Ambition",
+"note": "Great lighthouse looming over Westerhal",
+"r": "West Marsh"
+},
+{
+"k": "town",
+"n": "Wittal",
+"note": "Place of learning and study of herbs and plants",
+"r": "Wittal Grove"
+},
+{
+"k": "landmark",
+"n": "The Tree of Swords",
+"note": "Lone elm hung with swords of dead warriors, Winter regio",
+"r": "Wittal Grove"
+},
+{
+"k": "town",
+"n": "Fisk",
+"note": "Small prosperous port on the Westmere shore",
+"r": "Wittal Grove"
+}
+]
+},
+"Karov": {
+"key": "c34d5bf66c9ee506",
+"places": [
+{
+"k": "town",
+"n": "Delev",
+"note": "Foremost trading town of Karov, major Varushkan trade hub",
+"r": "Duzekani"
+},
+{
+"k": "landmark",
+"n": "The Little Boyar's Welcome",
+"note": "Fortification walls surrounding Delev, adorned with gloaming mural",
+"r": "Duzekani"
+},
+{
+"k": "village",
+"n": "Bulgakov",
+"note": "Ruined vale ringed by weirwood warding stakes after Cold Sun",
+"r": "Duzekani"
+},
+{
+"k": "landmark",
+"n": "The Weeping Stone",
+"note": "Melted-looking standing stone atop a mound near Skarsind border",
+"r": "Kamienczka"
+},
+{
+"k": "village",
+"n": "Olvanshka",
+"note": "Largest vale, home to Wardens; destroyed by Cold Sun scions",
+"r": "Kamienczka"
+},
+{
+"k": "town",
+"n": "Korotny",
+"note": "Bustling port on north-western shores of the Semmerlak",
+"r": "Malimorzi"
+},
+{
+"k": "town",
+"n": "Kolvy",
+"note": "Centre of fur, ambergelt, dragonbone industry; Orc Rebellion battle site",
+"r": "Skoremujac"
+},
+{
+"k": "village",
+"n": "Zoloto",
+"note": "Vale for study of bee keeping, birthplace of Kvetmir",
+"r": "Skoremujac"
+},
+{
+"k": "town",
+"n": "Vorota",
+"note": "Fortified settlement, last vale of true Varushka southward",
+"r": "Wieliczka"
+}
+]
+},
+"Karsk": {
+"key": "5a746aa6d9b7700b",
+"places": [
+{
+"k": "landmark",
+"n": "Broken Barrow",
+"note": "Ancient barrow hill, abode of the Charnel Lord sovereign",
+"r": "Branoc"
+},
+{
+"k": "landmark",
+"n": "Krahsniy Moy",
+"note": "Mines where the Orc Rebellion began",
+"r": "Crowslook"
+},
+{
+"k": "landmark",
+"n": "Moye Mucheniye",
+"note": "Cursed site in the hills of Crowslook",
+"r": "Crowslook"
+},
+{
+"k": "town",
+"n": "Kosti",
+"note": "High-walled town that held against the Thule",
+"r": "Kopevnost"
+},
+{
+"k": "landmark",
+"n": "Travy Mudrosti",
+"note": "Herb garden linked to dangerous mora shapechangers",
+"r": "Kopevnost"
+},
+{
+"k": "town",
+"n": "Oloy",
+"note": "Ruined town, former talisman-making vale and Thule warcamp",
+"r": "Krevsaty"
+},
+{
+"k": "landmark",
+"n": "Proritsatel Oloy",
+"note": "Mana site on southern borders, now under warlock control",
+"r": "Krevsaty"
+},
+{
+"k": "landmark",
+"n": "Krevsaty Yelta",
+"note": "One of the richest ambergelt forests in Karsk",
+"r": "Krevsaty"
+},
+{
+"k": "town",
+"n": "Ivarsgard",
+"note": "Rebuilt vale on the Semmerlak with docks",
+"r": "Lestasny"
+},
+{
+"k": "village",
+"n": "Ketsov Mir Mozga",
+"note": "Ketsov family vale exploiting dragonbone in pine barrens",
+"r": "Lestasny"
+},
+{
+"k": "landmark",
+"n": "Mir Mozga",
+"note": "Wild pine barrens rich in dragonbone",
+"r": "Lestasny"
+},
+{
+"k": "landmark",
+"n": "Aleksandra's Watch",
+"note": "Asavean-designed castle housing remains of a revered wise one",
+"r": "Lestasny"
+},
+{
+"k": "town",
+"n": "Isember",
+"note": "Ruined former timber town, later bandit haven, destroyed 384YE",
+"r": "Lestasny"
+},
+{
+"k": "landmark",
+"n": "Zeleny Zheleza",
+"note": "Mine plundered by Thule, now under military council",
+"r": "Moresvah"
+},
+{
+"k": "town",
+"n": "Veresk",
+"note": "Rebuilt vale known for musicians and a famous theatre",
+"r": "Nitrost"
+}
+]
+},
+"Liathaven": {
+"key": "06b94338884b13ca",
+"places": [
+{
+"k": "town",
+"n": "Hotter's Mire",
+"note": "Large Feni settlement, captured by Jotun as base of operations",
+"r": "Liaven's Glen"
+},
+{
+"k": "landmark",
+"n": "Oath's Roots",
+"note": "Weirwood grove uncovered after the Westwood was cleansed",
+"r": "Westwood"
+},
+{
+"k": "landmark",
+"n": "Liaven's Dance",
+"note": "Ancient network of earthen trails; former pilgrimage steading",
+"r": "Liaven's Glen"
+},
+{
+"k": "landmark",
+"n": "Gate of Lan Thúven",
+"note": "Crumbling pre-Imperial gateway pillars at edge of vallorn miasma",
+"r": "Western Scout"
+},
+{
+"k": "village",
+"n": "Hidden Walk",
+"note": "Jotun-burnt steading that used the hidden path",
+"r": "Western Scout"
+},
+{
+"k": "village",
+"n": "Silent Stand",
+"note": "Steading at far end of hidden path, destroyed by Jotun",
+"r": "West Ranging"
+},
+{
+"k": "village",
+"n": "Redgate",
+"note": "Fortified steading watching over Redgate Pass into Kahraman",
+"r": "Beacon Point"
+},
+{
+"k": "landmark",
+"n": "Redgate Pass",
+"note": "Mountain pass into Kahraman, now destroyed",
+"r": "Beacon Point"
+},
+{
+"k": "landmark",
+"n": "Liath Haven",
+"note": "Ruins wrapped by the vallorn at its centre",
+"r": "Liath's Heart"
+},
+{
+"k": "village",
+"n": "Mournstead",
+"note": "Stout steading, last Navarr redoubt to fall in 346YE",
+"r": "Liath's Ring"
+},
+{
+"k": "village",
+"n": "Turning Spiral",
+"note": "Old steading with library of Navarr magical lore, destroyed",
+"r": "Liaven's Glen"
+},
+{
+"k": "village",
+"n": "Duskwater Tarry",
+"note": "Steading on raised platforms in a freshwater lake",
+"r": "Westwood"
+}
+]
+},
+"Madruga": {
+"key": "2bf4b3c7ea1913a9",
+"places": [
+{
+"k": "town",
+"n": "Trajadoz",
+"note": "Town in north-west Torres, now home to Marracossan exiles.",
+"r": "Torres"
+},
+{
+"k": "town",
+"n": "Calvos",
+"note": "Bustling town famed for wines and the Kraken's Bane.",
+"r": "Calvos Sound"
+},
+{
+"k": "landmark",
+"n": "Zemress Naval Academy",
+"note": "School of naval warfare near Calvos seminary ruins.",
+"r": "Calvos Sound"
+},
+{
+"k": "landmark",
+"n": "House of Guerra",
+"note": "Place supporting refugees, near the seminary ruins by Calvos.",
+"r": "Calvos Sound"
+},
+{
+"k": "town",
+"n": "Quzar",
+"note": "Port town of white towers, soul of the Brass Coast.",
+"r": "Lightsea"
+},
+{
+"k": "town",
+"n": "Atalaya",
+"note": "Oldest Freeborn settlement, where the three sisters landed.",
+"r": "Free Landing"
+},
+{
+"k": "landmark",
+"n": "Freeborn Flame Marina",
+"note": "Rebuilt Atalaya harbour, held by the Children of Wrecks.",
+"r": "Free Landing"
+},
+{
+"k": "landmark",
+"n": "The Atalaya Shipyards",
+"note": "Ruined Imperial shipyard destroyed by Grendel in 381YE.",
+"r": "Free Landing"
+},
+{
+"k": "landmark",
+"n": "the Shining Pillar",
+"note": "Destroyed great white granite lighthouse, now a maelstrom.",
+"r": "Free Landing"
+},
+{
+"k": "landmark",
+"n": "Maw of Siakha",
+"note": "Maelstrom where the Shining Pillar stood, now closed.",
+"r": "Free Landing"
+},
+{
+"k": "landmark",
+"n": "The Spider's Dream",
+"note": "Web-like bridge over the Vassa linking Torres to Sarvos.",
+"r": "Torres"
+},
+{
+"k": "city",
+"n": "Siroc",
+"note": "Ruined City of Sails, lost to marsh and bay.",
+"r": "Siroc Bayou"
+}
+]
+},
+"Mareave": {
+"key": "c5c38a6598286e3b",
+"places": [
+{
+"k": "town",
+"n": "Beoraidh",
+"note": "Largest settlement and only substantial port; independent city-state under Ehsan",
+"r": "Beoraidh"
+},
+{
+"k": "landmark",
+"n": "Palace of Chains",
+"note": "Lord Ehsan's fortified palace straddling the Ohwinn river",
+"r": "Beoraidh"
+},
+{
+"k": "landmark",
+"n": "Ohwinn",
+"note": "River starting in Clisearn hills near Fundindelve",
+"r": "Clisearn"
+},
+{
+"k": "village",
+"n": "Fundindelve",
+"note": "Large village around a mithril mine beneath Mount Finnoderi",
+"r": "Clisearn"
+},
+{
+"k": "landmark",
+"n": "Mount Finnoderi",
+"note": "Mountain above abundant mithril veins mined at Fundindelve",
+"r": "Clisearn"
+},
+{
+"k": "landmark",
+"n": "Rucraic's Redoubt",
+"note": "Former Grendel fortification defending the base of the great aqueduct",
+"r": "Eoradal"
+},
+{
+"k": "landmark",
+"n": "Great Aqueduct",
+"note": "Massive white granite aqueduct linking Eoradal with Skouran mountains",
+"r": "Eoradal"
+},
+{
+"k": "town",
+"n": "Eoradal",
+"note": "Growing new settlement amid ruins of the old town",
+"r": "Eoradal"
+},
+{
+"k": "landmark",
+"n": "The Apulian Way",
+"note": "Coastal pass linking Icarion with Apulus in Spiral",
+"r": "Icarion"
+},
+{
+"k": "landmark",
+"n": "Lighthouse of Icarion",
+"note": "Destroyed Urizen seven-sided lighthouse, now rubble and flowers",
+"r": "Icarion"
+},
+{
+"k": "village",
+"n": "Rathmonna",
+"note": "Low-walled village near Borenj mountains; drake hunting",
+"r": "Nadir"
+},
+{
+"k": "town",
+"n": "Aghnayadh",
+"note": "Sprawling town near salt mines with ore warehouses",
+"r": "Sinfoyard"
+},
+{
+"k": "town",
+"n": "Fioroult",
+"note": "Sprawling, dangerous Brine Turtle town beside the blood river lake",
+"r": "Fleisardh"
+},
+{
+"k": "landmark",
+"n": "Blood River Colossi",
+"note": "Destroyed giant statues flanking the blood river waterfall",
+"r": "Fleisardh"
+}
+]
+},
+"Miaren": {
+"key": "e75a07b9d9a6249d",
+"places": [
+{
+"k": "city",
+"n": "Seren",
+"note": "Navarr City of Dreams built among Terunael ruins",
+"r": "Serenael"
+},
+{
+"k": "landmark",
+"n": "Temple of the Waking Dream",
+"note": "Great temple in Seren, hub for refining vinum sap",
+"r": "Serenael"
+},
+{
+"k": "landmark",
+"n": "The Golden Trees of Seren",
+"note": "Sprawling weirwood forest covering much of northern Serenael",
+"r": "Serenael"
+},
+{
+"k": "village",
+"n": "Great Forest Steading",
+"note": "Great Forest Orc community near the Golden Trees",
+"r": "Serenael"
+},
+{
+"k": "landmark",
+"n": "The Great Sinkhole",
+"note": "Massive seven-hundred-foot sinkhole with lake and ancient mine workings",
+"r": "Goldglades"
+},
+{
+"k": "landmark",
+"n": "Pool of Silver Clouds",
+"note": "Still pool always reflecting silver clouds; vates divine future",
+"r": "Goldglades"
+},
+{
+"k": "town",
+"n": "Holt",
+"note": "Large steading known for pottery, merchants and wayhouses",
+"r": "Holtford"
+},
+{
+"k": "landmark",
+"n": "Darkwater Pool",
+"note": "Mysterious pool where the Alchemical Workshop tower once stood",
+"r": "Holtford"
+},
+{
+"k": "village",
+"n": "Rhonwen’s Fall",
+"note": "Cliff steading under falls, carved designs; ruined in 386YE",
+"r": "Greenfalls"
+},
+{
+"k": "landmark",
+"n": "Gancio",
+"note": "River lined with walnut groves, fed by falls",
+"r": "Greenfalls"
+}
+]
+},
+"Miekarova": {
+"key": "9b20c041285667f4",
+"places": [
+{
+"k": "town",
+"n": "Mormyk",
+"note": "Fortified trade-town, now seat of warlock Vatnafjöll",
+"r": "Miechernya"
+},
+{
+"k": "landmark",
+"n": "The Painted Caves",
+"note": "Famous Ushkan painted caves extending a mile beneath hills",
+"r": "Mieriada"
+},
+{
+"k": "landmark",
+"n": "The Razors",
+"note": "Seven obsidian spines atop mountain; unsheathing warns of plaguewulfs",
+"r": "Perumaki"
+},
+{
+"k": "landmark",
+"n": "The Night Quarry",
+"note": "Bourse resource producing white granite",
+"r": "Mieriada"
+},
+{
+"k": "landmark",
+"n": "The Icy Crag of the Eternal Sun",
+"note": "College of Summer magic in white granite castle",
+"r": "Srodkoja"
+},
+{
+"k": "landmark",
+"n": "Grimhold",
+"note": "Fortification built on Vor'Azi ancestral castle ruins",
+"r": "Perumaki"
+},
+{
+"k": "landmark",
+"n": "Embassy to Otkodov",
+"note": "Cold, forbidding Thule Embassy across the Coldmere",
+"r": "Mieriada"
+},
+{
+"k": "landmark",
+"n": "Ustyma's Gate",
+"note": "Pass to Skogei Glens; Wintermark called it Wulfric's Fall",
+"r": "Miechernya"
+},
+{
+"k": "landmark",
+"n": "Heart of the Tempest",
+"note": "Ruined Spring edifice within haunted dubik-inhabited woodland",
+"r": "Mieriada"
+},
+{
+"k": "town",
+"n": "Essk",
+"note": "Hilltop town behind great wooden wall, famed for bell",
+"r": "Dupadealuri"
+},
+{
+"k": "landmark",
+"n": "Eldfell",
+"note": "Thule fortification overlooking passes to Otkodov",
+"r": "Miechernya"
+},
+{
+"k": "town",
+"n": "Tolvi",
+"note": "Town near Heart of the Tempest; Tolvoli Slaughterhouse",
+"r": "Mieriada"
+},
+{
+"k": "landmark",
+"n": "Coldmere",
+"note": "Lake that often freezes solid in winter",
+"r": "Mieriada"
+},
+{
+"k": "village",
+"n": "Wendell’s Hope",
+"note": "Mining vale around tavern; Last Warm Hearth in North",
+"r": "Mieriada"
+},
+{
+"k": "village",
+"n": "Razorwatch",
+"note": "Vale at foot of mountain watching the Razors",
+"r": "Perumaki"
+},
+{
+"k": "village",
+"n": "Vale of Strascovia",
+"note": "Ancestral home of the Vor'Azi",
+"r": "Perumaki"
+},
+{
+"k": "landmark",
+"n": "Gardens of the Grim",
+"note": "Herb garden sinecure, memorial to hero Chernobog",
+"r": "Perumaki"
+},
+{
+"k": "town",
+"n": "Olodny",
+"note": "Largest vale, fur trade hub defended against wolves",
+"r": "Srodkoja"
+},
+{
+"k": "landmark",
+"n": "Butterfly Holt",
+"note": "Palisaded forest breeding iridescent butterflies",
+"r": "Srodkoja"
+},
+{
+"k": "village",
+"n": "Volchitrava",
+"note": "Gremani family vale, site of Icy Crag",
+"r": "Srodkoja"
+},
+{
+"k": "village",
+"n": "Sciany",
+"note": "Vale in forests north of Olodny",
+"r": "Srodkoja"
+},
+{
+"k": "landmark",
+"n": "Gorowac",
+"note": "Tower possibly home to a powerful Volodny",
+"r": "Srodkoja"
+},
+{
+"k": "landmark",
+"n": "Olga’s Ashes",
+"note": "Place of virtuous study built into caverns above road",
+"r": "Srodkoja"
+}
+]
+},
+"Mitwold": {
+"key": "e9fb7795d31e689a",
+"places": [
+{
+"k": "village",
+"n": "Parkestown",
+"note": "Village competing annually with Harwich over grazing land.",
+"r": "Maiden Downs"
+},
+{
+"k": "village",
+"n": "Harwich",
+"note": "Village competing annually with Parkestown over grazing land.",
+"r": "Maiden Downs"
+},
+{
+"k": "city",
+"n": "Meade",
+"note": "Largest Marches settlement; port city at the river's mouth.",
+"r": "Meade March"
+},
+{
+"k": "landmark",
+"n": "Forte Fidelis",
+"note": "Moated castle completed 378YE against Mournwold attack.",
+"r": "Golden Downs"
+},
+{
+"k": "town",
+"n": "Hay",
+"note": "Small rural town famous for wheat fields and bakeries.",
+"r": "Golden Downs"
+},
+{
+"k": "landmark",
+"n": "Silent Giant",
+"note": "Largest standing stone watching over the surrounding fields.",
+"r": "Golden Downs"
+},
+{
+"k": "landmark",
+"n": "The Maiden Stone",
+"note": "Ancient menhir in ash grove where Straw Maiden stands.",
+"r": "Maiden Downs"
+},
+{
+"k": "town",
+"n": "Odd's End",
+"note": "Bustling fishing port, rival of Meade.",
+"r": "Oddmire"
+},
+{
+"k": "landmark",
+"n": "Odd's House",
+"note": "Monastery dedicated to Pride near Odd's End.",
+"r": "Oddmire"
+},
+{
+"k": "village",
+"n": "Steward's Landing",
+"note": "Coastal village turned raiding staging post for Marcher captains.",
+"r": "Oddmire"
+}
+]
+},
+"Morrow": {
+"key": "8e24f825f24a0811",
+"places": [
+{
+"k": "landmark",
+"n": "Highwatch",
+"note": "Citadel focused on military science; where Urizen met Giovanni",
+"r": "Altis"
+},
+{
+"k": "landmark",
+"n": "Spire of the Canticle",
+"note": "Spire famed for haunting music using echoing cave acoustics",
+"r": "Altis"
+},
+{
+"k": "landmark",
+"n": "Cathedral Cavern",
+"note": "Tuned cavern, premier performing venue in the eastern Empire",
+"r": "Altis"
+},
+{
+"k": "landmark",
+"n": "Seat of the Arbiter",
+"note": "Carved stone throne in Day regio granting bird's eye view",
+"r": "Caeli"
+},
+{
+"k": "landmark",
+"n": "Spire of the Arbiter's Seat",
+"note": "Spire guarding the Seat; captured by Druj 382YE",
+"r": "Caeli"
+},
+{
+"k": "landmark",
+"n": "Gardens of Morrow",
+"note": "Gardens on lower slopes, looted and burnt by the Druj",
+"r": "Caeli"
+},
+{
+"k": "landmark",
+"n": "The Weave",
+"note": "Old spire dedicated to studying the Net of the Heavens",
+"r": "Operus"
+},
+{
+"k": "landmark",
+"n": "Auric Horizon",
+"note": "Influential spire expert in Day and Night divination",
+"r": "Operus"
+},
+{
+"k": "landmark",
+"n": "Canterspire Circle",
+"note": "Rich weirwood forest, Bourse resource on lower slopes",
+"r": "Operus"
+},
+{
+"k": "landmark",
+"n": "Spire of Golden Wood",
+"note": "Rich spire overlooking the forest, known for mutton and dyes",
+"r": "Operus"
+},
+{
+"k": "landmark",
+"n": "Quicksilver's Flame",
+"note": "Fortification overlooking Peregro valleys and Therunin border",
+"r": "Peregro"
+},
+{
+"k": "landmark",
+"n": "Halls of Knowledge",
+"note": "Magical academy on hot lake shore, destroyed by Druj",
+"r": "Peregro"
+},
+{
+"k": "landmark",
+"n": "Glorious Fountain of Dawn and Dusk",
+"note": "Fountain destroyed by invading Druj, pool permanently damaged",
+"r": "Peregro"
+},
+{
+"k": "landmark",
+"n": "Phoenix Reach",
+"note": "Citadel associated with the Caves of the Claw",
+"r": "Ravion"
+},
+{
+"k": "landmark",
+"n": "Caves of the Claw",
+"note": "Deep caves rich in subterranean mana and crystal mana",
+"r": "Ravion"
+},
+{
+"k": "landmark",
+"n": "Bleak Tower",
+"note": "Spire of displaced herbalists in north-eastern Ravion, with regio",
+"r": "Ravion"
+}
+]
+},
+"Mountains of the Moon": {
+"key": "787c0ca8bb2313ae",
+"places": [
+{
+"k": "landmark",
+"n": "Mislitel Pass",
+"note": "Narrow pass, only viable military route into Imperial territory",
+"r": "Naucini"
+},
+{
+"k": "landmark",
+"n": "Maze of Zora",
+"note": "Labyrinth of tunnels and traps fortifying the Mislitel Pass",
+"r": "Naucini"
+},
+{
+"k": "landmark",
+"n": "West Rising",
+"note": "Ancient platforms, baskets and pulleys up to Visoko",
+"r": "Naucini"
+},
+{
+"k": "town",
+"n": "Krug",
+"note": "Largest settlement, set around the Disc of the Ogledano",
+"r": "Naucini"
+},
+{
+"k": "landmark",
+"n": "Disc of the Ogledano",
+"note": "Polished mithril disc with Day regio at its centre",
+"r": "Naucini"
+},
+{
+"k": "landmark",
+"n": "Grand Vellut Arena",
+"note": "Largest vellut arena in the territory",
+"r": "Borenj"
+},
+{
+"k": "landmark",
+"n": "Kamen Quarry",
+"note": "Modest white granite quarry in the mountains",
+"r": "Borenj"
+},
+{
+"k": "landmark",
+"n": "Great Terraces",
+"note": "Terraces growing most of the territory's food",
+"r": "Obrotnik"
+},
+{
+"k": "town",
+"n": "Adept's Wisdom",
+"note": "Small scholarly town with white granite philosophy dais",
+"r": "Obrotnik"
+},
+{
+"k": "landmark",
+"n": "Sentinel's Watchers",
+"note": "Network of squat watchtowers and walls across the terraces",
+"r": "Obrotnik"
+},
+{
+"k": "landmark",
+"n": "Zanaeti Tunnels",
+"note": "Tunnels under mountains toward Skouran territory",
+"r": "Obrotnik"
+},
+{
+"k": "landmark",
+"n": "Skouran Embassy",
+"note": "Metal-clad, jewelled building at the tunnels' entrance",
+"r": "Obrotnik"
+},
+{
+"k": "landmark",
+"n": "Bisir Meditative Gardens",
+"note": "Mithril pathways linking mana flows, with crystals and flowers",
+"r": "Temna"
+},
+{
+"k": "landmark",
+"n": "Zamok Pass",
+"note": "Straight road east into western Axos",
+"r": "Temna"
+},
+{
+"k": "landmark",
+"n": "Fengari Gate",
+"note": "Great white granite doors guarding the Zamok Pass",
+"r": "Temna"
+},
+{
+"k": "landmark",
+"n": "East Rising",
+"note": "Pulleys and platforms up the wall to Visoko",
+"r": "Temna"
+},
+{
+"k": "landmark",
+"n": "Wall of the Luge",
+"note": "Massive carved white granite wall and fortification around plateau",
+"r": "Visoko"
+},
+{
+"k": "landmark",
+"n": "Still Pools",
+"note": "Hot springs where Tsark's wisest give counsel",
+"r": "Visoko"
+},
+{
+"k": "landmark",
+"n": "Merak Falls",
+"note": "Waterfall from the Still Pools down to Lake Tsark",
+"r": "Visoko"
+}
+]
+},
+"Mournwold": {
+"key": "920845f15aea6dbf",
+"places": [
+{
+"k": "town",
+"n": "Sarcombe",
+"note": "Market town and mining town, largely rebuilt after liberation",
+"r": "Southmoor"
+},
+{
+"k": "landmark",
+"n": "Hillstop",
+"note": "Former Jotun castle built over Sarcombe's ruins, no longer standing",
+"r": "Southmoor"
+},
+{
+"k": "landmark",
+"n": "Farstrider's Watch",
+"note": "Castle funded by Imperatrix Lisabetta, unofficial pilgrimage site",
+"r": "Greensward"
+},
+{
+"k": "landmark",
+"n": "Landskeeper's Bulwark",
+"note": "Small castle of refuge with orchard memorial garden",
+"r": "Freemoor"
+},
+{
+"k": "landmark",
+"n": "The Singing Caves",
+"note": "Bourse resource near Overton producing mithril",
+"r": "Greensward"
+},
+{
+"k": "landmark",
+"n": "Rebellion's Ridge",
+"note": "Rockface monument with miner statue and church, in Boon County",
+"r": "Ore Hills"
+},
+{
+"k": "town",
+"n": "Overton",
+"note": "Ruined sheep-farming hill town destroyed in Battle for the Greensward",
+"r": "Greensward"
+},
+{
+"k": "landmark",
+"n": "Orchard of the Watch",
+"note": "Memorial orchard among Overton's ruins and burial mounds",
+"r": "Greensward"
+},
+{
+"k": "landmark",
+"n": "Honour's Rest",
+"note": "Small shrine and orchard tended by friars near Overton",
+"r": "Greensward"
+},
+{
+"k": "landmark",
+"n": "Orchard's Watch",
+"note": "Ruined castle of Overton, levelled by Jotun siege engines",
+"r": "Greensward"
+},
+{
+"k": "landmark",
+"n": "Greensward Monastery",
+"note": "Abbey now a burnt out shell in Kahraman foothills",
+"r": "Greensward"
+},
+{
+"k": "village",
+"n": "Whittle",
+"note": "Green iron mining village, now virtually a ghost town",
+"r": "Freemoor"
+},
+{
+"k": "landmark",
+"n": "Whittle Hill",
+"note": "Largest hillock in the western Mournwold",
+"r": "Freemoor"
+},
+{
+"k": "landmark",
+"n": "Old Pig",
+"note": "Chalk figure carved into the hills of the wold",
+"r": "Freemoor"
+},
+{
+"k": "village",
+"n": "Kineton",
+"note": "Ruined village surrounded by Jotun burial mounds",
+"r": "Green March"
+},
+{
+"k": "landmark",
+"n": "High Courage",
+"note": "Statue of stag with broken antlers, ascribed to Terunael",
+"r": "Green March"
+}
+]
+},
+"Necropolis": {
+"key": "e9aa1ab32e28db05",
+"places": [
+{
+"k": "city",
+"n": "Necropolis",
+"note": "Black City of tombs built in ruins of Pharos",
+"r": "Coursmouth"
+},
+{
+"k": "landmark",
+"n": "Reumah's Rest",
+"note": "Gleaming white fortress guarding the approach to the Necropolis",
+"r": "Coursmouth"
+},
+{
+"k": "landmark",
+"n": "Couros",
+"note": "River emptying into the Bay of Catazar here",
+"r": "Coursmouth"
+},
+{
+"k": "landmark",
+"n": "Myfanwy's Rest",
+"note": "Navarri wayhouse where three major roads diverge",
+"r": "Fishguard"
+},
+{
+"k": "landmark",
+"n": "Abbey of Reconciliation",
+"note": "Abbey supporting refugees to join the Empire",
+"r": "Fishguard"
+},
+{
+"k": "town",
+"n": "Hedra",
+"note": "Inland trading port favoured by League and Brass Coast ships",
+"r": "Hedrossan"
+},
+{
+"k": "landmark",
+"n": "First Sentinel",
+"note": "Ancient Highborn fortification, now shrine and place of pilgrimage",
+"r": "Highrod"
+},
+{
+"k": "town",
+"n": "Crown's Quay",
+"note": "Port-town, preferred port for travel to Anvil",
+"r": "Longbeach"
+},
+{
+"k": "town",
+"n": "Sanctuary",
+"note": "Town where Atun's ship first landed; funeral boats arrive",
+"r": "Sanctuary Sand"
+}
+]
+},
+"Ossium": {
+"key": "e7f22094fd7f7e55",
+"places": [
+{
+"k": "town",
+"n": "Lomaa",
+"note": "Shambolic frontier town built over the Sunless Depths, civil service office",
+"r": "Galath Fields"
+},
+{
+"k": "town",
+"n": "Ketsov",
+"note": "Town home to the human Ketsov clan of Varushkan heritage",
+"r": "Galath Fields"
+},
+{
+"k": "town",
+"n": "Kostjyas Respite",
+"note": "Varushkan port town on the Semmerlak built in 384YE",
+"r": "Bittershore"
+},
+{
+"k": "landmark",
+"n": "Tower of the Scorpion",
+"note": "Ruined Druj white granite tower, destroyed Summer 384YE",
+"r": "Echofell"
+},
+{
+"k": "town",
+"n": "Orieb",
+"note": "Former Druj town around a labyrinthine palace, seat of Bone Serpent",
+"r": "Drownbark Forest"
+},
+{
+"k": "landmark",
+"n": "Palace of Orieb",
+"note": "Sprawling, partially flooded abandoned palace of the Bone Serpent Buruk Tepel",
+"r": "Drownbark Forest"
+},
+{
+"k": "landmark",
+"n": "Kurstrozi's Lumbermill",
+"note": "Massive white granite lumbermill on the marsh edge, built 385YE",
+"r": "Drownbark Forest"
+},
+{
+"k": "landmark",
+"n": "Marshstand Skerry",
+"note": "Low haunted rock surrounded by bones, formerly tended by ghulai",
+"r": "Drownbark Forest"
+},
+{
+"k": "landmark",
+"n": "Vale of the Sunless Depths",
+"note": "Mithril mine under Lomaa producing 14 wains each season",
+"r": "Galath Fields"
+},
+{
+"k": "landmark",
+"n": "Towers of Zulgan Tash",
+"note": "Three dark green stone towers that appeared overnight; fortification",
+"r": "Drownbark Forest"
+},
+{
+"k": "landmark",
+"n": "Silent Pines",
+"note": "Large Thule-controlled weirwood grove in central Bonewood",
+"r": "Bonewood"
+},
+{
+"k": "landmark",
+"n": "Fljajokep",
+"note": "Thule castle overlooking the Silent Pines, built with Autumn magic",
+"r": "Bonewood"
+},
+{
+"k": "landmark",
+"n": "Awstin's Rest",
+"note": "Navarr wayhouse commemorating two armies lost in Therunin",
+"r": "Nearweald"
+},
+{
+"k": "landmark",
+"n": "Fang Tree",
+"note": "Likely site of a remaining miasma pillar",
+"r": "Webwood"
+},
+{
+"k": "landmark",
+"n": "Golden Causeway",
+"note": "Quiescent magical bridge across the Semmerlak to Laroc",
+"r": "Bittershore"
+},
+{
+"k": "village",
+"n": "Karantzy",
+"note": "Secure logging vale founded by settlers from Livardz",
+"r": "Nearweald"
+},
+{
+"k": "landmark",
+"n": "Bone Hives",
+"note": "Hives tended by members of the Menrothat sept",
+"r": "Echofell"
+},
+{
+"k": "landmark",
+"n": "Temple of Arhallogen",
+"note": "Hidden temple or lair of orcs serving the eternal Arhallogen",
+"r": "Webwood"
+}
+]
+},
+"Otkodov": {
+"key": "0f3046a098725818",
+"places": [
+{
+"k": "city",
+"n": "Emrys",
+"note": "Lost Terunael city believed surrounded by the vallorn in Stathas",
+"r": "Sküld"
+},
+{
+"k": "landmark",
+"n": "Imperial Embassy",
+"note": "Small repurposed mountain watchpost in Kógur serving as embassy to Thule",
+"r": "Sküld"
+}
+]
+},
+"Redoubt": {
+"key": "67d7a8551f5871ce",
+"places": [
+{
+"k": "town",
+"n": "Cargo",
+"note": "Advanced port on cliffs over river Couros, famed for cranes and embassies",
+"r": "Limus"
+},
+{
+"k": "landmark",
+"n": "The Spiral Sword",
+"note": "First Imperial runeforge of modern times, hub for magic item crafters",
+"r": "Limus"
+},
+{
+"k": "town",
+"n": "Elos",
+"note": "Harbour at mouth of River Couros, rebuilt as Great Harbour",
+"r": "Naris"
+},
+{
+"k": "landmark",
+"n": "Tower of Light and Shadow",
+"note": "Lighthouse-like thaumaturgical tower on lonely headland harnessing Tilphussian Reach",
+"r": "Naris"
+},
+{
+"k": "landmark",
+"n": "Rebekah's Leap",
+"note": "Highest point of headland where a steward of the dead leapt",
+"r": "Naris"
+},
+{
+"k": "landmark",
+"n": "The Court of the White Fountain",
+"note": "Unbreakable white granite fortification guarding pass to Broken Shore",
+"r": "Optarion"
+},
+{
+"k": "town",
+"n": "Visten",
+"note": "Port spire built around three soaring towers by the sea",
+"r": "Optarion"
+},
+{
+"k": "landmark",
+"n": "Ribbon of Salt",
+"note": "Spring regio near Visten; ring of turbulent water and waterspout",
+"r": "Optarion"
+},
+{
+"k": "landmark",
+"n": "Mount Siluri",
+"note": "Majestic mountain rivalling peaks of Zenith, gives region its name",
+"r": "Siluri"
+},
+{
+"k": "landmark",
+"n": "Academy of Arms",
+"note": "First Academy of Arms founded by Adelmar the Lion, pilgrimage site",
+"r": "Siluri"
+},
+{
+"k": "town",
+"n": "Delving",
+"note": "Mercantile spire in deep caves, known for mining and runic study",
+"r": "Tomari"
+},
+{
+"k": "landmark",
+"n": "The Brilliant Star",
+"note": "Bourse mithril resource overlooking the spire of Delving",
+"r": "Tomari"
+},
+{
+"k": "town",
+"n": "Tabulous",
+"note": "College spire teaching objectivity and mathematics in a Day regio",
+"r": "Tomari"
+},
+{
+"k": "landmark",
+"n": "Unmade",
+"note": "Fused ruin of a spire eradicated on the highest peak",
+"r": "Tomari"
+},
+{
+"k": "town",
+"n": "The Hollows",
+"note": "Spire of carved sandstone caves devoted to spiritual study",
+"r": "Ventosi"
+},
+{
+"k": "town",
+"n": "Willstone Citadel",
+"note": "Wooden spire around runic pillar, trains resourceful sentinels",
+"r": "Willstone"
+},
+{
+"k": "landmark",
+"n": "Grand Conservatory of Music",
+"note": "Ruined music conservatory destroyed by scions of Cold Sun",
+"r": "Willstone"
+}
+]
+},
+"Reikos": {
+"key": "2ae105c1ca1fd524",
+"places": [
+{
+"k": "town",
+"n": "High Chalcis",
+"note": "Garden town and healing centre, rebuilt after Druj destruction",
+"r": "Chalcis Mount"
+},
+{
+"k": "landmark",
+"n": "Urith Barath",
+"note": "Former Stone Toad Druj citadel, now gone",
+"r": "Chalcis Mount"
+},
+{
+"k": "landmark",
+"n": "Gardens of High Chalcis",
+"note": "Restored gardens producing healing herbs",
+"r": "Chalcis Mount"
+},
+{
+"k": "landmark",
+"n": "Micah's Stand Wayhouse",
+"note": "Navarr wayhouse stronghold surrounded by herb gardens",
+"r": "Chalcis Mount"
+},
+{
+"k": "landmark",
+"n": "Fields of Remembrance",
+"note": "Reminder of the Courage of Reikos's defenders",
+"r": "Chalcis Mount"
+},
+{
+"k": "landmark",
+"n": "Wound of Chalcis",
+"note": "Weltsilver mine in cliffs overlooking Therunin",
+"r": "Chalcis Mount"
+},
+{
+"k": "landmark",
+"n": "Sign of Tamar",
+"note": "Ancient vast sigil dug into the plain, now overgrown",
+"r": "Tamarbode"
+},
+{
+"k": "landmark",
+"n": "Castle of Ruin",
+"note": "Llofir's stronghold destroyed by Wolves of War and Towerjacks",
+"r": "Tamarbode"
+},
+{
+"k": "landmark",
+"n": "The Great Forest at Reikos",
+"note": "Weirwood Bourse resource on eastern hills",
+"r": "Broken Ride"
+},
+{
+"k": "landmark",
+"n": "Remember Exile",
+"note": "Massive citadel watching Great Forest, Brocéliande, Tamarbode",
+"r": "Broken Ride"
+},
+{
+"k": "landmark",
+"n": "Beacons Rock",
+"note": "Former chapter on the northernmost borders of Reikos",
+"r": "Broken Ride"
+},
+{
+"k": "village",
+"n": "Exile",
+"note": "Unconquered chapter settlement massacred by Druj in 369YE",
+"r": "Broken Ride"
+},
+{
+"k": "landmark",
+"n": "Broken Ride Blooms",
+"note": "Forest source of ambergelt",
+"r": "Broken Ride"
+},
+{
+"k": "landmark",
+"n": "The Vigilant Swan",
+"note": "White granite quarry Bourse resource, guarded by swan constructs",
+"r": "Riverwatch"
+},
+{
+"k": "village",
+"n": "Tabernacle",
+"note": "Village rebuilt in memory of destroyed fortified trade town",
+"r": "Riverwatch"
+},
+{
+"k": "landmark",
+"n": "Tabernacle Legacy Claret",
+"note": "Vineyard over hidden cellars producing fine bitter wine",
+"r": "Riverwatch"
+},
+{
+"k": "landmark",
+"n": "Grand Ossuary",
+"note": "White stone ossuary housing Reikos's dead and relics",
+"r": "Haros Water"
+},
+{
+"k": "town",
+"n": "Haros",
+"note": "Destroyed trade town, new town flourishing around bell tower",
+"r": "Haros Water"
+},
+{
+"k": "landmark",
+"n": "Grey Watch Grasses",
+"note": "Farmland providing food to Reikos",
+"r": "Grey Charge"
+}
+]
+},
+"Reinos": {
+"key": "86efae80e8b8fe99",
+"places": [
+{
+"k": "landmark",
+"n": "Getshal",
+"note": "Fortress on the Getterhorn commanded by Jarl Geir",
+"r": "Pedreira"
+},
+{
+"k": "landmark",
+"n": "Cantera Balanka",
+"note": "Open-air white granite quarry worked for the King of Narkyst",
+"r": "Pedreira"
+},
+{
+"k": "landmark",
+"n": "Getterhorn",
+"note": "Northernmost of the Balankas, site of Getshal",
+"r": "Pedreira"
+},
+{
+"k": "town",
+"n": "Grismont Township",
+"note": "Largest settlement in Reinos, walled, with central marketplace",
+"r": "Bastasor"
+},
+{
+"k": "landmark",
+"n": "Crown of Bastasor",
+"note": "Large snowmelt-fed lake that feeds the Scorrero; negotiation site",
+"r": "Bastasor"
+},
+{
+"k": "landmark",
+"n": "Arena of Virtue",
+"note": "Carved stepped amphitheatre where Lasambrians debate virtue and faith",
+"r": "Bastasor"
+},
+{
+"k": "landmark",
+"n": "The Tiding",
+"note": "Small walled feasting hall held by yegarra under Jarl Vigdis",
+"r": "Corghosa"
+},
+{
+"k": "landmark",
+"n": "The Shattered Mask",
+"note": "Mithril-inlaid stone circle around statue of shattered masked face",
+"r": "Cimeira"
+}
+]
+},
+"Salt Flats of Sanath": {
+"key": "d1c6f23e36434f66",
+"places": [
+{
+"k": "landmark",
+"n": "The Witness",
+"note": "Immense ancient fortress of black basalt and granite, rank three",
+"r": "Ûrinth"
+},
+{
+"k": "landmark",
+"n": "Spires of Rarckan",
+"note": "Fortified towers housing the buruk-tepel, rank two fortification",
+"r": "Leen Rarckan"
+},
+{
+"k": "landmark",
+"n": "Beacon of Iskrid",
+"note": "Plain rank one fortification held by human garrison",
+"r": "Leen Iskrid"
+},
+{
+"k": "landmark",
+"n": "Grove of Woe",
+"note": "Weirwood grove tended by enslaved orcs of the Great Forest",
+"r": "Upper Saarnath"
+},
+{
+"k": "landmark",
+"n": "Dripping Tor",
+"note": "Rocky outcrop deep in the woods, linked to Graknuz Acidtouch",
+"r": "Lower Saarnath"
+},
+{
+"k": "landmark",
+"n": "Broken Stone Pass",
+"note": "Destroyed former pass through the mountains to Axos",
+"r": "Upper Saarnath"
+},
+{
+"k": "landmark",
+"n": "Tower of the Scarred",
+"note": "Towering gothic spire watching over the coast",
+"r": "Leen Iskrid"
+}
+]
+},
+"Sarangrave": {
+"key": "fb20892dfd62d2ba",
+"places": [
+{
+"k": "landmark",
+"n": "Béantal Dol",
+"note": "Suspected ruins of Terunael city at heart of the vallorn",
+"r": "Bendol"
+},
+{
+"k": "town",
+"n": "Grynbor",
+"note": "Small town of a predominantly human sept bordering the vallorn",
+"r": "Nesustak Forest"
+},
+{
+"k": "landmark",
+"n": "The Fingers of the Devourer",
+"note": "Rich weirwood grove, Imperial Bourse position producing weirwood",
+"r": "Whisperwood"
+},
+{
+"k": "landmark",
+"n": "Tower of the Skink",
+"note": "Large fortification of white granite and twisted weirwood",
+"r": "Thornfen"
+},
+{
+"k": "city",
+"n": "Sephals",
+"note": "Sprawling Marshlizard almost-city in shadow of Tower of the Skink",
+"r": "Thornfen"
+},
+{
+"k": "landmark",
+"n": "Path of the Eye",
+"note": "Broad mountain pass connecting Thornfen to Axou Kabanja",
+"r": "Thornfen"
+},
+{
+"k": "landmark",
+"n": "Palace of the Sleepers",
+"note": "Conical hill riddled with passages; Ghulai college of magic",
+"r": "Kroll"
+},
+{
+"k": "town",
+"n": "Turan",
+"note": "Seat of Banded Snake clan, ruled by het Trakaa",
+"r": "Turan Flats"
+},
+{
+"k": "town",
+"n": "Uklead",
+"note": "Large settlement with towered Thornwasp palace at its centre",
+"r": "Whisperwood"
+},
+{
+"k": "town",
+"n": "Lahkev",
+"note": "Largest settlement, on eastern Feverwater shore with rotten docks",
+"r": "Bloodwater Marsh"
+},
+{
+"k": "landmark",
+"n": "Jarangir's Levy",
+"note": "Levee broken by Druj, flooding northern Thornfen",
+"r": "Thornfen"
+}
+]
+},
+"Sarvos": {
+"key": "055d8d9017933dc8",
+"places": [
+{
+"k": "city",
+"n": "Sarvos",
+"note": "The City of Masks, covering the entire island of Cigno",
+"r": "Cigno"
+},
+{
+"k": "landmark",
+"n": "Diora University",
+"note": "Prominent seat of learning researching obscure topics for money",
+"r": "Cigno"
+},
+{
+"k": "landmark",
+"n": "Capodomus Cathedral",
+"note": "Huge white granite cathedral dedicated to the virtues, seat of Archbishop",
+"r": "Cigno"
+},
+{
+"k": "landmark",
+"n": "Caricomare",
+"note": "Restored mercantile dockside district on the island's southern side",
+"r": "Cigno"
+},
+{
+"k": "landmark",
+"n": "The Great Chain",
+"note": "Fortification of walls and iron chains defending Cigno from navies",
+"r": "Cigno"
+},
+{
+"k": "town",
+"n": "Trivento",
+"note": "Town by the Spider's Dream, rival of Sarvos",
+"r": "Bocche"
+},
+{
+"k": "landmark",
+"n": "The Spider's Dream",
+"note": "Web-like bridge over the Vassa linking Trivento to Torres",
+"r": "Bocche"
+},
+{
+"k": "village",
+"n": "Aversa",
+"note": "Hamlet known for red wines and cheeses",
+"r": "Foracci"
+},
+{
+"k": "landmark",
+"n": "Signori d'Argento Vineyards",
+"note": "Vineyards at the outskirts of Aversa Estate",
+"r": "Foracci"
+},
+{
+"k": "landmark",
+"n": "Our Lady of Pride",
+"note": "Fortification protecting the wealth of Foracci",
+"r": "Foracci"
+},
+{
+"k": "town",
+"n": "Rodez",
+"note": "Riverside suburb of Sarvos on the Gancio with busy harbour",
+"r": "Foracci"
+},
+{
+"k": "landmark",
+"n": "Anvil Library Scriptorium",
+"note": "Converted wayhouse, seminary and Anvil Library Press offices",
+"r": "Foracci"
+},
+{
+"k": "landmark",
+"n": "Orphan's Haven",
+"note": "Coastal cave system with Terunael carvings, possibly ancient port",
+"r": "Riposi"
+},
+{
+"k": "town",
+"n": "Glass Point",
+"note": "Highest coastal point with beacon tower; small smuggling town",
+"r": "Uccelini"
+}
+]
+},
+"Segura": {
+"key": "89e6d49117045411",
+"places": [
+{
+"k": "town",
+"n": "Anduz",
+"note": "Largest town in Anduzjasse, sacked 363YE, being rebuilt",
+"r": "Anduzjasse"
+},
+{
+"k": "landmark",
+"n": "Kabalai Palace",
+"note": "Freeborn-Faraden parador overlooking Anduz from western hills",
+"r": "Anduzjasse"
+},
+{
+"k": "landmark",
+"n": "Old Anduz",
+"note": "Ancient ruined settlement in three concentric stone rings",
+"r": "Anduzjasse"
+},
+{
+"k": "landmark",
+"n": "Longing Circle",
+"note": "Concentric monoliths tied to the Three Sisters",
+"r": "Anduzjasse"
+},
+{
+"k": "landmark",
+"n": "Garden of Sighs",
+"note": "Mana site dedicated to Hermaa Suspire",
+"r": "Anduzjasse"
+},
+{
+"k": "town",
+"n": "Anozel",
+"note": "Former economic centre, armed camp during occupation",
+"r": "Sobral Grasses"
+},
+{
+"k": "landmark",
+"n": "Turunca Distillery",
+"note": "Orange brandy distillery in Anozel, reopened after liberation",
+"r": "Sobral Grasses"
+},
+{
+"k": "town",
+"n": "Sobral",
+"note": "Town where herds were brought for slaughter",
+"r": "Sobral Grasses"
+},
+{
+"k": "landmark",
+"n": "Ghita's Veils",
+"note": "Ancient trench earthworks, crystal mana site",
+"r": "Sobral Grasses"
+},
+{
+"k": "landmark",
+"n": "Iron Qanat",
+"note": "Great reinforced irrigation system built by Zemress Islanders",
+"r": "Sobral Grasses"
+},
+{
+"k": "town",
+"n": "Cerevado",
+"note": "Town at Scorrero rapids, famed for casinos",
+"r": "Lucksprings"
+},
+{
+"k": "landmark",
+"n": "Cerevado Nets",
+"note": "Ilium-producing nets by the Cerevado Rapids",
+"r": "Lucksprings"
+},
+{
+"k": "landmark",
+"n": "Cerevado Rapids",
+"note": "Difficult rapids on the Scorrero",
+"r": "Lucksprings"
+},
+{
+"k": "landmark",
+"n": "Golden Terraces",
+"note": "Great orange orchards, perhaps oldest in the Empire",
+"r": "Anozeseri"
+},
+{
+"k": "village",
+"n": "Sunsong Ranch",
+"note": "Sprawling ranch raising animals, resisted the Lasambrians",
+"r": "Burnish"
+},
+{
+"k": "landmark",
+"n": "Red Fields",
+"note": "Well-irrigated, renowned herb gardens",
+"r": "Iron Plains"
+},
+{
+"k": "landmark",
+"n": "Ambergris",
+"note": "Fast-flowing Scorrero tributary carrying ilium shards",
+"r": "Yellow Chase"
+}
+]
+},
+"Semmerholm": {
+"key": "cad2d6a148b554d8",
+"places": [
+{
+"k": "landmark",
+"n": "Rucastle",
+"note": "Early Imperial fortress-church with close ties to Navarr of Greenstead",
+"r": "Elvette"
+},
+{
+"k": "town",
+"n": "Racqueen",
+"note": "Town on deGramont estates near Rucastle, hosts Greenforest Fair",
+"r": "Elvette"
+},
+{
+"k": "landmark",
+"n": "The Pits of Brychel",
+"note": "Underground ruins of believed Terunael origin, south of Arnet",
+"r": "Ulvenholm"
+},
+{
+"k": "landmark",
+"n": "Arnet",
+"note": "Ancient fortress, former orc fastness, with white marble towers",
+"r": "Ulvenholm"
+},
+{
+"k": "landmark",
+"n": "Ulvenwater",
+"note": "River rising in Ulvenholm hills, flowing to the Semmerlak",
+"r": "Ulvenholm"
+},
+{
+"k": "town",
+"n": "Semmer's Rose",
+"note": "Beautiful town of white granite spires on the Semmerlak",
+"r": "Causse"
+},
+{
+"k": "landmark",
+"n": "Ulvenwater Estuary",
+"note": "Marshy estuary known for dire herons, crabs and darkshell oysters",
+"r": "Causse"
+},
+{
+"k": "landmark",
+"n": "The Semmerstones",
+"note": "Thirty rune-carved white stones on a hill with Summer regio",
+"r": "Causse"
+},
+{
+"k": "town",
+"n": "Lacre",
+"note": "Well-defended port known as a place of adventure",
+"r": "Lacuve"
+},
+{
+"k": "landmark",
+"n": "The Golden Causeway",
+"note": "White granite arch summoning a magical bridge across the Semmerlak",
+"r": "Lacuve"
+},
+{
+"k": "landmark",
+"n": "Rose Towers",
+"note": "Former watchtowers around Lacre, now pilgrimage site for Pride",
+"r": "Lacuve"
+},
+{
+"k": "landmark",
+"n": "The Adamant Gate",
+"note": "Rebuilt unbreakable white granite gate blocking the mountain pass",
+"r": "Estmure"
+},
+{
+"k": "landmark",
+"n": "Estcastle",
+"note": "Hill tower turned armed camp, largely held by Imperial Orcs",
+"r": "Estmure"
+},
+{
+"k": "town",
+"n": "Auvanne",
+"note": "Famous town of fine smiths, once renowned farriers",
+"r": "Ferrond"
+},
+{
+"k": "landmark",
+"n": "Endric's Hill",
+"note": "Barrow mound of Lord Endric and other glorious Dawnish knights",
+"r": "Ferrond"
+}
+]
+},
+"Sermersuaq": {
+"key": "cd680614239f357c",
+"places": [
+{
+"k": "landmark",
+"n": "Olgafsdottirshal",
+"note": "Jotun-built rank 2 castle dominating the hot springs",
+"r": "Tanikipari"
+},
+{
+"k": "landmark",
+"n": "Fortress of Kalant",
+"note": "Jotun-style rank 2 fortress built by Igya Olgafsdottir",
+"r": "Stark"
+},
+{
+"k": "landmark",
+"n": "The Pride of Ikka's Tears",
+"note": "Mithril mine cutting into the Face of Ikka glacier",
+"r": "Suaq Fount"
+},
+{
+"k": "landmark",
+"n": "The Stonefield Ice Caves",
+"note": "Former ilium Bourse resource, ceded to the Thule",
+"r": "Silver Peaks"
+},
+{
+"k": "landmark",
+"n": "Face of Ikka",
+"note": "Great glacier hiding ruined troll artefacts",
+"r": "Suaq Fount"
+},
+{
+"k": "village",
+"n": "Wreck",
+"note": "Small settlement around rib-bones of a gigantic ancient ship",
+"r": "East Floes"
+},
+{
+"k": "city",
+"n": "Atalaq",
+"note": "Largest permanent settlement in Sermersuaq, on Atkonaroq",
+"r": "Sealtoq"
+},
+{
+"k": "landmark",
+"n": "Stonefields",
+"note": "Cratered rocky plain with tempest jade veins and mana sites",
+"r": "Silver Peaks"
+},
+{
+"k": "landmark",
+"n": "Citadel of Silver and Bone",
+"note": "Thule fortification called forth from the Summer realm",
+"r": "Silver Peaks"
+},
+{
+"k": "village",
+"n": "Rest",
+"note": "Hall and garrison welcoming Navarr, captured by Jotun",
+"r": "Stark"
+},
+{
+"k": "landmark",
+"n": "The Sentinel's Rest",
+"note": "Partially ruined tower, Vigilance pilgrimage site and beacon",
+"r": "Stark"
+},
+{
+"k": "landmark",
+"n": "The Grave of the Giants",
+"note": "Ice-cavern where great sea-creatures go to die",
+"r": "Suaq Wastes"
+},
+{
+"k": "landmark",
+"n": "The Hall of the Hunters",
+"note": "Haven for monster hunters on Lake Atkonaroq's shores",
+"r": "Suaq Wastes"
+},
+{
+"k": "landmark",
+"n": "The Hot Springs of Taniki",
+"note": "Healing hot spring lagoon within a strong regio",
+"r": "Tanikipari"
+}
+]
+},
+"Skallahn": {
+"key": "aa182fdb1cf130cd",
+"places": [
+{
+"k": "city",
+"n": "Kierheim",
+"note": "Walled port city, main settlement of Skallahn",
+"r": "Bjarkey"
+},
+{
+"k": "landmark",
+"n": "The Shining Caverns",
+"note": "Deep mithril mines in the high peaks",
+"r": "Eyrarfell"
+},
+{
+"k": "landmark",
+"n": "The Broken Chasm",
+"note": "Wide chasm quarry of white marble and granite",
+"r": "Ulfrsmoor"
+},
+{
+"k": "landmark",
+"n": "Ulfrsborg",
+"note": "Squat, powerful fortification of strength 3,000",
+"r": "Ulfrsmoor"
+},
+{
+"k": "landmark",
+"n": "The Locked Door",
+"note": "Rune-inscribed white granite standing stones on a hilltop",
+"r": "Mindrkyst"
+},
+{
+"k": "landmark",
+"n": "Temple of Ulfrskelf",
+"note": "Most sacred Jotun temple at bottom of deep gorge",
+"r": "Ulfrsmoor"
+},
+{
+"k": "landmark",
+"n": "Steelweaver's Crucible",
+"note": "Vast forge producing arms and armour for Jotun armies",
+"r": "Eyrarfell"
+},
+{
+"k": "landmark",
+"n": "Iron Banner",
+"note": "Ruined fortification built by Emperor Guntherm",
+"r": "Iron Stand"
+},
+{
+"k": "town",
+"n": "Overgaard",
+"note": "Town built in and around the Iron Banner ruins",
+"r": "Iron Stand"
+},
+{
+"k": "town",
+"n": "Einarshal",
+"note": "Greatest mining town, home of Shining Caverns thralls",
+"r": "Eyrarfell"
+},
+{
+"k": "village",
+"n": "Fisk",
+"note": "Largest fishing village, home of Eisa Winterborn",
+"r": "Mindrkyst"
+},
+{
+"k": "town",
+"n": "Drakenberg",
+"note": "Largest settlement in the region, ruled by Jarl Gorm",
+"r": "Mindrkyst"
+}
+]
+},
+"Skarsind": {
+"key": "29482adcaa4daba2",
+"places": [
+{
+"k": "city",
+"n": "Gildenheim",
+"note": "Largest settlement, rebuilt by orcs; over frozen rune-carved cavern",
+"r": "Gildermark"
+},
+{
+"k": "landmark",
+"n": "Legion's Rookery",
+"note": "Converted white granite hall, spiritual centre for Imperial Orcs",
+"r": "Gildermark"
+},
+{
+"k": "landmark",
+"n": "Black Forge",
+"note": "Ethengraw smithies in hills near Gildenheim",
+"r": "Gildermark"
+},
+{
+"k": "landmark",
+"n": "Brilliant Shore",
+"note": "Large white granite quarry near Gildenheim",
+"r": "Gildermark"
+},
+{
+"k": "landmark",
+"n": "Sorrowful Tunnels",
+"note": "Ancient troll delve with mithril seams and dolorous aura",
+"r": "Gildermark"
+},
+{
+"k": "landmark",
+"n": "Red Blade Memorial",
+"note": "Memorial and base for the Fellowship of the Red Blade",
+"r": "Gildermark"
+},
+{
+"k": "landmark",
+"n": "Halls of Worth",
+"note": "Mountain halls where orc oathwrights explore magical traditions",
+"r": "Gildermark"
+},
+{
+"k": "landmark",
+"n": "The Will of the Wintermark",
+"note": "Hilltop fortification with beacon defending Skarsind from Thule",
+"r": "Skogei Glens"
+},
+{
+"k": "landmark",
+"n": "Ashen Tears Wayhouse",
+"note": "Fortified compound, hub for Navarr in Skarsind",
+"r": "Skogei Glens"
+},
+{
+"k": "town",
+"n": "Skogei",
+"note": "Forest settlement, burnt in 371YE, recaptured 377YE",
+"r": "Skogei Glens"
+},
+{
+"k": "landmark",
+"n": "Goeki Expanses",
+"note": "Large prosperous area rich in dragonbone",
+"r": "Skogei Glens"
+},
+{
+"k": "landmark",
+"n": "Sylvihrafn",
+"note": "Stone circle providing crystal mana on Miekarova border",
+"r": "Skogei Glens"
+},
+{
+"k": "landmark",
+"n": "Ice Road",
+"note": "Northern pass to Neeyukir, Imperial Orc controlled",
+"r": "Skogei Glens"
+},
+{
+"k": "landmark",
+"n": "Wulfric's Fall",
+"note": "Pass to Miechernya, also called Ustyma's Gate",
+"r": "Skogei Glens"
+},
+{
+"k": "landmark",
+"n": "Krampushall",
+"note": "Ruined hall of the Krampus, destroyed by Jotun",
+"r": "Pakaanan's Pass"
+},
+{
+"k": "landmark",
+"n": "Clattering Gulley",
+"note": "Destroyed rock crevasse where runesmiths collected mana crystals",
+"r": "Pakaanan's Pass"
+},
+{
+"k": "landmark",
+"n": "Pakaanan's tower",
+"note": "Vanished mammoth bone tower, now circle of purple heather",
+"r": "Pakaanan's Pass"
+},
+{
+"k": "landmark",
+"n": "White Lake",
+"note": "High mountain lake above the pass, small-group route",
+"r": "Pakaanan's Pass"
+},
+{
+"k": "landmark",
+"n": "Crow's Keep",
+"note": "Old lookout tower being rebuilt into Thule fortification",
+"r": "Crow’s Ridge"
+},
+{
+"k": "landmark",
+"n": "Crow's Path",
+"note": "Northern pass connecting to the Silver Peaks",
+"r": "Crow’s Ridge"
+},
+{
+"k": "landmark",
+"n": "Gate of Sorrows",
+"note": "Thule-controlled pass north to Neeyukir",
+"r": "Crow’s Ridge"
+},
+{
+"k": "town",
+"n": "Krysse",
+"note": "Forest settlement and trade centre with Varushka, seasonal markets",
+"r": "Estermark"
+},
+{
+"k": "town",
+"n": "Gulhule",
+"note": "Valley settlement known for runesmiths and weaponry",
+"r": "Estermark"
+},
+{
+"k": "landmark",
+"n": "Wells of Janon",
+"note": "Extensive mineworkings where Gulhule smiths took refuge",
+"r": "Estermark"
+},
+{
+"k": "town",
+"n": "Solvi",
+"note": "Well-defended foresting town, base for Imperial liberation campaigns",
+"r": "Solvihill"
+},
+{
+"k": "landmark",
+"n": "House of the Broken Shield",
+"note": "Memorial home for disabled orcs near Solvi",
+"r": "Solvihill"
+},
+{
+"k": "landmark",
+"n": "Palace of Flowers",
+"note": "Yerende sept palace built in 385YE",
+"r": "Solvihill"
+},
+{
+"k": "town",
+"n": "Torfast",
+"note": "Fortified town, heart of the Northern trade network",
+"r": "Southpine"
+},
+{
+"k": "landmark",
+"n": "Ossuary",
+"note": "Temple of the Illarawm sept",
+"r": "Southpine"
+}
+]
+},
+"Spiral": {
+"key": "55265bb0060e8e7b",
+"places": [
+{
+"k": "city",
+"n": "Apulian",
+"note": "The \"City of Nets\", fortified League city with docks and palace",
+"r": "Apulus"
+},
+{
+"k": "landmark",
+"n": "Lighthouse at Apulian",
+"note": "Former great lighthouse spire, destroyed during the Grendel invasion",
+"r": "Apulus"
+},
+{
+"k": "landmark",
+"n": "Black Plateau",
+"note": "Great plateau of volcanic glass with a dire, malign reputation",
+"r": "Screed"
+},
+{
+"k": "landmark",
+"n": "Onyx Path",
+"note": "Major pass linking Optarion and Ateri",
+"r": "Ateri"
+},
+{
+"k": "landmark",
+"n": "Fort Mezudan",
+"note": "Ruined fortress known as the Fist, destroyed by magical storm",
+"r": "Ateri"
+},
+{
+"k": "landmark",
+"n": "Crow Road",
+"note": "Major pass linking Willstone and Cinion",
+"r": "Cinion"
+},
+{
+"k": "landmark",
+"n": "Damakan's Forge",
+"note": "Former site in the hills at the Crow Road's end",
+"r": "Cinion"
+},
+{
+"k": "landmark",
+"n": "Twilight Gate",
+"note": "Wide pass linking Proceris and northern Ossuary",
+"r": "Ossuary"
+},
+{
+"k": "landmark",
+"n": "Ballaghadruh",
+"note": "Fortification at the southern end of the Twilight Gate",
+"r": "Ossuary"
+},
+{
+"k": "landmark",
+"n": "Apulian Way",
+"note": "Coastal pass linking southern Apulus with northern Mareave",
+"r": "Apulus"
+},
+{
+"k": "landmark",
+"n": "Ossen's Spire",
+"note": "Spire near which the Block stands",
+"r": "Cinion"
+},
+{
+"k": "landmark",
+"n": "The Block",
+"note": "Mithril construction in blasted grove shielding spires from the Plateau",
+"r": "Cinion"
+},
+{
+"k": "landmark",
+"n": "The Legacy",
+"note": "Vast, mostly played-out mithril mine complex",
+"r": "Ossuary"
+},
+{
+"k": "landmark",
+"n": "Spire of Ankarien",
+"note": "Ruined ancient spire, once home to a famed library",
+"r": "Ankra"
+},
+{
+"k": "village",
+"n": "Spire of Endless Horizen",
+"note": "Best known settlement, home to the architect Tiborion",
+"r": "Ankra"
+},
+{
+"k": "landmark",
+"n": "Solen's Doubt",
+"note": "Overrun spire dedicated to experimental philosophy; battle site",
+"r": "Apstrus"
+}
+]
+},
+"Tassato": {
+"key": "89a65f8a00394bb7",
+"places": [
+{
+"k": "village",
+"n": "Cevia",
+"note": "Fortified village guarding a river crossing where two trods meet.",
+"r": "Cascatas"
+},
+{
+"k": "landmark",
+"n": "Sapphire Stair",
+"note": "Masterwork of locks on the Vassa, built for Emperor Giovanni.",
+"r": "Cascatas"
+},
+{
+"k": "landmark",
+"n": "Red Rock",
+"note": "Flat stone in hills above Cevia bearing a mural.",
+"r": "Cascatas"
+},
+{
+"k": "landmark",
+"n": "Arratan Gamble",
+"note": "White granite quarry; Bourse resource.",
+"r": "Enterio"
+},
+{
+"k": "landmark",
+"n": "Jarmish Lodge",
+"note": "Ruined exotic estate built by Jarmish traders, burned 385YE.",
+"r": "Enterio"
+},
+{
+"k": "town",
+"n": "Tagliona",
+"note": "Small woodcutting town supplying wood to boat-builders.",
+"r": "Madeiras"
+},
+{
+"k": "landmark",
+"n": "La Redotta Rezia",
+"note": "Keep, walls and watch towers on the city's western approach.",
+"r": "Tassato Mestra"
+},
+{
+"k": "landmark",
+"n": "Street of Pleasures",
+"note": "West-bank street of brothels and dubious goods.",
+"r": "Tassato Mestra"
+}
+]
+},
+"Temeschwar": {
+"key": "e9c654cdbc768f85",
+"places": [
+{
+"k": "city",
+"n": "Temeschwar",
+"note": "Northernmost great League city, occupies most of Hanuri",
+"r": "Hanuri"
+},
+{
+"k": "landmark",
+"n": "The Walls of Temeschwar",
+"note": "Great white granite walls with nine towers around the city",
+"r": "Hanuri"
+},
+{
+"k": "landmark",
+"n": "The Fortress of Salt",
+"note": "Bourse mithril resource near the border with Karov",
+"r": "Metri"
+},
+{
+"k": "landmark",
+"n": "Mellfort",
+"note": "Ancient ruined hillfort, now the Reaper's Repose retreat",
+"r": "Locul"
+},
+{
+"k": "landmark",
+"n": "Mellfort Peak",
+"note": "Mountain once called Suyan, dwarfing surrounding territory",
+"r": "Locul"
+},
+{
+"k": "village",
+"n": "Descent",
+"note": "Mining village around open sinkhole; green iron mined below",
+"r": "Locul"
+},
+{
+"k": "landmark",
+"n": "Lorenzo's Deep Pockets",
+"note": "Massive sinkhole with lake and ancient mine workings",
+"r": "Vardstein Vale"
+}
+]
+},
+"The Barrens": {
+"key": "e396a56097f00c1e",
+"places": [
+{
+"k": "town",
+"n": "Drycastle",
+"note": "Most prominent Imperial settlement in Dawnguard before Druj invasion",
+"r": "Dawnguard"
+},
+{
+"k": "landmark",
+"n": "Towers of the Dawn",
+"note": "Ruined four white granite tower-keeps on western border",
+"r": "Dawnguard"
+},
+{
+"k": "landmark",
+"n": "White Bear",
+"note": "Thirty-foot statue of rearing ice bear amid ruined towers",
+"r": "Dawnguard"
+},
+{
+"k": "landmark",
+"n": "Eaves of Peytaht",
+"note": "Massive cultivated weirwood grove on forest's northern borders",
+"r": "Heart of Peytaht"
+},
+{
+"k": "landmark",
+"n": "Great Forest of Peytaht",
+"note": "Great forest possessed of some dark watchful spirit",
+"r": "Heart of Peytaht"
+},
+{
+"k": "landmark",
+"n": "Dourfell Keep",
+"note": "Destroyed hill fortification of briar community around Spring regio",
+"r": "Hope's Rest"
+},
+{
+"k": "landmark",
+"n": "The Fangs",
+"note": "Rocky columns in Barren Sea mined for mithril",
+"r": "Bitter Strand"
+},
+{
+"k": "landmark",
+"n": "Last Battle Wayhouse",
+"note": "First grand Navarr wayhouse, on edge of the Mallum",
+"r": "The Bleaks"
+},
+{
+"k": "landmark",
+"n": "Spires of Dusk",
+"note": "Druj fortress guarding access to Druj lands, now Houndsgate",
+"r": "The Plains of Teeth"
+}
+]
+},
+"Therunin": {
+"key": "4973216fc6d2840c",
+"places": [
+{
+"k": "landmark",
+"n": "The Thimble",
+"note": "Bourse resource producing weirwood, now lost to the vallorn",
+"r": "Eastring"
+},
+{
+"k": "landmark",
+"n": "Feverwater",
+"note": "Massive freshwater lake along whose shores East Ashes stretches",
+"r": "East Ashes"
+},
+{
+"k": "landmark",
+"n": "The Docks at Feverwater",
+"note": "Ancient Terunael quays of weirwood and white granite",
+"r": "East Ashes"
+},
+{
+"k": "village",
+"n": "Mudlark's Haven",
+"note": "Fortified stilted steading on the Feverwater, now Druj-held",
+"r": "East Ashes"
+},
+{
+"k": "landmark",
+"n": "Holt of the Oak",
+"note": "Ruined weirwood fortification built by the Great Forest Orcs",
+"r": "Lower Tarn Valley"
+},
+{
+"k": "town",
+"n": "Peakedge Stead",
+"note": "Ruined tree-top town of healing, burned by the Druj",
+"r": "Peakedge Song"
+},
+{
+"k": "village",
+"n": "Steading of Ruis Farkas",
+"note": "Small, politically active steading",
+"r": "East Ashes"
+},
+{
+"k": "landmark",
+"n": "Fever's Wake",
+"note": "Shunned former Glade of the Dead whose corpses vanished",
+"r": "East Ashes"
+},
+{
+"k": "village",
+"n": "Return",
+"note": "Largest steading, fortified with watchtowers; now abandoned",
+"r": "Upper Tarn Valley"
+}
+]
+},
+"Tromsa": {
+"key": "a6bcfeba49d00008",
+"places": [
+{
+"k": "landmark",
+"n": "Oksenesfestsal",
+"note": "Massive adamant-reinforced fortification, seat of the Jarl of Tromsa",
+"r": "Tromsdalen"
+},
+{
+"k": "city",
+"n": "Veerkarsa",
+"note": "Largest settlement in the territory, beneath snow-capped mountains",
+"r": "Mjosa"
+},
+{
+"k": "landmark",
+"n": "Skaldi's Watch",
+"note": "White granite quarry where Skaldi reputedly buried her axe",
+"r": "Nemfjord"
+},
+{
+"k": "landmark",
+"n": "Lake Karnakadatha",
+"note": "Warm star-formed lake yielding star metal and strange fish",
+"r": "Skyfall Waste"
+},
+{
+"k": "landmark",
+"n": "Mount Majastind",
+"note": "Great mountain at the centre of Tromsa",
+"r": "Majastind"
+},
+{
+"k": "landmark",
+"n": "Kirkja of Ulvenwar",
+"note": "Kirkja on Majastind's slopes, also the Jarl's hall",
+"r": "Majastind"
+},
+{
+"k": "town",
+"n": "Viheltavathorn",
+"note": "Small town around Jarl's fortified tower, destroyed by Imperials",
+"r": "Rikskog"
+},
+{
+"k": "landmark",
+"n": "Nemfjord",
+"note": "Vast fjord lined by a dozen small settlements",
+"r": "Nemfjord"
+}
+]
+},
+"Upwold": {
+"key": "168bb9e6f60fb485",
+"places": [
+{
+"k": "town",
+"n": "Stockland",
+"note": "Sprawling market town known for sheep, cattle markets and breweries.",
+"r": "Stock March"
+},
+{
+"k": "landmark",
+"n": "Eastern Guard",
+"note": "Fortress watching Miaren forest and the sinkhole's trogoni.",
+"r": "Birchland"
+},
+{
+"k": "landmark",
+"n": "The Woldstone",
+"note": "Ancient menhir, first raised by landskeepers; centre of Autumn regio.",
+"r": "Ashbrook"
+},
+{
+"k": "village",
+"n": "Mumford",
+"note": "Sleepy village on the Meade, famous for its Spring fair.",
+"r": "Stock March"
+},
+{
+"k": "landmark",
+"n": "the Mummers",
+"note": "Ring of seven monoliths north of Mumford; Night regio.",
+"r": "Stock March"
+},
+{
+"k": "landmark",
+"n": "Lorenzo's Deep Pockets",
+"note": "Massive sinkhole, the Bloody Great Hole, home to trogoni.",
+"r": "Birchland"
+},
+{
+"k": "landmark",
+"n": "Sutton Stone Quarries",
+"note": "Bourse resource producing white granite.",
+"r": "The Heath"
+},
+{
+"k": "landmark",
+"n": "Well of Shadows",
+"note": "Magical door in ancient oak east of King's Stoke.",
+"r": "Tower March"
+},
+{
+"k": "landmark",
+"n": "Moonwater Hall",
+"note": "Ruined Faraden trading enclave near King's Stoke, decommissioned.",
+"r": "Tower March"
+},
+{
+"k": "village",
+"n": "Ashill",
+"note": "Community covered in soot from charcoal burning.",
+"r": "Ashbrook"
+},
+{
+"k": "town",
+"n": "Sweetroot",
+"note": "Prosperous market town cultivating liquorice.",
+"r": "Ashbrook"
+},
+{
+"k": "landmark",
+"n": "Walksend",
+"note": "Old oak wood where first Marchers ended their march.",
+"r": "Ashbrook"
+},
+{
+"k": "landmark",
+"n": "Oakwood monastery",
+"note": "Monastery whose monks are known for excellent physicks.",
+"r": "Ashbrook"
+},
+{
+"k": "landmark",
+"n": "Afal on Ash",
+"note": "Stand of beehive-hung silver trees.",
+"r": "Ashbrook"
+},
+{
+"k": "landmark",
+"n": "Good Leaf Gardens",
+"note": "Wayhouse receiving herb donations from Navarr traders.",
+"r": "Birchland"
+},
+{
+"k": "village",
+"n": "Redston",
+"note": "Village birthplace of Marcher hero Tom Drake.",
+"r": "The Heath"
+},
+{
+"k": "landmark",
+"n": "Tom's Orchard",
+"note": "Apple woods where Tom Drake is buried; pilgrimage site.",
+"r": "The Heath"
+},
+{
+"k": "landmark",
+"n": "Applewood",
+"note": "Sprawling wood known for fine, fat apples.",
+"r": "Stock March"
+},
+{
+"k": "village",
+"n": "King's Stoke",
+"note": "Village in cleared woods, site of battle against Dawn's King.",
+"r": "Tower March"
+},
+{
+"k": "landmark",
+"n": "Borsdell Hall",
+"note": "Centre of learning for battle magic, founded by Brigit.",
+"r": "Tower March"
+}
+]
+},
+"Verthandi": {
+"key": "107c0e2c6826e7ca",
+"places": [
+{
+"k": "landmark",
+"n": "Stone Forest",
+"note": "Petrified forest with hot springs; vast herb garden tended by blind slaves",
+"r": "Askja"
+},
+{
+"k": "landmark",
+"n": "Őrnhjorfal",
+"note": "White granite fortress over a Day regio of Hinodir",
+"r": "Askja"
+},
+{
+"k": "landmark",
+"n": "Houses of Silence",
+"note": "Cave tombs of mummified orcs; rich source of crystal mana",
+"r": "Tinfjalla"
+},
+{
+"k": "landmark",
+"n": "Wheel of Sighs",
+"note": "Great horizontal wooden wheel turned by orc prisoners as punishment",
+"r": "Hengill"
+},
+{
+"k": "town",
+"n": "Samkǒma",
+"note": "Major settlement on northern shores of Lake Dauthötter",
+"r": "Hengill"
+},
+{
+"k": "landmark",
+"n": "Lake Dauthötter",
+"note": "Large warm lake on the border with Urdur, rarely freezes",
+"r": "Hengill"
+},
+{
+"k": "landmark",
+"n": "Feyanksyothen",
+"note": "Deep, rich mithril mine with great dragon carving above gate",
+"r": "Yurah"
+},
+{
+"k": "town",
+"n": "Skjuhalm",
+"note": "Largest settlement, on northern shores of the great lake",
+"r": "Erskjuvaten"
+},
+{
+"k": "landmark",
+"n": "Juvaten Cascade",
+"note": "Waterfall feeding the great shallow lake",
+"r": "Erskjuvaten"
+},
+{
+"k": "landmark",
+"n": "Mount Huversk",
+"note": "Unscalable mountain down which the Juvaten Cascade flows",
+"r": "Erskjuvaten"
+},
+{
+"k": "town",
+"n": "Sasuihk",
+"note": "Largest settlement in Yurah, beside a deep mountain pool",
+"r": "Yurah"
+},
+{
+"k": "landmark",
+"n": "Virt Sasuihk Ussa",
+"note": "Crystal clear waterfall venerated by some Thule",
+"r": "Yurah"
+}
+]
+},
+"Volodmartz": {
+"key": "9bbb968c7d6a3eb8",
+"places": [
+{
+"k": "town",
+"n": "Triosk",
+"note": "Riverside trade town with fish-dam and bridge into Karsk",
+"r": "Livardz"
+},
+{
+"k": "village",
+"n": "Void",
+"note": "Vale of isolationist cabalists in western foothills",
+"r": "Brez"
+},
+{
+"k": "landmark",
+"n": "Deep Chamber",
+"note": "Mine delving into the mountain roots near Void",
+"r": "Brez"
+},
+{
+"k": "landmark",
+"n": "The Granites of Veltsgorsk",
+"note": "White granite Bourse resource high in eastern peaks",
+"r": "Brez"
+},
+{
+"k": "village",
+"n": "Ruin",
+"note": "Destroyed mining vale, once Vikram's Haven, watched by Wardens",
+"r": "Brez"
+},
+{
+"k": "village",
+"n": "Vale of Gorazima",
+"note": "Vale near Ruin keen to avoid similar fate",
+"r": "Brez"
+},
+{
+"k": "landmark",
+"n": "Sungold Pass",
+"note": "Terunael mineworkings and ruins on the Traveller, ceded to Thule",
+"r": "Opascari"
+},
+{
+"k": "landmark",
+"n": "The Traveller",
+"note": "Easternmost peak of Opascari mountains",
+"r": "Opascari"
+},
+{
+"k": "landmark",
+"n": "The Hunt of Alderei the Fair",
+"note": "Weirwood forest Bourse resource at foot of southern peaks",
+"r": "Opascari"
+},
+{
+"k": "landmark",
+"n": "Zoria's Cave",
+"note": "Cavern at the foot of the Black Hill",
+"r": "Opascari"
+},
+{
+"k": "landmark",
+"n": "Black Hill",
+"note": "Hill in the Opascari mountains",
+"r": "Opascari"
+},
+{
+"k": "landmark",
+"n": "Alderei's Run",
+"note": "Valley battlefield where Alderei's forces were destroyed",
+"r": "Murupa"
+},
+{
+"k": "landmark",
+"n": "The Star Caverns",
+"note": "Caves north of Alderei's Run, former Day regio",
+"r": "Murupa"
+},
+{
+"k": "landmark",
+"n": "Sumisev Peegel",
+"note": "Regio in woods from which Shepherds of Ash emerged",
+"r": "Livardz"
+},
+{
+"k": "village",
+"n": "Runa's Loss",
+"note": "Legendary vale and perilous pilgrimage site for wardens",
+"r": "Suvretz"
+}
+]
+},
+"Weirwater": {
+"key": "bc4e588cd0e7f109",
+"places": [
+{
+"k": "town",
+"n": "Applefell",
+"note": "Sprawling hill town surrounded by small farms, known for apple orchards.",
+"r": "Garthmoor"
+},
+{
+"k": "town",
+"n": "Hawthorn",
+"note": "Small town of lush gardens behind a hedge; witch weaver circle.",
+"r": "Hawksmoor"
+},
+{
+"k": "town",
+"n": "Culwich",
+"note": "Large rich port town known for flax and wool.",
+"r": "Sandling"
+},
+{
+"k": "landmark",
+"n": "Sentinel’s Folly",
+"note": "Ancient shattered white granite tower overlooking the Semmerlak.",
+"r": "Sandling"
+},
+{
+"k": "landmark",
+"n": "Bardic Academy",
+"note": "Bardic Academy of Ozren de Orzel near Belletain.",
+"r": "Sandling"
+},
+{
+"k": "village",
+"n": "Belletain",
+"note": "Site of the Bardic Academy of Ozren de Orzel.",
+"r": "Sandling"
+},
+{
+"k": "landmark",
+"n": "Spiral Castle",
+"note": "Pre-Imperial castle in a weirwood forest, within a Summer regio.",
+"r": "Weirmoor"
+},
+{
+"k": "landmark",
+"n": "Weirwater Vales",
+"note": "Eerie weirwood forest Bourse resource producing weirwood.",
+"r": "Wickmoor"
+},
+{
+"k": "landmark",
+"n": "Giritane's Gaze",
+"note": "Vast white stone mandowla statue on a hill, beacon.",
+"r": "Wickmoor"
+}
+]
+},
+"Zenith": {
+"key": "56462b2d178e5dbb",
+"places": [
+{
+"k": "landmark",
+"n": "Crucible of Fate",
+"note": "Vast foundry where Urizen artisans and architects build bespoke ushabti",
+"r": "Iteri"
+},
+{
+"k": "landmark",
+"n": "Endsmeet",
+"note": "Spire studying interaction between people; overrun by the Druj",
+"r": "Occursion"
+},
+{
+"k": "landmark",
+"n": "Bountiful Autumn",
+"note": "Two lakes in an Autumn regio, traditional for weddings",
+"r": "Occursion"
+},
+{
+"k": "landmark",
+"n": "The Stork's Gaze",
+"note": "Small forest fortification with watchtower, destroyed by the Druj",
+"r": "Lustri"
+},
+{
+"k": "landmark",
+"n": "Halls of Knowledge",
+"note": "Great Imperial magic college, vanished and relocated to Morrow",
+"r": "Clypion"
+},
+{
+"k": "landmark",
+"n": "Utique",
+"note": "River, tributary of the Couros",
+"r": "Iteri"
+},
+{
+"k": "landmark",
+"n": "Couros",
+"note": "River flowing from Redoubt in the south",
+"r": "Iteri"
+},
+{
+"k": "landmark",
+"n": "Spire Calator",
+"note": "Ancient spire where ushabti production was first codified",
+"r": "Iteri"
+},
+{
+"k": "landmark",
+"n": "Mount Lutum",
+"note": "Mountain at whose foot Spire Calator stood",
+"r": "Iteri"
+},
+{
+"k": "landmark",
+"n": "Gardens of Pallas",
+"note": "Herb garden sinecure on the Couros, burnt by the Druj",
+"r": "Iteri"
+},
+{
+"k": "landmark",
+"n": "Tower of the Fall",
+"note": "Retreat for exploring inner spiritual magic, destroyed by the Druj",
+"r": "Occursion"
+},
+{
+"k": "landmark",
+"n": "Starlight Drift of Shimmering Snow",
+"note": "Beautiful feature torn apart by the Druj",
+"r": "Occursion"
+},
+{
+"k": "landmark",
+"n": "Kespoena's Reach",
+"note": "Risen mountain formerly called Mount Polus, with crevasse",
+"r": "Occursion"
+},
+{
+"k": "landmark",
+"n": "Hall of the Risen Sun",
+"note": "White granite cathedral spire dedicated to Pride and Ambition",
+"r": "Occursion"
+},
+{
+"k": "landmark",
+"n": "Arch of the Sky",
+"note": "Former observatory spires; now white granite Bourse seat",
+"r": "Proceris"
+},
+{
+"k": "landmark",
+"n": "Golden Cascade",
+"note": "Great terraced farm in the foothills, rebuilt after Druj flood",
+"r": "Proceris"
+},
+{
+"k": "landmark",
+"n": "Storm Vault",
+"note": "Mountain site above Echostorm Spire, torn apart by Druj",
+"r": "Proceris"
+},
+{
+"k": "landmark",
+"n": "Echostorm Spire",
+"note": "Spire below the Storm Vault",
+"r": "Proceris"
+}
+]
+}
+}
