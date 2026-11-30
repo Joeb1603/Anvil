@@ -136,6 +136,14 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     its dates and how far off they are (from the viewer's clock) beside the real-world event. Its At Anvil says
     "Still to come", and its summary is written as the season so far; it's rewritten once the event's records
     arrive.
+- **Towns and places:** each region lists its named cities, towns, villages and landmarks ("Towns and places"
+  in the region panel and card, with a short note as a tooltip; a territory's regions list shows each region's
+  towns). They were read from the territory pages by Claude (`mapbuilder/extract_places.py`, `map/places.json`:
+  640 places, about $1.10) and the monthly check re-reads any territory page that changed. A town named in any
+  text links to its region's card, which says where the town is and picks it out. Names aren't linked when they
+  are also a territory, region or nation (that link wins), belong to two places, are ordinary words the wiki
+  also writes in lower case (Exile, Sanctuary, Rest), or are Anvil (named everywhere as the event). The build
+  prints how many are linked.
 - **Place summaries:** a nation, territory or region opened in the Info panel starts with an **Overview** (what
   the place is, from its wiki page) and a **Key history** (who holds it and the few most important events so far),
   written by Claude (`map/place_summaries.json`, `mapbuilder/summarise_places.py`), marked as an AI summary, with

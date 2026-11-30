@@ -58,7 +58,9 @@ function invariants(phone) {  // runs in the page
   if (st.sel) { const name = st.sel.r || st.sel.t, h2 = document.querySelector('#pbody h2');
     if (st.tab === 'place' && h2 && h2.textContent !== name && !(phone && st.sheet === 'closed')) out.push(`panel says "${h2.textContent}" but "${name}" is selected`);
     const sl = document.querySelector('.selline'); const r = sl && sl.getBoundingClientRect();
-    if (r && r.width && (r.right < svg.left || r.left > svg.right || r.bottom < svg.top || r.top > svg.bottom)) out.push(`selected "${name}" is off the map view`); }
+    // while a card shows another place, the map frames the card's place, so the panel's selection may be out of view
+    const pk = document.getElementById('peek'), card = pk && !pk.hidden ? (pk.querySelector('h3') || {}).textContent : '';
+    if (r && r.width && (!card || card === name) && (r.right < svg.left || r.left > svg.right || r.bottom < svg.top || r.top > svg.bottom)) out.push(`selected "${name}" is off the map view`); }
   return out;
 }
 

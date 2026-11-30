@@ -348,12 +348,16 @@ def timeline(state):
     return out
 
 
+NO_LINK = {"Anvil"}  # named everywhere as the place the events are held, not as a spot to look at
+
+
 def town_links(territories, holders):
     """Mark the towns whose name in text should not become a link ("nl": the reason).
 
     - "place": the name is also a territory, region or nation, whose own link wins;
     - "twice": more than one place has the name;
-    - "word": an ordinary word (one word that the wiki also writes in lower case, e.g. "exile", "sanctuary").
+    - "word": an ordinary word (one word that the wiki's text also writes in lower case, e.g. "exile", "sanctuary");
+    - "event": Anvil, named everywhere as where the events are held.
     """
     places = {t["name"] for t in territories} | {r["name"] for t in territories for r in t["regions"]} \
         | {h["id"] for h in holders} | {h["name"] for h in holders}
@@ -362,14 +366,16 @@ def town_links(territories, holders):
     lower = collections.Counter()
     if singles:
         for f in (ROOT / "wiki").rglob("*.md"):
-            for w in re.findall(r"(?<![\w'’-])([a-z][a-z'’-]+)(?![\w'’-])", f.read_text(encoding="utf-8")):
+            text = f.read_text(encoding="utf-8").split("\n---\n", 1)[-1]  # not the front matter
+            text = re.sub(r"\]\([^)]*\)|https?://\S+|#[\w-]+", " ", text)  # nor link addresses and anchors
+            for w in re.findall(r"(?<![\w'’/.-])([a-z][a-z'’-]+)(?![\w'’/-])", text):
                 if w in singles:
                     lower[w] += 1
     skipped = collections.Counter()
     for t in territories:
         for r in t["regions"]:
             for p in r.get("towns", []):
-                why = ("place" if p["n"] in places else "twice" if count[p["n"]] > 1
+                why = ("place" if p["n"] in places else "event" if p["n"] in NO_LINK else "twice" if count[p["n"]] > 1
                        else "word" if " " not in p["n"] and lower[p["n"].lower()] >= 5 else "")
                 if why:
                     p["nl"] = why; skipped[why] += 1

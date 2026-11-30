@@ -48,9 +48,13 @@ function check(expect) {  // runs in the page: where the outlined target sits re
       if (pr.length) bad.push(`${label} (opened directly): ${pr.join('; ')}`);
       const links = await p.evaluate(() => [...new Set([...document.querySelectorAll('#peek .plink')].filter(x => x.offsetParent).map(x => x.textContent))]);
       for (const text of links.filter(t => t !== label)) {
-        const ok = await p.evaluate(t => { const x = [...document.querySelectorAll('#peek .plink')].find(y => y.offsetParent && y.textContent === t); if (x) x.click(); return !!x; }, text);
-        if (!ok) continue; await p.waitForTimeout(80);
-        pr = await p.evaluate(check, text); checks++;
+        // a town's link opens its region: its tooltip names the region ("Show <region>, where <town> is, on the map")
+        const want = await p.evaluate(t => { const x = [...document.querySelectorAll('#peek .plink')].find(y => y.offsetParent && y.textContent === t); if (!x) return null;
+          const m = /^Show (.+), where .+ is, on the map$/.exec(x.title || ''); x.click(); return m ? m[1] : t; }, text);
+        if (!want) continue; await p.waitForTimeout(80);
+        pr = await p.evaluate(check, want); checks++;
+        if (want !== text) { checks++; const sub = await p.evaluate(() => (document.querySelector('#peek .sub') || {}).textContent || '');
+          if (!sub.replace(/[’‘]/g, "'").startsWith(text.replace(/[’‘]/g, "'") + ' is in ' + want)) pr.push(`card doesn't say where ${text} is ("${sub}")`); }
         if (pr.length) bad.push(`${label} → ${text}: ${pr.join('; ')}`);
         const back = await p.evaluate(() => { const x = document.querySelector('#peek .pback'); if (x) x.click(); return !!x; }); await p.waitForTimeout(60);
         const now = await p.evaluate(() => document.querySelector('#peek h3').textContent);

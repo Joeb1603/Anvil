@@ -67,6 +67,10 @@ they report) and **At Anvil** (only what was decided at the event; how it turned
 Pre-Anvil). About $1 for all of them, a couple of cents for a new season. The monthly "Check place
 summaries" workflow does this; `what: seasons` in the "Summarise events" workflow runs it by hand.
 
+Towns: `python3 -m mapbuilder.extract_places` reads each territory page's regions and points of interest and
+lists the named cities, towns, villages and landmarks in each region to `map/places.json` (about $1.10 for all;
+a territory is only read again when its page changes). The monthly check runs it; `what: towns` runs it by hand.
+
 `map/summaries.json` is the master copy; each build splits it into `map/summaries/` (an index plus one
 file per season), which is what the page downloads.
 

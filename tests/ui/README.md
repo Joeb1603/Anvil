@@ -7,9 +7,9 @@ misses. Serve the map first, then run a check:
     node tests/ui/card_links.js            # exits non-zero if anything fails
 
 - `card_links.js` opens the card for every territory and Imperial nation, on a desktop and a phone screen,
-  follows every place link in it, and checks that the card shows the place clicked, that the place is
+  follows every place link in it (a town's link opens its region, and the card must say where the town is), and checks that the card shows the place clicked, that the place is
   outlined, sits inside the visible part of the map (not under the card or sheet), is roughly centred and big
-  enough to see, and that the card's Back button returns to the card before. About 1,700 checks, a few minutes.
+  enough to see, and that the card's Back button returns to the card before. About 2,800 checks, a few minutes.
 
 - `explore.js <outdir> [steps] [seed]` is a wandering session: real taps, clicks, drags, searches, season
   changes, rotations, cards, tabs and the key, in a random (seeded) order on a phone and a desktop, the way
