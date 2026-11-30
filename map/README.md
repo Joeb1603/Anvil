@@ -125,9 +125,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Season summaries:** the season overview (Info tab, nothing selected) opens with a headline and two short
   parts, written by Claude (`map/season_summaries.json`, `mapbuilder/summarise_seasons.py`) and marked as an AI
   summary:
-  - **Going in:** the situation as the event began, from the Winds of War and Winds of Fortune published before
+  - **Pre-Anvil:** the situation as the event began, from the Winds of War and Winds of Fortune published before
     it (wars, territory won or lost, threats, and opportunities such as a Sentinel Gate opening);
-  - **What happened:** the main decisions at the event (Senate, Synod, Conclave, Military Council), then how the
+  - **At Anvil:** the main decisions at the event (Senate, Synod, Conclave, Military Council), then how the
     season's opportunities and campaigns turned out, taken only from the next season's Winds. The latest season
     has no outcomes yet; it's rewritten when the next season's pages arrive. The wiki has no timetable of eternal
     conjunctions, so only opportunities the pages describe are covered.

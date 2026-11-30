@@ -1520,8 +1520,8 @@ function init(D) {
       if (ssum) { const d = h("div", { className: "psum ssum" });
         if (ssum.h) d.append(h("div", { className: "ssh", textContent: ssum.h }));
         if (ssum.g || ssum.w) {
-          if (ssum.g) d.append(h("div", { className: "psh", textContent: "Going in" }), para("", ssum.g, { pl: {} }));
-          if (ssum.w) d.append(h("div", { className: "psh", textContent: "What happened" }), para("", ssum.w, { pl: {} }));
+          if (ssum.g) d.append(h("div", { className: "psh", textContent: "Pre-Anvil" }), para("", ssum.g, { pl: {} }));
+          if (ssum.w) d.append(h("div", { className: "psh", textContent: "At Anvil" }), para("", ssum.w, { pl: {} }));
         } else d.append(para("", ssum.s, { pl: {} }));
         d.append(h("div", { className: "src", textContent: "Summary written by AI from the season's events and the next season's reports." })); b.append(d); }
       b.append(h("div", { className: "crumb", textContent: `${evs.length} located events this season. Click a territory or region for its story.` }));

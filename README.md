@@ -61,8 +61,8 @@ each month: it writes new places and re-checks the history of places with new ev
 unless something major happened (usually well under $2 a month).
 
 Season summaries: `python3 -m mapbuilder.summarise_seasons` writes, for each season, a headline and two
-short parts to `map/season_summaries.json`: **Going in** (from the Winds of War and Fortune published before
-the event, and the changes of control they report) and **What happened** (from what was decided at the event,
+short parts to `map/season_summaries.json`: **Pre-Anvil** (from the Winds of War and Fortune published before
+the event, and the changes of control they report) and **At Anvil** (from what was decided at the event,
 plus the next season's Winds, which say how things turned out). About $1 for all of them; when a new season
 arrives, its summary and the one before it (which can now say how things turned out) are written, a couple of
 cents. The monthly "Check place summaries" workflow does this; `what: seasons` in the

@@ -4,11 +4,11 @@
     python3 -m mapbuilder.summarise_seasons --limit 3          # a few, direct calls
     python3 -m mapbuilder.summarise_seasons --batch --wait     # everything outstanding, as one batch (half price)
 
-Each season has a headline and two parts: "Going in" (from the Winds of War and Fortune published before the
-event, and its changes of control) and "What happened" (from what was decided at the event, plus the next season's
+Each season has a headline and two parts: "Pre-Anvil" (from the Winds of War and Fortune published before the
+event, and its changes of control) and "At Anvil" (from what was decided at the event, plus the next season's
 Winds, which say how things turned out). It is only sent again when any of those change. Results go to
-map/season_summaries.json, keyed by season name, as {h: headline, g: going in, w: what happened, key}. Spending is shared with the other summaries (map/summaries_cost.json, capped
-by summarise.BUDGET).
+map/season_summaries.json, keyed by season name, as {h: headline, g: Pre-Anvil, w: At Anvil, key}.
+Spending is shared with the other summaries (map/summaries_cost.json, capped by summarise.BUDGET).
 """
 from __future__ import annotations
 
