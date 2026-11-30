@@ -147,6 +147,9 @@ const ACTIONS = {
   'change the label mode': async (p, ph) => { const m = pick(['auto', 'nations', 'territories', 'regions', 'none']); if (ph) { await p.tap('#ph-opts'); await p.waitForTimeout(100); } await p.click('#lab-' + m); if (ph) await p.tap('#ph-opts'); return m; },
   'open the key and pick a nation': async (p, ph) => { if (ph) { await p.tap('#ph-key'); await p.waitForTimeout(150); } const n = await p.locator('#nk button:visible').count(); if (!n) return null; await p.locator('#nk button:visible').nth(Math.floor(rnd() * n)).click(); return ''; },
   'Escape': async p => { await p.keyboard.press('Escape'); return ''; },
+  'change the theme': async (p, ph) => { const t = pick(['auto', 'light', 'dark']); if (ph) { await p.tap('#ph-opts'); await p.waitForTimeout(100); } await p.click('#theme-' + t);
+    const on = await p.evaluate(() => document.documentElement.dataset.theme || 'auto'); if (ph) await p.tap('#ph-opts');
+    if (on !== t) townMiss = `picked the ${t} theme but the page is ${on}`; return t; },
   'toggle colour-blind patterns': async (p, ph) => { if (ph) { await p.tap('#ph-opts'); await p.waitForTimeout(100); } await p.click('#show-cb'); if (ph) await p.tap('#ph-opts'); return ''; },
   'turn the phone sideways': async (p, ph, o) => { if (!ph) return null; await p.setViewportSize({ width: o.viewport.height + 180, height: o.viewport.width }); await p.waitForTimeout(250); return 'sideways'; },
   'turn the phone upright': async (p, ph, o) => { if (!ph) return null; await p.setViewportSize(o.viewport); return ''; },

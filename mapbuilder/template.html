@@ -1,4 +1,5 @@
 <title>Empire Atlas</title>
+<script>try { const t = localStorage.getItem("atlas.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya+Sans+SC:wght@500;700&display=swap">
 <style>
@@ -396,6 +397,11 @@ details.hist summary { cursor: pointer; font-weight: 700; }
       </div>
       <label class="check"><input type="checkbox" id="show-names" checked> Nation names</label>
       <label class="check" title="Colours chosen to stay distinct for colour-blind eyes, and a different texture for each Imperial nation"><input type="checkbox" id="show-cb"> Colour-blind mode</label>
+      <div class="labgroup">Theme
+        <div class="seg" role="group" aria-label="Light or dark theme">
+          <button id="theme-auto" aria-pressed="true" title="Follow this device's setting">Auto</button><button id="theme-light" aria-pressed="false">Light</button><button id="theme-dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
       <label class="check"><input type="checkbox" id="show-fight" checked> Fighting</label>
       <label class="check"><input type="checkbox" id="show-marks" checked> Event counts</label>
       <div class="search">
@@ -1904,6 +1910,13 @@ function init(D) {
   for (const m of LABS) $("lab-" + m).onclick = () => { st.lab = m; st.labOverride = null; for (const x of LABS) $("lab-" + x).setAttribute("aria-pressed", x === m); paint(); };
   $("show-names").onchange = e => { st.names = e.target.checked; paint(); };
   $("show-cb").checked = cbOn;
+  // light, dark, or (auto) whatever the device is set to: the CSS reads data-theme on <html>
+  const themeBtns = () => { const t = document.documentElement.dataset.theme || "auto"; for (const x of ["auto", "light", "dark"]) $("theme-" + x).setAttribute("aria-pressed", t === x); };
+  for (const x of ["auto", "light", "dark"]) $("theme-" + x).onclick = () => {
+    if (x === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = x;
+    try { localStorage.setItem("atlas.theme", x); } catch (e) {}
+    themeBtns(); nkSeason = -1; st.keep = true; render(); st.keep = false; };
+  themeBtns();
   $("show-cb").onchange = e => { cbOn = e.target.checked; document.documentElement.toggleAttribute("data-cb", cbOn); try { localStorage.setItem("atlas.cb", cbOn ? "1" : "0"); } catch (x) {} nkSeason = -1; st.keep = true; render(); st.keep = false; };  // the panel stays where it was
   $("show-fight").onchange = e => { st.fight = e.target.checked; frontiers(); paint(); };
   for (const [id, tab] of [["tab-place", "place"], ["tab-holders", "holders"], ["tab-history", "history"]]) $(id).onclick = () => { if (phone() && st.sheet === "closed") st.sheet = "half"; if (tab !== st.tab) { st.iso = null; if (tab !== "place") st.sel = null; st.back = []; leaveList(); } st.tab = tab; render(); };
