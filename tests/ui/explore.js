@@ -27,7 +27,7 @@ function invariants(phone) {  // runs in the page
   }
   // overlapping controls: buttons/links/inputs in the chrome (not the map) that overlap each other
   // (inline links in running text are left out: one that wraps onto two lines has a box spanning both)
-  const ctl = [...document.querySelectorAll('.top button, .top input, .rail button, .rail input, .zoom button, #ph-key, .tabs button, #handle, #peek button, #peek a')]
+  const ctl = [...document.querySelectorAll('.top button, .top input, .rail button, .rail input, .zoom button, #ph-key, .tabs button, #handle, #peek button, #peek a, #pbody button.back, #pbody .crumb button, #pbody .crumb a')]
     .filter(e => vis(e) && !e.classList.contains('plink') && !e.closest('p, .src'));
   for (let i = 0; i < ctl.length; i++) for (let j = i + 1; j < ctl.length; j++) {
     const a = ctl[i].getBoundingClientRect(), b = ctl[j].getBoundingClientRect();
@@ -61,6 +61,9 @@ function invariants(phone) {  // runs in the page
     // while a card shows another place, the map frames the card's place, so the panel's selection may be out of view
     const pk = document.getElementById('peek'), card = pk && !pk.hidden ? (pk.querySelector('h3') || {}).textContent : '';
     if (r && r.width && (!card || card === name) && (r.right < svg.left || r.left > svg.right || r.bottom < svg.top || r.top > svg.bottom)) out.push(`selected "${name}" is off the map view`); }
+  // a place reached from another place or nation offers a way back to it
+  if (st.sel && st.tab === 'place' && st.back.length && !(phone && st.sheet === 'closed') && !document.querySelector('#pbody button.back'))
+    out.push(`no Back button on "${st.sel.r || st.sel.t}", reached from another place`);
   // punctuation stranded at the start of a line, away from the word or link before it (". The Senate…")
   for (const para of document.querySelectorAll('#pbody p, #peek p')) {
     if (!para.offsetParent) continue;

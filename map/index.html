@@ -329,7 +329,8 @@ details.hist summary { cursor: pointer; font-weight: 700; }
   .grip { width: 40px; height: 4px; border-radius: 2px; background: var(--line); }
   #htitle { font-family: var(--display); font-weight: 700; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .tabs button { padding: 7px 4px; min-height: 44px; }
-  .crumb button, button.linkish, .back { padding-block: 10px; margin-block: -10px; }  /* a bigger tap area, same look */
+  .crumb button, button.linkish { padding-block: 10px; margin-block: -10px; }  /* a bigger tap area, same look */
+  .back { padding-block: 8px; margin-bottom: 12px; }  /* a real button: taller, and clear of the line under it */
   .pbody { overflow: auto; overscroll-behavior: contain; padding-bottom: 24px; }
   /* compact season bar */
   /* season bar: one slim row,  ◀  season ▾  ▶  (no Play or slider; tap the season to pick another) */
@@ -1681,7 +1682,7 @@ function init(D) {
       return;
     }
     const t = byName[st.sel.t], r = st.sel.r;
-    if (st.fromList && st.back.length) { const p = st.back[st.back.length - 1];  // only on a journey from the Nations tab
+    if (st.back.length) { const p = st.back[st.back.length - 1];  // reached from another place or nation: Back returns to it
       b.append(h("button", { className: "back", textContent: "← Back to " + (p.iso ? hname(p.iso) : (p.r || p.t)), onclick: goBack })); }
     const crumb = h("div", { className: "crumb" }, h("button", { textContent: "All territories", onclick: () => select(null) }));
     if (r) crumb.append(" › ", h("button", { textContent: t.name, onclick: () => select(t.name, "") }));
