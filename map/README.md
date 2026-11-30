@@ -124,13 +124,13 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   $67.25: a 20-event pilot plus one batch of 1,951).
 - **Season summaries:** the season overview (Info tab, nothing selected) opens with a headline and two short
   parts, written by Claude (`map/season_summaries.json`, `mapbuilder/summarise_seasons.py`) and marked as an AI
-  summary:
-  - **Pre-Anvil:** the situation as the event began, from the Winds of War and Winds of Fortune published before
-    it (wars, territory won or lost, threats, and opportunities such as a Sentinel Gate opening);
-  - **At Anvil:** the main decisions at the event (Senate, Synod, Conclave, Military Council), then how the
-    season's opportunities and campaigns turned out, taken only from the next season's Winds. The latest season
-    has no outcomes yet; it's rewritten when the next season's pages arrive. The wiki has no timetable of eternal
-    conjunctions, so only opportunities the pages describe are covered.
+  summary. A season runs from the end of one event to the end of the next:
+  - **Pre-Anvil:** what happened since the last event and the situation as this one began, from the Winds of War
+    and Winds of Fortune published before it: campaigns and territory won or lost, how the last event's
+    decisions turned out, threats, and opportunities such as a Sentinel Gate opening;
+  - **At Anvil:** only what was decided at the event (Senate, Synod, Conclave, Military Council, elections). How it
+    turned out is in the next season's Pre-Anvil. The wiki has no timetable of eternal conjunctions, so only
+    opportunities the pages describe are covered.
 - **Place summaries:** a nation, territory or region opened in the Info panel starts with an **Overview** (what
   the place is, from its wiki page) and a **Key history** (who holds it and the few most important events so far),
   written by Claude (`map/place_summaries.json`, `mapbuilder/summarise_places.py`), marked as an AI summary, with

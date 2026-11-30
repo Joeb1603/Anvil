@@ -4,9 +4,10 @@
     python3 -m mapbuilder.summarise_seasons --limit 3          # a few, direct calls
     python3 -m mapbuilder.summarise_seasons --batch --wait     # everything outstanding, as one batch (half price)
 
-Each season has a headline and two parts: "Pre-Anvil" (from the Winds of War and Fortune published before the
-event, and its changes of control) and "At Anvil" (from what was decided at the event, plus the next season's
-Winds, which say how things turned out). It is only sent again when any of those change. Results go to
+Each season has a headline and two parts: "Pre-Anvil" (what happened since the last event and the situation going in,
+from the Winds of War and Fortune published before the event and its changes of control) and "At Anvil" (only
+what was decided at the event; its results belong to the next season's Pre-Anvil). It is only sent again when
+any of those change. Results go to
 map/season_summaries.json, keyed by season name, as {h: headline, g: Pre-Anvil, w: At Anvil, key}.
 Spending is shared with the other summaries (map/summaries_cost.json, capped by summarise.BUDGET).
 """
@@ -22,22 +23,21 @@ import time
 from .geometry import MAP_DIR
 from .summarise import BATCH_DISCOUNT, BUDGET, COST, EFFORT, MODEL, PRICE, cost_of, load, save
 
-PROMPT_VERSION = 2
+PROMPT_VERSION = 3
 OUT = MAP_DIR / "season_summaries.json"
 PENDING = MAP_DIR / "season_summaries_batch.json"
 
-SYSTEM = """You write the summary of one season for an interactive map of the Empire LARP setting. Each season is one event, and its summary has two parts: what players needed to know going into the event, and what happened at it.
+SYSTEM = """You write the summary of one season for an interactive map of the Empire LARP setting. Each season runs from the end of one event to the end of the next, and its summary has two parts: Pre-Anvil, what happened since the last event and what players needed to know going in; and At Anvil, what was decided at the event itself.
 
 You are given, as one-line overviews:
-- before_the_event: the pages published before the event to set the scene (Winds of War on the campaigns, Winds of Fortune with news, threats and opportunities, and the interlude);
-- changes_of_control: who took which territory or region in the campaigns reported before the event;
-- at_the_event: what was decided at the event (Senate motions, Synod judgements, Conclave sessions, Military Council orders, elections and so on);
-- reported_next_season: the pages published before the following event, which often say how this season's decisions, opportunities and campaigns turned out.
+- before_the_event: the pages published before the event (Winds of War on the campaigns fought since the last event, Winds of Fortune on how the last event's decisions turned out and on new news, threats and opportunities, and the interlude);
+- changes_of_control: who took which territory or region in the campaigns since the last event;
+- at_the_event: what was decided at the event (Senate motions, Synod judgements, Conclave sessions, Military Council orders, elections and so on).
 
 Write:
 - headline: one line of about 8 to 14 words naming the season's most important happening or happenings. No full stop.
-- going_in: two to four sentences, about 50 to 90 words: the situation as the event began. Wars under way and territory won or lost first, then the main threats and the major opportunities on offer (a Sentinel Gate opening, an eternal's offer, a commission, an expedition).
-- what_happened: three to five sentences, about 70 to 120 words: the most significant decisions made at the event, then how this season's opportunities, decisions and campaigns turned out, but only where reported_next_season says so. Never guess an outcome; if no outcome is reported, leave it out rather than saying it is unknown.
+- going_in: two to four sentences, about 50 to 90 words: what happened since the last event and the situation as this one began. Campaigns and territory won or lost first, then the most important results of the last event's decisions, then the main threats and the major opportunities on offer (a Sentinel Gate opening, an eternal's offer, a commission, an expedition).
+- what_happened: three to five sentences, about 70 to 120 words: the most significant decisions made at the event itself (where the armies were ordered, the Senate's motions, Synod judgements, Conclave declarations, elections), and nothing that happened afterwards: their results belong to the next season. Never guess how anything turned out. If nothing decided at the event is recorded, return an empty string.
 
 Pick what matters; never try to list everything. Use only what you are given. Never invent names, numbers or outcomes; if something was proposed or threatened, say so rather than presenting it as done. Plain, neutral British English, in the setting's own terms. No headings, lists or markdown."""
 
@@ -63,7 +63,6 @@ def jobs() -> list[dict]:
     for i, season in enumerate(S):
         before = [line(e) for e in by[i] if e["ty"] in BEFORE]
         at = [line(e) for e in by[i] if e["ty"] not in BEFORE]
-        later = [line(e) for e in by[i + 1] if e["ty"] in BEFORE] if i + 1 < len(S) else []
         ch = []
         for c in data["control"]["changes"]:
             if c["s"] != i or c["kind"] == "status":
@@ -73,8 +72,8 @@ def jobs() -> list[dict]:
             ch.append(f"- {where}: taken by {names.get(c['h'], c['h'])}{was}" + (f" ({c['note']})" if c.get("note") else ""))
         re_ = real[i] if i < len(real) and real[i] else None
         job = {"season": season, "i": i, "real": re_["n"] if re_ else "", "before": before, "at": at,
-               "later": later, "changes": ch}
-        job["key"] = hashlib.sha1(json.dumps([before, at, later, ch, PROMPT_VERSION]).encode()).hexdigest()[:16]
+               "changes": ch}
+        job["key"] = hashlib.sha1(json.dumps([before, at, ch, PROMPT_VERSION]).encode()).hexdigest()[:16]
         if before or at or ch:
             out.append(job)
     return out
@@ -86,8 +85,7 @@ def request(job: dict) -> dict:
     user = "\n\n".join([
         f"Season: {job['season']}" + (f" (the {job['real']} event)" if job["real"] else ""),
         part("before_the_event", job["before"]), part("changes_of_control", job["changes"]),
-        part("at_the_event", job["at"]),
-        part("reported_next_season", job["later"], "(nothing yet: this is the latest season)")])
+        part("at_the_event", job["at"])])
     return {"model": MODEL, "max_tokens": 16000,
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": user}],
@@ -95,7 +93,7 @@ def request(job: dict) -> dict:
 
 
 def estimate(js: list[dict], batch: bool) -> float:
-    tin = sum(sum(len(x) for k in ("before", "at", "later", "changes") for x in j[k]) / 3.6 + 800 for j in js)
+    tin = sum(sum(len(x) for k in ("before", "at", "changes") for x in j[k]) / 3.6 + 800 for j in js)
     think = {"low": 400, "medium": 1200, "high": 2500, "xhigh": 4000, "max": 6000}.get(EFFORT, 2500)
     tout = len(js) * (think + 350)
     return (tin * PRICE["in"] + tout * PRICE["out"]) / 1e6 * (BATCH_DISCOUNT if batch else 1)
