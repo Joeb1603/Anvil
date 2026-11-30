@@ -64,7 +64,26 @@ function invariants(phone) {  // runs in the page
   return out;
 }
 
+// A control that changes the panel in place (a filter chip, a fold) must stay where it was: the panel mustn't jump
+// back to the top or slide away under your finger. The two actions below record where they tapped; after the step
+// the same control is found again and must not have moved more than STILL pixels.
+const STILL = 30; let anchor = null;
+async function tapInPlace(p, ph, sel) {
+  if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) { await p.tap('#handle'); await p.waitForTimeout(200); }
+  const n = await p.locator(sel).count(); if (!n) return null;
+  const l = p.locator(sel).nth(Math.floor(rnd() * n));
+  await l.evaluate(e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(150);
+  const text = (await l.textContent()).trim(), top = (await l.boundingBox()).y;
+  // which of the controls with this text it is ("Read more" appears many times), to find the same one afterwards
+  const nth = await l.evaluate((e, [s, t]) => [...document.querySelectorAll(s)].filter(x => x.offsetParent && x.textContent.trim() === t).indexOf(e), [sel.replace(/:visible/g, ''), text]);
+  // folds the reader has opened must stay open when the panel redraws
+  const openFolds = sel.includes('chips') ? await p.evaluate(() => [...document.querySelectorAll('#pbody details[open] > summary')].filter(x => x.offsetParent).map(x => x.textContent.trim())) : [];
+  ph ? await l.tap() : await l.click();
+  anchor = { sel, text, top, nth, openFolds }; return text;
+}
 const ACTIONS = {
+  'toggle an event type': (p, ph) => tapInPlace(p, ph, '#pbody .chips button:visible'),
+  'open or close a fold in the panel': (p, ph) => tapInPlace(p, ph, '#pbody details > summary:visible'),
   'tap the map': async (p, ph) => { const r = await p.evaluate(() => { const b = document.getElementById('map').getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; });
     const x = r[0] + r[2] * (0.15 + 0.7 * rnd()), y = r[1] + r[3] * (0.15 + 0.55 * rnd()); ph ? await p.touchscreen.tap(x, y) : await p.mouse.click(x, y); return `at ${Math.round(x)},${Math.round(y)}`; },
   'open the panel': async (p, ph) => { if (!ph) return null; await p.tap('#handle'); return ''; },
@@ -106,8 +125,15 @@ const ACTIONS = {
       for (let tries = 0; tries < 6 && did === null; tries++) { name = pick(names); try { did = await ACTIONS[name](p, ph, opts); } catch (e) { did = `FAILED: ${e.message.split('\n')[0]}`; } }
       await p.waitForTimeout(450);
       // the selection may leave the screen when you zoom, drag or change a setting yourself; only picking something should show it
-      const moving = /zoom|drag|toggle|label mode|season|Escape/.test(name);
+      const moving = /zoom|drag|toggle c|label mode|season|Escape/.test(name);
       const probs = [...(await p.evaluate(invariants, ph)).filter(x => !(moving && /off the map view/.test(x))), ...errs.splice(0).map(e => 'page error: ' + e)];
+      if (anchor) { const a = anchor; anchor = null;
+        const y = await p.evaluate(({ sel, text, nth }) => { const e = [...document.querySelectorAll(sel.replace(/:visible/g, ''))].filter(x => x.offsetParent && x.textContent.trim() === text)[Math.max(0, nth)];
+          return e ? e.getBoundingClientRect().y : null; }, a);
+        if (y === null) probs.push(`the panel jumped: "${a.text}" is gone from view after tapping it`);
+        else if (Math.abs(y - a.top) > STILL) probs.push(`the panel jumped: "${a.text}" moved from y ${Math.round(a.top)} to ${Math.round(y)}`);
+        if (a.openFolds.length) { const still = await p.evaluate(() => [...document.querySelectorAll('#pbody details[open] > summary')].map(x => x.textContent.trim()));
+          for (const f of a.openFolds) if (!still.includes(f) && !/^Events \(|^Earlier history \(/.test(f)) probs.push(`"${f}" closed by itself after switching an event type`); } }
       const file = `${OUT}/${dev}-${String(i).padStart(2, '0')}.png`; await p.screenshot({ path: file });
       report.push({ dev, step: i, action: name + (did ? ' (' + did + ')' : ''), problems: probs, file });
       console.log(`${dev} ${i}: ${name}${did ? ' (' + did + ')' : ''}${probs.length ? '\n    ! ' + probs.join('\n    ! ') : ''}`);

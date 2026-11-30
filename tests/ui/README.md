@@ -26,7 +26,11 @@ misses. Serve the map first, then run a check:
   changes, rotations, cards, tabs and the key, in a random (seeded) order on a phone and a desktop, the way
   someone uses the atlas for a while. After every step it saves a screenshot and flags what a user would notice:
   page errors, sideways scrolling, text cut off, controls overlapping or too small to tap, the panel naming
-  something other than what's selected, the selection off screen. Then look through the screenshots too: the
+  something other than what's selected, the selection off screen. It also checks that the panel stays still under your finger: two actions ("toggle an event type",
+  "open or close a fold in the panel") scroll a control to the middle of the panel, tap it, and fail if that same
+  control then moved more than 30px or left the screen ("the panel jumped"). This was added when switching an
+  event type on a phone sent the panel back to the top: no test had ever tapped a chip after scrolling down, and
+  nothing checked that a control which changes the panel in place leaves you where you were. Then look through the screenshots too: the
   flags catch the mechanical problems, your eye catches the rest. Check it wrote `<outdir>/report.json`; a run
   that died early must not pass for a clean one. Run several seeds after any change.
 

@@ -3,6 +3,7 @@
 // Run it after any change and read every screenshot in full, not just the part you changed: what sits next to
 // the change, whether each fold holds what its title says, whether a control is beside what it controls.
 //   cd map && python3 -m http.server 8767 &      then      node tests/ui/tour.js <outdir> [port]
+// It also switches an event type off and on and fails if the panel moves under your finger.
 // Writes <outdir>/<screen>_<NN>_<name>.png (desktop shots are cropped to the panel or card) and
 // <outdir>/report.json listing them with any page errors; a run that stops early has no report.
 const { chromium, devices } = require('playwright');
@@ -46,6 +47,14 @@ fs.mkdirSync(OUT, { recursive: true });
     await search('Bregasland'); await shot('territory_top'); await shot('territory_regions', '#pbody h3:has-text("Regions")'); await shot('territory_events', '#pbody .evtypes');
     await p.locator('#pbody button.row:has-text("Gravenmarch")').click(); await p.waitForTimeout(1000); await sheet();
     await shot('region_top'); await fold('Towns and places'); await shot('region_towns', '#pbody details.towns'); await shot('region_events', '#pbody .evtypes');
+    // switching an event type off and on again leaves the chip where it was (the panel once jumped to the top)
+    for (const step of ['off', 'on']) {
+      const c = p.locator('#pbody .chips button:has-text("Wind of War")').first(); await c.evaluate(e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(150);
+      const y0 = (await c.boundingBox()).y; phone ? await c.tap() : await c.click(); await p.waitForTimeout(400);
+      const y1 = (await p.locator('#pbody .chips button:has-text("Wind of War")').first().boundingBox()).y;
+      if (Math.abs(y1 - y0) > 30) errors.push(`${name}: the panel jumped when an event type was switched ${step}: the chip moved from y ${Math.round(y0)} to ${Math.round(y1)}`);
+      await shot('region_type_' + step);
+    }
     // a town card, opened from the region's list, then an event from it
     await p.locator('#pbody details.towns button.town').first().click(); await p.waitForTimeout(1200);
     await shot('town_card', null, '#peek');
@@ -53,7 +62,7 @@ fs.mkdirSync(OUT, { recursive: true });
     // a nation's card, from the map key
     if (phone) { await p.tap('#ph-key').catch(() => {}); await p.waitForTimeout(400); }
     const k = p.locator('.nkey :text("Dawn"):visible, #nkey :text("Dawn"):visible, .legend :text("Dawn"):visible').first();
-    if (await k.count()) { await k.click(); await p.waitForTimeout(1000); await shot('nation_card', null, '#peek'); }
+    if (await k.count()) { await k.click(); await p.waitForTimeout(1000); await shot('nation_from_key', null, (await p.locator('#peek:visible').count()) ? '#peek' : '#panel'); }
     await ctx.close();
   }
   await b.close();

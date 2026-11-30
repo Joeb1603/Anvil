@@ -1383,6 +1383,7 @@ function init(D) {
     d.append(src); return d;
   }
   // the named towns and landmarks of a region (data.json towns, from extract_places.py); cur: one to pick out
+  const townsOpen = new Set();  // regions whose "Towns and places" the reader has opened
   function townsOf(t, r, cur) {
     const rr = t.regions.find(x => x.name === r), ts = (rr && rr.towns) || [];
     if (!ts.length) return document.createDocumentFragment();
@@ -1390,7 +1391,9 @@ function init(D) {
     ts.forEach((x, i) => { if (i) list.append(" · ");
       const btn = h("button", { className: "town linkish" + (x.n === cur ? " cur" : ""), title: x.note || "", onclick: ev => { ev.stopPropagation(); peek({ kind: "p", name: x.n, t: t.name, r, town: x.n }); } }, x.n);
       list.append(btn); if (x.k !== "landmark") list.append(h("small", { className: "tk", textContent: " " + x.k })); });
-    const k = h("details", { className: "more towns" }); k.open = !!cur;  // folded until asked for
+    const k = h("details", { className: "more towns" }), key = t.name + "/" + r;
+    k.open = !!cur || townsOpen.has(key);  // folded until asked for; stays open when the panel redraws
+    k.addEventListener("toggle", () => { k.open ? townsOpen.add(key) : townsOpen.delete(key); });
     k.append(h("summary", { textContent: `Towns and places (${ts.length})` }), list);
     return k;
   }
@@ -1562,7 +1565,19 @@ function init(D) {
   }
   function typeChips() { const c = h("div", { className: "chips" });
     for (const ty of types) { const b = h("button", { textContent: ty }); b.setAttribute("aria-pressed", st.types.has(ty));
-      b.onclick = () => { st.types.has(ty) ? st.types.delete(ty) : st.types.add(ty); render(); }; c.append(b); } return c; }
+      b.onclick = () => { st.types.has(ty) ? st.types.delete(ty) : st.types.add(ty); renderKeeping(b, ".chips button"); }; c.append(b); } return c; }
+  // redraw the panel in place, keeping the control just used (el) where it was on screen: the lines above it can
+  // change (a filter can empty this season's list), so the panel scrolls by however far that control moved
+  function renderKeeping(el, sel) {
+    const body = $("pbody"), text = el.textContent, y0 = el.getBoundingClientRect().top;
+    st.keep = true; render(); st.keep = false;
+    const now = [...body.querySelectorAll(sel)].find(x => x.textContent === text);
+    if (!now) return;
+    const want = body.scrollTop + now.getBoundingClientRect().top - y0, room = body.scrollHeight - body.clientHeight;
+    // a shorter list below can leave too little to scroll: pad the end so the control can stay put
+    if (want > room) body.append(h("div", { style: `height:${Math.ceil(want - room)}px`, ariaHidden: "true" }));
+    body.scrollTop = want;
+  }
 
   function selectFeature(f, fromMap) { st.feat = f; st.sel = null; st.iso = null; st.back = []; st.tab = "place";
     if (phone() && !fromMap) st.sheet = st.sheet === "full" ? "full" : "half"; render(); }
@@ -1844,7 +1859,7 @@ function init(D) {
   for (const m of LABS) $("lab-" + m).onclick = () => { st.lab = m; st.labOverride = null; for (const x of LABS) $("lab-" + x).setAttribute("aria-pressed", x === m); paint(); };
   $("show-names").onchange = e => { st.names = e.target.checked; paint(); };
   $("show-cb").checked = cbOn;
-  $("show-cb").onchange = e => { cbOn = e.target.checked; document.documentElement.toggleAttribute("data-cb", cbOn); try { localStorage.setItem("atlas.cb", cbOn ? "1" : "0"); } catch (x) {} nkSeason = -1; render(); };
+  $("show-cb").onchange = e => { cbOn = e.target.checked; document.documentElement.toggleAttribute("data-cb", cbOn); try { localStorage.setItem("atlas.cb", cbOn ? "1" : "0"); } catch (x) {} nkSeason = -1; st.keep = true; render(); st.keep = false; };  // the panel stays where it was
   $("show-fight").onchange = e => { st.fight = e.target.checked; frontiers(); paint(); };
   for (const [id, tab] of [["tab-place", "place"], ["tab-holders", "holders"], ["tab-history", "history"]]) $(id).onclick = () => { if (phone() && st.sheet === "closed") st.sheet = "half"; if (tab !== st.tab) { st.iso = null; if (tab !== "place") st.sel = null; st.back = []; leaveList(); } st.tab = tab; render(); };
   const q = $("q"), res = $("results");
