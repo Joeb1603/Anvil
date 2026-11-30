@@ -234,6 +234,12 @@ details.hist summary { cursor: pointer; font-weight: 700; }
 .towns > summary { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; cursor: pointer; }
 .towns .tlist { margin-top: 4px; }
 .towns button.town { font: inherit; padding: 0; }
+.batt .tag, .skirm .tag { margin-left: 6px; }
+.bout { font-size: .9rem; margin-top: 2px; }
+.bout.none { color: var(--muted); }
+.skirm .skh .tm { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: 6px; }
+.skirm .skm { color: var(--muted); font-size: .82rem; }
+.batt p, .skirm p { margin: 2px 0; }
 #peek .pev button.linkish { text-align: left; font-weight: 600; }
 .towns .tk { color: var(--muted); font-size: .8em; }
 .row .rtowns { display: block; color: var(--muted); font-size: .78rem; line-height: 1.3; }
@@ -1323,6 +1329,37 @@ function init(D) {
     const rel = state !== "upcoming" ? "" : days === 1 ? "tomorrow" : days < 14 ? `in ${days} days` : days < 70 ? `in ${Math.round(days / 7)} weeks` : `in about ${Math.round(days / 30.4)} months`;
     return { text, state, rel };
   }
+  // the battles and skirmishes on offer each season, and how they went (battles.json, from mapbuilder/battles.py)
+  let BATTLES = {};
+  if (canFetch) fetch("battles.json").then(r => r.ok ? r.json() : {}).then(x => { BATTLES = x || {}; if (!st.sel && !st.iso && !st.ev && !st.feat) { st.keep = true; render(); st.keep = false; } }).catch(() => {});
+  function battleFolds(b, fold) {
+    const x = BATTLES[S[st.s]];
+    if (!x) { if (Object.keys(BATTLES).length && st.s < S.indexOf(Object.keys(BATTLES)[0])) b.append(h("div", { className: "crumb", textContent: "Battle and skirmish lists start in 384YE; before then the wiki describes its battles in prose." })); return; }
+    const src = d => { const s = h("div", { className: "src" }, "From the ", h("a", { href: x.before, target: "_blank", rel: "noopener", textContent: "Winds of War" }));
+      if (x.after) s.append(" and the next season's ", h("a", { href: x.after, target: "_blank", rel: "noopener", textContent: "Winds of Fortune" }));
+      s.append(x.after ? "." : "; how they went isn't reported yet."); d.append(s); };
+    const outLine = o => { if (!o) return h("div", { className: "bout none", textContent: x.after ? "No result reported." : "Result not reported yet." });
+      const taken = !/^not taken/i.test(o); const parts = o.split(/;\s*/);
+      return h("div", { className: "bout" + (taken ? "" : " none") }, h("b", { textContent: taken ? "Outcome: " : "" }), parts.join(". ") + (/[.!?]$/.test(o) ? "" : ".")); };
+    fold("ovBt", "Battles", x.b.length, d => {
+      for (const t of x.b) { const r = h("div", { className: "chg batt" });
+        r.append(h("div", {}, t.u ? h("a", { href: t.u, target: "_blank", rel: "noopener", textContent: t.what || "Battle" }) : h("b", { textContent: t.what }),
+          h("span", { className: "tag", textContent: t.foe }), t.day ? h("small", { textContent: " " + t.day }) : ""));
+        r.append(para("", t.where, { pl: {} }), outLine(t.out)); d.append(r); }
+      if (!x.b.length) d.append(h("div", { className: "empty", textContent: "None listed this season." }));
+      src(d); });
+    fold("ovSk", "Skirmishes", x.k.length, d => {
+      let day = "";
+      for (const k of x.k) { if (k.day !== day) { day = k.day; d.append(h("h3", { textContent: day })); }
+        const r = h("div", { className: "chg skirm" });
+        r.append(h("div", { className: "skh" }, h("span", { className: "tm", textContent: k.time }),
+          k.u ? h("a", { href: k.u, target: "_blank", rel: "noopener", textContent: k.what }) : h("span", { textContent: k.what })));
+        r.append(para("", k.where, { pl: {} }));
+        r.append(h("div", { className: "skm", textContent: [k.who && "For the " + k.who.replace(/^the /i, ""), k.n && k.n + " people", k.combat && "combat " + k.combat.toLowerCase()].filter(Boolean).join(" · ") }));
+        if (k.out || x.after) r.append(outLine(k.out)); d.append(r); }
+      if (!x.k.length) d.append(h("div", { className: "empty", textContent: "None listed this season." }));
+      src(d); });
+  }
   let SEASONSUM = {};
   if (canFetch) fetch("season_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { SEASONSUM = x || {}; st.keep = true; render(); st.keep = false; }).catch(() => {});
   const WIKI = "https://www.profounddecisions.co.uk/empire-wiki/";
@@ -1594,6 +1631,7 @@ function init(D) {
         for (const c of ch) d.append(changeItem(c, true)); });
       fold("ovEv", "Events", evs.length, d => { if (!evs.length) d.append(h("div", { className: "empty", textContent: "No events recorded this season." }));
         evs.forEach(e => d.append(evItem(e, false, null))); });
+      battleFolds(b, fold);
       b.append(h("h3", { textContent: "Event types" }), typeChips());
       b.append(h("h3", { textContent: "Territories" }));
       const tb = h("table"); tb.innerHTML = '<thead><tr><th>Territory</th><th>Held by</th><th class="n">Events</th></tr></thead>';

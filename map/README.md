@@ -129,13 +129,20 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     and Winds of Fortune published before it: campaigns and territory won or lost, how the last event's
     decisions turned out, threats, and opportunities such as a Sentinel Gate opening;
   - **At Anvil:** only what was decided at the event (Senate, Synod, Conclave, Military Council, elections). How it
-    turned out is in the next season's Pre-Anvil. The wiki has no timetable of eternal conjunctions, so only
-    opportunities the pages describe are covered.
+    turned out is in the next season's Pre-Anvil. The season's battles and skirmishes are listed beside it (below).
   - **Coming events:** dates come from the wiki's Events page, which lists the coming year
     (`mapbuilder/events.py` `event_dates`, stored as `real[i].d`). A season whose event is still to come shows
     its dates and how far off they are (from the viewer's clock) beside the real-world event. Its At Anvil says
     "Still to come", and its summary is written as the season so far; it's rewritten once the event's records
     arrive.
+- **Battles and skirmishes:** the season overview has two more folds, "Battles" and "Skirmishes", from 384YE on
+  (`mapbuilder/battles.py`, `map/battles.json`, rebuilt with every build; no AI). Before each event its Winds of
+  War page lists the battle opportunities (objective, location, enemy, day) and the skirmishes, the minor
+  conjunctions of the Sentinel Gate (time, size, how likely combat is, location, the title responsible,
+  objective). The next season's Winds of Fortune reports how each went: for a battle, the Field Marshal and the
+  outcome, or "Not taken" if the generals chose another; for a skirmish, its result. Each links to its Wind on
+  the wiki, and places in it link to their cards. Before 384YE the wiki describes battles only in prose, and
+  the newest season shows "Result not reported yet" until the next Winds of Fortune.
 - **Towns and places:** each region has a folded "Towns and places" list (tap to open) of its named cities,
   towns, villages and landmarks, in the region panel and card; a territory's regions list shows each region's
   towns. They were read from the territory pages by Claude (`mapbuilder/extract_places.py`, `map/places.json`:

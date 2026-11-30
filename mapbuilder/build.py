@@ -736,6 +736,8 @@ def write(data):
             + template.replace("<!--DATA-->", inline) + "\n</body>\n</html>\n")
     (MAP_DIR / "index.html").write_text(page, encoding="utf-8")
     write_summaries(data, MAP_DIR / "summaries")
+    from . import battles
+    battles.main()  # map/battles.json, fetched by the page
     return len(blob), len(page)
 
 
@@ -793,6 +795,8 @@ if __name__ == "__main__":
         write_summaries(d2, pathlib.Path(out) / "summaries")  # the written summaries travel with the page
         if (MAP_DIR / "season_summaries.json").exists():
             (pathlib.Path(out) / "season_summaries.json").write_text((MAP_DIR / "season_summaries.json").read_text(encoding="utf-8"), encoding="utf-8")
+        if (MAP_DIR / "battles.json").exists():
+            (pathlib.Path(out) / "battles.json").write_text((MAP_DIR / "battles.json").read_text(encoding="utf-8"), encoding="utf-8")
         if (MAP_DIR / "town_summaries.json").exists():
             (pathlib.Path(out) / "town_summaries.json").write_text((MAP_DIR / "town_summaries.json").read_text(encoding="utf-8"), encoding="utf-8")
         if (MAP_DIR / "place_summaries.json").exists():
