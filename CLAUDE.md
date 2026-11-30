@@ -23,10 +23,12 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
   recorded in `map/summaries_cost.json`).
   - They run automatically: the daily "Update from the wiki" summarises new and edited events (at most 60 a
     day), and the monthly "Check place summaries" writes new places, re-checks histories and writes the
-    summary of any new season, and re-reads changed territory pages for their towns.
+    summary of any new season, and re-reads changed territory pages for their towns and
+    their summaries.
   - A Claude session shouldn't start extra runs by hand (a backlog, a full rerun, a new prompt that redoes
     everything) without asking first, because those can cost several dollars at once.
-- Roadmap: the "This season" box in `map/README.md`, planned for when there's more API credit.
+- Roadmap (`map/README.md`): the "This season" box, planned for when there's more API credit, and context-aware
+  name linking.
 
 ## Settled design decisions (don't reopen them without asking)
 - **Labels:** Auto changes by zoom (nations, then territories from k 2.2, then regions from k 4.5). Nations shows

@@ -351,7 +351,7 @@ def timeline(state):
 NO_LINK = {"Anvil"}  # named everywhere as the place the events are held, not as a spot to look at
 
 
-def town_links(territories, holders):
+def town_links(territories, holders, events_src=()):
     """Mark the towns whose name in text should not become a link ("nl": the reason).
 
     - "place": the name is also a territory, region or nation, whose own link wins;
@@ -379,9 +379,29 @@ def town_links(territories, holders):
                        else "word" if " " not in p["n"] and lower[p["n"].lower()] >= 5 else "")
                 if why:
                     p["nl"] = why; skipped[why] += 1
+    # The events whose pages name each linked town ("ev": event indices). Longest names first, so "Graven Rock"
+    # is not also counted as "Graven".
+    linked = {p["n"]: p for t in territories for r in t["regions"] for p in r.get("towns", []) if not p.get("nl")}
+    if linked and events_src:
+        rx = re.compile(r"(?<![\w'’-])(" + "|".join(re.escape(x).replace("'", "['’]")
+                                                for x in sorted(linked, key=len, reverse=True)) + r")(?![\w'’-])")
+        norm = {x.replace("’", "'"): x for x in linked}
+        for i, e in enumerate(events_src):
+            f = ROOT / "wiki" / e["path"]
+            if not f.exists():
+                continue
+            text = re.sub(r"\]\([^)]*\)", "]", f.read_text(encoding="utf-8").split("\n---\n", 1)[-1])
+            for m, k in collections.Counter(x.replace("’", "'") for x in rx.findall(text)).items():
+                linked[norm[m]].setdefault("ev", []).append((bool(e.get("roundup")) or e.get("type") == "Other", -k, i))
+        # events about the place first (not round-ups like elections or judgement lists, most mentions first),
+        # newest first among equals; the page keeps this order
+        for p in linked.values():
+            if p.get("ev"):
+                p["ev"] = [i for _, _, i in sorted(p["ev"], key=lambda x: (x[0], x[1], -x[2]))]
     n = sum(count.values())
     if n:
-        print(f"towns: {n} named places | {n - sum(skipped.values())} linked in text | not linked: {dict(skipped)}")
+        print(f"towns: {n} named places | {n - sum(skipped.values())} linked in text | not linked: {dict(skipped)} | "
+              f"{sum(1 for p in linked.values() if p.get('ev'))} named in events")
 
 
 def apply_changes(terr, regions, seasons, ctl):
@@ -631,7 +651,7 @@ def build(archive_links=True):
                   if p["r"] == r["name"]]
             if ts:
                 r["towns"] = sorted(ts, key=lambda p: (["city", "town", "village", "landmark"].index(p["k"]), p["n"]))
-    town_links(territories, holders)
+    town_links(territories, holders, ev["events"])
     data = {
         "contested": data_contested, "features": features, "eras": eras,
         "meta": {"snapshot": manifest["snapshot"]},
@@ -773,6 +793,8 @@ if __name__ == "__main__":
         write_summaries(d2, pathlib.Path(out) / "summaries")  # the written summaries travel with the page
         if (MAP_DIR / "season_summaries.json").exists():
             (pathlib.Path(out) / "season_summaries.json").write_text((MAP_DIR / "season_summaries.json").read_text(encoding="utf-8"), encoding="utf-8")
+        if (MAP_DIR / "town_summaries.json").exists():
+            (pathlib.Path(out) / "town_summaries.json").write_text((MAP_DIR / "town_summaries.json").read_text(encoding="utf-8"), encoding="utf-8")
         if (MAP_DIR / "place_summaries.json").exists():
             (pathlib.Path(out) / "place_summaries.json").write_text((MAP_DIR / "place_summaries.json").read_text(encoding="utf-8"), encoding="utf-8")
         (pathlib.Path(out) / "empire-atlas.html").write_text(

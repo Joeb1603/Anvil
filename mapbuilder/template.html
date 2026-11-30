@@ -223,10 +223,12 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 details.hist { margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--sunk); }
 details.hist summary { cursor: pointer; font-weight: 700; }
 .psum { margin: 8px 0 2px; }
-.towns { margin: 6px 0 2px; font-size: .92rem; line-height: 1.5; }
-.towns .town small { color: var(--muted); font-size: .8em; }
-.towns .town.cur { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.towns details.more summary { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; cursor: pointer; }
+.towns { margin: 6px 0 2px; font-size: .92rem; line-height: 1.6; }
+.towns > summary { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; cursor: pointer; }
+.towns .tlist { margin-top: 4px; }
+.towns button.town { font: inherit; padding: 0; }
+#peek .pev button.linkish { text-align: left; font-weight: 600; }
+.towns .tk { color: var(--muted); font-size: .8em; }
 .row .rtowns { display: block; color: var(--muted); font-size: .78rem; line-height: 1.3; }
 .psum p { margin: 0; font-size: .95rem; line-height: 1.45; }
 .psum .psh, .towns .psh { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 8px 0 2px; font-weight: 700; }
@@ -1333,19 +1335,22 @@ function init(D) {
     d.append(src); return d;
   }
   // the named towns and landmarks of a region (data.json towns, from extract_places.py); cur: one to pick out
-  function townsOf(t, r, cur, compact) {
+  function townsOf(t, r, cur) {
     const rr = t.regions.find(x => x.name === r), ts = (rr && rr.towns) || [];
     if (!ts.length) return document.createDocumentFragment();
-    const KN = { city: "city", town: "town", village: "village", landmark: "" };
-    const item = x => { const s = h("span", { className: "town" + (x.n === cur ? " cur" : ""), title: x.note || "" }, x.n);
-      if (KN[x.k]) s.append(h("small", { textContent: " " + KN[x.k] })); return s; };
-    const list = h("div", { className: "tlist" }); ts.forEach((x, i) => { if (i) list.append(" · "); list.append(item(x)); });
-    const d = h("div", { className: "towns" });
-    if (compact && ts.length > 6 && !ts.slice(6).some(x => x.n === cur)) {
-      const k = h("details", { className: "more" }); k.append(h("summary", { textContent: `Towns and places (${ts.length})` }), list); d.append(k);
-    } else d.append(h("div", { className: "psh", textContent: "Towns and places" }), list);
-    return d;
+    const list = h("div", { className: "tlist" });
+    ts.forEach((x, i) => { if (i) list.append(" · ");
+      const btn = h("button", { className: "town linkish" + (x.n === cur ? " cur" : ""), title: x.note || "", onclick: ev => { ev.stopPropagation(); peek({ kind: "p", name: x.n, t: t.name, r, town: x.n }); } }, x.n);
+      list.append(btn); if (x.k !== "landmark") list.append(h("small", { className: "tk", textContent: " " + x.k })); });
+    const k = h("details", { className: "more towns" }); k.open = !!cur;  // folded until asked for
+    k.append(h("summary", { textContent: `Towns and places (${ts.length})` }), list);
+    return k;
   }
+  const townOf = (t, r, n) => ((t.regions.find(x => x.name === r) || {}).towns || []).find(x => x.n === n);
+  // a summary of each town and landmark (town_summaries.json, written by summarise_towns.py), fetched when first needed
+  let TOWNSUM = null, townsAsked = false;
+  function needTowns() { if (townsAsked || !canFetch) return; townsAsked = true;
+    fetch("town_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { TOWNSUM = x || {}; if (peekState && peekState.target && peekState.target.kind === "p") peek(peekState.target, true); }).catch(() => { TOWNSUM = {}; }); }
   const nationUrl = id => WIKI + hname(id).replace(/ /g, "_");
   const placeUrl = (t, r) => (t.u || WIKI + t.name.replace(/ /g, "_")) + (r ? "#" + r.replace(/ /g, "_") : "");
   const sumOf = e => { need(e.s); return SUM[e.ti]; };  // the summary, asking for its season's texts if not here yet
@@ -1357,10 +1362,10 @@ function init(D) {
     const add = (name, kind, t, r) => PL.push({ name, kind, t, r });
     for (const t of T) if (!t.sea) { add(t.name, "t", t.name);
       for (const r of t.regions) { add(r.name, "r", t.name, r.name);
-        for (const x of r.towns || []) if (!x.nl) PL.push({ name: x.n, kind: "r", t: t.name, r: r.name, town: x.n }); } }
+        for (const x of r.towns || []) if (!x.nl) PL.push({ name: x.n, kind: "p", t: t.name, r: r.name, town: x.n }); } }
     for (const x of D.holders) if (x.group === "Imperial nations" && x.id !== "The Empire" || ["Jotun", "Druj", "Grendel", "Thule"].includes(x.id)) add(x.id, "n", x.id);
   }
-  const regionCount_ = {}; for (const x of PL) if (x.kind === "r" && !x.town) regionCount_[x.name] = (regionCount_[x.name] || 0) + 1;
+  const regionCount_ = {}; for (const x of PL) if (x.kind === "r") regionCount_[x.name] = (regionCount_[x.name] || 0) + 1;
   const AMBIG = new Set(["Terunael", "Crucible", "Caeli", "Dawnguard"]);
   const esc_ = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/['’]/g, "['’]");
   const PLRX = new RegExp("(?<![\\w'’-])(" + [...new Set(PL.map(x => x.name))].sort((a, b) => b.length - a.length).map(esc_).join("|") + ")(?![\\w'’-])", "g");
@@ -1372,11 +1377,11 @@ function init(D) {
     for (const m of text.matchAll(PLRX)) {
       const nm = norm_(m[1]), cands = PL.filter(x => norm_(x.name) === nm);
       let pick = cands.find(x => x.kind === "t") || cands.find(x => x.kind === "n")
-        || cands.find(x => x.kind === "r" && !x.town && evT.has(x.t)) || cands.find(x => x.town)
+        || cands.find(x => x.kind === "r" && evT.has(x.t)) || cands.find(x => x.kind === "p")
         || (cands.length === 1 && cands[0].kind === "r" && regionCount_[cands[0].name] === 1 && !AMBIG.has(cands[0].name) ? cands[0] : null);
       if (!pick) continue;
       out.append(text.slice(last, m.index));
-      const b = h("button", { className: "plink", textContent: m[1], title: pick.kind === "n" ? "Show " + pick.name : pick.town ? `Show ${pick.r}, where ${pick.town} is, on the map` : "Show " + pick.name + " on the map" });
+      const b = h("button", { className: "plink", textContent: m[1], title: pick.kind === "n" ? "Show " + pick.name : pick.kind === "p" ? `${pick.town}, in ${pick.r}` : "Show " + pick.name + " on the map" });
       b.addEventListener("click", ev => { ev.stopPropagation(); ev.preventDefault(); peek(pick); });
       out.append(b); last = m.index + m[1].length;
     }
@@ -1392,7 +1397,7 @@ function init(D) {
     const pk = $("peek");
     if (!peekState) peekState = { cam: { k: st.k, x: st.x, y: st.y }, sheet: st.sheet, trail: [] };
     // a link followed from inside an open card: remember where we were, for the Back button
-    else if (!refresh && !back && peekState.target && (peekState.target.kind !== target.kind || peekState.target.name !== target.name || peekState.target.t !== target.t || peekState.target.r !== target.r))
+    else if (!refresh && !back && peekState.target && (peekState.target.kind !== target.kind || peekState.target.name !== target.name || peekState.target.t !== target.t || peekState.target.r !== target.r || peekState.target.town !== target.town))
       peekState.trail.push(peekState.target);
     peekState.target = target;
     if (!refresh && phone() && st.sheet !== "closed") { st.sheet = "closed"; $("panel").dataset.sheet = "closed"; }  // room for the map
@@ -1400,9 +1405,9 @@ function init(D) {
     if (!refresh && !hadFocus) peekState.from = document.activeElement;  // focus goes back here when the card closes
     pk.innerHTML = ""; pk.hidden = false; $("mapwrap").classList.add("peeking"); relayout();
     const prev = peekState.trail[peekState.trail.length - 1];
-    if (prev) pk.append(h("button", { className: "pback", textContent: "← Back to " + (prev.kind === "r" ? prev.r : prev.name),
+    if (prev) pk.append(h("button", { className: "pback", textContent: "← Back to " + (prev.kind === "p" ? prev.town : prev.kind === "r" ? prev.r : prev.name),
       onclick: () => peek(peekState.trail.pop(), false, true) }));
-    const ph = h("h3", { id: "peek-h", tabIndex: -1, textContent: target.kind === "r" ? target.r : target.name });
+    const ph = h("h3", { id: "peek-h", tabIndex: -1, textContent: target.kind === "p" ? target.town : target.kind === "r" ? target.r : target.name });
     const head = h("div", { className: "ph" }, ph);
     const x = h("button", { className: "x", textContent: "×", title: "Close", onclick: closePeek }); x.setAttribute("aria-label", "Close"); head.append(x);
     pk.append(head);
@@ -1416,14 +1421,35 @@ function init(D) {
       const mine = evs.filter(e => SUM[e.ti] && (SUM[e.ti].n || {})[hname(id)] && !(SUM[e.ti].n[hname(id)].p)).slice(0, 3);
       mine.forEach(e => pk.append(h("div", { className: "pev" }, h("b", { textContent: e.ti }), para("", lineFor(e, { k: "n", id: hname(id) }).t, e))));
       if (!refresh) frameNation(id); peekLine.setAttribute("d", cells.filter(c => !c.t.sea && c.hid === id).map(c => c.base.getAttribute("d")).join(""));
+    } else if (target.kind === "p") {
+      const t = byName[target.t], r = target.r, x = townOf(t, r, target.town) || { k: "landmark", note: "" };
+      const KIND = { city: "City", town: "Town", village: "Village", landmark: "Landmark" };
+      pk.append(h("div", { className: "sub" }, `${KIND[x.k]} in `, h("button", { className: "plink", textContent: r, title: `Show ${r} on the map`,
+        onclick: () => peek({ kind: "r", name: r, t: t.name, r }) }), `, ${t.name}`));
+      const hid = holderAt(t.name, r, st.s);
+      pk.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r}: ${heldBy(hid)} in ${S[st.s]}` })));
+      needTowns();
+      const sum = TOWNSUM && TOWNSUM[`${t.name}/${r}/${target.town}`];
+      const d = h("div", { className: "psum" });
+      d.append(sum ? para("", sum.s, { pl: {} }) : h("p", { textContent: x.note || "" }));
+      const src = h("div", { className: "src" }, sum ? "Summary written by AI from the wiki. " : "");
+      src.append(h("a", { href: placeUrl(t, r), target: "_blank", rel: "noopener", textContent: "Read the wiki page →" })); d.append(src); pk.append(d);
+      const evs = (x.ev || []).map(i => D.events[i]).filter(e => e.s <= st.s), later = (x.ev || []).length - evs.length;
+      pk.append(h("div", { className: "sub", style: "margin-top:6px", textContent: evs.length ? `Named in ${evs.length} event${evs.length === 1 ? "" : "s"} up to ${S[st.s]}` : `Not named in any event up to ${S[st.s]}` }));
+      for (const e of evs.slice(0, 5)) { const l = SUM[e.ti] && SUM[e.ti].o;
+        pk.append(h("div", { className: "pev" }, h("button", { className: "linkish", textContent: `${S[e.s]} · ${e.ti}`, onclick: () => openEvent(e) }), l ? para("", l, e) : "")); }
+      if (evs.length > 5) pk.append(h("div", { className: "empty", textContent: `${evs.length - 5} older; open it in Info for the full list.` }));
+      if (later) pk.append(h("div", { className: "empty", textContent: `${later} later; move the timeline forward to see them.` }));
+      const rr = t.regions.find(y => y.name === r), polys = rr ? (rr.curPolys || rr.polys) : (t.curPolys || t.polys);
+      peekLine.setAttribute("d", pathOf(polys)); if (!refresh) frameBox(bboxOf(polys));
     } else {
       const t = byName[target.t], r = target.kind === "r" ? target.r : "";
-      if (r) pk.append(h("div", { className: "sub", textContent: target.town ? `${target.town} is in ${r}, a region of ${t.name}` : "Region of " + t.name }));
+      if (r) pk.append(h("div", { className: "sub", textContent: "Region of " + t.name }));
       const hid = r ? holderAt(t.name, r, st.s) : majority(t.name, st.s);
       pk.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r ? heldBy(hid) : territoryHolder(t)} in ${S[st.s]}` })));
       if (t.nation) pk.append(h("div", { className: "sub", textContent: (t.imperial ? "Imperial territory, " : "Outside the Empire, ") + t.nation }));
       pk.append(placeSummary(r ? `r:${t.name}/${r}` : "t:" + t.name, placeUrl(t, r), true));
-      if (r) pk.append(townsOf(t, r, target.town, true));
+      if (r) pk.append(townsOf(t, r));
       const fl = r ? fightAt(t.name, r, st.s) : t.regions.some(x => fightAt(t.name, x.name, st.s));
       if (fl) pk.append(h("div", { className: "sub", textContent: "⚔ Fighting reported this season" }));
       const ctx = r ? { k: "r", id: t.name + "/" + r } : { k: "t", id: t.name };
@@ -1437,7 +1463,7 @@ function init(D) {
     }
     pk.append(h("button", { className: "open", textContent: "Open in Info", onclick: () => {
       const tg = peekState.target; endPeek(false);
-      if (tg.kind === "n") pickNation(tg.name, "map"); else { select(tg.t, tg.kind === "r" ? tg.r : ""); } } }));
+      if (tg.kind === "n") pickNation(tg.name, "map"); else { select(tg.t, tg.kind === "r" || tg.kind === "p" ? tg.r : ""); } } }));
     if (!refresh || hadFocus) try { ph.focus({ preventScroll: true }); } catch (e) {}
   }
   function endPeek(restore) {
@@ -1595,7 +1621,7 @@ function init(D) {
     b.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r ? heldBy(hid) : territoryHolder(t)} in ${S[st.s]}` })));
     if (t.nation) b.append(h("div", { className: "crumb", textContent: (t.imperial ? "Imperial territory, " : "Outside the Empire, ") + t.nation }));
     b.append(placeSummary(r ? `r:${t.name}/${r}` : "t:" + t.name, null));  // the panel has its own wiki link below
-    if (r) b.append(townsOf(t, r, null, phone()));
+    if (r) b.append(townsOf(t, r));
     const fr = r ? [[r, fightAt(t.name, r, st.s)]] : t.regions.map(x => [x.name, fightAt(t.name, x.name, st.s)]);
     const fl = fr.filter(x => x[1]);
     if (fl.length) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Fighting reported in " + S[st.s] }),

@@ -70,6 +70,8 @@ summaries" workflow does this; `what: seasons` in the "Summarise events" workflo
 Towns: `python3 -m mapbuilder.extract_places` reads each territory page's regions and points of interest and
 lists the named cities, towns, villages and landmarks in each region to `map/places.json` (about $1.10 for all;
 a territory is only read again when its page changes). The monthly check runs it; `what: towns` runs it by hand.
+`python3 -m mapbuilder.summarise_towns` then writes a two- or three-sentence summary of each place from what its
+territory page says about it, to `map/town_summaries.json` (about $2–3.50 for all of them; `what: town-summaries`).
 
 `map/summaries.json` is the master copy; each build splits it into `map/summaries/` (an index plus one
 file per season), which is what the page downloads.
