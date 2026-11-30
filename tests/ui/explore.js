@@ -15,6 +15,8 @@ const pick = a => a[Math.floor(rnd() * a.length)];
 function invariants(phone) {  // runs in the page
   const out = [], vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
     if (!(r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && e.closest('[hidden]') === null)) return false;
+    // a closed fold keeps its contents laid out but unseen (Chromium), so they count as hidden
+    for (let d = e.closest('details:not([open])'); d; d = d.parentElement && d.parentElement.closest('details:not([open])')) if (!e.closest('summary') || e.closest('summary').parentElement !== d) return false;
     for (let a = e.parentElement; a; a = a.parentElement) { const o = getComputedStyle(a).overflowY;  // scrolled out of view inside a panel
       if (o === 'auto' || o === 'scroll' || o === 'hidden') { const c = a.getBoundingClientRect(); if (r.bottom < c.top + 2 || r.top > c.bottom - 2) return false; } }
     return true; };

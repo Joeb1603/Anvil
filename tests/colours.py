@@ -71,6 +71,9 @@ def neighbours(powers=None):
     return sorted(pairs)
 
 
+def r_ok(t): return not t.get('sea')
+
+
 def main():
     nb, bad = neighbours(), []
     for name, pal in palettes().items():
@@ -104,6 +107,32 @@ def main():
         w = min((dE(full[a], full[b], k), a, b, k or 'normal') for a, b in allnb if a in BKEY or b in BKEY for k in [None, *M])
         print(f'{name:19} barbarians and vallorn vs their neighbours: closest {w[0]:5.1f} ({w[1]}/{w[2]}, {w[3]})')
         if w[0] < 5.5: bad.append(f'{name}: {w[1]}/{w[2]} {w[0]:.1f} ({w[3]}) is below 5.5')
+    # the map itself: the seas, what lies beyond the wiki's map, and uncontrolled land (a shade of the beyond),
+    # each against the powers that really touch it in some season
+    d = json.loads((ROOT / 'map' / 'data.json').read_text())
+    tl = d['control']['timeline']
+    def held(t, r):
+        out = set()
+        for i, x in (tl.get(t, {}).get(r) or tl.get(t, {}).get('') or []): out.add(x)
+        return out
+    shapes = [(t, r['name'], Polygon(r['polys'][0]).buffer(1.5)) for t in d['territories'] if r_ok(t) for r in t['regions'] if r['polys'] and len(r['polys'][0]) > 2]
+    seas = [Polygon(p).buffer(1.5) for t in d['territories'] if t.get('sea') for p in t['polys'] if len(p) > 2]
+    touch = {'sea': set(), 'free': set()}
+    for t, r, g in shapes:
+        hs = held(t['name'], r)
+        if any(g.intersects(x) for x in seas): touch['sea'] |= hs - {'Uncontrolled'}
+        if 'Uncontrolled' in hs:
+            for t2, r2, g2 in shapes:
+                if g2 is not g and g.intersects(g2): touch['free'] |= held(t2['name'], r2) - {'Uncontrolled'}
+    for name in palettes():
+        blk = re.search(blkre['normal light' if 'light' in name else 'normal dark'], css, re.S | re.M).group(1)
+        v = dict(re.findall(r'--(\w+): (#[0-9a-fA-F]{6});', blk))
+        v.update(dict(re.findall(r'--(\w+): (#[0-9a-fA-F]{6});', re.search(blkre[name], css, re.S | re.M).group(1))))
+        pal = dict(palettes()[name], **{n: v[k] for n, k in BKEY.items() if k in v})
+        w = min((dE(v[a], v[b], k), a, b, k or 'normal') for a, b in [('sea', 'void'), ('free', 'void'), ('free', 'sea')] for k in [None, *M])
+        w2 = min((dE(v[x], pal[n], k), x, n, k or 'normal') for x in touch for n in touch[x] if n in pal for k in [None, *M])
+        print(f'{name:19} sea, beyond the map, unknown land: closest {w[0]:5.1f} ({w[1]}/{w[2]}, {w[3]}); against what they touch {w2[0]:5.1f} ({w2[1]}/{w2[2]}, {w2[3]})')
+        if w[0] < 5.5 or w2[0] < 5.5: bad.append(f'{name}: map background colours too close ({w[0]:.1f}, {w2[0]:.1f})')
     print(f'{len(nb)} neighbouring Imperial pairs, {len(allnb)} neighbouring pairs in all checked')
     if bad:
         print('\n'.join('FAIL ' + b for b in bad)); sys.exit(1)
