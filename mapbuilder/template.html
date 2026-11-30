@@ -223,6 +223,11 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 details.hist { margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--sunk); }
 details.hist summary { cursor: pointer; font-weight: 700; }
 .psum { margin: 8px 0 2px; }
+.towns { margin: 6px 0 2px; font-size: .92rem; line-height: 1.5; }
+.towns .town small { color: var(--muted); font-size: .8em; }
+.towns .town.cur { font-weight: 700; background: color-mix(in srgb, var(--accent, #c90) 22%, transparent); border-radius: 3px; padding: 0 2px; }
+.towns details.more summary { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; cursor: pointer; }
+.row .rtowns { display: block; color: var(--muted); font-size: .78rem; line-height: 1.3; }
 .psum p { margin: 0; font-size: .95rem; line-height: 1.45; }
 .psum .psh { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 8px 0 2px; font-weight: 700; }
 .psum .psh:first-child { margin-top: 0; }
@@ -1327,6 +1332,20 @@ function init(D) {
     if (url) src.append(h("a", { href: url, target: "_blank", rel: "noopener", textContent: "Read the wiki page →" }));
     d.append(src); return d;
   }
+  // the named towns and landmarks of a region (data.json towns, from extract_places.py); cur: one to pick out
+  function townsOf(t, r, cur, compact) {
+    const rr = t.regions.find(x => x.name === r), ts = (rr && rr.towns) || [];
+    if (!ts.length) return document.createDocumentFragment();
+    const KN = { city: "city", town: "town", village: "village", landmark: "" };
+    const item = x => { const s = h("span", { className: "town" + (x.n === cur ? " cur" : ""), title: x.note || "" }, x.n);
+      if (KN[x.k]) s.append(h("small", { textContent: " " + KN[x.k] })); return s; };
+    const list = h("div", { className: "tlist" }); ts.forEach((x, i) => { if (i) list.append(" · "); list.append(item(x)); });
+    const d = h("div", { className: "towns" });
+    if (compact && ts.length > 6 && !ts.slice(6).some(x => x.n === cur)) {
+      const k = h("details", { className: "more" }); k.append(h("summary", { textContent: `Towns and places (${ts.length})` }), list); d.append(k);
+    } else d.append(h("div", { className: "psh", textContent: "Towns and places" }), list);
+    return d;
+  }
   const nationUrl = id => WIKI + hname(id).replace(/ /g, "_");
   const placeUrl = (t, r) => (t.u || WIKI + t.name.replace(/ /g, "_")) + (r ? "#" + r.replace(/ /g, "_") : "");
   const sumOf = e => { need(e.s); return SUM[e.ti]; };  // the summary, asking for its season's texts if not here yet
@@ -1337,10 +1356,11 @@ function init(D) {
   const PL = []; {
     const add = (name, kind, t, r) => PL.push({ name, kind, t, r });
     for (const t of T) if (!t.sea) { add(t.name, "t", t.name);
-      for (const r of t.regions) add(r.name, "r", t.name, r.name); }
+      for (const r of t.regions) { add(r.name, "r", t.name, r.name);
+        for (const x of r.towns || []) if (!x.nl) PL.push({ name: x.n, kind: "r", t: t.name, r: r.name, town: x.n }); } }
     for (const x of D.holders) if (x.group === "Imperial nations" && x.id !== "The Empire" || ["Jotun", "Druj", "Grendel", "Thule"].includes(x.id)) add(x.id, "n", x.id);
   }
-  const regionCount_ = {}; for (const x of PL) if (x.kind === "r") regionCount_[x.name] = (regionCount_[x.name] || 0) + 1;
+  const regionCount_ = {}; for (const x of PL) if (x.kind === "r" && !x.town) regionCount_[x.name] = (regionCount_[x.name] || 0) + 1;
   const AMBIG = new Set(["Terunael", "Crucible", "Caeli", "Dawnguard"]);
   const esc_ = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/['’]/g, "['’]");
   const PLRX = new RegExp("(?<![\\w'’-])(" + [...new Set(PL.map(x => x.name))].sort((a, b) => b.length - a.length).map(esc_).join("|") + ")(?![\\w'’-])", "g");
@@ -1352,11 +1372,11 @@ function init(D) {
     for (const m of text.matchAll(PLRX)) {
       const nm = norm_(m[1]), cands = PL.filter(x => norm_(x.name) === nm);
       let pick = cands.find(x => x.kind === "t") || cands.find(x => x.kind === "n")
-        || cands.find(x => x.kind === "r" && evT.has(x.t))
+        || cands.find(x => x.kind === "r" && !x.town && evT.has(x.t)) || cands.find(x => x.town)
         || (cands.length === 1 && cands[0].kind === "r" && regionCount_[cands[0].name] === 1 && !AMBIG.has(cands[0].name) ? cands[0] : null);
       if (!pick) continue;
       out.append(text.slice(last, m.index));
-      const b = h("button", { className: "plink", textContent: m[1], title: pick.kind === "n" ? "Show " + pick.name : "Show " + pick.name + " on the map" });
+      const b = h("button", { className: "plink", textContent: m[1], title: pick.kind === "n" ? "Show " + pick.name : pick.town ? `Show ${pick.r}, where ${pick.town} is, on the map` : "Show " + pick.name + " on the map" });
       b.addEventListener("click", ev => { ev.stopPropagation(); ev.preventDefault(); peek(pick); });
       out.append(b); last = m.index + m[1].length;
     }
@@ -1398,11 +1418,12 @@ function init(D) {
       if (!refresh) frameNation(id); peekLine.setAttribute("d", cells.filter(c => !c.t.sea && c.hid === id).map(c => c.base.getAttribute("d")).join(""));
     } else {
       const t = byName[target.t], r = target.kind === "r" ? target.r : "";
-      if (r) pk.append(h("div", { className: "sub", textContent: "Region of " + t.name }));
+      if (r) pk.append(h("div", { className: "sub", textContent: target.town ? `${target.town} is in ${r}, a region of ${t.name}` : "Region of " + t.name }));
       const hid = r ? holderAt(t.name, r, st.s) : majority(t.name, st.s);
       pk.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r ? heldBy(hid) : territoryHolder(t)} in ${S[st.s]}` })));
       if (t.nation) pk.append(h("div", { className: "sub", textContent: (t.imperial ? "Imperial territory, " : "Outside the Empire, ") + t.nation }));
       pk.append(placeSummary(r ? `r:${t.name}/${r}` : "t:" + t.name, placeUrl(t, r), true));
+      if (r) pk.append(townsOf(t, r, target.town, true));
       const fl = r ? fightAt(t.name, r, st.s) : t.regions.some(x => fightAt(t.name, x.name, st.s));
       if (fl) pk.append(h("div", { className: "sub", textContent: "⚔ Fighting reported this season" }));
       const ctx = r ? { k: "r", id: t.name + "/" + r } : { k: "t", id: t.name };
@@ -1574,6 +1595,7 @@ function init(D) {
     b.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r ? heldBy(hid) : territoryHolder(t)} in ${S[st.s]}` })));
     if (t.nation) b.append(h("div", { className: "crumb", textContent: (t.imperial ? "Imperial territory, " : "Outside the Empire, ") + t.nation }));
     b.append(placeSummary(r ? `r:${t.name}/${r}` : "t:" + t.name, null));  // the panel has its own wiki link below
+    if (r) b.append(townsOf(t, r, null, phone()));
     const fr = r ? [[r, fightAt(t.name, r, st.s)]] : t.regions.map(x => [x.name, fightAt(t.name, x.name, st.s)]);
     const fl = fr.filter(x => x[1]);
     if (fl.length) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Fighting reported in " + S[st.s] }),
@@ -1582,7 +1604,9 @@ function init(D) {
     if (r && !t.approx) { const rr = t.regions.find(x => x.name === r); if (rr && rr.placed !== "label") b.append(h("div", { className: "unsure", textContent: "Position on the map is a rough guess: no label was found for this region on the wiki's map." })); }
     if (t.u) b.append(h("div", {}, h("a", { href: t.u + (r ? "#" + encodeURIComponent(r.replace(/ /g, "_")) : ""), target: "_blank", rel: "noopener", textContent: "Read about it on the wiki" })));
     if (!r && t.regions.length) { b.append(h("h3", { textContent: `Regions (${t.regions.length})` })); const ul = h("div");
-      for (const x of t.regions) { const row = h("button", { className: "row", onclick: () => select(t.name, x.name) }, swatch(holderAt(t.name, x.name, st.s)), h("span", { className: "grow", textContent: x.name }), h("span", { className: "num", textContent: hname(holderAt(t.name, x.name, st.s)) })); ul.append(row); }
+      for (const x of t.regions) { const tn = (x.towns || []).filter(y => y.k !== "landmark").map(y => y.n);
+        const row = h("button", { className: "row", onclick: () => select(t.name, x.name) }, swatch(holderAt(t.name, x.name, st.s)),
+          h("span", { className: "grow" }, x.name, tn.length ? h("small", { className: "rtowns", textContent: tn.join(", ") }) : ""), h("span", { className: "num", textContent: hname(holderAt(t.name, x.name, st.s)) })); ul.append(row); }
       b.append(ul); }
     const log = (t.log || []).filter(x => !r || !x.r || x.r === r);
     if (log.length) {

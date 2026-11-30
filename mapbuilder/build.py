@@ -348,6 +348,36 @@ def timeline(state):
     return out
 
 
+def town_links(territories, holders):
+    """Mark the towns whose name in text should not become a link ("nl": the reason).
+
+    - "place": the name is also a territory, region or nation, whose own link wins;
+    - "twice": more than one place has the name;
+    - "word": an ordinary word (one word that the wiki also writes in lower case, e.g. "exile", "sanctuary").
+    """
+    places = {t["name"] for t in territories} | {r["name"] for t in territories for r in t["regions"]} \
+        | {h["id"] for h in holders} | {h["name"] for h in holders}
+    count = collections.Counter(p["n"] for t in territories for r in t["regions"] for p in r.get("towns", []))
+    singles = {p["n"].lower() for t in territories for r in t["regions"] for p in r.get("towns", []) if " " not in p["n"]}
+    lower = collections.Counter()
+    if singles:
+        for f in (ROOT / "wiki").rglob("*.md"):
+            for w in re.findall(r"(?<![\w'’-])([a-z][a-z'’-]+)(?![\w'’-])", f.read_text(encoding="utf-8")):
+                if w in singles:
+                    lower[w] += 1
+    skipped = collections.Counter()
+    for t in territories:
+        for r in t["regions"]:
+            for p in r.get("towns", []):
+                why = ("place" if p["n"] in places else "twice" if count[p["n"]] > 1
+                       else "word" if " " not in p["n"] and lower[p["n"].lower()] >= 5 else "")
+                if why:
+                    p["nl"] = why; skipped[why] += 1
+    n = sum(count.values())
+    if n:
+        print(f"towns: {n} named places | {n - sum(skipped.values())} linked in text | not linked: {dict(skipped)}")
+
+
 def apply_changes(terr, regions, seasons, ctl):
     """Holder of every region (and "" for the territory as a whole) at every season."""
     imperial = set(IMPERIAL) | {"The Empire"}
@@ -587,6 +617,15 @@ def build(archive_links=True):
                          "u": f"{territory_page}#{f['anchor']}" if territory_page else None, "t": f["territory"],
                          "src": meta["source"], "su": pages.get(meta["source"], {}).get("source"),
                          "title": meta["title"], "tu": pages.get(meta["title"], {}).get("source")})
+    # Named towns and landmarks in each region (mapbuilder/extract_places.py).
+    towns = json.loads((MAP_DIR / "places.json").read_text()) if (MAP_DIR / "places.json").exists() else {}
+    for t in territories:
+        for r in t["regions"]:
+            ts = [{"n": p["n"], "k": p["k"], "note": p["note"]} for p in towns.get(t["name"], {}).get("places", [])
+                  if p["r"] == r["name"]]
+            if ts:
+                r["towns"] = sorted(ts, key=lambda p: (["city", "town", "village", "landmark"].index(p["k"]), p["n"]))
+    town_links(territories, holders)
     data = {
         "contested": data_contested, "features": features, "eras": eras,
         "meta": {"snapshot": manifest["snapshot"]},
