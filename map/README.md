@@ -17,7 +17,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Timeline:** 49 seasons. Step through them or press Play to watch control change.
 - **Colours:** each region shows who holds it that season. Imperial nations are solid colours, each its own,
   taken from the wiki's costume guides (the look-and-feel pages):
-  - Dawn rose ("bright, floral, heraldic colours");
+  - Dawn a bright floral pink ("bright, floral, heraldic colours"), kept well apart from Varushka's red;
   - Highguard white stone ("stark black and white"; black can't be a map colour);
   - the League deep lagoon teal (the guide names no colour; purple went to the Grendel, whose colour it is);
   - the Brass Coast flame orange ("the colours of flames");
