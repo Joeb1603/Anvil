@@ -11,6 +11,17 @@ misses. Serve the map first, then run a check:
   outlined, sits inside the visible part of the map (not under the card or sheet), is roughly centred and big
   enough to see, and that the card's Back button returns to the card before. About 2,800 checks, a few minutes.
 
+- `tour.js <outdir>` is a fixed tour of every kind of screen, with real clicks, on a desktop, a phone and in dark
+  mode: the season overview from the top and with each fold open, the latest season, a nation (Key history
+  folded and open, its lands, its events), a territory, a region (its towns), a town card, an event and a nation
+  card. Desktop shots are cropped to the panel or card so they can be read at full size. Run it after every
+  change and read every screenshot in full, not only the part you changed: whether each fold holds what its
+  title says and nothing else, whether a control sits with what it controls (the event-type filter with the
+  events), and what now sits next to the change. It was added after two such problems reached the user: a
+  nation's list of lands sat under a folded Key history as if it were its contents, and the event-type filter
+  sat apart from the events it filters. Both were visible in earlier screenshots, but only as thumbnails, and
+  only the new feature in each was looked at closely. Check it wrote `<outdir>/report.json`.
+
 - `explore.js <outdir> [steps] [seed]` is a wandering session: real taps, clicks, drags, searches, season
   changes, rotations, cards, tabs and the key, in a random (seeded) order on a phone and a desktop, the way
   someone uses the atlas for a while. After every step it saves a screenshot and flags what a user would notice:

@@ -1,0 +1,63 @@
+// A fixed tour of every kind of screen, with real clicks, saved at a size you can read: the season overview
+// (each fold open), a nation, a territory, a region, a town card, an event, the latest season, and the cards.
+// Run it after any change and read every screenshot in full, not just the part you changed: what sits next to
+// the change, whether each fold holds what its title says, whether a control is beside what it controls.
+//   cd map && python3 -m http.server 8767 &      then      node tests/ui/tour.js <outdir> [port]
+// Writes <outdir>/<screen>_<NN>_<name>.png (desktop shots are cropped to the panel or card) and
+// <outdir>/report.json listing them with any page errors; a run that stops early has no report.
+const { chromium, devices } = require('playwright');
+const fs = require('fs');
+const OUT = process.argv[2] || 'tour'; const PORT = process.argv[3] || 8767;
+fs.mkdirSync(OUT, { recursive: true });
+
+(async () => {
+  const b = await chromium.launch(); const shots = []; const errors = [];
+  for (const [name, opts] of [['desktop', { viewport: { width: 1400, height: 900 } }], ['phone', { ...devices['iPhone 13'] }],
+                              ['desktop-dark', { viewport: { width: 1400, height: 900 }, colorScheme: 'dark' }]]) {
+    const ctx = await b.newContext({ ...opts, reducedMotion: 'reduce' }); const p = await ctx.newPage();
+    p.on('pageerror', e => errors.push(`${name}: ${e.message}`));
+    const phone = name === 'phone'; let n = 0;
+    const shot = async (what, sel, area = '#panel') => {
+      if (sel) { const l = p.locator(sel).first(); if (await l.count()) await l.scrollIntoViewIfNeeded(); }
+      await p.waitForTimeout(250);
+      const file = `${OUT}/${name}_${String(++n).padStart(2, '0')}_${what}.png`;
+      const clip = !phone && await p.locator(area).first().boundingBox().catch(() => null);
+      await p.screenshot(clip && clip.width > 50 ? { path: file, clip } : { path: file });
+      shots.push(file);
+    };
+    const sheet = async () => { if (!phone) return; for (let i = 0; i < 2; i++) { if (await p.evaluate(() => document.getElementById('panel').dataset.sheet) === 'full') return; await p.tap('#htitle'); await p.waitForTimeout(350); } };
+    const search = async (q) => { if (phone) await p.tap('#ph-search'); await p.locator('#q').fill(q); await p.waitForTimeout(500); await p.locator('#results > *').first().click(); await p.waitForTimeout(1000); await sheet(); };
+    const fold = async (title) => { const s = p.locator(`#pbody details > summary:has-text("${title}")`).first(); if (!(await s.count())) return false; await s.scrollIntoViewIfNeeded(); await s.click(); await p.waitForTimeout(300); return true; };
+
+    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
+    // the season overview, from the top, then each fold opened in turn
+    await p.locator('button[aria-label="Previous season"]:visible').first().click(); await p.waitForTimeout(600); await sheet();
+    await shot('season_top', '#pbody h2');
+    await shot('season_summary_end', '#pbody .ssum .src');
+    for (const f of ['Battles', 'Skirmishes', 'Changes of control', 'Events']) if (await fold(f)) { await shot('season_' + f.toLowerCase().replace(/ /g, '_'), `#pbody details[open] > summary:has-text("${f}")`); await fold(f); }
+    await shot('season_after_folds', '#pbody h3:has-text("Territories")');
+    // the latest season
+    for (let i = 0; i < 2; i++) { await p.locator('button[aria-label="Next season"]:visible').first().click(); await p.waitForTimeout(400); }
+    await shot('latest_season', '#pbody .ssum');
+    // a nation, a territory, a region, each from the top and at its events
+    await search('Wintermark'); await shot('nation_top');
+    await fold('Key history'); await shot('nation_key_history', '#pbody details.khist'); await fold('Key history');
+    await shot('nation_lands', '#pbody h3:has-text("Lands in")'); await shot('nation_events', '#pbody .evtypes');
+    await search('Bregasland'); await shot('territory_top'); await shot('territory_regions', '#pbody h3:has-text("Regions")'); await shot('territory_events', '#pbody .evtypes');
+    await p.locator('#pbody button.row:has-text("Gravenmarch")').click(); await p.waitForTimeout(1000); await sheet();
+    await shot('region_top'); await fold('Towns and places'); await shot('region_towns', '#pbody details.towns'); await shot('region_events', '#pbody .evtypes');
+    // a town card, opened from the region's list, then an event from it
+    await p.locator('#pbody details.towns button.town').first().click(); await p.waitForTimeout(1200);
+    await shot('town_card', null, '#peek');
+    const ev = p.locator('#peek .pev button.linkish').first(); if (await ev.count()) { await ev.click(); await p.waitForTimeout(1000); await sheet(); await shot('event'); }
+    // a nation's card, from the map key
+    if (phone) { await p.tap('#ph-key').catch(() => {}); await p.waitForTimeout(400); }
+    const k = p.locator('.nkey :text("Dawn"):visible, #nkey :text("Dawn"):visible, .legend :text("Dawn"):visible').first();
+    if (await k.count()) { await k.click(); await p.waitForTimeout(1000); await shot('nation_card', null, '#peek'); }
+    await ctx.close();
+  }
+  await b.close();
+  fs.writeFileSync(`${OUT}/report.json`, JSON.stringify({ shots, errors }, null, 1));
+  console.log(`${shots.length} screenshots in ${OUT}; page errors: ${errors.length ? errors.join(' | ') : 'none'}. Now read every one.`);
+  process.exit(errors.length ? 1 : 0);
+})();

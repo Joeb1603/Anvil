@@ -223,8 +223,10 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 details.hist { margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--sunk); }
 details.hist summary { cursor: pointer; font-weight: 700; }
 .psum { margin: 8px 0 2px; }
+.evtypes { margin: 2px 0 8px; }
+.evtypes .psh { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
 .towns { margin: 6px 0 2px; font-size: .92rem; line-height: 1.6; }
-.towns > summary { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; cursor: pointer; }
+.towns > summary { cursor: pointer; }  /* the same plain fold as Key history above it */
 .towns .tlist { margin-top: 4px; }
 .towns button.town { font: inherit; padding: 0; }
 .batt .tag, .skirm .tag { margin-left: 6px; }
@@ -1627,9 +1629,9 @@ function init(D) {
       fold("ovCh", "Changes of control", ch.length, d => { if (!ch.length) d.append(h("div", { className: "empty", textContent: "None recorded for this season." }));
         for (const c of ch) d.append(changeItem(c, true)); });
       fold("ovEv", "Events", evs.length, d => { if (!evs.length) d.append(h("div", { className: "empty", textContent: "No events recorded this season." }));
+        d.append(h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: "Show event types" }), typeChips()));
         evs.forEach(e => d.append(evItem(e, false, null))); });
       if (!(ssum && (ssum.g || ssum.w))) battleFolds(b);  // otherwise they sit under At Anvil
-      b.append(h("h3", { textContent: "Event types" }), typeChips());
       b.append(h("h3", { textContent: "Territories" }));
       const tb = h("table"); tb.innerHTML = '<thead><tr><th>Territory</th><th>Held by</th><th class="n">Events</th></tr></thead>';
       const body = h("tbody");
@@ -1644,7 +1646,7 @@ function init(D) {
       b.append(h("div", { className: "crumb" }, h("button", { textContent: "Season overview", onclick: () => { st.iso = null; render(); } })),
         h("h2", { textContent: hname(st.iso) }), h("div", { className: "holder" }, swatch(st.iso), h("span", { textContent: (H[st.iso] || {}).group || "" })));
       b.append(placeSummary("n:" + st.iso, nationUrl(st.iso)));
-      nationDetail(b);
+      nationDetail(b, true);
       const ch = D.control.changes.filter(c => c.kind !== "status" && (c.h === st.iso || c.ph === st.iso)).sort((a, c) => c.s - a.s);
       const id = st.iso, mine = e => Object.entries(e.pl).some(([t, rs]) => byName[t] && (rs.length ? rs.some(r => holderAt(t, r, e.s) === id) : majority(t, e.s) === id));
       const named = e => !!(SUM[e.ti] && (SUM[e.ti].n || {})[hname(id)]);
@@ -1699,8 +1701,9 @@ function init(D) {
     b.append(h("h3", { textContent: `In ${S[st.s]}` }));
     if (!chNow.length && !evNow.length) b.append(h("div", { className: "empty", textContent: "Nothing recorded this season." }));
     chNow.forEach(c => b.append(changeItem(c, withPlace)));
+    // the filter sits with the events it filters (this season's and the earlier ones below)
+    if (evNow.length || evBefore.length || st.types.size < types.length) b.append(h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: "Show event types" }), typeChips()));
     evList(b, evNow, false, ctxOf);
-    b.append(h("h3", { textContent: "Event types" }), typeChips());
     const d = h("details", { className: "hist" }); d.open = !!st.histOpen;
     d.addEventListener("toggle", () => { st.histOpen = d.open; });
     d.append(h("summary", { textContent: `Earlier history (${chBefore.length} change${chBefore.length === 1 ? "" : "s"} of control, ${evBefore.length} event${evBefore.length === 1 ? "" : "s"})` }));
@@ -1720,14 +1723,17 @@ function init(D) {
     if (c.u) d.append(h("a", { href: c.u, target: "_blank", rel: "noopener", textContent: c.src, style: "font-size:.85rem" }));
     return d;
   }
-  function nationDetail(box) {
+  function nationDetail(box, own) {  // own: the nation's own Info panel (a section of its own, not a list opened under a row)
     {
       const mine = [];
       for (const t of T) { if (t.sea) continue; const parts = t.regions.length ? t.regions.map(r => r.name) : [""];
         const held = parts.filter(r => holderAt(t.name, r, st.s) === st.iso); if (held.length) mine.push([t, held, parts.length]); }
-      const b = h("div", { className: "natdetail" }); box.append(b);
+      const b = h("div", { className: own ? "natlands" : "natdetail" });
       const total = mine.reduce((k, m) => k + m[1].length, 0);
-      b.append(h("div", { className: "crumb", textContent: `${total} region${total === 1 ? "" : "s"} in ${mine.length} territor${mine.length === 1 ? "y" : "ies"} in ${S[st.s]}` }));
+      const line = `${total} region${total === 1 ? "" : "s"} in ${mine.length} territor${mine.length === 1 ? "y" : "ies"} in ${S[st.s]}`;
+      if (own) box.append(h("h3", { textContent: `Lands in ${S[st.s]}` }));
+      box.append(b);
+      b.append(h("div", { className: "crumb", textContent: own ? line.replace(` in ${S[st.s]}`, "") : line }));
       if (!mine.length) b.append(h("div", { className: "empty", textContent: "Holds nothing in " + S[st.s] + "." }));
       for (const [t, held, of] of mine.sort((a, c) => c[1].length - a[1].length || a[0].name.localeCompare(c[0].name))) {
         const row = h("button", { className: "row", onclick: () => { if (st.fromList) st.labOverride = "regions"; select(t.name, ""); focusOn(t); } },

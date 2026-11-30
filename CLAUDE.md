@@ -53,6 +53,7 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
   - Use real clicks and taps, not the `window.__atlas` helpers.
   - Test the moments around a change: a card or event open, a phone turned sideways, a panel open.
   - Look at every screenshot after every action, asking "would someone using this be happy right now?"
-- Before calling a change done, run `node tests/ui/explore.js <dir> 30 <seed>` with several seeds and
+- Before calling a change done, run `node tests/ui/tour.js <dir>` and read every screenshot in full (not only the
+  new part, and never only as thumbnails), then `node tests/ui/explore.js <dir> 30 <seed>` with several seeds and
   `node tests/ui/card_links.js`. Check each run actually wrote its report.
 - When the user finds a problem, fix it, then work out why testing missed it and improve the tests to match.
