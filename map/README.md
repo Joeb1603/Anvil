@@ -122,10 +122,15 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   season is shown. Until it arrives a box shows the overview.
   Spending is recorded in `summaries_cost.json` and capped at $95 in total (the full history cost
   $67.25: a 20-event pilot plus one batch of 1,951).
-- **Season summaries:** the season overview (Info tab, nothing selected) opens with a headline and a short
-  summary of the season's major events (wars and changes of territory first, then the biggest decisions and
-  Winds of Fortune), written by Claude from the season's events and changes of control
-  (`map/season_summaries.json`, `mapbuilder/summarise_seasons.py`) and marked as an AI summary.
+- **Season summaries:** the season overview (Info tab, nothing selected) opens with a headline and two short
+  parts, written by Claude (`map/season_summaries.json`, `mapbuilder/summarise_seasons.py`) and marked as an AI
+  summary:
+  - **Going in:** the situation as the event began, from the Winds of War and Winds of Fortune published before
+    it (wars, territory won or lost, threats, and opportunities such as a Sentinel Gate opening);
+  - **What happened:** the main decisions at the event (Senate, Synod, Conclave, Military Council), then how the
+    season's opportunities and campaigns turned out, taken only from the next season's Winds. The latest season
+    has no outcomes yet; it's rewritten when the next season's pages arrive. The wiki has no timetable of eternal
+    conjunctions, so only opportunities the pages describe are covered.
 - **Place summaries:** a nation, territory or region opened in the Info panel starts with an **Overview** (what
   the place is, from its wiki page) and a **Key history** (who holds it and the few most important events so far),
   written by Claude (`map/place_summaries.json`, `mapbuilder/summarise_places.py`), marked as an AI summary, with

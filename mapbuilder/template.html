@@ -1512,7 +1512,11 @@ function init(D) {
       const ssum = SEASONSUM[S[st.s]];
       if (ssum) { const d = h("div", { className: "psum ssum" });
         if (ssum.h) d.append(h("div", { className: "ssh", textContent: ssum.h }));
-        d.append(para("", ssum.s, { pl: {} }), h("div", { className: "src", textContent: "Summary written by AI from the season's events." })); b.append(d); }
+        if (ssum.g || ssum.w) {
+          if (ssum.g) d.append(h("div", { className: "psh", textContent: "Going in" }), para("", ssum.g, { pl: {} }));
+          if (ssum.w) d.append(h("div", { className: "psh", textContent: "What happened" }), para("", ssum.w, { pl: {} }));
+        } else d.append(para("", ssum.s, { pl: {} }));
+        d.append(h("div", { className: "src", textContent: "Summary written by AI from the season's events and the next season's reports." })); b.append(d); }
       b.append(h("div", { className: "crumb", textContent: `${evs.length} located events this season. Click a territory or region for its story.` }));
       for (const br of D.breaks || []) if (br.i === st.s) b.append(h("div", { className: "callout" }, h("b", { textContent: "Covid break" }), br.note));
       const ch = D.control.changes.filter(c => c.s === st.s && c.kind !== "status");
