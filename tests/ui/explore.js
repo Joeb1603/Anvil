@@ -30,7 +30,12 @@ function invariants(phone) {  // runs in the page
   const ctl = [...document.querySelectorAll('.top button, .top input, .rail button, .rail input, .zoom button, #ph-key, .tabs button, #handle, #peek button, #peek a, #pbody button.back, #pbody .crumb button, #pbody .crumb a')]
     .filter(e => vis(e) && !e.classList.contains('plink') && !e.closest('p, .src'));
   for (let i = 0; i < ctl.length; i++) for (let j = i + 1; j < ctl.length; j++) {
-    const a = ctl[i].getBoundingClientRect(), b = ctl[j].getBoundingClientRect();
+    // a control's box, cut to what its scrolling container shows (a button scrolled half out of a card isn't over the sheet)
+    const shown = e => { const r = e.getBoundingClientRect(); let L = r.left, T = r.top, R = r.right, B = r.bottom;
+      for (let a = e.parentElement; a; a = a.parentElement) { const o = getComputedStyle(a).overflowY; if (o === 'auto' || o === 'scroll' || o === 'hidden') {
+        const c = a.getBoundingClientRect(); L = Math.max(L, c.left); T = Math.max(T, c.top); R = Math.min(R, c.right); B = Math.min(B, c.bottom); } }
+      return { left: L, top: T, right: R, bottom: B }; };
+    const a = shown(ctl[i]), b = shown(ctl[j]);
     if (ctl[i].contains(ctl[j]) || ctl[j].contains(ctl[i])) continue;
     const mapCtl = e => e.closest('.zoom') || e.id === 'ph-key';  // the open info panel covers the map's own buttons on purpose
     if ((mapCtl(ctl[i]) && ctl[j].closest('#panel')) || (mapCtl(ctl[j]) && ctl[i].closest('#panel'))) continue;
@@ -55,7 +60,7 @@ function invariants(phone) {  // runs in the page
   }
   // the selection, the panel and the card agree, and what's picked can be seen
   const A = window.__atlas, st = A.st, svg = document.getElementById('map').getBoundingClientRect();
-  if (st.sel) { const name = st.sel.r || st.sel.t, h2 = document.querySelector('#pbody h2');
+  if (st.sel) { const name = st.sel.town || st.sel.r || st.sel.t, h2 = document.querySelector('#pbody h2');
     if (st.tab === 'place' && h2 && h2.textContent !== name && !(phone && st.sheet === 'closed')) out.push(`panel says "${h2.textContent}" but "${name}" is selected`);
     const sl = document.querySelector('.selline'); const r = sl && sl.getBoundingClientRect();
     // while a card shows another place, the map frames the card's place, so the panel's selection may be out of view
@@ -63,7 +68,7 @@ function invariants(phone) {  // runs in the page
     if (r && r.width && (!card || card === name) && (r.right < svg.left || r.left > svg.right || r.bottom < svg.top || r.top > svg.bottom)) out.push(`selected "${name}" is off the map view`); }
   // a place reached from another place or nation offers a way back to it
   if (st.sel && st.tab === 'place' && st.back.length && !(phone && st.sheet === 'closed') && !document.querySelector('#pbody button.back'))
-    out.push(`no Back button on "${st.sel.r || st.sel.t}", reached from another place`);
+    out.push(`no Back button on "${st.sel.town || st.sel.r || st.sel.t}", reached from another place`);
   // punctuation stranded at the start of a line, away from the word or link before it (". The Senate…")
   for (const para of document.querySelectorAll('#pbody p, #peek p')) {
     if (!para.offsetParent) continue;
@@ -81,7 +86,7 @@ function invariants(phone) {  // runs in the page
 // A control that changes the panel in place (a filter chip, a fold) must stay where it was: the panel mustn't jump
 // back to the top or slide away under your finger. The two actions below record where they tapped; after the step
 // the same control is found again and must not have moved more than STILL pixels.
-const STILL = 30; let anchor = null;
+const STILL = 30; let anchor = null, townMiss = null;
 async function tapInPlace(p, ph, sel) {
   if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) { await p.tap('#handle'); await p.waitForTimeout(200); }
   const n = await p.locator(sel).count(); if (!n) return null;
@@ -96,6 +101,15 @@ async function tapInPlace(p, ph, sel) {
   anchor = { sel, text, top, nth, openFolds }; return text;
 }
 const ACTIONS = {
+  // a town picked from a region's list opens as a page in the panel; a card is only for names in running text
+  'open a town from Towns and places': async (p, ph) => {
+    const f = p.locator('#pbody details.towns > summary:visible'); if (!(await f.count())) return null;
+    await f.first().evaluate(e => { e.scrollIntoView({ block: 'center' }); if (!e.parentElement.open) e.click(); }); await p.waitForTimeout(200);
+    const l = p.locator('#pbody details.towns button.town:visible'); const n = await l.count(); if (!n) return null;
+    const b = l.nth(Math.floor(rnd() * n)); const t = (await b.textContent()).trim(); ph ? await b.tap() : await b.click(); await p.waitForTimeout(500);
+    const card = await p.locator('#peek:not([hidden])').count(), h2 = await p.locator('#pbody h2').first().textContent().catch(() => '');
+    if (card || h2 !== t) townMiss = `"${t}" from Towns and places opened ${card ? 'a card' : 'the panel at "' + h2 + '"'}, not its page in the panel`;
+    return t; },
   'toggle an event type': (p, ph) => tapInPlace(p, ph, '#pbody .chips button:visible'),
   'open or close a fold in the panel': (p, ph) => tapInPlace(p, ph, '#pbody details > summary:visible'),
   'tap the map': async (p, ph) => { const r = await p.evaluate(() => { const b = document.getElementById('map').getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; });
@@ -141,6 +155,7 @@ const ACTIONS = {
       // the selection may leave the screen when you zoom, drag or change a setting yourself; only picking something should show it
       const moving = /zoom|drag|toggle c|label mode|season|Escape/.test(name);
       const probs = [...(await p.evaluate(invariants, ph)).filter(x => !(moving && /off the map view/.test(x))), ...errs.splice(0).map(e => 'page error: ' + e)];
+      if (townMiss) { probs.push(townMiss); townMiss = null; }
       if (anchor) { const a = anchor; anchor = null;
         const y = await p.evaluate(({ sel, text, nth }) => { const e = [...document.querySelectorAll(sel.replace(/:visible/g, ''))].filter(x => x.offsetParent && x.textContent.trim() === text)[Math.max(0, nth)];
           return e ? e.getBoundingClientRect().y : null; }, a);

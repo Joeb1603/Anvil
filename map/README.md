@@ -150,6 +150,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   towns, villages and landmarks, in the region panel and card; a territory's regions list shows each region's
   towns. They were read from the territory pages by Claude (`mapbuilder/extract_places.py`, `map/places.json`:
   640 places, about $1.10) and the monthly check re-reads any territory page that changed.
+  - Picking a place in a "Towns and places" list opens it as a page in the Info panel (with Back, a breadcrumb,
+    its summary, its events for the season in an Events box and earlier ones under Earlier history). A place
+    named in running text opens a card instead, a quick look that leaves the page in place.
   - Every place has its own card: its kind and region (a link), who holds the region, a short summary written by
     Claude from what the territory page says about it (`mapbuilder/summarise_towns.py`,
     `map/town_summaries.json`, fetched the first time a place card opens; until then the one-line note shows),

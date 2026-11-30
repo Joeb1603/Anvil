@@ -33,7 +33,11 @@ misses. Serve the map first, then run a check:
   nothing checked that a control which changes the panel in place leaves you where you were. It also fails if a full stop or comma starts a line on its own, away from the word or link before it: place
   links once let the line break between a link and its full stop ("…held Zenith" / ". The Senate…"). It also fails if a place reached from another place or nation has no Back button, and it counts the
   panel's Back button and breadcrumbs as controls that must not overlap. Both were added when a place picked on
-  the map after a nation showed no Back, and Back clipped the breadcrumb under it on a phone. Then look through the screenshots too: the
+  the map after a nation showed no Back, and Back clipped the breadcrumb under it on a phone. A town picked from a region's "Towns and places" must open as a page in the panel, not a card: the card
+  is only for names in running text, a quick look that leaves the page you're reading in place ("open a town from
+  Towns and places" fails otherwise, and so does the tour). The tour also turns the phone sideways with a place picked and the panel open, and fails unless the place is
+  in view beside the panel: the map used to treat the sideways panel as if it covered the bottom, and zoomed right
+  out. Then look through the screenshots too: the
   flags catch the mechanical problems, your eye catches the rest. Check it wrote `<outdir>/report.json`; a run
   that died early must not pass for a clean one. Run several seeds after any change.
 

@@ -59,10 +59,24 @@ fs.mkdirSync(OUT, { recursive: true });
       if (Math.abs(y1 - y0) > 30) errors.push(`${name}: the panel jumped when an event type was switched ${step}: the chip moved from y ${Math.round(y0)} to ${Math.round(y1)}`);
       await shot('region_type_' + step);
     }
-    // a town card, opened from the region's list, then an event from it
-    await p.locator('#pbody details.towns button.town').first().click(); await p.waitForTimeout(1200);
-    await shot('town_card', null, '#peek');
-    const ev = p.locator('#peek .pev button.linkish').first(); if (await ev.count()) { await ev.click(); await p.waitForTimeout(1000); await sheet(); await shot('event'); }
+    // a town picked from the region's list opens as a page in the panel (a card is only for names in running text)
+    const tb = p.locator('#pbody details.towns button.town').first(); const tn = (await tb.textContent()).trim();
+    phone ? await tb.tap() : await tb.click(); await p.waitForTimeout(1000); await sheet();
+    if (await p.locator('#peek:not([hidden])').count()) errors.push(`${name}: "${tn}" from Towns and places opened a card instead of its page`);
+    if ((await p.locator('#pbody h2').first().textContent()) !== tn) errors.push(`${name}: "${tn}" from Towns and places didn't open its page in the panel`);
+    await shot('town_page'); await openEvents(); await shot('town_events', '#pbody .evtypes');
+    await p.locator('#pbody').evaluate(e => e.scrollTop = 0); await p.locator('#pbody button.back').click(); await p.waitForTimeout(800); await sheet();
+    if ((await p.locator('#pbody h2').first().textContent()) !== 'Gravenmarch') errors.push(`${name}: Back from ${tn} didn't return to Gravenmarch`);
+    // a town's card, from its name in running text, then an event from it
+    const tl = p.locator(`#pbody .psum button.plink:text-is("${tn}")`).first();
+    if (await tl.count()) { await tl.click(); await p.waitForTimeout(1200); await shot('town_card', null, '#peek');
+      const ev = p.locator('#peek .pev button.linkish').first(); if (await ev.count()) { await ev.click(); await p.waitForTimeout(1000); await sheet(); await shot('event'); } }
+    // a phone turned sideways with a place picked and the panel open: the place must stay in view beside the panel
+    if (phone) { await search('Raineach'); const vp = p.viewportSize(); await p.setViewportSize({ width: vp.height + 180, height: vp.width }); await p.waitForTimeout(900);
+      const seen = await p.evaluate(() => { const r = document.querySelector('.selline').getBoundingClientRect(), m = document.getElementById('map').getBoundingClientRect(), pn = document.getElementById('panel').getBoundingClientRect();
+        const R = pn.top <= m.top + 10 ? Math.min(m.right, pn.left) : m.right; return r.width > 0 && r.left >= m.left - 2 && r.right <= R + 2 && r.top >= m.top - 2 && r.bottom <= m.bottom + 2; });
+      if (!seen) errors.push(`${name}: turned sideways, the picked place isn't in view beside the panel`);
+      await shot('sideways_place', null, 'body'); await p.setViewportSize(vp); await p.waitForTimeout(500); }
     // a nation's card, from the map key
     if (phone) { await p.tap('#ph-key').catch(() => {}); await p.waitForTimeout(400); }
     const k = p.locator('.nkey :text("Dawn"):visible, #nkey :text("Dawn"):visible, .legend :text("Dawn"):visible').first();
