@@ -102,9 +102,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Panel:** the Info tab shows the season (its changes of control and its events, each in a
   fold-out box, plus the territory table), or the selected place or nation: who holds it (a nation's panel has
   its own "Lands in <season>" section after its summary) and what happened there in the chosen season, with
-  everything earlier in a fold-out Earlier history box, each linked to its wiki page. The event-type filter
-  ("Show event types") sits with the events it filters: inside the season's Events box, and at the top of a
-  place's or nation's events. Places opened from the Nations tab get a
+  everything earlier in a fold-out Earlier history box, each linked to its wiki page. A place's or nation's events for the season
+  are in an "Events (N)" box like the season overview's (it stays open or closed as you left it). The event-type
+  filter ("Show event types") is inside each Events box; in a place's it also filters Earlier history. Places opened from the Nations tab get a
   Back button that retraces the way (region, territory, nation). The Nations tab lists every
   power; picking one outlines its lands and opens its holdings in place, without moving the
   list. A third tab lists earlier history.

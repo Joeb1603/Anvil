@@ -155,6 +155,7 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
 .peek .pev b { display: block; font-size: .85rem; }
 .peek .pev p { margin: 2px 0 0; }
 .peek .open { margin-top: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+.nowrap { white-space: nowrap; }
 .plink { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-decoration-color: var(--accent); text-underline-offset: 2px; }
 .evplace { border-top: 1px solid var(--line); padding: 7px 0; }
 .evprow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-weight: 600; }
@@ -1427,7 +1428,9 @@ function init(D) {
       out.append(text.slice(last, m.index));
       const b = h("button", { className: "plink", textContent: m[1], title: pick.kind === "n" ? "Show " + pick.name : pick.kind === "p" ? `${pick.town}, in ${pick.r}` : "Show " + pick.name + " on the map" });
       b.addEventListener("click", ev => { ev.stopPropagation(); ev.preventDefault(); peek(pick); });
-      out.append(b); last = m.index + m[1].length;
+      last = m.index + m[1].length;
+      const pn = /^[.,;:!?)’'"]+/.exec(text.slice(last));  // a full stop after a link never starts a line of its own
+      if (pn) { out.append(h("span", { className: "nowrap" }, b, pn[0])); last += pn[0].length; } else out.append(b);
     }
     out.append(text.slice(last));
     return out;
@@ -1716,9 +1719,13 @@ function init(D) {
     b.append(h("h3", { textContent: `In ${S[st.s]}` }));
     if (!chNow.length && !evNow.length) b.append(h("div", { className: "empty", textContent: "Nothing recorded this season." }));
     chNow.forEach(c => b.append(changeItem(c, withPlace)));
-    // the filter sits with the events it filters (this season's and the earlier ones below)
-    if (evNow.length || evBefore.length || st.types.size < types.length) b.append(h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: "Show event types" }), typeChips()));
-    evList(b, evNow, false, ctxOf);
+    // this season's events in a fold, as in the season overview, with the filter inside (it filters Earlier history too)
+    const ef = h("details", { className: "hist" }); ef.open = !!st.placeEvOpen;
+    ef.addEventListener("toggle", () => { st.placeEvOpen = ef.open; });
+    ef.append(h("summary", { textContent: `Events (${evNow.length})` }),
+      h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: "Show event types (also filters Earlier history)" }), typeChips()));
+    if (!evNow.length) ef.append(h("div", { className: "empty", textContent: st.types.size < types.length ? "No events of the types shown this season." : "No events this season." }));
+    evList(ef, evNow, false, ctxOf); b.append(ef);
     const d = h("details", { className: "hist" }); d.open = !!st.histOpen;
     d.addEventListener("toggle", () => { st.histOpen = d.open; });
     d.append(h("summary", { textContent: `Earlier history (${chBefore.length} change${chBefore.length === 1 ? "" : "s"} of control, ${evBefore.length} event${evBefore.length === 1 ? "" : "s"})` }));

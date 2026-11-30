@@ -30,7 +30,8 @@ misses. Serve the map first, then run a check:
   "open or close a fold in the panel") scroll a control to the middle of the panel, tap it, and fail if that same
   control then moved more than 30px or left the screen ("the panel jumped"). This was added when switching an
   event type on a phone sent the panel back to the top: no test had ever tapped a chip after scrolling down, and
-  nothing checked that a control which changes the panel in place leaves you where you were. Then look through the screenshots too: the
+  nothing checked that a control which changes the panel in place leaves you where you were. It also fails if a full stop or comma starts a line on its own, away from the word or link before it: place
+  links once let the line break between a link and its full stop ("…held Zenith" / ". The Senate…"). Then look through the screenshots too: the
   flags catch the mechanical problems, your eye catches the rest. Check it wrote `<outdir>/report.json`; a run
   that died early must not pass for a clean one. Run several seeds after any change.
 

@@ -28,12 +28,16 @@ fs.mkdirSync(OUT, { recursive: true });
     };
     const sheet = async () => { if (!phone) return; for (let i = 0; i < 2; i++) { if (await p.evaluate(() => document.getElementById('panel').dataset.sheet) === 'full') return; await p.tap('#htitle'); await p.waitForTimeout(350); } };
     const search = async (q) => { if (phone) await p.tap('#ph-search'); await p.locator('#q').fill(q); await p.waitForTimeout(500); await p.locator('#results > *').first().click(); await p.waitForTimeout(1000); await sheet(); };
+    // a place's "Events (N)" box: open it (it stays as you left it from place to place)
+    const openEvents = async () => { const s = p.locator('#pbody > details.hist > summary', { hasText: /^Events \(/ }).first();
+      if (!(await s.count())) return; if (!(await s.evaluate(e => e.parentElement.open))) { await s.scrollIntoViewIfNeeded(); await s.click(); await p.waitForTimeout(300); } };
     const fold = async (title) => { const s = p.locator(`#pbody details > summary:has-text("${title}")`).first(); if (!(await s.count())) return false; await s.scrollIntoViewIfNeeded(); await s.click(); await p.waitForTimeout(300); return true; };
 
     await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
     // the season overview, from the top, then each fold opened in turn
     await p.locator('button[aria-label="Previous season"]:visible').first().click(); await p.waitForTimeout(600); await sheet();
     await shot('season_top', '#pbody h2');
+    await shot('season_at_anvil', '#pbody .ssum .psh:nth-of-type(2)');  // where a full stop once sat alone on a line
     await shot('season_summary_end', '#pbody .ssum .src');
     for (const f of ['Battles', 'Skirmishes', 'Changes of control', 'Events']) if (await fold(f)) { await shot('season_' + f.toLowerCase().replace(/ /g, '_'), `#pbody details[open] > summary:has-text("${f}")`); await fold(f); }
     await shot('season_after_folds', '#pbody h3:has-text("Territories")');
@@ -43,10 +47,10 @@ fs.mkdirSync(OUT, { recursive: true });
     // a nation, a territory, a region, each from the top and at its events
     await search('Wintermark'); await shot('nation_top');
     await fold('Key history'); await shot('nation_key_history', '#pbody details.khist'); await fold('Key history');
-    await shot('nation_lands', '#pbody h3:has-text("Lands in")'); await shot('nation_events', '#pbody .evtypes');
-    await search('Bregasland'); await shot('territory_top'); await shot('territory_regions', '#pbody h3:has-text("Regions")'); await shot('territory_events', '#pbody .evtypes');
+    await shot('nation_lands', '#pbody h3:has-text("Lands in")'); await shot('nation_events_folded', '#pbody > details.hist > summary'); await openEvents(); await shot('nation_events', '#pbody .evtypes');
+    await search('Bregasland'); await shot('territory_top'); await shot('territory_regions', '#pbody h3:has-text("Regions")'); await openEvents(); await shot('territory_events', '#pbody .evtypes');
     await p.locator('#pbody button.row:has-text("Gravenmarch")').click(); await p.waitForTimeout(1000); await sheet();
-    await shot('region_top'); await fold('Towns and places'); await shot('region_towns', '#pbody details.towns'); await shot('region_events', '#pbody .evtypes');
+    await shot('region_top'); await fold('Towns and places'); await shot('region_towns', '#pbody details.towns'); await openEvents(); await shot('region_events', '#pbody .evtypes');
     // switching an event type off and on again leaves the chip where it was (the panel once jumped to the top)
     for (const step of ['off', 'on']) {
       const c = p.locator('#pbody .chips button:has-text("Wind of War")').first(); await c.evaluate(e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(150);

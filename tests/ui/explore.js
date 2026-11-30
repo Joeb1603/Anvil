@@ -61,6 +61,17 @@ function invariants(phone) {  // runs in the page
     // while a card shows another place, the map frames the card's place, so the panel's selection may be out of view
     const pk = document.getElementById('peek'), card = pk && !pk.hidden ? (pk.querySelector('h3') || {}).textContent : '';
     if (r && r.width && (!card || card === name) && (r.right < svg.left || r.left > svg.right || r.bottom < svg.top || r.top > svg.bottom)) out.push(`selected "${name}" is off the map view`); }
+  // punctuation stranded at the start of a line, away from the word or link before it (". The Senate…")
+  for (const para of document.querySelectorAll('#pbody p, #peek p')) {
+    if (!para.offsetParent) continue;
+    const w = document.createTreeWalker(para, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const m = /^[.,;:!?)]/.exec(n.textContent); if (!m || !n.previousSibling) continue;
+      const r = document.createRange(); r.setStart(n, 0); r.setEnd(n, 1); const a = r.getBoundingClientRect();
+      const prev = n.previousSibling.getBoundingClientRect ? n.previousSibling.getBoundingClientRect() : null;
+      if (prev && a.top > prev.top + prev.height / 2) { out.push(`"${m[0]}" starts a line on its own after "${n.previousSibling.textContent.slice(-20)}"`); break; }
+    }
+  }
   return out;
 }
 
