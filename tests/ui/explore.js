@@ -92,7 +92,7 @@ function invariants(phone) {  // runs in the page
 // A control that changes the panel in place (a filter chip, a fold) must stay where it was: the panel mustn't jump
 // back to the top or slide away under your finger. The two actions below record where they tapped; after the step
 // the same control is found again and must not have moved more than STILL pixels.
-const STILL = 30; let anchor = null, townMiss = null;
+const STILL = 30; let anchor = null, townMiss = null, closeMiss = null;
 async function tapInPlace(p, ph, sel) {
   if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) { await p.tap('#handle'); await p.waitForTimeout(200); }
   const n = await p.locator(sel).count(); if (!n) return null;
@@ -124,7 +124,13 @@ const ACTIONS = {
   'follow a link in the panel': async p => { const n = await p.locator('#pbody .plink:visible').count(); if (!n) return null; const l = p.locator('#pbody .plink:visible').nth(Math.floor(rnd() * Math.min(n, 12))); const t = await l.textContent(); await l.click(); return t; },
   'follow a link in the card': async p => { const n = await p.locator('#peek .plink:visible').count(); if (!n) return null; const l = p.locator('#peek .plink:visible').nth(Math.floor(rnd() * n)); const t = await l.textContent(); await l.click(); return t; },
   'card: Back': async p => { if (!await p.locator('#peek .pback:visible').count()) return null; await p.click('#peek .pback'); return ''; },
-  'card: close': async p => { if (!await p.locator('#peek .x:visible').count()) return null; await p.click('#peek .x'); return ''; },
+  'card: close': async p => { if (!await p.locator('#peek .x:visible').count()) return null;
+    // on a phone the card names what closing it returns to; that's what must be there afterwards
+    const note = await p.locator('#peek .xnote').textContent().catch(() => null);
+    await p.click('#peek .x'); await p.waitForTimeout(300);
+    const m = note && /^Close to return to (.+)$/.exec(note.trim());
+    if (m && m[1] !== 'the map') { const t = (await p.locator('#htitle').textContent()).trim(); if (t !== m[1]) closeMiss = `the card said "Close to return to ${m[1]}" but closing it showed "${t}"`; }
+    return note || ''; },
   'card: Open in Info': async p => { if (!await p.locator('#peek .open:visible').count()) return null; await p.click('#peek .open'); return ''; },
   'next season': async p => { await p.click('#next'); return ''; },
   'previous season': async p => { await p.click('#prev'); return ''; },
@@ -164,6 +170,9 @@ const ACTIONS = {
       const moving = /zoom|drag|toggle c|label mode|season|Escape/.test(name);
       const probs = [...(await p.evaluate(invariants, ph)).filter(x => !(moving && /off the map view/.test(x))), ...errs.splice(0).map(e => 'page error: ' + e)];
       if (townMiss) { probs.push(townMiss); townMiss = null; }
+      if (closeMiss) { probs.push(closeMiss); closeMiss = null; }
+      // on a phone a card must say what closing it returns to
+      if (ph && await p.locator('#peek:not([hidden])').count() && !(await p.locator('#peek .xnote').count())) probs.push('a card on a phone doesn\'t say what closing it returns to');
       // a card that has just opened on another place starts at its top, its title in view
       if (/link in the (card|panel)|card: Back/.test(name) && did) { const top = await p.evaluate(() => { const pk = document.getElementById('peek'); return pk.hidden ? 0 : pk.scrollTop; });
         if (top > 4) probs.push(`a card opened scrolled ${Math.round(top)}px down, its title out of view`); }

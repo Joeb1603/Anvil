@@ -156,6 +156,11 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
 .peek .ph { display: flex; align-items: flex-start; gap: 8px; }
 .peek h3 { font-family: var(--display); font-size: 1.15rem; margin: 0; flex: 1; letter-spacing: .03em; text-transform: none; color: var(--ink); }
 .peek .pback { border: 0; background: none; padding: 0 0 6px; color: var(--accent); cursor: pointer; font: inherit; font-size: .85rem; text-decoration: underline; text-underline-offset: 2px; }
+.peek .ptop { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.peek .ptop .pback { padding: 0; margin-right: auto; flex: none; }
+.peek .ptop > span { margin-right: auto; }
+.peek .xnote { border: 0; background: none; padding: 4px 0; font: inherit; font-size: .8rem; line-height: 1.25; color: var(--muted); cursor: pointer;
+  text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .peek .x { border: 1px solid var(--line); background: var(--sunk); border-radius: 6px; width: 28px; height: 28px; cursor: pointer; flex: none; }
 .peek .sub { color: var(--muted); font-size: .82rem; }
 .peek .pev { border-top: 1px solid var(--line); padding: 6px 0; }
@@ -1480,12 +1485,18 @@ function init(D) {
     const pkTop = pk.scrollTop;
     pk.innerHTML = ""; pk.hidden = false; $("mapwrap").classList.add("peeking"); relayout();
     const prev = peekState.trail[peekState.trail.length - 1];
-    if (prev) pk.append(h("button", { className: "pback", textContent: "← Back to " + (prev.kind === "p" ? prev.town : prev.kind === "r" ? prev.r : prev.name),
-      onclick: () => peek(peekState.trail.pop(), false, true) }));
     const ph = h("h3", { id: "peek-h", tabIndex: -1, textContent: target.kind === "p" ? target.town : target.kind === "r" ? target.r : target.name });
-    const head = h("div", { className: "ph" }, ph);
-    const x = h("button", { className: "x", textContent: "×", title: "Close", onclick: closePeek }); x.setAttribute("aria-label", "Close"); head.append(x);
-    pk.append(head);
+    const x = h("button", { className: "x", textContent: "×", title: "Close", onclick: closePeek }); x.setAttribute("aria-label", "Close");
+    const backBtn = prev && h("button", { className: "pback", textContent: "← Back to " + (prev.kind === "p" ? prev.town : prev.kind === "r" ? prev.r : prev.name),
+      onclick: () => peek(peekState.trail.pop(), false, true) });
+    if (phone()) {
+      // on a phone the card hides the panel: a top row says what closing it goes back to, and the title gets the full width
+      const under = peekState.sheet !== "closed" ? $("htitle").textContent.trim() : "";
+      pk.append(h("div", { className: "ptop" }, backBtn || h("span"), h("button", { className: "xnote", textContent: `Close to return to ${under || "the map"}`, onclick: closePeek }), x), ph);
+    } else {
+      if (backBtn) pk.append(backBtn);
+      pk.append(h("div", { className: "ph" }, ph, x));
+    }
     const evs = evBySeason[st.s].filter(e => st.types.has(e.ty));
     if (target.kind === "n") {
       const id = target.name, hold = nationHoldings(id);

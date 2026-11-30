@@ -153,6 +153,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   - Picking a place in a "Towns and places" list opens it as a page in the Info panel (with Back, a breadcrumb,
     its summary, its events for the season in an Events box and earlier ones under Earlier history). A place
     named in running text opens a card instead, a quick look that leaves the page in place.
+  - On a phone a card hides the info panel to make room for the map, so its top row says what closing it returns
+    to ("Close to return to Kallavesa", or "the map" if the panel was closed); tapping it closes the card.
   - Every place has its own card: its kind and region (a link), who holds the region, a short summary written by
     Claude from what the territory page says about it (`mapbuilder/summarise_towns.py`,
     `map/town_summaries.json`, fetched the first time a place card opens; until then the one-line note shows),
