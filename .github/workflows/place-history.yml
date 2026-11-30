@@ -43,6 +43,7 @@ jobs:
           python3 -m mapbuilder.summarise_places --batch --wait
           python3 -m mapbuilder.summarise_places --revise --batch --wait
           python3 -m mapbuilder.summarise_seasons --batch --wait
+          python3 -m mapbuilder.extract_places --batch --wait
       - name: Rebuild the atlas
         run: python3 -m mapbuilder.build
       - name: Commit and push
