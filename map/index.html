@@ -1332,7 +1332,9 @@ function init(D) {
   // the battles and skirmishes on offer each season, and how they went (battles.json, from mapbuilder/battles.py)
   let BATTLES = {};
   if (canFetch) fetch("battles.json").then(r => r.ok ? r.json() : {}).then(x => { BATTLES = x || {}; if (!st.sel && !st.iso && !st.ev && !st.feat) { st.keep = true; render(); st.keep = false; } }).catch(() => {});
-  function battleFolds(b, fold) {
+  function battleFolds(b) {
+    const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }); d.open = !!st[key];
+      d.addEventListener("toggle", () => { st[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fill(d); b.append(d); };
     const x = BATTLES[S[st.s]];
     if (!x) { if (Object.keys(BATTLES).length && st.s < S.indexOf(Object.keys(BATTLES)[0])) b.append(h("div", { className: "crumb", textContent: "Battle and skirmish lists start in 384YE; before then the wiki describes its battles in prose." })); return; }
     const src = d => { const s = h("div", { className: "src" }, "From the ", h("a", { href: x.before, target: "_blank", rel: "noopener", textContent: "Winds of War" }));
@@ -1620,8 +1622,10 @@ function init(D) {
           if (ssum.w) d.append(h("div", { className: "psh", textContent: "At Anvil" }), para("", ssum.w, { pl: {} }));
           else if (when && when.state !== "past") d.append(h("div", { className: "psh", textContent: "At Anvil" }),
             h("p", { textContent: when.state === "now" ? `The event is on now (${when.text}).` : `Still to come: ${when.text}${when.rel ? ", " + when.rel : ""}.` }));
+          else d.append(h("div", { className: "psh", textContent: "At Anvil" }));
+          battleFolds(d);  // the battles and skirmishes on offer at this Anvil, and how they went
         } else d.append(para("", ssum.s, { pl: {} }));
-        d.append(h("div", { className: "src", textContent: "Summary written by AI from the season's events." })); b.append(d); }
+        d.append(h("div", { className: "src", textContent: "Pre-Anvil and At Anvil written by AI from the season's events; battles and skirmishes from the wiki's own lists." })); b.append(d); }
       b.append(h("div", { className: "crumb", textContent: `${evs.length} located events this season. Click a territory or region for its story.` }));
       for (const br of D.breaks || []) if (br.i === st.s) b.append(h("div", { className: "callout" }, h("b", { textContent: "Covid break" }), br.note));
       const ch = D.control.changes.filter(c => c.s === st.s && c.kind !== "status");
@@ -1631,7 +1635,7 @@ function init(D) {
         for (const c of ch) d.append(changeItem(c, true)); });
       fold("ovEv", "Events", evs.length, d => { if (!evs.length) d.append(h("div", { className: "empty", textContent: "No events recorded this season." }));
         evs.forEach(e => d.append(evItem(e, false, null))); });
-      battleFolds(b, fold);
+      if (!(ssum && (ssum.g || ssum.w))) battleFolds(b);  // otherwise they sit under At Anvil
       b.append(h("h3", { textContent: "Event types" }), typeChips());
       b.append(h("h3", { textContent: "Territories" }));
       const tb = h("table"); tb.innerHTML = '<thead><tr><th>Territory</th><th>Held by</th><th class="n">Events</th></tr></thead>';

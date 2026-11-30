@@ -129,13 +129,13 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     and Winds of Fortune published before it: campaigns and territory won or lost, how the last event's
     decisions turned out, threats, and opportunities such as a Sentinel Gate opening;
   - **At Anvil:** only what was decided at the event (Senate, Synod, Conclave, Military Council, elections). How it
-    turned out is in the next season's Pre-Anvil. The season's battles and skirmishes are listed beside it (below).
+    turned out is in the next season's Pre-Anvil. The season's battles and skirmishes are folded under it (below).
   - **Coming events:** dates come from the wiki's Events page, which lists the coming year
     (`mapbuilder/events.py` `event_dates`, stored as `real[i].d`). A season whose event is still to come shows
     its dates and how far off they are (from the viewer's clock) beside the real-world event. Its At Anvil says
     "Still to come", and its summary is written as the season so far; it's rewritten once the event's records
     arrive.
-- **Battles and skirmishes:** the season overview has two more folds, "Battles" and "Skirmishes", from 384YE on
+- **Battles and skirmishes:** At Anvil, in the season overview, ends with two folds, "Battles" and "Skirmishes", from 384YE on
   (`mapbuilder/battles.py`, `map/battles.json`, rebuilt with every build; no AI). Before each event its Winds of
   War page lists the battle opportunities (objective, location, enemy, day) and the skirmishes, the minor
   conjunctions of the Sentinel Gate (time, size, how likely combat is, location, the title responsible,
