@@ -50,12 +50,48 @@ def real_event(season: str) -> str:
     return f"{EVENT_NAMES[s]} {year}"
 
 
+def event_dates(pages: dict) -> dict:
+    """Dates of the coming events from the wiki's Events page: {"388YE Winter": ["2027-04-23", "2027-04-25"]}.
+
+    The page lists only the current or coming year, in a table under "Event Dates in <year>", with rows
+    such as "| Winter Solstice 388YE | 23rd April | 25th April | ... |".
+    """
+    import datetime
+    from scraper.common import WIKI
+    info = pages.get("Events")
+    if not info or not (WIKI / info["path"]).exists():
+        return {}
+    text = (WIKI / info["path"]).read_text()
+    out = {}
+    for year, table in re.findall(r"^## Event Dates in (\d{4})\n(.*?)(?=^## |\Z)", text, re.M | re.S):
+        for name, yr, a, b in re.findall(r"^\|\s*(Spring Equinox|Summer Solstice|Autumn Equinox|Winter Solstice)\s+(\d+)YE\s*\|"
+                                         r"\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|", table, re.M):
+            def day(t):
+                t = re.sub(r"(\d+)(st|nd|rd|th)", r"\1", t).strip() + " " + year
+                for f in ("%d %B %Y", "%d %b %Y"):
+                    try:
+                        return datetime.datetime.strptime(t, f).date()
+                    except ValueError:
+                        pass
+                return None
+            d1, d2 = day(a), day(b)
+            if d1 and d2:
+                if d2 < d1:  # an event running over the new year
+                    d2 = d2.replace(year=d2.year + 1)
+                season = {v: k for k, v in EVENT_NAMES.items()}[name]
+                out[f"{yr}YE {season}"] = [d1.isoformat(), d2.isoformat()]
+    return out
+
+
 def real_events(seasons: list, pages: dict) -> list:
+    dates = event_dates(pages)
     out = []
     for s in seasons:
         name = real_event(s)
         info = pages.get(name)
         out.append({"n": name, "u": info["source"] if info else None})
+        if s in dates:
+            out[-1]["d"] = dates[s]
     return out
 
 

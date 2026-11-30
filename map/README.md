@@ -131,6 +131,11 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   - **At Anvil:** only what was decided at the event (Senate, Synod, Conclave, Military Council, elections). How it
     turned out is in the next season's Pre-Anvil. The wiki has no timetable of eternal conjunctions, so only
     opportunities the pages describe are covered.
+  - **Coming events:** dates come from the wiki's Events page, which lists the coming year
+    (`mapbuilder/events.py` `event_dates`, stored as `real[i].d`). A season whose event is still to come shows
+    its dates and how far off they are (from the viewer's clock) beside the real-world event. Its At Anvil says
+    "Still to come", and its summary is written as the season so far; it's rewritten once the event's records
+    arrive.
 - **Place summaries:** a nation, territory or region opened in the Info panel starts with an **Overview** (what
   the place is, from its wiki page) and a **Key history** (who holds it and the few most important events so far),
   written by Claude (`map/place_summaries.json`, `mapbuilder/summarise_places.py`), marked as an AI summary, with

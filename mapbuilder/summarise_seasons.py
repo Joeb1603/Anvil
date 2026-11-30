@@ -14,6 +14,7 @@ Spending is shared with the other summaries (map/summaries_cost.json, capped by 
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import json
 import os
@@ -72,8 +73,11 @@ def jobs() -> list[dict]:
             ch.append(f"- {where}: taken by {names.get(c['h'], c['h'])}{was}" + (f" ({c['note']})" if c.get("note") else ""))
         re_ = real[i] if i < len(real) and real[i] else None
         job = {"season": season, "i": i, "real": re_["n"] if re_ else "", "before": before, "at": at,
-               "changes": ch}
-        job["key"] = hashlib.sha1(json.dumps([before, at, ch, PROMPT_VERSION]).encode()).hexdigest()[:16]
+               "changes": ch, "due": ""}
+        if re_ and re_.get("d") and not at:  # the event is still to come
+            a, z = (datetime.date.fromisoformat(x) for x in re_["d"])
+            job["due"] = (f"{a.day}–{z.day} {z:%B %Y}" if a.month == z.month else f"{a.day} {a:%B} – {z.day} {z:%B %Y}")
+        job["key"] = hashlib.sha1(json.dumps([before, at, ch, PROMPT_VERSION] + ([job["due"]] if job["due"] else [])).encode()).hexdigest()[:16]
         if before or at or ch:
             out.append(job)
     return out
@@ -83,7 +87,10 @@ def request(job: dict) -> dict:
     def part(tag, lines, none="(none recorded)"):
         return f"<{tag}>\n" + ("\n".join(lines) or none) + f"\n</{tag}>"
     user = "\n\n".join([
-        f"Season: {job['season']}" + (f" (the {job['real']} event)" if job["real"] else ""),
+        f"Season: {job['season']}" + (f" (the {job['real']} event)" if job["real"] else "")
+        + (f"\n\nThis event is due on {job['due']} and had not been held when these pages were collected. Write "
+           "Pre-Anvil as the season so far (more pages usually appear in the weeks before an event), say when the "
+           "event is due, and return what_happened empty." if job["due"] else ""),
         part("before_the_event", job["before"]), part("changes_of_control", job["changes"]),
         part("at_the_event", job["at"])])
     return {"model": MODEL, "max_tokens": 16000,
