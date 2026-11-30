@@ -60,6 +60,11 @@ $95 cap. Run it with the same workflow and `what: places`. The "Check place summ
 each month: it writes new places and re-checks the history of places with new events, keeping it word for word
 unless something major happened (usually well under $2 a month).
 
+Season summaries: `python3 -m mapbuilder.summarise_seasons` writes a headline and short summary of each season's
+major events to `map/season_summaries.json` (about $1 for all of them; a couple of cents for a new season). The
+monthly "Check place summaries" workflow writes the summary for any new season; `what: seasons` in the
+"Summarise events" workflow runs it by hand.
+
 `map/summaries.json` is the master copy; each build splits it into `map/summaries/` (an index plus one
 file per season), which is what the page downloads.
 

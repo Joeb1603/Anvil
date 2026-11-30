@@ -234,6 +234,7 @@ details.hist summary { cursor: pointer; font-weight: 700; }
 .psum .psh { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 8px 0 2px; font-weight: 700; }
 .psum .psh:first-child { margin-top: 0; }
 .psum details.more { margin-top: 4px; }
+.ssum .ssh { font-family: var(--display); font-weight: 700; font-size: 1.02rem; line-height: 1.3; margin-bottom: 4px; }
 .psum .src { font-size: .78rem; color: var(--muted); margin-top: 3px; }
 .peek .psum p { font-size: .88rem; }
 .callout { border: 1px solid var(--line); border-left: 3px solid var(--muted); background: var(--sunk); border-radius: 4px; padding: 8px 10px; margin-top: 10px; font-size: .92rem; }
@@ -1303,6 +1304,9 @@ function init(D) {
   // a short summary of each nation, territory and region (place_summaries.json, written by summarise_places.py)
   let PLACE = {};
   if (canFetch) fetch("place_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { PLACE = x || {}; st.keep = true; render(); st.keep = false; }).catch(() => {});
+  // a summary of each season's major events (season_summaries.json, written by summarise_seasons.py)
+  let SEASONSUM = {};
+  if (canFetch) fetch("season_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { SEASONSUM = x || {}; st.keep = true; render(); st.keep = false; }).catch(() => {});
   const WIKI = "https://www.profounddecisions.co.uk/empire-wiki/";
   // the summary block for "n:<id>", "t:<territory>" or "r:<territory>/<region>"; nothing if there is none yet
   // in a card (compact), the key history is folded away to keep the card short
@@ -1512,6 +1516,10 @@ function init(D) {
       b.append(h("h2", { textContent: S[st.s] }));
       const re = (D.real || [])[st.s];
       if (re) b.append(h("div", { className: "crumb" }, "Real-world event: ", re.u ? h("a", { href: re.u, target: "_blank", rel: "noopener", textContent: re.n }) : re.n + (st.s === last && !re.u ? " (not yet held)" : "")));
+      const ssum = SEASONSUM[S[st.s]];
+      if (ssum) { const d = h("div", { className: "psum ssum" });
+        if (ssum.h) d.append(h("div", { className: "ssh", textContent: ssum.h }));
+        d.append(para("", ssum.s, { pl: {} }), h("div", { className: "src", textContent: "Summary written by AI from the season's events." })); b.append(d); }
       b.append(h("div", { className: "crumb", textContent: `${evs.length} located events this season. Click a territory or region for its story.` }));
       for (const br of D.breaks || []) if (br.i === st.s) b.append(h("div", { className: "callout" }, h("b", { textContent: "Covid break" }), br.note));
       const ch = D.control.changes.filter(c => c.s === st.s && c.kind !== "status");

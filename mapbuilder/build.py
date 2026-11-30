@@ -726,6 +726,8 @@ if __name__ == "__main__":
         d2, _ = build()
         (pathlib.Path(out) / "data.json").write_text(json.dumps(d2, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         write_summaries(d2, pathlib.Path(out) / "summaries")  # the written summaries travel with the page
+        if (MAP_DIR / "season_summaries.json").exists():
+            (pathlib.Path(out) / "season_summaries.json").write_text((MAP_DIR / "season_summaries.json").read_text(encoding="utf-8"), encoding="utf-8")
         if (MAP_DIR / "place_summaries.json").exists():
             (pathlib.Path(out) / "place_summaries.json").write_text((MAP_DIR / "place_summaries.json").read_text(encoding="utf-8"), encoding="utf-8")
         (pathlib.Path(out) / "empire-atlas.html").write_text(

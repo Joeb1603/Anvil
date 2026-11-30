@@ -199,6 +199,16 @@ def run(data, ctl, pages=None):
             if e["from"] not in idx:
                 fail("nation-history", f"{t}@{e['from']}", f"nation_history.json: {t} uses unknown season {e['from']}.")
 
+    # 8a0. Season summaries (once they have been written): every season with events should have one.
+    sp_ = MAP_DIR / "season_summaries.json"
+    if sp_.exists():
+        ss = json.loads(sp_.read_text())
+        busy = {e["s"] for e in data["events"]}
+        gone = [data["seasons"][i] for i in sorted(busy) if data["seasons"][i] not in ss]
+        if gone:
+            warn("season-summary-missing", "count", f"{len(gone)} seasons have no summary yet (e.g. {', '.join(gone[:3])}); "
+                 "run the 'Summarise events' workflow with what=seasons, or wait for the monthly check.")
+
     # 8a. Place summaries (once they have been written): every territory and region should have one.
     pp = MAP_DIR / "place_summaries.json"
     if pp.exists():

@@ -1,4 +1,5 @@
-# Once a month: keep the place summaries (map/place_summaries.json) up to date with the game.
+# Once a month: keep the place summaries (map/place_summaries.json) and season summaries
+# (map/season_summaries.json) up to date with the game. A new season gets its summary here.
 # - New places, and places whose wiki page changed, get their overview and key history written.
 # - Places with new events since their key history was written have it re-checked; the model keeps it word
 #   for word unless something major happened. Usually well under $2 a month, within mapbuilder.summarise.BUDGET.
@@ -41,6 +42,7 @@ jobs:
         run: |
           python3 -m mapbuilder.summarise_places --batch --wait
           python3 -m mapbuilder.summarise_places --revise --batch --wait
+          python3 -m mapbuilder.summarise_seasons --batch --wait
       - name: Rebuild the atlas
         run: python3 -m mapbuilder.build
       - name: Commit and push
