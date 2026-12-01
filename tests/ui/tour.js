@@ -57,6 +57,8 @@ fs.mkdirSync(OUT, { recursive: true });
     if (order.join() !== 'In,Lands') errors.push(`${name}: a nation's "In <season>" should come before "Lands in <season>" (got ${order.join(', ')})`);
     await shot('nation_lands', '#pbody h3:has-text("Lands in")'); await shot('nation_events_folded', '#pbody > details.hist > summary'); await openEvents(); await shot('nation_events', '#pbody .evtypes');
     await search('Bregasland'); await shot('territory_top'); await shot('territory_regions', '#pbody h3:has-text("Regions")'); await openEvents(); await shot('territory_events', '#pbody .evtypes');
+    { const rf = p.locator('#pbody details > summary', { hasText: /^Regions \(/ }).first();  // on a phone the list is folded
+      if (await rf.count() && !(await rf.evaluate(e => e.parentElement.open))) { await rf.scrollIntoViewIfNeeded(); phone ? await rf.tap() : await rf.click(); await p.waitForTimeout(300); } }
     await p.locator('#pbody button.row:has-text("Gravenmarch")').click(); await p.waitForTimeout(1000); await sheet();
     await shot('region_top'); await fold('Towns and places'); await shot('region_towns', '#pbody details.towns'); await openEvents(); await shot('region_events', '#pbody .evtypes');
     // switching an event type off and on again leaves the chip where it was (the panel once jumped to the top)

@@ -143,6 +143,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   season is shown. Until it arrives a box shows the overview.
   Spending is recorded in `summaries_cost.json` and capped at $95 in total (the full history cost
   $67.25: a 20-event pilot plus one batch of 1,951).
+- **Phones:** long lists fold, closed until tapped (the season's Territories table, a territory's Regions, a
+  nation's Lands, under its region count), and a card's overview shows two lines and "More". The armies-sent and
+  fighting dashes stay at full strength whatever is selected.
 - **Earlier history tab:** dated entries from before play began; each place name opens its card.
 - **Season summaries:** the season overview (Info tab, nothing selected) opens with a headline and two short
   parts, written by Claude (`map/season_summaries.json`, `mapbuilder/summarise_seasons.py`) and marked as an AI

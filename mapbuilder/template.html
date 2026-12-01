@@ -270,6 +270,8 @@ details.hist.sub > summary { font-weight: 600; font-size: .92rem; }
 .mil { margin: 3px 0; line-height: 1.45; }
 .mil small { color: var(--muted); }
 details.hist.part { margin-top: 10px; }
+.psum p.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 0; }
+.moreov { font-size: .85rem; margin: 0 0 6px; padding: 6px 0; display: block; }
 .towns button.town { font: inherit; padding: 0; }
 .batt .tag, .skirm .tag { margin-left: 6px; }
 .bout { font-size: .9rem; margin-top: 2px; }
@@ -344,7 +346,7 @@ details.hist.part { margin-top: 10px; }
   .mapwrap { height: 100%; min-height: 0; border-radius: 10px; }
   #map { flex: 1; aspect-ratio: auto; min-height: 0; }
   .note, .tip { display: none !important; }
-  .peek { top: 52px; left: 8px; right: 8px; width: auto; max-height: 38%; }
+  .peek { top: 52px; left: 8px; right: 8px; width: auto; max-height: 44%; }
   .mapwrap.peeking .zoom { right: 8px; top: auto; bottom: 102px; flex-direction: row; }  /* above the closed info sheet */
   .mapwrap.peeking .keybtn { display: none; }
   .zoom { top: 8px; right: 8px; }
@@ -964,13 +966,14 @@ function init(D) {
       if (st.mode === "holder") c.base.style.fillOpacity = 1;
       c.fight.style.display = st.fight && fightAt(c.t.name, c.r, st.s) ? "" : "none";
       { const rs = sentRegions(c.t.name, st.s);  // armies sent to named regions: just those regions
-        c.sentEl.style.display = st.fight && rs && rs.has(c.r) ? "" : "none"; c.sentEl.classList.toggle("dim", out); }
+        c.sentEl.style.display = st.fight && rs && rs.has(c.r) ? "" : "none"; }
     }
     fEdge.setAttribute("d", st.fight ? pathOf((D.fightEdge || {})[st.s] || []) : "");
-    fEdge.classList.toggle("dim", !!(peekState || st.sel || st.iso || st.ev || st.feat));
+    // the dashes (armies sent, the fighting's border) stay at full strength when a place is selected: they're the
+    // season's military picture, not part of the selection
     for (const t of T) {
       if (t.sentEl) { t.sentEl.style.display = st.fight && sentAt(t.name, st.s) && !sentRegions(t.name, st.s) ? "" : "none";
-        t.sentEl.classList.toggle("dim", cells.every(c => c.t !== t || c.base.classList.contains("dim"))); }  // faded with its land
+      }
       t.outline.classList.toggle("sel", !!st.sel && st.sel.t === t.name && !st.sel.r);
       if (t.mark) { const m = lab(), n = st.marks && (m === "territories" || m === "none") && markFor(t) ? countAt(t.name, st.s) : 0;
         t.mark.style.display = n ? "" : "none"; t.markN = n;
@@ -1523,11 +1526,20 @@ function init(D) {
   const WIKI = "https://www.profounddecisions.co.uk/empire-wiki/";
   // the summary block for "n:<id>", "t:<territory>" or "r:<territory>/<region>"; nothing if there is none yet
   // in a card (compact), the key history is folded away to keep the card short
+  // a long list that is a heading and its contents on a big screen, and a fold, closed until tapped, on a phone
+  function phoneFold(box, key, title) {
+    if (!phone()) { box.append(h("h3", { textContent: title })); const d = h("div"); box.append(d); return d; }
+    const f = h("details", { className: "hist" }), o = ps().open; f.open = !!o[key];
+    f.addEventListener("toggle", () => { o[key] = f.open; }); f.append(h("summary", { textContent: title })); box.append(f); return f;
+  }
   function placeSummary(key, url, compact) {
     const x = PLACE[key]; if (!x || !(x.o || x.s)) return document.createDocumentFragment();
     const d = h("div", { className: "psum" });
     if (x.o) {
-      d.append(h("div", { className: "psh", textContent: "Overview" }), para("", x.o, { pl: {} }));
+      const ov = para("", x.o, { pl: {} }); d.append(h("div", { className: "psh", textContent: "Overview" }), ov);
+      if (compact && phone()) {  // a card on a phone: two lines and "More", so it fits on the screen
+        ov.classList.add("clamp"); const more = h("button", { className: "linkish moreov", textContent: "More", onclick: ev => { ev.stopPropagation();
+          const c = ov.classList.toggle("clamp"); more.textContent = c ? "More" : "Less"; } }); d.append(more); }
       if (x.h) { const k = h("details", { className: "more khist" }); k.open = !compact && !!ps().open.kh;  // folded; in the panel it stays as you left it
         k.addEventListener("toggle", () => { if (!compact) ps().open.kh = k.open; });
         k.append(h("summary", { textContent: "Key history" }), para("", x.h, { pl: {} })); d.append(k); }
@@ -1840,14 +1852,14 @@ function init(D) {
         d.append(h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: "Show event types" }), typeChips(ps().types)));
         evs.forEach(e => d.append(evItem(e, false, null))); });
       if (!(ssum && (ssum.g || ssum.w))) battleFolds(b);  // otherwise they sit under At Anvil
-      b.append(h("h3", { textContent: "Territories" }));
+      const tw = phoneFold(b, "ovTerr", `Territories (${T.filter(t => !t.sea).length})`);
       const tb = h("table"); tb.innerHTML = '<thead><tr><th>Territory</th><th>Held by</th><th class="n">Events</th></tr></thead>';
       const body = h("tbody");
       T.filter(t => !t.sea).map(t => [t, countAt(t.name, st.s)]).sort((a, c) => c[1] - a[1] || a[0].name.localeCompare(c[0].name)).forEach(([t, n]) => {
         const tr = h("tr"); const btn = h("button", { className: "linkish", textContent: t.name, onclick: () => { select(t.name, ""); focusOn(t); } });
         const hd = h("td"); const wrap = h("span", { style: "display:inline-flex;gap:6px;align-items:center" }, swatch(majority(t.name, st.s)), hname(majority(t.name, st.s))); hd.append(wrap);
         tr.append(h("td", {}, btn), hd, h("td", { className: "n", textContent: n || "" })); body.append(tr); });
-      tb.append(body); b.append(h("div", { className: "tablewrap" }, tb));
+      tb.append(body); tw.append(h("div", { className: "tablewrap" }, tb));
       return;
     }
     if (!st.sel && st.iso) {
@@ -1882,11 +1894,10 @@ function init(D) {
     if (t.approx) b.append(h("div", { className: "callout" }, h("b", { textContent: "Approximate outline" }), t.note || ""));
     if (r && !t.approx) { const rr = t.regions.find(x => x.name === r); if (rr && rr.placed !== "label") b.append(h("div", { className: "unsure", textContent: "Position on the map is a rough guess: no label was found for this region on the wiki's map." })); }
     if (t.u) b.append(h("div", {}, h("a", { href: t.u + (r ? "#" + encodeURIComponent(r.replace(/ /g, "_")) : ""), target: "_blank", rel: "noopener", textContent: "Read about it on the wiki" })));
-    if (!r && t.regions.length) { b.append(h("h3", { textContent: `Regions (${t.regions.length})` })); const ul = h("div");
+    if (!r && t.regions.length) { const ul = phoneFold(b, "regs", `Regions (${t.regions.length})`);
       for (const x of t.regions) { const tn = (x.towns || []).filter(y => y.k !== "landmark").map(y => y.n);
         const row = h("button", { className: "row", onclick: () => select(t.name, x.name) }, swatch(holderAt(t.name, x.name, st.s)),
-          h("span", { className: "grow" }, x.name, tn.length ? h("small", { className: "rtowns", textContent: tn.join(", ") }) : ""), h("span", { className: "num", textContent: hname(holderAt(t.name, x.name, st.s)) })); ul.append(row); }
-      b.append(ul); }
+          h("span", { className: "grow" }, x.name, tn.length ? h("small", { className: "rtowns", textContent: tn.join(", ") }) : ""), h("span", { className: "num", textContent: hname(holderAt(t.name, x.name, st.s)) })); ul.append(row); } }
     const log = (t.log || []).filter(x => !r || !x.r || x.r === r);
     if (log.length) {
       const seen = log.filter(x => x.s <= st.s), later = log.length - seen.length;
@@ -1964,9 +1975,14 @@ function init(D) {
       const b = h("div", { className: own ? "natlands" : "natdetail" });
       const total = mine.reduce((k, m) => k + m[1].length, 0);
       const line = `${total} region${total === 1 ? "" : "s"} in ${mine.length} territor${mine.length === 1 ? "y" : "ies"} in ${S[st.s]}`;
-      if (own) box.append(h("h3", { textContent: `Lands in ${S[st.s]}` }));
-      box.append(b);
-      b.append(h("div", { className: "crumb", textContent: own ? line.replace(` in ${S[st.s]}`, "") : line }));
+      if (own && phone()) {  // on a phone: the count stays in view, the list folds
+        box.append(h("h3", { textContent: `Lands in ${S[st.s]}` }), h("div", { className: "crumb", textContent: line.replace(` in ${S[st.s]}`, "") }));
+        phoneFold(box, "lands", `${mine.length} territor${mine.length === 1 ? "y" : "ies"}`).append(b);
+      } else {
+        if (own) box.append(h("h3", { textContent: `Lands in ${S[st.s]}` }));
+        box.append(b);
+        b.append(h("div", { className: "crumb", textContent: own ? line.replace(` in ${S[st.s]}`, "") : line }));
+      }
       if (!mine.length) b.append(h("div", { className: "empty", textContent: "Holds nothing in " + S[st.s] + "." }));
       for (const [t, held, of] of mine.sort((a, c) => c[1].length - a[1].length || a[0].name.localeCompare(c[0].name))) {
         const row = h("button", { className: "row", onclick: () => { if (st.fromList) st.labOverride = "regions"; select(t.name, ""); focusOn(t); } },
