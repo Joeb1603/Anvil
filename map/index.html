@@ -85,6 +85,7 @@ a { color: var(--accent); }
 #map[data-lines="none"] .cell { stroke-opacity: 0; }
 #map[data-lines="none"] .outline:not(.sel) { stroke-opacity: 0; }
 .cell.dim, .pat.dim, .fight.dim, .sent.dim { opacity: .18; }
+.dimback { fill: #2c333c; pointer-events: none; }
 .pat { pointer-events: none; }
 .wsea { fill: var(--sea); stroke: none; }
 .sea { fill: url(#waves); stroke: none; }
@@ -112,12 +113,12 @@ a { color: var(--accent); }
 .selhalo { fill: none; stroke: var(--surface); stroke-width: 11px; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
 .selline { fill: none; stroke: var(--hl); stroke-width: 6px; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
 .fight { pointer-events: none; }
-.sent { pointer-events: none; fill: url(#sentpat); stroke: var(--ink); stroke-width: var(--sentw, 1.2px); stroke-dasharray: var(--sentdash, 4 3); vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.fedge { pointer-events: none; fill: none; stroke: var(--ink); stroke-width: calc(var(--sentw, 1.2px) * 1.6); stroke-dasharray: var(--sentdash, 4 3); vector-effect: non-scaling-stroke; stroke-linejoin: round;
-  filter: drop-shadow(0 0 .6px var(--surface)) drop-shadow(0 0 .6px var(--surface)); }
+.sent { pointer-events: none; fill: url(#sentpat); stroke: #fff; stroke-width: var(--sentw, 1.2px); stroke-dasharray: var(--sentdash, 4 3); vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.fedge { pointer-events: none; fill: none; stroke: #fff; stroke-width: calc(var(--sentw, 1.2px) * 1.6); stroke-dasharray: var(--sentdash, 4 3); vector-effect: non-scaling-stroke; stroke-linejoin: round;
+  filter: drop-shadow(0 0 .7px #000) drop-shadow(0 0 .5px #000); }
 .fedge.dim { opacity: .25; }
 #sentpat circle { opacity: var(--sentdot, .6); }
-.sent { filter: drop-shadow(0 0 .6px var(--surface)) drop-shadow(0 0 .6px var(--surface)); }  /* shows on dark land too */  /* armies sent at the last Anvil, their fighting not yet reported */
+.sent { filter: drop-shadow(0 0 .7px #000) drop-shadow(0 0 .5px #000); }  /* shows on dark land too */  /* armies sent at the last Anvil, their fighting not yet reported */
 /* physical features such as the Great Sinkhole: a black pit with a faint rim */
 .pit { fill: #07090c; stroke: #5b6470; stroke-width: 1.2; vector-effect: non-scaling-stroke; cursor: pointer; }
 .pit.dim { opacity: .4; }
@@ -169,7 +170,7 @@ a { color: var(--accent); }
 .flegend .gold { border-color: var(--gold); }
 .flegend .barb { border-color: var(--barb); }
 .flegend .neu { border-color: var(--neu); }
-.flegend .sentkey { width: 18px; height: 11px; border: 2px dashed var(--ink); background: radial-gradient(circle, var(--ink) 1px, transparent 1.4px) 0 0 / 5px 5px; }
+.flegend .sentkey { width: 18px; height: 11px; border: 2px dashed #fff; outline: 1px solid #000; background: #6f7680 radial-gradient(circle, #fff 1px, transparent 1.4px) 0 0 / 5px 5px; }
 .flegend .fightkey { width: 18px; height: 11px; border: 1px solid var(--line); background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 5px), repeating-linear-gradient(45deg, var(--ink) 0 1.5px, transparent 1.5px 5px); }
 .back { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--sunk); border-radius: 6px; padding: 2px 9px; cursor: pointer; margin-bottom: 8px; }
 .row[aria-pressed="true"] { background: var(--sunk); outline: 2px solid var(--hl); outline-offset: -2px; }
@@ -586,7 +587,7 @@ function init(D) {
   { const p = el("pattern", { id: "fightpat", width: 8, height: 8, patternUnits: "userSpaceOnUse" }, defs);
     p.innerHTML = '<path d="M0 0L8 8M8 0L0 8" style="stroke:var(--ink);stroke-width:1.3;opacity:.75"/>'; }
   { const p = el("pattern", { id: "sentpat", width: 9, height: 9, patternUnits: "userSpaceOnUse", patternTransform: "rotate(135)" }, defs);
-    p.innerHTML = '<circle cx="2" cy="2" r="1.6" style="fill:var(--surface)"/><circle cx="2" cy="2" r="1" style="fill:var(--ink)"/>'; }
+    p.innerHTML = '<circle cx="2" cy="2" r="1.6" style="fill:#000"/><circle cx="2" cy="2" r="1" style="fill:#fff"/>'; }
   mkPat("dots", '<circle cx="3.5" cy="3.5" r="1.5" style="fill:var(--surface);opacity:.8"/>');
   // colour-blind mode: a texture of its own for each Imperial nation, so no two can be confused whatever colours
   // the eye sees (barbarians keep their diagonal stripes, so stripes still mean "outside the Empire"). Each mark is
@@ -645,7 +646,9 @@ function init(D) {
   const gFar = el("g", { class: "farnames" }, gW);
   for (const n of W_.names || []) { const t = el("text", { x: n.x, y: n.y, class: "farname" + (n.sea ? " seaname" : "") }, gFar); t.textContent = n.n; }
   const gLand = el("g", {}, vp), gOut = el("g", {}, vp), natLine = el("path", { class: "natline" }, vp), gFront = el("g", {}, vp), gFight = el("g", {}, vp), gFeat = el("g", {}, vp), gSel = el("g", {}, vp), gLab = el("g", {}, vp), gNat = el("g", {}, vp), gMark = el("g", {}, vp);
-  const fEdge = el("path", { class: "fedge" }, gFight);  // the dashed border round each season's hatched area
+  const fEdge = el("path", { class: "fedge" }, gFight);
+  // a dark layer under the land: faded places show it through, so they go darker in light mode as well as dark
+  const dimBack = el("path", { class: "dimback", d: T.map(t => pathOf(t.polys)).join(""), style: "display:none" }); gLand.prepend(dimBack);  // the dashed border round each season's hatched area
   const cells = [];
   for (const t of T) {
     const parts = t.regions.length ? t.regions : [{ name: "", polys: t.polys }];
@@ -976,6 +979,7 @@ function init(D) {
         c.sentEl.style.display = st.fight && rs && rs.has(c.r) ? "" : "none"; }
     }
     fEdge.setAttribute("d", st.fight ? pathOf((D.fightEdge || {})[st.s] || []) : "");
+    dimBack.style.display = cells.some(c => c.base.classList.contains("dim")) ? "" : "none";
     // the dashes (armies sent, the fighting's border) stay at full strength when a place is selected: they're the
     // season's military picture, not part of the selection
     for (const t of T) {
@@ -1306,7 +1310,10 @@ function init(D) {
   try { const ro = new ResizeObserver(() => { relayout(); labelsSoon(); });  // the map or a control over it changed size, appeared or went
     for (const e of [svg, ...controlsOver()]) if (e) ro.observe(e); } catch (e) {}
   let moved = false; const ptrs = new Map(); let pinch = 0;
-  const apply = () => { vp.setAttribute("transform", `translate(${st.x} ${st.y}) scale(${st.k})`); paint(); };
+  // the map moves at once; the names, counts and line widths are laid out again once it stops moving (a tenth of a
+  // second), so panning and pinching stay smooth on a phone. Names live in the map, so they move with it meanwhile.
+  let paintT = 0;
+  const apply = () => { vp.setAttribute("transform", `translate(${st.x} ${st.y}) scale(${st.k})`); clearTimeout(paintT); paintT = setTimeout(paint, 90); };
   const toMap = ev => { const b = svg.getBoundingClientRect(), m = Math.min(b.width / vw, b.height / vh);
     return [(ev.clientX - b.left - (b.width - vw * m) / 2) / m + vx, (ev.clientY - b.top - (b.height - vh * m) / 2) / m + vy]; };
   function zoomAt(px, py, f) { const k = Math.max(1, Math.min(14, st.k * f)); f = k / st.k; st.x = px - (px - st.x) * f; st.y = py - (py - st.y) * f; st.k = k; clamp(); apply(); }
@@ -1687,7 +1694,9 @@ function init(D) {
       pk.append(placeSummary(r ? `r:${t.name}/${r}` : "t:" + t.name, placeUrl(t, r), true));
       if (r) pk.append(townsOf(t, r, null, true));
       const fl = r ? fightAt(t.name, r, st.s) : t.regions.some(x => fightAt(t.name, x.name, st.s));
-      if (fl) pk.append(h("div", { className: "sub", textContent: "⚔ Fighting reported this season" }));
+      if (fl) { const fr = (r ? [r] : t.regions.map(x => x.name)).filter(x => fightAt(t.name, x, st.s));
+        pk.append(h("div", { className: "sub", textContent: `⚔ Fighting reported in ${S[st.s]}: ` + (r ? "" : (fr.length === t.regions.length ? "the whole territory" : fr.join(", ")) + ". ")
+          + "From " + [...new Set(fr.flatMap(x => fightAt(t.name, x, st.s)))].join(", ") + "." })); }
       if (sentAt(t.name, st.s)) pk.append(h("div", { className: "sub", textContent: "⚔ " + sentText(t.name, st.s) }));
       const ctx = r ? { k: "r", id: t.name + "/" + r } : { k: "t", id: t.name };
       const here = evs.filter(e => e.pl[t.name] && (!r || e.pl[t.name].includes(r)));
@@ -1854,11 +1863,11 @@ function init(D) {
       const ch = D.control.changes.filter(c => c.s === st.s && c.kind !== "status");
       const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }), o = ps().open; d.open = !!o[key];
         d.addEventListener("toggle", () => { o[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fill(d); b.append(d); };
-      fold("ovCh", "Changes of control", ch.length, d => { if (!ch.length) d.append(h("div", { className: "empty", textContent: "None recorded for this season." }));
-        for (const c of ch) d.append(changeItem(c, true)); });
       fold("ovEv", "Events", evs.length, d => { if (!evs.length) d.append(h("div", { className: "empty", textContent: "No events recorded this season." }));
         d.append(h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: "Show event types" }), typeChips(ps().types)));
         evs.forEach(e => d.append(evItem(e, false, null))); });
+      fold("ovCh", "Changes of control", ch.length, d => { if (!ch.length) d.append(h("div", { className: "empty", textContent: "None recorded for this season." }));
+        for (const c of ch) d.append(changeItem(c, true)); });
       if (!(ssum && (ssum.g || ssum.w))) battleFolds(b);  // otherwise they sit under At Anvil
       const tw = phoneFold(b, "ovTerr", `Territories (${T.filter(t => !t.sea).length})`);
       const tb = h("table"); tb.innerHTML = '<thead><tr><th>Territory</th><th>Held by</th><th class="n">Events</th></tr></thead>';
@@ -1956,21 +1965,21 @@ function init(D) {
       d.addEventListener("toggle", () => { P.open[key] = d.open; }); d.append(h("summary", { textContent: title })); box.append(d); return d; };
     b.append(h("h3", { textContent: `In ${S[st.s]}` })); if (lead) lead();
     if (!chNow.length && !evNowAll.length) b.append(h("div", { className: "empty", textContent: "Nothing recorded this season." }));
-    if (chNow.length) { const dn = fold(b, "ch", `${gains ? "Gains and losses" : "Changes of control"} (${chNow.length})`); chNow.forEach(c => dn.append(changeItem(c, withPlace))); }
     const ef = fold(b, "ev", `Events (${evNow.length})`);
     ef.append(chips(P.types, "now", "Show event types"));
     if (!evNow.length) ef.append(h("div", { className: "empty", textContent: P.types.size < types.length && evNowAll.length ? "No events of the types shown this season." : "No events this season." }));
     evList(ef, evNow, false, ctxOf);
+    if (chNow.length) { const dn = fold(b, "ch", `${gains ? "Gains and losses" : "Changes of control"} (${chNow.length})`); chNow.forEach(c => dn.append(changeItem(c, withPlace))); }
     if (between) between();
     const d = fold(b, "hist", `Earlier history (${chBefore.length} change${chBefore.length === 1 ? "" : "s"} of control, ${evBefore.length} event${evBefore.length === 1 ? "" : "s"})`);
-    const dc = fold(d, "hch", `Changes of control (${chBefore.length})`, "hist sub");
-    if (!chBefore.length) dc.append(h("div", { className: "empty", textContent: "None recorded before " + S[st.s] + "." }));
-    chBefore.forEach(c => dc.append(changeItem(c, withPlace)));
     const de = fold(d, "hev", `Events (${evBefore.length})`, "hist sub");
     de.append(chips(P.htypes, "earlier", "Show event types"));
     if (!evBefore.length) de.append(h("div", { className: "empty", textContent: P.htypes.size < types.length && evBeforeAll.length ? "No earlier events of the types shown." : "No events recorded before " + S[st.s] + "." }));
     evList(de, evBefore.slice(0, 80), true, ctxOf);
     if (evBefore.length > 80) de.append(h("div", { className: "empty", textContent: `${evBefore.length - 80} older events not shown; move the timeline back to see them.` }));
+    const dc = fold(d, "hch", `Changes of control (${chBefore.length})`, "hist sub");
+    if (!chBefore.length) dc.append(h("div", { className: "empty", textContent: "None recorded before " + S[st.s] + "." }));
+    chBefore.forEach(c => dc.append(changeItem(c, withPlace)));
     if (later) b.append(h("div", { className: "empty", style: "margin-top:10px", textContent: `${later} later entr${later === 1 ? "y" : "ies"}; move the timeline forward to see ${later === 1 ? "it" : "them"}.` }));
   }
   function changeItem(c, withPlace) {

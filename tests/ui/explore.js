@@ -182,6 +182,7 @@ const ACTIONS = {
       let name, did = null;
       // half the time, carry on from what just opened (a link in the card or panel), so long chains of links happen
       const chain = ['follow a link in the card', 'follow a link in the panel', 'card: Back', 'open a town from Towns and places'];
+      const pageBefore = await p.evaluate(() => (document.querySelector('#pbody h2') || {}).textContent || '');
       for (let tries = 0; tries < 6 && did === null; tries++) { name = rnd() < 0.5 ? pick(chain) : pick(names); try { did = await ACTIONS[name](p, ph, opts); } catch (e) { did = `FAILED: ${e.message.split('\n')[0]}`; } }
       await p.waitForTimeout(450);
       // the selection may leave the screen when you zoom, drag or change a setting yourself; only picking something should show it
@@ -190,7 +191,9 @@ const ACTIONS = {
       if (townMiss) { probs.push(townMiss); townMiss = null; }
       if (closeMiss) { probs.push(closeMiss); closeMiss = null; }
       // a page reached anew by a link starts fresh: every event type shown, in both of its filters
-      if (/link in the panel|search for a place|open a town/.test(name) && did) {
+      // (a name in running text opens a card instead, and the page under it keeps its filters)
+      const pageNow = await p.evaluate(() => (document.querySelector('#pbody h2') || {}).textContent || '');
+      if (/link in the panel|search for a place|open a town/.test(name) && did && pageNow !== pageBefore) {
         const off = await p.evaluate(() => [...document.querySelectorAll('#pbody .chips button[aria-pressed=false]')].map(b => b.textContent));
         if (off.length) probs.push(`a newly opened page kept event types switched off from before: ${off.join(', ')}`); }
       // on a phone a card must say what closing it returns to

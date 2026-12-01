@@ -143,6 +143,12 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   season is shown. Until it arrives a box shows the overview.
   Spending is recorded in `summaries_cost.json` and capped at $95 in total (the full history cost
   $67.25: a 20-event pilot plus one batch of 1,951).
+- **Fading:** a place or nation picked from a list fades everything else, drawn over a dark layer so faded land
+  goes darker in light mode as well as dark.
+- **Smooth panning:** the map moves at once while you pan or pinch, and names, counts and line widths are laid out
+  again a tenth of a second after it stops (about twice as smooth on a phone).
+- **Order:** Events come before Changes of control everywhere (the season overview, place and nation pages, and
+  Earlier history). A card with fighting says where and from which reports, as the panel does.
 - **Big screens:** Pre-Anvil, At Anvil and a page's Events start open (closed on a phone); either way they stay as
   you leave them on that page.
 - **Place pages** are laid out like a nation's: the summary with its wiki link; In <season> (this season's fighting
@@ -210,7 +216,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   middle of the part you can see beside the card (or below it on phones), sliding past its edges if needed. The card always describes the season on the timeline:
   step or play the timeline and it updates in place.
 - **Armies sent and fighting reported:** two marks, intent and results, region by region where the sources say.
-  - **Armies sent** (heavy dashed outline and dots; thin at the home view, heavier zoomed in): where the Military
+  - **Armies sent** (white dashed outline with a thin dark edge, and dots; thin at the home view, heavier zoomed in): where the Military
     Council sent fighting armies at the last Anvil (from the archived orders pages, `army_orders` in
     `mapbuilder/build.py`; billeting, tending the fallen, forced marches and the like are left out). An order that
     names a region ("Secure Beladrarsh") marks just that region when every army sent to the territory names one;
