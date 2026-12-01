@@ -468,6 +468,12 @@ def build(archive_links=True):
     pages = read_json(DATA / "pages.json")
     manifest = read_json(DATA / "manifest.json")
     terr = territory_polygons()
+    # the Sea of Snow is reshaped from the community map's coasts (mapbuilder/coast.py): the Tactical outline is a
+    # rough wedge running off the top of the map
+    _w = json.loads((MAP_DIR / "world.json").read_text()) if (MAP_DIR / "world.json").exists() else {}
+    for _n, _ps in (_w.get("seaterr") or {}).items():
+        if _n in terr and _ps:
+            terr[_n]["polys"] = [[[int(round(x)), int(round(y))] for x, y in p] for p in _ps]
     shapes = json.loads((MAP_DIR / "region_shapes.json").read_text())
     ev = json.loads((MAP_DIR / "events.json").read_text())
     seasons = ev["seasons"]
@@ -661,7 +667,7 @@ def build(archive_links=True):
         "control": {"timeline": timeline(state), "start": {t: fix(h) for t, h in ctl["start"].items()}, "startRegions": {t: {r: fix(h) for r, h in rs.items()} for t, rs in ctl["startRegions"].items()},
                     "changes": [{k: (fix(v) if k == "h" else v) for k, v in c.items() if k != "from"} for c in ctl["changes"]]},
         "events": events, "history": history, "real": ev["real"],
-        "world": {k: v for k, v in json.loads((MAP_DIR / "world.json").read_text()).items() if k in ("seas", "lands", "names")}
+        "world": {k: v for k, v in json.loads((MAP_DIR / "world.json").read_text()).items() if k in ("seas", "lands", "names", "box")}
                  if (MAP_DIR / "world.json").exists() else {},
         "breaks": [{"i": sidx[BREAK_BEFORE], "label": "Lockdown",
                     "note": (f"The Covid lockdown fell between {seasons[sidx[BREAK_BEFORE] - 1]} "

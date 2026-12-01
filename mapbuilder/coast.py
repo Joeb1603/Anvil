@@ -18,7 +18,7 @@ import numpy as np
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from .geometry import MAP_DIR
+from .geometry import MAP_DIR, territory_polygons
 
 LABELS = MAP_DIR / "coast_labels.json"
 WORLD = MAP_DIR / "world.json"
@@ -128,6 +128,21 @@ def main(argv) -> int:
     ys_, xs_ = np.nonzero(wf); box = np.zeros_like(wf)
     bx0, bx1, by0, by1 = xs_.min(), xs_.max() + 1, ys_.min(), ys_.max() + 1
     box[int(by0):int(by1), int(bx0):int(bx1)] = 255
+    # the Sea of Snow, reshaped: the community map's sea within reach of the Tactical outline (the wiki's wedge),
+    # so land closes it to the north and west as on that map. Our land masks below leave it out, so the
+    # community land there is drawn.
+    RESHAPE = ["Sea of Snow"]
+    orig = territory_polygons()
+    sea_t = np.zeros_like(ours)
+    for n in RESHAPE:
+        for p in orig[n]["polys"]:
+            cv2.fillPoly(sea_t, [np.round(np.array(p) - [x0, y0]).astype(np.int32)], 255)
+    land_t = np.zeros_like(ours)  # our territories other than the reshaped seas
+    for t in data["territories"]:
+        if t["name"] not in RESHAPE:
+            for p in t["polys"]:
+                cv2.fillPoly(land_t, [np.round(np.array(p) - [x0, y0]).astype(np.int32)], 255)
+    ours = land_t
     ourd = cv2.dilate(ours, np.ones((7, 7), np.uint8))
     raw = wl & ~ourd & box
     lands = cv2.morphologyEx(raw, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
@@ -136,13 +151,26 @@ def main(argv) -> int:
     for i in range(1, n_):
         if st_[i, cv2.CC_STAT_AREA] > 2000:
             lands[lab_ == i] = 255
+    # where the community map joins an outer land to ours across a narrow gap (Fjorknae to the land north of it),
+    # keep the join: its land in a gap closed between the two stays land
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
+    lands |= cv2.morphologyEx(lands | ours, cv2.MORPH_CLOSE, k) & wl & ~ours & box
     slivers = raw & ~lands  # thin strips along our coasts: our own land drawn in more detail, so they become sea
     seas = ((ws | slivers) & box & ~ours) & ~lands
     seas = cv2.morphologyEx(seas, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    # the Sea of Snow: sea within reach of its old outline, the part joined to that outline
+    reach = cv2.dilate(sea_t, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (81, 81)))
+    sos = box & ~lands & ~ourd & reach
+    n_, lab_, st_, _ = cv2.connectedComponentsWithStats(sos)
+    hit = {int(v) for v in np.unique(lab_[(sea_t > 0) & (sos > 0)]) if v}
+    sos = np.isin(lab_, list(hit)).astype(np.uint8) * 255
+    world["seaterr"] = {"Sea of Snow": polys_of(sos, (x0, y0), eps=6, min_area=2000)}
     world["box"] = [round(float(bx0 + x0), 1), round(float(by0 + y0), 1), round(float(bx1 + x0), 1), round(float(by1 + y0), 1)]
     world.setdefault("tseas", world.get("seas", []))
-    world["lands"] = polys_of(lands, (x0, y0))
-    world["seas"] = polys_of(seas, (x0, y0), eps=1.5)
+    # straight-edged like the Tactical outlines; inside the square everything that isn't land is sea, so the page
+    # paints the square as sea and the lands on top (no gaps between separately simplified coasts)
+    world["lands"] = polys_of(lands, (x0, y0), eps=6, min_area=600)
+    world["seas"] = polys_of(seas, (x0, y0), eps=6)
     world.pop("farseas", None)
     # names: upright, each on its own land or sea (never on ours), moved to the nearest roomy spot of that kind
     # within about 45 miles if the map writes it elsewhere, else left out

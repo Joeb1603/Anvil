@@ -563,7 +563,8 @@ function init(D) {
   // the open seas around the Empire, from the wiki's Tactical Master Map (mapbuilder/world.py), under everything
   // and the lands beyond it, with their names, traced from a community map (mapbuilder/coast.py)
   const W_ = D.world || {}, wpath = ps_ => (ps_ || []).map(p => "M" + p.join("L") + "Z").join("");
-  if ((W_.seas || []).length) el("path", { class: "wsea", d: wpath(W_.seas), "fill-rule": "evenodd" }, vp);
+  if (W_.box) { const [bx0, by0, bx1, by1] = W_.box; el("rect", { class: "wsea", x: bx0, y: by0, width: bx1 - bx0, height: by1 - by0 }, vp); }
+  else if ((W_.seas || []).length) el("path", { class: "wsea", d: wpath(W_.seas), "fill-rule": "evenodd" }, vp);
   if ((W_.lands || []).length) { const lp = el("path", { class: "wland", d: wpath(W_.lands), "fill-rule": "evenodd" }, vp);
     el("title", {}, lp).textContent = "Beyond the Empire"; }
   const gFar = el("g", { class: "farnames" }, vp);
