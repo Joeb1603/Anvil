@@ -143,9 +143,12 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   season is shown. Until it arrives a box shows the overview.
   Spending is recorded in `summaries_cost.json` and capped at $95 in total (the full history cost
   $67.25: a 20-event pilot plus one batch of 1,951).
+- **Earlier history tab:** dated entries from before play began; each place name opens its card.
 - **Season summaries:** the season overview (Info tab, nothing selected) opens with a headline and two short
   parts, written by Claude (`map/season_summaries.json`, `mapbuilder/summarise_seasons.py`) and marked as an AI
   summary. A season runs from the end of one event to the end of the next:
+  - Pre-Anvil and At Anvil are each a fold under the headline (closed until tapped, remembered per page), so the
+    overview stays short on a phone.
   - **Pre-Anvil:** what happened since the last event and the situation as this one began, from the Winds of War
     and Winds of Fortune published before it: campaigns and territory won or lost, how the last event's
     decisions turned out, threats, and opportunities such as a Sentinel Gate opening;
@@ -164,7 +167,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   outcome, or "Not taken" if the generals chose another; for a skirmish, its result. Each links to its Wind on
   the wiki, and places in it link to their cards. Before 384YE the wiki describes battles only in prose, and
   the newest season shows "Result not reported yet" until the next Winds of Fortune.
-- **Towns and places:** each region has a folded "Towns and places" box (tap to open) of its named cities,
+- **Towns and places:** each region has a folded "Towns and places" box (tap to open, one place per line) of its named cities,
   towns, villages and landmarks, in the region panel and card; a territory's regions list shows each region's
   towns. They were read from the territory pages by Claude (`mapbuilder/extract_places.py`, `map/places.json`:
   640 places, about $1.10) and the monthly check re-reads any territory page that changed.
@@ -206,11 +209,13 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     otherwise the whole territory. Each territory's mark stays until a Wind of War of that season names it, so the map
     goes from intent to results territory by territory as the reports come out. A mark still there at the next Anvil
     stays on that season only (the build lists these; there are three in the whole history).
-  - **Fighting reported** (cross-hatching): a region changed hands through fighting that season (conquered,
+  - **Fighting reported** (cross-hatching, with a bold dashed border round each season's whole hatched area,
+    neighbouring regions merged; `fightEdge` in data.json): a region changed hands through fighting that season (conquered,
     liberated or lost; a territory-level change counts for all its regions), or a Wind of War that season names it
     and armies were sent into its territory, so defences that held, stalemates and raids count too. Peaceful changes
     (ceded, assigned, abandoned) and regions a report merely mentions aren't fighting. Battles fought at Anvil itself
     stay in the season panel, off the map.
+  - The season overview's Pre-Anvil has a "Military action" fold listing both, each place opening its card.
   - The panel and card list the armies and their orders; the season's Pre-Anvil summary is given the same list
     while none of the season's Winds of War are out.
 - **Nations:** picking a nation in the Nations tab or the key moves the map to show all its land as

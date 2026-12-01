@@ -608,6 +608,13 @@ def build(archive_links=True):
             if not g.is_empty and not g.contains(shapely_point(r["centre"])):  # e.g. a centre that fell in the pit
                 lp = polylabel_of(g)
                 r["centre"] = [round(lp.x, 1), round(lp.y, 1)]
+    # one outline round each season's whole hatched area (neighbouring regions merged), drawn dashed on the map
+    fight_edge = {}
+    for i in range(len(seasons)):
+        parts = [cov["after"][(t, r)] for t, rs in data_contested.items() for r, v in rs.items() if i in v and (t, r) in cov["after"]]
+        if parts:
+            g = coverage.union(parts).buffer(0.6, join_style=2).buffer(-0.6, join_style=2).simplify(0.4)
+            fight_edge[i] = coverage.rings(g)
     eras = {"split": pit_s, "cells": {}, "outlines": {}}
     for tt in territories:
         if tt["sea"]:
@@ -665,7 +672,7 @@ def build(archive_links=True):
                 r["towns"] = sorted(ts, key=lambda p: (["city", "town", "village", "landmark"].index(p["k"]), p["n"]))
     town_links(territories, holders, ev["events"])
     data = {
-        "contested": data_contested, "sent": data_sent, "ordered": {i: sorted(ts) for i, ts in orders.items()}, "features": features, "eras": eras,
+        "contested": data_contested, "sent": data_sent, "fightEdge": fight_edge, "ordered": {i: sorted(ts) for i, ts in orders.items()}, "features": features, "eras": eras,
         "meta": {"snapshot": manifest["snapshot"]},
         "view": view, "frontiers": front,
         "nlabels": [[[fix(r[0])] + r[1:4] for r in season] for season in nlabels],

@@ -106,6 +106,9 @@ a { color: var(--accent); }
 .selline { fill: none; stroke: var(--hl); stroke-width: 6px; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
 .fight { pointer-events: none; }
 .sent { pointer-events: none; fill: url(#sentpat); stroke: var(--ink); stroke-width: var(--sentw, 1.2px); stroke-dasharray: var(--sentdash, 4 3); vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.fedge { pointer-events: none; fill: none; stroke: var(--ink); stroke-width: calc(var(--sentw, 1.2px) * 1.6); stroke-dasharray: var(--sentdash, 4 3); vector-effect: non-scaling-stroke; stroke-linejoin: round;
+  filter: drop-shadow(0 0 .6px var(--surface)) drop-shadow(0 0 .6px var(--surface)); }
+.fedge.dim { opacity: .25; }
 #sentpat circle { opacity: var(--sentdot, .6); }
 .sent { filter: drop-shadow(0 0 .6px var(--surface)) drop-shadow(0 0 .6px var(--surface)); }  /* shows on dark land too */  /* armies sent at the last Anvil, their fighting not yet reported */
 /* physical features such as the Great Sinkhole: a black pit with a faint rim */
@@ -262,7 +265,11 @@ details.hist.sub > summary { font-weight: 600; font-size: .92rem; }
 .evtypes .psh { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
 .towns { margin: 6px 0 2px; font-size: .92rem; line-height: 1.6; }
 .towns > summary { cursor: pointer; }  /* the same plain fold as Key history above it */
-.towns .tlist { margin-top: 4px; }
+.towns .tlist { margin-top: 4px; display: flex; flex-direction: column; gap: 2px; }
+.towns .tlist .trow { display: flex; align-items: baseline; gap: 6px; }
+.mil { margin: 3px 0; line-height: 1.45; }
+.mil small { color: var(--muted); }
+details.hist.part { margin-top: 10px; }
 .towns button.town { font: inherit; padding: 0; }
 .batt .tag, .skirm .tag { margin-left: 6px; }
 .bout { font-size: .9rem; margin-top: 2px; }
@@ -629,6 +636,7 @@ function init(D) {
   const gFar = el("g", { class: "farnames" }, gW);
   for (const n of W_.names || []) { const t = el("text", { x: n.x, y: n.y, class: "farname" + (n.sea ? " seaname" : "") }, gFar); t.textContent = n.n; }
   const gLand = el("g", {}, vp), gOut = el("g", {}, vp), natLine = el("path", { class: "natline" }, vp), gFront = el("g", {}, vp), gFight = el("g", {}, vp), gFeat = el("g", {}, vp), gSel = el("g", {}, vp), gLab = el("g", {}, vp), gNat = el("g", {}, vp), gMark = el("g", {}, vp);
+  const fEdge = el("path", { class: "fedge" }, gFight);  // the dashed border round each season's hatched area
   const cells = [];
   for (const t of T) {
     const parts = t.regions.length ? t.regions : [{ name: "", polys: t.polys }];
@@ -958,6 +966,8 @@ function init(D) {
       { const rs = sentRegions(c.t.name, st.s);  // armies sent to named regions: just those regions
         c.sentEl.style.display = st.fight && rs && rs.has(c.r) ? "" : "none"; c.sentEl.classList.toggle("dim", out); }
     }
+    fEdge.setAttribute("d", st.fight ? pathOf((D.fightEdge || {})[st.s] || []) : "");
+    fEdge.classList.toggle("dim", !!(peekState || st.sel || st.iso || st.ev || st.feat));
     for (const t of T) {
       if (t.sentEl) { t.sentEl.style.display = st.fight && sentAt(t.name, st.s) && !sentRegions(t.name, st.s) ? "" : "none";
         t.sentEl.classList.toggle("dim", cells.every(c => c.t !== t || c.base.classList.contains("dim"))); }  // faded with its land
@@ -1455,6 +1465,29 @@ function init(D) {
   // the battles and skirmishes on offer each season, and how they went (battles.json, from mapbuilder/battles.py)
   let BATTLES = {};
   if (canFetch) fetch("battles.json").then(r => r.ok ? r.json() : {}).then(x => { BATTLES = x || {}; if (!st.sel && !st.iso && !st.ev && !st.feat) { st.keep = true; render(); st.keep = false; } }).catch(() => {});
+  // the season's military picture, as on the map: where the last Anvil sent armies (not yet reported) and where
+  // fighting is reported, each place opening its card
+  function militaryFold(b) {
+    const sent = (D.sent || {})[st.s] || {}, fought = {};
+    for (const [t, rs] of Object.entries(D.contested || {})) for (const [r, v] of Object.entries(rs)) if (v[st.s]) (fought[t] = fought[t] || []).push(r);
+    const n = Object.keys(sent).length + Object.keys(fought).length;
+    const f = h("details", { className: "hist sub" }), o = ps().open; f.open = !!o.ovMil;
+    f.addEventListener("toggle", () => { o.ovMil = f.open; }); f.append(h("summary", { textContent: `Military action (${n})` })); b.append(f);
+    if (!n) { f.append(h("div", { className: "empty", textContent: "None on the map this season." })); return; }
+    const card = t => h("button", { className: "plink", textContent: t, onclick: ev => { ev.stopPropagation(); peek({ kind: "t", name: t, t }); } });
+    if (Object.keys(sent).length) {
+      f.append(h("div", { className: "psh", textContent: "Armies sent, not yet reported" }));
+      for (const [t, a] of Object.entries(sent).sort((x, y) => y[1].length - x[1].length))
+        f.append(h("div", { className: "mil" }, card(t), ` · ${a.length} arm${a.length === 1 ? "y" : "ies"}: `, h("small", { textContent: a.map(x => `${x.a} (${x.x})`).join(", ") })));
+    }
+    if (Object.keys(fought).length) {
+      f.append(h("div", { className: "psh", textContent: "Fighting reported" }));
+      for (const [t, rs] of Object.entries(fought).sort((x, y) => y[1].length - x[1].length)) {
+        const tt = byName[t], all = tt && tt.regions.length === rs.length;
+        f.append(h("div", { className: "mil" }, card(t), all ? " · the whole territory" : ` · ${rs.join(", ")}`));
+      }
+    }
+  }
   function battleFolds(b) {
     const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }), o = ps().open; d.open = !!o[key];
       d.addEventListener("toggle", () => { o[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fill(d); b.append(d); };
@@ -1509,9 +1542,9 @@ function init(D) {
     const rr = t.regions.find(x => x.name === r), ts = (rr && rr.towns) || [];
     if (!ts.length) return document.createDocumentFragment();
     const list = h("div", { className: "tlist" });
-    ts.forEach((x, i) => { if (i) list.append(" · ");
+    ts.forEach((x, i) => { const row = h("div", { className: "trow" }); list.append(row);
       const btn = h("button", { className: "town linkish" + (x.n === cur ? " cur" : ""), title: x.note || "", onclick: ev => { ev.stopPropagation(); inCard ? peek({ kind: "p", name: x.n, t: t.name, r, town: x.n }) : select(t.name, r, false, false, x.n); } }, x.n);
-      list.append(btn); if (x.k !== "landmark") list.append(h("small", { className: "tk", textContent: " " + x.k })); });
+      row.append(btn); if (x.k !== "landmark") row.append(h("small", { className: "tk", textContent: x.k })); });
     const k = h("details", { className: "hist towns" }), key = t.name + "/" + r;
     k.open = !!cur || townsOpen.has(key);  // folded until asked for; stays open when the panel redraws
     k.addEventListener("toggle", () => { k.open ? townsOpen.add(key) : townsOpen.delete(key); });
@@ -1784,12 +1817,16 @@ function init(D) {
       if (ssum) { const d = h("div", { className: "psum ssum" });
         if (ssum.h) d.append(h("div", { className: "ssh", textContent: ssum.h }));
         if (ssum.g || ssum.w) {
-          if (ssum.g) d.append(h("div", { className: "psh", textContent: "Pre-Anvil" }), para("", ssum.g, { pl: {} }));
-          if (ssum.w) d.append(h("div", { className: "psh", textContent: "At Anvil" }), para("", ssum.w, { pl: {} }));
-          else if (when && when.state !== "past") d.append(h("div", { className: "psh", textContent: "At Anvil" }),
-            h("p", { textContent: when.state === "now" ? `The event is on now (${when.text}).` : `Still to come: ${when.text}${when.rel ? ", " + when.rel : ""}.` }));
-          else d.append(h("div", { className: "psh", textContent: "At Anvil" }));
-          battleFolds(d);  // the battles and skirmishes on offer at this Anvil, and how they went
+          // each part folded, so the overview stays short (on a phone above all); the headline says what it's about
+          const part = (key, title) => { const f = h("details", { className: "hist part" }), o = ps().open; f.open = !!o[key];
+            f.addEventListener("toggle", () => { o[key] = f.open; }); f.append(h("summary", { textContent: title })); d.append(f); return f; };
+          const pre = part("ovPre", "Pre-Anvil");
+          if (ssum.g) pre.append(para("", ssum.g, { pl: {} }));
+          militaryFold(pre);  // what the map shows: armies sent, fighting reported
+          const at = part("ovAt", "At Anvil");
+          if (ssum.w) at.append(para("", ssum.w, { pl: {} }));
+          else if (when && when.state !== "past") at.append(h("p", { textContent: when.state === "now" ? `The event is on now (${when.text}).` : `Still to come: ${when.text}${when.rel ? ", " + when.rel : ""}.` }));
+          battleFolds(at);  // the battles and skirmishes on offer at this Anvil, and how they went
         } else d.append(para("", ssum.s, { pl: {} }));
         d.append(h("div", { className: "src", textContent: "Pre-Anvil and At Anvil written by AI from the season's events; battles and skirmishes from the wiki's own lists." })); b.append(d); }
       b.append(h("div", { className: "crumb", textContent: `${evs.length} located events this season. Click a territory or region for its story.` }));
@@ -1955,7 +1992,7 @@ function init(D) {
     b.append(h("h2", { textContent: "Before " + S[0] }), h("div", { className: "crumb", textContent: "Dated statements from territory pages and recorded changes of control before play began." }));
     if (!D.history.length) b.append(h("div", { className: "empty", textContent: "No dated entries." }));
     for (const x of D.history) { const d = h("div", { className: "ev" });
-      d.append(h("div", { className: "meta" }, h("span", { className: "tag", textContent: x.y < 0 ? `${-x.y} BE` : `${x.y}YE` }), h("button", { className: "linkish", textContent: x.t, onclick: () => { select(x.t, ""); focusOn(byName[x.t]); } })));
+      d.append(h("div", { className: "meta" }, h("span", { className: "tag", textContent: x.y < 0 ? `${-x.y} BE` : `${x.y}YE` }), h("button", { className: "plink", textContent: x.t, onclick: ev => { ev.stopPropagation(); peek({ kind: "t", name: x.t, t: x.t }); } })));
       d.append(h("p", { textContent: x.tx, style: "color:var(--ink)" })); if (x.u) d.append(h("a", { href: x.u, target: "_blank", rel: "noopener", textContent: "source", style: "font-weight:400;font-size:.82rem" })); b.append(d); }
   }
 

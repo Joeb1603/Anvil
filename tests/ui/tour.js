@@ -38,7 +38,12 @@ fs.mkdirSync(OUT, { recursive: true });
     // the season overview, from the top, then each fold opened in turn
     await p.locator('button[aria-label="Previous season"]:visible').first().click(); await p.waitForTimeout(600); await sheet();
     await shot('season_top', '#pbody h2');
-    await shot('season_at_anvil', '#pbody .ssum .psh:nth-of-type(2)');  // where a full stop once sat alone on a line
+    // Pre-Anvil, its Military action list and At Anvil are folds: open each as a person would
+    for (const f of ['Pre-Anvil', 'Military action', 'At Anvil']) if (await fold(f)) await shot('season_' + f.toLowerCase().replace(/[ -]/g, '_'), `#pbody details[open] > summary:has-text("${f}")`);
+    { const mil = p.locator('#pbody .mil .plink').first();  // a place in the military list opens its card
+      if (await mil.count()) { const n = (await mil.textContent()).trim(); await mil.scrollIntoViewIfNeeded(); phone ? await mil.tap() : await mil.click(); await p.waitForTimeout(900);
+        if ((await p.locator('#peek-h').textContent().catch(() => '')).trim() !== n) errors.push(`${name}: ${n} in Military action didn't open its card`);
+        await shot('season_military_card', null, '#peek'); await p.locator('#peek .x').click(); await p.waitForTimeout(500); await sheet(); } }
     await shot('season_summary_end', '#pbody .ssum .src');
     for (const f of ['Battles', 'Skirmishes', 'Changes of control', 'Events']) if (await fold(f)) { await shot('season_' + f.toLowerCase().replace(/ /g, '_'), `#pbody details[open] > summary:has-text("${f}")`); await fold(f); }
     await shot('season_after_folds', '#pbody h3:has-text("Territories")');
