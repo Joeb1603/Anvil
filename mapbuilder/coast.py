@@ -230,6 +230,11 @@ def main(argv) -> int:
     L = shape(lands, 6).intersection(B).difference(TL).difference(TS).difference(S)
     rim_ = B.difference(B.buffer(-10, join_style=2))  # straightening pulls the lands in from the square's edge: back out to it
     L = unary_union([L, rim_.intersection(L.buffer(10, join_style=2))]).intersection(B).difference(TL).difference(TS).difference(S)
+    # the Sea of Snow runs up to Tsirku (whose outline is our estimate; the wiki believes they border): lands beyond
+    # in the gap between them are its sea
+    TZ = unary_union([Polygon(p).buffer(0) for t in data["territories"] if t["name"] == "Tsirku" for p in t["polys"] if len(p) > 2])
+    gap = L.intersection(S.buffer(25, join_style=2)).intersection(TZ.buffer(25, join_style=2)).difference(TZ).difference(S)
+    S = unary_union([S, gap]).buffer(0); L = L.difference(gap)
     L = L.buffer(-2, join_style=2).buffer(2, join_style=2).intersection(B).difference(TL).difference(TS).difference(S)  # no hairlines
     # needles of sea left where three outlines meet (narrower than about 4 miles): land
     for _ in range(2):
@@ -238,6 +243,7 @@ def main(argv) -> int:
         needles = unary_union([q for q in getattr(needles, "geoms", [needles]) if q.geom_type == "Polygon" and q.intersects(L.buffer(0.5)) and q.area < 400])
         L = unary_union([L, needles]).buffer(0)
         S = S.difference(L)
+    S = S.buffer(-1, join_style=2).buffer(1, join_style=2).difference(L)  # no zero-width spikes where pieces joined
     world["seaterr"] = {"Sea of Snow": rings(unary_union([q for q in getattr(S, "geoms", [S]) if q.area > 2000]))}
     L = L.buffer(-0.5, join_style=2).buffer(0.5, join_style=2).simplify(0.3)  # no zero-width spikes (they draw as ticks)
     world["lands"] = rings(L, 300)

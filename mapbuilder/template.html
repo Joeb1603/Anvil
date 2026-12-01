@@ -1088,7 +1088,8 @@ function init(D) {
     for (let i = n; i < pool.length; i++) pool[i].style.display = "none";
     for (let i = nm; i < natMarks.length; i++) natMarks[i].g.style.display = "none";
 
-    // territory names (seas keep theirs except when the reader picked Nations or None: then only nation names).
+    // territory names (seas keep theirs except when the reader picked Nations or None: then only nation names, plus
+    // any territory no one holds, like Tsirku, which would otherwise be an unnamed block).
     // The selected territory first, then Imperial ones, biggest first; one line or two, shrinking to fit (up to
     // 12px, down to 8px for Imperial territories, which may spill a little rather than go unnamed; 9px for the
     // rest, which must fit). The event count goes beside the name.
@@ -1096,7 +1097,8 @@ function init(D) {
     const tCounts = [];
     for (const t of order) {
       let got = null;
-      if (mode === "territories" || (t.sea && mode !== "none" && st.lab !== "nations")) {
+      const unheld = mode === "nations" && !t.sea && /^(Uncontrolled|unknown|Unknown)$/.test(majority(t.name, st.s));  // no nation to name it: its own name
+      if (mode === "territories" || unheld || (t.sea && mode !== "none" && st.lab !== "nations")) {
         const imp = !!t.imperial, sel = mode === "territories" && selT === t.name, cands = terrFits(t);
         got = placeName(cands, t.curPolys || t.polys, t.fit.box, 12, imp || sel ? 8 : 9, imp ? 6 : 0, sel);
         if (got) { placed.push(got.bb); setName(t.label, got.c.lines, got.c.x, got.c.y);

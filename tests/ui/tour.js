@@ -102,6 +102,9 @@ fs.mkdirSync(OUT, { recursive: true });
     await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
     // 1: a nation picked on the map, then links from card to card, Back, close
     if (phone) { await p.tap('#ph-opts'); await p.waitForTimeout(150); } await p.click('#lab-nations'); if (phone) await p.tap('#ph-opts'); await p.waitForTimeout(400);
+    // a territory no nation holds (Tsirku) keeps its own name in nation view, or it's a blank block
+    if (!(await p.evaluate(() => [...document.querySelectorAll('#map text')].some(t => /^tsirku$/i.test(t.textContent.trim()) && getComputedStyle(t).display !== 'none' && t.getBoundingClientRect().width > 0))))
+      errors.push(`${name}: Tsirku, which no nation holds, has no name in nation view`);
     const wm = await p.evaluate(() => { const L = [...document.querySelectorAll('text')].find(x => /^Wintermark$/i.test(x.textContent.trim())); const r = L.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height + 12]; });
     phone ? await p.touchscreen.tap(...wm) : await p.mouse.click(...wm); await hop('1_wintermark_on_map');
     await sheet(); const kh = p.locator('#pbody details.khist > summary'); if (await kh.count()) { await kh.scrollIntoViewIfNeeded(); await kh.click(); }

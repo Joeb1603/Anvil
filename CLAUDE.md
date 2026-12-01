@@ -34,7 +34,7 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
 
 ## Settled design decisions (don't reopen them without asking)
 - **Labels:** Auto changes by zoom (nations, then territories from k 2.2, then regions from k 4.5). Nations shows
-  only nation names. None shows no lines and no names.
+  only nation names, plus the names of territories no one holds (Tsirku). None shows no lines and no names.
 - **Imperial names come first.**
   - Imperial nations are always named; small text is fine.
   - A name may spill over a border if it's obviously its own.

@@ -16,6 +16,7 @@ import numpy as np
 
 MAP = Path(__file__).resolve().parent.parent / "map"
 JOINED = ["Fjorknae"]
+TOUCH = [("Sea of Snow", "Tsirku")]
 # each territory's border with the lands beyond, in units, as checked against the community map (2026-12-01)
 SHARED = {"Ayereed": 202, "Fjorknae": 225, "Forest of Ulnak": 178, "Hordalant": 153, "Kalino": 157, "Liathaven": 107,
           "Mareave": 172, "Mountains of the Moon": 152, "Ossium": 112, "Otkodov": 222, "Reinos": 410,
@@ -96,6 +97,10 @@ def main(argv):
         shared = unary_union([Polygon(p).buffer(0) for p in t["polys"]]).boundary.intersection(L.buffer(1.5)).length
         if shared < 15:
             bad.append((f"join: {name} is an island; the community map joins it to the land beyond", 0, 0, round(shared)))
+    for a_, b_ in TOUCH:  # pairs the community map (or the wiki) has meeting, with no strip between
+        ga, gb = (unary_union([Polygon(p).buffer(0) for t in d["territories"] if t["name"] == n for p in t["polys"]]) for n in (a_, b_))
+        if ga.distance(gb) > 1:
+            bad.append((f"border: {a_} and {b_} should meet, but are {ga.distance(gb):.0f} units apart", 0, 0, 0))
     # how long each of our territories' borders with the lands beyond is: one that grows (or appears) means outer land
     # has been drawn where the community map has our own land or sea, as west of Hordalant once was
     for t in d["territories"]:
