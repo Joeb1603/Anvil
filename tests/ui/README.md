@@ -67,7 +67,8 @@ change; and ask "would someone using this be happy right now", not only "did my 
 
 **Coastlines.** After any change to the coasts (`mapbuilder/coast.py`, `map/world.json` or the outlines) run
 `python3 tests/coast.py` (no browser needed: rasterises what the page draws and fails on any sliver of sea or land,
-any spike, or Fjorknae cut off from the land it joins), then `node tests/ui/coast_zoom.js OUT POINTS.json` with points
+any spike, Fjorknae cut off from the land it joins, or a territory whose border with the lands beyond has grown),
+and `python3 tests/coast.py --compare IMAGE OUT.png` to see our outlines over the community map (scratch only), then `node tests/ui/coast_zoom.js OUT POINTS.json` with points
 all round our coast and the square's edges, and read every close-up, light and dark. Slivers only show zoomed in:
 the whole-map shots in the tour never catch them.
 

@@ -2,6 +2,7 @@
 and the edge of the square, which show as stray lines of sea when zoomed in.
 
     python3 tests/coast.py [OUT.png]      # exits 1 if any strip is longer than LONG units; draws them in red
+    python3 tests/coast.py --compare COMMUNITY_MAP.jpg OUT.png   # our outlines over that map, to check by eye
 
 It rasterises what the page draws (the square as sea, the lands beyond on top, then every territory) at 2 px per
 unit and looks for sea that a disc DISC units across can't fit into.
@@ -15,11 +16,44 @@ import numpy as np
 
 MAP = Path(__file__).resolve().parent.parent / "map"
 JOINED = ["Fjorknae"]
+# each territory's border with the lands beyond, in units, as checked against the community map (2026-12-01)
+SHARED = {"Ayereed": 202, "Fjorknae": 225, "Forest of Ulnak": 178, "Hordalant": 153, "Kalino": 157, "Liathaven": 107,
+          "Mareave": 172, "Mountains of the Moon": 152, "Ossium": 112, "Otkodov": 222, "Reinos": 410,
+          "Salt Flats of Sanath": 126, "Sarangrave": 94, "Shavronne": 120, "Tromsa": 33, "Tsirku": 420, "Veroigne": 267}
 SCALE, DISC, LAND, LONG = 2, 8, 5, 12  # px per unit; sea narrower than DISC units (~4.5 miles), or land narrower than
 # LAND, isn't real: a strip of either longer than LONG units is a sliver
 
 
+def compare(img_path, out):
+    """Our outlines (black) and the lands beyond (blue) over the community map, lined up as mapbuilder.coast does.
+    For checking by eye only: the result goes to a scratch folder, never into the repo or onto the page."""
+    sys.path.insert(0, str(MAP.parent))
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    img = cv2.imread(img_path); H, W = img.shape[:2]
+    lab = json.loads((MAP / "coast_labels.json").read_text()); d = json.loads((MAP / "data.json").read_text())
+    w = json.loads((MAP / "world.json").read_text()); terr = {t["name"]: t for t in d["territories"]}
+    src, dst = [], []
+    for n, (gx, gy) in lab["territories"].items():
+        if n in terr:
+            c = unary_union([Polygon(p).buffer(0) for p in terr[n]["polys"] if len(p) > 2]).centroid
+            src.append([gx * W / 100, gy * H / 100, 1]); dst.append([c.x, c.y])
+    A = np.linalg.lstsq(np.array(src), np.array(dst), rcond=None)[0].T
+    x0, y0, x1, y1 = w["box"]; S = 2
+    M = A * S; M[:, 2] -= [x0 * S, y0 * S]
+    can = cv2.warpAffine(img, M, (int((x1 - x0) * S), int((y1 - y0) * S)), borderValue=(255, 255, 255))
+    P = lambda p: [np.round((np.array(p) - [x0, y0]) * S).astype(np.int32)]
+    for r in w["lands"]: cv2.polylines(can, P(r), True, (200, 60, 0), 3)
+    for t in d["territories"]:
+        for p in t["polys"]: cv2.polylines(can, P(p), True, (0, 0, 0), 2)
+    cv2.imwrite(out, can)
+    print(f"compare: {out} (scratch only; never commit or publish it)")
+    return 0
+
+
 def main(argv):
+    if argv[:1] == ["--compare"]:
+        return compare(argv[1], argv[2])
     w = json.loads((MAP / "world.json").read_text()); d = json.loads((MAP / "data.json").read_text())
     x0, y0, x1, y1 = w["box"]
     W, H = int((x1 - x0) * SCALE) + 1, int((y1 - y0) * SCALE) + 1
@@ -62,12 +96,21 @@ def main(argv):
         shared = unary_union([Polygon(p).buffer(0) for p in t["polys"]]).boundary.intersection(L.buffer(1.5)).length
         if shared < 15:
             bad.append((f"join: {name} is an island; the community map joins it to the land beyond", 0, 0, round(shared)))
+    # how long each of our territories' borders with the lands beyond is: one that grows (or appears) means outer land
+    # has been drawn where the community map has our own land or sea, as west of Hordalant once was
+    for t in d["territories"]:
+        if t.get("sea"):
+            continue
+        n = unary_union([Polygon(p).buffer(0) for p in t["polys"]]).boundary.intersection(L.buffer(1.5)).length
+        if n > SHARED.get(t["name"], 0) * 1.15 + 20:
+            bad.append((f"border: {t['name']} meets the lands beyond along {n:.0f} units (was {SHARED.get(t['name'], 0)}); "
+                        "compare with the community map (--compare), then update SHARED if it's right", 0, 0, 0))
     if len(argv) > 0:
         vis = np.full((H, W, 3), 245, np.uint8); vis[sea > 0] = (226, 207, 193); vis[lands > 0] = (215, 228, 236)
         vis[terr > 0] = (170, 170, 170); vis[cv2.dilate(thin | thinl, np.ones((5, 5), np.uint8)) > 0] = (0, 0, 255)
         cv2.imwrite(argv[0], cv2.resize(vis, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA))
     for what, x, y, L in sorted(bad, key=lambda b: -b[3]):
-        print(f"  {what}" if what.startswith("join") else f"  {'spike' if what == 'spike' else 'sliver of ' + what} {L} units long at ({x}, {y})")
+        print(f"  {what}" if what.startswith(("join", "border")) else f"  {'spike' if what == 'spike' else 'sliver of ' + what} {L} units long at ({x}, {y})")
     print(f"coast: {len(bad)} slivers (sea thinner than {DISC} units or land thinner than {LAND}, longer than {LONG})")
     return 1 if bad else 0
 

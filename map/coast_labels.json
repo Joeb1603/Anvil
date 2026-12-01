@@ -248,5 +248,38 @@
    ],
    "rot": -70
   }
+ },
+ "sea": {
+  "_about": "Corrections in our map units: areas the community map shows as sea or as our own land drawn wider, where its land would otherwise be drawn as lands beyond.",
+  "west of Hordalant": [
+   [
+    291,
+    823
+   ],
+   [
+    301,
+    723
+   ],
+   [
+    353.6,
+    686.6
+   ],
+   [
+    379,
+    669
+   ],
+   [
+    392,
+    640
+   ],
+   [
+    150,
+    640
+   ],
+   [
+    150,
+    831.4
+   ]
+  ]
  }
 }

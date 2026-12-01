@@ -187,6 +187,9 @@ def main(argv) -> int:
     n_, lab_, _, _ = cv2.connectedComponentsWithStats(m)
     rim = np.unique(np.concatenate([lab_[0], lab_[-1], lab_[:, 0], lab_[:, -1], lab_[edge > 0]]))
     lands = np.isin(lab_, [int(v) for v in rim if v]).astype(np.uint8) * 255
+    for n, poly in (lab.get("sea") or {}).items():  # corrections read from the community map (map/coast_labels.json)
+        if not n.startswith("_"):
+            cv2.fillPoly(lands, [np.round(np.array(poly) - [x0, y0]).astype(np.int32)], 0)
     world["box"] = [round(float(bx0 + x0), 1), round(float(by0 + y0), 1), round(float(bx1 - 1 + x0), 1), round(float(by1 - 1 + y0), 1)]  # outlines run through pixel centres
     world.setdefault("tseas", world.get("seas", []))
     # as shapes: straight-edged like the Tactical outlines, then our outlines cut out of them exactly, so every shared
