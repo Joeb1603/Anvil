@@ -972,7 +972,7 @@ function init(D) {
       const boxAt = (c, f) => { const p = Math.max(pad, f * (pad > 1.5 ? 0.3 : 0)), w = c.ax * f + 2 * p, h = c.ay * f; return { x: c.x * scale - w / 2, y: c.y * scale - h / 2, w, h }; };
       const tryAt = (c, f) => { const bb = boxAt(c, f); return inVis(bb) && free(bb) ? { c, f, bb } : null; };
       const tries = opts.map(c => { const font = Math.min(top, c.f * scale * 0.95);
-        return { c, font, score: font * (c.lines.length > 1 ? 0.85 : 1) * (c.anchor ? 0.97 : 1) }; }).sort((p, q) => q.score - p.score);
+        return { c, font, score: font * (c.lines.length > 1 ? 0.85 : 1) * (c.anchor ? 0.97 : 1) * (c.prefer ? 1.25 : 1) }; }).sort((p, q) => q.score - p.score);
       for (const tr of tries) for (const f of tr.font >= floor ? steps(tr.font) : tr.font >= least ? [floor] : []) { const got = tryAt(tr.c, f); if (got) return got; }
       // every good spot is taken (by another name or a control): look around the rest of the land on screen
       if (tries.length && tries[0].font >= least) {
@@ -1106,8 +1106,14 @@ function init(D) {
       let got = null;
       const unheld = mode === "nations" && !t.sea && /^(Uncontrolled|unknown|Unknown)$/.test(majority(t.name, st.s));  // no nation to name it: its own name
       if (mode === "territories" || unheld || (t.sea && mode !== "none" && st.lab !== "nations")) {
-        const imp = !!t.imperial, sel = mode === "territories" && selT === t.name, cands = terrFits(t);
-        got = placeName(cands, t.curPolys || t.polys, t.fit.box, 12, imp || sel ? 8 : 9, imp ? 6 : 0, sel);
+        const imp = !!t.imperial, sel = mode === "territories" && selT === t.name, rings = t.curPolys || t.polys;
+        let cands = terrFits(t);
+        if (unheld) {  // named like a land in its own right: larger, and in the middle of the part on screen if it fits there
+          const vr = clipRings(rings, va.x0, va.y0, va.x1, va.y1); let A = 0, cx = 0, cy = 0;
+          for (const p of vr) for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const k = p[j][0] * p[i][1] - p[i][0] * p[j][1]; A += k; cx += (p[j][0] + p[i][0]) * k; cy += (p[j][1] + p[i][1]) * k; }
+          if (A) { cx /= 3 * A; cy /= 3 * A; cands = [...cands.filter(c => !c.anchor).map(c => ({ x: cx, y: cy, f: fitAt(rings, cx, cy, c.ax, c.ay), lines: c.lines, ax: c.ax, ay: c.ay, prefer: true })), ...cands]; }
+        }
+        got = placeName(cands, rings, t.fit.box, unheld ? 16 : 12, imp || sel ? 8 : 9, imp ? 6 : 0, sel);
         if (got) { placed.push(got.bb); setName(t.label, got.c.lines, got.c.x, got.c.y);
           t.label.style.fontSize = got.f * u + "px"; t.label.style.strokeWidth = Math.min(3, got.f * 0.25) * u + "px"; }
         if (t.markN && mode === "territories") tCounts.push([t, got ? got.bb : { x: t.centre[0] * scale, y: t.centre[1] * scale, w: 0, h: 0 }]);

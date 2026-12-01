@@ -55,7 +55,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Nation names** are on by default; untick the box to rely on the key alone.
 - **Labels (Auto by default):** Auto shows nation names for the first three wheel notches (every Imperial nation is
   always named), territory names in between
-  and region names from the seventh wheel notch. Nations, Territories, Regions or None fix it. Nations shows only nation names at every zoom (plus the name of any territory no one holds, like Tsirku, which would otherwise be a blank block)
+  and region names from the seventh wheel notch. Nations, Territories, Regions or None fix it. Nations shows only nation names at every zoom (plus the name of any territory no one holds, like Tsirku, which would otherwise be a blank block: up to 16px, in the middle of the part on screen when it fits there)
   (no sea names either, and a Nations-tab journey doesn't switch it to territories; that only happens on Auto). None hides every
   boundary line; clicks and hovers then follow the zoom, as in Auto. Territories shows territory names at every zoom.
   Labels never sit under an event-count circle.
