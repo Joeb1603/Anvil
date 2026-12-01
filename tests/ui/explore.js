@@ -41,7 +41,12 @@ function invariants(phone) {  // runs in the page
     if (ctl[i].contains(ctl[j]) || ctl[j].contains(ctl[i])) continue;
     const mapCtl = e => e.closest('.zoom') || e.id === 'ph-key';  // the open info panel covers the map's own buttons on purpose
     if ((mapCtl(ctl[i]) && ctl[j].closest('#panel')) || (mapCtl(ctl[j]) && ctl[i].closest('#panel'))) continue;
-    const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    let w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    // a link that wraps onto two lines has a box spanning both: compare its lines one by one
+    if (w > 3 && h > 3 && (ctl[i].getClientRects().length > 1 || ctl[j].getClientRects().length > 1)) {
+      const hit = [...ctl[i].getClientRects()].some(x => [...ctl[j].getClientRects()].some(y =>
+        Math.min(x.right, y.right) - Math.max(x.left, y.left) > 3 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 3));
+      if (!hit) { w = 0; h = 0; } }
     if (w > 3 && h > 3) {
       // a control covered by the card or sheet is fine if it's under it, not on top
       const top = document.elementFromPoint((Math.max(a.left, b.left) + Math.min(a.right, b.right)) / 2, (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2);
