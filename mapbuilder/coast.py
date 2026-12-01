@@ -78,8 +78,8 @@ def main(argv) -> int:
     x0, y0 = np.floor(corners.min(0)).astype(int); x1, y1 = np.ceil(corners.max(0)).astype(int)
     cw, ch = x1 - x0, y1 - y0
     tac = np.zeros((ch, cw), np.uint8)
-    path_polys = [np.round(np.array(p) - [x0, y0]).astype(np.int32) for p in world["seas"]]
-    cv2.fillPoly(tac, path_polys, 255)  # even-odd isn't needed for the match: holes are small
+    for p in world.get("tseas") or world["seas"]:  # the Tactical map's seas, even-odd (outlines and their holes)
+        one = np.zeros_like(tac); cv2.fillPoly(one, [np.round(np.array(p) - [x0, y0]).astype(np.int32)], 255); tac ^= one
     ours = np.zeros((ch, cw), np.uint8)
     for t in data["territories"]:
         for p in t["polys"]:
@@ -121,10 +121,18 @@ def main(argv) -> int:
 
     # 5. land and sea beyond our outlines. The community map's coasts are far more detailed than the Tactical
     #    map's blocky seas, so it supplies both; the Tactical seas are kept in "tseas" as the fallback.
-    wl, ws = warp(M, land), warp(M, sea)
-    clear = cv2.dilate(ours, np.ones((3, 3), np.uint8))
-    lands = cv2.morphologyEx(wl & ~clear, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
-    seas = cv2.morphologyEx(ws & ~clear, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    #    Where the community map draws our coasts further out than the Tactical outlines, the difference is a thin
+    #    strip of land we already show: it becomes sea, so the sea meets our borders. Only real landmasses stay.
+    wl, wf = warp(M, land), warp(M, frame)
+    clear = cv2.dilate(ours, np.ones((7, 7), np.uint8)) | tac
+    lands = cv2.morphologyEx(wl & ~clear, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+    n_, lab_, st_, _ = cv2.connectedComponentsWithStats(lands)
+    lands = np.zeros_like(lands)
+    for i in range(1, n_):
+        if st_[i, cv2.CC_STAT_AREA] > 2000:
+            lands[lab_ == i] = 255
+    seas = (wf | tac) & ~lands & ~ours
+    seas = cv2.morphologyEx(seas, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     world.setdefault("tseas", world.get("seas", []))
     world["lands"] = polys_of(lands, (x0, y0))
     world["seas"] = polys_of(seas, (x0, y0), eps=1.5)

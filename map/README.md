@@ -105,7 +105,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   traced from a community-made map, used with its maker's permission (only the coastlines; the map itself is
   not stored or shown): `python3 -m mapbuilder.coast IMAGE` separates its cyan sea from its white land, lines it
   up with our outlines by where it writes 34 territory names (`map/coast_labels.json`; median error about 12
-  miles), and writes `map/world.json`. Before that, `python3 -m mapbuilder.world` traces the wiki's Tactical
+  miles), and writes `map/world.json`. Where its coasts run further out than our Tactical outlines, the strip in between is just our own land drawn in more detail, so it becomes sea: the sea meets our borders, and only real landmasses are drawn as lands beyond. Before that, `python3 -m mapbuilder.world` traces the wiki's Tactical
   Master Map seas, which stay in `world.json` as a fallback. Lands beyond are near-white in light mode and a
   dark slate in dark mode; anything not charted is the plain background. Uncontrolled places on our map, like
   Tsirku, keep their ordinary colour. The key lists Sea, Lands beyond the Empire and Beyond the map, and
