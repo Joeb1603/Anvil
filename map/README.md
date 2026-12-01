@@ -198,6 +198,13 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   with its folds as you left them. A nation's card has its latest gains and losses in a fold, like its events. The map moves each place into the
   middle of the part you can see beside the card (or below it on phones), sliding past its edges if needed. The card always describes the season on the timeline:
   step or play the timeline and it updates in place.
+- **Armies sent:** a season comes after its Anvil, so the fighting the Military Council ordered at one event is
+  reported in the next season's Winds of War. Until those are out, the regions the generals sent armies into are
+  marked with a heavy dashed outline and dots ("Armies sent, not yet reported" in the key), and the territory's
+  panel and card list each army and its order. It comes from the archived orders pages (`armies_sent` in
+  `mapbuilder/build.py`, `sent` in data.json); actions that aren't fighting (billeting, tending the fallen, forced
+  marches and so on) are left out. The season's Pre-Anvil summary is given the same list and says where the armies
+  went, without guessing how it's going.
 - **Nations:** picking a nation in the Nations tab or the key moves the map to show all its land as
   large as fits.
 - **Search** for a nation, territory, region or event title (places and nations first, an exact name before the rest). ↑ and ↓ pick a result, Enter

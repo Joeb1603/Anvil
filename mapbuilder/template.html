@@ -77,7 +77,7 @@ a { color: var(--accent); }
 #map[data-lines="regions"] .cell { stroke-opacity: .85; stroke-width: 0.8; }
 #map[data-lines="none"] .cell { stroke-opacity: 0; }
 #map[data-lines="none"] .outline:not(.sel) { stroke-opacity: 0; }
-.cell.dim, .pat.dim, .fight.dim { opacity: .18; }
+.cell.dim, .pat.dim, .fight.dim, .sent.dim { opacity: .18; }
 .pat { pointer-events: none; }
 .wsea { fill: var(--sea); stroke: none; }
 .sea { fill: url(#waves); stroke: none; }
@@ -105,6 +105,7 @@ a { color: var(--accent); }
 .selhalo { fill: none; stroke: var(--surface); stroke-width: 11px; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
 .selline { fill: none; stroke: var(--hl); stroke-width: 6px; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
 .fight { pointer-events: none; }
+.sent { pointer-events: none; fill: url(#sentpat); stroke: var(--ink); stroke-width: 2.4; stroke-dasharray: 7 4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }  /* armies sent at the last Anvil, their fighting not yet reported */
 /* physical features such as the Great Sinkhole: a black pit with a faint rim */
 .pit { fill: #07090c; stroke: #5b6470; stroke-width: 1.2; vector-effect: non-scaling-stroke; cursor: pointer; }
 .pit.dim { opacity: .4; }
@@ -156,6 +157,7 @@ a { color: var(--accent); }
 .flegend .gold { border-color: var(--gold); }
 .flegend .barb { border-color: var(--barb); }
 .flegend .neu { border-color: var(--neu); }
+.flegend .sentkey { width: 18px; height: 11px; border: 2px dashed var(--ink); background: radial-gradient(circle, var(--ink) 1px, transparent 1.4px) 0 0 / 5px 5px; }
 .flegend .fightkey { width: 18px; height: 11px; border: 1px solid var(--line); background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 5px), repeating-linear-gradient(45deg, var(--ink) 0 1.5px, transparent 1.5px 5px); }
 .back { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--sunk); border-radius: 6px; padding: 2px 9px; cursor: pointer; margin-bottom: 8px; }
 .row[aria-pressed="true"] { background: var(--sunk); outline: 2px solid var(--hl); outline-offset: -2px; }
@@ -440,7 +442,7 @@ details.hist.sub > summary { font-weight: 600; font-size: .92rem; }
     <div class="mapwrap" id="mapwrap">
       <svg id="map" role="img" tabindex="0" aria-label="Map of the Empire and neighbouring territories. Keys: arrows pan, plus and minus zoom, 0 resets, [ and ] change season, / searches."></svg>
       <button class="keybtn ph" id="ph-key" aria-expanded="false">Key</button>
-      <div class="keys"><div class="flegend" id="flegend"><span class="xkey"><i class="fightkey"></i>Fighting reported</span></div>
+      <div class="keys"><div class="flegend" id="flegend"><span class="xkey"><i class="fightkey"></i>Fighting reported</span><span class="xkey skey" hidden><i class="sentkey"></i>Armies sent, not yet reported</span></div>
         <details class="nkey" id="nkey"><summary>Nations</summary><div class="nk" id="nk"></div><div class="nkgrip" id="nkgrip" role="separator" aria-orientation="horizontal" aria-label="Drag to make the Nations key taller or shorter" tabindex="0" title="Drag to resize · double-click to reset"></div></details></div>
       <div class="zoom">
         <button id="zin" aria-label="Zoom in">+</button>
@@ -547,6 +549,10 @@ function init(D) {
   const natCount = (id, s) => evBySeason[s].reduce((n, e) => n + (mapTypes().has(e.ty) && Object.entries(e.pl).some(([t, rs]) => byName[t] &&
     (rs.length ? rs.some(r => holderAt(t, r, s) === id) : majority(t, s) === id)) ? 1 : 0), 0);
   const fightAt = (t, r, s) => { const x = ((D.contested || {})[t] || {})[r]; return x && x[s]; };
+  // armies the Military Council sent at the last Anvil, for a season whose Winds of War aren't out yet
+  const sentAt = (t, s) => ((D.sent || {})[s] || {})[t];
+  const sentText = (t, s) => { const a = sentAt(t, s); if (!a) return "";
+    return `${a.length} arm${a.length === 1 ? "y" : "ies"} sent here at Anvil in ${S[s - 1]}: ` + a.map(x => `${x.a} (${x.x})`).join(", ") + ". The fighting isn't reported until the Winds of War before the next event."; };
 
   // ---- map
   const svg = $("map"), [vx, vy, vw, vh] = D.view;
@@ -559,6 +565,8 @@ function init(D) {
   mkPat("hatch", '<line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--surface);stroke-width:3;opacity:.72"/>');
   { const p = el("pattern", { id: "fightpat", width: 8, height: 8, patternUnits: "userSpaceOnUse" }, defs);
     p.innerHTML = '<path d="M0 0L8 8M8 0L0 8" style="stroke:var(--ink);stroke-width:1.3;opacity:.75"/>'; }
+  { const p = el("pattern", { id: "sentpat", width: 9, height: 9, patternUnits: "userSpaceOnUse", patternTransform: "rotate(135)" }, defs);
+    p.innerHTML = '<circle cx="2" cy="2" r="1.6" style="fill:var(--surface)"/><circle cx="2" cy="2" r="1" style="fill:var(--ink)"/>'; }
   mkPat("dots", '<circle cx="3.5" cy="3.5" r="1.5" style="fill:var(--surface);opacity:.8"/>');
   // colour-blind mode: a texture of its own for each Imperial nation, so no two can be confused whatever colours
   // the eye sees (barbarians keep their diagonal stripes, so stripes still mean "outside the Empire"). Each mark is
@@ -654,6 +662,7 @@ function init(D) {
       }
     }
     t.outline = el("path", { d: pathOf(t.polys), class: "outline" + (t.approx ? " approx" : "") + (t.sea ? " seao" : "") }, gOut);
+    if (!t.sea) t.sentEl = el("path", { d: pathOf(t.polys), class: "sent", style: "display:none" }, gFight);
     t.label = el("text", { class: "tlabel", x: t.centre[0], y: t.centre[1] }, gLab); t.label.textContent = t.name; t.label.dataset.key = t.name;
     t.rlabels = t.regions.map(r => { const x = el("text", { class: "rlabel" + (t.imperial ? "" : " minor"), x: r.centre[0], y: r.centre[1] }, gLab);
       x.textContent = r.name; x.dataset.key = t.name + "|" + r.name; return x; });
@@ -693,7 +702,7 @@ function init(D) {
   function frontiers() {
     gFront.style.display = st.front ? "" : "none";
     for (const x of document.querySelectorAll(".fkey")) x.hidden = !st.front;
-    for (const x of document.querySelectorAll(".xkey")) x.hidden = !st.fight;
+    for (const x of document.querySelectorAll(".xkey")) x.hidden = !st.fight || (x.classList.contains("skey") && !(D.sent || {})[st.s]);
     $("flegend").hidden = !st.front && !st.fight;
     gFront.classList.toggle("faded", !!(st.sel || st.iso));
     if (!st.front || !D.frontiers) return;
@@ -906,7 +915,7 @@ function init(D) {
       const polys = e === "before" ? alt : c.polysAfter, d = pathOf(polys);
       for (const x of [c.base, c.pat, c.fight]) x.setAttribute("d", d); c.rob.curPolys = polys; }
     for (const t of T) { const alt = (D.eras.outlines || {})[t.name]; if (!alt) continue;
-      t.curPolys = e === "before" ? alt : t.polys; t.outline.setAttribute("d", pathOf(t.curPolys));
+      t.curPolys = e === "before" ? alt : t.polys; t.outline.setAttribute("d", pathOf(t.curPolys)); if (t.sentEl) t.sentEl.setAttribute("d", pathOf(t.curPolys));
       for (const c of cells) if (c.t === t) c.whole = pathOf(t.curPolys); }
   }
   function paint() {
@@ -940,6 +949,8 @@ function init(D) {
       c.fight.style.display = st.fight && fightAt(c.t.name, c.r, st.s) ? "" : "none";
     }
     for (const t of T) {
+      if (t.sentEl) { t.sentEl.style.display = st.fight && sentAt(t.name, st.s) ? "" : "none";
+        t.sentEl.classList.toggle("dim", cells.every(c => c.t !== t || c.base.classList.contains("dim"))); }  // faded with its land
       t.outline.classList.toggle("sel", !!st.sel && st.sel.t === t.name && !st.sel.r);
       if (t.mark) { const m = lab(), n = st.marks && (m === "territories" || m === "none") && markFor(t) ? countAt(t.name, st.s) : 0;
         t.mark.style.display = n ? "" : "none"; t.markN = n;
@@ -1214,7 +1225,7 @@ function init(D) {
     const n = r ? regionCount(c.t.name, r, st.s) : countAt(c.t.name, st.s);
     const who = r ? heldBy(holderAt(c.t.name, r, st.s)) : territoryHolder(c.t);
     const fought = st.fight && (r ? fightAt(c.t.name, r, st.s) : c.t.regions.some(x => fightAt(c.t.name, x.name, st.s)));
-    tp.innerHTML = `<b>${esc(r || c.t.name)}</b>${r ? `<div>${esc(c.t.name)}</div>` : ""}<div>${esc(who)}</div>${fought ? "<div>⚔ Fighting reported this season</div>" : ""}<div>${n} event${n === 1 ? "" : "s"} in ${esc(S[st.s])}</div>`;
+    tp.innerHTML = `<b>${esc(r || c.t.name)}</b>${r ? `<div>${esc(c.t.name)}</div>` : ""}<div>${esc(who)}</div>${fought ? "<div>⚔ Fighting reported this season</div>" : ""}${st.fight && sentAt(c.t.name, st.s) ? `<div>⚔ ${sentAt(c.t.name, st.s).length} arm${sentAt(c.t.name, st.s).length === 1 ? "y" : "ies"} sent here, not yet reported</div>` : ""}<div>${n} event${n === 1 ? "" : "s"} in ${esc(S[st.s])}</div>`;
     tp.hidden = false;
     const x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 14;
     tp.style.left = Math.min(x, box.width - tp.offsetWidth - 6) + "px"; tp.style.top = Math.min(y, box.height - tp.offsetHeight - 6) + "px";
@@ -1614,6 +1625,7 @@ function init(D) {
       if (r) pk.append(townsOf(t, r, null, true));
       const fl = r ? fightAt(t.name, r, st.s) : t.regions.some(x => fightAt(t.name, x.name, st.s));
       if (fl) pk.append(h("div", { className: "sub", textContent: "⚔ Fighting reported this season" }));
+      if (sentAt(t.name, st.s)) pk.append(h("div", { className: "sub", textContent: "⚔ " + sentText(t.name, st.s) }));
       const ctx = r ? { k: "r", id: t.name + "/" + r } : { k: "t", id: t.name };
       const here = evs.filter(e => e.pl[t.name] && (!r || e.pl[t.name].includes(r)));
       cardEvents(pk, `Events in ${S[st.s]}`, here, false, () => ctx);
@@ -1819,6 +1831,7 @@ function init(D) {
     const fl = fr.filter(x => x[1]);
     if (fl.length) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Fighting reported in " + S[st.s] }),
       (r ? "" : fl.map(x => x[0]).join(", ") + ". ") + "From " + [...new Set(fl.flatMap(x => x[1]))].join(", ") + ". (A Wind of War names the region, and it changes hands around now or its territory is split between the Empire and its enemies.)"));
+    if (sentAt(t.name, st.s)) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Armies sent, not yet reported" }), sentText(t.name, st.s)));
     if (t.approx) b.append(h("div", { className: "callout" }, h("b", { textContent: "Approximate outline" }), t.note || ""));
     if (r && !t.approx) { const rr = t.regions.find(x => x.name === r); if (rr && rr.placed !== "label") b.append(h("div", { className: "unsure", textContent: "Position on the map is a rough guess: no label was found for this region on the wiki's map." })); }
     if (t.u) b.append(h("div", {}, h("a", { href: t.u + (r ? "#" + encodeURIComponent(r.replace(/ /g, "_")) : ""), target: "_blank", rel: "noopener", textContent: "Read about it on the wiki" })));

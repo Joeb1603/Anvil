@@ -586,6 +586,7 @@ def build(archive_links=True):
     front, nlabels = frontiers.compute(terr, shapes, state, seasons, SEAS, side_of, view,
                                        lambda h: None if h in ("Unknown", "Uncontrolled") else h)
     data_contested = contested(state, seasons, ev["events"], side_of)
+    data_sent = armies_sent(seasons, ev["events"], set(terr))
     # ---- one clean set of shapes for all the land, in two eras around the Great Sinkhole
     feat_geo = map_features()
     pit_info = feat_geo.get("The Great Sinkhole")
@@ -660,7 +661,7 @@ def build(archive_links=True):
                 r["towns"] = sorted(ts, key=lambda p: (["city", "town", "village", "landmark"].index(p["k"]), p["n"]))
     town_links(territories, holders, ev["events"])
     data = {
-        "contested": data_contested, "features": features, "eras": eras,
+        "contested": data_contested, "sent": data_sent, "features": features, "eras": eras,
         "meta": {"snapshot": manifest["snapshot"]},
         "view": view, "frontiers": front,
         "nlabels": [[[fix(r[0])] + r[1:4] for r in season] for season in nlabels],
@@ -717,6 +718,43 @@ def contested(state, seasons, events, side_of):
                 moves = (i > 0 and v[i] != v[i - 1]) or (i + 1 < len(v) and v[i + 1] != v[i])
                 if moves or split:
                     out.setdefault(t, {}).setdefault(r, {}).setdefault(i, []).append(e["title"])
+    return out
+
+
+# army actions that aren't fighting (resting, healing, scouting, moving, building): left off "armies sent"
+NOT_FIGHTING = ("Billet", "Tend the Fallen", "Lay Low", "Resupply", "Arcane Consolidation", "Recover the Lost", "Read the Signs",
+                "Gather Intelligence", "Raise the Glass Labyrinth", "Drum up support", "Hospitality of the Boyars", "Forced March",
+                "Take to the Land/Sea", "Traverse the Crossroads")
+
+
+def armies_sent(seasons, events, names):
+    """{season index: {territory: [{"a": army, "x": action}]}}: where the Military Council sent armies to fight at the
+    previous Anvil, for a season whose Winds of War (the report of that fighting) aren't out yet. From the archived
+    orders pages: each army's "Action:" line names what it does and links the territory."""
+    import re
+    reported = {e["event"] for e in events if e["type"] == "Wind of War"}
+    idx = {x: i for i, x in enumerate(seasons)}
+    out = {}
+    for f in sorted((ROOT / "wiki").glob("**/*Military_Council_orders.md")):
+        text = f.read_text(encoding="utf-8")
+        m = re.search(r"^event: (.+)$", text, re.M)
+        if not m or m.group(1).strip() not in idx:
+            continue
+        nxt = idx[m.group(1).strip()] + 1
+        if nxt >= len(seasons) or seasons[nxt] in reported:
+            continue
+        army = None
+        for line in text.splitlines():
+            h = re.match(r"^### (.+)$", line)
+            if h:
+                army = h.group(1).strip()
+            a = re.match(r"^- \*\*Action:\*\*\s*(.+)$", line)
+            if a and army:
+                act = a.group(1)
+                t = next((x for x in re.findall(r"\[([^\]]+)\]\([^)]*\)", act) if x in names), None)
+                what = re.sub(r"\s+(in|on|of|into|to|at)\s+\[.*$", "", act).strip()
+                if t and not what.startswith(NOT_FIGHTING):
+                    out.setdefault(nxt, {}).setdefault(t, []).append({"a": army, "x": what})
     return out
 
 

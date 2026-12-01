@@ -5,7 +5,8 @@
     python3 -m mapbuilder.summarise_seasons --batch --wait     # everything outstanding, as one batch (half price)
 
 Each season has a headline and two parts: "Pre-Anvil" (what happened since the last event and the situation going in,
-from the Winds of War and Fortune published before the event and its changes of control) and "At Anvil" (only
+from the Winds of War and Fortune published before the event and its changes of control, and, until that season's
+Winds of War are out, where the last event sent the armies) and "At Anvil" (only
 what was decided at the event; its results belong to the next season's Pre-Anvil). It is only sent again when
 any of those change. Results go to
 map/season_summaries.json, keyed by season name, as {h: headline, g: Pre-Anvil, w: At Anvil, key}.
@@ -33,11 +34,12 @@ SYSTEM = """You write the summary of one season for an interactive map of the Em
 You are given, as one-line overviews:
 - before_the_event: the pages published before the event (Winds of War on the campaigns fought since the last event, Winds of Fortune on how the last event's decisions turned out and on new news, threats and opportunities, and the interlude);
 - changes_of_control: who took which territory or region in the campaigns since the last event;
-- at_the_event: what was decided at the event (Senate motions, Synod judgements, Conclave sessions, Military Council orders, elections and so on).
+- at_the_event: what was decided at the event (Senate motions, Synod judgements, Conclave sessions, Military Council orders, elections and so on);
+- armies_sent (only while this season's Winds of War are not out yet): where the Military Council sent the armies at the last event, with each army's order. That fighting is under way during this season, but its results are not reported yet.
 
 Write:
 - headline: one line of about 8 to 14 words naming the season's most important happening or happenings. No full stop.
-- going_in: two to four sentences, about 50 to 90 words: what happened since the last event and the situation as this one began. Campaigns and territory won or lost first, then the most important results of the last event's decisions, then the main threats and the major opportunities on offer (a Sentinel Gate opening, an eternal's offer, a commission, an expedition).
+- going_in: two to four sentences, about 50 to 90 words: what happened since the last event and the situation as this one began. When armies_sent is given, say briefly where the armies were sent at the last event (the main campaigns, with how many armies) and that their results are not yet reported; never guess how they are going. Campaigns and territory won or lost first, then the most important results of the last event's decisions, then the main threats and the major opportunities on offer (a Sentinel Gate opening, an eternal's offer, a commission, an expedition).
 - what_happened: three to five sentences, about 70 to 120 words: the most significant decisions made at the event itself (where the armies were ordered, the Senate's motions, Synod judgements, Conclave declarations, elections), and nothing that happened afterwards: their results belong to the next season. Never guess how anything turned out. If nothing decided at the event is recorded, return an empty string.
 
 Pick what matters; never try to list everything. Use only what you are given. Never invent names, numbers or outcomes; if something was proposed or threatened, say so rather than presenting it as done. Plain, neutral British English, in the setting's own terms. No headings, lists or markdown."""
@@ -72,12 +74,15 @@ def jobs() -> list[dict]:
             was = f" from {names.get(c['ph'], c['ph'])}" if c.get("ph") else ""
             ch.append(f"- {where}: taken by {names.get(c['h'], c['h'])}{was}" + (f" ({c['note']})" if c.get("note") else ""))
         re_ = real[i] if i < len(real) and real[i] else None
+        sent = []  # where the last event sent the armies, while this season's Winds of War aren't out (data.json "sent")
+        for t, armies in sorted(((data.get("sent") or {}).get(str(i)) or {}).items(), key=lambda x: -len(x[1])):
+            sent.append(f"- {t}: {len(armies)} arm{'y' if len(armies) == 1 else 'ies'} (" + ", ".join(f"{x['a']}: {x['x']}" for x in armies) + ")")
         job = {"season": season, "i": i, "real": re_["n"] if re_ else "", "before": before, "at": at,
-               "changes": ch, "due": ""}
+               "changes": ch, "due": "", "sent": sent}
         if re_ and re_.get("d") and not at:  # the event is still to come
             a, z = (datetime.date.fromisoformat(x) for x in re_["d"])
             job["due"] = (f"{a.day}–{z.day} {z:%B %Y}" if a.month == z.month else f"{a.day} {a:%B} – {z.day} {z:%B %Y}")
-        job["key"] = hashlib.sha1(json.dumps([before, at, ch, PROMPT_VERSION] + ([job["due"]] if job["due"] else [])).encode()).hexdigest()[:16]
+        job["key"] = hashlib.sha1(json.dumps([before, at, ch, PROMPT_VERSION] + ([job["due"]] if job["due"] else []) + ([sent] if sent else [])).encode()).hexdigest()[:16]
         if before or at or ch:
             out.append(job)
     return out
@@ -92,7 +97,7 @@ def request(job: dict) -> dict:
            "Pre-Anvil as the season so far (more pages usually appear in the weeks before an event), say when the "
            "event is due, and return what_happened empty." if job["due"] else ""),
         part("before_the_event", job["before"]), part("changes_of_control", job["changes"]),
-        part("at_the_event", job["at"])])
+        part("at_the_event", job["at"])] + ([part("armies_sent", job["sent"])] if job.get("sent") else []))
     return {"model": MODEL, "max_tokens": 16000,
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": user}],
@@ -100,7 +105,7 @@ def request(job: dict) -> dict:
 
 
 def estimate(js: list[dict], batch: bool) -> float:
-    tin = sum(sum(len(x) for k in ("before", "at", "changes") for x in j[k]) / 3.6 + 800 for j in js)
+    tin = sum(sum(len(x) for k in ("before", "at", "changes", "sent") for x in j.get(k, [])) / 3.6 + 800 for j in js)
     think = {"low": 400, "medium": 1200, "high": 2500, "xhigh": 4000, "max": 6000}.get(EFFORT, 2500)
     tout = len(js) * (think + 350)
     return (tin * PRICE["in"] + tout * PRICE["out"]) / 1e6 * (BATCH_DISCOUNT if batch else 1)

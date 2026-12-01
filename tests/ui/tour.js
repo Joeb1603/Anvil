@@ -102,6 +102,16 @@ fs.mkdirSync(OUT, { recursive: true });
     await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
     // 1: a nation picked on the map, then links from card to card, Back, close
     if (phone) { await p.tap('#ph-opts'); await p.waitForTimeout(150); } await p.click('#lab-nations'); if (phone) await p.tap('#ph-opts'); await p.waitForTimeout(400);
+    // the season after an Anvil whose Winds of War aren't out shows where the armies were sent, with its key line
+    const lastWith = await p.evaluate(() => { const A = window.__ATLAS__; return Object.keys(A.sent || {}).length ? Math.max(...Object.keys(A.sent).map(Number)) : -1; });
+    if (lastWith >= 0) { const nx = p.locator('button[aria-label="Next season"]:visible').first(); if (await nx.isEnabled()) { await nx.click(); await p.waitForTimeout(700); }
+    const sent = await p.evaluate(() => [...document.querySelectorAll('.sent')].filter(e => e.style.display !== 'none').length);
+      if (phone) { await p.tap('#ph-key'); await p.waitForTimeout(300); }  // on a phone the key is folded behind its button
+      const key = await p.locator('.skey:visible').count();
+      if (phone) { await p.tap('#ph-key'); await p.waitForTimeout(300); }
+      if (!sent) errors.push(`${name}: the latest season has armies sent at the last Anvil but none show on the map`);
+      if (sent && !key) errors.push(`${name}: armies sent show on the map but the key doesn't explain them`);
+      if (await nx.isEnabled() === false) { await p.locator('button[aria-label="Previous season"]:visible').first().click(); await p.waitForTimeout(700); } }
     // a territory no nation holds (Tsirku) keeps its own name in nation view, or it's a blank block
     if (!(await p.evaluate(() => [...document.querySelectorAll('#map text')].some(t => /^tsirku$/i.test(t.textContent.trim()) && getComputedStyle(t).display !== 'none' && t.getBoundingClientRect().width > 0))))
       errors.push(`${name}: Tsirku, which no nation holds, has no name in nation view`);
