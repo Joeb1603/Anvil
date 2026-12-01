@@ -79,6 +79,7 @@ a { color: var(--accent); }
 #map[data-lines="none"] .outline:not(.sel) { stroke-opacity: 0; }
 .cell.dim, .pat.dim, .fight.dim, .sent.dim { opacity: .18; }
 .dimback { fill: #2c333c; pointer-events: none; }
+.dimworld { fill: #0e1217; opacity: .5; pointer-events: none; }
 .pat { pointer-events: none; }
 .wsea { fill: var(--sea); stroke: none; }
 .sea { fill: url(#waves); stroke: none; }
@@ -163,8 +164,8 @@ a { color: var(--accent); }
 .flegend .gold { border-color: var(--gold); }
 .flegend .barb { border-color: var(--barb); }
 .flegend .neu { border-color: var(--neu); }
-.flegend .sentkey { width: 18px; height: 11px; border: 2px dashed #fff; outline: 1px solid #000; background: #6f7680 radial-gradient(circle, #fff 1px, transparent 1.4px) 0 0 / 5px 5px; }
-.flegend .fightkey { width: 18px; height: 11px; border: 1px solid var(--line); background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 5px), repeating-linear-gradient(45deg, var(--ink) 0 1.5px, transparent 1.5px 5px); }
+.flegend .sentkey { width: 18px; height: 12px; border: 1px solid var(--line); background: radial-gradient(circle, #fff 1.6px, #000 1.7px, #000 2.4px, transparent 2.5px) 1px 1px / 7px 7px, #8a929c; }
+.flegend .fightkey { width: 18px; height: 12px; border: 1px solid var(--line); background-color: #b9c0c8; background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 5px), repeating-linear-gradient(45deg, var(--ink) 0 1.5px, transparent 1.5px 5px); }
 .back { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--sunk); border-radius: 6px; padding: 2px 9px; cursor: pointer; margin-bottom: 8px; }
 .row[aria-pressed="true"] { background: var(--sunk); outline: 2px solid var(--hl); outline-offset: -2px; }
 .natdetail { margin: 2px 0 10px 26px; padding-left: 10px; border-left: 2px solid var(--hl); }
@@ -232,6 +233,11 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
 .ev a.full { display: inline-block; margin-top: 3px; font-size: .85rem; color: var(--accent); }
 .alsom { margin: 12px 0 2px; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
 .ev p { margin: 2px 0 0; color: var(--ink); font-size: .92rem; }
+#pbody .ev { padding: 6px 0; }
+#pbody .ev .evt { font-size: .88rem; }
+#pbody .ev p { font-size: .82rem; line-height: 1.45; }
+#pbody .ev .meta { font-size: .72rem; }
+#pbody .ev details.more summary, #pbody .ev a.full { font-size: .78rem; }
 .tag { border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; font-size: .76rem; color: var(--ink); white-space: nowrap; }
 .chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .chips button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 2px 9px; cursor: pointer; font-size: .82rem; }
@@ -461,7 +467,7 @@ details.hist.part { margin-top: 10px; }
         <button id="zout" aria-label="Zoom out">−</button>
         <button id="zreset" aria-label="Reset view">⌂</button>
       </div>
-      <div class="note">Territory outlines are from the wiki's own map. Region borders are approximate: each region is placed by its label on the wiki's picture maps. Event text © Profound Decisions, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, from the <a href="https://www.profounddecisions.co.uk/empire-wiki/Main_Page" target="_blank" rel="noopener">Empire wiki</a>. <span class="keyhint">Keys: arrows pan (click the map first), + − zoom, 0 resets, [ ] change season, / searches.</span></div>
+      <div class="note">Territory outlines are from the wiki's own map. Region borders are approximate: each region is placed by its label on the wiki's picture maps. Event text © Profound Decisions, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, from the <a href="https://www.profounddecisions.co.uk/empire-wiki/Main_Page" target="_blank" rel="noopener">Empire wiki</a>. <span class="keyhint">Keys: ← → or [ ] change season, arrows pan once you've clicked the map, + − zoom, 0 resets, / searches.</span></div>
       <div class="tip" id="tip" hidden></div>
       <aside class="peek" id="peek" hidden role="dialog" aria-labelledby="peek-h"></aside>
       <div class="sr" id="announce" aria-live="polite"></div>
@@ -580,7 +586,7 @@ function init(D) {
   { const p = el("pattern", { id: "fightpat", width: 8, height: 8, patternUnits: "userSpaceOnUse" }, defs);
     p.innerHTML = '<path d="M0 0L8 8M8 0L0 8" style="stroke:var(--ink);stroke-width:1.3;opacity:.75"/>'; }
   { const p = el("pattern", { id: "sentpat", width: 9, height: 9, patternUnits: "userSpaceOnUse", patternTransform: "rotate(135)" }, defs);
-    p.innerHTML = '<circle cx="2" cy="2" r="1.6" style="fill:#000"/><circle cx="2" cy="2" r="1" style="fill:#fff"/>'; }
+    p.innerHTML = '<circle cx="2.5" cy="2.5" r="2.3" style="fill:#000"/><circle cx="2.5" cy="2.5" r="1.5" style="fill:#fff"/>'; }
   mkPat("dots", '<circle cx="3.5" cy="3.5" r="1.5" style="fill:var(--surface);opacity:.8"/>');
   // colour-blind mode: a texture of its own for each Imperial nation, so no two can be confused whatever colours
   // the eye sees (barbarians keep their diagonal stripes, so stripes still mean "outside the Empire"). Each mark is
@@ -641,6 +647,7 @@ function init(D) {
   const gLand = el("g", {}, vp), gOut = el("g", {}, vp), natLine = el("path", { class: "natline" }, vp), gFront = el("g", {}, vp), gFight = el("g", {}, vp), gFeat = el("g", {}, vp), gSel = el("g", {}, vp), gLab = el("g", {}, vp), gNat = el("g", {}, vp), gMark = el("g", {}, vp);
   const fEdge = el("path", { class: "fedge" }, gFight);
   // a dark layer under the land: faded places show it through, so they go darker in light mode as well as dark
+  const dimWorld = el("rect", { class: "dimworld", x: -5000, y: -5000, width: 12000, height: 12000, style: "display:none" }); gLand.before(dimWorld);
   const dimBack = el("path", { class: "dimback", d: T.map(t => pathOf(t.polys)).join(""), style: "display:none" }); gLand.prepend(dimBack);  // the dashed border round each season's hatched area
   const cells = [];
   for (const t of T) {
@@ -726,7 +733,7 @@ function init(D) {
     if (!st.front || !D.frontiers) return;
     // armies-sent outlines: thin at the home view, like a border line, heavier as you zoom in
     { const sw = Math.min(2.4, 1.1 + 0.3 * (st.k - 1)); svg.style.setProperty("--sentw", sw + "px");
-      svg.style.setProperty("--sentdash", `${(sw * 3.2).toFixed(1)} ${(sw * 2).toFixed(1)}`); svg.style.setProperty("--sentdot", Math.min(1, 0.55 + 0.12 * (st.k - 1)).toFixed(2)); }
+      svg.style.setProperty("--sentdash", `${(sw * 3.2).toFixed(1)} ${(sw * 2).toFixed(1)}`); svg.style.setProperty("--sentdot", Math.min(1, 0.85 + 0.05 * (st.k - 1)).toFixed(2)); }
     const w = 2 * Math.min(2.2, 1.3 + 0.08 * (st.k - 1));  // visible width 1.3-2.2px
     for (const x of frPool) x.line.style.strokeWidth = w + "px";
     const k = D.frontiers.season[st.s]; if (k === frShown) return; frShown = k;
@@ -972,7 +979,7 @@ function init(D) {
         c.sentEl.style.display = st.fight && rs && rs.has(c.r) ? "" : "none"; }
     }
     fEdge.setAttribute("d", st.fight ? pathOf((D.fightEdge || {})[st.s] || []) : "");
-    dimBack.style.display = cells.some(c => c.base.classList.contains("dim")) ? "" : "none";
+    { const dim = cells.some(c => c.base.classList.contains("dim")); dimBack.style.display = dimWorld.style.display = dim ? "" : "none"; }
     // the dashes (armies sent, the fighting's border) stay at full strength when a place is selected: they're the
     // season's military picture, not part of the selection
     for (const t of T) {
@@ -1739,6 +1746,8 @@ function init(D) {
     if (typing) return;
     const pan = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
     if (pan && tg === svg) { e.preventDefault(); st.x += pan[0] * vw / 5; st.y += pan[1] * vh / 5; clamp(); apply(); return; }
+    if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !(tg && tg.closest && tg.closest("input, select, textarea, [role=tablist], #season"))) {
+      e.preventDefault(); setSeason(st.s + (e.key === "ArrowRight" ? 1 : -1)); return; }
     if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomAt(vx + vw / 2, vy + vh / 2, 1.25); }
     else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomAt(vx + vw / 2, vy + vh / 2, 1 / 1.25); }
     else if (e.key === "0") { e.preventDefault(); st.k = 1; st.x = 0; st.y = 0; apply(); }
