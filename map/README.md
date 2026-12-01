@@ -105,7 +105,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   traced from a community-made map, used with its maker's permission (only the coastlines; the map itself is
   not stored or shown): `python3 -m mapbuilder.coast IMAGE` separates its cyan sea from its white land, lines it
   up with our outlines by where it writes 34 territory names (`map/coast_labels.json`; median error about 12
-  miles), and writes `map/world.json`, clipped to the community map's square. Names of outer lands are upright, each placed on its own land or sea and never on ours (one with no room, like the Eastern Sea, is left out). Where its coasts run further out than our Tactical outlines, the strip in between is just our own land drawn in more detail, so it becomes sea: the sea meets our borders, and only real landmasses are drawn as lands beyond. Where it joins an outer land to ours across a narrow gap (Fjorknae to the land north of it), the join is kept. Coasts are simplified to straight runs of a few miles, like the Tactical outlines, and inside the square anything that isn't land is drawn as sea. The Sea of Snow is reshaped from this map too (`seaterr` in `map/world.json`, read by the build): its sea within reach of the wiki's wedge, so land closes it on the north and west and it opens to the south. Before that, `python3 -m mapbuilder.world` traces the wiki's Tactical
+  miles), and writes `map/world.json`, clipped to the community map's square. Names of outer lands are upright, each placed on its own land or sea and never on ours (one with no room, like the Eastern Sea, is left out). Where its coasts run further out than our Tactical outlines, the strip in between is just our own land drawn in more detail, so it becomes sea: the sea meets our borders, and only real landmasses are drawn as lands beyond. Where it joins an outer land to ours across a narrow gap (Fjorknae to the land north of it), the join is kept. Coasts are simplified to straight runs of a few miles, like the Tactical outlines, and inside the square anything that isn't land is drawn as sea. Seas carry a scatter of small ~ waves (an SVG pattern, `#waves`), drawn only on the seas themselves so they never show through faded land. The Sea of Snow is reshaped from this map too (`seaterr` in `map/world.json`, read by the build): its sea within reach of the wiki's wedge, so land closes it on the north and west and it opens to the south. Before that, `python3 -m mapbuilder.world` traces the wiki's Tactical
   Master Map seas, which stay in `world.json` as a fallback. Lands beyond are near-white in light mode and a
   dark slate in dark mode; anything not charted is the plain background. Uncontrolled places on our map, like
   Tsirku, keep their ordinary colour. The key lists Sea, Lands beyond the Empire and Beyond the map, and
@@ -119,7 +119,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   are in an "Events (N)" box like the season overview's, with its own "Show event types" filter. Earlier
   history holds two folds, "Changes of control" and "Events", the second with a filter of its own. A nation's
   "In <season>" comes before its "Lands in <season>". Filters and folds belong to their page: a page reached anew
-  starts with every type shown and its folds closed, and Back returns to a page as you left it. The map's event
+  starts with every type shown and its folds closed, and Back returns to a page as you left it, scrolled to where
+  you were. The season's changes of control are a fold too ("Gains and losses" on a nation's page). The map's event
   counts follow the season overview's filter; cards show every type. While a card shows another place, the
   selected place's outline and heavy border are dropped, so only the card's place is lit. A place reached from another place or
   nation (on the map, in the panel or from the Nations tab) gets a Back button that retraces the way. The Nations tab lists every
@@ -163,7 +164,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   outcome, or "Not taken" if the generals chose another; for a skirmish, its result. Each links to its Wind on
   the wiki, and places in it link to their cards. Before 384YE the wiki describes battles only in prose, and
   the newest season shows "Result not reported yet" until the next Winds of Fortune.
-- **Towns and places:** each region has a folded "Towns and places" list (tap to open) of its named cities,
+- **Towns and places:** each region has a folded "Towns and places" box (tap to open) of its named cities,
   towns, villages and landmarks, in the region panel and card; a territory's regions list shows each region's
   towns. They were read from the territory pages by Claude (`mapbuilder/extract_places.py`, `map/places.json`:
   640 places, about $1.10) and the monthly check re-reads any territory page that changed.
@@ -193,7 +194,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   it, any fighting and that season's events there; the map moves to it, outlines it with a dashed
   line and fades everything else. The panel is untouched. Close the card (×, Esc or empty map) and the view goes back to where
   it was; "Open in Info" selects it instead. Following a place name inside the card opens that place in the card,
-  with "← Back to …" at the top to step back through the places you opened. The map moves each place into the
+  with "← Back to …" at the top to step back through the places you opened, each scrolled to where you left it
+  with its folds as you left them. A nation's card has its latest gains and losses in a fold, like its events. The map moves each place into the
   middle of the part you can see beside the card (or below it on phones), sliding past its edges if needed. The card always describes the season on the timeline:
   step or play the timeline and it updates in place.
 - **Nations:** picking a nation in the Nations tab or the key moves the map to show all its land as

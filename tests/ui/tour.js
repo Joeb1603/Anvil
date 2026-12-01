@@ -64,12 +64,16 @@ fs.mkdirSync(OUT, { recursive: true });
     }
     // a town picked from the region's list opens as a page in the panel (a card is only for names in running text)
     const tb = p.locator('#pbody details.towns button.town').first(); const tn = (await tb.textContent()).trim();
+    await tb.scrollIntoViewIfNeeded(); const s0 = await p.locator('#pbody').evaluate(e => e.scrollTop);
     phone ? await tb.tap() : await tb.click(); await p.waitForTimeout(1000); await sheet();
     if (await p.locator('#peek:not([hidden])').count()) errors.push(`${name}: "${tn}" from Towns and places opened a card instead of its page`);
     if ((await p.locator('#pbody h2').first().textContent()) !== tn) errors.push(`${name}: "${tn}" from Towns and places didn't open its page in the panel`);
     await shot('town_page'); await openEvents(); await shot('town_events', '#pbody .evtypes');
     await p.locator('#pbody').evaluate(e => e.scrollTop = 0); await p.locator('#pbody button.back').click(); await p.waitForTimeout(800); await sheet();
     if ((await p.locator('#pbody h2').first().textContent()) !== 'Gravenmarch') errors.push(`${name}: Back from ${tn} didn't return to Gravenmarch`);
+    { const s1 = await p.locator('#pbody').evaluate(e => e.scrollTop);  // Back puts the reader where they were
+      if (Math.abs(s1 - s0) > 40) errors.push(`${name}: Back from ${tn} went to scroll ${Math.round(s1)}, not back to where the reader was (${Math.round(s0)})`); }
+    await shot('town_back');
     // a town's card, from its name in running text, then an event from it
     const tl = p.locator(`#pbody .psum button.plink:text-is("${tn}")`).first();
     if (await tl.count()) { await tl.click(); await p.waitForTimeout(1200); await shot('town_card', null, '#peek');
@@ -92,7 +96,9 @@ fs.mkdirSync(OUT, { recursive: true });
       if (r) errors.push(`${name}: ${where}: the card shows ${r} but another place is still outlined`); };
     const hop = async (what) => { await p.waitForTimeout(700); await lit(what); const file = `${OUT}/${name}_${String(++n).padStart(2, '0')}_journey_${what}.png`; await p.screenshot({ path: file }); shots.push(file); };
     const tapLink = async (scope) => { const l = p.locator(`${scope} button.plink:visible`); const k = await l.count(); if (!k) return null;
-      const b = l.nth(Math.min(k - 1, 2)); const t = (await b.textContent()).trim(); await b.scrollIntoViewIfNeeded(); phone ? await b.tap() : await b.click(); return t; };
+      const b = l.nth(Math.min(k - 1, 2)); const t = (await b.textContent()).trim(); await b.scrollIntoViewIfNeeded();
+      lastTop = await p.locator(scope.split(' ')[0]).evaluate(e => e.scrollTop); phone ? await b.tap() : await b.click(); return t; };
+    let lastTop = 0;
     await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
     // 1: a nation picked on the map, then links from card to card, Back, close
     if (phone) { await p.tap('#ph-opts'); await p.waitForTimeout(150); } await p.click('#lab-nations'); if (phone) await p.tap('#ph-opts'); await p.waitForTimeout(400);
@@ -102,7 +108,9 @@ fs.mkdirSync(OUT, { recursive: true });
     const a1 = await tapLink('#pbody details.khist'); await hop('2_card_' + a1);
     const a2 = await tapLink('#peek'); await hop('3_card_' + a2);
     const a3 = await tapLink('#peek'); await hop('4_card_' + a3);
-    if (await p.locator('#peek .pback').count()) { await p.locator('#peek .pback').click(); await hop('5_card_back'); }
+    if (await p.locator('#peek .pback').count()) { const want = lastTop; await p.locator('#peek .pback').click(); await hop('5_card_back');
+      const got = await p.locator('#peek').evaluate(e => e.scrollTop);
+      if (Math.abs(got - want) > 40) errors.push(`${name}: the card's Back went to scroll ${Math.round(got)}, not back to where the reader was (${Math.round(want)})`); }
     if (await p.locator('#peek .x').count()) { await p.locator('#peek .x').click(); await hop('6_card_closed'); }
     // 2: an event, a place in it, its card, then Open in Info
     await search('Only forward'); await hop('7_event');
