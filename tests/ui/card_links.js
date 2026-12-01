@@ -45,6 +45,7 @@ function check(expect) {  // runs in the page: where the outlined target sits re
       await p.evaluate(t => { window.__atlas.closePeek(); window.__atlas.view(1, 0, 0); window.__atlas.peek(t); }, start); await p.waitForTimeout(80);
       const label = start.name;
       let pr = await p.evaluate(check, label); checks++;
+      if (pr.length) { await p.waitForTimeout(700); pr = await p.evaluate(check, label); }
       if (pr.length) bad.push(`${label} (opened directly): ${pr.join('; ')}`);
       const links = await p.evaluate(() => [...new Set([...document.querySelectorAll('#peek .plink')].filter(x => x.offsetParent).map(x => x.textContent))]);
       for (const text of links.filter(t => t !== label)) {
@@ -53,6 +54,7 @@ function check(expect) {  // runs in the page: where the outlined target sits re
           const m = /^.+, in (.+)$/.exec(x.title || ''); x.click(); return m ? m[1] : ''; }, text);
         if (town === null) continue; await p.waitForTimeout(80);
         pr = await p.evaluate(check, text); checks++;
+        if (pr.length) { await p.waitForTimeout(700); pr = await p.evaluate(check, text); }  // the map may still be moving: a real problem stays
         if (town) { checks++; const sub = await p.evaluate(() => (document.querySelector('#peek .sub') || {}).textContent || '');
           if (!sub.includes(' in ' + town)) pr.push(`town card doesn't say it's in ${town} ("${sub}")`); }
         if (pr.length) bad.push(`${label} → ${text}: ${pr.join('; ')}`);

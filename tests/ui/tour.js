@@ -39,7 +39,12 @@ fs.mkdirSync(OUT, { recursive: true });
     await p.locator('button[aria-label="Previous season"]:visible').first().click(); await p.waitForTimeout(600); await sheet();
     await shot('season_top', '#pbody h2');
     // Pre-Anvil, its Military action list and At Anvil are folds: open each as a person would
-    for (const f of ['Pre-Anvil', 'Military action', 'At Anvil']) if (await fold(f)) await shot('season_' + f.toLowerCase().replace(/[ -]/g, '_'), `#pbody details[open] > summary:has-text("${f}")`);
+    const openFold = async (title) => { const x = p.locator(`#pbody details > summary:has-text("${title}")`).first(); if (!(await x.count())) return false;
+      if (!(await x.evaluate(e => e.parentElement.open))) { await x.scrollIntoViewIfNeeded(); phone ? await x.tap() : await x.click(); await p.waitForTimeout(300); } return true; };
+    // on a big screen Pre-Anvil and At Anvil start open, on a phone closed
+    { const pre = p.locator('#pbody details.part').first(); if (await pre.count()) { const open = await pre.evaluate(e => e.open);
+        if (open === phone) errors.push(`${name}: Pre-Anvil starts ${open ? 'open' : 'closed'}; it should be ${phone ? 'closed on a phone' : 'open on a big screen'}`); } }
+    for (const f of ['Pre-Anvil', 'Military action', 'At Anvil']) if (await openFold(f)) await shot('season_' + f.toLowerCase().replace(/[ -]/g, '_'), `#pbody details[open] > summary:has-text("${f}")`);
     { const mil = p.locator('#pbody .mil .plink').first();  // a place in the military list opens its card
       if (await mil.count()) { const n = (await mil.textContent()).trim(); await mil.scrollIntoViewIfNeeded(); phone ? await mil.tap() : await mil.click(); await p.waitForTimeout(900);
         if ((await p.locator('#peek-h').textContent().catch(() => '')).trim() !== n) errors.push(`${name}: ${n} in Military action didn't open its card`);

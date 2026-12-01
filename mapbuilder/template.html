@@ -1831,7 +1831,7 @@ function init(D) {
         if (ssum.h) d.append(h("div", { className: "ssh", textContent: ssum.h }));
         if (ssum.g || ssum.w) {
           // each part folded, so the overview stays short (on a phone above all); the headline says what it's about
-          const part = (key, title) => { const f = h("details", { className: "hist part" }), o = ps().open; f.open = !!o[key];
+          const part = (key, title) => { const f = h("details", { className: "hist part" }), o = ps().open; f.open = key in o ? !!o[key] : !phone();  // open on a big screen
             f.addEventListener("toggle", () => { o[key] = f.open; }); f.append(h("summary", { textContent: title })); d.append(f); return f; };
           const pre = part("ovPre", "Pre-Anvil");
           if (ssum.g) pre.append(para("", ssum.g, { pl: {} }));
@@ -1885,37 +1885,44 @@ function init(D) {
     const hid = r ? holderAt(t.name, r, st.s) : majority(t.name, st.s);
     b.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r ? heldBy(hid) : territoryHolder(t)} in ${S[st.s]}` })));
     if (t.nation) b.append(h("div", { className: "crumb", textContent: (t.imperial ? "Imperial territory, " : "Outside the Empire, ") + t.nation }));
-    b.append(placeSummary(r ? `r:${t.name}/${r}` : "t:" + t.name, null));  // the panel has its own wiki link below
-    if (r) b.append(townsOf(t, r));
-    const fr = r ? [[r, fightAt(t.name, r, st.s)]] : t.regions.map(x => [x.name, fightAt(t.name, x.name, st.s)]);
-    const fl = fr.filter(x => x[1]);
-    if (fl.length) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Fighting reported in " + S[st.s] }),
-      (r ? "" : fl.map(x => x[0]).join(", ") + ". ") + "From " + [...new Set(fl.flatMap(x => x[1]))].join(", ") + ". (It changed hands through fighting this season, or a Wind of War covers it and armies were sent here at the last Anvil.)"));
-    if (sentAt(t.name, st.s)) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Armies sent, not yet reported" }), sentText(t.name, st.s)));
     if (t.approx) b.append(h("div", { className: "callout" }, h("b", { textContent: "Approximate outline" }), t.note || ""));
     if (r && !t.approx) { const rr = t.regions.find(x => x.name === r); if (rr && rr.placed !== "label") b.append(h("div", { className: "unsure", textContent: "Position on the map is a rough guess: no label was found for this region on the wiki's map." })); }
-    if (t.u) b.append(h("div", {}, h("a", { href: t.u + (r ? "#" + encodeURIComponent(r.replace(/ /g, "_")) : ""), target: "_blank", rel: "noopener", textContent: "Read about it on the wiki" })));
-    if (!r && t.regions.length) { const ul = phoneFold(b, "regs", `Regions (${t.regions.length})`);
-      for (const x of t.regions) { const tn = (x.towns || []).filter(y => y.k !== "landmark").map(y => y.n);
-        const row = h("button", { className: "row", onclick: () => select(t.name, x.name) }, swatch(holderAt(t.name, x.name, st.s)),
-          h("span", { className: "grow" }, x.name, tn.length ? h("small", { className: "rtowns", textContent: tn.join(", ") }) : ""), h("span", { className: "num", textContent: hname(holderAt(t.name, x.name, st.s)) })); ul.append(row); } }
-    const log = (t.log || []).filter(x => !r || !x.r || x.r === r);
-    if (log.length) {
-      const seen = log.filter(x => x.s <= st.s), later = log.length - seen.length;
-      b.append(h("h3", { textContent: "Exploration" }));
-      if (!seen.length) b.append(h("div", { className: "empty", textContent: "Not yet explored by " + S[st.s] + "." }));
-      for (const x of seen) { const d = h("div", { className: "chg" });
-        d.append(h("div", {}, h("button", { className: "linkish", textContent: S[x.s], onclick: () => setSeason(x.s) }), x.r ? ` · ${x.r}` : ""), h("div", { textContent: x.tx }));
-        if (x.u) d.append(h("a", { href: x.u, target: "_blank", rel: "noopener", textContent: x.src, style: "font-size:.85rem" }));
-        b.append(d); }
-      if (later) b.append(h("div", { className: "empty", textContent: `${later} later entr${later === 1 ? "y" : "ies"}; move the timeline forward to see ${later === 1 ? "it" : "them"}.` }));
-    }
+    // laid out like a nation's page: summary (with its wiki link), In <season>, then its lands (regions, towns,
+    // exploration), then Earlier history
+    const wiki = t.u ? t.u + (r ? "#" + encodeURIComponent(r.replace(/ /g, "_")) : "") : null;
+    const pkey = r ? `r:${t.name}/${r}` : "t:" + t.name; b.append(placeSummary(pkey, wiki));
+    if (wiki && !(PLACE[pkey] && (PLACE[pkey].o || PLACE[pkey].s))) b.append(h("div", {}, h("a", { href: wiki, target: "_blank", rel: "noopener", textContent: "Read about it on the wiki" })));
+    const lead = () => {  // this season's fighting and armies, at the top of In <season>
+      const fr = r ? [[r, fightAt(t.name, r, st.s)]] : t.regions.map(x => [x.name, fightAt(t.name, x.name, st.s)]);
+      const fl = fr.filter(x => x[1]);
+      if (fl.length) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Fighting reported in " + S[st.s] }),
+        (r ? "" : fl.map(x => x[0]).join(", ") + ". ") + "From " + [...new Set(fl.flatMap(x => x[1]))].join(", ") + ". (It changed hands through fighting this season, or a Wind of War covers it and armies were sent here at the last Anvil.)"));
+      if (sentAt(t.name, st.s)) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Armies sent, not yet reported" }), sentText(t.name, st.s)));
+    };
+    const lands = () => {
+      if (r) b.append(townsOf(t, r));
+      if (!r && t.regions.length) { const ul = phoneFold(b, "regs", `Regions (${t.regions.length})`);
+        for (const x of t.regions) { const tn = (x.towns || []).filter(y => y.k !== "landmark").map(y => y.n);
+          const row = h("button", { className: "row", onclick: () => select(t.name, x.name) }, swatch(holderAt(t.name, x.name, st.s)),
+            h("span", { className: "grow" }, x.name, tn.length ? h("small", { className: "rtowns", textContent: tn.join(", ") }) : ""), h("span", { className: "num", textContent: hname(holderAt(t.name, x.name, st.s)) })); ul.append(row); } }
+      const log = (t.log || []).filter(x => !r || !x.r || x.r === r);
+      if (log.length) {
+        const seen = log.filter(x => x.s <= st.s), later = log.length - seen.length;
+        b.append(h("h3", { textContent: "Exploration" }));
+        if (!seen.length) b.append(h("div", { className: "empty", textContent: "Not yet explored by " + S[st.s] + "." }));
+        for (const x of seen) { const d = h("div", { className: "chg" });
+          d.append(h("div", {}, h("button", { className: "linkish", textContent: S[x.s], onclick: () => setSeason(x.s) }), x.r ? ` · ${x.r}` : ""), h("div", { textContent: x.tx }));
+          if (x.u) d.append(h("a", { href: x.u, target: "_blank", rel: "noopener", textContent: x.src, style: "font-size:.85rem" }));
+          b.append(d); }
+        if (later) b.append(h("div", { className: "empty", textContent: `${later} later entr${later === 1 ? "y" : "ies"}; move the timeline forward to see ${later === 1 ? "it" : "them"}.` }));
+      }
+    };
     const ch = D.control.changes.filter(c => c.t === t.name && (!r || !c.r || c.r === r) && c.kind !== "status");
     const all = (evByTerr[t.name] || []).filter(e => !r || e.pl[t.name].includes(r));
     seasonAndHistory(b, ch.filter(c => c.s === st.s), all.filter(e => e.s === st.s),
       ch.filter(c => c.s < st.s).sort((a, c) => c.s - a.s), all.filter(e => e.s < st.s).sort((a, c) => c.s - a.s),
       ch.filter(c => c.s > st.s).length + all.filter(e => e.s > st.s).length, false,
-      () => r ? { k: "r", id: t.name + "/" + r } : { k: "t", id: t.name });
+      () => r ? { k: "r", id: t.name + "/" + r } : { k: "t", id: t.name }, lands, false, lead);
   }
   // a town or landmark as a page of its own: picked from a region's "Towns and places" (a card is for names in text)
   function panelTown(b, t, r, n) {
@@ -1935,12 +1942,12 @@ function init(D) {
   // what happened in the chosen season, then everything before it in a fold-out box
   // what happened in the chosen season (its own filter), then everything before it (another filter) in a fold
   // between: what goes after the season's part (a nation's lands)
-  function seasonAndHistory(b, chNow, evNowAll, chBefore, evBeforeAll, later, withPlace, ctxOf = () => null, between = null, gains = false) {
+  function seasonAndHistory(b, chNow, evNowAll, chBefore, evBeforeAll, later, withPlace, ctxOf = () => null, between = null, gains = false, lead = null) {
     const P = ps(), evNow = evNowAll.filter(e => P.types.has(e.ty)), evBefore = evBeforeAll.filter(e => P.htypes.has(e.ty));
     const chips = (set, tag, label) => h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: label }), typeChips(set, tag));
-    const fold = (box, key, title, cls = "hist") => { const d = h("details", { className: cls }); d.open = !!P.open[key];
+    const fold = (box, key, title, cls = "hist") => { const d = h("details", { className: cls }); d.open = key in P.open ? !!P.open[key] : key === "ev" && !phone();  // a page's Events open on a big screen
       d.addEventListener("toggle", () => { P.open[key] = d.open; }); d.append(h("summary", { textContent: title })); box.append(d); return d; };
-    b.append(h("h3", { textContent: `In ${S[st.s]}` }));
+    b.append(h("h3", { textContent: `In ${S[st.s]}` })); if (lead) lead();
     if (!chNow.length && !evNowAll.length) b.append(h("div", { className: "empty", textContent: "Nothing recorded this season." }));
     if (chNow.length) { const dn = fold(b, "ch", `${gains ? "Gains and losses" : "Changes of control"} (${chNow.length})`); chNow.forEach(c => dn.append(changeItem(c, withPlace))); }
     const ef = fold(b, "ev", `Events (${evNow.length})`);
