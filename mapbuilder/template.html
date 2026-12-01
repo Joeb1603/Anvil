@@ -170,6 +170,7 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
 .evplace p { margin: 4px 0 0; }
 .plink:hover { color: var(--accent); text-decoration-style: solid; }
 .mapwrap.peek-other .selline, .mapwrap.peek-other .selhalo { display: none; }  /* a card on another place: only it is outlined */
+.mapwrap.peek-other .outline.sel { stroke: var(--bline); stroke-width: 1.3; }  /* nor the selected territory's heavy border */
 .peekline { fill: none; stroke: var(--hl); stroke-width: 3px; stroke-dasharray: 7 4; vector-effect: non-scaling-stroke; pointer-events: none; }
 .zoom button { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; font-size: 1.1rem; line-height: 1; }
 .note { padding: 4px 10px; font-size: .8rem; color: var(--muted); background: var(--surface); border-top: 1px solid var(--line); }
@@ -232,6 +233,8 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   padding: 0 4px; border-radius: 3px; white-space: nowrap; }
 details.hist { margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; background: var(--sunk); }
 details.hist summary { cursor: pointer; font-weight: 700; }
+details.hist.sub { margin-top: 8px; background: var(--surface); padding: 4px 8px; }
+details.hist.sub > summary { font-weight: 600; font-size: .92rem; }
 .psum { margin: 8px 0 2px; }
 .evtypes { margin: 2px 0 8px; }
 .evtypes .psh { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
@@ -501,8 +504,15 @@ function init(D) {
   const evBySeason = S.map(() => []);
   D.events.forEach(e => evBySeason[e.s].push(e));
   const evByTerr = {}; D.events.forEach(e => { for (const t in e.pl) (evByTerr[t] = evByTerr[t] || []).push(e); });
-  const countAt = (t, s) => evBySeason[s].reduce((n, e) => n + (e.pl[t] && st.types.has(e.ty) ? 1 : 0), 0);
-  const regionCount = (t, r, s) => evBySeason[s].reduce((n, e) => n + (e.pl[t] && e.pl[t].includes(r) && st.types.has(e.ty) ? 1 : 0), 0);
+  // each page of the panel keeps its own filters and folds; a page reached anew starts fresh, Back finds it as left
+  const PS = {};
+  const pageKey = () => st.tab !== "place" ? "tab:" + st.tab : st.ev && !st.sel && !st.iso ? "e:" + st.ev.ti : st.feat && !st.sel && !st.iso ? "f:" + st.feat.name
+    : st.iso ? "n:" + st.iso : st.sel ? (st.sel.town ? `p:${st.sel.t}/${st.sel.r}/${st.sel.town}` : st.sel.r ? `r:${st.sel.t}/${st.sel.r}` : "t:" + st.sel.t) : "season";
+  const ps = (k = pageKey()) => PS[k] || (PS[k] = { types: new Set(types), htypes: new Set(types), open: {} });
+  const fresh = k => { delete PS[k]; };
+  const mapTypes = () => ps("season").types;  // the map's event counts follow the season overview's filter
+  const countAt = (t, s) => evBySeason[s].reduce((n, e) => n + (e.pl[t] && mapTypes().has(e.ty) ? 1 : 0), 0);
+  const regionCount = (t, r, s) => evBySeason[s].reduce((n, e) => n + (e.pl[t] && e.pl[t].includes(r) && mapTypes().has(e.ty) ? 1 : 0), 0);
   // which territories show an event count: all, or only what is selected (a nation's lands, one territory)
   // event counts show everywhere, whatever is selected; only while a Nations-tab journey fades the rest of the
   // map do they follow the fading
@@ -515,7 +525,7 @@ function init(D) {
   const act = () => lab() === "none" ? autoLab() : lab();
   const lab = () => st.lab === "auto" ? st.labOverride || autoLab() : st.lab;  // a Nations-tab journey only steers Auto
   // events this season in a nation's lands: places it holds (a whole-territory mention counts for the territory's main holder)
-  const natCount = (id, s) => evBySeason[s].reduce((n, e) => n + (st.types.has(e.ty) && Object.entries(e.pl).some(([t, rs]) => byName[t] &&
+  const natCount = (id, s) => evBySeason[s].reduce((n, e) => n + (mapTypes().has(e.ty) && Object.entries(e.pl).some(([t, rs]) => byName[t] &&
     (rs.length ? rs.some(r => holderAt(t, r, s) === id) : majority(t, s) === id)) ? 1 : 0), 0);
   const fightAt = (t, r, s) => { const x = ((D.contested || {})[t] || {})[r]; return x && x[s]; };
 
@@ -1285,6 +1295,7 @@ function init(D) {
   // fromMap: picked by tapping the map, which on phones leaves the info sheet as it is (its title names the pick)
   function select(t, r, fromBack, fromMap, town) {
     const next = t ? { t, r: r || "", town: town || "" } : null;
+    if (!fromBack) fresh(!next ? "season" : next.town ? `p:${next.t}/${next.r}/${next.town}` : next.r ? `r:${next.t}/${next.r}` : "t:" + next.t);  // reached anew: starts fresh
     if (!fromBack) {
       if (next && st.iso) st.back.push({ iso: st.iso, from: st.isoFrom });  // came from a nation: Back returns to it
       else if (next && st.sel && (st.sel.t !== next.t || st.sel.r !== next.r || (st.sel.town || "") !== next.town)) st.back.push(st.sel);
@@ -1351,8 +1362,8 @@ function init(D) {
   let BATTLES = {};
   if (canFetch) fetch("battles.json").then(r => r.ok ? r.json() : {}).then(x => { BATTLES = x || {}; if (!st.sel && !st.iso && !st.ev && !st.feat) { st.keep = true; render(); st.keep = false; } }).catch(() => {});
   function battleFolds(b) {
-    const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }); d.open = !!st[key];
-      d.addEventListener("toggle", () => { st[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fill(d); b.append(d); };
+    const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }), o = ps().open; d.open = !!o[key];
+      d.addEventListener("toggle", () => { o[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fill(d); b.append(d); };
     const x = BATTLES[S[st.s]];
     if (!x) { if (Object.keys(BATTLES).length && st.s < S.indexOf(Object.keys(BATTLES)[0])) b.append(h("div", { className: "crumb", textContent: "Battle and skirmish lists start in 384YE; before then the wiki describes its battles in prose." })); return; }
     const src = d => { const s = h("div", { className: "src" }, "From the ", h("a", { href: x.before, target: "_blank", rel: "noopener", textContent: "Winds of War" }));
@@ -1390,8 +1401,8 @@ function init(D) {
     const d = h("div", { className: "psum" });
     if (x.o) {
       d.append(h("div", { className: "psh", textContent: "Overview" }), para("", x.o, { pl: {} }));
-      if (x.h) { const k = h("details", { className: "more khist" }); k.open = !!st.khOpen && !compact;  // folded; in the panel it stays as you left it
-        k.addEventListener("toggle", () => { if (!compact) st.khOpen = k.open; });
+      if (x.h) { const k = h("details", { className: "more khist" }); k.open = !compact && !!ps().open.kh;  // folded; in the panel it stays as you left it
+        k.addEventListener("toggle", () => { if (!compact) ps().open.kh = k.open; });
         k.append(h("summary", { textContent: "Key history" }), para("", x.h, { pl: {} })); d.append(k); }
     } else d.append(para("", x.s, { pl: {} }));  // a pilot entry, written as one paragraph
     const src = h("div", { className: "src" }, "Summary written by AI from the wiki. ");
@@ -1498,7 +1509,7 @@ function init(D) {
       if (backBtn) pk.append(backBtn);
       pk.append(h("div", { className: "ph" }, ph, x));
     }
-    const evs = evBySeason[st.s].filter(e => st.types.has(e.ty));
+    const evs = evBySeason[st.s];  // a card shows every type (filters belong to the panel's pages)
     if (target.kind === "n") {
       const id = target.name, hold = nationHoldings(id);
       pk.append(h("div", { className: "holder" }, swatch(id), h("span", { textContent: `${(H[id] || {}).group || ""} · ${hold.regions} region${hold.regions === 1 ? "" : "s"} in ${hold.territories} territor${hold.territories === 1 ? "y" : "ies"} in ${S[st.s]}` })));
@@ -1596,9 +1607,9 @@ function init(D) {
     if (minor.length) { box.append(h("div", { className: "alsom", textContent: `Also mentioned (${minor.length})` }));
       minor.forEach(e => box.append(evItem(e, showSeason, ctxOf(e)))); }
   }
-  function typeChips() { const c = h("div", { className: "chips" });
-    for (const ty of types) { const b = h("button", { textContent: ty }); b.setAttribute("aria-pressed", st.types.has(ty));
-      b.onclick = () => { st.types.has(ty) ? st.types.delete(ty) : st.types.add(ty); renderKeeping(b, ".chips button"); }; c.append(b); } return c; }
+  function typeChips(set, tag = "now") { const c = h("div", { className: "chips" }); c.dataset.set = tag;
+    for (const ty of types) { const b = h("button", { textContent: ty }); b.setAttribute("aria-pressed", set.has(ty));
+      b.onclick = () => { set.has(ty) ? set.delete(ty) : set.add(ty); renderKeeping(b, `.chips[data-set="${tag}"] button`); }; c.append(b); } return c; }
   // redraw the panel in place, keeping the control just used (el) where it was on screen: the lines above it can
   // change (a filter can empty this season's list), so the panel scrolls by however far that control moved
   function renderKeeping(el, sel) {
@@ -1612,7 +1623,7 @@ function init(D) {
     body.scrollTop = want;
   }
 
-  function selectFeature(f, fromMap) { st.feat = f; st.sel = null; st.iso = null; st.back = []; st.tab = "place";
+  function selectFeature(f, fromMap) { fresh("f:" + f.name); st.feat = f; st.sel = null; st.iso = null; st.back = []; st.tab = "place";
     if (phone() && !fromMap) st.sheet = st.sheet === "full" ? "full" : "half"; render(); }
   function panelFeature(b, f) {
     b.append(h("div", { className: "crumb" }, h("button", { textContent: "Season overview", onclick: () => { st.feat = null; st.ev = null; render(); } })),
@@ -1626,7 +1637,7 @@ function init(D) {
     b.append(links);
   }
   // one event, opened from search: its story, then every place it touches (each opens its card on the map)
-  function openEvent(e) {
+  function openEvent(e) { fresh("e:" + e.ti);
     endPeek(false); leaveList();
     st.s = e.s; range.value = e.s; st.sel = null; st.iso = null; st.feat = null; st.back = []; st.ev = e; st.tab = "place";
     if (phone()) st.sheet = st.sheet === "full" ? "full" : "half";
@@ -1659,7 +1670,7 @@ function init(D) {
     if (st.feat && !st.sel && !st.iso) return panelFeature(b, st.feat);
     if (st.ev && !st.sel && !st.iso) return panelEvent(b, st.ev);
     if (!st.sel && !st.iso) {
-      const evs = evBySeason[st.s].filter(e => st.types.has(e.ty));
+      const evs = evBySeason[st.s].filter(e => ps().types.has(e.ty));
       b.append(h("h2", { textContent: S[st.s] }));
       const re = (D.real || [])[st.s], when = eventWhen(re);
       if (re) b.append(h("div", { className: "crumb" }, "Real-world event: ", re.u ? h("a", { href: re.u, target: "_blank", rel: "noopener", textContent: re.n }) : re.n,
@@ -1679,12 +1690,12 @@ function init(D) {
       b.append(h("div", { className: "crumb", textContent: `${evs.length} located events this season. Click a territory or region for its story.` }));
       for (const br of D.breaks || []) if (br.i === st.s) b.append(h("div", { className: "callout" }, h("b", { textContent: "Covid break" }), br.note));
       const ch = D.control.changes.filter(c => c.s === st.s && c.kind !== "status");
-      const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }); d.open = !!st[key];
-        d.addEventListener("toggle", () => { st[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fill(d); b.append(d); };
+      const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }), o = ps().open; d.open = !!o[key];
+        d.addEventListener("toggle", () => { o[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fill(d); b.append(d); };
       fold("ovCh", "Changes of control", ch.length, d => { if (!ch.length) d.append(h("div", { className: "empty", textContent: "None recorded for this season." }));
         for (const c of ch) d.append(changeItem(c, true)); });
       fold("ovEv", "Events", evs.length, d => { if (!evs.length) d.append(h("div", { className: "empty", textContent: "No events recorded this season." }));
-        d.append(h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: "Show event types" }), typeChips()));
+        d.append(h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: "Show event types" }), typeChips(ps().types)));
         evs.forEach(e => d.append(evItem(e, false, null))); });
       if (!(ssum && (ssum.g || ssum.w))) battleFolds(b);  // otherwise they sit under At Anvil
       b.append(h("h3", { textContent: "Territories" }));
@@ -1701,13 +1712,12 @@ function init(D) {
       b.append(h("div", { className: "crumb" }, h("button", { textContent: "Season overview", onclick: () => { st.iso = null; render(); } })),
         h("h2", { textContent: hname(st.iso) }), h("div", { className: "holder" }, swatch(st.iso), h("span", { textContent: (H[st.iso] || {}).group || "" })));
       b.append(placeSummary("n:" + st.iso, nationUrl(st.iso)));
-      nationDetail(b, true);
       const ch = D.control.changes.filter(c => c.kind !== "status" && (c.h === st.iso || c.ph === st.iso)).sort((a, c) => c.s - a.s);
       const id = st.iso, mine = e => Object.entries(e.pl).some(([t, rs]) => byName[t] && (rs.length ? rs.some(r => holderAt(t, r, e.s) === id) : majority(t, e.s) === id));
       const named = e => !!(SUM[e.ti] && (SUM[e.ti].n || {})[hname(id)]);
-      const evs = D.events.filter(e => e.s <= st.s && st.types.has(e.ty) && (mine(e) || named(e)));
+      const evs = D.events.filter(e => e.s <= st.s && (mine(e) || named(e)));
       seasonAndHistory(b, ch.filter(c => c.s === st.s), evs.filter(e => e.s === st.s), ch.filter(c => c.s < st.s),
-        evs.filter(e => e.s < st.s).sort((a, c) => c.s - a.s), ch.filter(c => c.s > st.s).length, true, () => ({ k: "n", id: hname(id) }));
+        evs.filter(e => e.s < st.s).sort((a, c) => c.s - a.s), ch.filter(c => c.s > st.s).length, true, () => ({ k: "n", id: hname(id) }), () => nationDetail(b, true));
       return;
     }
     const t = byName[st.sel.t], r = st.sel.r;
@@ -1746,7 +1756,7 @@ function init(D) {
       if (later) b.append(h("div", { className: "empty", textContent: `${later} later entr${later === 1 ? "y" : "ies"}; move the timeline forward to see ${later === 1 ? "it" : "them"}.` }));
     }
     const ch = D.control.changes.filter(c => c.t === t.name && (!r || !c.r || c.r === r) && c.kind !== "status");
-    const all = (evByTerr[t.name] || []).filter(e => st.types.has(e.ty) && (!r || e.pl[t.name].includes(r)));
+    const all = (evByTerr[t.name] || []).filter(e => !r || e.pl[t.name].includes(r));
     seasonAndHistory(b, ch.filter(c => c.s === st.s), all.filter(e => e.s === st.s),
       ch.filter(c => c.s < st.s).sort((a, c) => c.s - a.s), all.filter(e => e.s < st.s).sort((a, c) => c.s - a.s),
       ch.filter(c => c.s > st.s).length + all.filter(e => e.s > st.s).length, false,
@@ -1763,30 +1773,35 @@ function init(D) {
     const hid = holderAt(t.name, r, st.s);
     b.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r}: ${heldBy(hid)} in ${S[st.s]}` })));
     b.append(townSummary(t, r, n, x));
-    const all = townEvents(x).filter(e => st.types.has(e.ty));
+    const all = townEvents(x);
     seasonAndHistory(b, [], all.filter(e => e.s === st.s), [], all.filter(e => e.s < st.s).sort((a, c) => c.s - a.s),
       all.filter(e => e.s > st.s).length, false, () => ({ k: "r", id: t.name + "/" + r }));
   }
   // what happened in the chosen season, then everything before it in a fold-out box
-  function seasonAndHistory(b, chNow, evNow, chBefore, evBefore, later, withPlace, ctxOf = () => null) {
+  // what happened in the chosen season (its own filter), then everything before it (another filter) in a fold
+  // between: what goes after the season's part (a nation's lands)
+  function seasonAndHistory(b, chNow, evNowAll, chBefore, evBeforeAll, later, withPlace, ctxOf = () => null, between = null) {
+    const P = ps(), evNow = evNowAll.filter(e => P.types.has(e.ty)), evBefore = evBeforeAll.filter(e => P.htypes.has(e.ty));
+    const chips = (set, tag, label) => h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: label }), typeChips(set, tag));
+    const fold = (box, key, title, cls = "hist") => { const d = h("details", { className: cls }); d.open = !!P.open[key];
+      d.addEventListener("toggle", () => { P.open[key] = d.open; }); d.append(h("summary", { textContent: title })); box.append(d); return d; };
     b.append(h("h3", { textContent: `In ${S[st.s]}` }));
-    if (!chNow.length && !evNow.length) b.append(h("div", { className: "empty", textContent: "Nothing recorded this season." }));
+    if (!chNow.length && !evNowAll.length) b.append(h("div", { className: "empty", textContent: "Nothing recorded this season." }));
     chNow.forEach(c => b.append(changeItem(c, withPlace)));
-    // this season's events in a fold, as in the season overview, with the filter inside (it filters Earlier history too)
-    const ef = h("details", { className: "hist" }); ef.open = !!st.placeEvOpen;
-    ef.addEventListener("toggle", () => { st.placeEvOpen = ef.open; });
-    ef.append(h("summary", { textContent: `Events (${evNow.length})` }),
-      h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: "Show event types (also filters Earlier history)" }), typeChips()));
-    if (!evNow.length) ef.append(h("div", { className: "empty", textContent: st.types.size < types.length ? "No events of the types shown this season." : "No events this season." }));
-    evList(ef, evNow, false, ctxOf); b.append(ef);
-    const d = h("details", { className: "hist" }); d.open = !!st.histOpen;
-    d.addEventListener("toggle", () => { st.histOpen = d.open; });
-    d.append(h("summary", { textContent: `Earlier history (${chBefore.length} change${chBefore.length === 1 ? "" : "s"} of control, ${evBefore.length} event${evBefore.length === 1 ? "" : "s"})` }));
-    if (chBefore.length) { d.append(h("h3", { textContent: "Changes of control" })); chBefore.forEach(c => d.append(changeItem(c, withPlace))); }
-    if (evBefore.length) { d.append(h("h3", { textContent: "Events" })); evList(d, evBefore.slice(0, 80), true, ctxOf);
-      if (evBefore.length > 80) d.append(h("div", { className: "empty", textContent: `${evBefore.length - 80} older events not shown; move the timeline back to see them.` })); }
-    if (!chBefore.length && !evBefore.length) d.append(h("div", { className: "empty", textContent: "Nothing recorded before " + S[st.s] + "." }));
-    b.append(d);
+    const ef = fold(b, "ev", `Events (${evNow.length})`);
+    ef.append(chips(P.types, "now", "Show event types"));
+    if (!evNow.length) ef.append(h("div", { className: "empty", textContent: P.types.size < types.length && evNowAll.length ? "No events of the types shown this season." : "No events this season." }));
+    evList(ef, evNow, false, ctxOf);
+    if (between) between();
+    const d = fold(b, "hist", `Earlier history (${chBefore.length} change${chBefore.length === 1 ? "" : "s"} of control, ${evBefore.length} event${evBefore.length === 1 ? "" : "s"})`);
+    const dc = fold(d, "hch", `Changes of control (${chBefore.length})`, "hist sub");
+    if (!chBefore.length) dc.append(h("div", { className: "empty", textContent: "None recorded before " + S[st.s] + "." }));
+    chBefore.forEach(c => dc.append(changeItem(c, withPlace)));
+    const de = fold(d, "hev", `Events (${evBefore.length})`, "hist sub");
+    de.append(chips(P.htypes, "earlier", "Show event types"));
+    if (!evBefore.length) de.append(h("div", { className: "empty", textContent: P.htypes.size < types.length && evBeforeAll.length ? "No earlier events of the types shown." : "No events recorded before " + S[st.s] + "." }));
+    evList(de, evBefore.slice(0, 80), true, ctxOf);
+    if (evBefore.length > 80) de.append(h("div", { className: "empty", textContent: `${evBefore.length - 80} older events not shown; move the timeline back to see them.` }));
     if (later) b.append(h("div", { className: "empty", style: "margin-top:10px", textContent: `${later} later entr${later === 1 ? "y" : "ies"}; move the timeline forward to see ${later === 1 ? "it" : "them"}.` }));
   }
   function changeItem(c, withPlace) {
@@ -1899,6 +1914,7 @@ function init(D) {
   function pickNation(id, from = "list") {
     if (!id || id === "unknown") return;
     if (from === "list") { st.fromList = true; st.labOverride = "territories"; } else leaveList();
+    if (st.iso !== id) fresh("n:" + id);
     st.iso = st.iso === id && st.isoFrom === from ? null : id; st.isoFrom = from; st.sel = null; st.feat = null; st.ev = null; st.back = [];
     if (!st.iso) leaveList();
     if (from === "map" || from === "key") { st.tab = "place"; }  // the map opens things in the Info tab

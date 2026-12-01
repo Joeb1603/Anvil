@@ -72,6 +72,8 @@ function invariants(phone) {  // runs in the page
   { const pk = document.getElementById('peek'), sl = document.querySelector('.selline'), pl = document.querySelector('.peekline');
     if (pk && !pk.hidden && pl && pl.getAttribute('d') && sl && sl.getAttribute('d') && sl.getAttribute('d') !== pl.getAttribute('d')) {
       const cs = getComputedStyle(sl), r = sl.getBoundingClientRect();
+      const heavy = [...document.querySelectorAll('.outline.sel')].some(o => parseFloat(getComputedStyle(o).strokeWidth) > 2);
+      if (heavy) out.push(`two places lit: the card shows "${(pk.querySelector('h3') || {}).textContent}" but the selected territory keeps its heavy border`);
       if (cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05 && r.width > 0)
         out.push(`two places lit: the card shows "${(pk.querySelector('h3') || {}).textContent}" but "${st.sel ? (st.sel.town || st.sel.r || st.sel.t) : st.iso}" is still outlined`); } }
   // a place reached from another place or nation offers a way back to it
@@ -176,6 +178,10 @@ const ACTIONS = {
       const probs = [...(await p.evaluate(invariants, ph)).filter(x => !(moving && /off the map view/.test(x))), ...errs.splice(0).map(e => 'page error: ' + e)];
       if (townMiss) { probs.push(townMiss); townMiss = null; }
       if (closeMiss) { probs.push(closeMiss); closeMiss = null; }
+      // a page reached anew by a link starts fresh: every event type shown, in both of its filters
+      if (/link in the panel|search for a place|open a town/.test(name) && did) {
+        const off = await p.evaluate(() => [...document.querySelectorAll('#pbody .chips button[aria-pressed=false]')].map(b => b.textContent));
+        if (off.length) probs.push(`a newly opened page kept event types switched off from before: ${off.join(', ')}`); }
       // on a phone a card must say what closing it returns to
       if (ph && await p.locator('#peek:not([hidden])').count() && !(await p.locator('#peek .xnote').count())) probs.push('a card on a phone doesn\'t say what closing it returns to');
       // a card that has just opened on another place starts at its top, its title in view

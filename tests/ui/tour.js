@@ -48,6 +48,8 @@ fs.mkdirSync(OUT, { recursive: true });
     // a nation, a territory, a region, each from the top and at its events
     await search('Wintermark'); await shot('nation_top');
     await fold('Key history'); await shot('nation_key_history', '#pbody details.khist'); await fold('Key history');
+    const order = await p.evaluate(() => [...document.querySelectorAll('#pbody h3')].map(x => x.textContent).filter(t => /^(In |Lands in)/.test(t)).map(t => t.split(' ')[0]));
+    if (order.join() !== 'In,Lands') errors.push(`${name}: a nation's "In <season>" should come before "Lands in <season>" (got ${order.join(', ')})`);
     await shot('nation_lands', '#pbody h3:has-text("Lands in")'); await shot('nation_events_folded', '#pbody > details.hist > summary'); await openEvents(); await shot('nation_events', '#pbody .evtypes');
     await search('Bregasland'); await shot('territory_top'); await shot('territory_regions', '#pbody h3:has-text("Regions")'); await openEvents(); await shot('territory_events', '#pbody .evtypes');
     await p.locator('#pbody button.row:has-text("Gravenmarch")').click(); await p.waitForTimeout(1000); await sheet();
