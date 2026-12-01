@@ -96,6 +96,10 @@
    "file": "File:RegionsofMiekarova.png",
    "sha1": "7836cabe21158ce6d931f32ab87a45fb71fae1c0"
   },
+  "Otkodov": {
+   "file": "File:Otkodov-simple.png",
+   "sha1": "8e992607ba8351995f6e1c3f2399d4d5a4234cd6"
+  },
   "Verthandi": {
    "file": "File:Verthandi.png",
    "sha1": "1274cb718b214627292b5d8719d5907d7876a376"
@@ -193,5 +197,5 @@
    "sha1": "1c4cced1230c19abee02edbf8916958a14f2e362"
   }
  },
- "uploads_checked_through": "2026-10-01T00:00:00Z"
+ "uploads_checked_through": "2026-12-01T09:27:21Z"
 }
