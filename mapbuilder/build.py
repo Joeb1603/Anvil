@@ -585,8 +585,12 @@ def build(archive_links=True):
     view = [min(xs) - 20, min(ys) - 20, max(xs) - min(xs) + 40, max(ys) - min(ys) + 40]
     front, nlabels = frontiers.compute(terr, shapes, state, seasons, SEAS, side_of, view,
                                        lambda h: None if h in ("Unknown", "Uncontrolled") else h)
-    data_contested = contested(state, seasons, ev["events"], side_of)
-    data_sent = armies_sent(seasons, ev["events"], set(terr))
+    orders = army_orders(seasons, set(terr), regions)
+    data_contested = contested(state, seasons, ev["events"], ctl["changes"], orders, regions)
+    data_sent = armies_sent(seasons, ev["events"], orders)
+    for i in sorted(data_sent):
+        if i < len(seasons) - 1:
+            print(f"  armies sent but never reported in {seasons[i]}: {', '.join(sorted(data_sent[i]))}")
     # ---- one clean set of shapes for all the land, in two eras around the Great Sinkhole
     feat_geo = map_features()
     pit_info = feat_geo.get("The Great Sinkhole")
@@ -661,7 +665,7 @@ def build(archive_links=True):
                 r["towns"] = sorted(ts, key=lambda p: (["city", "town", "village", "landmark"].index(p["k"]), p["n"]))
     town_links(territories, holders, ev["events"])
     data = {
-        "contested": data_contested, "sent": data_sent, "features": features, "eras": eras,
+        "contested": data_contested, "sent": data_sent, "ordered": {i: sorted(ts) for i, ts in orders.items()}, "features": features, "eras": eras,
         "meta": {"snapshot": manifest["snapshot"]},
         "view": view, "frontiers": front,
         "nlabels": [[[fix(r[0])] + r[1:4] for r in season] for season in nlabels],
@@ -695,29 +699,38 @@ def polylabel_of(g):
     return polylabel(g, tolerance=0.5)
 
 
-def contested(state, seasons, events, side_of):
-    """{territory: {region: {season index: [report titles]}}}: regions where fighting is reported.
+FIGHT_KINDS = ("conquered", "liberated", "lost")  # changes of control won or lost by fighting
 
-    A region counts as contested in a season when a Wind of War that season names it, and either it
-    changes hands this season or next, or its territory is split between the Empire and its enemies.
+
+def contested(state, seasons, events, changes, orders, regions):
+    """{territory: {region: {season index: [sources]}}}: where fighting is reported, region by region.
+
+    A region counts in season i when either
+    - it changed hands through fighting that season (a conquered, liberated or lost change; a change recorded for the
+      whole territory counts for each of its regions), or
+    - a Wind of War that season names it, and the previous event's orders sent fighting armies into its territory
+      (defences that held, stalemates and raids count, not just changes). A report naming only the territory counts
+      for every region of it.
+    Peaceful changes (ceded, assigned, abandoned and so on) aren't fighting, and a region a report merely mentions,
+    with no armies there, isn't either.
     """
     idx = {s: i for i, s in enumerate(seasons)}
     out = {}
+    add = lambda t, r, i, why: out.setdefault(t, {}).setdefault(r, {}).setdefault(i, []).append(why) if why not in out.get(t, {}).get(r, {}).get(i, []) else None
+    for c in changes:
+        if c.get("kind") in FIGHT_KINDS and c["t"] in regions:
+            for r in ([c["r"]] if c.get("r") else regions[c["t"]]):
+                if r in regions[c["t"]]:
+                    add(c["t"], r, c["s"], c.get("src") or "Changes of control")
     for e in events:
         if e["type"] != "Wind of War":
             continue
         i = idx[e["event"]]
         for t, rs in e["places"].items():
-            rows = state.get(t, {})
-            sides = {side_of(v[i]) for r, v in rows.items() if r}
-            split = "imp" in sides and "barb" in sides
-            for r in rs:
-                v = rows.get(r)
-                if not v:
-                    continue
-                moves = (i > 0 and v[i] != v[i - 1]) or (i + 1 < len(v) and v[i + 1] != v[i])
-                if moves or split:
-                    out.setdefault(t, {}).setdefault(r, {}).setdefault(i, []).append(e["title"])
+            if t in regions and t in orders.get(i, {}):
+                for r in (rs or regions[t]):
+                    if r in regions[t]:
+                        add(t, r, i, e["title"])
     return out
 
 
@@ -727,12 +740,12 @@ NOT_FIGHTING = ("Billet", "Tend the Fallen", "Lay Low", "Resupply", "Arcane Cons
                 "Take to the Land/Sea", "Traverse the Crossroads")
 
 
-def armies_sent(seasons, events, names):
-    """{season index: {territory: [{"a": army, "x": action}]}}: where the Military Council sent armies to fight at the
-    previous Anvil, for a season whose Winds of War (the report of that fighting) aren't out yet. From the archived
-    orders pages: each army's "Action:" line names what it does and links the territory."""
+def army_orders(seasons, names, regions):
+    """{season index: {territory: [{"a": army, "x": action, "r": region or None}]}}: where the Military Council sent
+    armies to fight at the event before each season (season i's from the orders page of season i-1). From the
+    archived orders pages: each army's "Action:" line names what it does and links the territory; some name a region
+    in the action itself ("Secure Beladrarsh")."""
     import re
-    reported = {e["event"] for e in events if e["type"] == "Wind of War"}
     idx = {x: i for i, x in enumerate(seasons)}
     out = {}
     for f in sorted((ROOT / "wiki").glob("**/*Military_Council_orders.md")):
@@ -741,7 +754,7 @@ def armies_sent(seasons, events, names):
         if not m or m.group(1).strip() not in idx:
             continue
         nxt = idx[m.group(1).strip()] + 1
-        if nxt >= len(seasons) or seasons[nxt] in reported:
+        if nxt >= len(seasons):
             continue
         army = None
         for line in text.splitlines():
@@ -754,7 +767,23 @@ def armies_sent(seasons, events, names):
                 t = next((x for x in re.findall(r"\[([^\]]+)\]\([^)]*\)", act) if x in names), None)
                 what = re.sub(r"\s+(in|on|of|into|to|at)\s+\[.*$", "", act).strip()
                 if t and not what.startswith(NOT_FIGHTING):
-                    out.setdefault(nxt, {}).setdefault(t, []).append({"a": army, "x": what})
+                    reg = next((r for r in regions.get(t, []) if re.search(r"\b" + re.escape(r) + r"\b", what)), None)
+                    out.setdefault(nxt, {}).setdefault(t, []).append({"a": army, "x": what, "r": reg})
+    return out
+
+
+def armies_sent(seasons, events, orders):
+    """The armies sent into each territory that no Wind of War of the season names yet: the map's "armies sent"
+    marks, which clear territory by territory as the reports come out. In a past season anything left is a gap."""
+    named = {}
+    for e in events:
+        if e["type"] == "Wind of War":
+            named.setdefault(e["event"], set()).update(e["places"])
+    out = {}
+    for i, ts in orders.items():
+        for t, armies in ts.items():
+            if t not in named.get(seasons[i], set()):
+                out.setdefault(i, {})[t] = armies
     return out
 
 

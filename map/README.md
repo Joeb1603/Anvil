@@ -198,13 +198,21 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   with its folds as you left them. A nation's card has its latest gains and losses in a fold, like its events. The map moves each place into the
   middle of the part you can see beside the card (or below it on phones), sliding past its edges if needed. The card always describes the season on the timeline:
   step or play the timeline and it updates in place.
-- **Armies sent:** a season comes after its Anvil, so the fighting the Military Council ordered at one event is
-  reported in the next season's Winds of War. Until those are out, the regions the generals sent armies into are
-  marked with a heavy dashed outline and dots ("Armies sent, not yet reported" in the key), and the territory's
-  panel and card list each army and its order. It comes from the archived orders pages (`armies_sent` in
-  `mapbuilder/build.py`, `sent` in data.json); actions that aren't fighting (billeting, tending the fallen, forced
-  marches and so on) are left out. The season's Pre-Anvil summary is given the same list and says where the armies
-  went, without guessing how it's going.
+- **Armies sent and fighting reported:** two marks, intent and results, region by region where the sources say.
+  - **Armies sent** (heavy dashed outline and dots; thin at the home view, heavier zoomed in): where the Military
+    Council sent fighting armies at the last Anvil (from the archived orders pages, `army_orders` in
+    `mapbuilder/build.py`; billeting, tending the fallen, forced marches and the like are left out). An order that
+    names a region ("Secure Beladrarsh") marks just that region when every army sent to the territory names one;
+    otherwise the whole territory. Each territory's mark stays until a Wind of War of that season names it, so the map
+    goes from intent to results territory by territory as the reports come out. A mark still there at the next Anvil
+    stays on that season only (the build lists these; there are three in the whole history).
+  - **Fighting reported** (cross-hatching): a region changed hands through fighting that season (conquered,
+    liberated or lost; a territory-level change counts for all its regions), or a Wind of War that season names it
+    and armies were sent into its territory, so defences that held, stalemates and raids count too. Peaceful changes
+    (ceded, assigned, abandoned) and regions a report merely mentions aren't fighting. Battles fought at Anvil itself
+    stay in the season panel, off the map.
+  - The panel and card list the armies and their orders; the season's Pre-Anvil summary is given the same list
+    while none of the season's Winds of War are out.
 - **Nations:** picking a nation in the Nations tab or the key moves the map to show all its land as
   large as fits.
 - **Search** for a nation, territory, region or event title (places and nations first, an exact name before the rest). ↑ and ↓ pick a result, Enter

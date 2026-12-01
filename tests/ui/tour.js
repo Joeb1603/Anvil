@@ -104,14 +104,23 @@ fs.mkdirSync(OUT, { recursive: true });
     if (phone) { await p.tap('#ph-opts'); await p.waitForTimeout(150); } await p.click('#lab-nations'); if (phone) await p.tap('#ph-opts'); await p.waitForTimeout(400);
     // the season after an Anvil whose Winds of War aren't out shows where the armies were sent, with its key line
     const lastWith = await p.evaluate(() => { const A = window.__ATLAS__; return Object.keys(A.sent || {}).length ? Math.max(...Object.keys(A.sent).map(Number)) : -1; });
-    if (lastWith >= 0) { const nx = p.locator('button[aria-label="Next season"]:visible').first(); if (await nx.isEnabled()) { await nx.click(); await p.waitForTimeout(700); }
+    if (lastWith >= 0) { const nx = p.locator('button[aria-label="Next season"]:visible').first(); const stepped = await nx.isEnabled(); if (stepped) { await nx.click(); await p.waitForTimeout(700); }
     const sent = await p.evaluate(() => [...document.querySelectorAll('.sent')].filter(e => e.style.display !== 'none').length);
       if (phone) { await p.tap('#ph-key'); await p.waitForTimeout(300); }  // on a phone the key is folded behind its button
       const key = await p.locator('.skey:visible').count();
       if (phone) { await p.tap('#ph-key'); await p.waitForTimeout(300); }
       if (!sent) errors.push(`${name}: the latest season has armies sent at the last Anvil but none show on the map`);
       if (sent && !key) errors.push(`${name}: armies sent show on the map but the key doesn't explain them`);
-      if (await nx.isEnabled() === false) { await p.locator('button[aria-label="Previous season"]:visible').first().click(); await p.waitForTimeout(700); } }
+      if (stepped) { await p.locator('button[aria-label="Previous season"]:visible').first().click(); await p.waitForTimeout(700); } }  // back to where the tour was
+    // every hatched region has a reason: a change of control through fighting, or a war report plus armies sent there
+    { const bad = await p.evaluate(() => { const A = window.__ATLAS__, out = [];
+        for (const [t, rs] of Object.entries(A.contested || {})) for (const [r, v] of Object.entries(rs)) for (const i of Object.keys(v)) {
+          const fought = A.control.changes.some(c => c.s == i && c.t === t && (!c.r || c.r === r) && ["conquered", "liberated", "lost"].includes(c.kind));
+          const reported = A.events.some(e => e.s == i && e.ty === "Wind of War" && e.pl[t] && (!e.pl[t].length || e.pl[t].includes(r)));
+          const armies = ((A.ordered || {})[i] || []).includes(t);
+          if (!fought && !(reported && armies)) out.push(`${t}/${r} in ${A.seasons[i]}`); }
+        return out; });
+      if (bad.length) errors.push(`${name}: hatched with no change of control by fighting, nor a war report where armies were sent: ${bad.slice(0, 5).join(', ')}`); }
     // a territory no nation holds (Tsirku) keeps its own name in nation view, or it's a blank block
     if (!(await p.evaluate(() => [...document.querySelectorAll('#map text')].some(t => /^tsirku$/i.test(t.textContent.trim()) && getComputedStyle(t).display !== 'none' && t.getBoundingClientRect().width > 0))))
       errors.push(`${name}: Tsirku, which no nation holds, has no name in nation view`);

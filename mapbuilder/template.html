@@ -105,7 +105,9 @@ a { color: var(--accent); }
 .selhalo { fill: none; stroke: var(--surface); stroke-width: 11px; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
 .selline { fill: none; stroke: var(--hl); stroke-width: 6px; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
 .fight { pointer-events: none; }
-.sent { pointer-events: none; fill: url(#sentpat); stroke: var(--ink); stroke-width: 2.4; stroke-dasharray: 7 4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }  /* armies sent at the last Anvil, their fighting not yet reported */
+.sent { pointer-events: none; fill: url(#sentpat); stroke: var(--ink); stroke-width: var(--sentw, 1.2px); stroke-dasharray: var(--sentdash, 4 3); vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#sentpat circle { opacity: var(--sentdot, .6); }
+.sent { filter: drop-shadow(0 0 .6px var(--surface)) drop-shadow(0 0 .6px var(--surface)); }  /* shows on dark land too */  /* armies sent at the last Anvil, their fighting not yet reported */
 /* physical features such as the Great Sinkhole: a black pit with a faint rim */
 .pit { fill: #07090c; stroke: #5b6470; stroke-width: 1.2; vector-effect: non-scaling-stroke; cursor: pointer; }
 .pit.dim { opacity: .4; }
@@ -551,6 +553,8 @@ function init(D) {
   const fightAt = (t, r, s) => { const x = ((D.contested || {})[t] || {})[r]; return x && x[s]; };
   // armies the Military Council sent at the last Anvil, for a season whose Winds of War aren't out yet
   const sentAt = (t, s) => ((D.sent || {})[s] || {})[t];
+  // the regions the armies were sent to, when every army sent into the territory names one; otherwise null (the whole territory)
+  const sentRegions = (t, s) => { const a = sentAt(t, s); return a && a.every(x => x.r) ? new Set(a.map(x => x.r)) : null; };
   const sentText = (t, s) => { const a = sentAt(t, s); if (!a) return "";
     return `${a.length} arm${a.length === 1 ? "y" : "ies"} sent here at Anvil in ${S[s - 1]}: ` + a.map(x => `${x.a} (${x.x})`).join(", ") + ". The fighting isn't reported until the Winds of War before the next event."; };
 
@@ -633,7 +637,8 @@ function init(D) {
       const base = el("path", { d, class: t.sea ? "sea" : "cell" }, gLand);
       const pat = t.sea ? null : el("path", { d, class: "pat", fill: "none" }, gLand);
       const c = { t, r: r.name, rob: r, polysAfter: r.polys, base, pat, whole: pathOf(t.polys), centre: r.centre || t.centre,
-        fight: t.sea ? null : el("path", { d, class: "fight", fill: "url(#fightpat)" }, gFight) };
+        fight: t.sea ? null : el("path", { d, class: "fight", fill: "url(#fightpat)" }, gFight),
+        sentEl: t.sea ? null : el("path", { d, class: "sent", style: "display:none" }, gFight) };
       cells.push(c); cellOf.set(base, c);
       if (!t.sea) {
         base.addEventListener("click", () => { if (moved) return;
@@ -706,6 +711,9 @@ function init(D) {
     $("flegend").hidden = !st.front && !st.fight;
     gFront.classList.toggle("faded", !!(st.sel || st.iso));
     if (!st.front || !D.frontiers) return;
+    // armies-sent outlines: thin at the home view, like a border line, heavier as you zoom in
+    { const sw = Math.min(2.4, 1.1 + 0.3 * (st.k - 1)); svg.style.setProperty("--sentw", sw + "px");
+      svg.style.setProperty("--sentdash", `${(sw * 3.2).toFixed(1)} ${(sw * 2).toFixed(1)}`); svg.style.setProperty("--sentdot", Math.min(1, 0.55 + 0.12 * (st.k - 1)).toFixed(2)); }
     const w = 2 * Math.min(2.2, 1.3 + 0.08 * (st.k - 1));  // visible width 1.3-2.2px
     for (const x of frPool) x.line.style.strokeWidth = w + "px";
     const k = D.frontiers.season[st.s]; if (k === frShown) return; frShown = k;
@@ -913,7 +921,7 @@ function init(D) {
     const e = D.eras && st.s < D.eras.split ? "before" : "after"; if (e === eraShown) return; eraShown = e;
     for (const c of cells) { if (c.t.sea) continue; const alt = (D.eras.cells || {})[c.t.name + "|" + c.r]; if (!alt) continue;
       const polys = e === "before" ? alt : c.polysAfter, d = pathOf(polys);
-      for (const x of [c.base, c.pat, c.fight]) x.setAttribute("d", d); c.rob.curPolys = polys; }
+      for (const x of [c.base, c.pat, c.fight, c.sentEl]) if (x) x.setAttribute("d", d); c.rob.curPolys = polys; }
     for (const t of T) { const alt = (D.eras.outlines || {})[t.name]; if (!alt) continue;
       t.curPolys = e === "before" ? alt : t.polys; t.outline.setAttribute("d", pathOf(t.curPolys)); if (t.sentEl) t.sentEl.setAttribute("d", pathOf(t.curPolys));
       for (const c of cells) if (c.t === t) c.whole = pathOf(t.curPolys); }
@@ -947,9 +955,11 @@ function init(D) {
       c.base.classList.toggle("dim", out); c.pat.classList.toggle("dim", out); c.fight.classList.toggle("dim", out);
       if (st.mode === "holder") c.base.style.fillOpacity = 1;
       c.fight.style.display = st.fight && fightAt(c.t.name, c.r, st.s) ? "" : "none";
+      { const rs = sentRegions(c.t.name, st.s);  // armies sent to named regions: just those regions
+        c.sentEl.style.display = st.fight && rs && rs.has(c.r) ? "" : "none"; c.sentEl.classList.toggle("dim", out); }
     }
     for (const t of T) {
-      if (t.sentEl) { t.sentEl.style.display = st.fight && sentAt(t.name, st.s) ? "" : "none";
+      if (t.sentEl) { t.sentEl.style.display = st.fight && sentAt(t.name, st.s) && !sentRegions(t.name, st.s) ? "" : "none";
         t.sentEl.classList.toggle("dim", cells.every(c => c.t !== t || c.base.classList.contains("dim"))); }  // faded with its land
       t.outline.classList.toggle("sel", !!st.sel && st.sel.t === t.name && !st.sel.r);
       if (t.mark) { const m = lab(), n = st.marks && (m === "territories" || m === "none") && markFor(t) ? countAt(t.name, st.s) : 0;
@@ -1830,7 +1840,7 @@ function init(D) {
     const fr = r ? [[r, fightAt(t.name, r, st.s)]] : t.regions.map(x => [x.name, fightAt(t.name, x.name, st.s)]);
     const fl = fr.filter(x => x[1]);
     if (fl.length) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Fighting reported in " + S[st.s] }),
-      (r ? "" : fl.map(x => x[0]).join(", ") + ". ") + "From " + [...new Set(fl.flatMap(x => x[1]))].join(", ") + ". (A Wind of War names the region, and it changes hands around now or its territory is split between the Empire and its enemies.)"));
+      (r ? "" : fl.map(x => x[0]).join(", ") + ". ") + "From " + [...new Set(fl.flatMap(x => x[1]))].join(", ") + ". (It changed hands through fighting this season, or a Wind of War covers it and armies were sent here at the last Anvil.)"));
     if (sentAt(t.name, st.s)) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Armies sent, not yet reported" }), sentText(t.name, st.s)));
     if (t.approx) b.append(h("div", { className: "callout" }, h("b", { textContent: "Approximate outline" }), t.note || ""));
     if (r && !t.approx) { const rr = t.regions.find(x => x.name === r); if (rr && rr.placed !== "label") b.append(h("div", { className: "unsure", textContent: "Position on the map is a rough guess: no label was found for this region on the wiki's map." })); }

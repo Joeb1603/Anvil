@@ -75,7 +75,8 @@ def jobs() -> list[dict]:
             ch.append(f"- {where}: taken by {names.get(c['h'], c['h'])}{was}" + (f" ({c['note']})" if c.get("note") else ""))
         re_ = real[i] if i < len(real) and real[i] else None
         sent = []  # where the last event sent the armies, while this season's Winds of War aren't out (data.json "sent")
-        for t, armies in sorted(((data.get("sent") or {}).get(str(i)) or {}).items(), key=lambda x: -len(x[1])):
+        war = any(e["ty"] == "Wind of War" for e in by[i])  # only while none of the season's war reports is out
+        for t, armies in sorted(((data.get("sent") or {}).get(str(i)) or {}).items() if not war else [], key=lambda x: -len(x[1])):
             sent.append(f"- {t}: {len(armies)} arm{'y' if len(armies) == 1 else 'ies'} (" + ", ".join(f"{x['a']}: {x['x']}" for x in armies) + ")")
         job = {"season": season, "i": i, "real": re_["n"] if re_ else "", "before": before, "at": at,
                "changes": ch, "due": "", "sent": sent}
