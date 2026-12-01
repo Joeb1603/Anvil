@@ -1,0 +1,252 @@
+{
+ "_about": "Where the community map (the coastlines traced for the lands beyond the Empire) writes each territory's name, in grid units 0-100 across and down its image; used to line that map up with ours. Read by eye from the gridded image. 'frame' is the map's border box; 'outer' lists the names of lands and seas beyond ours, where the map writes them.",
+ "territories": {
+  "Tromsa": [
+   26,
+   23.5
+  ],
+  "Skallahn": [
+   25.5,
+   28.5
+  ],
+  "Hordalant": [
+   22.5,
+   38.5
+  ],
+  "Sermersuaq": [
+   41.5,
+   26.5
+  ],
+  "Kallavesa": [
+   37.5,
+   37.5
+  ],
+  "Bregasland": [
+   37,
+   41
+  ],
+  "Liathaven": [
+   35.5,
+   49
+  ],
+  "Kahraman": [
+   40.5,
+   52.5
+  ],
+  "Madruga": [
+   44.5,
+   57.5
+  ],
+  "Segura": [
+   34.5,
+   60.5
+  ],
+  "Feroz": [
+   42.5,
+   65.5
+  ],
+  "Kalino": [
+   36.5,
+   69.5
+  ],
+  "Shavronne": [
+   43,
+   76
+  ],
+  "Veroigne": [
+   43,
+   80.5
+  ],
+  "Tathar": [
+   58.5,
+   79.5
+  ],
+  "Shayeel": [
+   61.5,
+   82
+  ],
+  "Raineach": [
+   58,
+   88
+  ],
+  "Ayereed": [
+   75,
+   81
+  ],
+  "Redoubt": [
+   66,
+   59.5
+  ],
+  "Tsark": [
+   79.5,
+   60
+  ],
+  "Necropolis": [
+   61,
+   53
+  ],
+  "Bastion": [
+   63,
+   51.5
+  ],
+  "Morrow": [
+   69,
+   53
+  ],
+  "Zenith": [
+   70.5,
+   56
+  ],
+  "Therunin": [
+   71.5,
+   50
+  ],
+  "Salt Flats of Sanath": [
+   88.5,
+   44.5
+  ],
+  "Ossium": [
+   76,
+   33
+  ],
+  "Fjorknae": [
+   11,
+   18.5
+  ],
+  "Bay of Catazar": [
+   56.5,
+   64
+  ],
+  "Mareave": [
+   75.5,
+   69
+  ],
+  "Casinea": [
+   59.5,
+   48.5
+  ],
+  "Astolat": [
+   59,
+   40.5
+  ],
+  "Semmerholm": [
+   65.5,
+   37.5
+  ],
+  "Mitwold": [
+   40,
+   42.5
+  ],
+  "Upwold": [
+   46.5,
+   40.5
+  ]
+ },
+ "frame": [
+  5.6,
+  6.6,
+  95.6,
+  95.6
+ ],
+ "outer": {
+  "Bittereast": {
+   "at": [
+    86,
+    20.5
+   ]
+  },
+  "The Vore": {
+   "at": [
+    86,
+    29.5
+   ]
+  },
+  "Eastern Sea": {
+   "at": [
+    94,
+    38.5
+   ],
+   "sea": true,
+   "u": "https://www.profounddecisions.co.uk/empire-wiki/Eastern_Sea"
+  },
+  "Kabania": {
+   "at": [
+    88,
+    57.5
+   ]
+  },
+  "Visokuma": {
+   "at": [
+    89.5,
+    62.5
+   ]
+  },
+  "Tironaskon": {
+   "at": [
+    94.5,
+    59
+   ],
+   "rot": 70
+  },
+  "Jadefall": {
+   "at": [
+    81.5,
+    68
+   ],
+   "rot": 70
+  },
+  "Xira": {
+   "at": [
+    90,
+    73
+   ]
+  },
+  "Claudeehl": {
+   "at": [
+    82.5,
+    80.5
+   ],
+   "rot": -45
+  },
+  "Chaubrette": {
+   "at": [
+    33,
+    87.5
+   ],
+   "rot": 55
+  },
+  "Sea of Sighs": {
+   "at": [
+    46,
+    93.5
+   ],
+   "sea": true
+  },
+  "Menendram": {
+   "at": [
+    15,
+    57
+   ]
+  },
+  "Tebukan": {
+   "at": [
+    16,
+    62.5
+   ],
+   "rot": -30
+  },
+  "Turhan": {
+   "at": [
+    8.5,
+    61
+   ]
+  },
+  "Ankashun": {
+   "at": [
+    20.5,
+    48
+   ],
+   "rot": -70
+  }
+ }
+}

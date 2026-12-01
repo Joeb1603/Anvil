@@ -6,7 +6,7 @@
 /* Layout: a campaign table. Map fills the left, a ledger panel sits right, the season rail runs along the bottom. */
 :root {
   --bg: #e9eef3; --surface: #ffffff; --sunk: #f3f6f9; --ink: #18222e; --muted: #556170; --line: #cfd8e1;
-  --accent: #1f3a5f; --accent-ink: #ffffff; --sea: #c1cfe2; --void: #e7e3d9; --land: #e2e6ea; --outline: #2b3644;
+  --accent: #1f3a5f; --accent-ink: #ffffff; --sea: #c1cfe2; --void: #e7e3d9; --far: #fbfaf6; --land: #e2e6ea; --outline: #2b3644;
   --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647; --s9: #7a8c1e; --s10: #0f9bb5; --s11: #8b5a2b;
   --n1: #8d99a6; --n2: #b9c2cc; --gold: #b8860b; --barb: #a50f2f; --neu: #1d232b;
   --vallorn: #d3e025; --hl: #000000; --bline: #1d232b;
@@ -17,14 +17,14 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0f151c; --surface: #171f29; --sunk: #121922; --ink: #e7ecf2; --muted: #98a5b4; --line: #2a3644;
-  --accent: #a9c4e6; --accent-ink: #0f151c; --sea: #053972; --void: #161b22; --land: #232d39; --outline: #c9d3de;
+  --accent: #a9c4e6; --accent-ink: #0f151c; --sea: #053972; --void: #161b22; --far: #423c4e; --land: #232d39; --outline: #c9d3de;
   --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263; --s9: #9aad2c; --s10: #2cb8d0; --s11: #b07a45;
   --n1: #66727f; --n2: #414c59; --gold: #e3b341; --barb: #ff4f73; --neu: #e7ecf2;
   --vallorn: #aae942; --hl: #ffffff; --bline: #05080b;
   --dawn: #e35488; --highguard: #d2cbb2; --orcs: #a06556; --navarr: #3c6508; --brass: #e98218; --league: #3295ab; --marches: #948a68; --urizen: #c5a0e6; --varushka: #7e0a26; --wintermark: #7dcbdb; --jotun: #bb211b; --thule: #4b58b7; --grendel: #9b52ea; --druj: #59794e; --free: #5a574e; --emp: #b79340; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0f151c; --surface: #171f29; --sunk: #121922; --ink: #e7ecf2; --muted: #98a5b4; --line: #2a3644;
-  --accent: #a9c4e6; --accent-ink: #0f151c; --sea: #053972; --void: #161b22; --land: #232d39; --outline: #c9d3de;
+  --accent: #a9c4e6; --accent-ink: #0f151c; --sea: #053972; --void: #161b22; --far: #423c4e; --land: #232d39; --outline: #c9d3de;
   --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263; --s9: #9aad2c; --s10: #2cb8d0; --s11: #b07a45;
   --n1: #66727f; --n2: #414c59; --gold: #e3b341; --barb: #ff4f73; --neu: #e7ecf2;
   --vallorn: #aae942; --hl: #ffffff; --bline: #05080b;
@@ -80,6 +80,10 @@ a { color: var(--accent); }
 .cell.dim, .pat.dim, .fight.dim { opacity: .18; }
 .pat { pointer-events: none; }
 .sea, .wsea { fill: var(--sea); stroke: none; }
+.wland { fill: var(--far); stroke: color-mix(in srgb, var(--far) 70%, var(--ink)); stroke-width: .6; vector-effect: non-scaling-stroke; }
+.farname { font-family: var(--display); font-style: italic; font-size: 26px; letter-spacing: .12em; fill: color-mix(in srgb, var(--ink) 45%, var(--far)); text-anchor: middle; dominant-baseline: central; pointer-events: none; text-transform: uppercase; }
+.farname.seaname { fill: color-mix(in srgb, var(--ink) 40%, var(--sea)); }
+#map[data-lines="none"] .farnames { display: none; }
 .wsea { pointer-events: none; }
 .outline { fill: none; stroke: var(--bline); stroke-width: 1.3; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
 .outline.sel { stroke: var(--ink); stroke-width: 3.2; }
@@ -133,7 +137,7 @@ a { color: var(--accent); }
 .nkey button .nkn { margin-left: auto; padding-left: 8px; color: var(--muted); font-size: .7rem; font-variant-numeric: tabular-nums; }
 .nkey .sw { width: 12px; height: 12px; }
 .nkey .nkrow { display: flex; align-items: center; gap: 5px; font-size: .76rem; white-space: nowrap; }
-.sw.sea { background: var(--sea); } .sw.void { background: var(--void); }
+.sw.sea { background: var(--sea); } .sw.void { background: var(--void); } .sw.far { background: var(--far); }
 .flegend span { display: flex; align-items: center; gap: 7px; }
 .flegend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; }
 .flegend .gold { border-color: var(--gold); }
@@ -556,7 +560,13 @@ function init(D) {
   document.documentElement.toggleAttribute("data-cb", cbOn);  // swaps in the colour-blind palette (CSS)
   const vp = el("g", {}, svg);
   // the open seas around the Empire, from the wiki's Tactical Master Map (mapbuilder/world.py), under everything
-  if ((D.world || []).length) el("path", { class: "wsea", d: D.world.map(p => "M" + p.join("L") + "Z").join(""), "fill-rule": "evenodd" }, vp);
+  // and the lands beyond it, with their names, traced from a community map (mapbuilder/coast.py)
+  const W_ = D.world || {}, wpath = ps_ => (ps_ || []).map(p => "M" + p.join("L") + "Z").join("");
+  if ((W_.seas || []).length) el("path", { class: "wsea", d: wpath(W_.seas), "fill-rule": "evenodd" }, vp);
+  if ((W_.lands || []).length) { const lp = el("path", { class: "wland", d: wpath(W_.lands), "fill-rule": "evenodd" }, vp);
+    el("title", {}, lp).textContent = "Beyond the Empire"; }
+  const gFar = el("g", { class: "farnames" }, vp);
+  for (const n of W_.names || []) { const t = el("text", { x: n.x, y: n.y, class: "farname" + (n.sea ? " seaname" : ""), transform: n.rot ? `rotate(${n.rot} ${n.x} ${n.y})` : "" }, gFar); t.textContent = n.n; }
   const gLand = el("g", {}, vp), gOut = el("g", {}, vp), natLine = el("path", { class: "natline" }, vp), gFront = el("g", {}, vp), gFight = el("g", {}, vp), gFeat = el("g", {}, vp), gSel = el("g", {}, vp), gLab = el("g", {}, vp), gNat = el("g", {}, vp), gMark = el("g", {}, vp);
   const cells = [];
   for (const t of T) {
@@ -1575,6 +1585,8 @@ function init(D) {
     if (restore) moveTo(ps.cam.k, ps.cam.x, ps.cam.y);
   }
   const closePeek = () => endPeek(true);
+  // the panel opening over a card closes it: the map goes back to where it was, with the selection in view
+  const yieldPeek = () => { if (!peekState) return; const c = peekState.cam; endPeek(false); moveTo(c.k, c.x, c.y); };
   addEventListener("keydown", e => { if (e.key === "Escape" && peekState) closePeek(); });
   // keyboard: arrows pan while the map has focus; + − 0 [ ] / work anywhere except while typing
   addEventListener("keydown", e => {
@@ -1997,7 +2009,7 @@ function init(D) {
     }
     // the map itself: known waters, and what lies beyond the wiki's map
     nk.append(h("div", { className: "nkg", textContent: "The map" }));
-    for (const [cls, name, tip] of [["sea", "Sea", "The seas and lakes the wiki maps"], ["void", "Beyond the map", "Outside the wiki's map: land or sea, not charted"]])
+    for (const [cls, name, tip] of [["sea", "Sea", "The seas and lakes the wiki maps"], ["far", "Lands beyond the Empire", "Coastlines traced from a community map; approximate"], ["void", "Beyond the map", "Not charted"]])
       nk.append(h("div", { className: "nkrow", title: tip }, h("span", { className: "sw " + cls }), h("span", { textContent: name })));
   }
   // ---- phones: header menus, the key button, the info sheet and double-tap zoom
@@ -2010,7 +2022,7 @@ function init(D) {
     if (on) try { $("nkey").open = true; } catch (e) {} };
   svg.addEventListener("pointerdown", () => { if (!phone()) return; closeMenus(); $("mapwrap").classList.remove("keys-open"); $("ph-key").setAttribute("aria-expanded", false); });
   const LEVELS = ["closed", "half", "full"];
-  const setSheet = v => { if (v !== "closed" && peekState) endPeek(false); st.sheet = v; panel.dataset.sheet = v; $("mapwrap").classList.toggle("side-open", phone() && v !== "closed"); relayout(); };
+  const setSheet = v => { if (v !== "closed" && peekState) yieldPeek(); st.sheet = v; panel.dataset.sheet = v; $("mapwrap").classList.toggle("side-open", phone() && v !== "closed"); relayout(); };
   { let y0 = null;
     $("handle").addEventListener("pointerdown", e => { y0 = e.clientY; try { $("handle").setPointerCapture(e.pointerId); } catch (x) {} });
     $("handle").addEventListener("pointerup", e => { if (y0 === null) return; const dy = e.clientY - y0, i = LEVELS.indexOf(st.sheet); y0 = null;
@@ -2026,7 +2038,7 @@ function init(D) {
   phoneMQ.addEventListener("change", () => { if (!phone()) { closeMenus(); setSheet("closed"); } render(); });
   function render() {
     nationKey();
-    if (phone() && st.sheet !== "closed" && peekState) endPeek(false);  // the panel opening over a card closes the card
+    if (phone() && st.sheet !== "closed" && peekState) yieldPeek();  // the panel opening over a card closes the card
     const sheet = phone() ? st.sheet : "closed"; if (panel.dataset.sheet !== sheet) { panel.dataset.sheet = sheet; relayout(); }
     $("mapwrap").classList.toggle("side-open", sheet !== "closed");
     $("htitle").textContent = st.sel ? (st.sel.town || st.sel.r || st.sel.t) : st.iso ? hname(st.iso) : st.ev && st.tab === "place" ? st.ev.ti : (st.tab === "holders" ? "Nations in " : st.tab === "history" ? "Earlier history" : "") + (st.tab === "history" ? "" : S[st.s]);

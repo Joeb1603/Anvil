@@ -124,12 +124,20 @@ def main():
         if 'Uncontrolled' in hs:
             for t2, r2, g2 in shapes:
                 if g2 is not g and g.intersects(g2): touch['free'] |= held(t2['name'], r2) - {'Uncontrolled'}
+    # the lands beyond the Empire (map/world.json, traced from a community map) against what they touch
+    wl = json.loads((ROOT / 'map' / 'world.json').read_text()).get('lands', []) if (ROOT / 'map' / 'world.json').exists() else []
+    touch['far'] = set()
+    if wl:
+        from shapely.ops import unary_union
+        L = unary_union([Polygon(p).buffer(0) for p in wl if len(p) > 2]).buffer(3)
+        for t, r, g in shapes:
+            if g.intersects(L): touch['far'] |= held(t['name'], r) - {'Uncontrolled'}
     for name in palettes():
         blk = re.search(blkre['normal light' if 'light' in name else 'normal dark'], css, re.S | re.M).group(1)
         v = dict(re.findall(r'--(\w+): (#[0-9a-fA-F]{6});', blk))
         v.update(dict(re.findall(r'--(\w+): (#[0-9a-fA-F]{6});', re.search(blkre[name], css, re.S | re.M).group(1))))
         pal = dict(palettes()[name], **{n: v[k] for n, k in BKEY.items() if k in v})
-        w = min((dE(v[a], v[b], k), a, b, k or 'normal') for a, b in [('sea', 'void'), ('free', 'void'), ('free', 'sea')] for k in [None, *M])
+        w = min((dE(v[a], v[b], k), a, b, k or 'normal') for a, b in [('sea', 'void'), ('free', 'void'), ('free', 'sea'), ('far', 'void'), ('far', 'sea'), ('far', 'free')] for k in [None, *M])
         w2 = min((dE(v[x], pal[n], k), x, n, k or 'normal') for x in touch for n in touch[x] if n in pal for k in [None, *M])
         print(f'{name:19} sea, beyond the map, unknown land: closest {w[0]:5.1f} ({w[1]}/{w[2]}, {w[3]}); against what they touch {w2[0]:5.1f} ({w2[1]}/{w2[2]}, {w2[3]})')
         if w[0] < 5.5 or w2[0] < 5.5: bad.append(f'{name}: map background colours too close ({w[0]:.1f}, {w2[0]:.1f})')

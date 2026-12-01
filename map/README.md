@@ -99,14 +99,17 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Fighting:** crosshatched regions are ones a Wind of War names that season, where the region
   changes hands that season or the next, or its territory is split between the Empire and its
   enemies. It's an approximation of "actively contested"; the panel names the reports.
-- **Sea and beyond the map:** the three named waters (the Sea of Snow, the Bay of Catazar, the Semmerlak) and
-  the open seas around the Empire are blue. The open seas come from the wiki's Tactical Master Map, the map our
-  outlines come from, so they line up exactly: `python3 -m mapbuilder.world` downloads it (cached, never
-  committed), finds its sea pattern and the far north beyond Otkodov, and writes `map/world.json`. Everything
-  else outside the wiki's map is a plain background colour (land or sea, not
-  charted). Uncontrolled places on the map, like Tsirku, keep an ordinary place colour: they are known to an
-  extent. The key lists Sea and Beyond the map; `tests/colours.py` checks these against each other and against
-  what they touch.
+- **Seas and the lands beyond the Empire:** around our outlines the map shows the seas and the lands beyond the
+  Empire, with the outer lands' names (Bittereast, the Vore, Kabania, Visokuma, Xira, Jadefall, Claudeehl,
+  Menendram, Tebukan, Turhan, Ankashun, Chaubrette, the Eastern Sea, the Sea of Sighs...). Their coastlines are
+  traced from a community-made map, used with its maker's permission (only the coastlines; the map itself is
+  not stored or shown): `python3 -m mapbuilder.coast IMAGE` separates its cyan sea from its white land, lines it
+  up with our outlines by where it writes 34 territory names (`map/coast_labels.json`; median error about 12
+  miles), and writes `map/world.json`. Before that, `python3 -m mapbuilder.world` traces the wiki's Tactical
+  Master Map seas, which stay in `world.json` as a fallback. Lands beyond are near-white in light mode and a
+  dark slate in dark mode; anything not charted is the plain background. Uncontrolled places on our map, like
+  Tsirku, keep their ordinary colour. The key lists Sea, Lands beyond the Empire and Beyond the map, and
+  `tests/colours.py` checks them against each other and against what they touch.
 - **Theme:** Auto (follows the device), Light or Dark, in the options row (under ☰ on phones), remembered on this
   device. The colours have their own light and dark sets, so this is how to compare them.
 - **Panel:** the Info tab shows the season (its changes of control and its events, each in a
@@ -367,11 +370,6 @@ Requires the archive in `wiki/` and `data/`, plus `numpy` and `opencv-python-hea
 
 ## Roadmap
 
-- **The wider world:** draw the lands and seas beyond the Empire (Bittereast, Xira, Visokuma, Menendram,
-  Chaubrette, Fjorknae, the Eastern Sea, the Sea of Sighs...) from a community-made map, if its maker allows
-  a high-resolution copy: the shapes derived at build time and the image never stored, credited and
-  non-commercial like the territory outlines, lined up with our map by a few shared places, and the outer
-  lands named faintly with links to their wiki pages where they exist. Waiting on permission.
 - **Context-aware name linking** (a lot of work): links are found by matching names, so a name that is both a
   place and something else either gets a wrong link or none. Exile, Sanctuary and Rest are never linked; a person
   or ship sharing a town's name would be linked to the town; names shared by two places aren't linked at all.

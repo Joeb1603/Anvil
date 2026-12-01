@@ -1,0 +1,145 @@
+"""The lands and seas beyond the Empire, traced from a community-made map (used with its maker's permission).
+
+    python3 -m mapbuilder.coast PATH/TO/MAP.jpg     # writes "lands", "farseas" and "names" into map/world.json
+
+Only the coastlines are traced; the map itself is never stored or shown. Its sea is a pale cyan wash and its land
+white paper, so land is "inside the frame and not sea". It is lined up with our map by a least-squares affine fit
+of where it writes each territory's name (map/coast_labels.json, read by eye) to the centres of our outlines, then
+nudged until its seas best match the wiki's Tactical Master Map seas (map/world.json "seas", from
+mapbuilder.world). Run mapbuilder.world first. Near our coasts the Tactical seas win, since they line up exactly.
+"""
+from __future__ import annotations
+
+import json
+import sys
+
+import cv2
+import numpy as np
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+
+from .geometry import MAP_DIR
+
+LABELS = MAP_DIR / "coast_labels.json"
+WORLD = MAP_DIR / "world.json"
+MILES = 900 / 1618  # miles per unit: the wiki's maps are "around 900 miles north to south"
+
+
+def polys_of(mask, off, eps=2.0, min_area=300):
+    cs, _ = cv2.findContours(mask, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    out = []
+    for c in cs:
+        c = cv2.approxPolyDP(c, eps, True)
+        if len(c) >= 3 and abs(cv2.contourArea(c)) > min_area:
+            out.append([[round(float(x) + off[0], 1), round(float(y) + off[1], 1)] for x, y in c[:, 0]])
+    return out
+
+
+def main(argv) -> int:
+    if not argv:
+        raise SystemExit(__doc__)
+    img = cv2.imread(argv[0])
+    H, W = img.shape[:2]
+    lab = json.loads(LABELS.read_text())
+    data = json.loads((MAP_DIR / "data.json").read_text())
+    terr = {t["name"]: t for t in data["territories"]}
+    world = json.loads(WORLD.read_text())
+
+    # 1. line up: where the map names each territory -> the centre of our outline
+    src, dst = [], []
+    for n, (gx, gy) in lab["territories"].items():
+        if n in terr:
+            c = unary_union([Polygon(p).buffer(0) for p in terr[n]["polys"] if len(p) > 2]).centroid
+            src.append([gx * W / 100, gy * H / 100, 1]); dst.append([c.x, c.y])
+    src, dst = np.array(src), np.array(dst)
+    A = np.linalg.lstsq(src, dst, rcond=None)[0].T
+    err = np.linalg.norm(src @ A.T - dst, axis=1) * MILES
+
+    # 2. land and sea on the community map
+    b, g, r = (img[..., i].astype(int) for i in range(3))
+    sea = (((b - r) > 6) & ((g - r) > 6)).astype(np.uint8) * 255
+    sea = cv2.morphologyEx(sea, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    sea = cv2.morphologyEx(sea, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    n_, lab_, st_, _ = cv2.connectedComponentsWithStats(sea)  # the teal lettering and border dashes are small
+    keep = np.zeros_like(sea)
+    for i in range(1, n_):
+        if st_[i, cv2.CC_STAT_AREA] > 8000:
+            keep[lab_ == i] = 255
+    sea = keep
+    fr = lab["frame"]
+    frame = np.zeros((H, W), np.uint8)
+    cv2.rectangle(frame, (int(fr[0] * W / 100), int(fr[1] * H / 100)), (int(fr[2] * W / 100), int(fr[3] * H / 100)), 255, -1)
+    sea &= frame
+    land = frame & ~sea
+    land = cv2.morphologyEx(land, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+
+    # 3. onto a canvas in our units covering the community map's frame
+    corners = np.array([[0, 0, 1], [W, 0, 1], [0, H, 1], [W, H, 1]]) @ A.T
+    x0, y0 = np.floor(corners.min(0)).astype(int); x1, y1 = np.ceil(corners.max(0)).astype(int)
+    cw, ch = x1 - x0, y1 - y0
+    tac = np.zeros((ch, cw), np.uint8)
+    path_polys = [np.round(np.array(p) - [x0, y0]).astype(np.int32) for p in world["seas"]]
+    cv2.fillPoly(tac, path_polys, 255)  # even-odd isn't needed for the match: holes are small
+    ours = np.zeros((ch, cw), np.uint8)
+    for t in data["territories"]:
+        for p in t["polys"]:
+            cv2.fillPoly(ours, [np.round(np.array(p) - [x0, y0]).astype(np.int32)], 255)
+    tframe = np.zeros_like(ours)  # where the Tactical map says something (its seas or our land)
+    tframe[(tac > 0) | (ours > 0)] = 1
+    tframe = cv2.dilate(tframe, np.ones((41, 41), np.uint8))
+
+    def warp(M, m):
+        M2 = M.copy(); M2[:, 2] -= [x0, y0]
+        return cv2.warpAffine(m, M2, (cw, ch), flags=cv2.INTER_NEAREST)
+
+    def iou(M):
+        w = warp(M, sea) > 0
+        k = tframe > 0
+        return ((w & (tac > 0) & k).sum()) / max(1, ((w | (tac > 0)) & k).sum())
+
+    # 4. nudge: shift, scale and a little rotation, to best match the Tactical seas
+    p = np.zeros(5); best = iou(A); steps = [8.0, 8.0, 0.01, 0.01, 0.5]
+    def make(q):
+        tx, ty, sx, sy, rot = q
+        c, s = np.cos(np.radians(rot)), np.sin(np.radians(rot))
+        R = np.array([[c * (1 + sx), -s], [s, c * (1 + sy)]])
+        M = A.copy(); M[:, :2] = R @ A[:, :2]
+        ctr = np.array([W / 2, H / 2, 1]) @ A.T
+        M[:, 2] = R @ (A[:, 2] - ctr) + ctr + [tx, ty]
+        return M
+    start = best
+    for _ in range(0):  # the Tactical seas are blocky, so matching them pulls the fit off the names: kept off
+        for k in range(5):
+            for sgn in (1, -1):
+                while True:
+                    q = p.copy(); q[k] += sgn * steps[k]; v = iou(make(q))
+                    if v > best + 1e-4: p, best = q, v
+                    else: break
+        steps = [s / 2 for s in steps]
+    M = make(p)
+    err2 = np.linalg.norm(src @ M.T - dst, axis=1) * MILES
+
+    # 5. land and sea beyond our outlines. The community map's coasts are far more detailed than the Tactical
+    #    map's blocky seas, so it supplies both; the Tactical seas are kept in "tseas" as the fallback.
+    wl, ws = warp(M, land), warp(M, sea)
+    clear = cv2.dilate(ours, np.ones((3, 3), np.uint8))
+    lands = cv2.morphologyEx(wl & ~clear, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    seas = cv2.morphologyEx(ws & ~clear, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    world.setdefault("tseas", world.get("seas", []))
+    world["lands"] = polys_of(lands, (x0, y0))
+    world["seas"] = polys_of(seas, (x0, y0), eps=1.5)
+    world.pop("farseas", None)
+    world["names"] = []
+    for n, v in lab["outer"].items():
+        x, y = np.array([v["at"][0] * W / 100, v["at"][1] * H / 100, 1]) @ M.T
+        world["names"].append({"n": n, "x": round(float(x), 1), "y": round(float(y), 1), "sea": bool(v.get("sea")),
+                               "u": v.get("u", ""), "rot": v.get("rot", 0)})
+    world["coast"] = {"fit_miles_median": round(float(np.median(err2)), 1), "sea_match": round(float(best), 3)}
+    WORLD.write_text(json.dumps(world, separators=(",", ":")))
+    print(f"coast: fit {np.median(err2):.1f} miles (median, worst {err2.max():.0f}); "
+          f"{len(world['lands'])} land and {len(world['seas'])} sea outlines, {len(world['names'])} names")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

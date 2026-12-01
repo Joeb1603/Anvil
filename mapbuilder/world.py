@@ -66,7 +66,10 @@ def main() -> int:
         c = cv2.approxPolyDP(c, 1.5, True)
         if len(c) >= 3 and cv2.contourArea(c) > 200:
             polys.append([[round(float(x) / s, 1), round(float(y) / s, 1)] for x, y in c[:, 0]])
-    OUT.write_text(json.dumps({"source": TITLE, "scale": round(float(s), 4), "seas": polys}, separators=(",", ":")))
+    old = json.loads(OUT.read_text()) if OUT.exists() else {}
+    old.update({"source": TITLE, "scale": round(float(s), 4), "tseas": polys})  # keeps mapbuilder.coast's work
+    old.setdefault("seas", polys)  # until a community trace replaces them
+    OUT.write_text(json.dumps(old, separators=(",", ":")))
     print(f"world: {len(polys)} sea outlines (with holes) at scale {s:.4f} -> {OUT}")
     return 0
 
