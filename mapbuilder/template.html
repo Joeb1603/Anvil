@@ -346,7 +346,7 @@ details.hist.part { margin-top: 10px; }
   .mapwrap { height: 100%; min-height: 0; border-radius: 10px; }
   #map { flex: 1; aspect-ratio: auto; min-height: 0; }
   .note, .tip { display: none !important; }
-  .peek { top: 52px; left: 8px; right: 8px; width: auto; max-height: 44%; }
+  .peek { top: 52px; left: 8px; right: 8px; width: auto; max-height: 38%; }
   .mapwrap.peeking .zoom { right: 8px; top: auto; bottom: 102px; flex-direction: row; }  /* above the closed info sheet */
   .mapwrap.peeking .keybtn { display: none; }
   .zoom { top: 8px; right: 8px; }
@@ -1536,8 +1536,9 @@ function init(D) {
     const x = PLACE[key]; if (!x || !(x.o || x.s)) return document.createDocumentFragment();
     const d = h("div", { className: "psum" });
     if (x.o) {
-      const ov = para("", x.o, { pl: {} }); d.append(h("div", { className: "psh", textContent: "Overview" }), ov);
-      if (compact && phone()) {  // a card on a phone: two lines and "More", so it fits on the screen
+      const ov = para("", x.o, { pl: {} }), short = compact && phone();
+      d.append(...(short ? [] : [h("div", { className: "psh", textContent: "Overview" })]), ov);  // a phone card has no room for the heading
+      if (short) {  // a card on a phone: two lines and "More", so it fits on the screen
         ov.classList.add("clamp"); const more = h("button", { className: "linkish moreov", textContent: "More", onclick: ev => { ev.stopPropagation();
           const c = ov.classList.toggle("clamp"); more.textContent = c ? "More" : "Less"; } }); d.append(more); }
       if (x.h) { const k = h("details", { className: "more khist" }); k.open = !compact && !!ps().open.kh;  // folded; in the panel it stays as you left it
