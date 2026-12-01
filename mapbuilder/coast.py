@@ -16,6 +16,7 @@ import sys
 import cv2
 import numpy as np
 from shapely.geometry import Polygon
+from shapely.geometry import box as sbox
 from shapely.ops import unary_union
 
 from .geometry import MAP_DIR, territory_polygons
@@ -159,23 +160,98 @@ def main(argv) -> int:
     seas = ((ws | slivers) & box & ~ours) & ~lands
     seas = cv2.morphologyEx(seas, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     # the Sea of Snow: sea within reach of its old outline, the part joined to that outline
-    reach = cv2.dilate(sea_t, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (81, 81)))
-    sos = box & ~lands & ~ourd & reach
+    # its sea from the wedge across to our coast, but no further south than the wedge goes
+    reach = cv2.dilate(sea_t, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (241, 241)))
+    reach[np.nonzero(sea_t.any(axis=1))[0].max() + 10:] = 0
+    sos = box & ~lands & ~land_t & reach
     n_, lab_, st_, _ = cv2.connectedComponentsWithStats(sos)
     hit = {int(v) for v in np.unique(lab_[(sea_t > 0) & (sos > 0)]) if v}
     sos = np.isin(lab_, list(hit)).astype(np.uint8) * 255
-    world["seaterr"] = {"Sea of Snow": polys_of(sos, (x0, y0), eps=6, min_area=2000)}
-    world["box"] = [round(float(bx0 + x0), 1), round(float(by0 + y0), 1), round(float(bx1 + x0), 1), round(float(by1 + y0), 1)]
+    allt = land_t | sos  # everything of ours, drawn over the lands beyond
+    for t in data["territories"]:
+        if t.get("sea") and t["name"] not in RESHAPE:
+            for p in t["polys"]:
+                cv2.fillPoly(allt, [np.round(np.array(p) - [x0, y0]).astype(np.int32)], 255)
+    disc = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    edge = box & ~cv2.erode(box, disc(12))
+    # on the grid: the lands run under our outlines and out to the square's edge (never into open sea); sea too thin
+    # to be real (a channel between land and ours, the needle tip of an inlet) becomes land; land too thin to be real
+    # becomes sea; and the lands beyond all reach the square's edge, so pieces inside it are strays
+    m = lands | (cv2.dilate(lands, disc(14)) & (allt | edge) & box)
+    free = box & ~m & ~land_t  # the sea territories are open sea: a gap beside them is part of it
+    thin = free & ~cv2.morphologyEx(free, cv2.MORPH_OPEN, disc(9))
+    n_, lab_, _, _ = cv2.connectedComponentsWithStats(thin)
+    m = m | (np.isin(lab_, [int(v) for v in np.unique(lab_[(cv2.dilate(m, disc(3)) > 0) & (thin > 0)]) if v]).astype(np.uint8) * 255)
+    vis = m & ~allt
+    m = m & ~(vis & ~cv2.morphologyEx(vis, cv2.MORPH_OPEN, disc(5)))
+    n_, lab_, _, _ = cv2.connectedComponentsWithStats(m)
+    rim = np.unique(np.concatenate([lab_[0], lab_[-1], lab_[:, 0], lab_[:, -1], lab_[edge > 0]]))
+    lands = np.isin(lab_, [int(v) for v in rim if v]).astype(np.uint8) * 255
+    world["box"] = [round(float(bx0 + x0), 1), round(float(by0 + y0), 1), round(float(bx1 - 1 + x0), 1), round(float(by1 - 1 + y0), 1)]  # outlines run through pixel centres
     world.setdefault("tseas", world.get("seas", []))
-    # straight-edged like the Tactical outlines; inside the square everything that isn't land is sea, so the page
-    # paints the square as sea and the lands on top (no gaps between separately simplified coasts)
-    world["lands"] = polys_of(lands, (x0, y0), eps=6, min_area=600)
-    world["seas"] = polys_of(seas, (x0, y0), eps=6)
+    # as shapes: straight-edged like the Tactical outlines, then our outlines cut out of them exactly, so every shared
+    # border is the same line and nothing (no hairline of sea or land) can open up between separately simplified
+    # outlines. The page paints the square as sea, then the lands, the waves and our territories.
+    def shape(mask, eps):
+        g = Polygon()
+        for p in polys_of(mask, (x0, y0), eps=eps, min_area=600):
+            g = g.symmetric_difference(Polygon(p).buffer(0))  # even-odd: outlines and their holes
+        return g
+    def despike(r):  # a corner that turns straight back is a spike of no width: it draws as a stray tick
+        changed = True
+        while changed and len(r) > 3:
+            changed = False
+            for i in range(len(r)):
+                a, b, c = np.array(r[i - 1]), np.array(r[i]), np.array(r[(i + 1) % len(r)])
+                u, v = a - b, c - b
+                if np.linalg.norm(u) and np.linalg.norm(v) and u @ v / (np.linalg.norm(u) * np.linalg.norm(v)) > 0.985:
+                    del r[i]; changed = True; break
+        return r
+    def rings(g, min_area=0):
+        out = []
+        for q in getattr(g, "geoms", [g]):
+            if q.geom_type != "Polygon" or q.area <= min_area:
+                continue
+            for r in [q.exterior, *q.interiors]:
+                out.append(despike([[round(x, 1), round(y, 1)] for x, y in list(r.coords)[:-1]]))
+        return out
+    B = sbox(*world["box"])
+    TL = unary_union([Polygon(p).buffer(0) for t in data["territories"] if not t.get("sea") for p in t["polys"] if len(p) > 2])
+    TS = unary_union([Polygon(p).buffer(0) for t in data["territories"] if t.get("sea") and t["name"] not in RESHAPE
+                      for p in t["polys"] if len(p) > 2])
+    L0 = shape(lands, 6).intersection(B).difference(TL).difference(TS)
+    S = shape(sos, 6)  # the Sea of Snow, closed up to our coast across the gap simplifying leaves, never over land
+    S = unary_union([S, S.buffer(9, join_style=2).intersection(TL.buffer(9, join_style=2))]).intersection(B).difference(TL).difference(TS).difference(L0)
+    S = unary_union([q for q in getattr(S, "geoms", [S]) if q.area > 2000])
+    world["seaterr"] = {"Sea of Snow": rings(S)}
+    L = shape(lands, 6).intersection(B).difference(TL).difference(TS).difference(S)
+    rim_ = B.difference(B.buffer(-10, join_style=2))  # straightening pulls the lands in from the square's edge: back out to it
+    L = unary_union([L, rim_.intersection(L.buffer(10, join_style=2))]).intersection(B).difference(TL).difference(TS).difference(S)
+    L = L.buffer(-2, join_style=2).buffer(2, join_style=2).intersection(B).difference(TL).difference(TS).difference(S)  # no hairlines
+    # needles of sea left where three outlines meet (narrower than about 4 miles): land
+    for _ in range(2):
+        G = B.difference(L).difference(TL).difference(TS)
+        needles = G.difference(G.buffer(-4.5, join_style=2).buffer(4.5, join_style=2))
+        needles = unary_union([q for q in getattr(needles, "geoms", [needles]) if q.geom_type == "Polygon" and q.intersects(L.buffer(0.5)) and q.area < 400])
+        L = unary_union([L, needles]).buffer(0)
+        S = S.difference(L)
+    world["seaterr"] = {"Sea of Snow": rings(unary_union([q for q in getattr(S, "geoms", [S]) if q.area > 2000]))}
+    L = L.buffer(-0.5, join_style=2).buffer(0.5, join_style=2).simplify(0.3)  # no zero-width spikes (they draw as ticks)
+    world["lands"] = rings(L, 300)
+    world["seas"] = rings(B.difference(L).difference(TL).difference(TS).difference(S), 50)  # where the waves go
+    # the grid again, from the shapes, for placing names
+    def grid(g):
+        mk = np.zeros_like(lands)
+        for r in rings(g):
+            one = np.zeros_like(lands); cv2.fillPoly(one, [np.round(np.array(r) - [x0, y0]).astype(np.int32)], 255); mk ^= one
+        return mk
+    lands, seas = grid(L), grid(B.difference(L).difference(TL).difference(TS).difference(S))
+    allt = allt | grid(S)
     world.pop("farseas", None)
     # names: upright, each on its own land or sea (never on ours), moved to the nearest roomy spot of that kind
     # within about 45 miles if the map writes it elsewhere, else left out
     world["names"] = []
-    room = {k: cv2.distanceTransform((m > 0).astype(np.uint8), cv2.DIST_L2, 5) for k, m in (("land", lands), ("sea", seas))}
+    room = {k: cv2.distanceTransform((m > 0).astype(np.uint8), cv2.DIST_L2, 5) for k, m in (("land", lands & ~allt), ("sea", seas & ~allt))}
     for n, v in lab["outer"].items():
         x, y = np.array([v["at"][0] * W / 100, v["at"][1] * H / 100, 1]) @ M.T
         cx, cy = int(round(x - x0)), int(round(y - y0))

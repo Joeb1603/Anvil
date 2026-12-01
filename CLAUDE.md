@@ -61,4 +61,6 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
 - Read each screenshot as the person would (see tests/ui/README.md): say what they're looking at and expect, check
   the map, card, panel and title agree, then the layout. Look at whole screens, and at chains of links, not single
   hops.
+- After any coastline change, run `python3 tests/coast.py` and read zoomed close-ups all round the coasts
+  (`tests/ui/coast_zoom.js`), light and dark; slivers only show zoomed in.
 - When the user finds a problem, fix it, then work out why testing missed it and improve the tests to match.

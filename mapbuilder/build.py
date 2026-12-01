@@ -123,6 +123,7 @@ def adjacency(terr):
 
 
 def centre_of(polys):
+    polys = [[[int(round(x)), int(round(y))] for x, y in poly] for poly in polys]  # whole units for the grid
     xs = [p[0] for poly in polys for p in poly]
     ys = [p[1] for poly in polys for p in poly]
     x0, y0 = min(xs), min(ys)
@@ -473,7 +474,7 @@ def build(archive_links=True):
     _w = json.loads((MAP_DIR / "world.json").read_text()) if (MAP_DIR / "world.json").exists() else {}
     for _n, _ps in (_w.get("seaterr") or {}).items():
         if _n in terr and _ps:
-            terr[_n]["polys"] = [[[int(round(x)), int(round(y))] for x, y in p] for p in _ps]
+            terr[_n]["polys"] = _ps
     shapes = json.loads((MAP_DIR / "region_shapes.json").read_text())
     ev = json.loads((MAP_DIR / "events.json").read_text())
     seasons = ev["seasons"]

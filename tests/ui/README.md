@@ -65,6 +65,12 @@ not the `__atlas` helpers); test the moments around the change, not just the cha
 phone turned sideways, a panel open); look at every screen after every action, not only the ones you expect to
 change; and ask "would someone using this be happy right now", not only "did my change work".
 
+**Coastlines.** After any change to the coasts (`mapbuilder/coast.py`, `map/world.json` or the outlines) run
+`python3 tests/coast.py` (no browser needed: rasterises what the page draws and fails on any sliver of sea or land,
+any spike, or Fjorknae cut off from the land it joins), then `node tests/ui/coast_zoom.js OUT POINTS.json` with points
+all round our coast and the square's edges, and read every close-up, light and dark. Slivers only show zoomed in:
+the whole-map shots in the tour never catch them.
+
 `tests/colours.py` (no browser needed) checks the nation colours in all four sets (normal and colour-blind mode,
 light and dark) stay distinct for neighbours and, in colour-blind mode, for any two nations, under simulated
 colour blindness. Run it after any colour change.
