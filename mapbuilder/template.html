@@ -233,11 +233,6 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
 .ev a.full { display: inline-block; margin-top: 3px; font-size: .85rem; color: var(--accent); }
 .alsom { margin: 12px 0 2px; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
 .ev p { margin: 2px 0 0; color: var(--ink); font-size: .92rem; }
-#pbody .ev { padding: 6px 0; }
-#pbody .ev .evt { font-size: .88rem; }
-#pbody .ev p { font-size: .82rem; line-height: 1.45; }
-#pbody .ev .meta { font-size: .72rem; }
-#pbody .ev details.more summary, #pbody .ev a.full { font-size: .78rem; }
 .tag { border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; font-size: .76rem; color: var(--ink); white-space: nowrap; }
 .chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .chips button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 2px 9px; cursor: pointer; font-size: .82rem; }
@@ -586,7 +581,7 @@ function init(D) {
   { const p = el("pattern", { id: "fightpat", width: 8, height: 8, patternUnits: "userSpaceOnUse" }, defs);
     p.innerHTML = '<path d="M0 0L8 8M8 0L0 8" style="stroke:var(--ink);stroke-width:1.3;opacity:.75"/>'; }
   { const p = el("pattern", { id: "sentpat", width: 9, height: 9, patternUnits: "userSpaceOnUse", patternTransform: "rotate(135)" }, defs);
-    p.innerHTML = '<circle cx="2.5" cy="2.5" r="2.3" style="fill:#000"/><circle cx="2.5" cy="2.5" r="1.5" style="fill:#fff"/>'; }
+    p.innerHTML = '<circle cx="4.5" cy="4.5" r="2.4" style="fill:#fff;stroke:#000;stroke-width:.7"/>'; }
   mkPat("dots", '<circle cx="3.5" cy="3.5" r="1.5" style="fill:var(--surface);opacity:.8"/>');
   // colour-blind mode: a texture of its own for each Imperial nation, so no two can be confused whatever colours
   // the eye sees (barbarians keep their diagonal stripes, so stripes still mean "outside the Empire"). Each mark is
@@ -733,7 +728,10 @@ function init(D) {
     if (!st.front || !D.frontiers) return;
     // armies-sent outlines: thin at the home view, like a border line, heavier as you zoom in
     { const sw = Math.min(2.4, 1.1 + 0.3 * (st.k - 1)); svg.style.setProperty("--sentw", sw + "px");
-      svg.style.setProperty("--sentdash", `${(sw * 3.2).toFixed(1)} ${(sw * 2).toFixed(1)}`); svg.style.setProperty("--sentdot", Math.min(1, 0.85 + 0.05 * (st.k - 1)).toFixed(2)); }
+      svg.style.setProperty("--sentdash", `${(sw * 3.2).toFixed(1)} ${(sw * 2).toFixed(1)}`); svg.style.setProperty("--sentdot", 1);
+      // the dots keep one size on screen at every zoom (about 5px across, 9px apart), so they show on busy land too
+      const ppu = svg.getBoundingClientRect().width / vw * st.k, sp = $("sentpat");
+      if (ppu > 0) sp.setAttribute("patternTransform", `rotate(135) scale(${(9 / (9 * ppu)).toFixed(4)})`); }
     const w = 2 * Math.min(2.2, 1.3 + 0.08 * (st.k - 1));  // visible width 1.3-2.2px
     for (const x of frPool) x.line.style.strokeWidth = w + "px";
     const k = D.frontiers.season[st.s]; if (k === frShown) return; frShown = k;
@@ -1963,7 +1961,7 @@ function init(D) {
   function seasonAndHistory(b, chNow, evNowAll, chBefore, evBeforeAll, later, withPlace, ctxOf = () => null, between = null, gains = false, lead = null) {
     const P = ps(), evNow = evNowAll.filter(e => P.types.has(e.ty)), evBefore = evBeforeAll.filter(e => P.htypes.has(e.ty));
     const chips = (set, tag, label) => h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: label }), typeChips(set, tag));
-    const fold = (box, key, title, cls = "hist") => { const d = h("details", { className: cls }); d.open = key in P.open ? !!P.open[key] : key === "ev" && !phone();  // a page's Events open on a big screen
+    const fold = (box, key, title, cls = "hist") => { const d = h("details", { className: cls }); d.open = !!P.open[key];  // closed until opened, then as you left it
       d.addEventListener("toggle", () => { P.open[key] = d.open; }); d.append(h("summary", { textContent: title })); box.append(d); return d; };
     b.append(h("h3", { textContent: `In ${S[st.s]}` })); if (lead) lead();
     if (!chNow.length && !evNowAll.length) b.append(h("div", { className: "empty", textContent: "Nothing recorded this season." }));

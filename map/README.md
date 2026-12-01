@@ -146,13 +146,12 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Fading:** a place or nation picked from a list fades everything else, drawn over a dark layer so faded land
   goes darker in light mode as well as dark; the seas and lands beyond darken with it.
 - **Keys:** ← and → step the timeline (as do [ and ]); once you've clicked the map, the arrows pan it instead.
-- **Events in the panel** are set a size smaller than the rest of the text, so more fit on screen.
 - **Smooth panning:** the map moves at once while you pan or pinch, and names, counts and line widths are laid out
   again a tenth of a second after it stops (about twice as smooth on a phone).
 - **Order:** Events come before Changes of control everywhere (the season overview, place and nation pages, and
   Earlier history). A card with fighting says where and from which reports, as the panel does.
-- **Big screens:** Pre-Anvil, At Anvil and a page's Events start open (closed on a phone); either way they stay as
-  you leave them on that page.
+- **Big screens:** Pre-Anvil and At Anvil start open (closed on a phone); a place's or nation's Events box starts
+  closed everywhere. Either way they stay as you leave them on that page.
 - **Place pages** are laid out like a nation's: the summary with its wiki link; In <season> (this season's fighting
   and armies sent at the top, then changes of control and events); the place's lands (towns, regions, exploration)
   where a nation lists its lands; then Earlier history.
@@ -218,7 +217,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   middle of the part you can see beside the card (or below it on phones), sliding past its edges if needed. The card always describes the season on the timeline:
   step or play the timeline and it updates in place.
 - **Armies sent and fighting reported:** two marks, intent and results, region by region where the sources say.
-  - **Armies sent** (white dashed outline with a thin dark edge, and bold white dots ringed in black; thin at the home view, heavier zoomed in): where the Military
+  - **Armies sent** (white dashed outline with a thin dark edge, and solid white dots with a thin black edge, kept about 5px across at every zoom; thin at the home view, heavier zoomed in): where the Military
     Council sent fighting armies at the last Anvil (from the archived orders pages, `army_orders` in
     `mapbuilder/build.py`; billeting, tending the fallen, forced marches and the like are left out). An order that
     names a region ("Secure Beladrarsh") marks just that region when every army sent to the territory names one;
