@@ -280,6 +280,27 @@ def main(argv) -> int:
         i = np.unravel_index(np.argmin(d2), d2.shape)
         world["names"].append({"n": n, "x": round(float(xs_[i] + x0), 1), "y": round(float(ys_[i] + y0), 1),
                                "sea": bool(v.get("sea")), "u": v.get("u", "")})
+    # rough borders between the named lands beyond: halfway between each pair of names (a Voronoi diagram), only over
+    # their land and clear of ours. A guess, drawn dashed and fading out away from the Empire.
+    from shapely.geometry import MultiPoint
+    from shapely.ops import voronoi_diagram
+    pts = [(n["x"], n["y"]) for n in world["names"] if not n["sea"]]
+    world["borders"] = []
+    if len(pts) > 1:
+        bx = world["box"]
+        V = list(voronoi_diagram(MultiPoint(pts), envelope=sbox(bx[0] - 500, bx[1] - 500, bx[2] + 500, bx[3] + 500)).geoms)
+        LL = Polygon()
+        for r in world["lands"]:
+            LL = LL.symmetric_difference(Polygon(r).buffer(0))
+        inner, clear = LL.buffer(-3), TL.buffer(4)
+        for i in range(len(V)):
+            for j in range(i + 1, len(V)):
+                e = V[i].intersection(V[j])
+                if e.length:
+                    seg = e.intersection(inner).difference(clear)
+                    for g in getattr(seg, "geoms", [seg]):
+                        if g.geom_type == "LineString" and g.length > 15:
+                            world["borders"].append([[round(x, 1), round(y, 1)] for x, y in g.coords])
     world["coast"] = {"fit_miles_median": round(float(np.median(err2)), 1), "sea_match": round(float(best), 3)}
     WORLD.write_text(json.dumps(world, separators=(",", ":")))
     print(f"coast: fit {np.median(err2):.1f} miles (median, worst {err2.max():.0f}); "

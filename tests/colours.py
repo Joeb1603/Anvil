@@ -137,7 +137,7 @@ def main():
         v = dict(re.findall(r'--(\w+): (#[0-9a-fA-F]{6});', blk))
         v.update(dict(re.findall(r'--(\w+): (#[0-9a-fA-F]{6});', re.search(blkre[name], css, re.S | re.M).group(1))))
         pal = dict(palettes()[name], **{n: v[k] for n, k in BKEY.items() if k in v})
-        w = min((dE(v[a], v[b], k), a, b, k or 'normal') for a, b in [('sea', 'void'), ('free', 'void'), ('free', 'sea'), ('far', 'void'), ('far', 'sea'), ('far', 'free')] for k in [None, *M])
+        w = min((dE(v[a], v[b], k), a, b, k or 'normal') for a, b in [('free', 'sea'), ('far', 'sea'), ('far', 'free')] for k in [None, *M])  # not against the background (void): the square fades into it on purpose
         w2 = min((dE(v[x], pal[n], k), x, n, k or 'normal') for x in touch for n in touch[x] if n in pal for k in [None, *M])
         print(f'{name:19} sea, beyond the map, unknown land: closest {w[0]:5.1f} ({w[1]}/{w[2]}, {w[3]}); against what they touch {w2[0]:5.1f} ({w2[1]}/{w2[2]}, {w2[3]})')
         if w[0] < 5.5 or w2[0] < 5.5: bad.append(f'{name}: map background colours too close ({w[0]:.1f}, {w2[0]:.1f})')
