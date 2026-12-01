@@ -27,8 +27,8 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
     their summaries.
   - A Claude session shouldn't start extra runs by hand (a backlog, a full rerun, a new prompt that redoes
     everything) without asking first, because those can cost several dollars at once.
-- Roadmap (`map/README.md`): the "This season" box, planned for when there's more API credit, and context-aware
-  name linking.
+- Roadmap (`map/README.md`): the "This season" box, planned for when there's more API credit; context-aware
+  name linking; the wider world beyond the Empire, from a community map once its maker gives permission.
 
 ## Settled design decisions (don't reopen them without asking)
 - **Labels:** Auto changes by zoom (nations, then territories from k 2.2, then regions from k 4.5). Nations shows
