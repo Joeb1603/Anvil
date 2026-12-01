@@ -99,8 +99,11 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Fighting:** crosshatched regions are ones a Wind of War names that season, where the region
   changes hands that season or the next, or its territory is split between the Empire and its
   enemies. It's an approximation of "actively contested"; the panel names the reports.
-- **Sea and beyond the map:** the three waters the wiki maps (the Sea of Snow, the Bay of Catazar, the
-  Semmerlak) are blue, and everything outside the wiki's map is a plain background colour (land or sea, not
+- **Sea and beyond the map:** the three named waters (the Sea of Snow, the Bay of Catazar, the Semmerlak) and
+  the open seas around the Empire are blue. The open seas come from the wiki's Tactical Master Map, the map our
+  outlines come from, so they line up exactly: `python3 -m mapbuilder.world` downloads it (cached, never
+  committed), finds its sea pattern and the far north beyond Otkodov, and writes `map/world.json`. Everything
+  else outside the wiki's map is a plain background colour (land or sea, not
   charted). Uncontrolled places on the map, like Tsirku, keep an ordinary place colour: they are known to an
   extent. The key lists Sea and Beyond the map; `tests/colours.py` checks these against each other and against
   what they touch.

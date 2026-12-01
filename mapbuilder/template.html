@@ -79,7 +79,8 @@ a { color: var(--accent); }
 #map[data-lines="none"] .outline:not(.sel) { stroke-opacity: 0; }
 .cell.dim, .pat.dim, .fight.dim { opacity: .18; }
 .pat { pointer-events: none; }
-.sea { fill: var(--sea); stroke: none; }
+.sea, .wsea { fill: var(--sea); stroke: none; }
+.wsea { pointer-events: none; }
 .outline { fill: none; stroke: var(--bline); stroke-width: 1.3; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
 .outline.sel { stroke: var(--ink); stroke-width: 3.2; }
 .outline.approx { stroke-dasharray: 6 4; }
@@ -553,7 +554,10 @@ function init(D) {
     return `url("data:image/svg+xml,${encodeURIComponent(svgs)}")`; };
   let cbOn = false; try { cbOn = localStorage.getItem("atlas.cb") === "1"; } catch (e) {}
   document.documentElement.toggleAttribute("data-cb", cbOn);  // swaps in the colour-blind palette (CSS)
-  const vp = el("g", {}, svg), gLand = el("g", {}, vp), gOut = el("g", {}, vp), natLine = el("path", { class: "natline" }, vp), gFront = el("g", {}, vp), gFight = el("g", {}, vp), gFeat = el("g", {}, vp), gSel = el("g", {}, vp), gLab = el("g", {}, vp), gNat = el("g", {}, vp), gMark = el("g", {}, vp);
+  const vp = el("g", {}, svg);
+  // the open seas around the Empire, from the wiki's Tactical Master Map (mapbuilder/world.py), under everything
+  if ((D.world || []).length) el("path", { class: "wsea", d: D.world.map(p => "M" + p.join("L") + "Z").join(""), "fill-rule": "evenodd" }, vp);
+  const gLand = el("g", {}, vp), gOut = el("g", {}, vp), natLine = el("path", { class: "natline" }, vp), gFront = el("g", {}, vp), gFight = el("g", {}, vp), gFeat = el("g", {}, vp), gSel = el("g", {}, vp), gLab = el("g", {}, vp), gNat = el("g", {}, vp), gMark = el("g", {}, vp);
   const cells = [];
   for (const t of T) {
     const parts = t.regions.length ? t.regions : [{ name: "", polys: t.polys }];
