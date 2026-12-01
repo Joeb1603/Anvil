@@ -140,6 +140,8 @@ fs.mkdirSync(OUT, { recursive: true });
     phone ? await p.touchscreen.tap(...wm) : await p.mouse.click(...wm); await hop('1_wintermark_on_map');
     await sheet(); const kh = p.locator('#pbody details.khist > summary'); if (await kh.count()) { await kh.scrollIntoViewIfNeeded(); await kh.click(); }
     const a1 = await tapLink('#pbody details.khist'); await hop('2_card_' + a1);
+    { const lit = await p.evaluate(() => [...document.querySelectorAll('#map path.sea:not(.wrip)')].filter(e => !e.classList.contains('dim')).length);  // sea territories fade with the land
+      if (await p.locator('#peek:not([hidden])').count() && lit) errors.push(`${name}: a card is open but ${lit} sea${lit === 1 ? '' : 's'} didn't fade with the land`); }
     const a2 = await tapLink('#peek'); await hop('3_card_' + a2);
     const a3 = await tapLink('#peek'); await hop('4_card_' + a3);
     if (await p.locator('#peek .pback').count()) { const want = lastTop; await p.locator('#peek .pback').click(); await hop('5_card_back');

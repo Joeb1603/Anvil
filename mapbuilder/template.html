@@ -77,9 +77,11 @@ a { color: var(--accent); }
 #map[data-lines="regions"] .cell { stroke-opacity: .85; stroke-width: 0.8; }
 #map[data-lines="none"] .cell { stroke-opacity: 0; }
 #map[data-lines="none"] .outline:not(.sel) { stroke-opacity: 0; }
-.cell.dim, .pat.dim, .fight.dim, .sent.dim { opacity: .18; }
+.cell.dim, .sea.dim, .pat.dim, .fight.dim, .sent.dim { opacity: .18; }
 .dimback { fill: #2c333c; pointer-events: none; }
 .dimworld { fill: #0e1217; opacity: .5; pointer-events: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dimback { fill: #07090c; } :root:not([data-theme="light"]) .dimworld { opacity: .72; } }
+:root[data-theme="dark"] .dimback { fill: #07090c; } :root[data-theme="dark"] .dimworld { opacity: .72; }  /* dark land needs a darker fade to show */
 .pat { pointer-events: none; }
 .wsea { fill: var(--sea); stroke: none; }
 .sea { fill: url(#waves); stroke: none; }
@@ -966,7 +968,7 @@ function init(D) {
       let out = false;
       // a nation picked in the Nations tab fades everything else; clicks on the map only outline
       if (peekState) { const pt = peekState.target;
-        out = pt.kind === "n" ? hid !== pt.name : c.t.name !== pt.t || (pt.kind === "r" && c.r !== pt.r); }
+        out = pt.kind === "n" ? hid !== pt.name : c.t.name !== pt.t || ((pt.kind === "r" || pt.kind === "p") && c.r !== pt.r); }  // a town lights its own region
       else if (st.iso && st.isoFrom === "list") out = hid !== st.iso;
       else if (st.ev && !st.sel && !st.iso && !st.feat) out = !st.ev.pl[c.t.name];
       else if (st.sel && st.fromList) out = c.t.name !== st.sel.t || (!!st.sel.r && c.r !== st.sel.r);
@@ -977,7 +979,10 @@ function init(D) {
         c.sentEl.style.display = st.fight && rs && rs.has(c.r) ? "" : "none"; }
     }
     fEdge.setAttribute("d", st.fight ? pathOf((D.fightEdge || {})[st.s] || []) : "");
-    { const dim = cells.some(c => c.base.classList.contains("dim")); dimBack.style.display = dimWorld.style.display = dim ? "" : "none"; }
+    { const dim = cells.some(c => !c.t.sea && c.base.classList.contains("dim")); dimBack.style.display = dimWorld.style.display = dim ? "" : "none";
+      // seas (skipped above: who holds them doesn't change their colour) fade with the land, unless a sea is what's in view
+      const look = peekState ? peekState.target.t : st.sel ? st.sel.t : null;
+      for (const c of cells) if (c.t.sea) c.base.classList.toggle("dim", dim && c.t.name !== look); }
     // the dashes (armies sent, the fighting's border) stay at full strength when a place is selected: they're the
     // season's military picture, not part of the selection
     for (const t of T) {

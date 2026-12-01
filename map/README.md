@@ -144,7 +144,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   Spending is recorded in `summaries_cost.json` and capped at $95 in total (the full history cost
   $67.25: a 20-event pilot plus one batch of 1,951).
 - **Fading:** a place or nation picked from a list fades everything else, drawn over a dark layer so faded land
-  goes darker in light mode as well as dark; the seas and lands beyond darken with it.
+  goes darker in light mode as well as dark; the seas (the Bay of Catazar, the Sea of Snow) and the lands beyond
+  darken with it. A town's card lights only its own region.
 - **Keys:** ← and → step the timeline (as do [ and ]); once you've clicked the map, the arrows pan it instead.
 - **Smooth panning:** the map moves at once while you pan or pinch, and names, counts and line widths are laid out
   again a tenth of a second after it stops (about twice as smooth on a phone).
