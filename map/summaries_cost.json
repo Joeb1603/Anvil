@@ -1,5 +1,5 @@
 {
-"dollars": 78.8892,
+"dollars": 78.8977,
 "runs": [
 {
 "direct": true,
@@ -59,6 +59,12 @@
 "dollars": 2.0709,
 "failed": 0,
 "towns": 635
+},
+{
+"batch": "msgbatch_01NQ4CcosBgAsRkmUCCmkVPP",
+"dollars": 0.0085,
+"failed": 0,
+"seasons": 1
 }
 ]
 }
