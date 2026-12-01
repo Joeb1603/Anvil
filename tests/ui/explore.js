@@ -73,6 +73,12 @@ function invariants(phone) {  // runs in the page
     // while a card shows another place, the map frames the card's place, so the panel's selection may be out of view
     const pk = document.getElementById('peek'), card = pk && !pk.hidden ? (pk.querySelector('h3') || {}).textContent : '';
     if (r && r.width && (!card || card === name) && (r.right < svg.left || r.left > svg.right || r.bottom < svg.top || r.top > svg.bottom)) out.push(`selected "${name}" is off the map view`); }
+  // a card's events sit in a fold, each with Read more / Read full article, as everywhere else
+  { const pk = document.getElementById('peek');
+    if (pk && !pk.hidden) { const loose = [...pk.querySelectorAll('.ev, .pev')].filter(e => !e.closest('details.hist'));
+      if (loose.length) out.push(`a card lists ${loose.length} event(s) outside an Events fold`);
+      const bare = [...pk.querySelectorAll('details.hist .ev')].filter(e => !e.querySelector('a.full'));
+      if (bare.length) out.push(`${bare.length} event(s) in a card have no "Read full article" link`); } }
   // one place lit at a time: while a card shows a place, the panel's outline of another place mustn't stay on the map
   { const pk = document.getElementById('peek'), sl = document.querySelector('.selline'), pl = document.querySelector('.peekline');
     if (pk && !pk.hidden && pl && pl.getAttribute('d') && sl && sl.getAttribute('d') && sl.getAttribute('d') !== pl.getAttribute('d')) {

@@ -73,7 +73,8 @@ fs.mkdirSync(OUT, { recursive: true });
     // a town's card, from its name in running text, then an event from it
     const tl = p.locator(`#pbody .psum button.plink:text-is("${tn}")`).first();
     if (await tl.count()) { await tl.click(); await p.waitForTimeout(1200); await shot('town_card', null, '#peek');
-      const ev = p.locator('#peek .pev button.linkish').first(); if (await ev.count()) { await ev.click(); await p.waitForTimeout(1000); await sheet(); await shot('event'); } }
+      const ef = p.locator('#peek details.hist > summary').first();  // the card's events, folded as everywhere else
+      if (await ef.count()) { await ef.click(); await p.waitForTimeout(300); await shot('town_card_events', '#peek details.hist .ev', '#peek'); } }
     // a phone turned sideways with a place picked and the panel open: the place must stay in view beside the panel
     if (phone) { await search('Raineach'); const vp = p.viewportSize(); await p.setViewportSize({ width: vp.height + 180, height: vp.width }); await p.waitForTimeout(900);
       const seen = await p.evaluate(() => { const r = document.querySelector('.selline').getBoundingClientRect(), m = document.getElementById('map').getBoundingClientRect(), pn = document.getElementById('panel').getBoundingClientRect();

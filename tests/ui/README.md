@@ -37,7 +37,8 @@ misses. Serve the map first, then run a check:
   is only for names in running text, a quick look that leaves the page you're reading in place ("open a town from
   Towns and places" fails otherwise, and so does the tour). The tour also turns the phone sideways with a place picked and the panel open, and fails unless the place is
   in view beside the panel: the map used to treat the sideways panel as if it covered the bottom, and zoomed right
-  out. Then look through the screenshots too: the
+  out. It also fails if a card lists events outside an "Events" fold, or without "Read full article": cards had
+  their own short lists until the user pointed out they should match everywhere else. Then look through the screenshots too: the
   flags catch the mechanical problems, your eye catches the rest. Check it wrote `<outdir>/report.json`; a run
   that died early must not pass for a clean one. Run several seeds after any change.
 

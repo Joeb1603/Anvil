@@ -81,7 +81,7 @@ a { color: var(--accent); }
 .pat { pointer-events: none; }
 .sea, .wsea { fill: var(--sea); stroke: none; }
 .wland { fill: var(--far); stroke: color-mix(in srgb, var(--far) 70%, var(--ink)); stroke-width: .6; vector-effect: non-scaling-stroke; }
-.farname { font-family: var(--display); font-style: italic; font-size: 26px; letter-spacing: .12em; fill: color-mix(in srgb, var(--ink) 45%, var(--far)); text-anchor: middle; dominant-baseline: central; pointer-events: none; text-transform: uppercase; }
+.farname { font-family: var(--display); font-style: italic; font-size: 17px; letter-spacing: .1em; fill: color-mix(in srgb, var(--ink) 45%, var(--far)); text-anchor: middle; dominant-baseline: central; pointer-events: none; text-transform: uppercase; }
 .farname.seaname { fill: color-mix(in srgb, var(--ink) 40%, var(--sea)); }
 #map[data-lines="none"] .farnames { display: none; }
 .wsea { pointer-events: none; }
@@ -567,7 +567,7 @@ function init(D) {
   if ((W_.lands || []).length) { const lp = el("path", { class: "wland", d: wpath(W_.lands), "fill-rule": "evenodd" }, vp);
     el("title", {}, lp).textContent = "Beyond the Empire"; }
   const gFar = el("g", { class: "farnames" }, vp);
-  for (const n of W_.names || []) { const t = el("text", { x: n.x, y: n.y, class: "farname" + (n.sea ? " seaname" : ""), transform: n.rot ? `rotate(${n.rot} ${n.x} ${n.y})` : "" }, gFar); t.textContent = n.n; }
+  for (const n of W_.names || []) { const t = el("text", { x: n.x, y: n.y, class: "farname" + (n.sea ? " seaname" : "") }, gFar); t.textContent = n.n; }
   const gLand = el("g", {}, vp), gOut = el("g", {}, vp), natLine = el("path", { class: "natline" }, vp), gFront = el("g", {}, vp), gFight = el("g", {}, vp), gFeat = el("g", {}, vp), gSel = el("g", {}, vp), gLab = el("g", {}, vp), gNat = el("g", {}, vp), gMark = el("g", {}, vp);
   const cells = [];
   for (const t of T) {
@@ -1531,8 +1531,8 @@ function init(D) {
       pk.append(placeSummary("n:" + id, nationUrl(id), true));
       const ch = D.control.changes.filter(c => c.kind !== "status" && c.s <= st.s && (c.h === id || c.ph === id)).sort((a, c) => c.s - a.s).slice(0, 3);
       if (ch.length) { pk.append(h("div", { className: "sub", textContent: "Latest gains and losses" })); ch.forEach(c => pk.append(changeItem(c, true))); }
-      const mine = evs.filter(e => SUM[e.ti] && (SUM[e.ti].n || {})[hname(id)] && !(SUM[e.ti].n[hname(id)].p)).slice(0, 3);
-      mine.forEach(e => pk.append(h("div", { className: "pev" }, h("b", { textContent: e.ti }), para("", lineFor(e, { k: "n", id: hname(id) }).t, e))));
+      const mine = evs.filter(e => SUM[e.ti] && (SUM[e.ti].n || {})[hname(id)]);
+      cardEvents(pk, `Events in ${S[st.s]}`, mine, false, () => ({ k: "n", id: hname(id) }));
       if (!refresh) frameNation(id); peekLine.setAttribute("d", cells.filter(c => !c.t.sea && c.hid === id).map(c => c.base.getAttribute("d")).join(""));
     } else if (target.kind === "p") {
       const t = byName[target.t], r = target.r, x = townOf(t, r, target.town) || { k: "landmark", note: "" };
@@ -1542,10 +1542,7 @@ function init(D) {
       pk.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r}: ${heldBy(hid)} in ${S[st.s]}` })));
       pk.append(townSummary(t, r, target.town, x));
       const evs = townEvents(x).filter(e => e.s <= st.s), later = (x.ev || []).length - evs.length;
-      pk.append(h("div", { className: "sub", style: "margin-top:6px", textContent: evs.length ? `Named in ${evs.length} event${evs.length === 1 ? "" : "s"} up to ${S[st.s]}` : `Not named in any event up to ${S[st.s]}` }));
-      for (const e of evs.slice(0, 5)) { const l = SUM[e.ti] && SUM[e.ti].o;
-        pk.append(h("div", { className: "pev" }, h("button", { className: "linkish", textContent: `${S[e.s]} · ${e.ti}`, onclick: () => openEvent(e) }), l ? para("", l, e) : "")); }
-      if (evs.length > 5) pk.append(h("div", { className: "empty", textContent: `${evs.length - 5} older; open it in Info for the full list.` }));
+      cardEvents(pk, `Events naming it up to ${S[st.s]}`, evs, true, () => ({ k: "r", id: t.name + "/" + r }));
       if (later) pk.append(h("div", { className: "empty", textContent: `${later} later; move the timeline forward to see them.` }));
       const rr = t.regions.find(y => y.name === r), polys = rr ? (rr.curPolys || rr.polys) : (t.curPolys || t.polys);
       peekLine.setAttribute("d", pathOf(polys)); if (!refresh) frameBox(bboxOf(polys));
@@ -1561,9 +1558,7 @@ function init(D) {
       if (fl) pk.append(h("div", { className: "sub", textContent: "⚔ Fighting reported this season" }));
       const ctx = r ? { k: "r", id: t.name + "/" + r } : { k: "t", id: t.name };
       const here = evs.filter(e => e.pl[t.name] && (!r || e.pl[t.name].includes(r)));
-      const ranked = [...here.filter(e => !isPassing(e, ctx)), ...here.filter(e => isPassing(e, ctx))].slice(0, 3);
-      if (ranked.length) pk.append(h("div", { className: "sub", style: "margin-top:6px", textContent: `${here.length} event${here.length === 1 ? "" : "s"} in ${S[st.s]}` }));
-      ranked.forEach(e => { const l = lineFor(e, ctx); pk.append(h("div", { className: "pev" }, h("b", { textContent: e.ti }), para(l && l.p ? "passing" : "", l ? l.t : (SUM[e.ti] && SUM[e.ti].o ? SUM[e.ti].o : e.ex || ""), e))); });
+      cardEvents(pk, `Events in ${S[st.s]}`, here, false, () => ctx);
       const rr = r && t.regions.find(x => x.name === r);
       const polys = rr ? (rr.curPolys || rr.polys) : (t.curPolys || t.polys);
       peekLine.setAttribute("d", pathOf(polys)); if (!refresh) frameBox(bboxOf(polys));
@@ -1586,6 +1581,14 @@ function init(D) {
     if (restore) moveTo(ps.cam.k, ps.cam.x, ps.cam.y);
   }
   const closePeek = () => endPeek(true);
+  // a card's events: folded like everywhere else, each with its Read more and Read full article
+  function cardEvents(pk, title, evs, showSeason, ctxOf) {
+    const d = h("details", { className: "hist" }); d.append(h("summary", { textContent: `${title} (${evs.length})` }));
+    if (!evs.length) d.append(h("div", { className: "empty", textContent: "None recorded." }));
+    evList(d, evs.slice(0, 40), showSeason, ctxOf);
+    if (evs.length > 40) d.append(h("div", { className: "empty", textContent: `${evs.length - 40} more; open it in Info for the full list.` }));
+    pk.append(d);
+  }
   // the panel opening over a card closes it: the map goes back to where it was, with the selection in view
   const yieldPeek = () => { if (!peekState) return; const c = peekState.cam; endPeek(false); moveTo(c.k, c.x, c.y); };
   addEventListener("keydown", e => { if (e.key === "Escape" && peekState) closePeek(); });

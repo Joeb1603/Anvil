@@ -123,25 +123,50 @@ def main(argv) -> int:
     #    map's blocky seas, so it supplies both; the Tactical seas are kept in "tseas" as the fallback.
     #    Where the community map draws our coasts further out than the Tactical outlines, the difference is a thin
     #    strip of land we already show: it becomes sea, so the sea meets our borders. Only real landmasses stay.
-    wl, wf = warp(M, land), warp(M, frame)
-    clear = cv2.dilate(ours, np.ones((7, 7), np.uint8)) | tac
-    lands = cv2.morphologyEx(wl & ~clear, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+    wl, wf, ws = warp(M, land), warp(M, frame), warp(M, sea)
+    # the community map's square, as an upright rectangle in our units: nothing is drawn outside it
+    ys_, xs_ = np.nonzero(wf); box = np.zeros_like(wf)
+    bx0, bx1, by0, by1 = xs_.min(), xs_.max() + 1, ys_.min(), ys_.max() + 1
+    box[int(by0):int(by1), int(bx0):int(bx1)] = 255
+    ourd = cv2.dilate(ours, np.ones((7, 7), np.uint8))
+    raw = wl & ~ourd & box
+    lands = cv2.morphologyEx(raw, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
     n_, lab_, st_, _ = cv2.connectedComponentsWithStats(lands)
     lands = np.zeros_like(lands)
     for i in range(1, n_):
         if st_[i, cv2.CC_STAT_AREA] > 2000:
             lands[lab_ == i] = 255
-    seas = (wf | tac) & ~lands & ~ours
+    slivers = raw & ~lands  # thin strips along our coasts: our own land drawn in more detail, so they become sea
+    seas = ((ws | slivers) & box & ~ours) & ~lands
     seas = cv2.morphologyEx(seas, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    world["box"] = [round(float(bx0 + x0), 1), round(float(by0 + y0), 1), round(float(bx1 + x0), 1), round(float(by1 + y0), 1)]
     world.setdefault("tseas", world.get("seas", []))
     world["lands"] = polys_of(lands, (x0, y0))
     world["seas"] = polys_of(seas, (x0, y0), eps=1.5)
     world.pop("farseas", None)
+    # names: upright, each on its own land or sea (never on ours), moved to the nearest roomy spot of that kind
+    # within about 45 miles if the map writes it elsewhere, else left out
     world["names"] = []
+    room = {k: cv2.distanceTransform((m > 0).astype(np.uint8), cv2.DIST_L2, 5) for k, m in (("land", lands), ("sea", seas))}
     for n, v in lab["outer"].items():
         x, y = np.array([v["at"][0] * W / 100, v["at"][1] * H / 100, 1]) @ M.T
-        world["names"].append({"n": n, "x": round(float(x), 1), "y": round(float(y), 1), "sea": bool(v.get("sea")),
-                               "u": v.get("u", ""), "rot": v.get("rot", 0)})
+        cx, cy = int(round(x - x0)), int(round(y - y0))
+        dt = room["sea" if v.get("sea") else "land"]
+        r = 160 if v.get("sea") else 80
+        ys_, xs_ = np.mgrid[max(0, cy - r):min(ch, cy + r), max(0, cx - r):min(cw, cx + r)]
+        if not xs_.size:
+            continue
+        half = int(len(n) * 6.5) + 6  # half the name's width at the page's size, in our units
+        ok = dt[ys_, xs_] >= 12
+        for dx in (-half, -half // 2, half // 2, half):  # the whole name, not just its middle, on its own ground
+            xx = np.clip(xs_ + dx, 0, cw - 1); ok &= dt[ys_, xx] >= 8
+        if not ok.any():
+            print(f"  left out {n}: no room for it near where the map writes it"); continue
+        d2 = (xs_ - cx) ** 2 + (ys_ - cy) ** 2
+        d2[~ok] = 10 ** 9
+        i = np.unravel_index(np.argmin(d2), d2.shape)
+        world["names"].append({"n": n, "x": round(float(xs_[i] + x0), 1), "y": round(float(ys_[i] + y0), 1),
+                               "sea": bool(v.get("sea")), "u": v.get("u", "")})
     world["coast"] = {"fit_miles_median": round(float(np.median(err2)), 1), "sea_match": round(float(best), 3)}
     WORLD.write_text(json.dumps(world, separators=(",", ":")))
     print(f"coast: fit {np.median(err2):.1f} miles (median, worst {err2.max():.0f}); "
