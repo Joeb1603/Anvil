@@ -9,8 +9,8 @@ categories:
 - Synod Judgements
 - 388YE Autumn
 event: 388YE Autumn
-last_edited: '2026-11-24T16:28:22Z'
-revision: 146473
+last_edited: '2026-12-02T17:07:17Z'
+revision: 146478
 in_character_boxes: 1
 ---
 
@@ -655,7 +655,7 @@ During the Autumn Equinox 388YE, the Synod raised 169 judgements.
 - **Raised By:** Dagon Barossa of the Shattered Tower
 - **Judgement:** The Virtuous build up their fellows. We send Dagon with 25 doses of liao to urge the virtuous to find a way to arrange a meeting with the Lost Weepers. Let us meet and find common ground against the Plenum.
 - **Outcome:** Upheld (396 - 118)
-- **Not Enacted:** No liao provided
+- **Enacted:** Will result in a [meeting](../winds-of-fortune/Asavean_Factor.md#build-then-up) between the [Lost Weepers](../foreign-nations/Asavean_factions.md#the-lost-weepers) and **Dagon Barossa**
 
 ### Judgement 48
 
