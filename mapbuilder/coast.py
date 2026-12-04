@@ -22,7 +22,17 @@ from shapely.ops import unary_union
 from .geometry import MAP_DIR, territory_polygons
 
 LABELS = MAP_DIR / "coast_labels.json"
-ISLANDS = ["Fjorknae"]  # our territories the wiki says are islands: the lands beyond keep clear of them
+# the fade: measured out from the places we know (not these, whose outlines are guesses); solid within NEAR units,
+# gone by FAR. In the north-west (north of the Jotun lands, west of Tsirku) almost nothing
+# is known, so there it fades far sooner.
+UNSURE = ["Tsirku", "Fjorknae", "Sea of Snow"]
+NEAR, FAR = 20, 170
+# places that fade sooner: (x from, x to, y from, y to) in our units, and how far out the map is gone there
+FADE_ZONES = [((0, 500, 0, 440), 50),     # the north-west: the Sea of Snow's far shores, round Fjorknae
+              ((500, 830, 0, 440), 110),  # Tsirku: its south shows, its whole northern edge fades
+              ((0, 220, 0, 960), 50)]     # the Sea of Snow's west shore
+ISLANDS = ["Fjorknae"]
+SEEN_HALF = {"Fjorknae": 620}  # of these, only the side where x + y (our units) is above this was seen from the sea  # our territories the wiki says are islands: the lands beyond keep clear of them
 WORLD = MAP_DIR / "world.json"
 MILES = 900 / 1618  # miles per unit: the wiki's maps are "around 900 miles north to south"
 
@@ -153,6 +163,15 @@ def main(argv) -> int:
     for i in range(1, n_):
         if st_[i, cv2.CC_STAT_AREA] > 2000:
             lands[lab_ == i] = 255
+    # where the community map joins an outer land to ours across a narrow gap (beside Tsirku), keep the join: its
+    # land in a gap closed between the two stays land. Islands are left out, and keep clear water round them.
+    isl_r = np.zeros_like(ours)
+    for t in data["territories"]:
+        if t["name"] in ISLANDS:
+            for p in t["polys"]:
+                cv2.fillPoly(isl_r, [np.round(np.array(p) - [x0, y0]).astype(np.int32)], 255)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
+    lands |= cv2.morphologyEx(lands | (ours & ~isl_r), cv2.MORPH_CLOSE, k) & wl & ~ours & box & ~cv2.dilate(isl_r, np.ones((81, 81), np.uint8))
     slivers = raw & ~lands  # thin strips along our coasts: our own land drawn in more detail, so they become sea
     seas = ((ws | slivers) & box & ~ours) & ~lands
     seas = cv2.morphologyEx(seas, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
@@ -220,21 +239,27 @@ def main(argv) -> int:
     TS = unary_union([Polygon(p).buffer(0) for t in data["territories"] if t.get("sea") and t["name"] not in RESHAPE
                       for p in t["polys"] if len(p) > 2])
     L0 = shape(lands, 6).intersection(B).difference(TL).difference(TS)
-    S = shape(sos, 6)  # the Sea of Snow, closed up to our coast across the gap simplifying leaves, never over land
+    smooth = lambda g, r=10: g.buffer(r, join_style=1).buffer(-2 * r, join_style=1).buffer(r, join_style=1).simplify(2)  # no spikes or notches
+    S = smooth(shape(sos, 6))  # the Sea of Snow, closed up to our coast across the gap simplifying leaves, never over land
     S = unary_union([S, S.buffer(9, join_style=2).intersection(TL.buffer(9, join_style=2))]).intersection(B).difference(TL).difference(TS).difference(L0)
     S = unary_union([q for q in getattr(S, "geoms", [S]) if q.area > 2000])
     world["seaterr"] = {"Sea of Snow": rings(S)}
     L = shape(lands, 6).intersection(B).difference(TL).difference(TS).difference(S)
     # islands (the wiki: Fjorknae lies across the Blood Straits, "what looks to be a huge island"): sea all round
     ISL = unary_union([Polygon(p).buffer(0) for t in data["territories"] if t["name"] in ISLANDS for p in t["polys"] if len(p) > 2])
-    L = L.difference(ISL.buffer(12, join_style=2))
+    L = L.difference(ISL.buffer(40))  # about 22 miles of open water all round
+    TZ0 = unary_union([Polygon(p).buffer(0) for t in data["territories"] if t["name"] == "Tsirku" for p in t["polys"] if len(p) > 2])
+    # north of Tsirku (and beside its short north-east side, up to Otkodov): nothing is known
+    top = world["box"][1]
+    NORTH = Polygon([(440, top), (830, top), (830, 400), (750, 359), (712, 300), (655, 254), (560, 248), (470, 290), (445, 300)]).difference(TL.buffer(1)).difference(TS.buffer(1))
+    L = L.difference(NORTH)
     rim_ = B.difference(B.buffer(-10, join_style=2))  # straightening pulls the lands in from the square's edge: back out to it
     L = unary_union([L, rim_.intersection(L.buffer(10, join_style=2))]).intersection(B).difference(TL).difference(TS).difference(S)
     # the Sea of Snow runs up to Tsirku (whose outline is our estimate; the wiki believes they border): lands beyond
     # in the gap between them are its sea
     TZ = unary_union([Polygon(p).buffer(0) for t in data["territories"] if t["name"] == "Tsirku" for p in t["polys"] if len(p) > 2])
     gap = L.intersection(S.buffer(25, join_style=2)).intersection(TZ.buffer(25, join_style=2)).difference(TZ).difference(S)
-    S = unary_union([S, gap]).buffer(0); L = L.difference(gap)
+    S = smooth(unary_union([S, gap]).buffer(0)).difference(TL).difference(TS); L = L.difference(gap).difference(S)
     L = L.buffer(-2, join_style=2).buffer(2, join_style=2).intersection(B).difference(TL).difference(TS).difference(S)  # no hairlines
     # needles of sea left where three outlines meet (narrower than about 4 miles): land
     for _ in range(2):
@@ -246,6 +271,7 @@ def main(argv) -> int:
     S = S.buffer(-1, join_style=2).buffer(1, join_style=2).difference(L)  # no zero-width spikes where pieces joined
     world["seaterr"] = {"Sea of Snow": rings(unary_union([q for q in getattr(S, "geoms", [S]) if q.area > 2000]))}
     L = L.buffer(-0.5, join_style=2).buffer(0.5, join_style=2).simplify(0.3)  # no zero-width spikes (they draw as ticks)
+    L = L.difference(NORTH)
     world["lands"] = rings(L, 300)
     world["seas"] = rings(B.difference(L).difference(TL).difference(TS).difference(S), 50)  # where the waves go
     # the grid again, from the shapes, for placing names
@@ -259,7 +285,44 @@ def main(argv) -> int:
     world.pop("farseas", None)
     # names: upright, each on its own land or sea (never on ours), moved to the nearest roomy spot of that kind
     # within about 45 miles if the map writes it elsewhere, else left out
+    # the fade, as a small greyscale picture the page uses as a mask (from our own outlines, not the community map)
+    unknown_n = np.zeros_like(land_t)
+    for r_ in rings(NORTH):
+        one = np.zeros_like(unknown_n); cv2.fillPoly(one, [np.round(np.array(r_) - [x0, y0]).astype(np.int32)], 255); unknown_n ^= one
+    known = np.zeros_like(land_t)
+    for t in data["territories"]:
+        if t["name"] not in UNSURE:
+            for p in t["polys"]:
+                cv2.fillPoly(known, [np.round(np.array(p) - [x0, y0]).astype(np.int32)], 255)
+    # what the captains saw of Fjorknae: its side facing the Blood Straits and the Sea of Snow (south and east); its far
+    # side stays unseen, so whether it is an island can't be told
+    seen = np.zeros_like(known)
+    for t in data["territories"]:
+        if t["name"] in SEEN_HALF:
+            for p in t["polys"]:
+                cv2.fillPoly(seen, [np.round(np.array(p) - [x0, y0]).astype(np.int32)], 255)
+    yy_, xx_ = np.mgrid[0:known.shape[0], 0:known.shape[1]]
+    seen[(xx_ + x0) + (yy_ + y0) < SEEN_HALF["Fjorknae"]] = 0
+    known |= seen
+    dk = cv2.distanceTransform((known == 0).astype(np.uint8), cv2.DIST_L2, 5)
+    far = np.full(known.shape, float(FAR), np.float32)
+    for (ax, bx, ay, by), f in FADE_ZONES:
+        sl = (slice(max(0, ay - y0), max(0, by - y0)), slice(max(0, ax - x0), max(0, bx - x0)))
+        far[sl] = np.minimum(far[sl], f)
+    far = cv2.GaussianBlur(far, (0, 0), 40)  # zones blend into each other, no hard lines
+    near = np.minimum(NEAR, far * 0.12)
+    tt = np.clip((dk - near) / (far - near), 0, 1)
+    alpha = cv2.GaussianBlur(1 - tt * tt * (3 - 2 * tt), (0, 0), 4)  # smoothstep, softened
+    # north of Tsirku nothing at all is known: nothing shows there, land or sea
+    alpha *= 1 - cv2.GaussianBlur(unknown_n.astype(np.float32) / 255, (0, 0), 6)
+    fade_full = alpha
+    crop = alpha[int(by0):int(by1), int(bx0):int(bx1)]
+    small = cv2.resize(crop, (crop.shape[1] // 2, crop.shape[0] // 2), interpolation=cv2.INTER_AREA)
+    import base64
+    ok_, png = cv2.imencode(".png", np.round(small * 255).astype(np.uint8))
+    world["fade"] = {"png": "data:image/png;base64," + base64.b64encode(png.tobytes()).decode(), "box": world["box"]}
     world["names"] = []
+
     room = {k: cv2.distanceTransform((m > 0).astype(np.uint8), cv2.DIST_L2, 5) for k, m in (("land", lands & ~allt), ("sea", seas & ~allt))}
     for n, v in lab["outer"].items():
         x, y = np.array([v["at"][0] * W / 100, v["at"][1] * H / 100, 1]) @ M.T
@@ -270,12 +333,13 @@ def main(argv) -> int:
         if not xs_.size:
             continue
         half = int(len(n) * 6.5) + 6  # half the name's width at the page's size, in our units
-        ok = dt[ys_, xs_] >= 12
+        near = fade_full[ys_, xs_] >= 0.5  # no name out where the map has mostly faded away
+        ok = (dt[ys_, xs_] >= 12) & near
         for dx in (-half, -half // 2, half // 2, half):  # the whole name, not just its middle, on its own ground
             xx = np.clip(xs_ + dx, 0, cw - 1); ok &= dt[ys_, xx] >= 8
         rot = 0
-        if not ok.any():  # no room across: try it running up the page, as on a strip of sea along the edge
-            ok = dt[ys_, xs_] >= 12
+        if not ok.any() and v.get("sea"):  # no room across: a sea name may run up its strip of sea along the edge
+            ok = (dt[ys_, xs_] >= 12) & near
             for dy in (-half, -half // 2, half // 2, half):
                 yy = np.clip(ys_ + dy, 0, ch - 1); ok &= dt[yy, xs_] >= 8
             rot = -90

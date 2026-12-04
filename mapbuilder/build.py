@@ -680,7 +680,7 @@ def build(archive_links=True):
         "control": {"timeline": timeline(state), "start": {t: fix(h) for t, h in ctl["start"].items()}, "startRegions": {t: {r: fix(h) for r, h in rs.items()} for t, rs in ctl["startRegions"].items()},
                     "changes": [{k: (fix(v) if k == "h" else v) for k, v in c.items() if k != "from"} for c in ctl["changes"]]},
         "events": events, "history": history, "real": ev["real"],
-        "world": {k: v for k, v in json.loads((MAP_DIR / "world.json").read_text()).items() if k in ("seas", "lands", "names", "box", "borders")}
+        "world": {k: v for k, v in json.loads((MAP_DIR / "world.json").read_text()).items() if k in ("seas", "lands", "names", "box", "borders", "fade")}
                  if (MAP_DIR / "world.json").exists() else {},
         "breaks": [{"i": sidx[BREAK_BEFORE], "label": "Lockdown",
                     "note": (f"The Covid lockdown fell between {seasons[sidx[BREAK_BEFORE] - 1]} "

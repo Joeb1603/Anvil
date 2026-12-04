@@ -20,7 +20,7 @@ TOUCH = [("Sea of Snow", "Tsirku")]
 # each territory's border with the lands beyond, in units, as checked against the community map (2026-12-01)
 SHARED = {"Ayereed": 202, "Fjorknae": 0, "Forest of Ulnak": 178, "Hordalant": 153, "Kalino": 157, "Liathaven": 107,
           "Mareave": 172, "Mountains of the Moon": 152, "Ossium": 112, "Otkodov": 222, "Reinos": 410,
-          "Salt Flats of Sanath": 126, "Sarangrave": 94, "Shavronne": 120, "Tromsa": 33, "Tsirku": 420, "Veroigne": 267}
+          "Salt Flats of Sanath": 126, "Sarangrave": 94, "Shavronne": 120, "Tromsa": 0, "Tsirku": 120, "Veroigne": 267}
 SCALE, DISC, LAND, LONG = 2, 8, 5, 12  # px per unit; sea narrower than DISC units (~4.5 miles), or land narrower than
 # LAND, isn't real: a strip of either longer than LONG units is a sliver
 
@@ -86,7 +86,7 @@ def main(argv):
             u, v = a - b, c - b
             if np.linalg.norm(u) and np.linalg.norm(v) and u @ v / (np.linalg.norm(u) * np.linalg.norm(v)) > 0.985:
                 bad.append(("spike", round(b[0]), round(b[1]), round(min(np.linalg.norm(u), np.linalg.norm(v)))))
-        from shapely.geometry import Polygon
+        from shapely.geometry import Polygon, box as box_
     from shapely.ops import unary_union
     L = Polygon()
     for r in w["lands"]:  # even-odd, as the page draws them: rings inside rings are holes
@@ -96,6 +96,46 @@ def main(argv):
         shared = unary_union([Polygon(p).buffer(0) for p in t["polys"]]).boundary.intersection(L.buffer(1.5)).length
         if shared > 0:
             bad.append((f"join: {name} should be an island, but meets the land beyond along {shared:.0f} units", 0, 0, round(shared)))
+        near = unary_union([Polygon(p).buffer(0) for p in t["polys"]]).buffer(30).intersection(L).area  # and clearly so
+        if near > 50:
+            bad.append((f"join: {name} should be an island, but the land beyond comes within 30 units of it ({near:.0f} units²)", 0, 0, 0))
+    # the fade: solid over the places we know, gone over the guesswork (Tsirku's northern edge, the land north of the
+    # Jotun across the Sea of Snow)
+    if isinstance(w.get("fade"), dict):
+        import base64
+        fb = w["fade"]["box"]; img = cv2.imdecode(np.frombuffer(base64.b64decode(w["fade"]["png"].split(",", 1)[1]), np.uint8), 0) / 255
+        at = lambda x, y: img[min(img.shape[0] - 1, max(0, int((y - fb[1]) / (fb[3] - fb[1]) * img.shape[0]))), min(img.shape[1] - 1, max(0, int((x - fb[0]) / (fb[2] - fb[0]) * img.shape[1])))]
+        for t in d["territories"]:
+            if t["name"] not in ("Tsirku", "Fjorknae", "Sea of Snow") and at(*t["centre"]) < 0.9:
+                bad.append((f"fade: {t['name']}, which we know, is faded ({at(*t['centre']):.2f})", 0, 0, 0))
+        ts = next(t for t in d["territories"] if t["name"] == "Tsirku")
+        top = [p for poly in ts["polys"] for p in poly if p[1] < min(q[1] for poly in ts["polys"] for q in poly) + 40]  # its whole northern edge
+        fj = next(t for t in d["territories"] if t["name"] == "Fjorknae")["polys"][0]
+        for x, y in fj:  # its near side shows, its far side can't be seen
+            if x + y >= 660 and at(x, y) < 0.6:
+                bad.append((f"fade: Fjorknae's near coast at ({x:.0f}, {y:.0f}) is hidden ({at(x, y):.2f})", 0, 0, 0))
+            if x + y <= 450 and at(x, y) > 0.25:
+                bad.append((f"fade: Fjorknae's far coast at ({x:.0f}, {y:.0f}) shows ({at(x, y):.2f}): it would settle whether it's an island", 0, 0, 0))
+        for x, y in [(50, 420), (60, 470), (120, 320), (40, 360)]:  # the sea beyond its far side: unseen
+            if at(x, y) > 0.25:
+                bad.append((f"fade: the sea beyond Fjorknae at ({x}, {y}) shows ({at(x, y):.2f}): it would settle whether it's an island", 0, 0, 0))
+        for x in range(460, 820, 40):  # north of Tsirku: nothing
+            if at(x, 200) > 0.02:
+                bad.append((f"fade: north of Tsirku at ({x}, 200) shows ({at(x, 200):.2f})", 0, 0, 0)); break
+        if L.intersection(box_(460, w["box"][1], 820, 230)).area > 1:
+            bad.append(("fade: land drawn north of Tsirku, where nothing is known", 0, 0, 0))
+        sos = next(t for t in d["territories"] if t["name"] == "Sea of Snow")
+        west = [p for poly in sos["polys"] for p in poly if p[0] < 140 and p[1] > 500]  # the Sea of Snow's far western shore (south of Fjorknae)
+        for x, y in top + [(380, 385), (420, 385)] + west:  # Tsirku's north; the coast north of Tromsa; the west shore
+            if at(x, y) > 0.25:  # barely there
+                bad.append((f"fade: the unknown north at ({x:.0f}, {y:.0f}) still shows ({at(x, y):.2f})", 0, 0, 0)); break
+    sos = next(t for t in d["territories"] if t["name"] == "Sea of Snow")  # its coast: no sharp spikes
+    for r in sos["polys"]:
+        for i in range(len(r)):
+            a, b, c = np.array(r[i - 1], float), np.array(r[i], float), np.array(r[(i + 1) % len(r)], float)
+            u, v = a - b, c - b
+            if min(np.linalg.norm(u), np.linalg.norm(v)) > 3 and u @ v / (np.linalg.norm(u) * np.linalg.norm(v)) > np.cos(np.radians(30)):
+                bad.append(("spike", round(b[0]), round(b[1]), round(min(np.linalg.norm(u), np.linalg.norm(v))))); break
     for a_, b_ in TOUCH:  # pairs the community map (or the wiki) has meeting, with no strip between
         ga, gb = (unary_union([Polygon(p).buffer(0) for t in d["territories"] if t["name"] == n for p in t["polys"]]) for n in (a_, b_))
         if ga.distance(gb) > 1:
@@ -106,6 +146,9 @@ def main(argv):
         if t.get("sea"):
             continue
         n = unary_union([Polygon(p).buffer(0) for p in t["polys"]]).boundary.intersection(L.buffer(1.5)).length
+        was = SHARED.get(t["name"], 0)
+        if was and n < was * 0.8 - 20:  # a border that shrinks: sea where the land beyond should meet ours
+            bad.append((f"border: {t['name']} meets the lands beyond along only {n:.0f} units (was {was}); sea may have opened up beside it", 0, 0, 0))
         if n > SHARED.get(t["name"], 0) * 1.15 + 20:
             bad.append((f"border: {t['name']} meets the lands beyond along {n:.0f} units (was {SHARED.get(t['name'], 0)}); "
                         "compare with the community map (--compare), then update SHARED if it's right", 0, 0, 0))
@@ -114,7 +157,7 @@ def main(argv):
         vis[terr > 0] = (170, 170, 170); vis[cv2.dilate(thin | thinl, np.ones((5, 5), np.uint8)) > 0] = (0, 0, 255)
         cv2.imwrite(argv[0], cv2.resize(vis, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA))
     for what, x, y, L in sorted(bad, key=lambda b: -b[3]):
-        print(f"  {what}" if what.startswith(("join", "border")) else f"  {'spike' if what == 'spike' else 'sliver of ' + what} {L} units long at ({x}, {y})")
+        print(f"  {what}" if what.startswith(("join", "border", "fade")) else f"  {'spike' if what == 'spike' else 'sliver of ' + what} {L} units long at ({x}, {y})")
     print(f"coast: {len(bad)} slivers (sea thinner than {DISC} units or land thinner than {LAND}, longer than {LONG})")
     return 1 if bad else 0
 

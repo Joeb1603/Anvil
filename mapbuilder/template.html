@@ -605,16 +605,16 @@ function init(D) {
   // the open seas around the Empire, from the wiki's Tactical Master Map (mapbuilder/world.py), under everything
   // and the lands beyond it, with their names, traced from a community map (mapbuilder/coast.py)
   const W_ = D.world || {}, wpath = ps_ => (ps_ || []).map(p => "M" + p.join("L") + "Z").join("");
-  // the square fades into the background at its edges: the world is drawn inside four nested masks, one per edge
+  // the known world fades out in its own shape: a greyscale picture from mapbuilder/coast.py ("fade"), solid near
+  // the places we know and gone where the map is guesswork, masks the world layer and the land drawn over it
   let gW = vp;
   if (W_.box) {
-    const [x0, y0, x1, y1] = W_.box, f = 130, mu = { maskUnits: "userSpaceOnUse", x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
-    for (const [k, a] of [["l", [x0, 0, x0 + f, 0]], ["r", [x1, 0, x1 - f, 0]], ["t", [0, y0, 0, y0 + f]], ["b", [0, y1, 0, y1 - f]]]) {
-      const g = el("linearGradient", { id: "wfg" + k, gradientUnits: "userSpaceOnUse", x1: a[0], y1: a[1], x2: a[2], y2: a[3] }, defs);
-      g.innerHTML = '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/>';
-      el("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: `url(#wfg${k})` }, el("mask", { id: "wfm" + k, ...mu }, defs));
-      gW = el("g", { mask: `url(#wfm${k})` }, gW);
-    }
+    const [x0, y0, x1, y1] = W_.box, mu = { maskUnits: "userSpaceOnUse", x: x0 - 50, y: y0 - 50, width: x1 - x0 + 100, height: y1 - y0 + 100 };
+    const m = el("mask", { id: "wfade", ...mu }, defs);
+    if (W_.fade && W_.fade.png) { const [fx0, fy0, fx1, fy1] = W_.fade.box;
+      el("image", { href: W_.fade.png, x: fx0, y: fy0, width: fx1 - fx0, height: fy1 - fy0, preserveAspectRatio: "none" }, m); }
+    else el("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: "#fff" }, m);
+    gW = el("g", { mask: "url(#wfade)" }, gW);
     el("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0 }, el("clipPath", { id: "wbox" }, defs));
   }
   if (W_.box) { const [bx0, by0, bx1, by1] = W_.box; el("rect", { class: "wsea", x: bx0, y: by0, width: bx1 - bx0, height: by1 - by0 }, gW); }
@@ -647,7 +647,10 @@ function init(D) {
       const hl = el("text", { x: n.x, y: n.y + 15, class: "farname farholder" }, gFar); hl.textContent = n.h;
       el("title", {}, t).textContent = el("title", {}, hl).textContent = `${n.n}: held by ${n.h} (from the wiki)`; }
   }
-  const gLand = el("g", {}, vp), gOut = el("g", {}, vp), natLine = el("path", { class: "natline" }, vp), gFront = el("g", {}, vp), gFight = el("g", {}, vp), gFeat = el("g", {}, vp), gSel = el("g", {}, vp), gLab = el("g", {}, vp), gNat = el("g", {}, vp), gMark = el("g", {}, vp);
+  // the land, borders, military marks and nation names fade with the map where it is unknown (the mask above);
+  // territory and region names, counts and the selection don't, so they stay readable
+  const fm = W_.box ? { mask: "url(#wfade)" } : {};
+  const gLand = el("g", fm, vp), gOut = el("g", fm, vp), natLine = el("path", { class: "natline", ...fm }, vp), gFront = el("g", fm, vp), gFight = el("g", fm, vp), gFeat = el("g", {}, vp), gSel = el("g", {}, vp), gLab = el("g", {}, vp), gNat = el("g", fm, vp), gMark = el("g", {}, vp);
   const fEdge = el("path", { class: "fedge" }, gFight);
   // a dark layer under the land: faded places show it through, so they go darker in light mode as well as dark
   const dimWorld = el("rect", { class: "dimworld", x: -5000, y: -5000, width: 12000, height: 12000, style: "display:none" }); gLand.before(dimWorld);
