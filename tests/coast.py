@@ -15,10 +15,10 @@ import cv2
 import numpy as np
 
 MAP = Path(__file__).resolve().parent.parent / "map"
-JOINED = ["Fjorknae"]
+ISLANDS = ["Fjorknae"]  # the wiki: "what looks to be a huge island", across the Blood Straits
 TOUCH = [("Sea of Snow", "Tsirku")]
 # each territory's border with the lands beyond, in units, as checked against the community map (2026-12-01)
-SHARED = {"Ayereed": 202, "Fjorknae": 225, "Forest of Ulnak": 178, "Hordalant": 153, "Kalino": 157, "Liathaven": 107,
+SHARED = {"Ayereed": 202, "Fjorknae": 0, "Forest of Ulnak": 178, "Hordalant": 153, "Kalino": 157, "Liathaven": 107,
           "Mareave": 172, "Mountains of the Moon": 152, "Ossium": 112, "Otkodov": 222, "Reinos": 410,
           "Salt Flats of Sanath": 126, "Sarangrave": 94, "Shavronne": 120, "Tromsa": 33, "Tsirku": 420, "Veroigne": 267}
 SCALE, DISC, LAND, LONG = 2, 8, 5, 12  # px per unit; sea narrower than DISC units (~4.5 miles), or land narrower than
@@ -86,17 +86,16 @@ def main(argv):
             u, v = a - b, c - b
             if np.linalg.norm(u) and np.linalg.norm(v) and u @ v / (np.linalg.norm(u) * np.linalg.norm(v)) > 0.985:
                 bad.append(("spike", round(b[0]), round(b[1]), round(min(np.linalg.norm(u), np.linalg.norm(v)))))
-    # places the community map joins to the land beyond (not islands): a stretch of their coast must meet it
-    from shapely.geometry import Polygon
+        from shapely.geometry import Polygon
     from shapely.ops import unary_union
     L = Polygon()
     for r in w["lands"]:  # even-odd, as the page draws them: rings inside rings are holes
         L = L.symmetric_difference(Polygon(r).buffer(0))
-    for name in JOINED:
+    for name in ISLANDS:  # the wiki says these are islands: no land beyond touches them
         t = next(t for t in d["territories"] if t["name"] == name)
         shared = unary_union([Polygon(p).buffer(0) for p in t["polys"]]).boundary.intersection(L.buffer(1.5)).length
-        if shared < 15:
-            bad.append((f"join: {name} is an island; the community map joins it to the land beyond", 0, 0, round(shared)))
+        if shared > 0:
+            bad.append((f"join: {name} should be an island, but meets the land beyond along {shared:.0f} units", 0, 0, round(shared)))
     for a_, b_ in TOUCH:  # pairs the community map (or the wiki) has meeting, with no strip between
         ga, gb = (unary_union([Polygon(p).buffer(0) for t in d["territories"] if t["name"] == n for p in t["polys"]]) for n in (a_, b_))
         if ga.distance(gb) > 1:

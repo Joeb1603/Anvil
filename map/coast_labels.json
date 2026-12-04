@@ -169,24 +169,27 @@
    "sea": true,
    "u": "https://www.profounddecisions.co.uk/empire-wiki/Eastern_Sea"
   },
-  "Kabania": {
+  "Kabanja": {
    "at": [
     88,
     57.5
-   ]
+   ],
+   "h": "Axos"
   },
   "Visokuma": {
    "at": [
     89.5,
     62.5
-   ]
+   ],
+   "h": "Axos"
   },
-  "Tironaskon": {
+  "Thronaskoni": {
    "at": [
     94.5,
     59
    ],
-   "rot": 70
+   "rot": 70,
+   "h": "Axos"
   },
   "Jadefall": {
    "at": [
@@ -226,27 +229,31 @@
    "at": [
     15,
     57
-   ]
+   ],
+   "h": "Faraden"
   },
   "Tebukan": {
    "at": [
     16,
     62.5
    ],
-   "rot": -30
+   "rot": -30,
+   "h": "Faraden"
   },
-  "Turhan": {
+  "Tujahan": {
    "at": [
     8.5,
     61
-   ]
+   ],
+   "h": "Faraden"
   },
   "Ankashun": {
    "at": [
     20.5,
     48
    ],
-   "rot": -70
+   "rot": -70,
+   "h": "Jotun (Narkyst)"
   }
  },
  "sea": {

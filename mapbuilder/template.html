@@ -98,6 +98,7 @@ a { color: var(--accent); }
 .wborder { fill: none; stroke: color-mix(in srgb, var(--ink) 45%, var(--far)); stroke-width: 1.2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; pointer-events: none; }
 #map[data-lines="none"] .wborder { display: none; }
 .farname { font-family: var(--display); font-style: italic; font-size: 17px; letter-spacing: .1em; fill: color-mix(in srgb, var(--ink) 45%, var(--far)); text-anchor: middle; dominant-baseline: central; pointer-events: none; text-transform: uppercase; }
+.farname.farholder { font-size: 11px; text-transform: none; letter-spacing: .04em; pointer-events: auto; }
 .farname.seaname { fill: color-mix(in srgb, var(--ink) 40%, var(--sea)); }
 #map[data-lines="none"] .farnames { display: none; }
 .wsea { pointer-events: none; }
@@ -640,7 +641,12 @@ function init(D) {
     el("path", { class: "wborder", d: W_.borders.map(e => "M" + e.join("L")).join(""), mask: "url(#wbm)" }, gW);
   }
   const gFar = el("g", { class: "farnames" }, gW);
-  for (const n of W_.names || []) { const t = el("text", { x: n.x, y: n.y, class: "farname" + (n.sea ? " seaname" : "") }, gFar); t.textContent = n.n; }
+  for (const n of W_.names || []) {
+    const t = el("text", { x: n.x, y: n.y, class: "farname" + (n.sea ? " seaname" : ""), ...(n.rot ? { transform: `rotate(${n.rot} ${n.x} ${n.y})` } : {}) }, gFar); t.textContent = n.n;
+    if (n.h) {  // who holds it, from the wiki, in small italic under the name
+      const hl = el("text", { x: n.x, y: n.y + 15, class: "farname farholder" }, gFar); hl.textContent = n.h;
+      el("title", {}, t).textContent = el("title", {}, hl).textContent = `${n.n}: held by ${n.h} (from the wiki)`; }
+  }
   const gLand = el("g", {}, vp), gOut = el("g", {}, vp), natLine = el("path", { class: "natline" }, vp), gFront = el("g", {}, vp), gFight = el("g", {}, vp), gFeat = el("g", {}, vp), gSel = el("g", {}, vp), gLab = el("g", {}, vp), gNat = el("g", {}, vp), gMark = el("g", {}, vp);
   const fEdge = el("path", { class: "fedge" }, gFight);
   // a dark layer under the land: faded places show it through, so they go darker in light mode as well as dark

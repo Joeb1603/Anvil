@@ -22,6 +22,7 @@ from shapely.ops import unary_union
 from .geometry import MAP_DIR, territory_polygons
 
 LABELS = MAP_DIR / "coast_labels.json"
+ISLANDS = ["Fjorknae"]  # our territories the wiki says are islands: the lands beyond keep clear of them
 WORLD = MAP_DIR / "world.json"
 MILES = 900 / 1618  # miles per unit: the wiki's maps are "around 900 miles north to south"
 
@@ -152,10 +153,6 @@ def main(argv) -> int:
     for i in range(1, n_):
         if st_[i, cv2.CC_STAT_AREA] > 2000:
             lands[lab_ == i] = 255
-    # where the community map joins an outer land to ours across a narrow gap (Fjorknae to the land north of it),
-    # keep the join: its land in a gap closed between the two stays land
-    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
-    lands |= cv2.morphologyEx(lands | ours, cv2.MORPH_CLOSE, k) & wl & ~ours & box
     slivers = raw & ~lands  # thin strips along our coasts: our own land drawn in more detail, so they become sea
     seas = ((ws | slivers) & box & ~ours) & ~lands
     seas = cv2.morphologyEx(seas, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
@@ -228,6 +225,9 @@ def main(argv) -> int:
     S = unary_union([q for q in getattr(S, "geoms", [S]) if q.area > 2000])
     world["seaterr"] = {"Sea of Snow": rings(S)}
     L = shape(lands, 6).intersection(B).difference(TL).difference(TS).difference(S)
+    # islands (the wiki: Fjorknae lies across the Blood Straits, "what looks to be a huge island"): sea all round
+    ISL = unary_union([Polygon(p).buffer(0) for t in data["territories"] if t["name"] in ISLANDS for p in t["polys"] if len(p) > 2])
+    L = L.difference(ISL.buffer(12, join_style=2))
     rim_ = B.difference(B.buffer(-10, join_style=2))  # straightening pulls the lands in from the square's edge: back out to it
     L = unary_union([L, rim_.intersection(L.buffer(10, join_style=2))]).intersection(B).difference(TL).difference(TS).difference(S)
     # the Sea of Snow runs up to Tsirku (whose outline is our estimate; the wiki believes they border): lands beyond
@@ -265,7 +265,7 @@ def main(argv) -> int:
         x, y = np.array([v["at"][0] * W / 100, v["at"][1] * H / 100, 1]) @ M.T
         cx, cy = int(round(x - x0)), int(round(y - y0))
         dt = room["sea" if v.get("sea") else "land"]
-        r = 160 if v.get("sea") else 80
+        r = 300 if v.get("sea") else 80
         ys_, xs_ = np.mgrid[max(0, cy - r):min(ch, cy + r), max(0, cx - r):min(cw, cx + r)]
         if not xs_.size:
             continue
@@ -273,13 +273,23 @@ def main(argv) -> int:
         ok = dt[ys_, xs_] >= 12
         for dx in (-half, -half // 2, half // 2, half):  # the whole name, not just its middle, on its own ground
             xx = np.clip(xs_ + dx, 0, cw - 1); ok &= dt[ys_, xx] >= 8
+        rot = 0
+        if not ok.any():  # no room across: try it running up the page, as on a strip of sea along the edge
+            ok = dt[ys_, xs_] >= 12
+            for dy in (-half, -half // 2, half // 2, half):
+                yy = np.clip(ys_ + dy, 0, ch - 1); ok &= dt[yy, xs_] >= 8
+            rot = -90
         if not ok.any():
             print(f"  left out {n}: no room for it near where the map writes it"); continue
         d2 = (xs_ - cx) ** 2 + (ys_ - cy) ** 2
         d2[~ok] = 10 ** 9
         i = np.unravel_index(np.argmin(d2), d2.shape)
+        px, py = int(xs_[i]), int(ys_[i])  # keep later names clear of this one (and its holder line beneath)
+        hw, hh = (half + 14, 34) if rot == 0 else (34, half + 14)
+        for k_ in ("land", "sea"):
+            room[k_][max(0, py - hh):py + hh + (16 if v.get("h") else 0), max(0, px - hw):px + hw] = 0
         world["names"].append({"n": n, "x": round(float(xs_[i] + x0), 1), "y": round(float(ys_[i] + y0), 1),
-                               "sea": bool(v.get("sea")), "u": v.get("u", "")})
+                               "sea": bool(v.get("sea")), "u": v.get("u", ""), "h": v.get("h", ""), "rot": rot})
     # rough borders between the named lands beyond: halfway between each pair of names (a Voronoi diagram), only over
     # their land and clear of ours. A guess, drawn dashed and fading out away from the Empire.
     from shapely.geometry import MultiPoint
