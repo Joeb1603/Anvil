@@ -1,5 +1,5 @@
 {
-"dollars": 78.8977,
+"dollars": 79.1733,
 "runs": [
 {
 "direct": true,
@@ -65,6 +65,11 @@
 "dollars": 0.0085,
 "failed": 0,
 "seasons": 1
+},
+{
+"direct": true,
+"dollars": 0.2756,
+"events": 1
 }
 ]
 }

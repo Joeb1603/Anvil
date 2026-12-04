@@ -29768,145 +29768,145 @@
 }
 },
 "388YE Autumn Equinox Synod judgements": {
-"d": "Skywise Rykana's change of doctrine passed 2733-54. Navarr's attempt to veto ceding the Last Battle Wayhouse in the Barrens to the Karass failed 0-112. Enacted mandates consecrated Rebellion's Ridge in the Mournwold to Pride, ended the abandoned state of two Feroz regions, sent League bravos to court the Protectorate of Morajasse, staked a Marcher claim to Liathaven and reassured the Freeborn about the Marracossan exiles. A writ to consecrate the Beacons of Sermersuaq to Vigilance was upheld. Many statements of principle were passed, including several seeking friendship with Faraden. The Assembly also issued numerous inquisitions, sanctions and appointments, and the Virtue Fund distributed rewards such as Library funds and weirwood.",
-"key": "04c0b8b1f666e783",
+"d": "The General Assembly upheld Skywise Rykana's change of doctrine by 2733 to 54, establishing the Doctrine of the Final Challenge. A Navarr veto of the Senate's cession of the Last Battle Wayhouse to the Karass failed. Rebellion's Ridge was consecrated to Pride, costing the Mourn's personal resources two ranks for a season but letting mine owners elect its next senator. Afarjasse and Oranseri in Feroz lost the abandoned quality, while League bravos approached the Protectorate of Morajasse. The Marches staked a claim to Liathaven. The Freeborn pledged to protect the Marracossan exiles. Many statements, inquisitions, sanctions, appointments and rewardings followed, including Dagon Barossa's appointment as Cardinal of Loyalty.",
+"key": "7cd522940937193d",
 "n": {
 "Dawn": {
 "p": false,
-"t": "The Dawn Assembly named its Champions of Virtue and asked the civil service to restart the Barrens Roads appraisal, covering the Rahvin and the Great Forest Orcs but not the Karass. It also appointed Tren Meals as Reeve of Greenforest Fair and Tristan Donatien Nicholas Reynauld as Lady of the Proffered Hand."
+"t": "The Dawnish assembly named its champions of the virtues and had the civil service restart the Barrens Roads appraisal, with roads to the Rahvin and the Great Forest Orcs but not the Karass. Tren Meals became Reeve of Greenforest Fair and was sent with liao to the Barrens."
 },
 "Druj": {
 "p": true,
-"t": "Mentioned in passing: the Druj are named as the enslavers of the Great Forest Orcs whose rescue was praised, and as former patrons of the Karass."
+"t": "Mentioned in passing: the Druj are cited as the former allies of the Karass, the enslavers of the Great Forest Orcs and the ravagers of Reikos."
 },
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: the Freeborn Assembly thanked the Varushkan fleets and vowed to defy the Grendel threatening the Bay."
+"t": "Mentioned in passing: a Freeborn statement thanking Varushkan fleets vowed to defy the Grendel along the coast."
 },
 "Highguard": {
 "p": false,
-"t": "The Highborn Assembly sought military advice for a Benefactors Court at Virtue's Rest and pledged support to Great Forest Orcs settling in Reikos. It also entrusted the Relic of Rhonwen to Dagon Nighthaven and backed an effort to destroy the labyrinth spirit threatening Necropolis."
+"t": "Highborn priests planned the Benefactors Court at Virtues Rest, defended the worth of the Grey Pilgrims and offered help to Great Forest Orcs settling in Reikos. They also entrusted the Relic of Rhonwen to Dagon Nighthaven and sought to destroy a labyrinth spirit threatening the Necropolis."
 },
 "Imperial Orcs": {
 "p": false,
-"t": "The Doctrine of the Final Challenge, raised by the orc exemplar Skywise Rykana, replaced the Howling Abyss, and the Imperial Orc Assembly urged its people to reject reincarnation. It also sent Firesong Galath to learn about the Jotun ancestors, while a Navarr mandate pledged to share all it could with the orcs for the Vallornguard."
+"t": "Orc theology reshaped the Way through the new Doctrine of the Final Challenge, raised by Skywise Rykana, and the Imperial Orc assembly urged orcs to reject reincarnation. A Navarr mandate sent help to the nation's Vallornguard preparations, and Firesong Galath set out to learn about the Jotun ancestors."
 },
 "Jotun": {
 "p": false,
-"t": "Judgements celebrated the Jotun retreat from Bregasland and William Guildernstern's slaying of the Summerborn champion Sigrun. A Marcher mandate stirred ambitions to take Liathaven from the Jotun, and an Imperial Orc delegation set out to study their ancestors."
+"t": "The Marches declared their intent to take Liathaven from the Jotun once Bregasland is secure, and an oath celebrated the Jotun retreat from Bregasland. Imperial Orc mystagogues set out to learn about Jotun ancestors."
 },
 "Navarr": {
 "p": false,
-"t": "Navarr's veto of the Karass cession failed, and the Navarr Assembly sent Father Dagda to help the Imperial Orcs prepare for the Vallorn fight. The Courage Assembly honoured the 433 Navarr who helped free the Great Forest Orcs, and Oleander Dreamsreach became Dreamspeaker of Seren."
+"t": "The Navarr assembly's veto of ceding the Last Battle Wayhouse to the Karass failed 0-112. Father Dagda's mandate sent Navarr to help the Imperial Orcs prepare the Vallornguard, and 433 Navarr were praised for freeing the Great Forest Orcs."
 },
 "The Brass Coast": {
 "p": false,
-"t": "A Freeborn mandate reassured the nation about trading with the Marracossan exiles, who will be defended in Madruga if they are persecuted. The Assembly also sought the Kohan's aid against the tyrants at its borders and called Gisli the Provider to inquisition after the magics on Madruga."
+"t": "The Freeborn assembly assured its people that trade with the Marracossan exiles may continue and called on the Hakima to seek the Kohan's aid against tyrants at the borders. It also called Gisli the Provider to inquisition."
 },
 "The League": {
 "p": false,
-"t": "A League mandate sent bravos to woo the Protectorate of Morajasse, while a rival bid to court Leen failed. The Pride Assembly recognised Lorenzo von Temeschwar as an Exemplar of Pride, pending the General Assembly, and the League Assembly celebrated Sarvos's five sacred sites."
+"t": "League bravos will court the Protectorate of Morajasse, but the competing mandate to draw Leen towards Tassato failed. The League assembly celebrated Sarvos's spiritual sites, and the Pride assembly sent Lorenzo von Temeschwar's recognition as an Exemplar of Pride on to the General Assembly."
 },
 "The Marches": {
 "p": false,
-"t": "Rebellion's Ridge was consecrated to Pride, bringing disruption to the Mourn but letting its mine owners elect the next senator, and a Marcher mandate staked a claim to Liathaven. The Marcher Assembly also honoured William Guildernstern as a folk hero and proposed teaching foot-the-ball to Tsark."
+"t": "Rebellion's Ridge was consecrated to Pride, giving the Mournwold's mine owners the election of its next senator. Marchers staked a claim to Liathaven, entered Amberlain's oath to Bregasland into the Forge of Bonds and hailed William Guildernstern as a folk hero."
 },
 "Thule": {
 "p": true,
-"t": "Mentioned in passing: the Thule are noted as having held the Bloodcloak for a century and as currently holding Varushkan regions."
+"t": "Mentioned in passing: the Varushkan assembly urged preparation for war while the Thule hold Varushkan regions, and the Bloodcloak was noted as recovered from Thule possession."
 },
 "Urizen": {
 "p": false,
-"t": "The Urizen Assembly welcomed the Proffered Hand's work with the displaced septs of Sarangrave and exalted Orson BogMyrtle, calling for old grudges with the Marches to be buried. It also called Vespasian of Tropaion and Tiberius Stormspire Cascade to inquisition."
+"t": "The Urizen assembly bore witness to the Proffered Hand's work with the displaced orcs of the Barrens. It also exalted Orson BogMyrtle's Prosperity and called for old grudges with the Marches to be buried."
 },
 "Varushka": {
 "p": false,
-"t": "The Varushkan Assembly urged the nation to prepare for war while the Thule hold its regions, and imposed penance on Sigismund for a failed command. Its mandate to gather treasures in Tsirku was upheld but had no effect, as it lacked the greater majority Varushka requires."
+"t": "The Varushkan assembly called for readiness for war against the Thule. Its Tsirku mandate passed but was not enacted for lack of a greater majority, and Sigismund received a detailed penance after his failed field command."
 },
 "Wintermark": {
 "p": false,
-"t": "Wintermark entered Nora Falcon's Light into the Chronicle of Heroes and Amberlain's oath into the Forge of Bonds, and celebrated the fearless army to be raised from the Hall of the Soturi. The Synod also upheld a writ to consecrate the Beacons of Sermersuaq, and the Assembly named new places in Tsirku."
+"t": "Wintermark entered Nora Falcon's Light into the Chronicle of Heroes and backed the consecration of the Sermersuaq beacons. It also celebrated the Fearless army to be raised at the Hall of the Soturi and named the Fractured Silence and Firefall in Tsirku."
 }
 },
-"o": "At the Autumn Equinox 388YE the Imperial Synod raised 169 judgements, most notably replacing the Doctrine of the Howling Abyss with the Doctrine of the Final Challenge by a greater majority of the General Assembly.",
+"o": "At the Autumn Equinox 388YE the Synod raised 169 judgements. The most significant replaced the Doctrine of the Howling Abyss with the Doctrine of the Final Challenge, consecrated the Beacons of Sermersuaq to Vigilance, and issued mandates touching the Mournwold, Feroz, the Barrens, Liathaven and Madruga.",
 "r": {
 "Feroz/Afarjasse": {
 "p": false,
-"t": "Afarjasse lost the abandoned quality as a result of the Prosperity mandate encouraging investment in Feroz."
+"t": "Afarjasse lost the abandoned quality as a result of the Prosperity mandate."
 },
 "Feroz/Morajasse": {
 "p": false,
-"t": "League bravos will reach out to the Protectorate of Morajasse to try to bring it closer to the League."
+"t": "League bravos will reach out to the Protectorate of Morajasse to draw it closer to the League."
 },
 "Feroz/Oranseri": {
 "p": false,
-"t": "Oranseri lost the abandoned quality as a result of the Prosperity mandate encouraging investment in Feroz."
+"t": "Oranseri lost the abandoned quality as a result of the Prosperity mandate."
 },
 "Mournwold/Alderly": {
 "p": true,
 "t": "Mentioned in passing: Harry the Axe of Alderly was called to inquisition over Pride, Loyalty and five wains of weirwood."
 },
 "Mournwold/Ore Hills": {
-"p": true,
-"t": "Mentioned in passing: Rebellion's Ridge was consecrated in memory of the Ore Hills Rebels."
+"p": false,
+"t": "The consecration of Rebellion's Ridge to Pride honours the memory of the Ore Hills Rebels."
 },
 "The Barrens/Bitter Strand": {
 "p": false,
-"t": "The Dawn Assembly asked that the restarted Barrens Roads appraisal include a road to the Rahvin here."
+"t": "The restarted Barrens Roads appraisal is to include roads to the Rahvin in the Bitter Strand."
 },
 "The Barrens/Heart of Peytaht": {
 "p": false,
-"t": "The Dawn Assembly asked that the restarted Barrens Roads appraisal include a road to the Great Forest Orcs here."
+"t": "The restarted Barrens Roads appraisal is to include roads to the Great Forest Orcs in the Heart of Peytaht."
 },
 "Tsirku/Warriors' Gate": {
 "p": false,
-"t": "Claude Deeds led a band to Warriors' Gate to free the trapped ghost of the scop Theodric Mooting, a deed rewarded with ten thrones."
+"t": "Claude Deeds led a band to Warriors' Gate to free the ghost of Theodric Mooting, and was rewarded with 10 thrones."
 }
 },
 "t": {
 "Bregasland": {
 "p": false,
-"t": "Amberlain P. Black's oath that the Strong Reeds will never abandon Bregasland was entered into the Forge of Bonds. William Guildernstern's victory over Sigrun in the marshes was celebrated as Marcher folklore."
+"t": "Amberlain P. Black's oath never to abandon Bregasland was added to the Forge of Bonds, and Guildernstern's victory over Sigrun on its battlefields was celebrated."
 },
 "Feroz": {
 "p": false,
-"t": "A Prosperity mandate lifted the abandoned quality from Afarjasse and Oranseri, but new commissions here will cost four crowns a wain in labour until no region is impoverished. The League also began reaching out to the Protectorate of Morajasse."
+"t": "A Prosperity mandate removed the abandoned quality from Afarjasse and Oranseri. New commissions in Feroz will cost four crowns a wain in labour until no region is impoverished."
 },
 "Kallavesa": {
 "p": false,
-"t": "The Wintermark Assembly praised the Hall of the Soturi, commissioned to host the army to be raised here, and denied rumours of cruel training. The drum of the scop Theodric Mooting was laid to rest in Kallavesa."
+"t": "The Senate commissioned the Hall of the Soturi to host a Fearless army raised in Kallavesa, and the drum of the scop Theodric Mooting was laid to rest there."
 },
 "Liathaven": {
 "p": false,
-"t": "A Marcher mandate created an opportunity for the Marches to work towards conquering Liathaven from the Jotun once Bregasland is secure. It also raised a popular expectation that the Marchers will get first claim, though the Senate is not legally bound."
+"t": "A Marcher mandate creates an opportunity to conquer Liathaven from the Jotun once Bregasland is secure. It has roused an expectation that the Marches will get first claim, though the Senate's power to assign the territory is unchanged."
 },
 "Madruga": {
 "p": false,
-"t": "The Marracossan exiles in Madruga can trade as before, and its people will resist any move against them as if it targeted their Freeborn neighbours. Magics on Madruga prompted inquisitions of Gisli the Provider and Bakar i Riqueza."
+"t": "The Marracossan exiles will stay comfortable in Madruga and trade will resume. Its people will resist any move against the exiles over the next ten years, and the magics upon Madruga prompted inquisitions."
 },
 "Miaren": {
 "p": true,
-"t": "Mentioned in passing: Asthore Autumngale is to face inquisition over his time as Senator for Miaren."
+"t": "Mentioned in passing: Asthore Autumngale was called to inquisition over his time as Senator for Miaren."
 },
 "Mournwold": {
 "p": false,
-"t": "Rebellion's Ridge was consecrated with true liao to Pride, so personal resources in the Mourn suffer a two-rank penalty for a season, but its mine owners will elect the next senator. Hamma the Lame and Harry the Axe were also called to inquisition."
+"t": "Rebellion's Ridge was consecrated to Pride with true liao, imposing a two-rank penalty on personal resources in the Mourn for the season. In return, the mine owners will elect the Mournwold's next senator."
 },
 "Ossium": {
 "p": true,
-"t": "Mentioned in passing: Bronimir, Senator for Ossium, was issued a writ of inquisition over mustering an army in two seasons."
+"t": "Mentioned in passing: Bronimir, Senator for Ossium, faces an audit over mustering an army in two seasons."
 },
 "Sermersuaq": {
 "p": false,
-"t": "The Synod upheld a writ to permanently consecrate the Beacons of Sermersuaq to Vigilance, which the Stormcrows backed in memory of the Jotun invasion. The Wintermark Assembly called for a mediator for the Atalaq tradehall."
+"t": "A Writ of Consecration permanently consecrated the Beacons of Sermersuaq to Vigilance, and Wintermark called for a mediator to manage trade at the Atalaq tradehall."
 },
 "The Barrens": {
 "p": false,
-"t": "A veto against ceding the Last Battle Wayhouse to the Karass failed, and a mandate sent pilgrims to the Barrens, creating an opportunity to restore its people's dignity and prosperity. The roads appraisal was ordered to restart, and the Hounds of Glory's final path was recognised as a pilgrimage route."
+"t": "The veto against ceding the Last Battle Wayhouse to the Karass failed, and the Barrens Roads appraisal will restart. Pilgrims led by Tren Meals will seek an opportunity to restore the inhabitants' dignity and prosperity, and the Hounds of Glory's final path was recognised as a pilgrimage route."
 },
 "Tsirku": {
 "p": false,
-"t": "Wintermark named a newly scouted region the Fractured Silence and the Great Pit Firefall. A Varushkan mandate to gather Tsirku's treasures was not enacted, and a condemnation of the Whisper Gallery's agents there was withdrawn."
+"t": "Wintermark named a newly scouted region the Fractured Silence and the Great Pit Firefall. A Varushkan mandate to gather Tsirku's treasures over winter was not enacted."
 }
 }
 },
