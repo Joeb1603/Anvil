@@ -20,7 +20,7 @@ TOUCH = [("Sea of Snow", "Tsirku")]
 # each territory's border with the lands beyond, in units, as checked against the community map (2026-12-01)
 SHARED = {"Ayereed": 202, "Fjorknae": 0, "Forest of Ulnak": 178, "Hordalant": 153, "Kalino": 157, "Liathaven": 107,
           "Mareave": 172, "Mountains of the Moon": 152, "Ossium": 112, "Otkodov": 222, "Reinos": 410,
-          "Salt Flats of Sanath": 126, "Sarangrave": 94, "Shavronne": 120, "Tromsa": 0, "Tsirku": 120, "Veroigne": 267}
+          "Salt Flats of Sanath": 126, "Sarangrave": 94, "Shavronne": 120, "Tromsa": 0, "Tsirku": 0, "Veroigne": 267}
 SCALE, DISC, LAND, LONG = 2, 8, 5, 12  # px per unit; sea narrower than DISC units (~4.5 miles), or land narrower than
 # LAND, isn't real: a strip of either longer than LONG units is a sliver
 
@@ -86,7 +86,7 @@ def main(argv):
             u, v = a - b, c - b
             if np.linalg.norm(u) and np.linalg.norm(v) and u @ v / (np.linalg.norm(u) * np.linalg.norm(v)) > 0.985:
                 bad.append(("spike", round(b[0]), round(b[1]), round(min(np.linalg.norm(u), np.linalg.norm(v)))))
-        from shapely.geometry import Polygon, box as box_
+        from shapely.geometry import Polygon, Point, box as box_
     from shapely.ops import unary_union
     L = Polygon()
     for r in w["lands"]:  # even-odd, as the page draws them: rings inside rings are holes
@@ -119,10 +119,26 @@ def main(argv):
         for x, y in [(50, 420), (60, 470), (120, 320), (40, 360)]:  # the sea beyond its far side: unseen
             if at(x, y) > 0.25:
                 bad.append((f"fade: the sea beyond Fjorknae at ({x}, {y}) shows ({at(x, y):.2f}): it would settle whether it's an island", 0, 0, 0))
-        for x in range(460, 820, 40):  # north of Tsirku: nothing
+        hl = json.loads((MAP / "fade_line.json").read_text())["line"] if (MAP / "fade_line.json").exists() else None
+        if hl:  # nothing shows outside the hand-drawn edge
+            hp = Polygon(hl)
+            for x in range(int(fb[0]) + 10, int(fb[2]), 30):
+                for y in range(int(fb[1]) + 10, int(fb[3]), 30):
+                    if not hp.buffer(8).contains(Point(x, y)) and at(x, y) > 0.03:
+                        bad.append((f"fade: ({x}, {y}) shows ({at(x, y):.2f}) outside the drawn edge", 0, 0, 0)); break
+                else: continue
+                break
+        for y in range(int(fb[1]) + 10, int(fb[3]), 25):  # no hard edge at the square's east side
+            if at(fb[2] - 10, y) > 0.03:
+                bad.append((f"fade: the square's east edge shows at y {y} ({at(fb[2] - 10, y):.2f})", 0, 0, 0)); break
+        if at(760, 269) < 0.6:  # the crack between Tsirku and Thule shows, up to the drawn edge
+            bad.append((f"fade: the crack between Tsirku and Thule is faded ({at(760, 269):.2f}); it should follow the drawn edge", 0, 0, 0))
+        for x in range(460, 700, 40):  # north of Tsirku: nothing
             if at(x, 200) > 0.02:
                 bad.append((f"fade: north of Tsirku at ({x}, 200) shows ({at(x, 200):.2f})", 0, 0, 0)); break
-        if L.intersection(box_(460, w["box"][1], 820, 230)).area > 1:
+        if L.intersection(box_(360, w["box"][1], 450, 395)).area > 1:
+            bad.append(("fade: land drawn above the Sea of Snow's end beside Tsirku (its coast ripples poke through the fade)", 0, 0, 0))
+        if L.intersection(box_(460, w["box"][1], 700, 230)).area > 1:  # (east of Tsirku the drawn edge decides)
             bad.append(("fade: land drawn north of Tsirku, where nothing is known", 0, 0, 0))
         sos = next(t for t in d["territories"] if t["name"] == "Sea of Snow")
         west = [p for poly in sos["polys"] for p in poly if p[0] < 140 and p[1] > 500]  # the Sea of Snow's far western shore (south of Fjorknae)

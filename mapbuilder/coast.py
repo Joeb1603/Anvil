@@ -26,6 +26,8 @@ LABELS = MAP_DIR / "coast_labels.json"
 # gone by FAR. In the north-west (north of the Jotun lands, west of Tsirku) almost nothing
 # is known, so there it fades far sooner.
 UNSURE = ["Tsirku", "Fjorknae", "Sea of Snow"]
+FADE_LINE_AT = [(760, 269), (417, 362), (280, 946), (392, 1356)]  # follow the hand-drawn edge here (the owner's X's)
+FADE_LINE_R, FADE_LINE_SOFT = 110, 30
 NEAR, FAR = 20, 170
 # places that fade sooner: (x from, x to, y from, y to) in our units, and how far out the map is gone there
 FADE_ZONES = [((0, 500, 0, 440), 50),     # the north-west: the Sea of Snow's far shores, round Fjorknae
@@ -249,9 +251,10 @@ def main(argv) -> int:
     ISL = unary_union([Polygon(p).buffer(0) for t in data["territories"] if t["name"] in ISLANDS for p in t["polys"] if len(p) > 2])
     L = L.difference(ISL.buffer(40))  # about 22 miles of open water all round
     TZ0 = unary_union([Polygon(p).buffer(0) for t in data["territories"] if t["name"] == "Tsirku" for p in t["polys"] if len(p) > 2])
-    # north of Tsirku (and beside its short north-east side, up to Otkodov): nothing is known
+    # north of Tsirku and of the Sea of Snow's end beside it: nothing is known, so no land, coast or ripple is drawn
+    # there (the crack between Tsirku and Thule follows the hand-drawn edge instead)
     top = world["box"][1]
-    NORTH = Polygon([(440, top), (830, top), (830, 400), (750, 359), (712, 300), (655, 254), (560, 248), (470, 290), (445, 300)]).difference(TL.buffer(1)).difference(TS.buffer(1))
+    NORTH = Polygon([(360, top), (712, top), (712, 300), (655, 254), (560, 248), (470, 290), (445, 360), (440, 372), (360, 372)]).difference(TL.buffer(1)).difference(TS.buffer(1))
     L = L.difference(NORTH)
     rim_ = B.difference(B.buffer(-10, join_style=2))  # straightening pulls the lands in from the square's edge: back out to it
     L = unary_union([L, rim_.intersection(L.buffer(10, join_style=2))]).intersection(B).difference(TL).difference(TS).difference(S)
@@ -271,8 +274,10 @@ def main(argv) -> int:
     S = S.buffer(-1, join_style=2).buffer(1, join_style=2).difference(L)  # no zero-width spikes where pieces joined
     world["seaterr"] = {"Sea of Snow": rings(unary_union([q for q in getattr(S, "geoms", [S]) if q.area > 2000]))}
     L = L.buffer(-0.5, join_style=2).buffer(0.5, join_style=2).simplify(0.3)  # no zero-width spikes (they draw as ticks)
-    L = L.difference(NORTH)
+    L = L.difference(NORTH).difference(sbox(360, world["box"][1], 450, 395))  # and no sliver above the Sea of Snow's end
     world["lands"] = rings(L, 300)
+    # the sea painted under everything, minus our own land: faded land then fades to the page, not to blue
+    world["seabg"] = rings(B.difference(TL.buffer(0.5)), 50)
     world["seas"] = rings(B.difference(L).difference(TL).difference(TS).difference(S), 50)  # where the waves go
     # the grid again, from the shapes, for placing names
     def grid(g):
@@ -314,7 +319,22 @@ def main(argv) -> int:
     tt = np.clip((dk - near) / (far - near), 0, 1)
     alpha = cv2.GaussianBlur(1 - tt * tt * (3 - 2 * tt), (0, 0), 4)  # smoothstep, softened
     # north of Tsirku nothing at all is known: nothing shows there, land or sea
-    alpha *= 1 - cv2.GaussianBlur(unknown_n.astype(np.float32) / 255, (0, 0), 6)
+    # where the distance-based fade cut in too far or poked out (FADE_LINE_AT), follow the edge drawn by hand
+    # (map/fade_line.json): solid inside it, fading over the last FADE_LINE_SOFT units to nothing at the line
+    fl = MAP_DIR / "fade_line.json"
+    if fl.exists():
+        hand = np.zeros_like(known); cv2.fillPoly(hand, [np.round(np.array(json.loads(fl.read_text())["line"]) - [x0, y0]).astype(np.int32)], 255)
+        hd = np.clip(cv2.distanceTransform((hand > 0).astype(np.uint8), cv2.DIST_L2, 5) / FADE_LINE_SOFT, 0, 1)
+        hand_a = hd * hd * (3 - 2 * hd)
+        wt = np.zeros(known.shape, np.float32)
+        for (px, py) in FADE_LINE_AT:
+            cv2.circle(wt, (int(px - x0), int(py - y0)), FADE_LINE_R, 1.0, -1)
+        wt = cv2.GaussianBlur(wt, (0, 0), FADE_LINE_R / 3)
+        alpha = hand_a  # the drawn edge sets the fade all the way round (the distance-based fade above is kept as a fallback when no line exists)
+        alpha = np.minimum(alpha, hand_a)  # and nothing at all shows outside the drawn edge
+    alpha *= 1 - cv2.GaussianBlur(unknown_n.astype(np.float32) / 255, (0, 0), 6)  # last, so nothing brings it back
+    ex = np.clip(np.minimum.reduce([xx_ + x0 - world["box"][0], world["box"][2] - (xx_ + x0), yy_ + y0 - world["box"][1], world["box"][3] - (yy_ + y0)]) / 70 - 0.2, 0, 1)
+    alpha *= ex * ex * (3 - 2 * ex)  # gone before the square's edges, so no straight cut
     fade_full = alpha
     crop = alpha[int(by0):int(by1), int(bx0):int(bx1)]
     small = cv2.resize(crop, (crop.shape[1] // 2, crop.shape[0] // 2), interpolation=cv2.INTER_AREA)
