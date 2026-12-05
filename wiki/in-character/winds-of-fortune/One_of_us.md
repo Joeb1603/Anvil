@@ -9,8 +9,8 @@ categories:
 - Recent History
 - Mandate
 event: 386YE Winter
-last_edited: '2026-07-19T00:20:46Z'
-revision: 142049
+last_edited: '2026-12-04T17:32:38Z'
+revision: 146480
 in_character_boxes: 7
 ---
 
@@ -215,7 +215,7 @@ Regardless of the outcome, they would make useful allies in the attempt to ancho
 
 The satrapy of Becephelas has a long and fractious relationship with the Plenum. They have rebelled twice in the last hundred years, but each time the revolt was put down. The most recent occasion was just thirty years ago; inspired by the preaching of Sumaah missionaries who spread the Way here. With the determination of the Virtuous, they attempted to assert their independence, but the Plenum sent armies to crush the rebellion. They appealed for aid from Sumaah, who sent dozens of small military units to assist them, but it was not remotely enough to turn the tide. They were defeated and the leaders of the revolt were executed.
 
-The magicians of Becephelas remain committed to Virtue and the Way. They still believe in the inspirational power of the six Virtues (they appear to have no working knowledge of the Virtue of Prosperty) but they have severed all contact with Sumaah, who they believe encouraged them to rise up and then abandoned them. The Dawnish yeofolk who spoke with two of them was able to confirm that both were dedicated to Courage, but they claim that there are followers of Ambition and Loyalty among their numbers also.
+The magicians of Becephelas remain committed to Virtue and the Way. They still believe in the inspirational power of the six Virtues (they appear to have no working knowledge of the Virtue of Prosperity) but they have severed all contact with Sumaah, who they believe encouraged them to rise up and then abandoned them. The Dawnish yeofolk who spoke with two of them was able to confirm that both were dedicated to Courage, but they claim that there are followers of Ambition and Loyalty among their numbers also.
 
 Getting their support would be one of the most effective ways to anchor the Way in Asavea and help foster rebellions against the rule of the Plenum. However there is a significant cost - the people of Becephelas feel that they have been betrayed by followers of the Way once already - they're not such fools as to try it again unless they can be confident of success. They want to have the means to defend themselves this time, a way to ensure that they can raise an army against the Plenum and have some hope of victory.
 

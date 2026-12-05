@@ -1,5 +1,5 @@
 {
-"dollars": 79.1733,
+"dollars": 80.8525,
 "runs": [
 {
 "direct": true,
@@ -70,6 +70,11 @@
 "direct": true,
 "dollars": 0.2756,
 "events": 1
+},
+{
+"direct": true,
+"dollars": 1.6792,
+"events": 13
 }
 ]
 }

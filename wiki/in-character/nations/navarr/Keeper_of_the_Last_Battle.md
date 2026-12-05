@@ -6,8 +6,8 @@ topic: nations/navarr
 categories:
 - Navarr
 - Navarr Wayhouse
-last_edited: '2026-09-21T17:23:47Z'
-revision: 145735
+last_edited: '2026-12-04T18:12:25Z'
+revision: 146489
 ---
 
 # Keeper of the Last Battle
@@ -59,7 +59,7 @@ The opportunity to build the Last Battle Wayhouse came about in part due to the 
 
 The wayhouse they inspired is built in the eastern [Bleaks](../dawn/The_Barrens.md#the-bleaks), in [the Barrens](../dawn/The_Barrens.md), on the edge of [the Mallum](../../barbarians/The_Mallum.md). The striding visit there regularly, and it is rare for there to be no thorns relaxing or training in the vicinity of the little settlement. From there, they engage in reconnaissance and patrols into the lands of the Druj.
 
-Of course the wayhouse also serves as a hub to keep other Navarr steadings and stridings in contact with one another, and it's common for members of the nation to stop off in the Bleaks when they are travelling the eastern Empire. This has lead to some conflict with the local [orc](../../../mixed/world/Orc.md) sept, the [Karass](../../winds-of-fortune/Not_to_conquer.md#karass). The orcs are apparently [furious](../../winds-of-fortune/Hard_to_find.md#who-would-dare-to-go) that the wayhouse was built without consulting them. When questioned about this, the Karass are evasive and unconvincing. The best explanation they can give is that they believe that the existence of the Last Battle will hasten the return of the Druj. They can't explain how that is going to happen, but they seem quite genuine about the threat. The Keeper would be well-advised to reach out to Anka Karass as soon as possible to ensure that this problem does not get any worse.
+Of course the wayhouse also serves as a hub to keep other Navarr steadings and stridings in contact with one another, and it's common for members of the nation to stop off in the Bleaks when they are travelling the eastern Empire. This has led to some conflict with the local [orc](../../../mixed/world/Orc.md) sept, the [Karass](../../winds-of-fortune/Not_to_conquer.md#karass). The orcs are apparently [furious](../../winds-of-fortune/Hard_to_find.md#who-would-dare-to-go) that the wayhouse was built without consulting them. When questioned about this, the Karass are evasive and unconvincing. The best explanation they can give is that they believe that the existence of the Last Battle will hasten the return of the Druj. They can't explain how that is going to happen, but they seem quite genuine about the threat. The Keeper would be well-advised to reach out to Anka Karass as soon as possible to ensure that this problem does not get any worse.
 
 ---
 

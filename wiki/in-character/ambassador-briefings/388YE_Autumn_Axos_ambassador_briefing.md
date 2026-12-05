@@ -8,8 +8,8 @@ categories:
 - Foreign Nation
 - Axos
 event: 388YE Autumn
-last_edited: '2026-10-12T12:05:20Z'
-revision: 146196
+last_edited: '2026-12-04T18:14:12Z'
+revision: 146494
 ---
 
 # 388YE Autumn Axos ambassador briefing
@@ -79,7 +79,7 @@ The civil service remind the Ambassador that the outcome of such an appraisal wi
 
 Leaving aside Axou suspicion of the [Navarr](../nations/navarr/Navarr.md) - which will likely have subsided to the normal baseline level of suspicion some Axou have for all Imperial citizens - the Grand Ilarchs remain concerned about the threat of the [vallorn](../nations/navarr/Vallorn.md). A two-fold threat now that their new holdings are in Sarangrave, with [Bendol](../nations/urizen/Sarangrave.md#bendol) being literally visible from the highest towers of their new citadel.
 
-[Mistress Isephenia](../winds-of-fortune/A_mountain_of_vipers.md#a-scholarly-overture) - the well respected professor in the faculty of natural philosophy - has been engaged in study of the vallorn at the [Great Library of Hacynian](../religion/Great_Library_of_Hacynian.md) and has apparently sent several papers on the matter home to [Maykop](../foreign-nations/Axos.md#halls-of-maykop). These have ignited a new round of anxiety in the upper echelons of Axou society. News that the [Celestial Arch](../../mixed/government/conclave/Celestial_Arch.md) has lead the Conclave in placing an [interdiction](../../mixed/government/conclave/Interdiction.md) on *connecting the last vallornheart to the trods, completing the network* splits the Grand Council. Some see this as reassuring, others point out that it refers only to the *last* vallornheart and that the [trods](../nations/navarr/Trod.md) themselves may well rouse the attention of the vallorn.
+[Mistress Isephenia](../winds-of-fortune/A_mountain_of_vipers.md#a-scholarly-overture) - the well respected professor in the faculty of natural philosophy - has been engaged in study of the vallorn at the [Great Library of Hacynian](../religion/Great_Library_of_Hacynian.md) and has apparently sent several papers on the matter home to [Maykop](../foreign-nations/Axos.md#halls-of-maykop). These have ignited a new round of anxiety in the upper echelons of Axou society. News that the [Celestial Arch](../../mixed/government/conclave/Celestial_Arch.md) has led the Conclave in placing an [interdiction](../../mixed/government/conclave/Interdiction.md) on *connecting the last vallornheart to the trods, completing the network* splits the Grand Council. Some see this as reassuring, others point out that it refers only to the *last* vallornheart and that the [trods](../nations/navarr/Trod.md) themselves may well rouse the attention of the vallorn.
 
 As such Ilarch Skopos informs Ambassador Thanmir that the masters of the *necromantia* in Maykop will be codifying a ritual intended to allow the sorcerers of Axos to sever any trod network they discover inside their borders, or in Sarangrave. They accept that this would likely result in diplomatic backlash from the Empire if done in Sarangrave, and with that in mind they request that the Ambassador consider speaking to the Senate and the [Conclave](../../mixed/government/conclave/Conclave.md) about either interdicting the [Dance of Navarr and Thorn](../../mixed/magic/rituals/Dance_of_Navarr_and_Thorn.md) entirely, or simply making the creation of any trods in Sarangrave a crime. This way, the Axou can avoid having to destroy them and raising the anger of the Empire.
 

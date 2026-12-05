@@ -8,8 +8,8 @@ categories:
 - Gazetteer
 - Imperial Territory
 - Urizen
-last_edited: '2026-09-03T17:43:11Z'
-revision: 144633
+last_edited: '2026-12-04T18:11:30Z'
+revision: 146487
 ---
 
 # Spiral
@@ -169,7 +169,7 @@ The jewel on the coast here is the city of [Apulian](#apulian) whose fortunes ha
 
 The wide valleys of Cinion are lush and covered in rolling woodland. Until [Winter 380YE](../../winds-of-fortune/Beware_my_power.md#the-rejuvenation-of-cinion) the region was littered with ruined spires, most long since looted by the barbarians. Several of these spires stood over plentiful [mines](../../../out-of-character/rules/Mine.md) and there were many rich veins of [tempest jade](../../../out-of-character/rules/Materials.md#tempest-jade) and [weltsilver](../../../out-of-character/rules/Materials.md#weltsilver). The mines remain, but almost all the ruined spires are now gone. Those that survived the [supernatural fires that raged across the mountains](../../winds-of-war/380YE_Spring_Equinox_winds_of_war.md#fire-on-the-mountains) in Spring 380YE were consumed by [trees and vegetation](../../winds-of-fortune/Beware_my_power.md#the-rejuvenation-of-cinion) invoked with powerful Spring magic designed to rejuvenate the area.
 
-One small area proved resistant to the magic released to heal the wounded hills. A grove of blasted and burnt trees, no more than twenty-feet across, remains devoid of greenery to this day. Magicians who have visited the area suggest that it is infused with the power of [Winter magic](../../../out-of-character/rules/Winter_magic.md) and that it forms the locus of a [regio](../../../mixed/magic/rituals/Regio.md) tied to the [Thrice-cursed Court](../../eternals/The_Thrice-cursed_Court.md). A small group of [illuminates](../urizen/Urizen_magical_traditions.md#illuminates) have committed to keeping an eye on the place; their suggestion in Winter 382YE lead to the creation of [the Block](#the-block) that now occupies the blasted grove and provides magical protection to the spires of Spiral against the influence of the Black Plateau.
+One small area proved resistant to the magic released to heal the wounded hills. A grove of blasted and burnt trees, no more than twenty-feet across, remains devoid of greenery to this day. Magicians who have visited the area suggest that it is infused with the power of [Winter magic](../../../out-of-character/rules/Winter_magic.md) and that it forms the locus of a [regio](../../../mixed/magic/rituals/Regio.md) tied to the [Thrice-cursed Court](../../eternals/The_Thrice-cursed_Court.md). A small group of [illuminates](../urizen/Urizen_magical_traditions.md#illuminates) have committed to keeping an eye on the place; their suggestion in Winter 382YE led to the creation of [the Block](#the-block) that now occupies the blasted grove and provides magical protection to the spires of Spiral against the influence of the Black Plateau.
 
 The [Crow Road](#the-three-passes) is one of the three passes that connect Spiral to the Empire, linking Cinion with [Willstone](../urizen/Redoubt.md#willstone) in [Redoubt](../urizen/Redoubt.md). The eastern end of the pass is watched by the resourceful sentinels of Willstone spire, while the eastern end emerges in the hills above the area that was once home to [Damakan's Forge](../urizen/Zenith.md#crucible-of-fate).
 

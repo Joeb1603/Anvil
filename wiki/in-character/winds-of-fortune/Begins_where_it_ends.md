@@ -9,8 +9,8 @@ categories:
 - Recent History
 - Plenipotentiary
 event: 385YE Winter
-last_edited: '2026-03-04T21:32:53Z'
-revision: 134893
+last_edited: '2026-12-04T18:10:09Z'
+revision: 146483
 in_character_boxes: 1
 ---
 
@@ -75,7 +75,7 @@ There are a few other topics the Archmage mentions that are of no interest to th
 
 The familiar figure of *Agon*, herald of [Zakalwe](../eternals/Zakalwe.md), emerges from the Imperial Regio shortly after the Autumn Equinox. Normally, Agon comes alone, but this time the messenger is accompanied by a pair of myrmidons - the insect-like soldiers in crystal armour serving as protectors and honour-guard. As always Agon is polite and friendly, if a little distant, and bears a response from the General of Day to the Archmage of Day. The *Tidehunter* declines parley this coming Winter. His emissaries will continue to assist Imperial heroes to protect the citizens from the terrible power of Cold Sun where he can. He will also continue to observe the Empire's strategy in dealing with the threat, and if an opportunity arises to offer appropriate aid then he will take it.
 
-For example, he has listened to the Archmage's request and encouraged his *Polemarch* in [Skallahn](../barbarians/Skallahn.md), who marches with the [Bloodcloaks](../../mixed/government/military/Bloodcloaks.md) in helping provide an [opportunity to head off a future threat](../winds-of-war/Against_the_Jotun.md#wolf-dreams-skallahn). The *Master of Weapons* hopes the Archmage will be able to facilitate a meeting during the Spring Equinox between *Agon* and the [Imperial Seer](../../mixed/titles/Imperial_Seer.md) to discuss the challenges presented by this opportunity, by fighting the Jotun generally, and perhaps even touch on the strategic decisions that lead to the invasion of Skallahn at this particular time.
+For example, he has listened to the Archmage's request and encouraged his *Polemarch* in [Skallahn](../barbarians/Skallahn.md), who marches with the [Bloodcloaks](../../mixed/government/military/Bloodcloaks.md) in helping provide an [opportunity to head off a future threat](../winds-of-war/Against_the_Jotun.md#wolf-dreams-skallahn). The *Master of Weapons* hopes the Archmage will be able to facilitate a meeting during the Spring Equinox between *Agon* and the [Imperial Seer](../../mixed/titles/Imperial_Seer.md) to discuss the challenges presented by this opportunity, by fighting the Jotun generally, and perhaps even touch on the strategic decisions that led to the invasion of Skallahn at this particular time.
 
 ## Ephisis
 

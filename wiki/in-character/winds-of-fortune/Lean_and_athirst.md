@@ -9,8 +9,8 @@ categories:
 - Foreign Nations
 - Thule
 event: 388YE Spring
-last_edited: '2026-06-10T13:15:19Z'
-revision: 140302
+last_edited: '2026-12-04T18:16:00Z'
+revision: 146499
 in_character_boxes: 1
 ---
 
@@ -233,7 +233,7 @@ to "*coordinate and support the research, development, and dissemination*" means
 
 Everyone in Varushka knows the protection offered by a properly built road. Roads are a powerful manifestation of the [hearth magic](../../out-of-character/rules/Hearth_magic.md) of [warding](../../mixed/magic/lore/Varushka_hearth_magic.md#wards), a symbol of civilisation in wild places and safety against the creatures of the dark. This is especially true in Varushka where the [roads](../nations/varushka/Varushkan_Road.md) are laid out with symbols of sanctuary specifically designed to keep the monsters at bay. Over the past couple of years, though, this power has been slowly waning. There have been incidents were more powerful monsters have been able to step onto the roads, creating tragic circumstances where travellers who believed themselves safe have fallen prey to the perils of the Varushkan wilderness. First noted during the height of the [Schlata of Rot's](Momento_mori.md#roads-and-crowns) rampage, the situation has slowly worsened. Only the [continued efforts](../../mixed/economy/Venture.md#protect-the-vales-of-varushka) of the *schlacta* of Varushka and the questing-knights of [Dawn](../nations/dawn/Dawn.md) have kept the danger at bay, but they have also served to conceal just how bad the problem was becoming. Sensitive types reported a feeling of unease or uncertainty when travelling the roads, an awareness that they might not offer their full protection that left some frightened and forced to turn back before venturing too far from their vale.
 
-Following the attacks against the trudniki, these nagging sensations seem to have vanished. Folk travel the roads with a sense of surety and certainty, knowing in some unconscious way that as long as they remember to follow the rules, to stay on the path whatever tries to lure them away, they will be safe. It seems unlikely that this bold action against the trudnik is wholly to thank for this sudden shift. Unfortunately, given the folk of Varushka do not entirely agree on what was causing the disruption in the first place, it's hard to say for certain what might have lead to such a dramatic reversal of fortune.
+Following the attacks against the trudniki, these nagging sensations seem to have vanished. Folk travel the roads with a sense of surety and certainty, knowing in some unconscious way that as long as they remember to follow the rules, to stay on the path whatever tries to lure them away, they will be safe. It seems unlikely that this bold action against the trudnik is wholly to thank for this sudden shift. Unfortunately, given the folk of Varushka do not entirely agree on what was causing the disruption in the first place, it's hard to say for certain what might have led to such a dramatic reversal of fortune.
 
 ## Meat and Bone (Conjunctions)
 

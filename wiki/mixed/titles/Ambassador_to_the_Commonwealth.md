@@ -9,8 +9,8 @@ categories:
 - Foreign Nations
 - Senate
 - Commonwealth
-last_edited: '2026-10-09T12:32:22Z'
-revision: 146129
+last_edited: '2026-12-04T18:13:27Z'
+revision: 146492
 ---
 
 # Ambassador to the Commonwealth
@@ -21,7 +21,7 @@ revision: 146129
 
 The Ambassador to the [Commonwealth](../../in-character/foreign-nations/Commonwealth.md) is an [Imperial title](Imperial_title.md). It is an Imperial position appointed by the Imperial Senate. The Commonwealth embassy is located along the river Couros, in the [Highborn](../../in-character/nations/highguard/Highguard.md) port-town of [Hedra](../../in-character/nations/highguard/Necropolis.md#hedrossan). The Imperial embassy to the Commonwealth is built in the rich city of [Leerdam](../economy/Foreign_ports.md#leerdam-eastern-commonwealth).
 
-While political relations with the Commonwealth were somewhat unpredictable, this changed with the formation of the [Liberty Pact](Voice_of_Liberty.md#liberty-pact). In alliance with the Empire and the [Sumaah Republic](../../in-character/foreign-nations/Sumaah_Republic.md), the Commonwealth helped strike the crucial blows that ultimately lead to the collapse of the international slave trade. For some years, the Empire and Commonwealth enjoyed a close alliance, that even weathered the Imperial decision to remain neutral in their war with the [Principalities of Jarm](../../in-character/foreign-nations/Principalities_of_Jarm.md) (at least on paper). Recently, however, relations have deteriorated significantly over [Imperial revelations](../../in-character/winds-of-fortune/If_we_never_meet_again.md#commonwealth) of the Commonwealth role in the destruction of the nation of Lantir and the incursion of [Cold Sun](../../in-character/eternals/Cold_Sun.md) in the east.
+While political relations with the Commonwealth were somewhat unpredictable, this changed with the formation of the [Liberty Pact](Voice_of_Liberty.md#liberty-pact). In alliance with the Empire and the [Sumaah Republic](../../in-character/foreign-nations/Sumaah_Republic.md), the Commonwealth helped strike the crucial blows that ultimately led to the collapse of the international slave trade. For some years, the Empire and Commonwealth enjoyed a close alliance, that even weathered the Imperial decision to remain neutral in their war with the [Principalities of Jarm](../../in-character/foreign-nations/Principalities_of_Jarm.md) (at least on paper). Recently, however, relations have deteriorated significantly over [Imperial revelations](../../in-character/winds-of-fortune/If_we_never_meet_again.md#commonwealth) of the Commonwealth role in the destruction of the nation of Lantir and the incursion of [Cold Sun](../../in-character/eternals/Cold_Sun.md) in the east.
 
 Prior to the Winter Solstice 387YE, the Ambassador was able to purchase goods from merchants and those seeking favour. This was changed, along with the rest of the ambassadors, when the Senate voted to [amend](../../in-character/senate-sessions/387YE_Winter_Solstice_Senate_sessions.md#amend-imperial-embassies) the embassies to end the practice, removing mercantile support and the upkeep costs at the same time.
 

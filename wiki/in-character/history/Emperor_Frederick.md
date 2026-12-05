@@ -6,8 +6,8 @@ topic: history
 categories:
 - History
 - The Throne
-last_edited: '2026-01-22T01:10:49Z'
-revision: 133383
+last_edited: '2026-12-04T18:10:17Z'
+revision: 146484
 ---
 
 # Emperor Frederick
@@ -55,7 +55,7 @@ He rarely participated in Synod activities, preferring to remain as an observer 
 
 Throughout his life he was accused of [blasphemy](../../mixed/government/synod/Religious_crime.md#blasphemy) for continuing to promote the idea of personal freedom. His final book *Anarchy and Liberty* spoke at length about the difference between the [corrupting temptation](../../mixed/magic/lore/Malign_spiritual_presences.md) of 'primal, selfish anarchy and the importance of personal liberty - and his belief that the constitution itself safeguarded the liberty of the individual to live free from oppression and tyranny. "*We do not have, nor want to have, the selfish freedom to do whatever we want regardless of consequence. Rather we have and want the liberty to live good, prosperous lives without harming ourselves or our neighbours. It is up to humans to carve liberty from the rotten wood of a corrupt creation, to safeguard it from the tyrant and the slaver, and to use it to build a better world for all humanity.*" He compared the difference to that between the primitive and irrational drive toward [Vengeance](../../mixed/magic/lore/Malign_spiritual_presences.md#vengeance) and the civilised, rational quest for justice.
 
-This last book was finished less than a month before his death, and some scholars believe it was the inflammatory nature of this text that lead to his assassination.
+This last book was finished less than a month before his death, and some scholars believe it was the inflammatory nature of this text that led to his assassination.
 
 *[Image: Few images of Emperor Frederick survive, but the painting by Luciana di Tassato Regario of his faithful hound remains an icon of his reign.](https://www.profounddecisions.co.uk/empire-wiki/File:Percy.jpg)*
 

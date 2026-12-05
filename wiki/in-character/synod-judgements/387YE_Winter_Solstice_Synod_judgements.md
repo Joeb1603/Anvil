@@ -9,8 +9,8 @@ categories:
 - Synod Judgements
 - 387YE Winter
 event: 387YE Winter
-last_edited: '2026-09-24T21:02:42Z'
-revision: 145794
+last_edited: '2026-12-04T17:32:21Z'
+revision: 146479
 ---
 
 # 387YE Winter Solstice Synod judgements
@@ -778,7 +778,7 @@ The following writs of inquisition were issued this summit:
 | Kalina Jadwigowna Piosnkowa Prochnost | Ser Guy of the Twisted Rose | [Imperial Inquisitor](../../mixed/titles/Imperial_Inquisitor.md) | Their dealings with [Irra Harah](../eternals/Irra_Harah.md) |
 | Maarit Suvidottir | (the Face of) the Earl of Fools | [Inquisitor of Courage](../../mixed/titles/Virtue_inquisitor.md) | Taking [True Liao](../../mixed/religion/Liao.md#true-liao) |
 | Eevi of the Gadrai | Bloodcrow Rasp | [Inquisitor of Loyalty](../../mixed/titles/Virtue_inquisitor.md) | Bonds built across the Empire |
-| Iniska Ashwood | [Emperor Vesna Borkovna Prochnost](../history/Emperor_Vesna.md) | [Inquisitor of Prosperty](../../mixed/titles/Virtue_inquisitor.md) | Their [Prosperity](../religion/Prosperity.md) |
+| Iniska Ashwood | [Emperor Vesna Borkovna Prochnost](../history/Emperor_Vesna.md) | [Inquisitor of Prosperity](../../mixed/titles/Virtue_inquisitor.md) | Their [Prosperity](../religion/Prosperity.md) |
 | Jedediah Boon | Brother Geoffrey Orchard | [Inquisitor of Pride](../../mixed/titles/Virtue_inquisitor.md) | Words and acts of questionable virtue |
 | Brother Geoffrey Orchard | Ibiss Briarheart | [Inquisitor of Vigilance](../../mixed/titles/Virtue_inquisitor.md) | [Spring](../eternals/Realm.md#spring), its perils & lessons, at the Spring summit |
 
