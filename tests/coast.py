@@ -131,8 +131,8 @@ def main(argv):
         for y in range(int(fb[1]) + 10, int(fb[3]), 25):  # no hard edge at the square's east side
             if at(fb[2] - 10, y) > 0.03:
                 bad.append((f"fade: the square's east edge shows at y {y} ({at(fb[2] - 10, y):.2f})", 0, 0, 0)); break
-        if at(760, 269) < 0.6:  # the crack between Tsirku and Thule shows, up to the drawn edge
-            bad.append((f"fade: the crack between Tsirku and Thule is faded ({at(760, 269):.2f}); it should follow the drawn edge", 0, 0, 0))
+        if at(765, 295) < 0.6:  # the crack between Tsirku and Thule shows, up to the drawn edge
+            bad.append((f"fade: the crack between Tsirku and Thule is faded ({at(765, 295):.2f}); it should follow the drawn edge", 0, 0, 0))
         for x in range(460, 700, 40):  # north of Tsirku: nothing
             if at(x, 200) > 0.02:
                 bad.append((f"fade: north of Tsirku at ({x}, 200) shows ({at(x, 200):.2f})", 0, 0, 0)); break
