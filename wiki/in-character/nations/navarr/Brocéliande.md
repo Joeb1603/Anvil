@@ -7,8 +7,8 @@ categories:
 - Navarr
 - Gazetteer
 - Vallorn
-last_edited: '2026-10-20T13:28:20Z'
-revision: 146318
+last_edited: '2026-12-04T18:13:37Z'
+revision: 146493
 ---
 
 # Brocéliande
@@ -29,7 +29,7 @@ Over the last fifty years, much of the forest was infiltrated by barbarian orc c
 
 The Druj have long had a clear interest in Brocéliande, and for a time it was also home to some [Great Forest Orcs](../../barbarians/Great_Forest_Orcs.md) seeking to avoid conflict with [the Mallum](../../barbarians/The_Mallum.md) and the soldiers of [Dawn](../dawn/Dawn.md). From time to time the Empire purges the forest of Druj infiltrators, but the wild woods are dark and deep and invariably they creep back in again while Imperial attention is elsewhere. It remains to be seen if the liberation of [the Barrens](../dawn/The_Barrens.md) will change this situation in the long term. More worryingly for many Navarr is the suggestion that those Druj active in Brocéliande are supported by the wicked [Spring eternal](../../../mixed/titles/Archmage_of_Spring.md#the-eternals-of-spring) [Yaw'nagrah](../../eternals/Yaw-nagrah.md) who is known to favour unleashing the vallorn.
 
-In the Autumn of 384YE, the Summer eternal [Rhianos](../../eternals/Rhianos.md) offered the use of a unique magical artifact to help the Empire [delve deeper](../../winds-of-fortune/The_city_asleep.md) into the vallorn-infested depths of Brocéliande than ever before. Among other things, this lead to [unparalleled understanding](../../winds-of-war/One_last_song.md) of the wild forest, and the cultivation of [chaos fruit](../../../out-of-character/rules/Chaos_fruit.md) in several forests around the Empire. The resulting exploration saw Imperial adventurers penetrate the ruins of Terunael itself, although what they found there is not common knowledge.
+In the Autumn of 384YE, the Summer eternal [Rhianos](../../eternals/Rhianos.md) offered the use of a unique magical artifact to help the Empire [delve deeper](../../winds-of-fortune/The_city_asleep.md) into the vallorn-infested depths of Brocéliande than ever before. Among other things, this led to [unparalleled understanding](../../winds-of-war/One_last_song.md) of the wild forest, and the cultivation of [chaos fruit](../../../out-of-character/rules/Chaos_fruit.md) in several forests around the Empire. The resulting exploration saw Imperial adventurers penetrate the ruins of Terunael itself, although what they found there is not common knowledge.
 
 ## Major Features
 

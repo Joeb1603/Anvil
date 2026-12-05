@@ -6,8 +6,8 @@ topic: world
 categories:
 - History
 - The Empire
-last_edited: '2026-07-24T23:38:24Z'
-revision: 142558
+last_edited: '2026-12-04T18:14:26Z'
+revision: 146495
 aliases:
 - History
 ---
@@ -18,7 +18,7 @@ aliases:
 
 Imperial historians date from the foundation of the Empire. Events that happened after the Empire is created are recorded as **YE** for "Year of the Empire" and **BE** for "Before the Empire." Most nations had their own calendars before the foundation of the Empire so historical documents that predate the Empire use different systems. A very few [Highborn](../nations/highguard/Highguard.md) historians stubbornly cling to the numbering **SL** for "Since Landfall" dating from the point at which they first set foot on these shores, but this is a largely discredited system.
 
-The history of the Empire is complicated by the fact that until the formation of the Empire every nation used their own system of dating. [Dawnish](../nations/dawn/Dawn.md) documents for example tend to date events as taking place in a certain year of the reign of the appropriate [monarch](../nations/dawn/Dawn_monarchy.md), a stystem that has no real relationship to any other method of determining dates. Interestingly, many Imperial historians took a similar approach referring to events as taking place during the reign of a given [Throne](../../mixed/titles/The_Throne.md) rather than a precise year. This has lead to significant headaches when trying to put together any definitive timelines of events.
+The history of the Empire is complicated by the fact that until the formation of the Empire every nation used their own system of dating. [Dawnish](../nations/dawn/Dawn.md) documents for example tend to date events as taking place in a certain year of the reign of the appropriate [monarch](../nations/dawn/Dawn_monarchy.md), a system that has no real relationship to any other method of determining dates. Interestingly, many Imperial historians took a similar approach referring to events as taking place during the reign of a given [Throne](../../mixed/titles/The_Throne.md) rather than a precise year. This has led to significant headaches when trying to put together any definitive timelines of events.
 
 ## Before History
 

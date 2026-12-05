@@ -6,8 +6,8 @@ topic: titles
 categories:
 - Varushka
 - Sovereign
-last_edited: '2026-02-13T18:12:29Z'
-revision: 134301
+last_edited: '2026-12-04T22:00:24Z'
+revision: 146500
 in_character_boxes: 1
 ---
 
@@ -78,9 +78,9 @@ It's unlikely any living human will have encountered Dho'uala and survived to te
 >
 > Once, when we all lived in the forest and nobody lived anywhere else, there was a proud boyar who ruled over a vale on the edge of the great lake. Beside her hall stood a tall tower, topped with iron bells, that tolled on market days, or when the fog was thick, or when the boyar commended that her people came before her to hear her iron laws. The boyar claimed to be even-handed, but she would not tolerate any challenge to her authority. As long as her people obeyed her without question, they were well protected and prospered under her protection. If they dared to go against her will, in even the smallest thing, they would be severely punished by her schlacta. Her people feared her, but they obeyed, and told themselves it was better than the alternative. And perhaps they were right.
 >
-> There were, however, some for whom the boyar's iron rule was unacceptable. Three sisters, who together wove the most marvelous cloth from moonlight and lakewater, resented the boyar and the taxes she demanded on all fine goods. They argued with her schlacta, and regularly questioned whether the iron laws the boyar imposed were really for their benefit, or born of pride and arrogance. The sisters were popular, and some of the fisherfolk and farmers and foresters who lived in the vale began to echo their questions. When the boyar's schlacta went to punish those common folk, the weavers used their wiles to shelter and protect them, and sent the soldiers back to their master frustrated and empty handed. Eventually, the boyar had enough of these unruly sisters formenting dissent, and gathered her soldiers and lead them down to the lakeshore where the women lived.
+> There were, however, some for whom the boyar's iron rule was unacceptable. Three sisters, who together wove the most marvelous cloth from moonlight and lakewater, resented the boyar and the taxes she demanded on all fine goods. They argued with her schlacta, and regularly questioned whether the iron laws the boyar imposed were really for their benefit, or born of pride and arrogance. The sisters were popular, and some of the fisherfolk and farmers and foresters who lived in the vale began to echo their questions. When the boyar's schlacta went to punish those common folk, the weavers used their wiles to shelter and protect them, and sent the soldiers back to their master frustrated and empty handed. Eventually, the boyar had enough of these unruly sisters fomenting dissent, and gathered her soldiers and led them down to the lakeshore where the women lived.
 >
-> But as well as being weavers they were also mighty sorceresses, and they had foreseen the coming of the boyar and her soldier. They called on the farmers, and the foresters, and the fisherfolk, to stand beside them and resist the boyar. None would meet their eyes, not one of the folk they had spoken out for. So, the sisters wrapped white-featherd cloaks around their shoulders and transformed into herons, and flew away over the lake. The boyar, however, was a keen-eyed archer and fired three arrows after them as they flew and the eldest weaver, not as swift as her sisters, was struck in the breast and killed, her body swallowed by the lake.
+> But as well as being weavers they were also mighty sorceresses, and they had foreseen the coming of the boyar and her soldier. They called on the farmers, and the foresters, and the fisherfolk, to stand beside them and resist the boyar. None would meet their eyes, not one of the folk they had spoken out for. So, the sisters wrapped white-feathered cloaks around their shoulders and transformed into herons, and flew away over the lake. The boyar, however, was a keen-eyed archer and fired three arrows after them as they flew and the eldest weaver, not as swift as her sisters, was struck in the breast and killed, her body swallowed by the lake.
 >
 > The boyar had proved her point - or so she thought - and returned to her hall in high spirits. She declared a banquet be held that very night, and demanded that all her people attend so that all could see that her authority was absolute. But her celebration was premature.
 >

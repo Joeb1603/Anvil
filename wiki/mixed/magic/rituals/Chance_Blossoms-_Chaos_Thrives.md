@@ -8,8 +8,8 @@ categories:
 - Rituals
 - Resource
 - Enchantment
-last_edited: '2026-10-14T11:52:47Z'
-revision: 146295
+last_edited: '2026-12-04T18:09:53Z'
+revision: 146482
 ---
 
 # Chance Blossoms, Chaos Thrives
@@ -34,7 +34,7 @@ If the owner of the resource does not attend the next event, then the *additiona
 
 This ritual can affect additional herb gardens in the same territory. Each additional herb garden increases the magnitude by 6. The character who controls each herb garden must be present throughout the ritual.
 
-*[Image: Fausta Ankarien , who undertook the initial research that lead to the codification of the ritual.](https://www.profounddecisions.co.uk/empire-wiki/File:Fausta_Ankarien.jpg)*
+*[Image: Fausta Ankarien , who undertook the initial research that led to the codification of the ritual.](https://www.profounddecisions.co.uk/empire-wiki/File:Fausta_Ankarien.jpg)*
 
 ## Description
 

@@ -9,8 +9,8 @@ categories:
 - Recent History
 - Winds of Magic
 event: 387YE Autumn
-last_edited: '2026-07-13T18:28:32Z'
-revision: 141638
+last_edited: '2026-12-04T18:14:54Z'
+revision: 146497
 in_character_boxes: 2
 ---
 
@@ -257,7 +257,7 @@ Like the attempt to license Imperial enchantments, this declaration has its fair
 
 Landskeepers are able to calm the whole thing down by pointing out to these doomsayers, that the Conclave did *not* remove the interdiction. They point to this as a sign that the Conclave remains committed to preventing these dangerous curses being used, and that’s what matters. Indeed, there has been a slight upswell of approval for the Conclave - and for the Marcher magicians that many believe help to keep them on the straight and narrow.
 
-This positive feeling has lead to something of a “harvest whip-round” in [Mitwold](../nations/the-marches/Mitwold.md) and [Mournwold](../nations/the-marches/Mournwold.md). A significant bounty has been put together; baskets of apples, blackberries, and pears; jars of preserves; loaves of bread; bottles of cider, beer, ale, wine, and mead; and even a few barrels of salted fish. These are sold to the poor in Meade and the Marches and the sales delivered to the Civil Service. The intention is that the Imperial Conclave can perform a declaration of [Endowment](../../mixed/government/conclave/Endowment.md) to see it delivered to anyone they please. The only restriction they place on it is to demand that it *not* be given to the Rod and Shield. The bounty amounts to a total value of 10 Thrones (which the chosen individual will receive in their pack at the Winter Solstice).
+This positive feeling has led to something of a “harvest whip-round” in [Mitwold](../nations/the-marches/Mitwold.md) and [Mournwold](../nations/the-marches/Mournwold.md). A significant bounty has been put together; baskets of apples, blackberries, and pears; jars of preserves; loaves of bread; bottles of cider, beer, ale, wine, and mead; and even a few barrels of salted fish. These are sold to the poor in Meade and the Marches and the sales delivered to the Civil Service. The intention is that the Imperial Conclave can perform a declaration of [Endowment](../../mixed/government/conclave/Endowment.md) to see it delivered to anyone they please. The only restriction they place on it is to demand that it *not* be given to the Rod and Shield. The bounty amounts to a total value of 10 Thrones (which the chosen individual will receive in their pack at the Winter Solstice).
 
 This wave of positivity - coupled with a [Prosperous](../religion/Prosperity.md) desire to see that people receive just rewards - also has implications for several Imperial titles. Regardless of whether they were involved or not, gifts of food, warm clothing, second-hand boots, wicker baskets, ironmongery, small chairs and side-tables, and similar marks of approval are being delivered to the [Guardian of the Prosperity of Afal](../../mixed/titles/Guardian_of_the_Prosperity_of_Afal.md), [Keeper of the Golden Fields](../../mixed/titles/Keeper_of_the_Golden_Fields.md), [Keeper of the Happiston Fields](../../mixed/titles/Keeper_of_the_Happiston_Fields.md), [Roost's Reeve](../../mixed/titles/Roost-s_Reeve.md), and even the [Keeper of the Dour Fens](../../mixed/titles/Keeper_of_the_Dour_Fens.md).
 

@@ -8,8 +8,8 @@ categories:
 - 382YE Winter
 - Recent History
 event: 382YE Winter
-last_edited: '2026-03-16T16:25:04Z'
-revision: 135450
+last_edited: '2026-12-04T22:00:58Z'
+revision: 146501
 in_character_boxes: 13
 ---
 
@@ -71,7 +71,7 @@ in_character_boxes: 13
 
 ### Nations and Paragons
 
-In Spring, the role of the [national assemblies](../../mixed/government/synod/Assembly.md#the-national-assemblies) in [formenting discord](Benevolence-_inspiration-_and_legacy.md#an-end-to-ultimatums) was discussed with [moderate voices](Benevolence-_inspiration-_and_legacy.md#moderates) calling for the removal of their power to raise [statements of principle](../../mixed/government/synod/Statement_of_principle.md) and [more radical](Benevolence-_inspiration-_and_legacy.md#radicals) calls that they be dissolved altogether. The new year also brought discussion of the [role of paragons and exemplars](Benevolence-_inspiration-_and_legacy.md#paragons-and-exemplars), and whether the [signs of the paragon and exemplar](../../mixed/government/synod/Signs_of_the_paragon_and_exemplar.md) were still fit for purpose. There were also early rumblings of the importance of addressing the [Sumaah question](Benevolence-_inspiration-_and_legacy.md#the-sumaah-question) - which have recently boiled over into [open conflict](Will_you_believe.md) between the Synod and the Houses of Virtue.
+In Spring, the role of the [national assemblies](../../mixed/government/synod/Assembly.md#the-national-assemblies) in [fomenting discord](Benevolence-_inspiration-_and_legacy.md#an-end-to-ultimatums) was discussed with [moderate voices](Benevolence-_inspiration-_and_legacy.md#moderates) calling for the removal of their power to raise [statements of principle](../../mixed/government/synod/Statement_of_principle.md) and [more radical](Benevolence-_inspiration-_and_legacy.md#radicals) calls that they be dissolved altogether. The new year also brought discussion of the [role of paragons and exemplars](Benevolence-_inspiration-_and_legacy.md#paragons-and-exemplars), and whether the [signs of the paragon and exemplar](../../mixed/government/synod/Signs_of_the_paragon_and_exemplar.md) were still fit for purpose. There were also early rumblings of the importance of addressing the [Sumaah question](Benevolence-_inspiration-_and_legacy.md#the-sumaah-question) - which have recently boiled over into [open conflict](Will_you_believe.md) between the Synod and the Houses of Virtue.
 
 ### Virtues and Revocation
 

@@ -7,8 +7,8 @@ categories:
 - Dawn
 - Gazetteer
 - Imperial Territory
-last_edited: '2026-11-18T13:21:06Z'
-revision: 146460
+last_edited: '2026-12-04T18:12:36Z'
+revision: 146490
 ---
 
 # The Barrens
@@ -69,7 +69,7 @@ Standing in [the Bleaks](#the-bleaks), Last Battle was the first of the grand [N
 
 The wayhouse they inspired is built in the eastern [Bleaks](The_Barrens.md#the-bleaks), right on the edge of [the Mallum](../../barbarians/The_Mallum.md). The striding visit there regularly, and it is rare for there to be no thorns relaxing or training in the vicinity of the little settlement. From there, they engage in reconnaissance and patrols into the lands of the [Druj](../../barbarians/Druj.md).
 
-Of course the wayhouse also serves as a hub to keep other Navarr steadings and stridings in contact with one another, and it's common for members of the nation to stop off in the Bleaks when they are travelling the eastern Empire. This has lead to some conflict with the local [orc](../../../mixed/world/Orc.md) sept, the [Karass](../../winds-of-fortune/Not_to_conquer.md#karass). The orcs were apparently [furious](../../winds-of-fortune/Hard_to_find.md#who-would-dare-to-go) that the wayhouse was built without consulting them, but there has been extensive negotiation with the sept to try and reduce tensions.
+Of course the wayhouse also serves as a hub to keep other Navarr steadings and stridings in contact with one another, and it's common for members of the nation to stop off in the Bleaks when they are travelling the eastern Empire. This has led to some conflict with the local [orc](../../../mixed/world/Orc.md) sept, the [Karass](../../winds-of-fortune/Not_to_conquer.md#karass). The orcs were apparently [furious](../../winds-of-fortune/Hard_to_find.md#who-would-dare-to-go) that the wayhouse was built without consulting them, but there has been extensive negotiation with the sept to try and reduce tensions.
 
 ### White Bear
 

@@ -8,8 +8,8 @@ categories:
 - 388YE Autumn
 - Military Council
 event: 388YE Autumn
-last_edited: '2026-09-08T22:00:09Z'
-revision: 145298
+last_edited: '2026-12-04T22:10:39Z'
+revision: 146502
 in_character_boxes: 12
 ---
 
@@ -101,7 +101,7 @@ Then, at last, the Citadel Guard. The [sentinels](../nations/urizen/Sentinel.md)
 
 There are [heralds](../eternals/Inhabitants_of_the_realms.md#heralds) of the [Summer realm](../eternals/Realm.md#summer) with the Urizeni as well - proud *Dindrayne* of the feather-brow. A war-witch with a staff of adamant, she commands a cohort of elfin heroes in mithril chain, who enthusiastically fight alongside the sentinels against the Druj. With them are a score of trumpeters, who rouse the spirits of the soldiers they fight alongside, urging them to acts of heroism and glory that are sometimes at odds with the more sober mien of the people of the southern peaks. Their commander, however, remains with the covens further back behind the lines - an uncommon position for a champion of the *Lion of Summer*.
 
-As well as magical allies, the armies of the Empire are supported by more than twelve thousand strength at arms lead by [Imperial captains](../../out-of-character/rules/Military_unit.md), many of whom bear [enchantments](../../out-of-character/rules/Enchantment.md) of their own. The vast majority fight with the Citadel Guard, and while those versed in the arts of war are at the forefront of the campaign alongside the sentinels and battle-wizards, those with even a smattering of [realm lore](../../out-of-character/rules/Magical_skills.md#realm-lore) - especially the lore of [Spring](../../out-of-character/rules/Spring_magic.md) - are stationed further back supporting and protecting the covens. The 'Guard regularly dispatch these auxiliaries on missions deep into Druj territory, to capture resources or secure access to certain locations at critical moments.
+As well as magical allies, the armies of the Empire are supported by more than twelve thousand strength at arms led by [Imperial captains](../../out-of-character/rules/Military_unit.md), many of whom bear [enchantments](../../out-of-character/rules/Enchantment.md) of their own. The vast majority fight with the Citadel Guard, and while those versed in the arts of war are at the forefront of the campaign alongside the sentinels and battle-wizards, those with even a smattering of [realm lore](../../out-of-character/rules/Magical_skills.md#realm-lore) - especially the lore of [Spring](../../out-of-character/rules/Spring_magic.md) - are stationed further back supporting and protecting the covens. The 'Guard regularly dispatch these auxiliaries on missions deep into Druj territory, to capture resources or secure access to certain locations at critical moments.
 
 A strong force, then, bound together by bonds of [Loyalty](../religion/Loyalty.md) and [Pride](../religion/Pride.md), of the love of comrades, and of a singular purpose: the destruction of the Druj.
 
@@ -234,7 +234,7 @@ It is not immediately apparent from the map, but Imperial scouts have confirmed 
 
 - **Military units fighting with the Citadel Guard have participated in the working of the Onrushing Storm**
 
-Any character whose military unit supported the Citadel Guard this season is free to roleplay their involvement in the performance of the *Technique of the Resplendent Claw*. This may have involved protecting Urizeni magicians, but might also have involved scouting into other regions of the southern Salt Flats to find specific resources, escorting a coven to a hidden Spring regio, or raiding a specific mana site to shift the flows of mana in a direction that helps support the destructive magic ultimately unleashed against the Beacon of Iskrid. Magicians might have helped with the rituals cast - working with ritual masters from their own nation to perform supportive rituals. An Urizeni magician versed in Spring lore might even have been one of those involved in the final magical workings that lead to the assault on the Beacon. You are also free to roleplay that you fought alongside the sentinels and other soldiers striving to conquer Lower Saarnath instead, of course.
+Any character whose military unit supported the Citadel Guard this season is free to roleplay their involvement in the performance of the *Technique of the Resplendent Claw*. This may have involved protecting Urizeni magicians, but might also have involved scouting into other regions of the southern Salt Flats to find specific resources, escorting a coven to a hidden Spring regio, or raiding a specific mana site to shift the flows of mana in a direction that helps support the destructive magic ultimately unleashed against the Beacon of Iskrid. Magicians might have helped with the rituals cast - working with ritual masters from their own nation to perform supportive rituals. An Urizeni magician versed in Spring lore might even have been one of those involved in the final magical workings that led to the assault on the Beacon. You are also free to roleplay that you fought alongside the sentinels and other soldiers striving to conquer Lower Saarnath instead, of course.
 
 While the army was enchanted with [Knights of Glory](../../mixed/magic/rituals/Knights_of_Glory.md), the presence of the heralds has not had any noticeable affect on either the military units supporting the army, nor on the soldiers of the army itself.
 

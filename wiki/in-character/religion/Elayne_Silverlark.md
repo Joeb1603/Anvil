@@ -5,8 +5,8 @@ class: in-character
 topic: religion
 categories:
 - Inspirations
-last_edited: '2026-07-02T10:28:50Z'
-revision: 141068
+last_edited: '2026-12-04T18:11:01Z'
+revision: 146485
 ---
 
 # Elayne Silverlark
@@ -25,7 +25,7 @@ Some of her fellow troubadours are said to have mocked Elayne, but their scorn w
 
 Regardless of the true nature of the relationship, several households aided Lord Endric, not for his talents, but for those of the one who accompanied him. For seven years the troubadour and the knight travelled together, covering most of Dawn and having adventures in [Highguard](../nations/highguard/Highguard.md), [Wintermark](../nations/wintermark/Wintermark.md), and parts of southern [Varushka](../nations/varushka/Varushka.md). Indeed, the two are said to have spent a year in Wintermark, as guests of one hall or another. Endric would fight alongside the Wintermark warriors, with Elayne at his side, and then during the evenings the Silverlark would sing songs of the heroes of Dawn for the entertainment of the Winterfolk.
 
-Elayne did much more than compose songs about Lord Endric. According to the stories she was his constant companion, helping him out of the many scrapes his naivety and warm heart would invariably get him into. She encouraged him to stand his ground when others criticised him, to hone such skills as he had, and to follow his conscience even when it lead to trouble for the pair of them. With Elayne beside him, Lord Endric's confidence grew and he began to seek out greater and greater challenges.
+Elayne did much more than compose songs about Lord Endric. According to the stories she was his constant companion, helping him out of the many scrapes his naivety and warm heart would invariably get him into. She encouraged him to stand his ground when others criticised him, to hone such skills as he had, and to follow his conscience even when it led to trouble for the pair of them. With Elayne beside him, Lord Endric's confidence grew and he began to seek out greater and greater challenges.
 
 Endric died shortly after returning to Dawn from Wintermark, of wounds sustained in a vicious battle against the savage orc nation occupying [Semmerholm](../nations/dawn/Semmerholm.md). Along with a handful of knights and [yeofolk](../nations/dawn/Yeofolk_of_Dawn.md), they held off an orc warband many times their number until reinforcements arrived. Thanks to his leadership and bravery, the frontier outpost of [Auvanne](../nations/dawn/Semmerholm.md#ferrond) was preserved against the orc assault - and would go on not only to become a major settlement, but to serve as a base of operations for the final conquest of Semmerholm in 52YE. Endric and his fellow warriors were interred beneath a barrow mound on the side of the hill overlooking the town - a hill that bears his name to this day.
 

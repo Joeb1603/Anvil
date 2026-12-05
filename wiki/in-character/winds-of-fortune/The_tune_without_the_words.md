@@ -9,8 +9,8 @@ categories:
 - Recent History
 - Winds of Magic
 event: 387YE Winter
-last_edited: '2026-10-20T15:26:34Z'
-revision: 146333
+last_edited: '2026-12-04T22:10:54Z'
+revision: 146503
 in_character_boxes: 6
 ---
 
@@ -337,7 +337,7 @@ It is the responsibility of the [Head of the Academy](../../out-of-character/eve
 - **The effects of this projection spread across all of Navarr**
 - **All across the Empire, Navarri have had powerful dreams of the oaths that bind them to their nation**
 
-Last season, there was an [unexpected conjunction of the Sentinel Gate](Upon_a_midnight_dreary.md#a-peculiar-opportunity-lashonar) that lead to a [regio](../../mixed/magic/rituals/Regio.md) aligned with [Night magic](../../out-of-character/rules/Night_magic.md) in [Brocéliande](../nations/navarr/Brocéliande.md). With the encouragement of [heralds](../eternals/Inhabitants_of_the_realms.md#heralds) of [Lashonar](../eternals/Lashonar.md), **Nathair Autumngale** led a group of [Navarri](../nations/navarr/Navarr.md) through the Gate to perform a powerful [arcane projection](../../out-of-character/rules/Arcane_projection.md). To call them a 'group' might be understating the case, as eyewitness reports from [Anvil](../world/Anvil.md) describe literally hundreds of Navarr pouring through the gate. Anyone desiring to know what happened would be best off asking one of those present, but everyone assumes that the arcane projection **An Ode To Blood And Sacrifice** was cast.
+Last season, there was an [unexpected conjunction of the Sentinel Gate](Upon_a_midnight_dreary.md#a-peculiar-opportunity-lashonar) that led to a [regio](../../mixed/magic/rituals/Regio.md) aligned with [Night magic](../../out-of-character/rules/Night_magic.md) in [Brocéliande](../nations/navarr/Brocéliande.md). With the encouragement of [heralds](../eternals/Inhabitants_of_the_realms.md#heralds) of [Lashonar](../eternals/Lashonar.md), **Nathair Autumngale** led a group of [Navarri](../nations/navarr/Navarr.md) through the Gate to perform a powerful [arcane projection](../../out-of-character/rules/Arcane_projection.md). To call them a 'group' might be understating the case, as eyewitness reports from [Anvil](../world/Anvil.md) describe literally hundreds of Navarr pouring through the gate. Anyone desiring to know what happened would be best off asking one of those present, but everyone assumes that the arcane projection **An Ode To Blood And Sacrifice** was cast.
 
 The effects of this projection were quickly felt in the aftermath of the Autumn equinox. Navarr across Brocéliande began to experience vivid dreams. The exact shape of these dreams varied from person to person, but all reported hearing the same song, and knowing exactly what it was called: [Painted](https://soundcloud.com/gabrielle-joanne-198076671/painted). Few are in any doubt that this song is "real" - people can hum it or sing it and it is clearly the same melody. Some say it was written by a Navarr bard in Anvil less than a decade ago, others claim to have heard this song (or one very much like it) passed down from parents and grandparents since their earliest childhood. Perhaps it is simply one of those songs that feels like it *ought* to always have existed. Some dream of a single voice, some of a choir, some of hundreds of people all singing in unison, but the song remains the same.
 

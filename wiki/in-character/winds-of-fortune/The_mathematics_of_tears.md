@@ -8,8 +8,8 @@ categories:
 - 383YE Spring
 - Recent History
 event: 383YE Spring
-last_edited: '2026-04-10T09:08:03Z'
-revision: 136666
+last_edited: '2026-12-04T18:15:14Z'
+revision: 146498
 in_character_boxes: 1
 ---
 
@@ -55,7 +55,7 @@ in_character_boxes: 1
 >
 > "There will be no need for the chains," he said at last, his voice broken. "I could not bear them."
 >
-> As he was lead quietly out of his office, the sun was setting over the Redthorn Quays. The great doors of the warehouses to either side stood open, and a crowd of half-clad people milled around in front of them. Several labour scouts were moving among them, talking animatedly to any who would listen. A priest of the Way and her acolytes were handing out old clothes and scuffed sandals to any who would take them, offering hot food and beds for the night.
+> As he was led quietly out of his office, the sun was setting over the Redthorn Quays. The great doors of the warehouses to either side stood open, and a crowd of half-clad people milled around in front of them. Several labour scouts were moving among them, talking animatedly to any who would listen. A priest of the Way and her acolytes were handing out old clothes and scuffed sandals to any who would take them, offering hot food and beds for the night.
 >
 > The passage of Ruud van Brunt went unremarked, his sobs drowned out by the shouting, and the clattering of falling chains.
 
