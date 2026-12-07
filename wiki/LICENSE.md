@@ -2,7 +2,7 @@
 
 The text in this folder comes from the Empire wiki
 (https://www.profounddecisions.co.uk/empire-wiki/Main_Page), written and published by
-Profound Decisions. Snapshot taken 2026-12-04T22:10:54Z.
+Profound Decisions. Snapshot taken 2026-12-05T21:23:47Z.
 
 Profound Decisions license their games and website content under the
 **Creative Commons Attribution-ShareAlike 4.0 International** licence

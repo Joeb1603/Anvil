@@ -1,17 +1,17 @@
 {
  "site": "Empire",
  "generator": "MediaWiki 1.39.6",
- "snapshot": "2026-12-04T22:10:54Z",
+ "snapshot": "2026-12-05T21:23:47Z",
  "statistics": {
   "pages": 12370,
   "articles": 4667,
-  "edits": 146892,
+  "edits": 146894,
   "images": 5851,
   "users": 91,
-  "activeusers": 6,
+  "activeusers": 7,
   "admins": 11,
   "jobs": 0,
-  "cirrussearch-article-words": 8233000
+  "cirrussearch-article-words": 8232993
  },
  "pages": [
   {

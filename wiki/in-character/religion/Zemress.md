@@ -5,8 +5,8 @@ class: in-character
 topic: religion
 categories:
 - Inspirations
-last_edited: '2026-03-16T16:55:11Z'
-revision: 135503
+last_edited: '2026-12-05T21:23:47Z'
+revision: 146505
 in_character_boxes: 4
 ---
 
@@ -34,7 +34,7 @@ What is confirmed is that by the age of just twenty she was granted the position
 
 The following years were infamous for the increased pirate activity in the Bay of Catazar. The Saluga guild suffered the loss of dozens of valuable shipments and several ships were seized or scuttled, resulting in the complete collapse of the trade guild and the bankruptcy of the investors. Zemress was outraged by the depredations of the pirates yet despite the fact she was now unemployed and destitute, she vowed to take action against these barbarian scum. The Civil Service were unable to supply any financial or military support due to the recent loss of Segura in 204YE, all spare Imperial resources being directed to deal with this tragedy.
 
-Undeterred by her misfortune, Zemress gathered her designs and embarked upon a journey to Anvil. Along the way she visited shrines erected to the Virtue of [Prosperity](Prosperity.md) and discussed her intentions with priests and pilgrims, pleading for advice and meditating upon the wisdom she was granted. Upon arriving in Anvil, she presented her design proposals to several affluent guilds who universally expressed interest in purchasing her drawings. Several of her proposed improvements to rigging, construction and hull design are stored in the Imperial Library and may still be viewed today. The *Zemress Hull* is still considered to be the standard of design for all Imperial Light Cutters and has even been adopted by some foreign nations.
+Undeterred by her misfortune, Zemress gathered her designs and embarked upon a journey to Anvil. Along the way she visited shrines erected to the Virtue of [Prosperity](Prosperity.md) and discussed her intentions with priests and pilgrims, pleading for advice and meditating upon the wisdom she was granted. Upon arriving in Anvil, she presented her design proposals to several affluent guilds who universally expressed interest in purchasing her drawings. Several of her proposed improvements to rigging, construction and hull design are still in use today. The *Zemress Hull* is still considered to be the standard of design for all Imperial Light Cutters and has even been adopted by some foreign nations.
 
 With her newly acquired wealth, she returned to her home city of Calvos, setting up a business with her old friend and mentor Belardinelli who acted as chief overseer of operations. A newly discovered acumen for matters of business combined with her revolutions in ship design provided her with enough funds to start construction of her own sailing ships. *The Kraken's Bane*, a ship designed with the lone intention of hunting and destroying pirate raiders, was the first ship launched from her new shipyards and remained her personal vessel and the flagship of the fleet for the duration of her life.
 
