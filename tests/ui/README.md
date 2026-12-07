@@ -56,7 +56,9 @@ Why problems got past testing, and what changed:
   outlined), and on a card that opens scrolled down, its title out of view.
 - Journeys were short: one or two hops from a fresh page, while people chain links from card to card. The tour
   now runs journeys (a nation on the map, then card after card, Back, close; an event, a place in it, its card,
-  Open in Info) with the whole screen saved at every hop. In explore.js, half the steps carry on from what just
+  Open in Info; zoomed in on rivers and lakes, then a river's name clicked through to its place) with the whole
+  screen saved at every hop. The water journey fails if a river or lake name lands on another name, or if
+  water names show at the nations zoom. In explore.js, half the steps carry on from what just
   opened. Run against the page before the fix, these found the outline problem 9 times and the scrolled card 9
   times in two sessions.
 

@@ -243,6 +243,12 @@ def run(data, ctl, pages=None):
 
     for k in out:
         out[k].sort(key=lambda x: (x["check"], x["key"]))
+    # rivers and lakes: no gaps, no hooks, no river across the sea (mapbuilder/water.py)
+    from . import water
+    if data.get("water", {}).get("rivers"):
+        for key, msg in water.problems(data["water"], data):
+            fail("water", key, msg)
+
     return out
 
 

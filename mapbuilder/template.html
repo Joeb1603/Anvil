@@ -116,6 +116,19 @@ a { color: var(--accent); }
 .fedge.dim { opacity: .25; }
 #sentpat circle { opacity: var(--sentdot, .6); }
 .sent { filter: drop-shadow(0 0 .7px #000) drop-shadow(0 0 .5px #000); }  /* shows on dark land too */  /* armies sent at the last Anvil, their fighting not yet reported */
+/* rivers and lakes */
+:root { --river: #2f6fb3; --lake: #9cc1e4; --rcase: rgba(255,255,255,.85); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --river: #7fb6ea; --lake: #2b5a86; --rcase: rgba(14,19,24,.55); } }
+:root[data-theme="dark"] { --river: #7fb6ea; --lake: #2b5a86; --rcase: rgba(14,19,24,.55); }
+.water { pointer-events: none; }
+.water.dim { opacity: .45; }
+.river path { fill: var(--river); }
+.rcase path { fill: var(--rcase); }
+.lake { fill: var(--lake); stroke: var(--river); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.wname { font-family: var(--body); font-style: italic; font-weight: 600; fill: var(--river); text-anchor: middle; dominant-baseline: central;
+  paint-order: stroke; stroke: var(--surface); stroke-opacity: .85; stroke-linejoin: round; pointer-events: none; }
+.wname.linked { pointer-events: auto; cursor: pointer; }
+.wname.linked:hover { text-decoration: underline; }
 /* physical features such as the Great Sinkhole: a black pit with a faint rim */
 .pit { fill: #07090c; stroke: #5b6470; stroke-width: 1.2; vector-effect: non-scaling-stroke; cursor: pointer; }
 .pit.dim { opacity: .4; }
@@ -654,6 +667,39 @@ function init(D) {
   const fm = W_.box ? { mask: "url(#wfade)" } : {};
   const gLand = el("g", fm, vp), gOut = el("g", fm, vp), natLine = el("path", { class: "natline", ...fm }, vp), gFront = el("g", fm, vp), gFight = el("g", fm, vp), gFeat = el("g", {}, vp), gSel = el("g", {}, vp), gLab = el("g", {}, vp), gNat = el("g", {}, vp), gMark = el("g", {}, vp);
   const fEdge = el("path", { class: "fedge" }, gFight);
+  // ---- rivers and lakes (map/water.json, traced from the wiki's illustrated map), under the borders. Each river is
+  // one filled ribbon widening towards its mouth (and a pale one behind it), so there are no joins to show; widths
+  // are in screen pixels, so the ribbons are redrawn when the zoom changes
+  const WT = D.water || { rivers: [], lakes: [] }, gWater = el("g", { class: "water", ...fm }); gOut.before(gWater);
+  const curveOf = (pts, closed) => { const n = pts.length, at = i => closed ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))];
+    let d = `M${pts[0][0].toFixed(2)},${pts[0][1].toFixed(2)}`;
+    for (let i = 0; i < (closed ? n : n - 1); i++) { const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+      d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(2)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(2)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(2)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(2)} ${p2[0].toFixed(2)},${p2[1].toFixed(2)}`; }
+    return d + (closed ? "Z" : ""); };
+  const gRCase = el("g", { class: "rcase" }, gWater), gLake = el("g", {}, gWater), gRiver = el("g", { class: "river" }, gWater);
+  for (const lk of WT.lakes) lk.el = el("path", { class: "lake", d: lk.polys.map(p => curveOf(p, true)).join("") }, gLake);
+  for (const r of WT.rivers) { r.cum = [0]; for (let i = 1; i < r.pts.length; i++) r.cum.push(r.cum[i - 1] + Math.hypot(r.pts[i][0] - r.pts[i - 1][0], r.pts[i][1] - r.pts[i - 1][1]));
+    r.caseEl = el("path", {}, gRCase); r.el = el("path", {}, gRiver); }
+  const ribbon = (r, w0, w1) => { const P = r.pts, L = r.cum[r.cum.length - 1], left = [], right = [];
+    P.forEach((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+      let nx = a[1] - b[1], ny = b[0] - a[0]; const nl = Math.hypot(nx, ny) || 1, w = (w0 + (w1 - w0) * Math.sqrt(r.cum[i] / L)) / 2;
+      nx /= nl; ny /= nl; left.push([p[0] + nx * w, p[1] + ny * w]); right.push([p[0] - nx * w, p[1] - ny * w]); });
+    return curveOf(left, false) + "L" + curveOf(right.reverse(), false).slice(1) + "Z"; };
+  let waterU = 0;
+  function drawWater(u) { if (Math.abs(u - waterU) < 1e-6 * u) return; waterU = u;
+    for (const r of WT.rivers) { const [w0, w1] = r.minor ? [0.6, 1.5] : [0.8, 2.8];
+      r.el.setAttribute("d", ribbon(r, w0 * u, w1 * u)); r.caseEl.setAttribute("d", ribbon(r, (w0 + 2.4) * u, (w1 + 2.4) * u)); } }
+  // the names of rivers and lakes: placed last, only where they cover no other name; a click opens the place
+  const wNames = [];
+  for (const r of WT.rivers) for (const [n, f] of r.names || []) wNames.push({ n, river: r, f, places: r.places || [] });
+  for (const lk of WT.lakes) if (lk.label) wNames.push({ n: lk.n, lake: lk, places: lk.places || [] });
+  for (const w of wNames) { w.el = el("text", { class: "wname" }, gLab); w.el.textContent = w.n; w.el.style.display = "none";
+    el("title", {}, w.el).textContent = w.n + (w.river ? " (river)" : " (lake)") + (w.places.length ? ": click to read about it" : "");
+    if (w.places.length) { w.el.classList.add("linked");
+      w.el.addEventListener("click", e => { e.stopPropagation(); if (moved) return; leaveList();
+        const at = w.at || [0, 0], best = w.places.map(([t, r]) => { const T_ = byName[t], R_ = T_ && T_.regions.find(x => x.name === r);
+          return { t, r, d: R_ ? Math.hypot(R_.centre[0] - at[0], R_.centre[1] - at[1]) : 1e9 }; }).sort((a, b) => a.d - b.d)[0];
+        if (byName[best.t]) select(best.t, best.r || "", false, false, w.n); }); } }
   // a dark layer under the land: faded places show it through, so they go darker in light mode as well as dark
   const dimWorld = el("rect", { class: "dimworld", x: -5000, y: -5000, width: 12000, height: 12000, style: "display:none" }); gLand.before(dimWorld);
   const dimBack = el("path", { class: "dimback", d: T.map(t => pathOf(t.polys)).join(""), style: "display:none" }); gLand.prepend(dimBack);  // the dashed border round each season's hatched area
@@ -991,6 +1037,7 @@ function init(D) {
     }
     fEdge.setAttribute("d", st.fight ? pathOf((D.fightEdge || {})[st.s] || []) : "");
     { const dim = cells.some(c => !c.t.sea && c.base.classList.contains("dim")); dimBack.style.display = dimWorld.style.display = dim ? "" : "none";
+      gWater.classList.toggle("dim", dim);
       // seas (skipped above: who holds them doesn't change their colour) fade with the land, unless a sea is what's in view
       const look = peekState ? peekState.target.t : st.sel ? st.sel.t : null;
       for (const c of cells) if (c.t.sea) c.base.classList.toggle("dim", dim && c.t.name !== look); }
@@ -1237,6 +1284,41 @@ function init(D) {
         done: g => { if (g) { g.t0 = a.t.name; g.r0 = a.r.name; } } })));
       for (let i = k; i < regMarks.length; i++) regMarks[i].g.style.display = "none";
     } else for (const g of regMarks) g.g.style.display = "none";
+    drawWater(u);
+    waterNames(u, scale, placed, free, mode);
+  }
+  // river and lake names, from the territory zoom on, in whatever room the other names and counts leave
+  function waterNames(u, scale, placed, free, mode) {
+    const on = mode === "territories" || mode === "regions", fpx = 11;
+    for (const w of wNames) {
+      let got = null;
+      if (on && w.river) {
+        const P = w.river.pts, L = w.river.cum[w.river.cum.length - 1], len = w.n.length * fpx * 0.52 + 6;
+        if (len * u < L * 0.9) for (const df of [0, 0.08, -0.08, 0.16, -0.16, 0.24, -0.24]) {
+          const f = Math.max(0.1, Math.min(0.9, w.f + df)), target = f * L;
+          let i = w.river.cum.findIndex(c => c >= target); if (i < 1) i = 1;
+          // the direction over the name's own length, so it follows the river's general line
+          const half = len * u / 2, cum = w.river.cum, j0 = cum.findIndex(c => c >= target - half), j1 = cum.findIndex(c => c >= target + half);
+          if (j0 < 0 || j1 < 0) continue;
+          const a = P[j0], b = P[j1], p = P[i];
+          let ang = Math.atan2(b[1] - a[1], b[0] - a[0]); if (ang > Math.PI / 2) ang -= Math.PI; if (ang < -Math.PI / 2) ang += Math.PI;
+          const off = (fpx * 0.5 + 5) * u, nx = Math.sin(ang), ny = -Math.cos(ang), cx = p[0] + nx * off, cy = p[1] + ny * off;
+          const cw = Math.abs(Math.cos(ang)) * len + Math.abs(Math.sin(ang)) * fpx, ch = Math.abs(Math.sin(ang)) * len + Math.abs(Math.cos(ang)) * fpx;
+          const bb = { x: cx * scale - cw / 2, y: cy * scale - ch / 2, w: cw, h: ch };
+          if (!free(bb)) continue;
+          got = { bb, x: cx, y: cy, ang: ang * 180 / Math.PI }; break; }
+      } else if (on && w.lake) {
+        const lk = w.lake, len = w.n.length * fpx * 0.52 + 6, [x0, y0, x1, y1] = lk.box;
+        if ((x1 - x0) * scale > len * 0.8 && (y1 - y0) * scale > fpx * 1.6) {
+          const bb = { x: lk.at[0] * scale - len / 2, y: lk.at[1] * scale - fpx / 2, w: len, h: fpx };
+          if (free(bb)) got = { bb, x: lk.at[0], y: lk.at[1], ang: 0 }; }
+      }
+      w.el.style.display = got ? "" : "none";
+      if (!got) continue;
+      placed.push(got.bb); w.at = [got.x, got.y];
+      w.el.setAttribute("transform", `translate(${got.x} ${got.y}) rotate(${got.ang})`);
+      w.el.style.fontSize = fpx * u + "px"; w.el.style.strokeWidth = 2.6 * u + "px";
+    }
   }
   // "Held by X", or for a split territory "Mostly held by X (5 of 7 regions)"
   function nationHoldings(id) { let regions = 0, territories = 0;

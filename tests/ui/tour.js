@@ -152,6 +152,32 @@ fs.mkdirSync(OUT, { recursive: true });
     await search('Only forward'); await hop('7_event');
     const a4 = await tapLink('#pbody'); await hop('8_card_' + a4);
     if (await p.locator('#peek .open').count()) { await p.locator('#peek .open').click(); await sheet(); await hop('9_open_in_info'); }
+    // 3: rivers and lakes. Zoomed out (nation names) they carry no names; zoomed in, their names sit only where
+    // no other name is, and a river's name opens its place
+    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
+    const wnames = () => p.evaluate(() => [...document.querySelectorAll('#map text.wname')].filter(t => getComputedStyle(t).display !== 'none').map(t => t.firstChild.textContent));
+    if ((await wnames()).length) errors.push(`${name}: water is named at the nations zoom: ${(await wnames()).join(', ')}`);
+    if (!(await p.locator('#map .river path').count())) errors.push(`${name}: no rivers drawn`);
+    for (let i = 0; i < 8; i++) { phone ? await p.tap('#zin') : await p.click('#zin'); await p.waitForTimeout(120); }
+    await p.waitForTimeout(900); await hop('10_water_zoomed');
+    { const clash = await p.evaluate(() => { const vis = e => getComputedStyle(e).display !== 'none' && getComputedStyle(e.parentNode).display !== 'none';
+        const all = [...document.querySelectorAll('#map text')].filter(vis).map(e => ({ e, r: e.getBoundingClientRect() })).filter(x => x.r.width > 0);
+        const out = [];
+        for (const a of all.filter(x => x.e.classList.contains('wname'))) for (const b of all) { if (a === b || b.e.closest('.farnames')) continue;
+          const ox = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), oy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+          if (ox > 3 && oy > 3) out.push(`${a.e.textContent} on ${b.e.textContent}`); }
+        return out; });
+      if (clash.length) errors.push(`${name}: river or lake names cover other names: ${clash.slice(0, 5).join(', ')}`); }
+    const shown = await wnames();
+    if (!shown.length) errors.push(`${name}: zoomed in, no river or lake is named`);
+    // a linked name in the part of the map on screen
+    const wi = await p.evaluate(() => { const m = document.getElementById('mapwrap').getBoundingClientRect();
+      return [...document.querySelectorAll('#map text.wname')].findIndex(t => { const r = t.getBoundingClientRect();
+        return t.classList.contains('linked') && getComputedStyle(t).display !== 'none' && r.left > m.left + 10 && r.right < m.right - 60 && r.top > m.top + 10 && r.bottom < m.bottom - 10; }); });
+    const wl = p.locator('#map text.wname').nth(Math.max(0, wi));
+    if (wi >= 0) { const wn = (await wl.evaluate(t => t.firstChild.textContent)).trim(); phone ? await wl.tap() : await wl.click(); await p.waitForTimeout(900); await sheet(); await hop('11_water_place_' + wn);
+      const h2 = (await p.locator('#pbody h2').first().textContent().catch(() => '')).trim();
+      if (h2 !== wn) errors.push(`${name}: clicking the name ${wn} opened "${h2}", not its place`); }
     await ctx.close();
   }
   await b.close();

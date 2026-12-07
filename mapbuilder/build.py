@@ -12,7 +12,7 @@ import numpy as np
 
 from scraper.common import DATA, ROOT, read_json
 
-from . import coverage, frontiers
+from . import coverage, frontiers, water
 from .events import BREAK_BEFORE
 from .geometry import MAP_DIR, extra_territories, map_features, territory_polygons
 
@@ -682,6 +682,7 @@ def build(archive_links=True):
         "events": events, "history": history, "real": ev["real"],
         "world": {k: v for k, v in json.loads((MAP_DIR / "world.json").read_text()).items() if k in ("seas", "lands", "names", "box", "borders", "fade", "seabg")}
                  if (MAP_DIR / "world.json").exists() else {},
+        "water": water.load(),
         "breaks": [{"i": sidx[BREAK_BEFORE], "label": "Lockdown",
                     "note": (f"The Covid lockdown fell between {seasons[sidx[BREAK_BEFORE] - 1]} "
                              f"({ev['real'][sidx[BREAK_BEFORE] - 1]['n']}) and {BREAK_BEFORE}. "
