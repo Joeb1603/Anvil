@@ -1,6 +1,6 @@
 # Empire wiki archive
 
-Snapshot of Empire (https://www.profounddecisions.co.uk/empire-wiki/Main_Page) taken 2026-12-05T21:23:47Z.
+Snapshot of Empire (https://www.profounddecisions.co.uk/empire-wiki/Main_Page) taken 2026-12-08T13:32:53Z.
 Text © Profound Decisions, reused under [CC BY-SA 4.0](LICENSE.md). Converted from the wiki's HTML to markdown and re-sorted; wording is unchanged.
 
 - **5138** pages, **201** category pages, **846** redirects

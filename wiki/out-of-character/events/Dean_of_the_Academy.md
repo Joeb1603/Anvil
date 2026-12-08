@@ -7,8 +7,8 @@ categories:
 - Title
 - Senate
 - Children
-last_edited: '2026-01-15T22:29:17Z'
-revision: 132572
+last_edited: '2026-12-08T13:32:53Z'
+revision: 146509
 ---
 
 # Dean of the Academy
@@ -31,9 +31,7 @@ The Dean of the Academy can make an address to the Senate once each summit.
 
 ## Appointment
 
-The Dean of the Academy is an Imperial position [appointed by the Senate](../../mixed/government/senate/Appointment_by_the_Senate.md#imperial-position). As a title created by a motion with constitutional implications, the appointment requires a [two-thirds majority](../../in-character/senate-motions/Senate_motion.md#constitutional-vote) vote of the [senators](../../mixed/titles/Senator.md) of the Empire, whether or not they are present, or even in position at that time. Only Senators may vote - the [Conscience of the Senate](../../mixed/titles/Conscience_of_the_Senate.md) may not participate, and the appointment may be [vetoed](../../mixed/government/synod/Veto.md) by the [Synod](../../mixed/government/synod/Synod.md) as with any other [constitutional vote](../../in-character/senate-motions/Senate_motion.md#constitutional-vote).
-
-Any Imperial citizen can hold this title - the title is *not* restricted to members of the Academy staff. The Dean serves for a year. They can be [revoked](../../mixed/government/synod/Revocation.md) by the [General Assembly](../../mixed/government/synod/Assembly.md#general-assembly) and by the [Assembly of the Nine](../../mixed/government/synod/Assembly.md#assembly-of-the-nine).
+The Dean of the Academy is an Imperial position [appointed by the Senate](../../mixed/government/senate/Appointment_by_the_Senate.md#imperial-position). The position has tenure but they can be [revoked](../../mixed/government/synod/Revocation.md) by the [General Assembly](../../mixed/government/synod/Assembly.md#general-assembly) and by the [Assembly of the Nine](../../mixed/government/synod/Assembly.md#assembly-of-the-nine).
 
 | Summit | Nation | Elected |
 | --- | --- | --- |
