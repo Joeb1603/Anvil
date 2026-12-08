@@ -99,12 +99,18 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Fighting:** crosshatched regions are ones a Wind of War names that season, where the region
   changes hands that season or the next, or its territory is split between the Empire and its
   enemies. It's an approximation of "actively contested"; the panel names the reports.
-- **Rivers and lakes:** 28 rivers and 18 lakes, traced from the wiki's illustrated map (the image itself is
-  never stored or shown, only the lines). `python3 -m mapbuilder.water IMAGE` (IMAGE is the wiki's
-  `Map-illustrated-superdetailed-full.png`) picks out the map's blue river lines and hatched lakes, lines them up
+- **Rivers and lakes:** 63 rivers and streams and 26 lakes, traced from the wiki's illustrated map (the images themselves are
+  never stored or shown, only the lines): every blue line on it, down to small streams and waterfalls, plus the
+  water of three lands it leaves blank (Skallahn's streams into Lansipari, Mareave's Ohwinn and Blood River, a
+  Sydathian Fens pool), placed by hand from the wiki's maps of those territories and lined up by their region
+  names (`map/water_control_regional.json`). Ayereed's rivers and two in Skallahn are left out: they reach
+  inlets our coast doesn't have. `python3 -m mapbuilder.water IMAGE` (IMAGE is the wiki's
+  `Map-illustrated-superdetailed-full.png`) picks out the map's blue river lines and hatched lakes (or, for small lakes drawn only as an outline, the
+  inside of the outline), lines them up
   with our outlines by 186 region labels (`map/water_control.json`, a smoothed spline; median error about 3
   miles), and writes `map/water.json`. Each river is one continuous line from its source to the sea, a lake or
-  the river it joins: a mouth runs on to the coast (or bends onto its own shore where our coast differs from
+  the river it joins (or, for a stream that ends on the map at a waterfall's foot or in a marsh, to where it
+  ends): a mouth runs on to the coast (or bends onto its own shore where our coast differs from
   the picture), a tributary curves into its parent, and the line is steered clear of seas and lakes it doesn't
   belong in. Rivers are drawn as a single tapering ribbon, thin at the source and wider at the mouth, with a
   pale edge; lakes are filled shapes. Both keep the same width on screen at any zoom, sit under the borders and
@@ -114,7 +120,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   opens that place when clicked. Every build checks the water (`water.problems` in `mapbuilder/water.py`): no gap
   over 6 miles along a river, every river ending exactly on the sea, lake or river it flows into, no river
   crossing the sea or another lake, no bend sharper than 55° (unless that river is marked as meandering), no
-  river crossing itself, no two mouths within 12 miles, and lakes not overlapping each other or the sea.
+  river doubling back on itself in a tiny hook (over 100° within 1.5 miles), no river crossing itself, no two mouths within 12 miles, and lakes not overlapping each other or the sea.
 - **Seas and the lands beyond the Empire:** around our outlines the map shows the seas and the lands beyond the
   Empire, with the outer lands' names (Bittereast, the Vore, Kabanja, Visokuma, Thronaskoni, Xira, Jadefall,
   Claudeehl, Menendram, Tujahan, Tebukan, Ankashun, Chaubrette, the Eastern Sea, the Sea of Sighs...). Their coastlines are
@@ -332,7 +338,7 @@ It fails on anything that probably makes the map wrong:
   someone else then (checked for every report, not only the first: 245 region changes);
 - two reports giving the same region different holders in the same season;
 - a missing season, or pages dated outside the timeline.
-- a river with a gap, a loose end, a sharp kink or a crossing, or lakes overlapping (see Rivers and lakes).
+- a river with a gap, a loose end, a sharp kink, a hook or a crossing, or lakes overlapping (see Rivers and lakes).
 
 It warns about things that may be missing: regions positioned by guesswork rather than a wiki map,
 Winds of War attached to no place, holders known only from today's territory page with no date,
@@ -413,7 +419,8 @@ python3 -m mapbuilder.build       # data.json and index.html
 
 Requires the archive in `wiki/` and `data/`, plus `numpy` and `opencv-python-headless`.
 Rivers and lakes are rebuilt only when needed, from the illustrated map: `python3 -m mapbuilder.water IMAGE`
-(also needs `scipy` and `Pillow`); the build just reads and checks `map/water.json`.
+(also needs `scipy` and `Pillow`, and the wiki's Mareave, Skallahn and Salt Flats maps in the same folder, as
+`scraper` caches them in `.cache/images`); the build just reads and checks `map/water.json`.
 `region_labels.json` and `control_raw/` are hand-read inputs; edit them to correct the map.
 
 ## Licence

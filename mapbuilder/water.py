@@ -4,7 +4,9 @@
 
 Only lines and outlines are traced; the map itself is never stored or shown. The illustrated map is lined up with
 ours through the region names it writes (map/water_control.json: where each name sits on it, in per cent, and the
-centre of that region on our map), with a smoothed thin-plate spline.
+centre of that region on our map), with a smoothed thin-plate spline. A few lands the master map leaves blank
+(Skallahn, Mareave, the Salt Flats) take their water from the wiki's map of that territory (REGIONAL; looked for
+beside the master map), lined up the same way by its region names (map/water_control_regional.json, affine).
 
 Rivers are read as a few waypoints each (RIVERS) and traced between them along the map's blue lines; lakes are
 found by the density of their hatching inside a box drawn round each (LAKES). Then every river is made continuous:
@@ -22,10 +24,14 @@ from .geometry import MAP_DIR
 
 WATER = MAP_DIR / "water.json"
 CONTROL = MAP_DIR / "water_control.json"
+# the wiki's territory maps that show water the master map leaves out (lands at or beyond its edge), drawn in black
+# ink: their file name's start, lined up with our map by where each writes its region names (per cent of the image)
+REGIONAL = {"Mareave": "Mareave.png", "Skallahn": "Skallahn-map.png", "Salt Flats of Sanath": "Salt_Flats_of_Sanath_Regions.png"}
+REGIONAL_CONTROL = MAP_DIR / "water_control_regional.json"
 CONTROL_SKIP = ["Skymark", "West Marsh", "Goldglades", "Torres", "Lightsea", "Calvos Sound"]  # atlas seeds off-centre
 
 # name: waypoints (illustrated map, per cent, in the direction of flow), where it ends, and options:
-#   to: "sea" | "lake:NAME" | "river:NAME"; start: "lake:NAME" | "sea" (rivers that leave a lake or sea)
+#   to: "sea" | "lake:NAME" | "river:NAME" | "none" (ends where the map's line ends: a waterfall's foot, a marsh); start: "lake:NAME" | "sea" (rivers that leave a lake or sea)
 #   minor: drawn thinner; unnamed: no label; names: [(label, fraction along)] for a river with several names
 #   mouth_in / mouth_near: reach the sea along this territory's shore, near this atlas point
 #   avoid: territories to keep clear of (where the two maps' borders disagree)
@@ -37,7 +43,7 @@ RIVERS = {
                    avoid=["Karov", "Casinea"]),
     "Fortress of Salt stream": dict(pts=[(54.86, 47.6), (55.78, 48.9), (56.54, 51.35), (56.03, 52.35), (56.24, 53.3),
                                          (56.03, 54.8)], to="river:Gancio", minor=True, unnamed=True),
-    "Vassa": dict(pts=[(44.67, 66.87), (44.58, 68.95), (44.85, 71.15), (45.77, 73.35)], to="sea",
+    "Vassa": dict(pts=[(44.55, 65.0), (44.67, 66.87), (44.58, 68.95), (44.85, 71.15), (45.77, 73.35)], to="sea",
                   mouth_in="Sarvos", mouth_near=(866, 966), avoid=["Madruga"]),
     "Singing Caves stream": dict(pts=[(42.7, 65.9), (43.39, 67.0), (44.49, 67.6)], to="river:Vassa", minor=True,
                                  unnamed=True),
@@ -71,7 +77,7 @@ RIVERS = {
                                 minor=True, unnamed=True),
     "Livardz river": dict(pts=[(69.95, 35.5), (69.6, 36.4), (68.85, 37.5), (69.1, 38.15), (70.0, 38.6), (70.75, 39.2)], to="sea", minor=True, unnamed=True,
                           bend=80),   # a real meander below Triosk
-    "Ulvenwater": dict(pts=[(64.3, 49.6), (66.0, 49.9), (67.7, 49.8), (68.8, 49.0), (70.5, 47.7)], to="sea"),
+    "Ulvenwater": dict(pts=[(62.65, 48.9), (64.3, 49.6), (66.0, 49.9), (67.7, 49.8), (68.8, 49.0), (70.5, 47.7)], to="sea"),
     "Nameless River": dict(pts=[(76.0, 46.2), (77.5, 47.3), (78.6, 49.7), (79.4, 51.5)], start="sea",
                            to="lake:Barren Sea"),
     "Nameless River east": dict(pts=[(85.3, 53.4), (87.0, 52.6), (89.0, 52.4), (91.5, 52.8), (93.5, 53.9),
@@ -83,11 +89,89 @@ RIVERS = {
                             to="lake:Dourfell lake", minor=True, unnamed=True),
     "Peregro stream": dict(pts=[(75.9, 73.2), (77.0, 73.0), (78.5, 72.5), (79.0, 72.0)], to="lake:Feverwater",
                            minor=True, unnamed=True),
+    # smaller streams, added after a sweep of every blue line on the map
+    "Westmere channel": dict(pts=[(29.15, 54.2), (28.8, 54.25), (28.4, 54.15), (28.3, 53.5), (28.2, 52.0), (27.9, 51.0),
+                                  (27.85, 50.85)], start="lake:Westmere", to="sea", minor=True, fine=True, unnamed=True,
+                             bend=90),   # turns north out of the lake towards the Gullet
+    "Greywater stream": dict(pts=[(27.85, 55.75), (27.4, 55.0), (27.8, 54.5), (28.3, 54.2)],
+                             to="river:Westmere channel", minor=True, fine=True, unnamed=True, bend=90),   # a meandering fen stream
+    "Vallorberg stream": dict(pts=[(15.7, 58.95), (16.1, 57.6), (16.7, 56.5), (17.3, 55.6)], to="river:Volg",
+                              minor=True, fine=True, unnamed=True),
+    "Madeiras stream": dict(pts=[(46.6, 62.4), (47.6, 63.0), (48.6, 63.1), (49.35, 63.7), (49.3, 64.4), (49.5, 65.0)],
+                            to="river:Gancio", minor=True, fine=True, unnamed=True, bend=70),
+    "Rhonwen's Fall stream": dict(pts=[(56.2, 56.85), (56.05, 57.8), (55.9, 58.25), (55.55, 58.35)], to="river:Gancio",
+                                  minor=True, fine=True, unnamed=True),
+    "Fishguard stream": dict(pts=[(57.5, 69.45), (57.05, 70.3), (56.75, 71.9), (56.3, 73.5), (55.8, 74.0)], to="sea",
+                             minor=True, fine=True, unnamed=True),
+    "Woodwych stream": dict(pts=[(56.18, 69.6), (56.5, 70.8), (56.75, 71.8)], to="river:Fishguard stream", minor=True, fine=True,
+                            unnamed=True),
+    "Vigilant Swan stream": dict(pts=[(67.25, 66.85), (67.38, 67.15), (67.45, 67.35)], to="river:Haros", minor=True,
+                                 fine=True, unnamed=True),
+    "Chalcis stream": dict(pts=[(70.55, 66.15), (71.0, 66.4), (71.3, 66.65)], to="none", minor=True, fine=True,
+                           unnamed=True),
+    "Highwatch stream": dict(pts=[(69.25, 72.4), (69.6, 72.6), (69.4, 73.2), (68.8, 73.4), (68.2, 74.0)], to="river:Haros",
+                             minor=True, fine=True, unnamed=True),
+    "Morass stream": dict(pts=[(76.75, 53.85), (77.4, 54.05), (77.95, 54.75)], to="lake:Barren Sea", minor=True, fine=True,
+                          unnamed=True),
+    "Saltmarsh stream": dict(pts=[(90.85, 57.2), (91.6, 56.85), (91.95, 56.3), (91.9, 55.6), (91.5, 55.0), (91.85, 53.9)],
+                             to="river:Nameless River east", minor=True, fine=True, unnamed=True),
+    "Saltmarsh west stream": dict(pts=[(89.7, 56.4), (90.3, 56.05), (91.0, 55.6), (91.5, 55.25)],
+                                  to="river:Saltmarsh stream", minor=True, fine=True, unnamed=True),
+    "Saltmarsh east stream": dict(pts=[(92.6, 56.6), (92.55, 55.9), (92.0, 55.6)], to="river:Saltmarsh stream",
+                                  minor=True, fine=True, unnamed=True),
+    "Bleaks stream": dict(pts=[(87.3, 64.5), (88.0, 65.6), (89.4, 66.2), (89.9, 66.0)], to="river:Feverwater outflow",
+                          minor=True, fine=True, unnamed=True),
+    "Eastring stream": dict(pts=[(86.0, 69.2), (87.2, 67.6), (88.5, 66.9), (89.6, 66.6)], to="river:Feverwater outflow",
+                            minor=True, fine=True, unnamed=True),
+    "Night Quarry stream": dict(pts=[(58.45, 28.95), (59.3, 29.15), (60.1, 29.7)], to="lake:Coldmere", minor=True, fine=True,
+                                unnamed=True),
+    "Tinfjalla falls": dict(pts=[(62.65, 28.05), (62.45, 28.8), (62.3, 29.35)], to="lake:Coldmere", minor=True,
+                            fine=True, unnamed=True, bend=75),   # turns to the lake at the foot of the falls
+    "Jura falls": dict(pts=[(57.55, 26.8), (57.85, 27.95)], to="none", minor=True, fine=True, unnamed=True),
+    "Fort Braydon stream": dict(pts=[(39.15, 69.6), (39.5, 70.1), (40.3, 70.2), (42.3, 70.3),
+                                     (44.5, 72.4)], to="river:Vassa", minor=True, fine=True, unnamed=True),
+    "Braydon's Jasse stream": dict(pts=[(40.5, 71.85), (41.5, 71.65), (42.4, 71.6), (43.3, 71.9)],
+                                   to="river:Fort Braydon stream", minor=True, fine=True, unnamed=True),
+    "Braydon's Jasse falls": dict(pts=[(37.3, 70.5), (37.5, 71.6)], to="none", minor=True, fine=True, unnamed=True),
+    "Freemoor stream": dict(pts=[(40.45, 60.75), (41.45, 61.1), (41.6, 62.2), (42.35, 62.95), (43.0, 63.05), (43.65, 63.05)],
+                            to="none", minor=True, fine=True, unnamed=True, bend=70),
+    "Zenith stream": dict(pts=[(75.15, 76.65), (75.35, 77.85), (76.0, 78.2), (76.9, 78.1), (77.5, 78.9), (77.8, 79.6),
+                               (77.8, 80.4)], to="none", minor=True, fine=True, unnamed=True, bend=100),   # from the Caeli falls
+    "Lustri falls": dict(pts=[(77.45, 74.45), (77.55, 75.6), (77.6, 76.3), (77.4, 77.2), (77.1, 78.0)],
+                         to="river:Zenith stream", minor=True, fine=True, unnamed=True),
+    "Willstone falls": dict(pts=[(72.75, 81.15), (72.5, 82.2), (72.4, 83.0)], to="none", minor=True, fine=True, unnamed=True),
+    "Silver Clouds stream": dict(pts=[(53.45, 54.5), (53.9, 54.55), (54.15, 54.95), (54.3, 55.45)], start="lake:Pool of Silver Clouds",
+                                 to="river:Gancio", minor=True, fine=True, unnamed=True),   # the pool's outflow
+    "Isavorthor falls": dict(pts=[(49.6, 13.5), (49.3, 14.3), (48.9, 14.8)], to="lake:Isavorthor lakes", minor=True,
+                             fine=True, unnamed=True),
+    # from the wiki's territory maps (src), for lands the master map leaves blank; placed by hand through their points
+    # (Skallahn's map also has two rivers running into a fjord our coast doesn't have; they are left out)
+    "Iron Stand stream": dict(src="Skallahn", pts=[(66.5, 47.0), (67.6, 46.8), (68.5, 47.3), (69.2, 48.4), (70.5, 48.8),
+                                                   (72.0, 49.4), (73.5, 50.0), (75.0, 49.8), (77.0, 50.0), (78.5, 49.5),
+                                                   (80.0, 49.0), (82.5, 48.5)], to="lake:Lansipari", minor=True,
+                              unnamed=True),
+    "Tannkipari stream": dict(src="Skallahn", pts=[(73.5, 56.8), (75.0, 56.1), (76.5, 55.4), (77.8, 54.2), (79.0, 53.0),
+                                                   (80.5, 52.2), (82.5, 51.6)], to="lake:Lansipari", minor=True,
+                              unnamed=True),
+    "Tannkipari south stream": dict(src="Skallahn", pts=[(74.6, 59.4), (75.6, 58.0), (76.3, 56.5), (76.9, 55.5)],
+                                    to="river:Tannkipari stream", minor=True, unnamed=True),
+    "Stark stream": dict(src="Skallahn", pts=[(75.5, 66.5), (76.6, 65.4), (77.2, 64.0), (78.3, 63.2), (78.8, 61.2),
+                                              (79.6, 59.6), (80.8, 58.6), (82.0, 57.8)], to="lake:Lansipari", minor=True,
+                         unnamed=True),
+    "Ohwinn": dict(src="Mareave", pts=[(69.0, 65.8), (66.0, 65.2), (63.0, 64.0), (60.0, 63.0), (56.0, 62.0), (52.0, 61.3),
+                                       (47.0, 60.8), (43.0, 60.3), (41.2, 60.5)], to="sea", mouth_in="Mareave"),
+    "Clisearn stream": dict(src="Mareave", pts=[(60.3, 55.7), (60.5, 57.5), (59.5, 59.0), (57.0, 59.8), (54.0, 60.4),
+                                                (51.5, 60.9)], to="river:Ohwinn", minor=True, unnamed=True),
+    "Blood River": dict(src="Mareave", pts=[(49.5, 71.0), (48.0, 70.6), (47.0, 70.3), (46.0, 71.3), (44.5, 71.5),
+                                            (43.5, 71.0), (42.3, 71.1), (41.3, 71.0)], start="lake:Fioroult lake",
+                        to="sea", mouth_in="Mareave", minor=True),
+    # (Ayereed's map has rivers too, but they reach inlets our outline of Ayereed doesn't have: left out too)
 }
 
 # name: seeds (per cent), box (x0, x1, y0, y1 per cent) the lake lies inside, options for find_lake; unnamed lakes
 # get no label. A lake's hatching is found by density (R: window radius px, T: share of blue), opened by O px (to
-# cut off rivers), closed by C px (to swallow labels written on it); fill paints water under a label.
+# cut off rivers), closed by C px (to swallow labels written on it); fill paints water under a label. A small lake drawn
+# only as an outline (outline=True) is the inside of its shore line.
 LAKES = {
     "Westmere": dict(seeds=[(31.5, 54.5)], box=(29.2, 34.6, 51.0, 57.9), R=22, T=0.05, O=24),
     "Sarda": dict(seeds=[(28.85, 29.6)], box=(26.8, 30.5, 27.5, 31.2), T=0.055),
@@ -108,6 +192,16 @@ LAKES = {
     "Barren Sea": dict(seeds=[(82.5, 55.0)], box=(77.0, 87.0, 50.5, 58.5)),
     "Dourfell lake": dict(seeds=[(78.2, 63.8)], box=(75.5, 80.5, 60.5, 66.5), unnamed=True),
     "Feverwater": dict(seeds=[(82.0, 74.5)], box=(78.0, 87.0, 71.0, 77.5)),
+    "Sarda south lake": dict(seeds=[(28.6, 32.3)], box=(27.9, 29.3, 31.3, 33.7), outline=True, unnamed=True),
+    "Tromsa lake": dict(seeds=[(20.3, 24.5)], box=(18.9, 21.7, 22.5, 26.4), unnamed=True),
+    "Lake Nutjuitoq": dict(seeds=[(27.5, 23.5)], box=(22.5, 31.5, 20.2, 27.8)),
+    "Boras lake": dict(seeds=[(43.05, 21.6)], box=(42.6, 43.6, 20.9, 22.5), outline=True, unnamed=True),
+    "Isavorthor lakes": dict(seeds=[(46.95, 14.2), (47.7, 14.5), (48.5, 15.05)], box=(46.6, 48.9, 12.9, 16.2),
+                             outline=True, close=9, unnamed=True),
+    "Fioroult lake": dict(src="Mareave", seeds=[(54.0, 70.3)], box=(49.6, 57.0, 68.8, 72.4), outline=True, unnamed=True),
+    "Sydathian Fens pool": dict(src="Salt Flats of Sanath", seeds=[(38.5, 36.5)], box=(35.0, 43.5, 33.8, 38.8),
+                                outline=True, unnamed=True),
+    "Pool of Silver Clouds": dict(seeds=[(52.85, 54.2)], box=(52.4, 53.42, 53.8, 54.6), outline=True, open=1.1),
 }
 LAKE_DEFAULTS = dict(R=15, T=0.07, O=11, C=22)
 # a lake's name on the wiki where it differs from the label (for linking to its place card)
@@ -116,6 +210,7 @@ PLACE_NAME = {"Lake Dauthötter": "Lake Dauthötter", "Atkonaroq": "Lake Atkonar
 STEP = 4.0            # river points every STEP units
 AVOID_MARGIN = 4.0    # units clear of an avoided territory
 MAX_BEND = 55         # degrees, measured across 8 units either side
+MAX_HOOK = 100        # degrees, measured across 1.5 units either side
 
 
 def transform():
@@ -128,6 +223,42 @@ def transform():
     B = np.array([c[n][1] for n in names], float)
     tps = RBFInterpolator(A, B, kernel="thin_plate_spline", smoothing=1000.0 * len(A) / 50)
     return (lambda pts: tps(np.asarray(pts, float))), np.hypot(*(tps(A) - B).T)
+
+
+def regional_transform(terr, data):
+    """A function from per cent of that territory's map to atlas units (affine: these maps are small and their
+    names few), and its residuals at the region names."""
+    import numpy as np
+    pts = json.loads(REGIONAL_CONTROL.read_text(encoding="utf-8"))[terr]
+    cent = {r["name"]: r["centre"] for t in data["territories"] if t["name"] == terr for r in t["regions"]}
+    A = np.array(list(pts.values()), float)
+    B = np.array([cent[n] for n in pts], float)
+    M, *_ = np.linalg.lstsq(np.c_[A, np.ones(len(A))], B, rcond=None)
+    f = lambda q: np.c_[np.asarray(q, float), np.ones(len(q))] @ M
+    return f, np.hypot(*(f(A) - B).T)
+
+
+def ink_mask(path):
+    """The dark lines of a black-ink map, for its lakes' shore lines."""
+    import numpy as np
+    from PIL import Image
+    im = np.asarray(Image.open(path).convert("L")).astype(int)
+    return (im < 128).astype(np.float32)
+
+
+def hand_line(pts):
+    """A river placed by hand (on a black-ink map, where lines can't be told apart by colour): a smooth curve
+    through its points (Catmull-Rom), about a unit apart."""
+    out = []
+    P = [pts[0]] + list(pts) + [pts[-1]]
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        n = max(2, math.ceil(math.dist(p1, p2)))
+        for k in range(n):
+            t = k / n
+            out.append([0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t * t
+                               + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t ** 3) for j in (0, 1)])
+    return out + [list(pts[-1])]
 
 
 def masks(path):
@@ -151,6 +282,19 @@ def find_lake(lake, opt):
     x0, x1, y0, y1 = p["box"]
     X0, X1, Y0, Y1 = int(x0 / 100 * W), int(x1 / 100 * W), int(y0 / 100 * H), int(y1 / 100 * H)
     m = lake[Y0:Y1, X0:X1]
+    if p.get("outline"):   # a small lake drawn as an outline only: the inside of its shore line
+        k = p.get("close", 5)   # closes small breaks in the shore line
+        shore = cv2.morphologyEx((m > 0).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((k, k), np.uint8))
+        e = 1 if p.get("src") else 0   # on a busy ink map, a clear border so the fill starts outside whatever is at the corner
+        filled = np.pad(shore, e)
+        flood = np.zeros((filled.shape[0] + 2, filled.shape[1] + 2), np.uint8)
+        cv2.floodFill(filled, flood, (0, 0), 1)
+        inside = (filled[e:filled.shape[0] - e, e:filled.shape[1] - e] == 0) | (shore > 0)
+        _, lab = cv2.connectedComponents(inside.astype(np.uint8), connectivity=8)
+        ids = {int(lab[int(sy / 100 * H) - Y0, int(sx / 100 * W) - X0]) for sx, sy in p["seeds"]} - {0}
+        lm = np.isin(lab, list(ids)).astype(np.uint8)
+        cs, _ = cv2.findContours(lm, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        return [[((q[0][0] + X0) / W * 100, (q[0][1] + Y0) / H * 100) for q in cc] for cc in cs if cv2.contourArea(cc) > 60]
     dens = cv2.boxFilter(m, -1, (2 * p["R"] + 1,) * 2, normalize=True, borderType=cv2.BORDER_CONSTANT)
     mask = ((dens > p["T"]) | (m > 0)).astype(np.uint8)
     disc = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * n + 1,) * 2)
@@ -172,8 +316,9 @@ def find_lake(lake, opt):
     return [[((q[0][0] + X0) / W * 100, (q[0][1] + Y0) / H * 100) for q in cc] for cc in cs if cv2.contourArea(cc) > 400]
 
 
-def trace(river, wps):
-    """The river's line in per cent: from waypoint to waypoint along the cheapest path over the blue lines."""
+def trace(river, wps, fine=False):
+    """The river's line in per cent: from waypoint to waypoint along the cheapest path over the blue lines. A small
+    stream (fine) keeps its bends: sampled closer and smoothed less."""
     import numpy as np
     from scipy.sparse import coo_matrix, csgraph
     H, W = river.shape
@@ -216,11 +361,12 @@ def trace(river, wps):
         path += route(p, q)[(1 if path else 0):]
     path = np.array(path, float)
     d = np.r_[0, np.cumsum(np.hypot(*np.diff(path, axis=0).T))]
-    s = np.arange(0, d[-1], 25.0)
+    step, n = (8.0, 2) if fine else (25.0, 3)
+    s = np.arange(0, d[-1], step)
     rp = np.c_[np.interp(s, d, path[:, 0]), np.interp(s, d, path[:, 1])]
-    k = np.ones(7) / 7
-    sm = np.c_[np.convolve(np.pad(rp[:, 0], 3, mode="edge"), k, "valid"),
-               np.convolve(np.pad(rp[:, 1], 3, mode="edge"), k, "valid")]
+    k = np.ones(2 * n + 1) / (2 * n + 1)
+    sm = np.c_[np.convolve(np.pad(rp[:, 0], n, mode="edge"), k, "valid"),
+               np.convolve(np.pad(rp[:, 1], n, mode="edge"), k, "valid")]
     sm[0], sm[-1] = rp[0], path[-1]
     return sm / [W, H] * 100
 
@@ -332,13 +478,26 @@ def build_water(image, data):
     to_atlas, res = transform()
     print(f"alignment: median {sorted(res)[len(res) // 2]:.1f} units at {len(res)} region names")
     river_mask, lake_mask = masks(image)
+    from pathlib import Path
+    srcs = {o["src"] for o in list(RIVERS.values()) + list(LAKES.values()) if o.get("src")}
+    regional = {}
+    for terr in srcs:
+        found = sorted(Path(image).parent.glob(REGIONAL[terr] + "*"))
+        if not found:
+            sys.exit(f"{REGIONAL[terr]} isn't beside {image}: it's needed for the water of {terr}")
+        f, r = regional_transform(terr, data)
+        regional[terr] = (f, ink_mask(found[0]))
+        print(f"alignment of the {terr} map: worst {max(r):.1f} units at {len(r)} region names")
     sea, terr = bodies(data)
     lakes, lake_geo = {}, {}
     for name, opt in LAKES.items():
-        rings = find_lake(lake_mask, opt)
+        f, m = regional[opt["src"]] if opt.get("src") else (to_atlas, lake_mask)
+        rings = find_lake(m, opt)
         polys = []
         for ring in rings:
-            g = Polygon(to_atlas(ring)).buffer(0).simplify(0.4).buffer(0.8).buffer(-0.8)
+            g = Polygon(f(ring)).buffer(0).simplify(0.4).buffer(0.8).buffer(-0.8)
+            if opt.get("outline"):   # a small drawn outline: also drop thin spikes where a line touches it
+                g = g.buffer(-opt.get("open", 0.7)).buffer(opt.get("open", 0.7))
             for p in getattr(g, "geoms", [g]):
                 if p.area > 4:
                     polys.append(p)
@@ -351,7 +510,10 @@ def build_water(image, data):
         print(f"lake {name}: {sum(p.area for p in polys):.0f} square units")
     lines = {}
     for name, opt in RIVERS.items():
-        lines[name] = [list(map(float, p)) for p in to_atlas(trace(river_mask, opt["pts"]))]
+        if opt.get("src"):
+            lines[name] = hand_line([list(map(float, p)) for p in regional[opt["src"]][0](opt["pts"])])
+        else:
+            lines[name] = [list(map(float, p)) for p in to_atlas(trace(river_mask, opt["pts"], opt.get("fine", False)))]
     target = lambda spec: sea if spec == "sea" else lake_geo[spec.split(":", 1)[1]]
     for name, opt in RIVERS.items():
         pts = lines[name]
@@ -417,13 +579,32 @@ def build_water(image, data):
                               [(pts[i - 1][0] + 2 * pts[i][0] + pts[i + 1][0]) / 4,
                                (pts[i - 1][1] + 2 * pts[i][1] + pts[i + 1][1]) / 4] for i in range(1, len(pts) - 1)] + [pts[-1]]
         lines[name] = pts
-    # tributary joins must survive densifying and avoiding: put each join point back on its parent
+    # tributary joins must survive densifying and avoiding (which can move the parent a few units): find where the
+    # parent now is, put a point there on both lines, and ease the tributary's last stretch across to it
     for name, opt in RIVERS.items():
         if opt["to"].startswith("river:"):
             pp = lines[opt["to"].split(":", 1)[1]]
-            j = min(range(len(pp)), key=lambda i: math.dist(pp[i], lines[name][-1]))
-            lines[name] = densify(lines[name][:-1] + [list(pp[j])])
-            lines[name][-1] = list(pp[j])
+            t = lines[name]
+            pl = LineString(pp)
+            pos = pl.project(Point(t[-1]))
+            q = pl.interpolate(pos)
+            j = min(range(len(pp)), key=lambda i: math.dist(pp[i], (q.x, q.y)))
+            if math.dist(pp[j], (q.x, q.y)) < 0.3:
+                q = Point(pp[j])
+            else:
+                k = next(i for i in range(1, len(pp)) if pl.project(Point(pp[i])) >= pos)
+                pp.insert(k, [q.x, q.y])
+            dx, dy = q.x - t[-1][0], q.y - t[-1][1]
+            cum = [0]
+            for a, b in zip(t[::-1], t[::-1][1:]):
+                cum.append(cum[-1] + math.dist(a, b))
+            ease = 12.0
+            for i in range(len(t)):
+                w = max(0.0, 1 - cum[len(t) - 1 - i] / ease)
+                w = w * w * (3 - 2 * w)
+                t[i] = [t[i][0] + dx * w, t[i][1] + dy * w]
+            t[-1] = [q.x, q.y]
+            lines[name] = t
     places = place_index()
     out_rivers = []
     for name, opt in RIVERS.items():
@@ -498,7 +679,7 @@ def problems(water, data):
             par = rivers.get(to.split(":", 1)[1])
             if not par or not any(math.dist(p[-1], q) < 0.01 for q in par["pts"]):
                 out.append((n, f"{n} does not meet the {to.split(':', 1)[1]}."))
-        else:
+        elif to != "none":
             g = body(to)
             if g is None or (not g.contains(Point(p[-1])) and Point(p[-1]).distance(g) > 0.5):
                 out.append((n, f"{n} stops {Point(p[-1]).distance(g) if g is not None else 0:.1f} units short of {to}."))
@@ -521,6 +702,9 @@ def problems(water, data):
         t, at = sharpest(p)
         if t > r.get("bend", MAX_BEND):
             out.append((n, f"{n} bends {t:.0f} degrees at {[round(v) for v in at]}."))
+        t, at = sharpest(p, 1.5)   # a tiny hook or a line doubling back, too small for the bend check to see
+        if t > MAX_HOOK:
+            out.append((n, f"{n} doubles back ({t:.0f} degrees) at {[round(v) for v in at]}."))
         if not LineString(p).is_simple:
             out.append((n, f"{n} crosses itself."))
     ends = {n: r["pts"][-1] for n, r in rivers.items() if r["to"] == "sea"}
@@ -531,18 +715,18 @@ def problems(water, data):
     return out
 
 
-def sharpest(p):
+def sharpest(p, span=8):
     cum = [0]
     for a, b in zip(p, p[1:]):
         cum.append(cum[-1] + math.dist(a, b))
     worst = (0, p[0])
     j = 0
     for i in range(len(p)):
-        while j < i and cum[i] - cum[j + 1] >= 8:
+        while j < i and cum[i] - cum[j + 1] >= span:
             j += 1
-        if cum[i] - cum[j] < 8:
+        if cum[i] - cum[j] < span:
             continue
-        k = next((k for k in range(i, len(p)) if cum[k] - cum[i] >= 8), None)
+        k = next((k for k in range(i, len(p)) if cum[k] - cum[i] >= span), None)
         if k is None:
             break
         a = math.atan2(p[i][1] - p[j][1], p[i][0] - p[j][0])
