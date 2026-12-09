@@ -72,6 +72,11 @@ not the `__atlas` helpers); test the moments around the change, not just the cha
 phone turned sideways, a panel open); look at every screen after every action, not only the ones you expect to
 change; and ask "would someone using this be happy right now", not only "did my change work".
 
+**Water.** After any change to rivers or lakes run `python3 tests/water_places.py` (no browser needed): every lake,
+pool or spring the wiki names as a place must have a lake drawn in its region, unless it is listed as one the
+wiki's maps don't draw. It caught nothing the eye hadn't, so also sweep the illustrated map tile by tile: some water
+is drawn in black ink (the Keyursal crater) or has its shore hidden under a name (Luhguren).
+
 **Coastlines.** After any change to the coasts (`mapbuilder/coast.py`, `map/world.json` or the outlines) run
 `python3 tests/coast.py` (no browser needed: rasterises what the page draws and fails on any sliver of sea or land,
 any spike, Fjorknae cut off from the land it joins, or a territory whose border with the lands beyond has grown),

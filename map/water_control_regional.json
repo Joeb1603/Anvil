@@ -1,5 +1,6 @@
 {
   "Mareave": {"Icarion": [28.5, 25.0], "Nadir": [62.5, 18.5], "Eoradal": [60.5, 29.5], "Sinfoyard": [37.5, 37.5], "Beoraidh": [47.0, 50.0], "Clisearn": [64.5, 63.5], "Fleisardh": [51.0, 75.5]},
   "Skallahn": {"Eyrarfell": [19.5, 23.0], "Fareskov": [15.5, 36.5], "Ulfrsmoor": [50.0, 38.5], "Iron Stand": [72.0, 43.0], "Mindrkyst": [16.5, 61.0], "Bjarkey": [50.5, 71.5], "Greenwall": [75.0, 81.5]},
-  "Salt Flats of Sanath": {"Sydathian Fens": [38.0, 31.5], "Trisaquan Shore": [60.0, 21.5], "Ilthackous": [51.0, 37.5], "Beladrarsh": [28.0, 56.5], "Lower Saarnath": [33.0, 74.5], "Upper Saarnath": [48.0, 62.0], "Ûrinth": [54.0, 47.0], "Leen Iskrid": [74.0, 42.0], "Leen Rarckan": [66.0, 59.0]}
+  "Salt Flats of Sanath": {"Sydathian Fens": [38.0, 31.5], "Trisaquan Shore": [60.0, 21.5], "Ilthackous": [51.0, 37.5], "Beladrarsh": [28.0, 56.5], "Lower Saarnath": [33.0, 74.5], "Upper Saarnath": [48.0, 62.0], "Ûrinth": [54.0, 47.0], "Leen Iskrid": [74.0, 42.0], "Leen Rarckan": [66.0, 59.0]},
+  "Forest of Ulnak": {"Oerwealt": [21.0, 37.0], "The Bonewall": [40.0, 34.0], "Deathsgate": [59.0, 40.0], "Grimfen Mire": [19.5, 56.0], "Ghul'thak Forest": [35.0, 57.5], "Shifting Basin": [51.5, 74.5], "Gloomsea": [68.0, 63.0]}
 }

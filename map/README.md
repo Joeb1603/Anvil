@@ -99,11 +99,14 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Fighting:** crosshatched regions are ones a Wind of War names that season, where the region
   changes hands that season or the next, or its territory is split between the Empire and its
   enemies. It's an approximation of "actively contested"; the panel names the reports.
-- **Rivers and lakes:** 63 rivers and streams and 27 lakes, traced from the wiki's illustrated map (the images themselves are
-  never stored or shown, only the lines): every blue line on it, down to small streams and waterfalls, plus the
-  water of three lands it leaves blank (Skallahn's streams into Lansipari, Mareave's Ohwinn and Blood River, a
-  Sydathian Fens pool), placed by hand from the wiki's maps of those territories and lined up by their region
-  names (`map/water_control_regional.json`). Ayereed's rivers and two in Skallahn are left out: they reach
+- **Rivers and lakes:** 63 rivers and streams and 32 lakes, traced from the wiki's illustrated map (the images themselves are
+  never stored or shown, only the lines): every blue line on it, down to small streams, waterfalls and hot springs,
+  and the Keyursal crater lake, drawn in black ink. Where a lake's shore is hidden under a name or a tree
+  (Luhguren, the Wittal pond) the gap is closed by hand. The water of lands the master map leaves blank (Skallahn's
+  streams into Lansipari, Mareave's Ohwinn and Blood River, a Sydathian Fens pool, the Broken Crater in Ulnak) is
+  placed from the wiki's maps of those territories, lined up by their region names
+  (`map/water_control_regional.json`). `tests/water_places.py` checks every lake, pool or spring the wiki names as
+  a place has a lake drawn in its region (or is listed, with the reason, as one the maps don't draw). Ayereed's rivers and two in Skallahn are left out: they reach
   inlets our coast doesn't have. `python3 -m mapbuilder.water IMAGE` (IMAGE is the wiki's
   `Map-illustrated-superdetailed-full.png`) picks out the map's blue river lines and hatched lakes (or, for small lakes drawn only as an outline, the
   inside of the outline), lines them up
@@ -421,7 +424,7 @@ python3 -m mapbuilder.build       # data.json and index.html
 
 Requires the archive in `wiki/` and `data/`, plus `numpy` and `opencv-python-headless`.
 Rivers and lakes are rebuilt only when needed, from the illustrated map: `python3 -m mapbuilder.water IMAGE`
-(also needs `scipy` and `Pillow`, and the wiki's Mareave, Skallahn and Salt Flats maps in the same folder, as
+(also needs `scipy` and `Pillow`, and the wiki's Mareave, Skallahn, Salt Flats and Ulnak maps in the same folder, as
 `scraper` caches them in `.cache/images`); the build just reads and checks `map/water.json`.
 `region_labels.json` and `control_raw/` are hand-read inputs; edit them to correct the map.
 

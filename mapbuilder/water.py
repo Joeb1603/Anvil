@@ -5,7 +5,7 @@
 Only lines and outlines are traced; the map itself is never stored or shown. The illustrated map is lined up with
 ours through the region names it writes (map/water_control.json: where each name sits on it, in per cent, and the
 centre of that region on our map), with a smoothed thin-plate spline. A few lands the master map leaves blank
-(Skallahn, Mareave, the Salt Flats) take their water from the wiki's map of that territory (REGIONAL; looked for
+(Skallahn, Mareave, the Salt Flats, the Forest of Ulnak) take their water from the wiki's map of that territory (REGIONAL; looked for
 beside the master map), lined up the same way by its region names (map/water_control_regional.json, affine).
 
 Rivers are read as a few waypoints each (RIVERS) and traced between them along the map's blue lines; lakes are
@@ -26,7 +26,8 @@ WATER = MAP_DIR / "water.json"
 CONTROL = MAP_DIR / "water_control.json"
 # the wiki's territory maps that show water the master map leaves out (lands at or beyond its edge), drawn in black
 # ink: their file name's start, lined up with our map by where each writes its region names (per cent of the image)
-REGIONAL = {"Mareave": "Mareave.png", "Skallahn": "Skallahn-map.png", "Salt Flats of Sanath": "Salt_Flats_of_Sanath_Regions.png"}
+REGIONAL = {"Mareave": "Mareave.png", "Skallahn": "Skallahn-map.png", "Salt Flats of Sanath": "Salt_Flats_of_Sanath_Regions.png",
+            "Forest of Ulnak": "Forest_of_Ulnak_regions.png"}
 REGIONAL_CONTROL = MAP_DIR / "water_control_regional.json"
 CONTROL_SKIP = ["Skymark", "West Marsh", "Goldglades", "Torres", "Lightsea", "Calvos Sound"]  # atlas seeds off-centre
 
@@ -171,7 +172,8 @@ RIVERS = {
 # name: seeds (per cent), box (x0, x1, y0, y1 per cent) the lake lies inside, options for find_lake; unnamed lakes
 # get no label. A lake's hatching is found by density (R: window radius px, T: share of blue), opened by O px (to
 # cut off rivers), closed by C px (to swallow labels written on it); fill paints water under a label. A small lake drawn
-# only as an outline (outline=True) is the inside of its shore line (seal: lines closing gaps where the shore is hidden).
+# only as an outline (outline=True) is the inside of its shore line (seal: lines closing gaps where the shore is hidden;
+# pad: start the fill from a clear border; ink: a lake drawn in black ink, not blue; single: keep only the largest piece).
 LAKES = {
     "Westmere": dict(seeds=[(31.5, 54.5)], box=(29.2, 34.6, 51.0, 57.9), R=22, T=0.05, O=24),
     "Sarda": dict(seeds=[(28.85, 29.6)], box=(26.8, 30.5, 27.5, 31.2), T=0.055),
@@ -193,7 +195,7 @@ LAKES = {
     "Dourfell lake": dict(seeds=[(78.2, 63.8)], box=(75.5, 80.5, 60.5, 66.5), unnamed=True),
     "Feverwater": dict(seeds=[(82.0, 74.5)], box=(78.0, 87.0, 71.0, 77.5)),
     "Sarda south lake": dict(seeds=[(28.6, 32.3)], box=(27.9, 29.3, 31.3, 33.7), outline=True, unnamed=True),
-    "Tromsa lake": dict(seeds=[(20.3, 24.5)], box=(18.9, 21.7, 22.5, 26.4), unnamed=True),
+    "Lake Karnakadatha": dict(seeds=[(20.3, 24.5)], box=(18.9, 21.7, 22.5, 26.4)),   # in Skyfall Waste
     "Lake Nutjuitoq": dict(seeds=[(27.5, 23.5)], box=(22.5, 31.5, 20.2, 27.8)),
     "Boras lake": dict(seeds=[(43.05, 21.6)], box=(42.6, 43.6, 20.9, 22.5), outline=True, unnamed=True),
     "Isavorthor lakes": dict(seeds=[(46.95, 14.2), (47.7, 14.5), (48.5, 15.05)], box=(46.6, 48.9, 12.9, 16.2),
@@ -203,11 +205,20 @@ LAKES = {
                                 outline=True, unnamed=True),
     "Luhguren lake": dict(seeds=[(73.8, 20.4)], box=(66.8, 77.0, 15.0, 24.0), outline=True, close=7, unnamed=True,
                           seal=[[(73.18, 23.11), (74.5, 22.9), (75.79, 21.69)]]),   # its south shore is under the name
+    "Wittal pond": dict(pad=True, seeds=[(35.6, 53.15)], box=(34.95, 36.5, 52.55, 53.8), outline=True, unnamed=True,
+                        seal=[[(36.27, 52.95), (36.3, 53.6), (35.97, 53.64)]]),   # its east bank is under a tree, its south end under a label
+    "Hot Springs of Taniki": dict(pad=True, seeds=[(28.8, 35.05)], box=(28.45, 29.15, 34.82, 35.22), outline=True, open=0.3),
+    "Kvanatal spring": dict(pad=True, seeds=[(47.4, 24.1)], box=(46.98, 47.65, 23.92, 24.33), outline=True, open=0.3, unnamed=True),
+    "Keyursal crater lake": dict(pad=True, ink=True, seeds=[(69.15, 20.85)], box=(68.75, 71.2, 19.3, 21.6), outline=True,
+                                 unnamed=True),   # drawn in black ink, round a magical site (a star fell there)
+    "The Broken Crater": dict(src="Forest of Ulnak", seeds=[(49.5, 51.5)], box=(46.0, 60.0, 49.0, 57.5), outline=True, open=1.6, single=True,
+                              seal=[[(58.6, 53.6), (58.9, 56.0)]]),   # where it runs out east as a river
     "Pool of Silver Clouds": dict(seeds=[(52.85, 54.2)], box=(52.4, 53.42, 53.8, 54.6), outline=True, open=1.1),
 }
 LAKE_DEFAULTS = dict(R=15, T=0.07, O=11, C=22)
 # a lake's name on the wiki where it differs from the label (for linking to its place card)
-PLACE_NAME = {"Lake Dauthötter": "Lake Dauthötter", "Atkonaroq": "Lake Atkonaroq"}
+PLACE_NAME = {"Lake Dauthötter": "Lake Dauthötter", "Atkonaroq": "Lake Atkonaroq",
+              "Hot Springs of Taniki": "The Hot Springs of Taniki"}   # (else the label itself)
 
 STEP = 4.0            # river points every STEP units
 AVOID_MARGIN = 4.0    # units clear of an avoided territory
@@ -246,6 +257,13 @@ def ink_mask(path):
     from PIL import Image
     im = np.asarray(Image.open(path).convert("L")).astype(int)
     return (im < 128).astype(np.float32)
+
+
+_ink = {}
+def image_ink(path):
+    if path not in _ink:
+        _ink[path] = ink_mask(path)
+    return _ink[path]
 
 
 def hand_line(pts):
@@ -290,7 +308,7 @@ def find_lake(lake, opt):
         for line in p.get("seal", []):   # shore hidden under a name or trees: drawn in by hand (per cent)
             q = np.array([(int(x / 100 * W) - X0, int(y / 100 * H) - Y0) for x, y in line], np.int32)
             cv2.polylines(shore, [q], False, 1, 3)
-        e = 1 if p.get("src") else 0   # on a busy ink map, a clear border so the fill starts outside whatever is at the corner
+        e = 1 if p.get("src") or p.get("pad") else 0   # a clear border, so the fill gets round a shore touching the box
         filled = np.pad(shore, e)
         flood = np.zeros((filled.shape[0] + 2, filled.shape[1] + 2), np.uint8)
         cv2.floodFill(filled, flood, (0, 0), 1)
@@ -496,7 +514,7 @@ def build_water(image, data):
     sea, terr = bodies(data)
     lakes, lake_geo = {}, {}
     for name, opt in LAKES.items():
-        f, m = regional[opt["src"]] if opt.get("src") else (to_atlas, lake_mask)
+        f, m = regional[opt["src"]] if opt.get("src") else (to_atlas, image_ink(image) if opt.get("ink") else lake_mask)
         rings = find_lake(m, opt)
         polys = []
         for ring in rings:
@@ -510,6 +528,8 @@ def build_water(image, data):
         for other in lake_geo.values():   # smoothing can make neighbours touch: keep them a little apart
             g = g.difference(other.buffer(1.5))
         polys = [p for p in getattr(g, "geoms", [g]) if p.area > 4]
+        if opt.get("single"):   # one body of water: drop scraps the shore line's breaks leave
+            polys = [max(polys, key=lambda p: p.area)]
         lake_geo[name] = unary_union(polys)
         # drawn as smooth curves through their points, so a point every unit or so is plenty (buffering adds many)
         lakes[name] = [[[round(x, 1), round(y, 1)] for x, y in p.simplify(0.25).exterior.coords[:-1]] for p in polys]
