@@ -171,7 +171,7 @@ RIVERS = {
 # name: seeds (per cent), box (x0, x1, y0, y1 per cent) the lake lies inside, options for find_lake; unnamed lakes
 # get no label. A lake's hatching is found by density (R: window radius px, T: share of blue), opened by O px (to
 # cut off rivers), closed by C px (to swallow labels written on it); fill paints water under a label. A small lake drawn
-# only as an outline (outline=True) is the inside of its shore line.
+# only as an outline (outline=True) is the inside of its shore line (seal: lines closing gaps where the shore is hidden).
 LAKES = {
     "Westmere": dict(seeds=[(31.5, 54.5)], box=(29.2, 34.6, 51.0, 57.9), R=22, T=0.05, O=24),
     "Sarda": dict(seeds=[(28.85, 29.6)], box=(26.8, 30.5, 27.5, 31.2), T=0.055),
@@ -201,6 +201,8 @@ LAKES = {
     "Fioroult lake": dict(src="Mareave", seeds=[(54.0, 70.3)], box=(49.6, 57.0, 68.8, 72.4), outline=True, unnamed=True),
     "Sydathian Fens pool": dict(src="Salt Flats of Sanath", seeds=[(38.5, 36.5)], box=(35.0, 43.5, 33.8, 38.8),
                                 outline=True, unnamed=True),
+    "Luhguren lake": dict(seeds=[(73.8, 20.4)], box=(66.8, 77.0, 15.0, 24.0), outline=True, close=7, unnamed=True,
+                          seal=[[(73.18, 23.11), (74.5, 22.9), (75.79, 21.69)]]),   # its south shore is under the name
     "Pool of Silver Clouds": dict(seeds=[(52.85, 54.2)], box=(52.4, 53.42, 53.8, 54.6), outline=True, open=1.1),
 }
 LAKE_DEFAULTS = dict(R=15, T=0.07, O=11, C=22)
@@ -285,6 +287,9 @@ def find_lake(lake, opt):
     if p.get("outline"):   # a small lake drawn as an outline only: the inside of its shore line
         k = p.get("close", 5)   # closes small breaks in the shore line
         shore = cv2.morphologyEx((m > 0).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((k, k), np.uint8))
+        for line in p.get("seal", []):   # shore hidden under a name or trees: drawn in by hand (per cent)
+            q = np.array([(int(x / 100 * W) - X0, int(y / 100 * H) - Y0) for x, y in line], np.int32)
+            cv2.polylines(shore, [q], False, 1, 3)
         e = 1 if p.get("src") else 0   # on a busy ink map, a clear border so the fill starts outside whatever is at the corner
         filled = np.pad(shore, e)
         flood = np.zeros((filled.shape[0] + 2, filled.shape[1] + 2), np.uint8)
@@ -506,7 +511,8 @@ def build_water(image, data):
             g = g.difference(other.buffer(1.5))
         polys = [p for p in getattr(g, "geoms", [g]) if p.area > 4]
         lake_geo[name] = unary_union(polys)
-        lakes[name] = [[[round(x, 1), round(y, 1)] for x, y in p.exterior.coords[:-1]] for p in polys]
+        # drawn as smooth curves through their points, so a point every unit or so is plenty (buffering adds many)
+        lakes[name] = [[[round(x, 1), round(y, 1)] for x, y in p.simplify(0.25).exterior.coords[:-1]] for p in polys]
         print(f"lake {name}: {sum(p.area for p in polys):.0f} square units")
     lines = {}
     for name, opt in RIVERS.items():

@@ -99,7 +99,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Fighting:** crosshatched regions are ones a Wind of War names that season, where the region
   changes hands that season or the next, or its territory is split between the Empire and its
   enemies. It's an approximation of "actively contested"; the panel names the reports.
-- **Rivers and lakes:** 63 rivers and streams and 26 lakes, traced from the wiki's illustrated map (the images themselves are
+- **Rivers and lakes:** 63 rivers and streams and 27 lakes, traced from the wiki's illustrated map (the images themselves are
   never stored or shown, only the lines): every blue line on it, down to small streams and waterfalls, plus the
   water of three lands it leaves blank (Skallahn's streams into Lansipari, Mareave's Ohwinn and Blood River, a
   Sydathian Fens pool), placed by hand from the wiki's maps of those territories and lined up by their region
@@ -170,7 +170,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   darken with it. A town's card lights only its own region.
 - **Keys:** ← and → step the timeline (as do [ and ]); once you've clicked the map, the arrows pan it instead.
 - **Smooth panning:** the map moves at once while you pan or pinch, and names, counts and line widths are laid out
-  again a tenth of a second after it stops (about twice as smooth on a phone).
+  again a tenth of a second after it stops, and never while fingers are still on it (on a slow phone a single
+  frame can outlast the tenth of a second). Where the map sits on screen is measured once per gesture, and river
+  ribbons are rebuilt only when the zoom has changed their width by a tenth. `tests/ui/gestures.js` checks it.
 - **Order:** Events come before Changes of control everywhere (the season overview, place and nation pages, and
   Earlier history). A card with fighting says where and from which reports, as the panel does.
 - **Big screens:** Pre-Anvil and At Anvil start open (closed on a phone); a place's or nation's Events box starts

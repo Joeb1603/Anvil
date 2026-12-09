@@ -1,0 +1,60 @@
+// Pinches and drags the map on a phone with real touch events, on a CPU slowed four times (a mid-range phone).
+//   cd map && python3 -m http.server 8767 &      then      node tests/ui/gestures.js OUTDIR [port]
+// Fails if, while fingers are on the map,
+//   - one frame in ten takes longer than 70 ms (the map stutters), or any frame takes longer than 400 ms;
+// or if, after the fingers lift,
+//   - the map didn't zoom or move as the fingers did;
+//   - the names haven't been laid out again within a second (none showing, or none redrawn since the fingers lifted).
+// Saves a screenshot after each gesture (OUTDIR/gesture_*.png) and OUTDIR/report.json.
+const { chromium, devices } = require('playwright');
+const fs = require('fs');
+const OUT = process.argv[2] || 'gestures', PORT = process.argv[3] || 8767;
+fs.mkdirSync(OUT, { recursive: true });
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ ...devices['iPhone 13'] });
+  const p = await ctx.newPage(), errors = [];
+  p.on('pageerror', e => errors.push(e.message));
+  const cdp = await ctx.newCDPSession(p);
+  await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1500);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  const box = await p.locator('#map').boundingBox(), cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+  await p.evaluate(() => { window.__f = []; window.__down = 0;
+    addEventListener('touchstart', () => { window.__down = 1; }, true); addEventListener('touchend', () => { window.__down = 0; window.__redrawn = 0; }, true);
+    new MutationObserver(l => { if (!window.__down) window.__redrawn += l.length; }).observe(document.querySelector('#map'), { attributes: true, subtree: true, attributeFilter: ['style', 'x', 'y', 'transform'] });
+    let t = performance.now(); const f = n => { if (window.__down) window.__f.push(n - t); t = n; requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  const view = () => p.evaluate(() => { const g = document.querySelector('#map .natline').parentNode, m = g.getScreenCTM();
+    const names = [...document.querySelectorAll('#map text')].filter(e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0);
+    return { k: m.a, x: m.e, y: m.f, names: names.length, redrawn: window.__redrawn }; });
+  const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
+  const pinch = async (d0, d1) => { await touch('touchStart', [[cx - d0, cy], [cx + d0, cy]]);
+    for (let i = 1; i <= 25; i++) { const d = d0 + (d1 - d0) * i / 25; await touch('touchMove', [[cx - d, cy], [cx + d, cy]]); }
+    await touch('touchEnd', []); };
+  const drag = async (dx, dy) => { await touch('touchStart', [[cx, cy]]);
+    for (let i = 1; i <= 25; i++) await touch('touchMove', [[cx + dx * i / 25, cy + dy * i / 25]]); await touch('touchEnd', []); };
+  const problems = [], shots = [];
+  const step = async (name, act, expect) => {
+    const a = await view(); await act(); await p.waitForTimeout(1000); const z = await view();
+    const why = expect(a, z); if (why) problems.push(`${name}: ${why}`);
+    if (!z.names) problems.push(`${name}: no names showing a second after the fingers lifted`);
+    if (!z.redrawn) problems.push(`${name}: the names weren't laid out again after the fingers lifted`);
+    const f = `${OUT}/gesture_${shots.length + 1}_${name}.png`; await p.screenshot({ path: f }); shots.push(f); };
+  const zoomed = more => (a, z) => (more ? z.k > a.k * 1.5 : z.k < a.k / 1.5) ? '' : `zoom went from ${a.k.toFixed(2)} to ${z.k.toFixed(2)}`;
+  const moved = (a, z) => Math.hypot(z.x - a.x, z.y - a.y) > 60 ? '' : 'the map didn\'t follow the finger';
+  await step('pinch_in', () => pinch(30, 150), zoomed(true));
+  await step('pinch_in_again', () => pinch(30, 150), zoomed(true));
+  await step('drag', () => drag(150, 75), moved);
+  await step('drag_back', () => drag(-150, -75), moved);
+  await step('pinch_out', () => pinch(150, 30), zoomed(false));
+  await step('pinch_out_again', () => pinch(150, 30), zoomed(false));
+  const fr = (await p.evaluate(() => window.__f)).slice(1).sort((a, c) => a - c), q = x => fr[Math.floor(x * (fr.length - 1))];
+  const stats = { frames: fr.length, median: q(0.5), p90: q(0.9), worst: q(1) };
+  if (stats.p90 > 70) problems.push(`stutters while fingers are on the map: one frame in ten takes ${stats.p90.toFixed(0)} ms`);
+  if (stats.worst > 400) problems.push(`a frame took ${stats.worst.toFixed(0)} ms while fingers were on the map`);
+  if (errors.length) problems.push(`page errors: ${errors.slice(0, 3).join(' | ')}`);
+  fs.writeFileSync(`${OUT}/report.json`, JSON.stringify({ stats, problems, shots }, null, 1));
+  console.log(`frames while touching: ${stats.frames}, median ${stats.median.toFixed(0)} ms, p90 ${stats.p90.toFixed(0)} ms, worst ${stats.worst.toFixed(0)} ms`);
+  console.log(problems.length ? problems.map(x => '  ' + x).join('\n') : '0 problems');
+  console.log(`${shots.length} screenshots in ${OUT}. Now read every one.`);
+  await b.close(); process.exit(problems.length ? 1 : 0);
+})();

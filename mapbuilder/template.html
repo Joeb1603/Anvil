@@ -686,7 +686,8 @@ function init(D) {
       nx /= nl; ny /= nl; left.push([p[0] + nx * w, p[1] + ny * w]); right.push([p[0] - nx * w, p[1] - ny * w]); });
     return curveOf(left, false) + "L" + curveOf(right.reverse(), false).slice(1) + "Z"; };
   let waterU = 0;
-  function drawWater(u) { if (Math.abs(u - waterU) < 1e-6 * u) return; waterU = u;
+  // rebuilt only once the zoom has changed the widths by a tenth: the ribbons are the slowest thing to redraw
+  function drawWater(u) { if (waterU && Math.abs(Math.log(u / waterU)) < 0.1) return; waterU = u;
     for (const r of WT.rivers) { const [w0, w1] = r.minor ? [0.6, 1.5] : [0.8, 2.8];
       r.el.setAttribute("d", ribbon(r, w0 * u, w1 * u)); r.caseEl.setAttribute("d", ribbon(r, (w0 + 2.4) * u, (w1 + 2.4) * u)); } }
   // the names of rivers and lakes: placed last, only where they cover no other name; a click opens the place
@@ -1404,14 +1405,21 @@ function init(D) {
 
   // ---- pan and zoom
   let lblRaf = 0; const labelsSoon = () => { if (!lblRaf) lblRaf = requestAnimationFrame(() => { lblRaf = 0; labels(); }); };  // names follow a drag, once a frame
-  try { const ro = new ResizeObserver(() => { relayout(); labelsSoon(); });  // the map or a control over it changed size, appeared or went
+  // where the map sits on screen, measured once and kept until something moves it: measuring right after the names
+  // are redrawn would make the browser lay the whole page out again, on every finger move
+  let svgRect = null; const forgetRect = () => { svgRect = null; };
+  addEventListener("scroll", forgetRect, { capture: true, passive: true }); addEventListener("resize", forgetRect);
+  try { const ro = new ResizeObserver(() => { forgetRect(); relayout(); labelsSoon(); });  // the map or a control over it changed size, appeared or went
     for (const e of [svg, ...controlsOver()]) if (e) ro.observe(e); } catch (e) {}
   let moved = false; const ptrs = new Map(); let pinch = 0;
   // the map moves at once; the names, counts and line widths are laid out again once it stops moving (a tenth of a
   // second), so panning and pinching stay smooth on a phone. Names live in the map, so they move with it meanwhile.
+  // While fingers are on the map, nothing is laid out again until they lift: on a slow phone one frame can take longer
+  // than the tenth of a second, and laying out mid-pinch makes it stutter.
   let paintT = 0;
-  const apply = () => { vp.setAttribute("transform", `translate(${st.x} ${st.y}) scale(${st.k})`); clearTimeout(paintT); paintT = setTimeout(paint, 90); };
-  const toMap = ev => { const b = svg.getBoundingClientRect(), m = Math.min(b.width / vw, b.height / vh);
+  const paintSoon = () => { clearTimeout(paintT); paintT = setTimeout(() => { if (!ptrs.size) paint(); }, 90); };
+  const apply = () => { vp.setAttribute("transform", `translate(${st.x} ${st.y}) scale(${st.k})`); paintSoon(); };
+  const toMap = ev => { const b = svgRect || (svgRect = svg.getBoundingClientRect()), m = Math.min(b.width / vw, b.height / vh);
     return [(ev.clientX - b.left - (b.width - vw * m) / 2) / m + vx, (ev.clientY - b.top - (b.height - vh * m) / 2) / m + vy]; };
   function zoomAt(px, py, f) { const k = Math.max(1, Math.min(14, st.k * f)); f = k / st.k; st.x = px - (px - st.x) * f; st.y = py - (py - st.y) * f; st.k = k; clamp(); apply(); }
   // Keep the map on screen. While a card or the phone's sheet covers part of it, the map may slide that far
@@ -1424,10 +1432,11 @@ function init(D) {
   function clamp() { const mx = vw * (st.k - 1), my = vh * (st.k - 1), [sl, sr, stp, sb] = slack();
     st.x = Math.min(vx * (1 - st.k) + sl, Math.max(st.x, vx * (1 - st.k) - mx - sr));
     st.y = Math.min(vy * (1 - st.k) + stp, Math.max(st.y, vy * (1 - st.k) - my - sb)); }
-  svg.addEventListener("wheel", ev => { ev.preventDefault(); const [px, py] = toMap(ev); zoomAt(px, py, ev.deltaY < 0 ? 1.25 : 0.8); }, { passive: false });
+  let wheelAt = 0;
+  svg.addEventListener("wheel", ev => { ev.preventDefault(); if (ev.timeStamp - wheelAt > 500) forgetRect(); wheelAt = ev.timeStamp; const [px, py] = toMap(ev); zoomAt(px, py, ev.deltaY < 0 ? 1.25 : 0.8); }, { passive: false });
   // capture the pointer only once a drag starts: capturing on press would send every click to the map background
   const grab = ev => { if (!svg.hasPointerCapture(ev.pointerId)) try { svg.setPointerCapture(ev.pointerId); } catch (e) {} };
-  svg.addEventListener("pointerdown", ev => { ptrs.set(ev.pointerId, ev); moved = false; });
+  svg.addEventListener("pointerdown", ev => { if (!ptrs.size) forgetRect(); ptrs.set(ev.pointerId, ev); moved = false; });
   svg.addEventListener("pointermove", ev => {
     if (!ptrs.has(ev.pointerId)) return; const prev = ptrs.get(ev.pointerId); ptrs.set(ev.pointerId, ev);
     if (ptrs.size === 1) { const a = toMap(prev), b = toMap(ev); if (Math.abs(ev.clientX - prev.clientX) + Math.abs(ev.clientY - prev.clientY) > 2) { moved = true; svg.classList.add("drag"); document.body.classList.add("dragging"); grab(ev); try { getSelection().removeAllRanges(); } catch (e) {} }
@@ -1435,7 +1444,7 @@ function init(D) {
     else if (ptrs.size === 2) { const [p, q] = [...ptrs.values()], d = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY); moved = true; grab(ev);
       if (pinch) { const c = toMap({ clientX: (p.clientX + q.clientX) / 2, clientY: (p.clientY + q.clientY) / 2 }); zoomAt(c[0], c[1], d / pinch); } pinch = d; }
   });
-  const up = ev => { ptrs.delete(ev.pointerId); pinch = 0; svg.classList.remove("drag"); document.body.classList.remove("dragging"); setTimeout(() => { moved = false; }, 0); };
+  const up = ev => { const had = ptrs.delete(ev.pointerId); pinch = 0; if (had && !ptrs.size) paintSoon(); svg.classList.remove("drag"); document.body.classList.remove("dragging"); setTimeout(() => { moved = false; }, 0); };
   svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
   $("zin").onclick = () => zoomAt(vx + vw / 2, vy + vh / 2, 1.25);  // same step as one wheel notch
   $("zout").onclick = () => zoomAt(vx + vw / 2, vy + vh / 2, 1 / 1.25);

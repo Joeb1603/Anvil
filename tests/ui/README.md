@@ -11,6 +11,11 @@ misses. Serve the map first, then run a check:
   outlined, sits inside the visible part of the map (not under the card or sheet), is roughly centred and big
   enough to see, and that the card's Back button returns to the card before. About 2,800 checks, a few minutes.
 
+- `gestures.js <outdir>` pinches and drags the map on a phone with real touch events, on a CPU slowed four times
+  (a mid-range phone). It fails if the map stutters while fingers are on it (one frame in ten over 70 ms, or any
+  over 400 ms), if the map doesn't zoom or move with the fingers, or if the names aren't laid out again within a
+  second of the fingers lifting. Saves a screenshot after each gesture; read them. About a minute.
+
 - `tour.js <outdir>` is a fixed tour of every kind of screen, with real clicks, on a desktop, a phone and in dark
   mode: the season overview from the top and with each fold open, the latest season, a nation (Key history
   folded and open, its lands, its events), a territory, a region (its towns), a town card, an event and a nation
