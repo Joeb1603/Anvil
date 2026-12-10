@@ -7,7 +7,7 @@
 "from": "start"
 }
 ],
-"dollars": 80.8525,
+"dollars": 82.0434,
 "runs": [
 {
 "direct": true,
@@ -83,6 +83,12 @@
 "direct": true,
 "dollars": 1.6792,
 "events": 13
+},
+{
+"direct": true,
+"dollars": 1.1909,
+"fights": 40,
+"what": "fights"
 }
 ]
 }
