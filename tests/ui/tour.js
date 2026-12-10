@@ -62,6 +62,11 @@ fs.mkdirSync(OUT, { recursive: true });
       if (await fb.count()) { await fb.scrollIntoViewIfNeeded(); phone ? await fb.tap() : await fb.click(); await p.waitForTimeout(900);
         if (!(await p.locator('#peek .ffacts').count())) errors.push(`${name}: a row in ${f} didn't open its fight card`);
         await shot('fight_' + cls, null, '#peek');
+        // read to the end: the Aftermath and where the account came from, with the close button still in reach
+        await p.locator('#peek .ffacts .src').last().scrollIntoViewIfNeeded(); await p.waitForTimeout(300); await shot('fight_' + cls + '_end', null, '#peek');
+        { const [x, k] = await Promise.all(['#peek .x', '#peek'].map(q => p.locator(q).first().boundingBox()));
+          if (!x || x.y < k.y - 1 || x.y + x.height > k.y + k.height) errors.push(`${name}: scrolled to the end of a fight card, its close button is out of sight`); }
+        await p.locator('#peek .x').scrollIntoViewIfNeeded(); await p.locator('#peek').evaluate(e => { e.scrollTop = 0; });
         const pl = p.locator('#peek .sub .plink').first();
         if (cls === 'batt' && await pl.count()) { phone ? await pl.tap() : await pl.click(); await p.waitForTimeout(800); await shot('fight_place', null, '#peek');
           if (!(await p.locator('#peek .pback').count())) errors.push(`${name}: a place opened from a fight card has no Back`);

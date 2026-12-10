@@ -141,7 +141,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   fold-out box, plus the territory table), or the selected place or nation: who holds it (a nation's panel has
   its own "Lands in <season>" section after its summary) and what happened there in the chosen season, with
   everything earlier in a fold-out Earlier history box, each linked to its wiki page. A place's or nation's events for the season
-  are in an "Events (N)" box like the season overview's, with its own "Show event types" filter. Earlier
+  are in an "Events (N)" box like the season overview's, with its own "Show event types" filter (shown only when the events are of more than one type; "Other" comes
+  last), and a count that says "N of M" while some types are hidden (Earlier history's own count never changes with
+  the filter). Earlier
   history holds two folds, "Changes of control" and "Events", the second with a filter of its own. A nation's
   "In <season>" comes before its "Lands in <season>". Filters and folds belong to their page: a page reached anew
   starts with every type shown and its folds closed, and Back returns to a page as you left it, scrolled to where
@@ -185,8 +187,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   and armies sent at the top, then changes of control and events); the place's lands (towns, regions, exploration)
   where a nation lists its lands; then Earlier history.
 - **Phones:** long lists fold, closed until tapped (the season's Territories table, a territory's Regions, a
-  nation's Lands, under its region count), and a card's overview shows its first sentence (or first words, ending on a
-  whole word) and "More". The armies-sent and
+  nation's Lands, under its region count), and a card's overview (and a town card's summary) shows its first sentence (or first words, ending on a
+  whole word) with "More" at the end of the line; the full text ends with "Less". The armies-sent and
   fighting dashes stay at full strength whatever is selected.
 - **Earlier history tab:** dated entries from before play began; each place name opens its card.
 - **Season summaries:** the season overview (Info tab, nothing selected) opens with a headline and two short
@@ -219,10 +221,12 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   Skirmishes and Military action folds, and from the fighting callouts on a place's page and card ("What
   happened", "Fought here at the … Anvil"). It gives the kind, season and day, a result badge (Imperial victory,
   Partial success, Imperial defeat, Inconclusive, Not taken, Not reported yet, Under way, No fighting reported), where (place names open
-  their cards) and against whom, then an account written by Claude: an overview and **Who fought** (or Who's
+  their cards) and against whom, then an account written by AI: an overview and **Who fought** (or Who's
   fighting), **Why**, **How it went** (or How it's going) and **Aftermath**, then the wiki's own record (the
   objective and reported outcome, or for a campaign the armies sent and the reports naming it) with links to the
-  wiki. The map frames and outlines where it was fought. A card has no "Open in Info"; Back and place links work as
+  wiki. The map frames and outlines where it was fought, and keeps those regions in colour while the rest fades. A
+  place's card and page name a battle or skirmish by its card's title, with the wiki's objective beside it in grey.
+  A card's title row (with its close button) stays at the top as the card scrolls. A card has no "Open in Info"; Back and place links work as
   in other cards.
   - The accounts (`map/fight_summaries.json`, `mapbuilder/summarise_fights.py`, fetched the first time a fight list
     or card is shown) are written from text `mapbuilder/fights.py` gathers with no AI: the Wind of War section that

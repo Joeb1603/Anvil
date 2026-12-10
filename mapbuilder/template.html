@@ -201,6 +201,8 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
 .peek .ph { display: flex; align-items: flex-start; gap: 8px; }
 .peek h3 { font-family: var(--display); font-size: 1.15rem; margin: 0; flex: 1; letter-spacing: .03em; text-transform: none; color: var(--ink); }
 .peek .pback { border: 0; background: none; padding: 0 0 6px; color: var(--accent); cursor: pointer; font: inherit; font-size: .85rem; text-decoration: underline; text-underline-offset: 2px; }
+.peek .ptop, .peek .ph { position: sticky; top: -10px; z-index: 2; background: var(--surface); margin-top: -10px; padding-top: 10px; }  /* the close button stays in reach */
+.fobjn { color: var(--muted); font-size: .85em; }
 .peek .ptop { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
 .peek .ptop .pback { padding: 0; margin-right: auto; flex: none; }
 .peek .ptop > span { margin-right: auto; }
@@ -295,8 +297,7 @@ details.hist.sub > summary { font-weight: 600; font-size: .92rem; }
 .mil { margin: 3px 0; line-height: 1.45; }
 .mil small { color: var(--muted); }
 details.hist.part { margin-top: 10px; }
-.psum p + .moreov { margin-top: -4px; }
-.moreov { font-size: .85rem; margin: 0 0 6px; padding: 6px 0; display: block; }
+.moreov { font-size: .85rem; padding: 6px 2px; margin: -6px 0; display: inline; white-space: nowrap; }
 .towns button.town { font: inherit; padding: 0; }
 .batt .tag, .skirm .tag { margin-left: 6px; }
 .bout { font-size: .9rem; margin-top: 2px; }
@@ -554,7 +555,7 @@ function init(D) {
   const S = D.seasons, last = S.length - 1;
   const T = D.territories, byName = Object.fromEntries(T.map(t => [t.name, t]));
   const H = Object.fromEntries(D.holders.map(x => [x.id, x]));
-  const types = [...new Set(D.events.map(e => e.ty))];
+  const types = [...new Set(D.events.map(e => e.ty))].sort((a, b) => (a === "Other") - (b === "Other"));  // "Other" last
   const busy = S.map((_, i) => D.events.filter(e => e.s === i).length);
   let open = last; while (open > 0 && busy[open] < 10) open--;
   const phoneMQ = matchMedia("(max-width: 760px), (max-height: 500px) and (pointer: coarse)"), phone = () => phoneMQ.matches;
@@ -618,11 +619,16 @@ function init(D) {
     const src = [...new Set(rs.flatMap(r => fightAt(t, r, s) || []))].filter(x => x !== "Changes of control")
       .map(x => / \(territory page\)$/.test(x) ? `the ${x.replace(/ \(territory page\)$/, "")} page` : `“${evTitle(x)}”`);
     const moved = D.control.changes.some(c => c.t === t && c.s === s && /^(conquered|liberated|lost)$/.test(c.kind) && !c.nf && (!c.r || rs.includes(c.r)));
-    return (src.length ? `Told in ${andList(src)}. ` : "") + (moved ? "It changed hands through the fighting."
-      : `The armies sent here at the last Anvil feature in ${src.length > 1 ? "these reports" : "it"}.`); };
+    // reads on from "Fighting reported in <season>, ": "from “A” and “B”, about the armies sent here at the last Anvil."
+    const from = src.length ? `from ${andList(src)}` : "";
+    return moved ? (from ? from + ". " : "") + "It changed hands through the fighting." : (from ? from + ", a" : "a") + "bout the armies sent here at the last Anvil."; };
+  const cap1 = x => x.charAt(0).toUpperCase() + x.slice(1);
+  // a fight named the way its card is titled, with the wiki's objective beside it when that's different
+  const fightNamed = (id, what, kind) => { const t = fightTitle(id, what || kind);
+    return [fightBtn(id, t, true), what && t !== what ? h("span", { className: "fobjn", textContent: ` (${what.replace(/\.$/, "")})` }) : ""]; };
   const sentText = (t, s) => { const a = sentAt(t, s); if (!a) return "";
     return `${a.length} arm${a.length === 1 ? "y" : "ies"} sent here at Anvil in ${S[s - 1]}: ` + a.map(x => `${x.a} (${x.x})`).join(", ")
-      + (s < S.length - 1 ? ". The Winds of War reported no fighting here." : ". The fighting isn't reported until the Winds of War before the next event."); };
+      + (s < S.length - 1 ? ". The Winds of War reported no fighting here between events." : ". The fighting isn't reported until the Winds of War before the next event."); };
 
   // ---- map
   const svg = $("map"), [vx, vy, vw, vh] = D.view;
@@ -820,6 +826,7 @@ function init(D) {
   // one clip and one line per power: the line is twice the visible width and clipped to the power's own
   // land, so a border between two powers shows two slim lines, each inside its own side
   const frPool = [];
+  const kindOf = id => { const g = (H[id] || {}).group || ""; return g === "Others" ? "Other power" : g.replace(/s$/, ""); };  // "Imperial nation", not the key's heading "Imperial nations"
   const sideOf = id => { const g = (H[id] || {}).group; return g === "Imperial nations" ? "imp" : g === "Barbarian powers" ? "barb" : "neu"; };
   let frShown = -1;
   function frontiers() {
@@ -1070,7 +1077,8 @@ function init(D) {
       let out = false;
       // a nation picked in the Nations tab fades everything else; clicks on the map only outline
       if (peekState) { const pt = peekState.target;
-        out = pt.kind === "n" ? hid !== pt.name : c.t.name !== pt.t || ((pt.kind === "r" || pt.kind === "p") && c.r !== pt.r); }  // a town lights its own region
+        out = pt.kind === "f" ? !!pt.lit && !pt.lit.has(c.t.name + "|") && !pt.lit.has(c.t.name + "|" + c.r)
+          : pt.kind === "n" ? hid !== pt.name : c.t.name !== pt.t || ((pt.kind === "r" || pt.kind === "p") && c.r !== pt.r); }  // a town lights its own region
       else if (st.iso && st.isoFrom === "list") out = hid !== st.iso;
       else if (st.ev && !st.sel && !st.iso && !st.feat) out = !st.ev.pl[c.t.name];
       else if (st.sel && st.fromList) out = c.t.name !== st.sel.t || (!!st.sel.r && c.r !== st.sel.r);
@@ -1392,7 +1400,7 @@ function init(D) {
     const place = (x, y) => { tp.hidden = false; tp.style.left = Math.min(x, box.width - tp.offsetWidth - 6) + "px"; tp.style.top = Math.min(y, box.height - tp.offsetHeight - 6) + "px"; };
     if (m === "nations") {  // the nation holding this spot, nothing about the territory
       const id = c.hid, hold = nationHoldings(id), k = natCount(id, st.s);
-      tp.innerHTML = `<b>${esc(hname(id))}</b><div>${esc((H[id] || {}).group || "")}</div>` +
+      tp.innerHTML = `<b>${esc(hname(id))}</b><div>${esc(kindOf(id))}</div>` +
         (id === "unknown" ? "" : `<div>${hold.regions} region${hold.regions === 1 ? "" : "s"} in ${hold.territories} territor${hold.territories === 1 ? "y" : "ies"}</div>`) +
         `<div>${k} event${k === 1 ? "" : "s"} in ${esc(S[st.s])}</div>`;
       return place(ev.clientX - box.left + 14, ev.clientY - box.top + 14);
@@ -1711,7 +1719,7 @@ function init(D) {
       s.append(x.after ? "." : "; how they went isn't reported yet."); s.append(" Pick one for who fought, why, and how it went."); d.append(s); };
     const outLine = o => { if (!o) return h("div", { className: "bout none", textContent: x.after ? "No result reported." : "Result not reported yet." });
       const taken = !/^not taken/i.test(o);
-      return h("div", { className: "bout" + (taken ? "" : " none") }, h("b", { textContent: taken ? "Outcome: " : "" }), sentences(o)); };
+      return h("div", { className: "bout" + (taken ? "" : " none") }, h("b", { textContent: "Outcome: " }), sentences(o)); };  // a battle not taken still says what it is
     fold("ovBt", "Battles", x.b.length, d => {
       for (const t of x.b) { const r = h("div", { className: "chg batt" });
         r.append(h("div", {}, fightBtn(t.id, (x.early && t.name ? t.name + ": " : "") + (t.what || "Battle"), true),
@@ -1748,6 +1756,13 @@ function init(D) {
     const m = /^.+?[.!?](?=\s+[A-Z“"‘(])/.exec(o); let t = m ? m[0] : o;
     if (t.length > 125) { t = t.slice(0, 110); t = t.slice(0, t.lastIndexOf(" ")).replace(/[,;:—–-]+$/, "") + "…"; }  // the phone card is short
     return t.length < o.length - 5 ? t : null; }
+  // show only the lead, with "More" at the end of its last line (a button on a line of its own fell under the card's fade)
+  function foldLead(full, lead) {
+    const sv = para("", lead, { pl: {} }); full.hidden = true; full.before(sv);
+    const tog = open => ev => { ev.stopPropagation(); full.hidden = !open; sv.hidden = open; };
+    sv.append(" ", h("button", { className: "linkish moreov", textContent: "More", onclick: tog(true) }));
+    full.append(" ", h("button", { className: "linkish moreov", textContent: "Less", onclick: tog(false) }));
+  }
   function placeSummary(key, url, compact) {
     const x = PLACE[key]; if (!x || !(x.o || x.s)) return document.createDocumentFragment();
     const d = h("div", { className: "psum" });
@@ -1756,9 +1771,7 @@ function init(D) {
       d.append(...(short ? [] : [h("div", { className: "psh", textContent: "Overview" })]), ov);  // a phone card has no room for the heading
       const lead = short && leadOf(x.o);
       if (lead) {  // a card on a phone: the first sentence and "More", so it fits on the screen
-        const sv = para("", lead, { pl: {} }); ov.hidden = true; ov.before(sv);
-        const more = h("button", { className: "linkish moreov", textContent: "More", onclick: ev => { ev.stopPropagation();
-          ov.hidden = !ov.hidden; sv.hidden = !ov.hidden; more.textContent = ov.hidden ? "More" : "Less"; } }); d.append(more); }
+        foldLead(ov, lead); }
       if (x.h) { const k = h("details", { className: "more khist" }); k.open = !compact && !!ps().open.kh;  // folded; in the panel it stays as you left it
         k.addEventListener("toggle", () => { if (!compact) ps().open.kh = k.open; });
         k.append(h("summary", { textContent: "Key history" }), para("", x.h, { pl: {} })); d.append(k); }
@@ -1790,9 +1803,7 @@ function init(D) {
     const full = sum ? para("", sum.s, { pl: {} }) : h("p", { textContent: x.note || "" }); d.append(full);
     const lead = sum && compact && phone() && leadOf(sum.s);
     if (lead) {  // a card on a phone: the first sentence and "More", as for regions and territories
-      const sv = para("", lead, { pl: {} }); full.hidden = true; full.before(sv);
-      const more = h("button", { className: "linkish moreov", textContent: "More", onclick: ev => { ev.stopPropagation();
-        full.hidden = !full.hidden; sv.hidden = !full.hidden; more.textContent = full.hidden ? "More" : "Less"; } }); d.append(more); }
+      foldLead(full, lead); }
     const src = h("div", { className: "src" }, sum ? "Summary written by AI from the wiki. " : "");
     src.append(h("a", { href: placeUrl(t, r), target: "_blank", rel: "noopener", textContent: "Read the wiki\u00a0page\u00a0→" })); d.append(src);
     return d;
@@ -1878,7 +1889,7 @@ function init(D) {
     if (target.kind === "f") fightCard(pk, target, refresh);
     else if (target.kind === "n") {
       const id = target.name, hold = nationHoldings(id);
-      pk.append(h("div", { className: "holder" }, swatch(id), h("span", { textContent: `${(H[id] || {}).group || ""} · ${hold.regions} region${hold.regions === 1 ? "" : "s"} in ${hold.territories} territor${hold.territories === 1 ? "y" : "ies"} in ${S[st.s]}` })));
+      pk.append(h("div", { className: "holder" }, swatch(id), h("span", { textContent: `${kindOf(id)} · ${hold.regions} region${hold.regions === 1 ? "" : "s"} in ${hold.territories} territor${hold.territories === 1 ? "y" : "ies"} in ${S[st.s]}` })));
       pk.append(placeSummary("n:" + id, nationUrl(id), true));
       const ch = D.control.changes.filter(c => c.kind !== "status" && c.s <= st.s && (c.h === id || c.ph === id)).sort((a, c) => c.s - a.s).slice(0, 3);
       if (ch.length) { const d = cardFold(pk, "ch", `Latest gains and losses (${ch.length})`); ch.forEach(c => d.append(changeItem(c, true))); }
@@ -1892,7 +1903,7 @@ function init(D) {
       const hid = holderAt(t.name, r, st.s);
       pk.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r}: ${heldBy(hid)} in ${S[st.s]}` })));
       pk.append(townSummary(t, r, target.town, x, true));
-      const evs = townEvents(x).filter(e => e.s <= st.s), later = (x.ev || []).length - evs.length;
+      const evs = townEvents(x).filter(e => e.s <= st.s).sort((a, c) => c.s - a.s), later = (x.ev || []).length - evs.length;
       cardEvents(pk, `Events naming it up to ${S[st.s]}`, evs, true, () => ({ k: "r", id: t.name + "/" + r }));
       if (later) pk.append(h("div", { className: "empty", textContent: `${later} later; move the timeline forward to see them.` }));
       const rr = t.regions.find(y => y.name === r), polys = rr ? (rr.curPolys || rr.polys) : (t.curPolys || t.polys);
@@ -1907,11 +1918,11 @@ function init(D) {
       if (r) pk.append(townsOf(t, r, null, true));
       const fl = r ? fightAt(t.name, r, st.s) : t.regions.some(x => fightAt(t.name, x.name, st.s));
       if (fl) { const fr = (r ? [r] : t.regions.map(x => x.name)).filter(x => fightAt(t.name, x, st.s));
-        pk.append(h("div", { className: "sub", textContent: `⚔ Fighting reported in ${S[st.s]}: ` + (r ? "" : (fr.length === t.regions.length ? "the whole territory" : fr.join(", ")) + ". ")
-          + fightFrom(t.name, fr, st.s) })); }
+        pk.append(h("div", { className: "sub", textContent: `⚔ Fighting reported in ${S[st.s]}` + (r ? "" : (fr.length === t.regions.length ? " across the territory" : " in " + andList(fr)))
+          + ", " + fightFrom(t.name, fr, st.s) })); }
       if (sentAt(t.name, st.s)) pk.append(h("div", { className: "sub", textContent: "⚔ " + sentText(t.name, st.s) }));
       if (fl || sentAt(t.name, st.s)) { needFights(); pk.append(h("div", { className: "sub" }, fightBtn(campId(st.s, t.name), fl ? `The fighting in ${t.name}` : `Why armies went to ${t.name}`))); }
-      for (const { kind, x } of fightsIn(t.name, st.s, r)) pk.append(h("div", { className: "sub" }, `⚔ ${KINDNAME[kind]} here at Anvil: `, fightBtn(x.id, x.what || KINDNAME[kind], true)));
+      for (const { kind, x } of fightsIn(t.name, st.s, r)) pk.append(h("div", { className: "sub" }, `⚔ ${KINDNAME[kind]} here at Anvil: `, ...fightNamed(x.id, x.what, KINDNAME[kind])));
       const ctx = r ? { k: "r", id: t.name + "/" + r } : { k: "t", id: t.name };
       const here = evs.filter(e => e.pl[t.name] && (!r || e.pl[t.name].includes(r)));
       cardEvents(pk, `Events in ${S[st.s]}`, here, false, () => ctx);
@@ -1943,7 +1954,7 @@ function init(D) {
     const meta = [KINDNAME[f.kind], f.season];
     if (f.kind === "b" && f.day) meta.push(f.day);
     if (f.kind === "k") { if (f.day) meta.push(f.day + (f.time ? " " + f.time : "")); if (f.n) meta.push(f.n + " people"); }
-    pk.append(h("div", { className: "sub" }, ...meta.flatMap((m, i) => [i ? " · " : "", h("span", { className: "nowrap", textContent: m })]),
+    pk.append(h("div", { className: "sub" }, ...meta.flatMap((m, i) => [i ? " " : "", h("span", { className: "nowrap", textContent: (i ? "· " : "") + m })]),  // a wrapped line starts with its "·", none left dangling
       sum && sum.r ? h("span", { className: "tag fres" + resultClass(sum.r), textContent: sum.r }) : ""));
     // the name it has in the season's list (the account's title is often the Wind of War's own heading), so the card
     // plainly answers the row that was picked
@@ -1979,11 +1990,12 @@ function init(D) {
     links.filter(x => x[0]).forEach(([u, t], i) => src.append(i ? " · " : "", h("a", { href: u, target: "_blank", rel: "noopener", textContent: t + "\u00a0→" })));
     facts.append(src); pk.append(facts);
     // on the map: the regions or territory it was fought in
-    let polys = [];
-    if (tt) polys = f.regions.length && f.regions.length < tt.regions.length ? tt.regions.filter(r => f.regions.includes(r.name)).flatMap(r => r.curPolys || r.polys) : (tt.curPolys || tt.polys);
-    else for (const t of T) if (!t.sea && placeRx(t.name).test(f.where || "")) {
-      const rs = t.regions.filter(r => placeRx(r.name).test(f.where));
-      polys = polys.concat(rs.length ? rs.flatMap(r => r.curPolys || r.polys) : (t.curPolys || t.polys)); }
+    let polys = []; const lit = new Set();  // "territory|region", or "territory|" for all of it: kept in colour while the rest fades
+    const take = (t, rs) => { if (rs.length && rs.length < t.regions.length) { rs.forEach(r => lit.add(t.name + "|" + r.name)); return rs.flatMap(r => r.curPolys || r.polys); }
+      lit.add(t.name + "|"); return t.curPolys || t.polys; };
+    if (tt) polys = take(tt, tt.regions.filter(r => f.regions.includes(r.name)));
+    else for (const t of T) if (!t.sea && placeRx(t.name).test(f.where || "")) polys = polys.concat(take(t, t.regions.filter(r => placeRx(r.name).test(f.where))));
+    target.lit = lit; paint();
     peekLine.setAttribute("d", polys.length ? pathOf(polys) : ""); if (polys.length && !refresh) frameBox(bboxOf(polys));
   }
   function endPeek(restore) {
@@ -2156,7 +2168,7 @@ function init(D) {
     }
     if (!st.sel && st.iso) {
       b.append(h("div", { className: "crumb" }, h("button", { textContent: "Season overview", onclick: () => { st.iso = null; render(); } })),
-        h("h2", { textContent: hname(st.iso) }), h("div", { className: "holder" }, swatch(st.iso), h("span", { textContent: (H[st.iso] || {}).group || "" })));
+        h("h2", { textContent: hname(st.iso) }), h("div", { className: "holder" }, swatch(st.iso), h("span", { textContent: kindOf(st.iso) })));
       b.append(placeSummary("n:" + st.iso, nationUrl(st.iso)));
       const ch = D.control.changes.filter(c => c.kind !== "status" && (c.h === st.iso || c.ph === st.iso)).sort((a, c) => c.s - a.s);
       const id = st.iso, mine = e => Object.entries(e.pl).some(([t, rs]) => byName[t] && (rs.length ? rs.some(r => holderAt(t, r, e.s) === id) : majority(t, e.s) === id));
@@ -2188,13 +2200,13 @@ function init(D) {
       const fl = fr.filter(x => x[1]);
       if (fl.length || sentAt(t.name, st.s)) needFights();
       if (fl.length) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Fighting reported in " + S[st.s] }),
-        (r ? "" : (fl.length === t.regions.length ? "The whole territory" : andList(fl.map(x => x[0]))) + ". ") + fightFrom(t.name, fl.map(x => x[0]), st.s),
+        (r ? "" : (fl.length === t.regions.length ? "Across the territory" : "In " + andList(fl.map(x => x[0]))) + ", ") + (r ? cap1 : x => x)(fightFrom(t.name, fl.map(x => x[0]), st.s)),
         h("div", { className: "flist" }, fightBtn(campId(st.s, t.name), "What happened"))));
       if (sentAt(t.name, st.s)) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ " + sentLabel(st.s) }), sentText(t.name, st.s),
         fl.length ? "" : h("div", { className: "flist" }, fightBtn(campId(st.s, t.name), "Why they went"))));
       const here = fightsIn(t.name, st.s, r);
       if (here.length) b.append(h("div", { className: "callout" }, h("b", { textContent: `⚔ Fought here at the ${S[st.s]} Anvil` }),
-        h("div", { className: "flist" }, ...here.map(({ kind, x }) => h("div", {}, h("span", { className: "tag", textContent: KINDNAME[kind] }), " ", fightBtn(x.id, x.what || KINDNAME[kind], true))))));
+        h("div", { className: "flist" }, ...here.map(({ kind, x }) => h("div", {}, h("span", { className: "tag", textContent: KINDNAME[kind] }), " ", ...fightNamed(x.id, x.what, KINDNAME[kind]))))));
     };
     const lands = () => {
       if (r) b.append(townsOf(t, r));
@@ -2236,7 +2248,8 @@ function init(D) {
     seasonAndHistory(b, [], all.filter(e => e.s === st.s), [], all.filter(e => e.s < st.s).sort((a, c) => c.s - a.s),
       all.filter(e => e.s > st.s).length, false, () => ({ k: "r", id: t.name + "/" + r }), null, false,
       // armies sent to its territory, as its region's page shows them
-      () => { if (sentAt(t.name, st.s)) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ " + sentLabel(st.s) }), sentText(t.name, st.s))); });
+      () => { if (sentAt(t.name, st.s)) { needFights(); b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ " + sentLabel(st.s) }), sentText(t.name, st.s),
+        h("div", { className: "flist" }, fightBtn(campId(st.s, t.name), "Why they went")))); } });
   }
   // what happened in the chosen season, then everything before it in a fold-out box
   // what happened in the chosen season (its own filter), then everything before it (another filter) in a fold
@@ -2249,16 +2262,16 @@ function init(D) {
     b.append(h("h3", { textContent: `In ${S[st.s]}` })); if (lead) lead();
     // with no events at all there is nothing to fold or filter: one line says so
     if (!evNowAll.length) b.append(h("div", { className: "empty", textContent: chNow.length ? "No events this season." : "No events or changes of control this season." }));
-    else { const ef = fold(b, "ev", `Events (${evNow.length})`);
+    else { const ef = fold(b, "ev", `Events (${evNow.length < evNowAll.length ? `${evNow.length} of ${evNowAll.length}` : evNow.length})`);
       // filters only where there is a choice: events of more than one type (or a type already switched off)
       if (new Set(evNowAll.map(e => e.ty)).size > 1 || P.types.size < types.length) ef.append(chips(P.types, "now", "Show event types"));
       if (!evNow.length) ef.append(h("div", { className: "empty", textContent: "No events of the types shown this season." }));
       evList(ef, evNow, false, ctxOf); }
     if (chNow.length) { const dn = fold(b, "ch", `${gains ? "Gains and losses" : "Changes of control"} (${chNow.length})`); chNow.forEach(c => dn.append(changeItem(c, withPlace))); }
     if (between) between();
-    const parts = [chBefore.length && `${chBefore.length} change${chBefore.length === 1 ? "" : "s"} of control`, evBefore.length && `${evBefore.length} event${evBefore.length === 1 ? "" : "s"}`].filter(Boolean);
+    const parts = [chBefore.length && `${chBefore.length} change${chBefore.length === 1 ? "" : "s"} of control`, evBeforeAll.length && `${evBeforeAll.length} event${evBeforeAll.length === 1 ? "" : "s"}`].filter(Boolean);  // all of them: the filter inside doesn't change what's there
     const d = fold(b, "hist", `Earlier history (${parts.length ? parts.join(", ") : "nothing recorded"})`);
-    const de = fold(d, "hev", `Events (${evBefore.length})`, "hist sub");
+    const de = fold(d, "hev", `Events (${evBefore.length < evBeforeAll.length ? `${evBefore.length} of ${evBeforeAll.length}` : evBefore.length})`, "hist sub");
     if (new Set(evBeforeAll.map(e => e.ty)).size > 1 || (evBeforeAll.length && P.htypes.size < types.length)) de.append(chips(P.htypes, "earlier", "Show event types"));
     if (!evBefore.length) de.append(h("div", { className: "empty", textContent: P.htypes.size < types.length && evBeforeAll.length ? "No earlier events of the types shown." : "No events recorded before " + S[st.s] + "." }));
     evList(de, evBefore.slice(0, 80), true, ctxOf);
@@ -2271,7 +2284,7 @@ function init(D) {
   function changeItem(c, withPlace) {
     const d = h("div", { className: "chg" });
     const where = c.r ? `${c.r}${withPlace ? ", " + c.t : ""}` : (withPlace ? c.t : "Whole territory");
-    const head = h("div", {}, h("button", { className: "linkish", textContent: S[c.s], onclick: () => setSeason(c.s) }), ` · ${where} → `, h("b", { textContent: hname(c.h) }));
+    const head = h("div", {}, c.s === st.s ? S[c.s] : h("button", { className: "linkish", textContent: S[c.s], onclick: () => setSeason(c.s) }), ` · ${where} → `, h("b", { textContent: hname(c.h) }));
     if (c.note) { const nd = h("div", { className: c.conf === "low" ? "unsure" : "" }); nd.append(linkify(c.note + (c.conf === "low" ? " (uncertain)" : ""), { pl: { [c.t]: c.r ? [c.r] : [] } })); d.append(head, nd); }
     else d.append(head);
     if (c.u) d.append(h("a", { href: c.u, target: "_blank", rel: "noopener", textContent: c.src, style: "font-size:.85rem" }));
