@@ -165,7 +165,7 @@ fs.mkdirSync(OUT, { recursive: true });
     const a1 = await tapLink('#pbody details.khist'); await hop('2_card_' + a1);
     { const lit = await p.evaluate(() => [...document.querySelectorAll('#map path.sea:not(.wrip)')].filter(e => !e.classList.contains('dim')).length);  // sea territories fade with the land
       if (await p.locator('#peek:not([hidden])').count() && lit) errors.push(`${name}: a card is open but ${lit} sea${lit === 1 ? '' : 's'} didn't fade with the land`); }
-    const a2 = await tapLink('#peek'); await hop('3_card_' + a2);
+    const a2 = await tapLink('#peek'); if (a2) await hop('3_card_' + a2);
     const a3 = await tapLink('#peek'); if (a3) await hop('4_card_' + a3);  // a card with no other place named has nowhere to go
     if (await p.locator('#peek .pback').count()) { const want = lastTop; await p.locator('#peek .pback').click(); await hop('5_card_back');
       const got = await p.locator('#peek').evaluate(e => e.scrollTop);
