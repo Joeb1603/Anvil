@@ -29,7 +29,7 @@ PENDING = MAP_DIR / "fight_summaries_batch.json"
 # skirmishes are small and many: a lighter effort keeps them cheap
 EFFORT_FOR = {"b": EFFORT, "c": EFFORT, "k": os.environ.get("SKIRMISH_EFFORT", "medium")}
 RESULTS = ["Imperial victory", "Partial success", "Imperial defeat", "Inconclusive", "Not taken", "Not reported yet",
-           "Under way"]
+           "Under way", "No fighting reported"]
 KIND = {"b": "battle", "k": "skirmish", "c": "campaign"}
 
 SYSTEM = """You write the account of one military action for an interactive map of the Empire LARP setting. A reader has clicked it in a list of the season's fighting and wants to know, quickly and accurately: who is fighting, why, how it went (or is going), and what it changed.
@@ -39,16 +39,16 @@ There are three kinds:
 - a skirmish: a minor conjunction of the Sentinel Gate at a summit, a few dozen heroes on a smaller mission;
 - a campaign: the Imperial armies' fighting in one territory between two summits, as the Winds of War report it.
 
-You are given the action's listing (where, against whom, its objective, and any reported outcome) and wiki text in three parts: setup (what was on offer and why), result (what was reported), and later (what pages from the following seasons say about it). Later text may cover wider events; use only what bears on this action.
+You are given the action's listing (where, against whom, its objective, and any reported outcome) and wiki text in three parts: setup (what was on offer and why; for a campaign, the armies sent and the background), result (what was reported), and later (what pages from the following seasons say about it). Later text may cover wider events; use only what bears on this action.
 
 Write:
 - title: a short name of 2 to 7 words. For a battle or skirmish use its own name if the text gives one (a section heading such as "A Vile Het", without "(Battle)"), else a descriptive name. For a campaign, name the fighting (e.g. "The liberation of Dawnguard", "Jotun pressure on Kahraman").
 - overview: one or two sentences, at most about 45 words: what this was and, if known, how it ended.
 - who: one to three sentences: who fought on each side. The Imperial nations, armies, generals, champions or heroes named; the enemy (nation, army, leader); any allies, mercenaries or third parties. Only those the text names.
 - why: one to three sentences: what was at stake and why the fight happened (the objective, the threat, the wider campaign).
-- how: two to four sentences on how it went. For a battle or skirmish, the reported outcome and anything later pages add about the fighting. For a campaign, how the armies fared, territory won or lost, and casualties if given. If the result is not reported yet, say so plainly in one sentence and never guess.
+- how: two to four sentences on how it went. For a battle or skirmish, the reported outcome and anything later pages add about the fighting. For a campaign, how the armies fared, territory won or lost, and casualties if given: its result part is the season's Winds of War report of the fighting itself, so tell how it went from that, and use "Under way" or "Not reported yet" only when the result part is empty. If the result is not reported yet, say so plainly in one sentence and never guess.
 - aftermath: one to three sentences on what it changed afterwards: territory, towns or people saved or lost, consequences later pages mention. Empty if nothing is known yet.
-- result: one of the listed values. "Not taken" when the Military Council chose another opportunity; "Not reported yet" when no result is given; "Under way" for a campaign whose armies are in the field with no report yet.
+- result: one of the listed values. "Not taken" when the Military Council chose another opportunity; "Not reported yet" when no result is given; "Under way" for a campaign whose armies are in the field with no report yet; "No fighting reported" for a campaign whose season's Winds of War are out but report no fighting there (the armies held or moved through unopposed, as far as anyone reported).
 
 Rules:
 - Use only the text given. Never invent names, numbers, outcomes or consequences. Where the text is thin, write less rather than padding.

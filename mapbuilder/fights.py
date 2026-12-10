@@ -199,8 +199,9 @@ def build(data=None) -> list[dict]:
 
     def finish(f, setup, result, later):
         # a campaign's report is spread over several sections (one per front), so it gets more room
-        f["setup"] = words("\n\n".join(x for x in setup if x).strip(), CAP["setup"] + (1400 if f["kind"] == "c" else 0))
-        f["result"] = words("\n\n".join(x for x in result if x).strip(), CAP["result"])
+        c = f["kind"] == "c"
+        f["setup"] = words("\n\n".join(x for x in setup if x).strip(), CAP["setup"])
+        f["result"] = words("\n\n".join(x for x in result if x).strip(), CAP["result"] + (2800 if c else 0))
         f["later"] = words("\n\n".join(x for x in later if x).strip(), CAP["later"])
         f["key"] = hashlib.sha1(json.dumps([f["setup"], f["result"], f["later"], f.get("out", "")]).encode()).hexdigest()[:16]
         out.append(f)
@@ -274,10 +275,14 @@ def build(data=None) -> list[dict]:
             pages = [ar.by_title[x] for x in srcs if x in ar.by_title and ar.by_title[x].get("topic") == "winds-of-war"]
             pages += [p for p in wars(i) if p not in pages]
             regs = [r["name"] for tt in data["territories"] if tt["name"] == t for r in tt["regions"]]
+            # the season's Winds of War are the report of this fighting, so they are its result
             for q, hd, body in territory_sections(ar, pages, t, terr_path.get(t, ""), regs)[:6]:
-                setup.append(f"[From the Wind of War \"{q['title']}\", the section \"{hd}\"]\n" + words(body, 1000))
+                result.append(f"[The report of this season's fighting: the Wind of War \"{q['title']}\", the section \"{hd}\"]\n"
+                              + words(body, 1000))
             if t not in fought:
-                setup.append("No Wind of War reporting this fighting has been published yet.")
+                setup.append("No Wind of War reporting this fighting has been published yet." if i == len(S) - 1 else
+                             f"This season's Winds of War have been published and report no fighting in {t}: the armies "
+                             "met no opposition worth reporting there.")
                 # background: the last report on this territory, so the reader learns why the armies went
                 for j in range(i - 1, max(i - 5, -1), -1):
                     back = territory_sections(ar, wars(j), t, terr_path.get(t, ""), regs)[:2]
@@ -285,15 +290,19 @@ def build(data=None) -> list[dict]:
                         setup += [f"[Background: the last Wind of War on {t}, \"{q['title']}\" ({S[j]}), the section \"{hd}\"]\n"
                                   + words(body, 600) for q, hd, body in back]
                         break
+            ctl = []
             for c in data["control"]["changes"]:
                 if c["t"] == t and c["s"] == i and c.get("kind") != "status":
                     where = c["t"] + (f"/{c['r']}" if c.get("r") else "")
                     was = f" from {names.get(c['ph'], c['ph'])}" if c.get("ph") else ""
-                    result.append(f"- {where}: {c.get('kind', 'changed hands')}, now held by {names.get(c['h'], c['h'])}{was}"
-                                  + (f" ({c['note']})" if c.get("note") else ""))
-            if result:
-                result.insert(0, "Changes of control this season (the map's record):")
+                    ctl.append(f"- {where}: {c.get('kind', 'changed hands')}, now held by {names.get(c['h'], c['h'])}{was}"
+                               + (f" ({c['note']})" if c.get("note") else ""))
+            if ctl:
+                result.append("Changes of control this season (the map's record):\n" + "\n".join(ctl))
             nxt = [c for c in data["control"]["changes"] if c["t"] == t and c["s"] == i + 1 and c.get("kind") != "status"]
+            # the next season's report on this territory: how it turned out, or what the armies found
+            for q, hd, body in territory_sections(ar, wars(i + 1), t, terr_path.get(t, ""), regs)[:2]:
+                later.append(f"[From the next season's Wind of War \"{q['title']}\", the section \"{hd}\"]\n" + words(body, 900))
             if nxt:
                 later.append("Changes of control the next season:\n" + "\n".join(
                     f"- {c['t']}" + (f"/{c['r']}" if c.get("r") else "") + f": now held by {names.get(c['h'], c['h'])}"

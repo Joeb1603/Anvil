@@ -491,7 +491,7 @@ details.hist.part { margin-top: 10px; }
     <div class="mapwrap" id="mapwrap">
       <svg id="map" role="img" tabindex="0" aria-label="Map of the Empire and neighbouring territories. Keys: arrows pan, plus and minus zoom, 0 resets, [ and ] change season, / searches."></svg>
       <button class="keybtn ph" id="ph-key" aria-expanded="false">Key</button>
-      <div class="keys"><div class="flegend" id="flegend"><span class="xkey"><i class="fightkey"></i>Fighting reported</span><span class="xkey skey" hidden><i class="sentkey"></i>Armies sent, not yet reported</span></div>
+      <div class="keys"><div class="flegend" id="flegend"><span class="xkey"><i class="fightkey"></i>Fighting reported</span><span class="xkey skey" hidden><i class="sentkey"></i><span id="skeyt">Armies sent, not yet reported</span></span></div>
         <details class="nkey" id="nkey"><summary>Nations</summary><div class="nk" id="nk"></div><div class="nkgrip" id="nkgrip" role="separator" aria-orientation="horizontal" aria-label="Drag to make the Nations key taller or shorter" tabindex="0" title="Drag to resize · double-click to reset"></div></details></div>
       <div class="zoom">
         <button id="zin" aria-label="Zoom in">+</button>
@@ -602,8 +602,11 @@ function init(D) {
   const sentAt = (t, s) => ((D.sent || {})[s] || {})[t];
   // the regions the armies were sent to, when every army sent into the territory names one; otherwise null (the whole territory)
   const sentRegions = (t, s) => { const a = sentAt(t, s); return a && a.every(x => x.r) ? new Set(a.map(x => x.r)) : null; };
+  // before the latest season the Winds of War are out, so armies with no reported fighting met none worth reporting
+  const sentLabel = s => s < S.length - 1 ? "Armies sent, no fighting reported" : "Armies sent, not yet reported";
   const sentText = (t, s) => { const a = sentAt(t, s); if (!a) return "";
-    return `${a.length} arm${a.length === 1 ? "y" : "ies"} sent here at Anvil in ${S[s - 1]}: ` + a.map(x => `${x.a} (${x.x})`).join(", ") + ". The fighting isn't reported until the Winds of War before the next event."; };
+    return `${a.length} arm${a.length === 1 ? "y" : "ies"} sent here at Anvil in ${S[s - 1]}: ` + a.map(x => `${x.a} (${x.x})`).join(", ")
+      + (s < S.length - 1 ? ". The Winds of War reported no fighting here." : ". The fighting isn't reported until the Winds of War before the next event."); };
 
   // ---- map
   const svg = $("map"), [vx, vy, vw, vh] = D.view;
@@ -802,6 +805,7 @@ function init(D) {
     gFront.style.display = st.front ? "" : "none";
     for (const x of document.querySelectorAll(".fkey")) x.hidden = !st.front;
     for (const x of document.querySelectorAll(".xkey")) x.hidden = !st.fight || (x.classList.contains("skey") && !(D.sent || {})[st.s]);
+    document.getElementById("skeyt").textContent = sentLabel(st.s);
     $("flegend").hidden = !st.front && !st.fight;
     gFront.classList.toggle("faded", !!(st.sel || st.iso));
     if (!st.front || !D.frontiers) return;
@@ -1649,7 +1653,7 @@ function init(D) {
     if (!n) { f.append(h("div", { className: "empty", textContent: "None on the map this season." })); return; }
     const card = t => h("button", { className: "plink", textContent: t, onclick: ev => { ev.stopPropagation(); peek({ kind: "t", name: t, t }); } });
     if (Object.keys(sent).length) {
-      f.append(h("div", { className: "psh", textContent: "Armies sent, not yet reported" }));
+      f.append(h("div", { className: "psh", textContent: sentLabel(st.s) }));
       for (const [t, a] of Object.entries(sent).sort((x, y) => y[1].length - x[1].length))
         f.append(h("div", { className: "mil" }, fightBtn(campId(st.s, t), `Armies sent to ${t}`),
           h("div", { className: "msub" }, card(t), ` · ${a.length} arm${a.length === 1 ? "y" : "ies"}: `, h("small", { textContent: a.map(x => `${x.a} (${x.x})`).join(", ") }))));
@@ -1896,8 +1900,8 @@ function init(D) {
     const d = h("div", { className: "psum fsum" });
     if (sum) {
       d.append(para("", sum.o, { pl: {} }));
-      const open = /^(Under way|Not reported yet)$/.test(sum.r || "");
-      for (const [title, text] of [[open ? "Who's fighting" : "Who fought", sum.w], ["Why", sum.y], [open ? "How it's going" : "How it went", sum.h], ["Aftermath", sum.a]])
+      const open = /^(Under way|Not reported yet)$/.test(sum.r || ""), quiet = sum.r === "No fighting reported";
+      for (const [title, text] of [[open ? "Who's fighting" : quiet ? "Who was sent" : "Who fought", sum.w], ["Why", sum.y], [open ? "How it's going" : "How it went", sum.h], ["Aftermath", sum.a]])
         if (text) d.append(h("div", { className: "psh", textContent: title }), para("", text, { pl: {} }));
     } else d.append(h("p", { className: "empty", textContent: FIGHTSUM ? "There's no written account of this yet; the wiki's own record is below." : "Loading the account…" }));
     pk.append(d);
@@ -2073,7 +2077,7 @@ function init(D) {
           battleFolds(at);  // the battles and skirmishes on offer at this Anvil, and how they went
         } else d.append(para("", ssum.s, { pl: {} }));
         d.append(h("div", { className: "src", textContent: "Pre-Anvil and At Anvil written by AI from the season's events; battles and skirmishes from the wiki's own lists." })); b.append(d); }
-      b.append(h("div", { className: "crumb", textContent: `${evs.length} located events this season. Click a territory or region for its story.` }));
+      b.append(h("div", { className: "crumb", textContent: `${evs.length} located event${evs.length === 1 ? "" : "s"} this season. Click a territory or region for its story.` }));
       for (const br of D.breaks || []) if (br.i === st.s) b.append(h("div", { className: "callout" }, h("b", { textContent: "Covid break" }), br.note));
       const ch = D.control.changes.filter(c => c.s === st.s && c.kind !== "status");
       const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }), o = ps().open; d.open = !!o[key];
@@ -2130,7 +2134,7 @@ function init(D) {
       if (fl.length) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Fighting reported in " + S[st.s] }),
         (r ? "" : fl.map(x => x[0]).join(", ") + ". ") + "From " + [...new Set(fl.flatMap(x => x[1]))].join(", ") + ". (It changed hands through fighting this season, or a Wind of War covers it and armies were sent here at the last Anvil.)",
         h("div", { className: "flist" }, fightBtn(campId(st.s, t.name), "What happened"))));
-      if (sentAt(t.name, st.s)) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Armies sent, not yet reported" }), sentText(t.name, st.s),
+      if (sentAt(t.name, st.s)) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ " + sentLabel(st.s) }), sentText(t.name, st.s),
         fl.length ? "" : h("div", { className: "flist" }, fightBtn(campId(st.s, t.name), "Why they went"))));
       const here = fightsIn(t.name, st.s, r);
       if (here.length) b.append(h("div", { className: "callout" }, h("b", { textContent: `⚔ Fought here at the ${S[st.s]} Anvil` }),
@@ -2261,7 +2265,7 @@ function init(D) {
   const hist = $("hist"); const counts = S.map((_, i) => evBySeason[i].length), max = Math.max(...counts, 1);
   const bars = [], years = $("years");
   hist.style.gridTemplateColumns = years.style.gridTemplateColumns = `repeat(${S.length}, minmax(0, 1fr))`;
-  S.forEach((s, i) => { const b = h("button", { title: `${s}: ${counts[i]} located events`, onclick: () => setSeason(i) }); b.setAttribute("aria-label", b.title);
+  S.forEach((s, i) => { const b = h("button", { title: `${s}: ${counts[i]} located event${counts[i] === 1 ? "" : "s"}`, onclick: () => setSeason(i) }); b.setAttribute("aria-label", b.title);
     b.style.height = Math.max(7, counts[i] / max * 100) + "%"; hist.append(b); bars.push(b);
     if (i === 0 || S[i - 1].slice(0, 3) !== s.slice(0, 3)) { let n = 1; while (i + n < S.length && S[i + n].slice(0, 3) === s.slice(0, 3)) n++;
       const y = h("span"); y.dataset.full = n > 1 ? s.slice(0, 5) : ""; y.dataset.short = n > 1 ? s.slice(0, 3) : ""; y.dataset.k = years.children.length;
@@ -2432,7 +2436,7 @@ function init(D) {
     $("htitle").textContent = st.sel ? (st.sel.town || st.sel.r || st.sel.t) : st.iso ? hname(st.iso) : st.ev && st.tab === "place" ? st.ev.ti : (st.tab === "holders" ? "Nations in " : st.tab === "history" ? "Earlier history" : "") + (st.tab === "history" ? "" : S[st.s]);
     const re = (D.real || [])[st.s];
     phoneNow();
-    $("now").innerHTML = `${esc(S[st.s])}<small>${re ? esc(re.n) + " · " : ""}${evBySeason[st.s].length} located events</small>`;
+    $("now").innerHTML = `${esc(S[st.s])}<small>${re ? esc(re.n) + " · " : ""}${evBySeason[st.s].length} located event${evBySeason[st.s].length === 1 ? "" : "s"}</small>`;
     bars.forEach((r, i) => r.classList.toggle("on", i === st.s));
     $("tab-place").textContent = st.sel ? (st.sel.town || st.sel.r || st.sel.t) : st.feat && !st.iso ? st.feat.name.replace(/^The /, "") : st.ev && !st.iso ? "Event" : st.iso && st.isoFrom === "map" ? hname(st.iso).replace(/\s*\(.*\)$/, "") : "Info";
     for (const [id, tab] of [["tab-place", "place"], ["tab-holders", "holders"], ["tab-history", "history"]]) $(id).setAttribute("aria-selected", st.tab === tab);

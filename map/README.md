@@ -217,7 +217,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Fight cards:** every battle, skirmish and campaign opens a card of its own, from the season's Battles,
   Skirmishes and Military action folds, and from the fighting callouts on a place's page and card ("What
   happened", "Fought here at the … Anvil"). It gives the kind, season and day, a result badge (Imperial victory,
-  Partial success, Imperial defeat, Inconclusive, Not taken, Not reported yet, Under way), where (place names open
+  Partial success, Imperial defeat, Inconclusive, Not taken, Not reported yet, Under way, No fighting reported), where (place names open
   their cards) and against whom, then an account written by Claude: an overview and **Who fought** (or Who's
   fighting), **Why**, **How it went** (or How it's going) and **Aftermath**, then the wiki's own record (the
   objective and reported outcome, or for a campaign the armies sent and the reports naming it) with links to the
@@ -228,12 +228,13 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     offers the battle or skirmish and the page's opening; the reported outcome; and what pages from the next three
     seasons say about it (paragraphs linking to its section and, for a battle, the next Winds of War on its
     territory). A campaign (a territory in the season's Military action) is written from the season's Winds of War
-    sections about that territory (scored by mentions of the territory and its regions, since reports often name
-    only the regions), the armies sent there and the changes of control, with the last report on the
-    territory as background while none is out. Each fight's key is a hash of that text, so its account is written
+    sections about that territory, given as its result (scored by mentions of the territory and its regions, since
+    reports often name only the regions), the armies sent there, the changes of control, and the next season's Winds
+    of War on the territory as later text, with the last report on the territory as background while none is out.
+    Armies sent in a past season with no reported fighting are "No fighting reported" (the map key, fold and callout
+    say "Armies sent, no fighting reported"); only the newest season says "not yet reported". Each fight's key is a hash of that text, so its account is written
     again when its result is reported, when later pages mention it, or when its pages are edited: the daily update
-    does up to 40 a day and the monthly check the rest. Skirmishes use a lighter effort. About $19 for all 710 as
-    one batch.
+    does up to 40 a day and the monthly check the rest. Skirmishes use a lighter effort. All 793 cost $8.88 as one batch.
 - **Towns and places:** each region has a folded "Towns and places" box (tap to open, one place per line) of its named cities,
   towns, villages and landmarks, in the region panel and card; a territory's regions list shows each region's
   towns. They were read from the territory pages by Claude (`mapbuilder/extract_places.py`, `map/places.json`:
