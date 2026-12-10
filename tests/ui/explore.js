@@ -132,7 +132,7 @@ async function stillSeen(p, how) {
     const o = line.getBoundingClientRect(); if (!o.width) return null;
     const m = document.getElementById('map').getBoundingClientRect(); let L = m.left, R = m.right, T = m.top, B = m.bottom;
     const pn = document.getElementById('panel'), pr = pn.getBoundingClientRect();
-    if (document.getElementById('panel').dataset.sheet !== 'closed' && pr.top < B) { if (pr.left > m.left + m.width * 0.25) R = Math.min(R, pr.left); else B = Math.min(B, pr.top); }
+    if (pr.top < B && pr.bottom > T && pr.width) { if (pr.left > m.left + m.width * 0.25) R = Math.min(R, pr.left); else B = Math.min(B, pr.top); }
     if (vis(pk)) { const k = pk.getBoundingClientRect(); if (k.width < m.width * 0.7) R = Math.min(R, k.left); else T = Math.max(T, k.bottom); }
     const ix = Math.max(0, Math.min(R, o.right) - Math.max(L, o.left)), iy = Math.max(0, Math.min(B, o.bottom) - Math.max(T, o.top));
     const shown = Math.min(o.width, R - L) * Math.min(o.height, B - T);  // a place bigger than the view only needs to fill it
