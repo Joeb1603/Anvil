@@ -228,7 +228,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     offers the battle or skirmish and the page's opening; the reported outcome; and what pages from the next three
     seasons say about it (paragraphs linking to its section and, for a battle, the next Winds of War on its
     territory). A campaign (a territory in the season's Military action) is written from the season's Winds of War
-    sections about that territory, the armies sent there and the changes of control, with the last report on the
+    sections about that territory (scored by mentions of the territory and its regions, since reports often name
+    only the regions), the armies sent there and the changes of control, with the last report on the
     territory as background while none is out. Each fight's key is a hash of that text, so its account is written
     again when its result is reported, when later pages mention it, or when its pages are edited: the daily update
     does up to 40 a day and the monthly check the rest. Skirmishes use a lighter effort. About $19 for all 710 as

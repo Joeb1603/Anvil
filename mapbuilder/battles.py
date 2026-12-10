@@ -166,7 +166,12 @@ def build() -> dict:
                         continue
                     if major:
                         what = key(col(head, r, "opportunity"))
-                        hit = next((b for b in out[s]["b"] if key(b["what"]) == what and not b.get("out")), None) \
+                        # the row's own link first: two battles can share an objective ("Hold back the vallorn")
+                        lu = link.url(col(head, r, "link", "learn more"), p["path"]).lower()
+                        hit = next((b for b in out[s]["b"] if lu and b.get("u", "").lower() == lu and not b.get("out")), None) \
+                            or next((b for b in out[s]["b"] if key(b["what"]) == what and not b.get("out")
+                                     and key(plain(where).split(",")[-1]) in key(b["where"])), None) \
+                            or next((b for b in out[s]["b"] if key(b["what"]) == what and not b.get("out")), None) \
                             or next((b for b in out[s]["b"] if key(where) in key(b["where"]) + key(b["where"])[::-1]
                                      or key(b["where"]).startswith(key(plain(where).split(",")[-1]))), None)
                         if hit:

@@ -152,20 +152,29 @@ def paragraphs_linking(ar: Archive, target_path: str, anchor: str, pages, skip: 
     return out
 
 
-def territory_sections(ar: Archive, pages, terr: str, tpath: str):
-    """The ## sections of these pages that are about a territory: its name in the heading, or a link to it in the text."""
+def territory_sections(ar: Archive, pages, terr: str, tpath: str, regions=()):
+    """The sections of these pages about a territory, best first. A section scores for the territory or one of its
+    regions in its heading, links to the territory, and mentions of the territory and its regions (campaign reports
+    often name only the regions: "Lower Saarnath", "Beladrarsh"). ## sections, plus a ### section named after the
+    territory (a report's "Game Information" has one per territory)."""
     out = []
     tname = tpath.rsplit("/", 1)[-1] if tpath else None
+    names = [terr] + [r for r in regions if len(r) > 3]
+    rx = {n: re.compile(r"(?<![\w'’-])" + re.escape(n) + r"(?![\w'’-])") for n in names}
     for p in pages:
         for lv, hd, _, body in ar.sections(p["path"]):
-            if lv != 2 or re.match(r"(further reading|overview|categories|military considerations|battle opportunit)", hd, re.I) \
+            if re.match(r"(further reading|overview|categories|military considerations|battle opportunit|game information)", hd, re.I) \
                     or re.search(r"conjunctions?\W*$", hd, re.I):
                 continue
-            rank = 0 if terr.lower() in hd.lower() else 1 if tname and re.search(r"\]\([^)]*" + re.escape(tname) + r"(#[^)]*)?\)", body) \
-                else 2 if re.search(r"\b" + re.escape(terr) + r"\b", body) else None
-            if rank is not None:
-                out.append((rank, len(out), p, hd, clean(body)))
-    return [x[2:] for x in sorted(out)]  # named in the heading first, then linked, then only mentioned
+            if lv != 2 and not (lv == 3 and rx[terr].search(hd)):
+                continue
+            score = 100 if any(rx[n].search(hd) for n in names) else 0
+            if tname:
+                score += 10 * len(re.findall(r"\]\([^)]*" + re.escape(tname) + r"(#[^)]*)?\)", body))
+            score += 3 * len(rx[terr].findall(body)) + sum(len(rx[n].findall(body)) for n in names[1:])
+            if score:
+                out.append((-score, len(out), p, hd, clean(body)))
+    return [x[2:] for x in sorted(out)]
 
 
 def build(data=None) -> list[dict]:
@@ -189,7 +198,8 @@ def build(data=None) -> list[dict]:
     out = []
 
     def finish(f, setup, result, later):
-        f["setup"] = words("\n\n".join(x for x in setup if x).strip(), CAP["setup"])
+        # a campaign's report is spread over several sections (one per front), so it gets more room
+        f["setup"] = words("\n\n".join(x for x in setup if x).strip(), CAP["setup"] + (1400 if f["kind"] == "c" else 0))
         f["result"] = words("\n\n".join(x for x in result if x).strip(), CAP["result"])
         f["later"] = words("\n\n".join(x for x in later if x).strip(), CAP["later"])
         f["key"] = hashlib.sha1(json.dumps([f["setup"], f["result"], f["later"], f.get("out", "")]).encode()).hexdigest()[:16]
@@ -263,13 +273,14 @@ def build(data=None) -> list[dict]:
             srcs = sorted((fought.get(t) or {}).get("src", set()))
             pages = [ar.by_title[x] for x in srcs if x in ar.by_title and ar.by_title[x].get("topic") == "winds-of-war"]
             pages += [p for p in wars(i) if p not in pages]
-            for q, hd, body in territory_sections(ar, pages, t, terr_path.get(t, ""))[:5]:
-                setup.append(f"[From the Wind of War \"{q['title']}\", the section \"{hd}\"]\n" + words(body, 1200))
+            regs = [r["name"] for tt in data["territories"] if tt["name"] == t for r in tt["regions"]]
+            for q, hd, body in territory_sections(ar, pages, t, terr_path.get(t, ""), regs)[:6]:
+                setup.append(f"[From the Wind of War \"{q['title']}\", the section \"{hd}\"]\n" + words(body, 1000))
             if t not in fought:
                 setup.append("No Wind of War reporting this fighting has been published yet.")
                 # background: the last report on this territory, so the reader learns why the armies went
                 for j in range(i - 1, max(i - 5, -1), -1):
-                    back = territory_sections(ar, wars(j), t, terr_path.get(t, ""))[:2]
+                    back = territory_sections(ar, wars(j), t, terr_path.get(t, ""), regs)[:2]
                     if back:
                         setup += [f"[Background: the last Wind of War on {t}, \"{q['title']}\" ({S[j]}), the section \"{hd}\"]\n"
                                   + words(body, 600) for q, hd, body in back]

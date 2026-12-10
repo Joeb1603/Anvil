@@ -23,7 +23,7 @@ from .fights import build
 from .geometry import MAP_DIR
 from .summarise import BATCH_DISCOUNT, BUDGET, COST, EFFORT, MODEL, PRICE, cost_of, load, save, used
 
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 OUT = MAP_DIR / "fight_summaries.json"
 PENDING = MAP_DIR / "fight_summaries_batch.json"
 # skirmishes are small and many: a lighter effort keeps them cheap
@@ -52,6 +52,7 @@ Write:
 
 Rules:
 - Use only the text given. Never invent names, numbers, outcomes or consequences. Where the text is thin, write less rather than padding.
+- Write for a reader of the setting, never about your sources: no "the text", "the pages", "the sources", "is not given", "is not named" or "the available information". If something is unknown, leave it out (an empty aftermath is fine), or, for a result, say plainly that it has not been reported yet.
 - If the heroes did not take this opportunity, say so, and keep how and aftermath short.
 - Plain, neutral British English, in the setting's own terms. No headings, lists or markdown. Leave out game mechanics and out-of-character notes."""
 
