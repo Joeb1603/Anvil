@@ -116,6 +116,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           summary=$(python3 -c "import json; c=json.load(open('.cache/changed.json')); print(f'{len(c)} new or edited wiki pages')")
           details=$(python3 -c "import json; c=json.load(open('.cache/changed.json')); print('\n'.join('- ' + t for t in c[:50]) + ('\n- ...' if len(c) > 50 else ''))")
+          python3 -m mapbuilder.keep_outputs save "$RUNNER_TEMP/keep"  # this run's summaries survive a newer main
           for attempt in 1 2 3; do
             git add -A wiki data map
             if git diff --cached --quiet; then
@@ -132,6 +133,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python3 -m scraper.run --skip-fetch --strict
+            python3 -m mapbuilder.keep_outputs restore "$RUNNER_TEMP/keep"
             python3 -m mapbuilder.run
           done
           echo "::error::Could not push to main after three attempts."
