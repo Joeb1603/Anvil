@@ -166,8 +166,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   (every overview, and which lines each event has: about 260 KB gzipped) and one file per season with
   the fuller text and the lines (about 40 KB gzipped each), fetched the first time something from that
   season is shown. Until it arrives a box shows the overview.
-  Spending is recorded in `summaries_cost.json` and capped at $95 in total (the full history cost
-  $67.25: a 20-event pilot plus one batch of 1,951).
+  Spending is recorded in `summaries_cost.json` and capped at $95 per allowance (the full history cost
+  $67.25: a 20-event pilot plus one batch of 1,951). The first allowance ran out at $80.85; a fresh $95 started in
+  December 2026 (`allowance_from` in that file; `summarise.used()` counts from it).
 - **Fading:** a place or nation picked from a list fades everything else, drawn over a dark layer so faded land
   goes darker in light mode as well as dark; the seas (the Bay of Catazar, the Sea of Snow) and the lands beyond
   darken with it. A town's card lights only its own region.
@@ -202,14 +203,36 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     its dates and how far off they are (from the viewer's clock) beside the real-world event. Its At Anvil says
     "Still to come", and its summary is written as the season so far; it's rewritten once the event's records
     arrive.
-- **Battles and skirmishes:** At Anvil, in the season overview, ends with two folds, "Battles" and "Skirmishes", from 384YE on
-  (`mapbuilder/battles.py`, `map/battles.json`, rebuilt with every build; no AI). Before each event its Winds of
-  War page lists the battle opportunities (objective, location, enemy, day) and the skirmishes, the minor
-  conjunctions of the Sentinel Gate (time, size, how likely combat is, location, the title responsible,
-  objective). The next season's Winds of Fortune reports how each went: for a battle, the Field Marshal and the
-  outcome, or "Not taken" if the generals chose another; for a skirmish, its result. Each links to its Wind on
-  the wiki, and places in it link to their cards. Before 384YE the wiki describes battles only in prose, and
-  the newest season shows "Result not reported yet" until the next Winds of Fortune.
+- **Battles and skirmishes:** At Anvil, in the season overview, ends with two folds, "Battles" and "Skirmishes"
+  (`mapbuilder/battles.py`, `map/battles.json`, rebuilt with every build). From 384YE they come from the wiki's own
+  tables, with no AI: before each event its Winds of War page lists the battle opportunities (objective, location,
+  enemy, day) and the skirmishes, the minor conjunctions of the Sentinel Gate (time, size, how likely combat is,
+  location, the title responsible, objective). The next season's Winds of Fortune reports how each went: for a
+  battle, the Field Marshal and the outcome, or "Not taken" if the generals chose another; for a skirmish, its
+  result. Before 384YE the wiki describes battles only in prose, so Claude reads each season's Winds of War and the
+  next season's (which report how they went) and lists the battles and named major conjunctions
+  (`mapbuilder/early_battles.py`, `map/early_battles.json`, about $3 for all 26 seasons; a season is read again only
+  when its pages change); those lists say they were found by AI. The newest season shows "Result not reported yet"
+  until the next Winds of Fortune. Places in each row link to their cards; the row's title opens its fight card.
+- **Fight cards:** every battle, skirmish and campaign opens a card of its own, from the season's Battles,
+  Skirmishes and Military action folds, and from the fighting callouts on a place's page and card ("What
+  happened", "Fought here at the … Anvil"). It gives the kind, season and day, a result badge (Imperial victory,
+  Partial success, Imperial defeat, Inconclusive, Not taken, Not reported yet, Under way), where (place names open
+  their cards) and against whom, then an account written by Claude: an overview and **Who fought** (or Who's
+  fighting), **Why**, **How it went** (or How it's going) and **Aftermath**, then the wiki's own record (the
+  objective and reported outcome, or for a campaign the armies sent and the reports naming it) with links to the
+  wiki. The map frames and outlines where it was fought. A card has no "Open in Info"; Back and place links work as
+  in other cards.
+  - The accounts (`map/fight_summaries.json`, `mapbuilder/summarise_fights.py`, fetched the first time a fight list
+    or card is shown) are written from text `mapbuilder/fights.py` gathers with no AI: the Wind of War section that
+    offers the battle or skirmish and the page's opening; the reported outcome; and what pages from the next three
+    seasons say about it (paragraphs linking to its section and, for a battle, the next Winds of War on its
+    territory). A campaign (a territory in the season's Military action) is written from the season's Winds of War
+    sections about that territory, the armies sent there and the changes of control, with the last report on the
+    territory as background while none is out. Each fight's key is a hash of that text, so its account is written
+    again when its result is reported, when later pages mention it, or when its pages are edited: the daily update
+    does up to 40 a day and the monthly check the rest. Skirmishes use a lighter effort. About $19 for all 710 as
+    one batch.
 - **Towns and places:** each region has a folded "Towns and places" box (tap to open, one place per line) of its named cities,
   towns, villages and landmarks, in the region panel and card; a territory's regions list shows each region's
   towns. They were read from the territory pages by Claude (`mapbuilder/extract_places.py`, `map/places.json`:
@@ -258,7 +281,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     and armies were sent into its territory, so defences that held, stalemates and raids count too. Peaceful changes
     (ceded, assigned, abandoned) and regions a report merely mentions aren't fighting. Battles fought at Anvil itself
     stay in the season panel, off the map.
-  - The season overview's Pre-Anvil has a "Military action" fold listing both, each place opening its card.
+  - The season overview's Pre-Anvil has a "Military action" fold listing both. Each entry's title (the written
+    account's, or "Fighting in …" until it is written) opens its fight card; the place under it opens the place's card.
   - The panel and card list the armies and their orders; the season's Pre-Anvil summary is given the same list
     while none of the season's Winds of War are out.
 - **Nations:** picking a nation in the Nations tab or the key moves the map to show all its land as

@@ -52,7 +52,8 @@ Written by Claude via the `ANTHROPIC_API_KEY` repository secret (Settings → Se
 Actions). Run the "Summarise events" workflow from the Actions tab: `limit 20, mode direct` for a
 pilot, then `limit 0, mode batch` for everything (half price). After that the daily update summarises
 new and edited events. `python3 -m mapbuilder.summarise --dry-run` shows what would be sent and the
-estimated cost; the script refuses to go past $95 of recorded spending in total.
+estimated cost; the script refuses to go past $95 of recorded spending in the current allowance (a fresh $95
+started in December 2026; `allowance_from` in `map/summaries_cost.json`).
 Place summaries: `python3 -m mapbuilder.summarise_places` writes two short texts for every nation, territory and
 region to `map/place_summaries.json`: an Overview (what the place is, from its wiki page) and a Key history (who
 holds it and the few most important events, from the event summaries and the control history), under the same
@@ -72,6 +73,13 @@ lists the named cities, towns, villages and landmarks in each region to `map/pla
 a territory is only read again when its page changes). The monthly check runs it; `what: towns` runs it by hand.
 `python3 -m mapbuilder.summarise_towns` then writes a two- or three-sentence summary of each place from what its
 territory page says about it, to `map/town_summaries.json` (about $2–3.50 for all of them; `what: town-summaries`).
+
+Battles, skirmishes and campaigns: `python3 -m mapbuilder.early_battles` finds the battles before 384YE in the
+Winds of War prose (`map/early_battles.json`, about $3 for all), and `python3 -m mapbuilder.summarise_fights` writes
+an account of each fight (who fought, why, how it went, what it changed) to `map/fight_summaries.json` from the
+text `python3 -m mapbuilder.fights` gathers (about $19 for all 710 as a batch). The daily update writes up to 40
+fights a day whose sources changed; the monthly check does the rest; `what: early-battles` and `what: fights` run
+them by hand.
 
 `map/summaries.json` is the master copy; each build splits it into `map/summaries/` (an index plus one
 file per season), which is what the page downloads.

@@ -298,6 +298,25 @@ details.hist.part { margin-top: 10px; }
 .skirm .skh .tm { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: 6px; }
 .skirm .skm { color: var(--muted); font-size: .82rem; }
 .batt p, .skirm p { margin: 2px 0; }
+/* a battle, skirmish or campaign that opens its own card: who fought, why, how it went */
+.fbtn { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; text-align: left;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.fbtn::after { content: " ›"; text-decoration: none; display: inline-block; margin-left: 2px; }
+.mil .msub { color: var(--muted); font-size: .86rem; }
+.mil .msub .plink { color: var(--ink); }
+.callout .fbtn { display: inline; margin-left: 4px; font-weight: 600; }
+.callout .flist { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+#peek .fres, .fres { margin-left: 6px; font-weight: 600; }
+.fres.win { border-color: #3d8b4f; color: #2f7a40; }
+.fres.loss { border-color: #b04a3c; color: #a13d30; }
+:root[data-theme="dark"] .fres.win { color: #7fcf8f; border-color: #5aa06a; }
+:root[data-theme="dark"] .fres.loss { color: #ef9a8c; border-color: #c4685a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fres.win { color: #7fcf8f; border-color: #5aa06a; }
+  :root:not([data-theme="light"]) .fres.loss { color: #ef9a8c; border-color: #c4685a; } }
+.fsum p { margin: 0 0 2px; }
+.ffacts { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; font-size: .86rem; }
+.ffacts p { margin: 2px 0; }
+.ffacts .src { margin-top: 4px; }
 #peek .pev button.linkish { text-align: left; font-weight: 600; }
 .towns .tk { color: var(--muted); font-size: .8em; }
 .row .rtowns { display: block; color: var(--muted); font-size: .78rem; line-height: 1.3; }
@@ -1587,27 +1606,60 @@ function init(D) {
   }
   // the battles and skirmishes on offer each season, and how they went (battles.json, from mapbuilder/battles.py)
   let BATTLES = {};
-  if (canFetch) fetch("battles.json").then(r => r.ok ? r.json() : {}).then(x => { BATTLES = x || {}; if (!st.sel && !st.iso && !st.ev && !st.feat) { st.keep = true; render(); st.keep = false; } }).catch(() => {});
+  if (canFetch) fetch("battles.json").then(r => r.ok ? r.json() : {}).then(x => { BATTLES = x || {}; st.keep = true; render(); st.keep = false; }).catch(() => {});
+  // the written account of each battle, skirmish and campaign (fight_summaries.json, from summarise_fights.py): who
+  // fought, why, how it went and what it changed; fetched the first time a list of them or a fight card is shown
+  let FIGHTSUM = null, fightsAsked = false;
+  function needFights() { if (fightsAsked || !canFetch) return; fightsAsked = true;
+    fetch("fight_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { FIGHTSUM = x || {}; st.keep = true; render(); st.keep = false; }).catch(() => { FIGHTSUM = {}; }); }
+  const KINDNAME = { b: "Battle", k: "Skirmish", c: "Campaign" };
+  const campId = (s, t) => `c|${S[s]}|${t}`;
+  // a fight from its id: "b|<season>|..." and "k|<season>|..." are in battles.json, "c|<season>|<territory>" is the
+  // fighting between events in a territory (the season's Military action)
+  function fightOf(id) {
+    const [kind, season, ...rest] = id.split("|"), s = S.indexOf(season);
+    if (s < 0) return null;
+    if (kind === "c") { const t = rest.join("|"), tt = byName[t];
+      return tt ? { kind, s, season, t, regions: tt.regions.map(r => r.name).filter(r => fightAt(t, r, s)), sent: sentAt(t, s) } : null; }
+    const rec = BATTLES[season] || {}, x = (rec[kind] || []).find(y => y.id === id);
+    return x ? Object.assign({ kind, s, season, rec }, x) : null;
+  }
+  const fightTitle = (id, fallback) => (FIGHTSUM && FIGHTSUM[id] && FIGHTSUM[id].t) || fallback;
+  // a button that opens the fight's card; fixed keeps the list's own wording (a battle's objective)
+  const fightBtn = (id, fallback, fixed) => h("button", { className: "fbtn", textContent: fixed ? fallback : fightTitle(id, fallback),
+    title: "Who fought, why, and how it went", onclick: ev => { ev.stopPropagation(); peek({ kind: "f", name: id, label: fixed ? fallback : fightTitle(id, fallback) }); } });
+  const placeRx = name => new RegExp("(^|[^\\w'’-])" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^\\w'’-])");
+  // the battles and skirmishes at this season's event that were fought in a territory (or one of its regions)
+  function fightsIn(t, s, r) {
+    const rec = BATTLES[S[s]]; if (!rec) return [];
+    const rx = placeRx(t), rrx = r && placeRx(r);
+    return ["b", "k"].flatMap(k => (rec[k] || []).filter(x => rx.test(x.where || "") && (!r || rrx.test(x.where || "") || !byName[t].regions.some(y => placeRx(y.name).test(x.where || "")))).map(x => ({ kind: k, x })));
+  }
+  // the wiki's outcome cells run sentences together with semicolons ("Not taken; the Fishers have…")
+  const sentences = o => o.split(/;\s*/).map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(". ").replace(/([^.!?])$/, "$1.");
+  const resultClass = r => /victory|success/i.test(r || "") ? " win" : /defeat/i.test(r || "") ? " loss" : "";
   // the season's military picture, as on the map: where the last Anvil sent armies (not yet reported) and where
   // fighting is reported, each place opening its card
   function militaryFold(b) {
     const sent = (D.sent || {})[st.s] || {}, fought = {};
     for (const [t, rs] of Object.entries(D.contested || {})) for (const [r, v] of Object.entries(rs)) if (v[st.s]) (fought[t] = fought[t] || []).push(r);
     const n = Object.keys(sent).length + Object.keys(fought).length;
-    const f = h("details", { className: "hist sub" }), o = ps().open; f.open = !!o.ovMil;
-    f.addEventListener("toggle", () => { o.ovMil = f.open; }); f.append(h("summary", { textContent: `Military action (${n})` })); b.append(f);
+    const f = h("details", { className: "hist sub" }), o = ps().open; f.open = !!o.ovMil; if (f.open) needFights();
+    f.addEventListener("toggle", () => { o.ovMil = f.open; if (f.open) needFights(); }); f.append(h("summary", { textContent: `Military action (${n})` })); b.append(f);
     if (!n) { f.append(h("div", { className: "empty", textContent: "None on the map this season." })); return; }
     const card = t => h("button", { className: "plink", textContent: t, onclick: ev => { ev.stopPropagation(); peek({ kind: "t", name: t, t }); } });
     if (Object.keys(sent).length) {
       f.append(h("div", { className: "psh", textContent: "Armies sent, not yet reported" }));
       for (const [t, a] of Object.entries(sent).sort((x, y) => y[1].length - x[1].length))
-        f.append(h("div", { className: "mil" }, card(t), ` · ${a.length} arm${a.length === 1 ? "y" : "ies"}: `, h("small", { textContent: a.map(x => `${x.a} (${x.x})`).join(", ") })));
+        f.append(h("div", { className: "mil" }, fightBtn(campId(st.s, t), `Armies sent to ${t}`),
+          h("div", { className: "msub" }, card(t), ` · ${a.length} arm${a.length === 1 ? "y" : "ies"}: `, h("small", { textContent: a.map(x => `${x.a} (${x.x})`).join(", ") }))));
     }
     if (Object.keys(fought).length) {
       f.append(h("div", { className: "psh", textContent: "Fighting reported" }));
       for (const [t, rs] of Object.entries(fought).sort((x, y) => y[1].length - x[1].length)) {
         const tt = byName[t], all = tt && tt.regions.length === rs.length;
-        f.append(h("div", { className: "mil" }, card(t), all ? " · the whole territory" : ` · ${rs.join(", ")}`));
+        f.append(h("div", { className: "mil" }, fightBtn(campId(st.s, t), `Fighting in ${t}`),
+          h("div", { className: "msub" }, card(t), all ? " · the whole territory" : ` · ${rs.join(", ")}`)));
       }
     }
   }
@@ -1615,26 +1667,28 @@ function init(D) {
     const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }), o = ps().open; d.open = !!o[key];
       d.addEventListener("toggle", () => { o[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fill(d); b.append(d); };
     const x = BATTLES[S[st.s]];
-    if (!x) { if (Object.keys(BATTLES).length && st.s < S.indexOf(Object.keys(BATTLES)[0])) b.append(h("div", { className: "crumb", textContent: "Battle and skirmish lists start in 384YE; before then the wiki describes its battles in prose." })); return; }
-    const src = d => { const s = h("div", { className: "src" }, "From the ", h("a", { href: x.before, target: "_blank", rel: "noopener", textContent: "Winds of War" }));
-      if (x.after) s.append(" and the next season's ", h("a", { href: x.after, target: "_blank", rel: "noopener", textContent: "Winds of Fortune" }));
-      s.append(x.after ? "." : "; how they went isn't reported yet."); d.append(s); };
+    if (!x) { const first = Object.keys(BATTLES).find(k => !BATTLES[k].early);
+      if (first && st.s < S.indexOf(first)) b.append(h("div", { className: "crumb", textContent: "No battles at this event are recorded on the wiki." })); return; }
+    const src = d => { const s = h("div", { className: "src" }, x.early ? "Found by AI in the prose of the " : "From the ", h("a", { href: x.before, target: "_blank", rel: "noopener", textContent: "Winds of War" }));
+      if (x.after) s.append(x.early ? " (the wiki has no list of battles before 384YE), with how they went from the next season's " : " and the next season's ",
+        h("a", { href: x.after, target: "_blank", rel: "noopener", textContent: x.early ? "Winds of War" : "Winds of Fortune" }));
+      s.append(x.after ? "." : "; how they went isn't reported yet."); s.append(" Pick one for who fought, why, and how it went."); d.append(s); };
     const outLine = o => { if (!o) return h("div", { className: "bout none", textContent: x.after ? "No result reported." : "Result not reported yet." });
-      const taken = !/^not taken/i.test(o); const parts = o.split(/;\s*/);
-      return h("div", { className: "bout" + (taken ? "" : " none") }, h("b", { textContent: taken ? "Outcome: " : "" }), parts.join(". ") + (/[.!?]$/.test(o) ? "" : ".")); };
+      const taken = !/^not taken/i.test(o);
+      return h("div", { className: "bout" + (taken ? "" : " none") }, h("b", { textContent: taken ? "Outcome: " : "" }), sentences(o)); };
     fold("ovBt", "Battles", x.b.length, d => {
       for (const t of x.b) { const r = h("div", { className: "chg batt" });
-        r.append(h("div", {}, t.u ? h("a", { href: t.u, target: "_blank", rel: "noopener", textContent: t.what || "Battle" }) : h("b", { textContent: t.what }),
-          h("span", { className: "tag", textContent: t.foe }), t.day ? h("small", { textContent: " " + t.day }) : ""));
+        r.append(h("div", {}, fightBtn(t.id, (x.early && t.name ? t.name + ": " : "") + (t.what || "Battle"), true),
+          t.foe ? h("span", { className: "tag", textContent: t.foe }) : "", t.day ? h("small", { textContent: " " + t.day }) : ""));
         r.append(para("", t.where, { pl: {} }), outLine(t.out)); d.append(r); }
       if (!x.b.length) d.append(h("div", { className: "empty", textContent: "None listed this season." }));
       src(d); });
     fold("ovSk", "Skirmishes", x.k.length, d => {
       let day = "";
-      for (const k of x.k) { if (k.day !== day) { day = k.day; d.append(h("h3", { textContent: day })); }
+      for (const k of x.k) { if (k.day && k.day !== day) { day = k.day; d.append(h("h3", { textContent: day })); }
         const r = h("div", { className: "chg skirm" });
         r.append(h("div", { className: "skh" }, h("span", { className: "tm", textContent: k.time }),
-          k.u ? h("a", { href: k.u, target: "_blank", rel: "noopener", textContent: k.what }) : h("span", { textContent: k.what })));
+          fightBtn(k.id, (x.early && k.name ? k.name + ": " : "") + (k.what || "Skirmish"), true)));
         r.append(para("", k.where, { pl: {} }));
         r.append(h("div", { className: "skm", textContent: [k.who && "For the " + k.who.replace(/^the /i, ""), k.n && k.n + " people", k.combat && "combat " + k.combat.toLowerCase()].filter(Boolean).join(" · ") }));
         if (k.out || x.after) r.append(outLine(k.out)); d.append(r); }
@@ -1757,9 +1811,9 @@ function init(D) {
     const pkTop = pk.scrollTop;
     pk.innerHTML = ""; pk.hidden = false; $("mapwrap").classList.add("peeking"); relayout();
     const prev = peekState.trail[peekState.trail.length - 1];
-    const ph = h("h3", { id: "peek-h", tabIndex: -1, textContent: target.kind === "p" ? target.town : target.kind === "r" ? target.r : target.name });
+    const ph = h("h3", { id: "peek-h", tabIndex: -1, textContent: cardName(target) });
     const x = h("button", { className: "x", textContent: "×", title: "Close", onclick: closePeek }); x.setAttribute("aria-label", "Close");
-    const backBtn = prev && h("button", { className: "pback", textContent: "← Back to " + (prev.kind === "p" ? prev.town : prev.kind === "r" ? prev.r : prev.name),
+    const backBtn = prev && h("button", { className: "pback", textContent: "← Back to " + cardName(prev),
       onclick: () => peek(peekState.trail.pop(), false, true) });
     if (phone()) {
       // on a phone the card hides the panel: a top row says what closing it goes back to, and the title gets the full width
@@ -1770,7 +1824,8 @@ function init(D) {
       pk.append(h("div", { className: "ph" }, ph, x));
     }
     const evs = evBySeason[st.s];  // a card shows every type (filters belong to the panel's pages)
-    if (target.kind === "n") {
+    if (target.kind === "f") fightCard(pk, target, refresh);
+    else if (target.kind === "n") {
       const id = target.name, hold = nationHoldings(id);
       pk.append(h("div", { className: "holder" }, swatch(id), h("span", { textContent: `${(H[id] || {}).group || ""} · ${hold.regions} region${hold.regions === 1 ? "" : "s"} in ${hold.territories} territor${hold.territories === 1 ? "y" : "ies"} in ${S[st.s]}` })));
       pk.append(placeSummary("n:" + id, nationUrl(id), true));
@@ -1804,6 +1859,8 @@ function init(D) {
         pk.append(h("div", { className: "sub", textContent: `⚔ Fighting reported in ${S[st.s]}: ` + (r ? "" : (fr.length === t.regions.length ? "the whole territory" : fr.join(", ")) + ". ")
           + "From " + [...new Set(fr.flatMap(x => fightAt(t.name, x, st.s)))].join(", ") + "." })); }
       if (sentAt(t.name, st.s)) pk.append(h("div", { className: "sub", textContent: "⚔ " + sentText(t.name, st.s) }));
+      if (fl || sentAt(t.name, st.s)) { needFights(); pk.append(h("div", { className: "sub" }, fightBtn(campId(st.s, t.name), fl ? `The fighting in ${t.name}` : `Why armies went to ${t.name}`))); }
+      for (const { kind, x } of fightsIn(t.name, st.s, r)) pk.append(h("div", { className: "sub" }, `⚔ ${KINDNAME[kind]} here at Anvil: `, fightBtn(x.id, x.what || KINDNAME[kind], true)));
       const ctx = r ? { k: "r", id: t.name + "/" + r } : { k: "t", id: t.name };
       const here = evs.filter(e => e.pl[t.name] && (!r || e.pl[t.name].includes(r)));
       cardEvents(pk, `Events in ${S[st.s]}`, here, false, () => ctx);
@@ -1811,13 +1868,63 @@ function init(D) {
       const polys = rr ? (rr.curPolys || rr.polys) : (t.curPolys || t.polys);
       peekLine.setAttribute("d", pathOf(polys)); if (!refresh) frameBox(bboxOf(polys));
     }
-    pk.append(h("button", { className: "open", textContent: "Open in Info", onclick: () => {
+    if (target.kind !== "f") pk.append(h("button", { className: "open", textContent: "Open in Info", onclick: () => {
       const tg = peekState.target; endPeek(false);
       if (tg.kind === "n") pickNation(tg.name, "map"); else { select(tg.t, tg.kind === "r" || tg.kind === "p" ? tg.r : "", false, false, tg.kind === "p" ? tg.town : ""); } } }));
     pk.scrollTop = refresh ? pkTop : back && target.top ? target.top : 0;  // a new place starts at its top; a redraw (a season change) stays put
     // one place lit at a time: the card's place, not also the panel's selection of somewhere else
     $("mapwrap").classList.toggle("peek-other", !!peekLine.getAttribute("d") && peekLine.getAttribute("d") !== selLine.getAttribute("d"));
     if (!refresh || hadFocus) try { ph.focus({ preventScroll: true }); } catch (e) {}
+  }
+  const cardName = tg => tg.kind === "p" ? tg.town : tg.kind === "r" ? tg.r : tg.kind === "f" ? fightTitle(tg.name, tg.label || "Fighting") : tg.name;
+  // a battle's, skirmish's or campaign's card: what it was, who fought, why, how it went and what it changed (written by
+  // AI from the wiki), then the wiki's own facts; the map shows where it was fought
+  function fightCard(pk, target, refresh) {
+    needFights();
+    const id = target.name, f = fightOf(id), sum = FIGHTSUM && FIGHTSUM[id];
+    if (!f) { pk.append(h("div", { className: "empty", textContent: BATTLES[id.split("|")[1]] ? "This isn't listed any more." : "Loading…" })); peekLine.setAttribute("d", ""); return; }
+    const meta = [KINDNAME[f.kind], f.season];
+    if (f.kind === "b" && f.day) meta.push(f.day);
+    if (f.kind === "k") { if (f.day) meta.push(f.day + (f.time ? " " + f.time : "")); if (f.n) meta.push(f.n + " people"); }
+    pk.append(h("div", { className: "sub" }, meta.join(" · "), sum && sum.r ? h("span", { className: "tag fres" + resultClass(sum.r), textContent: sum.r }) : ""));
+    const tt = f.kind === "c" ? byName[f.t] : null;
+    if (tt) pk.append(h("div", { className: "sub" }, "In ", h("button", { className: "plink", textContent: f.t, onclick: () => peek({ kind: "t", name: f.t, t: f.t }) }),
+      f.regions.length && f.regions.length < tt.regions.length ? ": " + f.regions.join(", ") : f.regions.length ? ": the whole territory" : ""));
+    else if (f.where) pk.append(h("div", { className: "sub" }, linkify(f.where, { pl: {} })));
+    const vs = [f.foe && "Against the " + f.foe.replace(/^the /i, ""), f.kind === "k" && f.who && "For the " + f.who.replace(/^the /i, "")].filter(Boolean);
+    if (vs.length) pk.append(h("div", { className: "sub", textContent: vs.join(" · ") }));
+    const d = h("div", { className: "psum fsum" });
+    if (sum) {
+      d.append(para("", sum.o, { pl: {} }));
+      const open = /^(Under way|Not reported yet)$/.test(sum.r || "");
+      for (const [title, text] of [[open ? "Who's fighting" : "Who fought", sum.w], ["Why", sum.y], [open ? "How it's going" : "How it went", sum.h], ["Aftermath", sum.a]])
+        if (text) d.append(h("div", { className: "psh", textContent: title }), para("", text, { pl: {} }));
+    } else d.append(h("p", { className: "empty", textContent: FIGHTSUM ? "There's no written account of this yet; the wiki's own record is below." : "Loading the account…" }));
+    pk.append(d);
+    // the wiki's own record, under the written account
+    const facts = h("div", { className: "ffacts" });
+    if (f.kind === "c") {
+      if (f.sent) facts.append(h("p", { textContent: sentText(f.t, f.s) }));
+      if (f.regions.length) { const p = h("p", { textContent: `Fighting reported in ${f.regions.length === tt.regions.length ? "the whole territory" : f.regions.join(", ")}, from ` });
+        [...new Set(f.regions.flatMap(r => fightAt(f.t, r, f.s)))].forEach((ti, i) => { const e = D.events.find(x => x.ti === ti);
+          p.append(i ? ", " : "", e && e.u ? h("a", { href: e.u, target: "_blank", rel: "noopener", textContent: ti }) : ti); });
+        p.append("."); facts.append(p); }
+    } else {
+      if (f.what) facts.append(h("p", {}, h("b", { textContent: "Objective: " }), f.what.replace(/([^.!?])$/, "$1.")));
+      facts.append(f.out ? h("p", {}, h("b", { textContent: /^not taken/i.test(f.out) ? "" : "Reported outcome: " }), sentences(f.out))
+        : h("p", { className: "empty", textContent: f.rec.after ? "No result reported." : "Result not reported yet." }));
+    }
+    const src = h("div", { className: "src" }, sum ? "Account written by AI from the wiki's Winds of War and Fortune. " : "");
+    const links = f.kind === "c" ? [] : [[f.u, f.kind === "b" ? "The battle on the wiki" : "The skirmish on the wiki"], [f.rec.after, f.rec.early ? "The next Winds of War" : "The Winds of Fortune result"]];
+    links.filter(x => x[0]).forEach(([u, t], i) => src.append(i ? " · " : "", h("a", { href: u, target: "_blank", rel: "noopener", textContent: t + " →" })));
+    facts.append(src); pk.append(facts);
+    // on the map: the regions or territory it was fought in
+    let polys = [];
+    if (tt) polys = f.regions.length && f.regions.length < tt.regions.length ? tt.regions.filter(r => f.regions.includes(r.name)).flatMap(r => r.curPolys || r.polys) : (tt.curPolys || tt.polys);
+    else for (const t of T) if (!t.sea && placeRx(t.name).test(f.where || "")) {
+      const rs = t.regions.filter(r => placeRx(r.name).test(f.where));
+      polys = polys.concat(rs.length ? rs.flatMap(r => r.curPolys || r.polys) : (t.curPolys || t.polys)); }
+    peekLine.setAttribute("d", polys.length ? pathOf(polys) : ""); if (polys.length && !refresh) frameBox(bboxOf(polys));
   }
   function endPeek(restore) {
     if (!peekState) return;
@@ -2019,9 +2126,15 @@ function init(D) {
     const lead = () => {  // this season's fighting and armies, at the top of In <season>
       const fr = r ? [[r, fightAt(t.name, r, st.s)]] : t.regions.map(x => [x.name, fightAt(t.name, x.name, st.s)]);
       const fl = fr.filter(x => x[1]);
+      if (fl.length || sentAt(t.name, st.s)) needFights();
       if (fl.length) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Fighting reported in " + S[st.s] }),
-        (r ? "" : fl.map(x => x[0]).join(", ") + ". ") + "From " + [...new Set(fl.flatMap(x => x[1]))].join(", ") + ". (It changed hands through fighting this season, or a Wind of War covers it and armies were sent here at the last Anvil.)"));
-      if (sentAt(t.name, st.s)) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Armies sent, not yet reported" }), sentText(t.name, st.s)));
+        (r ? "" : fl.map(x => x[0]).join(", ") + ". ") + "From " + [...new Set(fl.flatMap(x => x[1]))].join(", ") + ". (It changed hands through fighting this season, or a Wind of War covers it and armies were sent here at the last Anvil.)",
+        h("div", { className: "flist" }, fightBtn(campId(st.s, t.name), "What happened"))));
+      if (sentAt(t.name, st.s)) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Armies sent, not yet reported" }), sentText(t.name, st.s),
+        fl.length ? "" : h("div", { className: "flist" }, fightBtn(campId(st.s, t.name), "Why they went"))));
+      const here = fightsIn(t.name, st.s, r);
+      if (here.length) b.append(h("div", { className: "callout" }, h("b", { textContent: `⚔ Fought here at the ${S[st.s]} Anvil` }),
+        h("div", { className: "flist" }, ...here.map(({ kind, x }) => h("div", {}, h("span", { className: "tag", textContent: KINDNAME[kind] }), " ", fightBtn(x.id, x.what || KINDNAME[kind], true))))));
     };
     const lands = () => {
       if (r) b.append(townsOf(t, r));

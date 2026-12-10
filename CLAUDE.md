@@ -19,12 +19,13 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
 - Wiki images belong to their artists: view them, never commit or embed them. Keep music out of the repo.
 - The Anthropic API key lives only in the `ANTHROPIC_API_KEY` repository secret, so summaries run in GitHub
   Actions.
-- Summary spending is capped at $95 in total (`mapbuilder/summarise.py` BUDGET; about $72.47 spent so far,
-  recorded in `map/summaries_cost.json`).
+- Summary spending is capped at $95 per allowance (`mapbuilder/summarise.py` BUDGET, counted by `used()` from
+  `allowance_from` in `map/summaries_cost.json`). The first $95 ran out at $80.85; the user started a fresh $95 in
+  December 2026. Only the user starts a new allowance.
   - They run automatically: the daily "Update from the wiki" summarises new and edited events (at most 60 a
-    day), and the monthly "Check place summaries" writes new places, re-checks histories and writes the
+    day) and fights (battles, skirmishes, campaigns) whose sources changed (at most 40 a day), and the monthly "Check place summaries" writes new places, re-checks histories and writes the
     summary of any new season, and re-reads changed territory pages for their towns and
-    their summaries.
+    their summaries, and catches up the fights and the battles before 384YE.
   - A Claude session shouldn't start extra runs by hand (a backlog, a full rerun, a new prompt that redoes
     everything) without asking first, because those can cost several dollars at once.
 - Roadmap (`map/README.md`): the "This season" box, planned for when there's more API credit; context-aware
@@ -47,6 +48,8 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
   - no year chart;
   - the season bar is ◀ season ▶ (tap the season for a list), with no Play or slider.
 - **Place summaries:** Overview plus a folded Key history, in both the panel and the card.
+- **Fights:** the season's lists stay lists (places link to their cards); each battle, skirmish or campaign opens
+  its own card with Who fought, Why, How it went and Aftermath.
 - **Nation colours** follow the wiki's costume guides (see `map/README.md`); colour-blind mode swaps in a set
   where any two nations stay apart. After any colour change, run `python3 tests/colours.py`.
 

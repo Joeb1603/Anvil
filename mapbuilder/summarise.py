@@ -11,7 +11,7 @@ page falls back to each page's first sentence. Results go to map/summaries.json,
 and an event is only sent again when its page, its places or the prompt change.
 
 Budget: real usage from every response is added to map/summaries_cost.json. A run whose estimate would
-take the running total past BUDGET is refused, and submission stops once it is reached.
+take the current allowance's spending past BUDGET is refused, and submission stops once it is reached.
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from .geometry import MAP_DIR
 MODEL = "claude-opus-5-5"
 EFFORT = os.environ.get("SUMMARY_EFFORT", "high")
 PROMPT_VERSION = 1
-BUDGET = 95.0                         # US dollars, all runs together
+BUDGET = 95.0                         # US dollars per allowance (see used())
 PRICE = {"in": 4.0, "out": 20.0, "cache_read": 0.40, "cache_write": 5.0}  # $ per million tokens
 BATCH_DISCOUNT = 0.5
 OUT = MAP_DIR / "summaries.json"
@@ -149,6 +149,12 @@ def cost_of(usage, batch: bool) -> float:
     return d * (BATCH_DISCOUNT if batch else 1)
 
 
+def used(spent: dict) -> float:
+    """Dollars spent from the current allowance: everything recorded since the last reset. A reset sets
+    "allowance_from" in summaries_cost.json to the running total at that moment (history is kept)."""
+    return spent["dollars"] - spent.get("allowance_from", 0.0)
+
+
 def load(path, default):
     return json.loads(path.read_text()) if path.exists() else default
 
@@ -244,7 +250,7 @@ def main(argv=None):
     elif a.limit:
         todo = todo[: a.limit]
     est = estimate(todo, a.batch)
-    print(f"{len(todo)} events to summarise | estimated ${est:.2f} | spent so far ${spent['dollars']:.2f} of ${BUDGET:.0f}")
+    print(f"{len(todo)} events to summarise | estimated ${est:.2f} | ${used(spent):.2f} of the ${BUDGET:.0f} allowance spent")
     if a.dry_run:
         return 0
     if not todo and not a.collect and not (a.batch and PENDING.exists()):
@@ -289,7 +295,7 @@ def main(argv=None):
         print(f"collected {ok} summaries, {bad} failed | this batch ${run_cost:.2f} | total ${spent['dollars']:.2f}")
         return 0
 
-    if spent["dollars"] + est > BUDGET:
+    if used(spent) + est > BUDGET:
         print(f"Refused: the estimate would take spending past ${BUDGET:.0f}. Use --limit or a lower effort.")
         return 1
 
@@ -311,7 +317,7 @@ def main(argv=None):
 
     run_cost, ok = 0.0, 0
     for j in todo:
-        if spent["dollars"] + run_cost > BUDGET:
+        if used(spent) + run_cost > BUDGET:
             print("Budget reached; stopping.")
             break
         try:

@@ -881,6 +881,8 @@ if __name__ == "__main__":
             (pathlib.Path(out) / "season_summaries.json").write_text((MAP_DIR / "season_summaries.json").read_text(encoding="utf-8"), encoding="utf-8")
         if (MAP_DIR / "battles.json").exists():
             (pathlib.Path(out) / "battles.json").write_text((MAP_DIR / "battles.json").read_text(encoding="utf-8"), encoding="utf-8")
+        if (MAP_DIR / "fight_summaries.json").exists():
+            (pathlib.Path(out) / "fight_summaries.json").write_text((MAP_DIR / "fight_summaries.json").read_text(encoding="utf-8"), encoding="utf-8")
         if (MAP_DIR / "town_summaries.json").exists():
             (pathlib.Path(out) / "town_summaries.json").write_text((MAP_DIR / "town_summaries.json").read_text(encoding="utf-8"), encoding="utf-8")
         if (MAP_DIR / "place_summaries.json").exists():

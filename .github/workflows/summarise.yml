@@ -1,4 +1,5 @@
-# Writes the event summaries (mapbuilder/summarise.py) or the place summaries (mapbuilder/summarise_places.py)
+# Writes the event summaries (mapbuilder/summarise.py), the place summaries (mapbuilder/summarise_places.py), the
+# accounts of battles, skirmishes and campaigns (mapbuilder/summarise_fights.py) and so on,
 # shown in the atlas's Info panel, with Claude via
 # the ANTHROPIC_API_KEY repository secret. Run it by hand from the Actions tab:
 #   limit 20, mode direct  -> a pilot of 20 events, a few minutes
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: "events, places, seasons, towns (find them) or town-summaries"
+        description: "events, places, seasons, towns (find them), town-summaries, early-battles (find them before 384YE) or fights"
         default: "events"
       limit:
         description: "Most events to summarise (0 = all outstanding)"
@@ -60,6 +61,8 @@ jobs:
           if [ "$WHAT" = "seasons" ]; then mod=mapbuilder.summarise_seasons; fi
           if [ "$WHAT" = "towns" ]; then mod=mapbuilder.extract_places; fi
           if [ "$WHAT" = "town-summaries" ]; then mod=mapbuilder.summarise_towns; fi
+          if [ "$WHAT" = "early-battles" ]; then mod=mapbuilder.early_battles; fi
+          if [ "$WHAT" = "fights" ]; then mod=mapbuilder.summarise_fights; fi
           if [ "$MODE" = "batch" ]; then
             python3 -m $mod --limit "$LIMIT" --batch --wait
           else

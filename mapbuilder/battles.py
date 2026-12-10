@@ -10,8 +10,10 @@ prose only.
     python3 -m mapbuilder.battles      # writes map/battles.json and prints a summary
 
 map/battles.json: {season: {"b": [battle], "k": [skirmish], "before": url, "after": url}}, where a battle is
-{where, what, foe, day, u (its Wind of War), out} and a skirmish is {day, time, n (people), combat, where, who,
-what, u, out}; "out" is missing until the next season reports it.
+{id, where, what, foe, day, u (its Wind of War), out} and a skirmish is {id, day, time, n (people), combat, where, who,
+what, u, out}; "out" is missing until the next season reports it. Seasons before 384YE come from
+map/early_battles.json (found in the prose by mapbuilder/early_battles.py): those entries carry "ai": 1 and the
+season "early": 1. The id ("b|<season>|<anchor>") is what map/fight_summaries.json is keyed by.
 """
 from __future__ import annotations
 
@@ -176,7 +178,40 @@ def build() -> dict:
                             hit["out"] = res; found = True
         if found:
             out[s]["after"] = p["source"]
+    early(out, order)
+    for s, rec in out.items():  # a stable id for each, which the fight summaries are filed under
+        seen = set()
+        for kind in ("b", "k"):
+            for x in rec[kind]:
+                # early ones share a section between several battles, so they go by name
+                base = f"{kind}|{s}|" + (key(x.get("name") or x["what"]) if x.get("ai") else
+                                         x["u"].partition("#")[2] or key(x["what"]) if x.get("u") else key(x["what"]))
+                fid, n = base, 2
+                while fid in seen:
+                    fid, n = f"{base}~{n}", n + 1
+                seen.add(fid); x["id"] = fid
     return out
+
+
+EARLY = MAP_DIR / "early_battles.json"
+
+
+def early(out: dict, order: list):
+    """Before 384YE the wiki has no tables: add the battles and major conjunctions mapbuilder/early_battles.py found
+    in the prose (marked "ai"), in season order."""
+    if not EARLY.exists():
+        return
+    found = json.loads(EARLY.read_text(encoding="utf-8"))
+    for s, rec in found.items():
+        if s in out or not (rec.get("b") or rec.get("k")):
+            continue  # a season with the wiki's own tables keeps them
+        out[s] = {"b": [dict(x, ai=1) for x in rec.get("b", [])], "k": [dict(x, ai=1) for x in rec.get("k", [])],
+                  "before": rec.get("before", ""), "early": 1}
+        if rec.get("after"):
+            out[s]["after"] = rec["after"]
+    rank = {s: i for i, s in enumerate(order)}
+    items = sorted(out.items(), key=lambda kv: rank.get(kv[0], 1e9))
+    out.clear(); out.update(items)
 
 
 def main():

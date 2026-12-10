@@ -49,8 +49,24 @@ fs.mkdirSync(OUT, { recursive: true });
       if (await mil.count()) { const n = (await mil.textContent()).trim(); await mil.scrollIntoViewIfNeeded(); phone ? await mil.tap() : await mil.click(); await p.waitForTimeout(900);
         if ((await p.locator('#peek-h').textContent().catch(() => '')).trim() !== n) errors.push(`${name}: ${n} in Military action didn't open its card`);
         await shot('season_military_card', null, '#peek'); await p.locator('#peek .x').click(); await p.waitForTimeout(500); await sheet(); } }
+    { const fb = p.locator('#pbody .mil .fbtn').first();  // a fight in the military list opens its own card: who, why, how it went
+      if (await fb.count()) { await fb.scrollIntoViewIfNeeded(); phone ? await fb.tap() : await fb.click(); await p.waitForTimeout(900);
+        if (!(await p.locator('#peek .ffacts').count())) errors.push(`${name}: a campaign in Military action didn't open its fight card`);
+        await shot('season_campaign_card', null, '#peek'); await p.locator('#peek .x').click(); await p.waitForTimeout(500); await sheet(); } }
     await shot('season_summary_end', '#pbody .ssum .src');
     for (const f of ['Battles', 'Skirmishes', 'Changes of control', 'Events']) if (await fold(f)) { await shot('season_' + f.toLowerCase().replace(/ /g, '_'), `#pbody details[open] > summary:has-text("${f}")`); await fold(f); }
+    // a battle and a skirmish open their fight cards, and a place in the card opens its own card with Back to the fight
+    for (const [f, cls] of [['Battles', 'batt'], ['Skirmishes', 'skirm']]) if (await fold(f)) {
+      const fb = p.locator(`#pbody .${cls} .fbtn`).first();
+      if (await fb.count()) { await fb.scrollIntoViewIfNeeded(); phone ? await fb.tap() : await fb.click(); await p.waitForTimeout(900);
+        if (!(await p.locator('#peek .ffacts').count())) errors.push(`${name}: a row in ${f} didn't open its fight card`);
+        await shot('fight_' + cls, null, '#peek');
+        const pl = p.locator('#peek .sub .plink').first();
+        if (cls === 'batt' && await pl.count()) { phone ? await pl.tap() : await pl.click(); await p.waitForTimeout(800); await shot('fight_place', null, '#peek');
+          if (!(await p.locator('#peek .pback').count())) errors.push(`${name}: a place opened from a fight card has no Back`);
+          else { await p.locator('#peek .pback').click(); await p.waitForTimeout(600); if (!(await p.locator('#peek .ffacts').count())) errors.push(`${name}: Back from a place didn't return to the fight card`); } }
+        await p.locator('#peek .x').click(); await p.waitForTimeout(500); await sheet(); }
+      await fold(f); }
     await shot('season_after_folds', '#pbody h3:has-text("Territories")');
     // the latest season
     for (let i = 0; i < 2; i++) { await p.locator('button[aria-label="Next season"]:visible').first().click(); await p.waitForTimeout(400); }

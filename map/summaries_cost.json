@@ -1,4 +1,12 @@
 {
+"allowance_from": 80.8525,
+"allowances": [
+{
+"dollars": 80.8525,
+"ended": "2026-12-10",
+"from": "start"
+}
+],
 "dollars": 80.8525,
 "runs": [
 {

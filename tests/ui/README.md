@@ -25,7 +25,9 @@ misses. Serve the map first, then run a check:
   events), and what now sits next to the change. It was added after two such problems reached the user: a
   nation's list of lands sat under a folded Key history as if it were its contents, and the event-type filter
   sat apart from the events it filters. Both were visible in earlier screenshots, but only as thumbnails, and
-  only the new feature in each was looked at closely. Check it wrote `<outdir>/report.json`.
+  only the new feature in each was looked at closely. Check it wrote `<outdir>/report.json`. It also opens a campaign from the season's Military action, a battle and a
+  skirmish from the season's lists, and a place from the battle's card, and fails unless each opens its fight card and
+  Back returns from the place to the fight.
 
 - `explore.js <outdir> [steps] [seed]` is a wandering session: real taps, clicks, drags, searches, season
   changes, rotations, cards, tabs and the key, in a random (seeded) order on a phone and a desktop, the way
@@ -36,7 +38,7 @@ misses. Serve the map first, then run a check:
   control then moved more than 30px or left the screen ("the panel jumped"). This was added when switching an
   event type on a phone sent the panel back to the top: no test had ever tapped a chip after scrolling down, and
   nothing checked that a control which changes the panel in place leaves you where you were. It also fails if a full stop or comma starts a line on its own, away from the word or link before it: place
-  links once let the line break between a link and its full stop ("…held Zenith" / ". The Senate…"). It also fails if a place reached from another place or nation has no Back button, and it counts the
+  links once let the line break between a link and its full stop ("…held Zenith" / ". The Senate…"). Its "open a fight" action taps a battle, skirmish or campaign in a list, callout or card and fails unless a fight card with a title and the wiki's record opens. It also fails if a place reached from another place or nation has no Back button, and it counts the
   panel's Back button and breadcrumbs as controls that must not overlap. Both were added when a place picked on
   the map after a nation showed no Back, and Back clipped the breadcrumb under it on a phone. A town picked from a region's "Towns and places" must open as a page in the panel, not a card: the card
   is only for names in running text, a quick look that leaves the page you're reading in place ("open a town from

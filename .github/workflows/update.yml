@@ -75,7 +75,8 @@ jobs:
         run: python3 -m mapbuilder.run
 
       # Summaries for events whose pages were new or edited in this update (a few cents each; nothing
-      # without the API key secret). The backlog is the separate 'Summarise events' workflow.
+      # without the API key secret), and for fights with new information. The backlog is the separate
+      # 'Summarise events' workflow.
       - name: Summarise new events
         if: steps.gate.outputs.run == 'true'
         env:
@@ -83,6 +84,8 @@ jobs:
         run: |
           python3 -m mapbuilder.summarise --changed --limit 60 || echo "::warning::Summaries not updated"
           python3 -m mapbuilder.build
+          # battles, skirmishes and campaigns whose sources changed (a result reported, later news): at most 40 a day
+          python3 -m mapbuilder.summarise_fights --limit 40 || echo "::warning::Fight summaries not updated"
 
       # The build also runs the atlas checks (map/checks.md). A wiki change can't be refused, so failures
       # here are flagged on the run, committed with the update, and fixed by the twice-weekly Claude task.

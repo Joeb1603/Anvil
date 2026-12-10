@@ -107,7 +107,7 @@ function invariants(phone) {  // runs in the page
 // A control that changes the panel in place (a filter chip, a fold) must stay where it was: the panel mustn't jump
 // back to the top or slide away under your finger. The two actions below record where they tapped; after the step
 // the same control is found again and must not have moved more than STILL pixels.
-const STILL = 30; let anchor = null, townMiss = null, closeMiss = null;
+const STILL = 30; let anchor = null, townMiss = null, closeMiss = null, fightMiss = null;
 async function tapInPlace(p, ph, sel) {
   if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) { await p.tap('#handle'); await p.waitForTimeout(200); }
   const n = await p.locator(sel).count(); if (!n) return null;
@@ -138,6 +138,12 @@ const ACTIONS = {
   'open the panel': async (p, ph) => { if (!ph) return null; await p.tap('#handle'); return ''; },
   'follow a link in the panel': async p => { const n = await p.locator('#pbody .plink:visible').count(); if (!n) return null; const l = p.locator('#pbody .plink:visible').nth(Math.floor(rnd() * Math.min(n, 12))); const t = await l.textContent(); await l.click(); return t; },
   'follow a link in the card': async p => { const n = await p.locator('#peek .plink:visible').count(); if (!n) return null; const l = p.locator('#peek .plink:visible').nth(Math.floor(rnd() * n)); const t = await l.textContent(); await l.click(); return t; },
+  // a battle, skirmish or campaign from a list or callout opens its fight card, which must name a fight and show the wiki's record
+  'open a fight': async (p, ph) => { const l = p.locator('#pbody .fbtn:visible, #peek .fbtn:visible'); const n = await l.count(); if (!n) return null;
+    const b = l.nth(Math.floor(rnd() * n)); const t = (await b.textContent()).trim(); await b.scrollIntoViewIfNeeded(); ph ? await b.tap() : await b.click(); await p.waitForTimeout(500);
+    if (!await p.locator('#peek .ffacts').count()) fightMiss = `"${t}" didn't open a fight card`;
+    else if (!(await p.locator('#peek-h').textContent()).trim()) fightMiss = `the fight card for "${t}" has no title`;
+    return t; },
   'card: Back': async p => { if (!await p.locator('#peek .pback:visible').count()) return null; await p.click('#peek .pback'); return ''; },
   'card: close': async p => { if (!await p.locator('#peek .x:visible').count()) return null;
     // on a phone the card names what closing it returns to; that's what must be there afterwards
@@ -190,6 +196,7 @@ const ACTIONS = {
       const probs = [...(await p.evaluate(invariants, ph)).filter(x => !(moving && /off the map view/.test(x))), ...errs.splice(0).map(e => 'page error: ' + e)];
       if (townMiss) { probs.push(townMiss); townMiss = null; }
       if (closeMiss) { probs.push(closeMiss); closeMiss = null; }
+      if (fightMiss) { probs.push(fightMiss); fightMiss = null; }
       // a page reached anew by a link starts fresh: every event type shown, in both of its filters
       // (a name in running text opens a card instead, and the page under it keeps its filters)
       const pageNow = await p.evaluate(() => (document.querySelector('#pbody h2') || {}).textContent || '');

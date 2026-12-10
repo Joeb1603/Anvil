@@ -31,7 +31,7 @@ import time
 from scraper.common import DATA, read_json
 
 from .geometry import MAP_DIR
-from .summarise import (BUDGET, COST, EFFORT, MODEL, PRICE, BATCH_DISCOUNT, cost_of, load, page_text, save)
+from .summarise import (BUDGET, used, COST, EFFORT, MODEL, PRICE, BATCH_DISCOUNT, cost_of, load, page_text, save)
 
 PROMPT_VERSION = 2
 OUT = MAP_DIR / "place_summaries.json"
@@ -232,7 +232,7 @@ def main(argv=None):
     elif a.limit:
         todo = todo[: a.limit]
     est = estimate(todo, a.batch)
-    print(f"{len(todo)} places to {'re-check' if a.revise else 'summarise'} | estimated ${est:.2f} | spent so far ${spent['dollars']:.2f} of ${BUDGET:.0f}")
+    print(f"{len(todo)} places to {'re-check' if a.revise else 'summarise'} | estimated ${est:.2f} | ${used(spent):.2f} of the ${BUDGET:.0f} allowance spent")
     if a.dry_run:
         return 0
     if not todo and not a.collect and not (a.batch and PENDING.exists()):
@@ -273,7 +273,7 @@ def main(argv=None):
         print(f"collected {ok} place summaries, {bad} failed | this batch ${run_cost:.2f} | total ${spent['dollars']:.2f}")
         return 0
 
-    if spent["dollars"] + est > BUDGET:
+    if used(spent) + est > BUDGET:
         print(f"Refused: the estimate would take spending past ${BUDGET:.0f}."); return 1
 
     if a.batch:
@@ -289,7 +289,7 @@ def main(argv=None):
 
     run_cost, ok = 0.0, 0
     for j in todo:
-        if spent["dollars"] + run_cost > BUDGET:
+        if used(spent) + run_cost > BUDGET:
             print("Budget reached; stopping."); break
         try:
             with client.messages.stream(**request(j, done[j["id"]] if a.revise else None)) as s:
