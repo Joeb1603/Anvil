@@ -121,6 +121,25 @@ function invariants(phone) {  // runs in the page
 // A control that changes the panel in place (a filter chip, a fold) must stay where it was: the panel mustn't jump
 // back to the top or slide away under your finger. The two actions below record where they tapped; after the step
 // the same control is found again and must not have moved more than STILL pixels.
+// after turning the phone, what was lit (a card's place, else the selection) is still mostly in the part of the map
+// that shows: not under the info sheet or the card
+async function stillSeen(p, how) {
+  await p.waitForTimeout(700);
+  const r = await p.evaluate(() => {
+    const vis = e => e && !e.hidden && getComputedStyle(e).display !== 'none';
+    const pk = document.getElementById('peek'), pl = document.querySelector('.peekline'), sl = document.querySelector('.selline');
+    const line = vis(pk) && pl && pl.getAttribute('d') ? pl : sl && sl.getAttribute('d') ? sl : null; if (!line) return null;
+    const o = line.getBoundingClientRect(); if (!o.width) return null;
+    const m = document.getElementById('map').getBoundingClientRect(); let L = m.left, R = m.right, T = m.top, B = m.bottom;
+    const pn = document.getElementById('panel'), pr = pn.getBoundingClientRect();
+    if (document.getElementById('panel').dataset.sheet !== 'closed' && pr.top < B) { if (pr.left > m.left + m.width * 0.25) R = Math.min(R, pr.left); else B = Math.min(B, pr.top); }
+    if (vis(pk)) { const k = pk.getBoundingClientRect(); if (k.width < m.width * 0.7) R = Math.min(R, k.left); else T = Math.max(T, k.bottom); }
+    const ix = Math.max(0, Math.min(R, o.right) - Math.max(L, o.left)), iy = Math.max(0, Math.min(B, o.bottom) - Math.max(T, o.top));
+    const shown = Math.min(o.width, R - L) * Math.min(o.height, B - T);  // a place bigger than the view only needs to fill it
+    return { frac: shown > 0 ? ix * iy / shown : 0, what: line.classList.contains('peekline') ? "the card's place" : 'the selection' }; });
+  if (r && r.frac < 0.5) turnMiss = `turned ${how}, ${r.what} is only ${Math.round(r.frac * 100)}% in the part of the map that shows`;
+}
+let turnMiss = null;
 const STILL = 30; let anchor = null, townMiss = null, closeMiss = null, fightMiss = null;
 async function tapInPlace(p, ph, sel) {
   if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) { await p.tap('#handle'); await p.waitForTimeout(200); }
@@ -190,8 +209,8 @@ const ACTIONS = {
     const on = await p.evaluate(() => document.documentElement.dataset.theme || 'auto'); if (ph) await p.tap('#ph-opts');
     if (on !== t) townMiss = `picked the ${t} theme but the page is ${on}`; return t; },
   'toggle colour-blind patterns': async (p, ph) => { if (ph) { await p.tap('#ph-opts'); await p.waitForTimeout(100); } await p.click('#show-cb'); if (ph) await p.tap('#ph-opts'); return ''; },
-  'turn the phone sideways': async (p, ph, o) => { if (!ph) return null; await p.setViewportSize({ width: o.viewport.height + 180, height: o.viewport.width }); await p.waitForTimeout(250); return 'sideways'; },
-  'turn the phone upright': async (p, ph, o) => { if (!ph) return null; await p.setViewportSize(o.viewport); return ''; },
+  'turn the phone sideways': async (p, ph, o) => { if (!ph) return null; await p.setViewportSize({ width: o.viewport.height + 180, height: o.viewport.width }); await stillSeen(p, 'sideways'); return 'sideways'; },
+  'turn the phone upright': async (p, ph, o) => { if (!ph) return null; await p.setViewportSize(o.viewport); await stillSeen(p, 'upright'); return ''; },
 };
 
 (async () => {
@@ -213,6 +232,7 @@ const ACTIONS = {
       const moving = /zoom|drag|toggle c|label mode|season|Escape/.test(name);
       const probs = [...(await p.evaluate(invariants, ph)).filter(x => !(moving && /off the map view/.test(x))), ...errs.splice(0).map(e => 'page error: ' + e)];
       if (townMiss) { probs.push(townMiss); townMiss = null; }
+      if (turnMiss) { probs.push(turnMiss); turnMiss = null; }
       if (closeMiss) { probs.push(closeMiss); closeMiss = null; }
       if (fightMiss) { probs.push(fightMiss); fightMiss = null; }
       // a page reached anew by a link starts fresh: every event type shown, in both of its filters

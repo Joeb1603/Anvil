@@ -225,7 +225,7 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
 .peekline { fill: none; stroke: var(--hl); stroke-width: 3px; stroke-dasharray: 7 4; vector-effect: non-scaling-stroke; pointer-events: none; }
 .zoom button { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; font-size: 1.1rem; line-height: 1; }
 .note { padding: 4px 10px; font-size: .8rem; color: var(--muted); background: var(--surface); border-top: 1px solid var(--line); }
-.tip { position: absolute; z-index: 15; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+.tip { position: absolute; z-index: 11; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
   padding: 6px 9px; box-shadow: 0 6px 18px rgb(0 0 0 / .18); font-size: .88rem; max-width: 260px; }
 .tip b { font-family: var(--display); letter-spacing: .03em; }
 .tip div { color: var(--muted); }
@@ -1382,7 +1382,8 @@ function init(D) {
     if (!t.regions.length) return heldBy(holderAt(t.name, "", st.s));
     const n = {}; for (const r of t.regions) { const x = holderAt(t.name, r.name, st.s); n[x] = (n[x] || 0) + 1; }
     const [top, k] = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
-    return k === t.regions.length ? heldBy(top) : `Mostly ${heldBy(top).replace(/^Held/, "held")} (${k} of ${t.regions.length} regions)`;
+    return k === t.regions.length ? heldBy(top) : k * 2 > t.regions.length ? `Mostly ${heldBy(top).replace(/^Held/, "held")} (${k} of ${t.regions.length} regions)`
+      : `Divided: ${k} of ${t.regions.length} regions ${heldBy(top).replace(/^Held/, "held")}`;  // no majority: not "mostly"
   }
   svg.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") overMap = true; });
   svg.addEventListener("pointerleave", () => { overMap = false; $("tip").hidden = true; });
@@ -1561,6 +1562,9 @@ function init(D) {
   const bboxOf = polys => { const xs = polys.flat().map(p => p[0]), ys = polys.flat().map(p => p[1]);
     const x0 = Math.min(...xs), y0 = Math.min(...ys); return [x0, y0, Math.max(...xs) - x0, Math.max(...ys) - y0]; };
   function focusOn(t) { frameBox(t.bbox); }
+  const nationBox = id => { const boxes = cells.filter(c => !c.t.sea && c.hid === id).map(c => bboxOf(c.rob.curPolys || c.rob.polys || c.t.polys));
+    if (!boxes.length) return null; const x0 = Math.min(...boxes.map(b => b[0])), y0 = Math.min(...boxes.map(b => b[1]));
+    return [x0, y0, Math.max(...boxes.map(b => b[0] + b[2])) - x0, Math.max(...boxes.map(b => b[1] + b[3])) - y0]; };
   function frameNation(id) {
     const boxes = cells.filter(c => !c.t.sea && c.hid === id).map(c => bboxOf(c.rob.curPolys || c.rob.polys || c.t.polys));
     if (!boxes.length) return;
@@ -1571,8 +1575,15 @@ function init(D) {
   addEventListener("resize", paint);
   // after turning a phone (or resizing the window), bring the selected place back into view if it slipped out
   { let t = 0; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { relayout();
-      const r = st.sel && byName[st.sel.t] && (st.sel.r ? byName[st.sel.t].regions.find(x => x.name === st.sel.r) : null);
-      const box = st.sel ? bboxOf(r ? (r.curPolys || r.polys) : (byName[st.sel.t].curPolys || byName[st.sel.t].polys)) : null;
+      // what's in view: a card's place, else the selected place, else the nation picked
+      const pt = peekState && peekState.target, nat = pt ? (pt.kind === "n" ? pt.name : null) : !st.sel && st.iso;
+      if (nat) { const nb = nationBox(nat); if (!nb) return; const [ax, ay, aw, ah] = viewArea();
+        const inView = (nb[0] + nb[2] / 2) * st.k + st.x, iy = (nb[1] + nb[3] / 2) * st.k + st.y;
+        const tooBig = nb[2] * st.k > aw * 1.05 || nb[3] * st.k > ah * 1.05;  // part of it hidden under the card or the sheet
+        if (inView < ax || inView > ax + aw || iy < ay || iy > ay + ah || tooBig) frameNation(nat); return; }
+      const sel = pt && pt.t ? { t: pt.t, r: pt.r } : st.sel;
+      const r = sel && byName[sel.t] && (sel.r ? byName[sel.t].regions.find(x => x.name === sel.r) : null);
+      const box = sel && byName[sel.t] ? bboxOf(r ? (r.curPolys || r.polys) : (byName[sel.t].curPolys || byName[sel.t].polys)) : null;
       if (!box) return; const [ax, ay, aw, ah] = viewArea();
       const sx = (box[0] + box[2] / 2) * st.k + st.x, sy = (box[1] + box[3] / 2) * st.k + st.y;  // its centre, in view units
       if (sx < ax || sx > ax + aw || sy < ay || sy > ay + ah) frameBox(box, Math.max(st.k, 8), 0.5); }, 250); }); }  // may zoom in: at the home zoom nothing can pan
@@ -1842,6 +1853,8 @@ function init(D) {
       let pick = cands.find(x => x.kind === "t") || cands.find(x => x.kind === "n")
         || cands.find(x => x.kind === "r" && evT.has(x.t)) || cands.find(x => x.kind === "p")
         || (cands.length === 1 && cands[0].kind === "r" && regionCount_[cands[0].name] === 1 && !AMBIG.has(cands[0].name) ? cands[0] : null);
+      const selfName = cardSelf && (cardSelf.kind === "p" ? cardSelf.town : cardSelf.kind === "r" ? cardSelf.r : cardSelf.name);
+      if (selfName && norm_(selfName) === nm) continue;  // its own name, even where it would pick a namesake (Beoraidh the power, Beoraidh the region)
       if (!pick || (cardSelf && cardSelf.kind === pick.kind && (pick.kind === "p" ? pick.town === cardSelf.town
         : pick.kind === "r" ? pick.r === cardSelf.r && pick.t === cardSelf.t : pick.name === cardSelf.name))) continue;
       out.append(text.slice(last, m.index));

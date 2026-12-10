@@ -226,7 +226,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   objective and reported outcome, or for a campaign the armies sent and the reports naming it) with links to the
   wiki. The map frames and outlines where it was fought, and keeps those regions in colour while the rest fades. A
   place's card and page name a battle or skirmish by its card's title, with the wiki's objective beside it in grey.
-  A card's title row (with its close button) stays at the top as the card scrolls. A card has no "Open in Info"; Back and place links work as
+  A card's title row (with its close button) stays at the top as the card scrolls. Turning a phone or resizing the window brings the card's place, the selected place or the picked nation back
+  into the part of the map that shows. A territory split with no majority reads "Divided: 3 of 7 regions held by X"
+  ("Mostly held" needs more than half). A page or card never links its own name, even to a namesake elsewhere. A card has no "Open in Info"; Back and place links work as
   in other cards.
   - The accounts (`map/fight_summaries.json`, `mapbuilder/summarise_fights.py`, fetched the first time a fight list
     or card is shown) are written from text `mapbuilder/fights.py` gathers with no AI: the Wind of War section that
