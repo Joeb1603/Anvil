@@ -1577,16 +1577,15 @@ function init(D) {
   { let t = 0; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { relayout();
       // what's in view: a card's place, else the selected place, else the nation picked
       const pt = peekState && peekState.target, nat = pt ? (pt.kind === "n" ? pt.name : null) : !st.sel && st.iso;
-      if (nat) { const nb = nationBox(nat); if (!nb) return; const [ax, ay, aw, ah] = viewArea();
-        const inView = (nb[0] + nb[2] / 2) * st.k + st.x, iy = (nb[1] + nb[3] / 2) * st.k + st.y;
-        const tooBig = nb[2] * st.k > aw * 1.05 || nb[3] * st.k > ah * 1.05;  // part of it hidden under the card or the sheet
-        if (inView < ax || inView > ax + aw || iy < ay || iy > ay + ah || tooBig) frameNation(nat); return; }
+      // how much of a box shows in the part of the map not under the sheet or card (a box bigger than that part only needs to fill it)
+      const shown = bx => { const [ax, ay, aw, ah] = viewArea(), x0 = bx[0] * st.k + st.x, y0 = bx[1] * st.k + st.y, w = bx[2] * st.k, hh = bx[3] * st.k;
+        const ix = Math.max(0, Math.min(ax + aw, x0 + w) - Math.max(ax, x0)), iy = Math.max(0, Math.min(ay + ah, y0 + hh) - Math.max(ay, y0));
+        return ix * iy / Math.max(1e-9, Math.min(w, aw) * Math.min(hh, ah)); };
+      if (nat) { const nb = nationBox(nat); if (nb && shown(nb) < 0.8) frameNation(nat); return; }
       const sel = pt && pt.t ? { t: pt.t, r: pt.r } : st.sel;
       const r = sel && byName[sel.t] && (sel.r ? byName[sel.t].regions.find(x => x.name === sel.r) : null);
       const box = sel && byName[sel.t] ? bboxOf(r ? (r.curPolys || r.polys) : (byName[sel.t].curPolys || byName[sel.t].polys)) : null;
-      if (!box) return; const [ax, ay, aw, ah] = viewArea();
-      const sx = (box[0] + box[2] / 2) * st.k + st.x, sy = (box[1] + box[3] / 2) * st.k + st.y;  // its centre, in view units
-      if (sx < ax || sx > ax + aw || sy < ay || sy > ay + ah) frameBox(box, Math.max(st.k, 8), 0.5); }, 250); }); }  // may zoom in: at the home zoom nothing can pan
+      if (box && shown(box) < 0.8) frameBox(box, Math.max(st.k, 8), 0.5); }, 250); }); }  // may zoom in: at the home zoom nothing can pan
 
   // ---- selection and panel
   // fromMap: picked by tapping the map, which on phones leaves the info sheet as it is (its title names the pick)

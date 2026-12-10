@@ -137,7 +137,7 @@ async function stillSeen(p, how) {
     const ix = Math.max(0, Math.min(R, o.right) - Math.max(L, o.left)), iy = Math.max(0, Math.min(B, o.bottom) - Math.max(T, o.top));
     const shown = Math.min(o.width, R - L) * Math.min(o.height, B - T);  // a place bigger than the view only needs to fill it
     return { frac: shown > 0 ? ix * iy / shown : 0, what: line.classList.contains('peekline') ? "the card's place" : 'the selection' }; });
-  if (r && r.frac < 0.5) turnMiss = `turned ${how}, ${r.what} is only ${Math.round(r.frac * 100)}% in the part of the map that shows`;
+  if (r && r.frac < 0.8) turnMiss = `turned ${how}, ${r.what} is only ${Math.round(r.frac * 100)}% in the part of the map that shows`;
 }
 let turnMiss = null;
 const STILL = 30; let anchor = null, townMiss = null, closeMiss = null, fightMiss = null;
