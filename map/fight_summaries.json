@@ -2500,14 +2500,14 @@
 "y": "The Druj had invaded Therunin, held East Ashes and both shores of the Feverwater, and were fighting to keep Eastring after an Imperial offensive the previous season. The generals meant to drive them from Imperial soil and protect Navarr land and the Great Forest Orcs who had settled there."
 },
 "c|386YE Winter|Zenith": {
-"a": "By the following spring, four Imperial armies were marching north through the forests of Lustri towards the Sarangrave, along the road the Druj once used to invade Zenith. Meanwhile, wreckers under Tuomas of Pirenea fled through the western glades of Zenith with ilium looted from the Alliance of the Sky.",
-"h": "The season's Winds of War reported no fighting for the Golden Axe in Zenith. Whatever skirmishing touched the territory's regions, no clash involving the army was recorded.",
-"key": "f7c6e72ab29b014a2",
-"o": "In Winter 386YE the Golden Axe was sent to Zenith with orders to give ground. The season's Winds of War reported no fighting there involving the army.",
+"a": "",
+"h": "The Golden Axe met no opposition worth reporting in Zenith, and no fighting there was recorded over the winter.",
+"key": "d4915dc2fe0e95fc2",
+"o": "Over the winter of 386YE the Golden Axe was in Zenith under orders to give ground. The season's Winds of War reported no fighting in the territory.",
 "r": "No fighting reported",
 "t": "The Golden Axe in Zenith",
-"w": "The Golden Axe was the Imperial army sent to Zenith, under orders to give ground. No opposing force was reported engaging it.",
-"y": "The Military Council sent the Golden Axe to Zenith at the previous summit, ordering it to give ground rather than press an attack."
+"w": "The Golden Axe was the Imperial army in Zenith this season. No enemy force was reported engaging it there.",
+"y": "Zenith lay beside the war in Therunin, where the Empire had spent the autumn driving the Druj out of the Lower Tarn Valley and pushing through Eastring. The Druj were also threatening East Ashes, the route that links Therunin with Lustri in Zenith. The Golden Axe was ordered to give ground rather than seek battle."
 },
 "c|387YE Autumn|Astolat": {
 "a": "The following season the Black Thorns marched out of Astolat to Redoubt. There they joined the Argent Sword and the Pilgrim's Defiance against the Grendel, while the battered Golden Sun returned to Astolat.",
@@ -2600,14 +2600,14 @@
 "y": "The Druj of the Mallum had seized Therunin and roused its vallorn, which was spilling beyond Sweetglades and Greenheart towards the Upper Tarn Valley. The armies came to take Peakedge Song back from the orcs and stop the vallorn devouring land the Navarr had long fought to cleanse."
 },
 "c|387YE Autumn|Upwold": {
-"a": "The following season, under their general Mary Birchsmith, the Bounders joined the overwhelming assault into Gravenmarch in Bregasland alongside the knights of Eleonaris. There, news of a great Jotun army sweeping into Mitwold stirred fears among them that the invaders might reach Upwold.",
-"h": "No fighting in Upwold was reported that season. As far as anyone reported, the Bounders held their positions without being engaged.",
-"key": "65a6f22c3384ad292",
-"o": "A defensive deployment in Upwold, where the Bounders were ordered to watch the passes through the season. No fighting in Upwold was reported that season.",
+"a": "The following season the Bounders marched south with knights of Eleonaris into Gravenmarch in Bregasland to support the rising of the Strong Reeds. While they were there, a great Jotun host swept into Mitwold and took Oddmire, and fear that it might reach Upwold gripped the army.",
+"h": "The Bounders kept their watch over Upwold through the Autumn. They met no opposition worth reporting, and the territory stayed quiet.",
+"key": "0156be47644bff062",
+"o": "During Autumn 387YE the Bounders stood guard over Upwold, watching the passes. The season passed without any fighting there worth reporting.",
 "r": "No fighting reported",
-"t": "The Bounders watch Upwold's passes",
-"w": "The Bounders, a Marcher army, held Upwold on the Empire's behalf. No enemy force was reported engaging them there.",
-"y": "The Bounders were ordered to watch the passes, guarding Upwold and its borders while the Jotun threatened the Marches from the west."
+"t": "The Bounders watch Upwold",
+"w": "The Bounders, an army of the Marches later led by General Mary Birchsmith, held Upwold. No enemy force came against them.",
+"y": "The Bounders were ordered to watch the passes and keep Upwold secure while war with the Jotun raged elsewhere in the Marches, as Imperial soldiers fought to free Bregasland and Mournwold from western invaders."
 },
 "c|387YE Autumn|Zenith": {
 "a": "With Lustri held, the six Druj armies driven from the Bloodwater Marsh could not retreat into Zenith without catastrophic losses; the Tainted Basilisk instead wrapped them in a veil of shadows that let them slip through the Imperial lines to the Tower of the Skink in Thornfen. The Towerjacks later marched south with the Winter Sun through the Spiral to fight the Grendel in Mareave.",
@@ -2620,14 +2620,14 @@
 "y": "The Druj had seized part of Zenith, trapping Imperial forces in the Bloodwater Marsh. The Tainted Basilisk's ward over Lustri was meant to hold back any Imperial counterattack while six Druj armies out of Therunin struck into the Sarangrave."
 },
 "c|387YE Spring|Astolat": {
-"a": "The following season the Granite Pillar, Gryphon's Pride and Northern Eagle, fresh from the Golden Magicians fayre in Astolat, marched through the Barrens into the Sarangrave alongside the Eastern Sky and Lions of Adelmar, joined by more than ten thousand Summer knights sent by the Lady of Pennants for the armies who had shared the tourneys and feasting in Astolat. Lumber collected in Astolat built the pontoon bridge that carried the Empire across the river into Kroll.",
-"h": "The season's Winds of War report no battle in Astolat. The armies there simply readied themselves for the year to come while the fighting went on elsewhere, in the Sarangrave, the Marches, Reinos and along the Bay of Catazar.",
-"key": "4760cf6bd4ae9ebd2",
-"o": "In Spring 387YE six Imperial armies stood in Astolat, readying themselves for the year ahead. No fighting there was reported; they recovered from the previous year's battles, and several later marched east through the Barrens into the Sarangrave.",
+"a": "Fresh from the Golden Magicians fayre in Astolat, the Granite Pillar, Gryphon's Pride and Northern Eagle marched through the Barrens into the Sarangrave the following season. The Lady of Pennants sent Summer knights to fight alongside the armies that had joined the tourneys and feasting in Astolat, and lumber gathered there was used to bridge the river into Kroll.",
+"h": "The armies met no opposition worth reporting in Astolat. They spent the season readying themselves for the road to battle while Imperial forces fought elsewhere.",
+"key": "d35231d6f1b53f262",
+"o": "In Spring 387YE six Imperial armies spent the season in Astolat, resting and preparing for the year's campaigns. No fighting was reported there.",
 "r": "No fighting reported",
 "t": "Imperial armies muster in Astolat",
-"w": "The Fire of the South, Golden Sun, Gryphon's Pride and Granite Pillar held Astolat with solid defence, the Wolves of War were ordered to give ground, and the Varushkan Northern Eagle to hit and run. No enemy force was reported in the territory.",
-"y": "With war raging in the east and west, the armies gathered in Astolat to recover from the battles of 386YE and prepare for the campaigns to come, poised just over the borders from the fighting."
+"w": "The Fire of the South, the Golden Sun, the Gryphon's Pride and the Granite Pillar held defensive positions in Astolat, joined by the Wolves of War and the Northern Eagle. No enemy force moved against them.",
+"y": "With war raging in the Sarangrave, Mournwold, Bregasland and Reinos, these armies gathered just over the borders from the fighting to recover from the battles of 386YE and make ready for the year ahead. The Golden Sun had been fighting the Druj in Therunin the previous season."
 },
 "c|387YE Spring|Bregasland": {
 "a": "At the Spring Equinox, heroes at Sal-Ott Meet blocked the Jotun advance up the Sallow Way, seized the Corazón's pennants and roused the Strong Reeds. The Jotun soon took Ottermire anyway, and the town fell in under an hour, leaving all of Bregasland under their rule. The Reeds went to ground as Queen Yrsa Jansdóttir hunted them with a bounty on their general's head.",
@@ -2650,14 +2650,14 @@
 "y": "After the Jotun armies withdrew to Ashvale and Haakon was defeated at the Winter Solstice, bands of his followers refused to give up the central regions of the Mourn. The Drakes and Tusks stayed behind with orders for steady conquest, aiming at the full liberation of the territory."
 },
 "c|387YE Spring|Reikos": {
-"a": "Soon after the Spring Equinox, the Quiet Step left Reikos at the command of the Throne, marching through Lustri to join the fight against the Druj in the Sarangrave.",
-"h": "The Winds of War report the armies in Reikos readying themselves and recovering from the battles of 386YE, just over the borders from the fighting, rather than engaging any foe. The Black Thorns lingered first on the southern borders of the Barrens, hoping to welcome survivors from Isaella's Dance, but barely a handful made it before the army had to march west. Meanwhile many of those from Peakedge Stead able to make the punishing journey took up the offer of sanctuary in High Chalcis.",
-"key": "99e331b2158bcd762",
-"o": "The Black Thorns and Quiet Step spent the spring in Reikos after the withdrawal from Therunin, recovering and preparing for the year ahead. No fighting there was reported.",
+"a": "The Highborn National Assembly asked the chapters of Reikos to welcome Navarr and Great Forest Orc refugees fleeing Therunin. Soon after the Spring Equinox, the Quiet Step left Reikos at the command of the Throne and marched through Lustri to join the fight against the Druj in the Sarangrave.",
+"h": "The surviving Black Thorns kept watch on the southern borders of the Barrens, hoping to receive survivors from Isaella's Dance, but barely a handful came through before they marched west to resupply in Reikos. Alongside the other armies gathered in Reikos, they spent the season readying themselves and recovering from the previous year's battles. No clashes in Reikos were reported.",
+"key": "fa96ebc765276c7f2",
+"o": "After the Empire's withdrawal from Therunin, Navarr armies gathered in Reikos to recover and resupply over the spring of 387YE. No fighting was reported there; the armies prepared for the year's campaigns.",
 "r": "No fighting reported",
-"t": "Recovery and refuge in Reikos",
-"w": "Two Imperial armies were stationed in Reikos: the Navarr Black Thorns and the Navarr Quiet Step. No enemy force was reported engaging them there.",
-"y": "After the Imperial armies withdrew from Therunin and left it to the Druj, the surviving Black Thorns marched west to resupply in Reikos, while the Quiet Step held the territory in defence. Reikos also became a refuge for Navarr and Great Forest Orcs fleeing the Druj advance, with the Highborn National Assembly urging the chapters of Reikos to open their doors."
+"t": "Imperial armies regroup in Reikos",
+"w": "The Navarr armies of the Black Thorns and the Quiet Step were stationed in Reikos. No enemy force was reported in the territory.",
+"y": "The Imperial armies and their Great Forest Orc allies had been forced to retreat from Therunin into the Barrens, leaving the Druj to overrun the Tarn Valley and press on Peakedge Song. Reikos, on the border, was where the Black Thorns had to march to resupply."
 },
 "c|387YE Spring|Reinos": {
 "a": "The advance opened a chance to strike at Jarl Vafri outside Grismont and a race to kill Carmo Stoneblade before the fyrd of Ribeira could gather. The gains did not last: by the Summer Solstice every region of Reinos, Ribeira included, belonged to the Lasambrian Jotun again, as Imperial forces turned north to strike at Liathaven.",
@@ -2730,14 +2730,14 @@
 "y": "The Military Council ordered both armies to hold Casinea in a solid defence, protecting the territory and its regions, including Casfall, Greatwood, Mareholm, Syrwatch and Woodwych."
 },
 "c|387YE Summer|Liathaven": {
-"a": "The Feni warned that Liathaven is now their home and that who will rule it is far from settled. The next season, with the Imperial armies gone, a massive Jotun host of eight armies shattered Schogsfestnir, scattered the mercenary captains defending it and retook the whole of Liathaven, leaving the Quartermaster General to rescue survivors, among them several Imperial generals.",
-"h": "The open, cleared ground made stealth impossible, and the Jotun armies, already depleted from earlier battles, fought a series of clashes, giving battle where they thought they could win and falling back otherwise. Feni hunters brought the Bounders up-to-date maps of Jotun deployments and hidden routes, and the Imperial host gained the ascendant as it pressed west past the walled logging town at old Mournstead. Highborn, Marcher and Winterfolk detachments secured the rest of Liaven's Glen and overcame a stubborn Jotun camp guarding the earthworks of Liaven's Dance. By the solstice the Empire held Liaven's Glen and Liath's Ring, while the Jotun hurried to complete a new fortress in West Ranging.",
-"key": "bb8fd9bbc93bf4c62",
-"o": "An Imperial invasion of Jotun-held Liathaven in Summer 387YE drove the orcs back westward and captured Liaven's Glen and Liath's Ring, including the fortification of Schogsfestnir. The gains were lost the following season.",
+"a": "The Feni warned that Liathaven is now their home whoever drives the Jotun out. Once the Imperial armies had gone, a Jotun host of eight armies swept east, shattered Schogsfestnir despite twenty captains sending their units to defend it, and retook all of Liathaven. Quartermaster General Natalia 'The Falcon' Barossa was then charged with rescuing fleeing defenders, among them several generals, from Jarl Heivar.",
+"h": "The Jotun armies in Liaven's Glen were depleted and had been expecting a season of rest, so they fought hard but fell back when the odds turned against them. The Empire took the castle above the former Feni village of Hotter's Mire and drove the orcs westward along a logging track past Mournstead. The Feni gave the Bounders up-to-date maps of Jotun positions and hidden routes. Flanking warbands secured the rest of the glen and overcame a stubborn Jotun camp guarding the earthworks of Liaven's Dance, while the main host took Liath's Ring.",
+"key": "ee6917c915a6a5da2",
+"o": "In Summer 387YE five Imperial armies marched into Jotun-held Liathaven, which the Jotun call Ashvale. They seized the fortification in Liaven's Glen and pressed on to take Liath's Ring, but the Jotun retook the whole territory the following season.",
 "r": "Imperial victory",
 "t": "The push into Liathaven",
-"w": "The Autumn Hammers, Bounders, Drakes, Green Shield and Narwhal's Spear marched into Liathaven, with scouts of the Seventh Wave also at work. They faced the Jotun armies Mandowla's Roar, the Shield of the Mountains and the Bear Who Swims, joined by stragglers from the Iron Host and a fyrd raised by Jarl Sederholm. Feni of the Moon-That-Sings aided the Empire.",
-"y": "The Jotun had held Liathaven, which they call Ashvale, for two and a half years and had turned it into a place of industry and sanctuary where their battered armies recovered. The Empire struck from the Marches and the Lasambrian Hills to reclaim the territory and break that refuge."
+"w": "The Autumn Hammers, Bounders, Drakes, Green Shield and Narwhal's Spear fought for the Empire, with scouts of the Seventh Wave and Highborn, Marcher and Winterfolk warbands among them. They faced the Jotun armies Mandowla's Roar, Shield of the Mountains and Bear Who Swims, stragglers of the Iron Host and the growing fyrd of Jarl Sederholm. Feni of the Moon-That-Sings aided the Empire.",
+"y": "Two-and-a-half years after the Jotun claimed Liathaven, the Empire struck from the Marches and the Lasambrian Hills to reclaim it and tear apart the place where the Jotun armies rested and rearmed. Before long the Jotun were racing to build a new fortress in West Ranging, aided by the autumn magic of Estavus."
 },
 "c|387YE Summer|Madruga": {
 "a": "The Quiet Grasses were brought into the Empire, and with them Madruga became Imperial territory again. The Senate was to assign the territory, with the expectation that it would go to the Brass Coast.",
@@ -2760,14 +2760,14 @@
 "y": "The Druj had roused the vallorn of Tharunind in Therunin, and its miasma spilled across the border into the lowlands of northern Morrow. The Towerjacks came to help their allies complete the fortification being built in Peregro."
 },
 "c|387YE Summer|Mournwold": {
-"a": "After this the Jotun held only Greensward, Farstrider's Watch and the Singing Caves. The following season the Tusks and the Burning Falcon advanced into Greensward and the holdouts at Farstrider's Watch fell, returning the whole Mournwold to Marcher hands.",
-"h": "The Tusks fought with grim, methodical care, pushing the Jotun back step by step while the replenished garrison of Landkeeper's Bulwark held the ground already taken. One Jotun warband that retreated into Alderly was found strangled by bramble and bracken, thirty dead, the work of the Thorn of the Ancestors. More orcs fell than Marchers, and by the Summer Solstice the Chalkdowns were liberated. Meanwhile the heralds of Janon stirred grumbling in the ranks over the army receiving no share of the Imperial Guerdon.",
-"key": "24ea2b9c42aed26c2",
-"o": "The Tusks marched in steady conquest through the Chalkdowns in Summer 387YE, pushing the remaining Jotun back without any grand battles. By the Summer Solstice the Chalkdowns were Imperial once more, leaving the Jotun penned in Farstrider's Watch in Greensward.",
+"a": "The Jotun were left holding only the Greensward, penned in at Farstrider's Watch and still controlling the Singing Caves. The following season the Tusks and the Burning Falcon advanced on the Greensward, and with the fall of Farstrider's Watch the whole Mournwold was once more in Marcher hands.",
+"h": "There were no grand battles, only a hard, professional push that drove the Jotun back step by step across the Chalkdowns, with more orcs falling than Marchers. One Jotun warband of thirty that retreated into Alderly was found strangled in a hedge of bramble and bracken. The masked heralds of Janon fought fiercely alongside the Marchers but also stirred grumbling among the soldiers over the Quartermaster General's refusal to grant them a share of the Guerdon. Under strict orders not to engage Farstrider's Watch, the Tusks had made the Chalkdowns Imperial again by the Summer Solstice.",
+"key": "20c430124b9b32182",
+"o": "The Tusks' methodical campaign against the remaining Jotun in the Mournwold, which drove them out of the Chalkdowns by the Summer Solstice and penned the survivors in Farstrider's Watch in the Greensward.",
 "r": "Imperial victory",
 "t": "The liberation of the Chalkdowns",
-"w": "The Marcher army of the Tusks, under their new general Jack Ashton, fought the Jotun warriors still holding out in the Mourn, many of them loyal to Jarl Haakon. Twenty heralds of Janon, the Firebrand, fought alongside the Tusks at the general's invitation. The servants of the Prince of a Thousand Foes harassed the Jotun from the Spring-touched woods of Alderly.",
-"y": "The Tusks were sworn to stay in the Mourn until every Jotun was driven out, and marched to reclaim the Chalkdowns, home of their former general Stanley of Chalkdown. Jack Ashton ordered them not to advance into Greensward or engage the Jotun at Farstrider's Watch, leaving that work for later."
+"w": "The Marcher army the Tusks, under their new general Jack Ashton (successor to Stanley of Chalkdown), backed by the garrison of Landkeeper's Bulwark and joined by twenty heralds of Janon whom the general invited to watch the fight. They faced stubborn Jotun warriors, many apparently loyal to Jarl Haakon. The servants of the Prince of a Thousand Foes harried the Jotun from Alderly without directly aiding the Marchers.",
+"y": "The Tusks had sworn to stay in the Mourn until every Jotun was gone. Their general ordered a steady conquest of the Chalkdowns, Stanley of Chalkdown's home, leaving the Greensward for later. The bulk of the Jotun forces were engaged elsewhere, but holdouts refused to retreat or surrender."
 },
 "c|387YE Summer|Sarangrave": {
 "a": "With the Druj invading Zenith, the four southern armies were left cut off from supply and in danger of decay. The following season the Empire claimed Kroll, the Palace of the Sleepers vanished, most northern Druj armies withdrew to Sanath, and Nesustak Forest fell to rebel former-slave septs backed by allies of the Shacklebreaker.",
@@ -3081,13 +3081,13 @@
 },
 "c|388YE Summer|Kallavesa": {
 "a": "",
-"h": "The outcome of the fighting in Kallavesa has not been reported yet.",
-"key": "360e1afe231df15c2",
-"o": "In Summer 388YE, Imperial armies took up defensive positions in Kallavesa, with fighting recorded in West Marsh and Wittal Grove. The outcome has not been reported yet.",
-"r": "Under way",
-"t": "The defence of Kallavesa",
-"w": "Two Imperial armies held the territory: the Tusks and the Narwhal's Spear.",
-"y": "The Military Council sent both armies to hold Kallavesa. The Tusks were ordered to mount a solid defence, and the Narwhal's Spear to guard the gates."
+"h": "Both armies took up their defensive positions in Kallavesa. The season passed without any enemy attack there, and no fighting was reported.",
+"key": "37b5d708f93eb0382",
+"o": "Two Imperial armies were posted to Kallavesa in Summer 388YE with defensive orders. They met no opposition worth reporting, and no fighting took place there that season.",
+"r": "No fighting reported",
+"t": "Holding Kallavesa",
+"w": "The Tusks and the Narwhal's Spear held Kallavesa for the Empire. No enemy force came against them.",
+"y": "The Jotun were pressing the Empire hard in the west. At the Winter Solstice, eight Jotun armies and knights of the Summer realm swept into Mitwold, while Imperial armies gathered in Sermersuaq to strike back. The Tusks were ordered to mount a solid defence and the Narwhal's Spear to guard the gates, keeping Kallavesa secure."
 },
 "c|388YE Summer|Madruga": {
 "a": "Free Landing passed to the Iron Confederacy, though Freeborn corsairs carried relics and archives of the Founding to safety in Quzar and Imperial captives of the Wreckers were escorted to the Brass Coast. The Children of Wrecks are no more as a threat, though a band of wreckers in the Crucible bearing a gift of Siakha threatened to curse Madruga, and a powerful Autumn enchantment now lies over the territory. The following season the Fire of the South marched on to support the Imperial Orcs in Mareave.",
@@ -3171,13 +3171,13 @@
 },
 "c|388YE Summer|Upwold": {
 "a": "",
-"h": "The outcome of this campaign has not been reported yet.",
-"key": "56643f74f97ebdc62",
-"o": "A campaign in Upwold during Summer 388YE, with the Burning Falcon sent to reinforce the territory. Its outcome has not been reported yet.",
-"r": "Not reported yet",
-"t": "The fighting in Upwold",
-"w": "The Burning Falcon fought for the Empire, sent by the Military Council under the Desperate Reinforcement order.",
-"y": "The Military Council committed the Burning Falcon to Upwold to reinforce the territory, with fighting recorded across Ashbrook, Birchland, Stock March, The Heath and Tower March."
+"h": "The Burning Falcon took up its reinforcing role in Upwold and met no opposition worth reporting over the season.",
+"key": "9abc73fff4b5dce02",
+"o": "The Burning Falcon was sent to reinforce Upwold during the summer of 388YE. The season passed without any fighting there worth reporting.",
+"r": "No fighting reported",
+"t": "The Burning Falcon in Upwold",
+"w": "The Burning Falcon was the only Imperial army sent to Upwold this season, ordered to reinforce the territory. No enemy force came against it.",
+"y": "Upwold lies close to Bregasland, where a vast Jotun host had crossed into Mitwold the previous winter, the first Jotun armies there in a century or more. The Bounders feared the invaders might push on into Upwold, and the Burning Falcon was dispatched to bolster its defence."
 },
 "c|388YE Summer|Zenith": {
 "a": "The following season the Quiet Step marched from Zenith to join the invasion of the Sanath against the Druj. The Winter Sun and the Seventh Wave returned to Mareave to reinforce the Wolves of War in Clisearn against the Grendel.",
