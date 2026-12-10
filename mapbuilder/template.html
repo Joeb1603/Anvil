@@ -2548,7 +2548,7 @@ function init(D) {
       if (bi.length || todo.length) idle(step); };
     idle(step); }
   addEventListener("hashchange", fromHash);  // a link pasted into this tab
-  window.__atlas = { st, setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek,
+  window.__atlas = { st, setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek, viewArea,
     view: (k, cx, cy) => { st.k = k; st.x = vx + vw / 2 - cx * k; st.y = vy + vh / 2 - cy * k; clamp(); apply(); } };
 }
 })();

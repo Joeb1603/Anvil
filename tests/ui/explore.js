@@ -129,8 +129,11 @@ async function stillSeen(p, how) {
     const vis = e => e && !e.hidden && getComputedStyle(e).display !== 'none';
     const pk = document.getElementById('peek'), pl = document.querySelector('.peekline'), sl = document.querySelector('.selline');
     const line = vis(pk) && pl && pl.getAttribute('d') ? pl : sl && sl.getAttribute('d') ? sl : null; if (!line) return null;
-    const o = line.getBoundingClientRect(); if (!o.width) return null;
     const m = document.getElementById('map').getBoundingClientRect(); let L = m.left, R = m.right, T = m.top, B = m.bottom;
+    // only the part inside the map counts: a place running off the map's own edge (Tsirku, past the top) can't be
+    // brought further in; what matters is what the sheet or the card hides
+    const q = line.getBoundingClientRect(), o = { left: Math.max(q.left, L), right: Math.min(q.right, R), top: Math.max(q.top, T), bottom: Math.min(q.bottom, B) };
+    o.width = o.right - o.left; o.height = o.bottom - o.top; if (o.width <= 0 || o.height <= 0) return null;
     const pn = document.getElementById('panel'), pr = pn.getBoundingClientRect();
     if (pr.top < B && pr.bottom > T && pr.width) { if (pr.left > m.left + m.width * 0.25) R = Math.min(R, pr.left); else B = Math.min(B, pr.top); }
     if (vis(pk)) { const k = pk.getBoundingClientRect(); if (k.width < m.width * 0.7) R = Math.min(R, k.left); else T = Math.max(T, k.bottom); }

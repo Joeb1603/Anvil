@@ -1524,7 +1524,7 @@ function init(D) {
     const b = svg.getBoundingClientRect(), m = Math.min(b.width / vw, b.height / vh);
     let l = 0, r = 0, tp = 0, bt = 0;
     const pn = $("panel");  // on phones the info sheet covers the bottom of the map
-    if (phone() && st.sheet !== "closed") { const pr = pn.getBoundingClientRect();
+    if (phone() && !pn.hidden) { const pr = pn.getBoundingClientRect();  // a closed sheet still covers the map's foot with its title and tabs
       // upright it covers the bottom of the map; turned sideways it sits down the right-hand side
       if (pr.top <= b.top + 10 && pr.left > b.left + b.width * 0.25) r = Math.max(0, b.right - pr.left + 6);
       else bt = Math.max(0, b.bottom - pr.top + 6); }
@@ -2555,7 +2555,7 @@ function init(D) {
       if (bi.length || todo.length) idle(step); };
     idle(step); }
   addEventListener("hashchange", fromHash);  // a link pasted into this tab
-  window.__atlas = { st, setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek,
+  window.__atlas = { st, setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek, viewArea,
     view: (k, cx, cy) => { st.k = k; st.x = vx + vw / 2 - cx * k; st.y = vy + vh / 2 - cy * k; clamp(); apply(); } };
 }
 })();
