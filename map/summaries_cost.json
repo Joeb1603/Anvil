@@ -7,7 +7,7 @@
 "from": "start"
 }
 ],
-"dollars": 87.0494,
+"dollars": 95.9259,
 "runs": [
 {
 "direct": true,
@@ -108,6 +108,13 @@
 "failed": 0,
 "seasons": 26,
 "what": "early battles"
+},
+{
+"batch": "msgbatch_01Tg9QzYmUwgp2b91crGEXfU",
+"dollars": 8.8765,
+"failed": 0,
+"fights": 713,
+"what": "fights"
 }
 ]
 }
