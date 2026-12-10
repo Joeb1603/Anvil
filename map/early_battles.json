@@ -1,0 +1,1037 @@
+{
+"377YE Autumn": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/377YE_Winter_Solstice_winds_of_war",
+"b": [],
+"before": "",
+"k": [],
+"key": "f3f060ee70cbf469"
+},
+"377YE Winter": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/378YE_Spring_Equinox_winds_of_war",
+"b": [
+{
+"foe": "Lasambrian orcs",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/378YE_Spring_Equinox_winds_of_war#the-western-front"
+],
+"name": "The relief of Anozel",
+"out": "The Imperial heroes and the Dawnish army drove the Lasambrians from the walls of Anozel, burnt their camps in the Sobral Grasses and drove them from Anozeseri. The orcs retreated in disarray across the Iron Plains, where the first engagements went to the Empire.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/377YE_Winter_Solstice_winds_of_war#war21",
+"what": "March with the Dawnish army to Segura to break the Lasambrian assault on Anozel and drive the barbarians back.",
+"where": "Anozel, Segura"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/377YE_Winter_Solstice_winds_of_war",
+"k": [],
+"key": "ff3506a28a0fb56f"
+},
+"378YE Autumn": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/378YE_Winter_Solstice_winds_of_war",
+"b": [
+{
+"foe": "Druj",
+"more": [],
+"name": "The Siege of Holberg",
+"out": "The heroes acted swiftly, robbing the Druj of their magical siege engine and scattering the army of the Stalking Cobra, which left the Druj in disarray. The Imperial armies then marched out of Holberg, driving the Druj from Holmauer and laying siege to Rebeshof.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/378YE_Winter_Solstice_winds_of_war#the-fall-of-holmauer",
+"what": "Defend the city of Holberg against the besieging Druj and deny them their magical siege engine.",
+"where": "Holberg city, Holberg"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/378YE_Autumn_Equinox_winds_of_war",
+"k": [],
+"key": "5d5776d4fee1d466"
+},
+"378YE Spring": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/378YE_Summer_Solstice_winds_of_war",
+"b": [
+{
+"foe": "Lasambrian orcs",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/378YE_Summer_Solstice_winds_of_war#overview",
+"https://www.profounddecisions.co.uk/empire-wiki/378YE_Summer_Solstice_winds_of_war#the-battle-of-the-iron-plains"
+],
+"name": "The Battle of the Iron Plains",
+"out": "The Empire prevailed at a cost of nearly two thousand Imperial soldiers, reclaiming the Iron Plains and with them Segura, though a third Lasambrian army under an iron banner, aided by eternal emissaries beneath a golden lion banner, covered the escape of the other two. Three barbarian armies remain facing three Imperial armies, with the Dawnish camped near the ruins of Anduz.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/378YE_Spring_Equinox_winds_of_war#the-western-front",
+"what": "Press the retreating Lasambrian barbarians across the Iron Plains of central Segura and drive them from the Seguran heartland.",
+"where": "Iron Plains, Segura"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/378YE_Spring_Equinox_winds_of_war",
+"k": [],
+"key": "acbdd5b395b9e650"
+},
+"378YE Summer": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/378YE_Autumn_Equinox_winds_of_war",
+"b": [
+{
+"foe": "Thule",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/378YE_Autumn_Equinox_winds_of_war#blood-on-the-stonefields"
+],
+"name": "Defence of the Stonefield Ice Caves",
+"out": "The Thule attempt to claim the Stonefield Ice Caves was turned back by the swift action of the Empire's heroes, though the Thule went on to take the rest of the Stonefields over the following season.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/378YE_Summer_Solstice_winds_of_war#thunder-in-the-silver-peaks",
+"what": "Stop the invading Thule from seizing the Stonefield Ice Caves and their rich deposits of ilium.",
+"where": "Stonefield Ice Caves, Silver Peaks, Sermersuaq"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/378YE_Summer_Solstice_winds_of_war",
+"k": [],
+"key": "6252b76f1074bc0f"
+},
+"378YE Winter": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/379YE_Spring_Equinox_winds_of_war",
+"b": [
+{
+"foe": "Druj",
+"more": [],
+"name": "Battle at Rebeshof",
+"out": "Rumour among the troops is that the Druj general of Rebeshof was caught outside his defences and slain during the Winter Solstice. Leaderless, the Druj fell into disarray, and the siege broke after three weeks; Rebeshof was destroyed and Holberg was retaken.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/379YE_Spring_Equinox_winds_of_war#hammer-and-blade",
+"what": "Strike at the Druj of the scorpion banner holding the fortress at Rebeshof, which the Imperial armies had put under siege.",
+"where": "Rebeshof, Holberg"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/378YE_Winter_Solstice_winds_of_war",
+"k": [],
+"key": "5bd30b85cb9bbb57"
+},
+"379YE Autumn": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/379YE_Winter_Solstice_winds_of_war",
+"b": [
+{
+"foe": "Druj",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/379YE_Winter_Solstice_winds_of_war#overview",
+"https://www.profounddecisions.co.uk/empire-wiki/379YE_Winter_Solstice_winds_of_war#the-fall-of-the-stone-toad"
+],
+"name": "Assault on Urith Barath",
+"out": "In a brutal and risky battle the heroes broke the defending forces, giving the Imperial armies the opening they needed to retake High Chalcis and Chalcis Mount. The citadel was torn down and the Stone Toad clan was scattered.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/379YE_Autumn_Equinox_winds_of_war#the-death-of-death",
+"what": "Go through the Sentinel Gate to the foot of the besieged Druj citadel of Urith Barath and break the Stone Toad garrison defending it.",
+"where": "Urith Barath (High Chalcis), Chalcis Mount, Reikos"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/379YE_Autumn_Equinox_winds_of_war",
+"k": [],
+"key": "74f8c492c2674e2a"
+},
+"379YE Spring": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/379YE_Summer_Solstice_winds_of_war",
+"b": [],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/379YE_Spring_Equinox_winds_of_war",
+"k": [],
+"key": "726f48e5d7710d99"
+},
+"379YE Summer": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/379YE_Autumn_Equinox_winds_of_war",
+"b": [
+{
+"foe": "Druj",
+"more": [],
+"name": "Strike against the Scorpion Sting",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/379YE_Summer_Solstice_winds_of_war#the-liberation-of-holberg",
+"what": "Strike at the remnants of the Scorpion Sting, slow to cross the river, and rout them before they reach the safety of the Mallum.",
+"where": "Misericorde, at the river crossing into the Mallum, Holberg"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/379YE_Summer_Solstice_winds_of_war",
+"k": [],
+"key": "e88c4a73d1d0c57a"
+},
+"379YE Winter": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Spring_Equinox_winds_of_war",
+"b": [],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/379YE_Winter_Solstice_winds_of_war",
+"k": [],
+"key": "40a4ccb671490313"
+},
+"380YE Autumn": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war",
+"b": [
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war#quiet-on-the-western-front",
+"https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war#game-information3a-western-front"
+],
+"name": "Retaking of the Greensward",
+"out": "The Empire took the Greensward back from the Jotun and liberated the Singing Caves; the Jotun then withdrew north and west and the Mournwold returned to how it was during the ceasefire.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Autumn_Equinox_winds_of_war#battles",
+"what": "Fight the Jotun in the Mournwold after the Empire's armies were driven out of the territory and Orchard's Watch fell.",
+"where": "Greensward, Mournwold"
+},
+{
+"foe": "Jotun",
+"more": [],
+"name": "Second battle against the Jotun",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Autumn_Equinox_winds_of_war#battles",
+"what": "Fight the second of the summit's two battles against the Jotun.",
+"where": ""
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Autumn_Equinox_winds_of_war",
+"k": [
+{
+"foe": "Druj",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/380YE_Autumn_Equinox_winds_of_war#game-information3a-the-barrens"
+],
+"name": "Envoy to the Kepahitân River",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Autumn_Equinox_winds_of_war#the-price-is-consequence",
+"what": "Send up to twenty citizens through a Friday-night conjunction to meet the Druj delegation and negotiate the placement of the Line.",
+"where": "Eastern banks of the Kepahitân River in the Broken Stand, The Barrens"
+},
+{
+"foe": "Grendel",
+"more": [],
+"name": "Grendel skirmish",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Autumn_Equinox_winds_of_war#skirmish-volunteering",
+"what": "Fight a large Grendel force in a skirmish run more like a small battle on Saturday evening.",
+"where": ""
+}
+],
+"key": "b01ca795b5e357aa"
+},
+"380YE Spring": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Summer_Solstice_winds_of_war",
+"b": [],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Spring_Equinox_winds_of_war",
+"k": [],
+"key": "327844de9b6f0710"
+},
+"380YE Summer": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Autumn_Equinox_winds_of_war",
+"b": [
+{
+"foe": "Grendel",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/380YE_Summer_Solstice_winds_of_war#game-information3a-spiral",
+"https://www.profounddecisions.co.uk/empire-wiki/380YE_Autumn_Equinox_winds_of_war#standoff-in-spiral"
+],
+"name": "Battle of Ossuary",
+"out": "The heroes gave the Grendel a thorough thrashing and forced them into a disorderly retreat. The Empire claimed Ossuary and its mithril mine, and with it the territory of Spiral, and learned through heroic action that the Grendel armies had been ordered to defend.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Summer_Solstice_winds_of_war#the-maledictions-of-spiral",
+"what": "Strike against the Grendel defending Ossuary to drive them out and complete the reclamation of Spiral.",
+"where": "Ossuary, Spiral"
+},
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/380YE_Summer_Solstice_winds_of_war#game-information",
+"https://www.profounddecisions.co.uk/empire-wiki/380YE_Autumn_Equinox_winds_of_war#loyalty-to-great-things",
+"https://www.profounddecisions.co.uk/empire-wiki/380YE_Autumn_Equinox_winds_of_war#denouement"
+],
+"name": "Battle of the Singing Caves",
+"out": "The battle was hard fought, but the Imperial heroes were victorious and defeated several powerful orc champions, giving the Jotun pause. The Jotun nevertheless overran Overton, Orchard's Watch and the rest of the Mournwold later in the season.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Summer_Solstice_winds_of_war#the-heralds-of-mourning",
+"what": "Oppose the attack by the Jotun and their Eternal allies against the Singing Caves north of Overton.",
+"where": "Singing Caves, north of Overton, Greensward, Mournwold"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Summer_Solstice_winds_of_war",
+"k": [],
+"key": "a39e13393e60deeb"
+},
+"380YE Winter": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Spring_Equinox_winds_of_war",
+"b": [
+{
+"foe": "Lasambrian orcs supported by the Grendel",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war#shores-of-naris",
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Spring_Equinox_winds_of_war#shore-leave-28redoubt29"
+],
+"name": "Heading off the raid on Elos",
+"out": "A warband of Imperial heroes turned the raiding force aside; Elos suffered some damage but the orcs were prevented from burning it to the ground. The Lasambrian ground forces later withdrew to their ships and the Grendel vessels departed.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war#major-conjunctions",
+"what": "Head off the large barbarian raiding force advancing north towards the fishing town of Elos.",
+"where": "Near the fishing town of Elos, Naris, Redoubt"
+},
+{
+"foe": "Lasambrian orcs supported by the Grendel",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war#shores-of-naris",
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Spring_Equinox_winds_of_war#shore-leave-28redoubt29"
+],
+"name": "Defence of Evenstar",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war#major-conjunctions",
+"what": "Head off the large barbarian raiding force advancing north-east towards the largely unprotected hospital spire of Evenstar.",
+"where": "Near the hospital spire of Evenstar, Naris, Redoubt"
+},
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war#leaves-of-grass"
+],
+"name": "Opening the Paths of Lan Thúven",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war#major-conjunctions",
+"what": "Help get the Black Thorns moving through the Paths of Lan Thúven, potentially getting the army out of southern Liathaven.",
+"where": "Paths of Lan Thúven, Liathaven"
+},
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war#leaves-of-grass"
+],
+"name": "Holding the Western Scout beachhead",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war#major-conjunctions",
+"what": "Support the Black Thorns, potentially helping them hold their beachhead in Western Scout if they receive assistance from other Imperial armies.",
+"where": "Western Scout, Liathaven"
+},
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Spring_Equinox_winds_of_war#let-that-be-your-last-battlefield-28mournwold29"
+],
+"name": "Securing the Jotun battle plans",
+"out": "The heroes made a cunning strike deep into orc-held territory and recovered a communique from the Jotun rulers detailing their strategy for the coming season, allowing the Empire to prepare a brutal trap at Overton on the Greensward.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war#major-conjunctions",
+"what": "Secure information about the Jotun's plans for their campaign along the western front.",
+"where": "Mournwold"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/380YE_Winter_Solstice_winds_of_war",
+"k": [],
+"key": "2496435cc1f92a2b"
+},
+"381YE Autumn": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war",
+"b": [
+{
+"foe": "the husks (unliving host)",
+"more": [],
+"name": "Sandling",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Autumn_Equinox_winds_of_war#major-conjunctions",
+"what": "Strike against the army of husks being driven east by the Golden Sun.",
+"where": "Sandling, close to the shores of the Semmerlak, Weirwater"
+},
+{
+"foe": "Druj",
+"more": [],
+"name": "Northern Proceris",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Autumn_Equinox_winds_of_war#major-conjunctions",
+"what": "Engage the Druj forces in Proceris, most likely the Black Wind army.",
+"where": "Northern Proceris, not far from the border with Morrow, Zenith"
+},
+{
+"foe": "Grendel",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war#living-in-the-night"
+],
+"name": "The Crow Road",
+"out": "The heroes stopped the elite Grendel warband from collapsing the Crow Road, keeping the pass open; this let the Towerjacks withdraw to resupply and allowed the Green Shield, Iron Helms and Freeborn armies to reach Spiral.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Autumn_Equinox_winds_of_war#major-conjunctions",
+"what": "Intercept a Grendel force that had flanked the Imperial forces in Spiral.",
+"where": "Near the Crow Road pass connecting Cinion in Spiral to Willstone in Redoubt, Spiral"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Autumn_Equinox_winds_of_war",
+"k": [
+{
+"foe": "Jotun",
+"more": [],
+"name": "Hillstop",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Autumn_Equinox_winds_of_war#major-conjunctions",
+"what": "Send a large force of heroes through the Sentinel Gate to fight the Jotun near the fortress of Hillstop.",
+"where": "Southmoor, close to the Jotun fortress of Hillstop, Mournwold"
+},
+{
+"foe": "",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/Root_hog,_or_die#conjunction"
+],
+"name": "Mournstead",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war#major-conjunctions",
+"what": "Visit the old steading of Mournstead through the Sentinel Gate.",
+"where": "Mournstead in Liath's Ring, close to an area of vallorn miasma, Liathaven"
+}
+],
+"key": "2ba7b1ec97f95e9c"
+},
+"381YE Spring": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war",
+"b": [
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#you-can27t-go-home-again-28mournwold29"
+],
+"name": "West Ranging conjunction",
+"out": "Taken: the heroes fought in western Liathaven during the Spring Equinox, but the pages do not report how the battle went.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Spring_Equinox_winds_of_war#major-conjunctions",
+"what": "Exploit a major conjunction opening in West Ranging, in northern Liathaven, offering a chance to have a significant impact on the campaign against the Jotun.",
+"where": "West Ranging, Liathaven"
+},
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#you-can27t-go-home-again-28mournwold29"
+],
+"name": "Greensward conjunction",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Spring_Equinox_winds_of_war#major-conjunctions",
+"what": "Exploit a major conjunction opening in the Greensward, in southern Mournwold, offering a chance to have a significant impact on the campaign against the Jotun.",
+"where": "Greensward, Mournwold"
+},
+{
+"foe": "Grendel",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#blood-on-the-scales-28spiral29"
+],
+"name": "The Defence of Damakan's Forge",
+"out": "A victory: the defence of Damakan's Forge foiled the Grendel sneak attack into Cinion and put the orcs on the back foot, helping the Imperial armies hold Cinion the following season.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Spring_Equinox_winds_of_war#major-conjunctions",
+"what": "Head off a Grendel attack against Cinion and deny the orcs a potential advantage.",
+"where": "Cinion, Damakan's Forge, Spiral"
+},
+{
+"foe": "Grendel",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#blood-on-the-scales-28spiral29"
+],
+"name": "First Ateri conjunction",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Spring_Equinox_winds_of_war#major-conjunctions",
+"what": "Disrupt Grendel slave-taking operations in Ateri.",
+"where": "Ateri, Spiral"
+},
+{
+"foe": "Grendel",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#blood-on-the-scales-28spiral29"
+],
+"name": "Second Ateri conjunction",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Spring_Equinox_winds_of_war#major-conjunctions",
+"what": "Disrupt Grendel slave-taking operations in a different part of Ateri.",
+"where": "Ateri, Spiral"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Spring_Equinox_winds_of_war",
+"k": [
+{
+"foe": "Grendel",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#blood-on-the-scales-28spiral29"
+],
+"name": "Ossuary skirmish",
+"out": "The next season's report credits various successful skirmishes with the southern orcs over the Equinox with disrupting the Grendel strategy.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Spring_Equinox_winds_of_war#major-conjunctions",
+"what": "Exploit a significant conjunction on Saturday evening, the culmination of a series of smaller conjunctions opening into locations around Ossuary.",
+"where": "Ossuary, Spiral"
+}
+],
+"key": "2d0caa28a6904821"
+},
+"381YE Summer": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Autumn_Equinox_winds_of_war",
+"b": [
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#game-information-3a-hordalant-and-liathaven",
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Autumn_Equinox_winds_of_war#walk-28liathaven29"
+],
+"name": "West Ranging conjunction (first opportunity)",
+"out": "Heroes fought in West Ranging at the Solstice, holding off the worst of the Jotun wrath for a few vital days. This saved thousands of Navarr lives and gave the Black Thorns time to escape, though the pages do not say which of the two West Ranging conjunctions was used.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#major-conjunctions",
+"what": "Travel through the Sentinel Gate to north-western Liathaven, most likely to help the Black Thorns, who were surrounded by Jotun forces.",
+"where": "West Ranging, Liathaven"
+},
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#game-information-3a-hordalant-and-liathaven",
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Autumn_Equinox_winds_of_war#walk-28liathaven29"
+],
+"name": "West Ranging conjunction (second opportunity)",
+"out": "Heroes fought in West Ranging at the Solstice, holding off the worst of the Jotun wrath and saving thousands of Navarr lives. The pages do not say which of the two West Ranging conjunctions was used.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#major-conjunctions",
+"what": "Travel through the Sentinel Gate to a different part of West Ranging, most likely to help the Black Thorns, who were surrounded by Jotun forces.",
+"where": "West Ranging, Liathaven"
+},
+{
+"foe": "",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/381YE_Autumn_Equinox_winds_of_war#walk-28liathaven29"
+],
+"name": "Green March conjunction",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#major-conjunctions",
+"what": "Travel through the Sentinel Gate to north-western Mournwold, though the civil service were uncertain what advantage this would offer.",
+"where": "Green March, Mournwold"
+},
+{
+"foe": "Grendel",
+"more": [],
+"name": "Ossuary conjunction",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#major-conjunctions",
+"what": "Engage Grendel soldiers in southern Ossuary.",
+"where": "Southern Ossuary, near the border with Screed, Spiral"
+},
+{
+"foe": "Grendel",
+"more": [],
+"name": "Proceris conjunction",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#major-conjunctions",
+"what": "Intervene in Proceris, possibly against a Grendel advance force closing in on refugees from Endsmeet.",
+"where": "Proceris farmland, near the southern border, Zenith"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war",
+"k": [
+{
+"foe": "Druj",
+"more": [],
+"name": "Rescue mission into the Barrens",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#participation-3a-dawnguard",
+"what": "Open a Friday evening conjunction for a rescue mission to Dawnish heroes besieged by the Druj in the Barrens.",
+"where": "Dawnguard, The Barrens"
+},
+{
+"foe": "Jotun",
+"more": [],
+"name": "Skirmish west of Sermersuaq",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_winds_of_war#major-conjunctions",
+"what": "Take a large force of heroes through a significant Saturday evening conjunction, the culmination of a series of smaller conjunctions, to fight the Jotun.",
+"where": "West of Sermersuaq"
+}
+],
+"key": "ac7f5c16b0ca851d"
+},
+"381YE Winter": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Spring_Equinox_winds_of_war",
+"b": [
+{
+"foe": "Jotun and Lasambrian orcs",
+"more": [],
+"name": "Madera Viejo",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war#major-conjunctions",
+"what": "Strike against the Jotun and Lasambrian orcs in Yellow Chase and force them back into Reinos.",
+"where": "Madera Viejo, Yellow Chase, Segura"
+},
+{
+"foe": "Grendel",
+"more": [],
+"name": "Fulgentius' Solitary",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war#major-conjunctions",
+"what": "Capitalise on the Imperial armies' progress in Screed and consolidate further ground ahead of the advance.",
+"where": "Fulgentius' Solitary, Screed, Spiral"
+},
+{
+"foe": "Jotun",
+"more": [],
+"name": "Kugaaruk Point",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war#major-conjunctions",
+"what": "Engage the Jotun expeditionary forces pushing into Sermersuaq.",
+"where": "Kugaaruk Point, Stark, Sermersuaq"
+},
+{
+"foe": "Druj",
+"more": [],
+"name": "Plantation of Tall Ferns",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war#major-conjunctions",
+"what": "Prevent the Druj bringing monstrous reinforcements into Zenith from the Mallum.",
+"where": "Plantation of Tall Ferns, Proceris, Zenith"
+},
+{
+"foe": "Druj",
+"more": [],
+"name": "Chase of Arnet",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war#major-conjunctions",
+"what": "Engage a force of barbarian orcs that fled the Dawnish advance and now threaten the lands of Ulvenholm.",
+"where": "Chase of Arnet, Ulvenholm, Semmerholm"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war",
+"k": [
+{
+"foe": "",
+"more": [],
+"name": "Mournstead",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war#major-conjunctions",
+"what": "Give the Navarr an opportunity to engage two of their hated enemies at an old steading near an area of vallorn miasma, with relevance to the Freeborn as well.",
+"where": "Mournstead, Liath's Ring, Liathaven"
+}
+],
+"key": "c1b5fdc6bdf60910"
+},
+"382YE Autumn": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Winter_Solstice_winds_of_war",
+"b": [
+{
+"foe": "Druj",
+"more": [],
+"name": "Spire of Twisting Shadows",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Autumn_Equinox_winds_of_war#battle-symphony-28major-conjunctions29",
+"what": "Strike at the Druj supply lines back into the Mallum that pass through the dark, haunted forest around the ruined Spire, on the Saturday of the summit.",
+"where": "Ruins of the Spire of Twisting Shadows, Lustri, Zenith"
+},
+{
+"foe": "Jotun",
+"more": [],
+"name": "Monachil Gorge",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Autumn_Equinox_winds_of_war#battle-symphony-28major-conjunctions29",
+"what": "Strike beyond the Imperial lines at a force of kirkja warriors preparing a rearguard action to cover the Jotun withdrawal from Imperial territory, on the Saturday or Sunday.",
+"where": "Monachil Gorge, Serra Damata, on the border with Reinos, Kahraman"
+},
+{
+"foe": "",
+"more": [],
+"name": "Bleak Vein",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Autumn_Equinox_winds_of_war#battle-symphony-28major-conjunctions29",
+"what": "Travel into the Mallum on the Sunday to reach a potent, peculiar Spring regio inside an abandoned defensive stockade, located at the behest of the general of the Hounds of Glory.",
+"where": "Bleak Vein, half a day east of Lomaa, Galath Fields, Ossium"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Autumn_Equinox_winds_of_war",
+"k": [],
+"key": "a9abce3352a8033f"
+},
+"382YE Spring": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Summer_Solstice_winds_of_war",
+"b": [
+{
+"foe": "Druj",
+"more": [],
+"name": "Lerrovac's Camp",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Spring_Equinox_winds_of_war#assured-destruction-28major-conjunctions29",
+"what": "Strike at Lerrovac's Camp, where a powerful Druj Tepel and a major force of orc warriors hold a significant number of Imperial prisoners.",
+"where": "Lerrovac's Camp, Murderdale, The Barrens"
+},
+{
+"foe": "Jotun",
+"more": [],
+"name": "The Spring Hills",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Spring_Equinox_winds_of_war#assured-destruction-28major-conjunctions29",
+"what": "Attack a large Jotun force resting in the Spring Hills and gathering its strength for the coming season.",
+"where": "Spring Hills, above the hot springs of Taniki, Sermersuaq"
+},
+{
+"foe": "Jotun",
+"more": [],
+"name": "The Westerhal Trail",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Spring_Equinox_winds_of_war#assured-destruction-28major-conjunctions29",
+"what": "Strike at the Jotun raiding parties gathering at a Summer regio, which may intend to solidify their hold over West Marsh.",
+"where": "Summer regio on the Westerhal Trail, West Marsh, Kallavesa"
+},
+{
+"foe": "Grendel",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/382YE_Summer_Solstice_winds_of_war#death-masks-28overview29"
+],
+"name": "The Gethern Expanse",
+"out": "A battle against the Grendel in the shadow of the Black Plateau ended in a pyrrhic victory: the field was won, but many heroes lost their lives.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Spring_Equinox_winds_of_war#assured-destruction-28major-conjunctions29",
+"what": "Confront a force of elite Grendel mercenaries heading towards the Gethern Expanse, on the Sunday only, for purposes not yet known.",
+"where": "Gethern Expanse, Screed, Spiral"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Spring_Equinox_winds_of_war",
+"k": [
+{
+"foe": "",
+"more": [],
+"name": "First East Floes conjunction",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Spring_Equinox_winds_of_war#assured-destruction-28major-conjunctions29",
+"what": "A large conjunction aimed at Wintermark, opening close to where drowned dead were engaged during the Winter Solstice.",
+"where": "East Floes, Sermersuaq"
+},
+{
+"foe": "",
+"more": [],
+"name": "Second East Floes conjunction",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Spring_Equinox_winds_of_war#assured-destruction-28major-conjunctions29",
+"what": "A second large conjunction aimed at Wintermark, opening close to where drowned dead were engaged during the Winter Solstice.",
+"where": "East Floes, Sermersuaq"
+},
+{
+"foe": "",
+"more": [],
+"name": "First West Ranging Spring regio conjunction",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Spring_Equinox_winds_of_war#assured-destruction-28major-conjunctions29",
+"what": "A large conjunction aimed at the Navarr and the Marches, giving passage to one of the last two known Spring regios in West Ranging.",
+"where": "Spring regio, West Ranging, Liathaven"
+},
+{
+"foe": "",
+"more": [],
+"name": "Second West Ranging Spring regio conjunction",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Spring_Equinox_winds_of_war#assured-destruction-28major-conjunctions29",
+"what": "A large conjunction aimed at the Navarr and the Marches, giving passage to the other of the last two known Spring regios in West Ranging.",
+"where": "Spring regio, West Ranging, Liathaven"
+}
+],
+"key": "61f43cf5b1ecd842"
+},
+"382YE Summer": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Autumn_Equinox_winds_of_war",
+"b": [
+{
+"foe": "Grendel",
+"more": [],
+"name": "Clavidian Wilds",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Summer_Solstice_winds_of_war#de-profundis-28major-conjunctions29",
+"what": "Attack the last Grendel soldiers left in Spiral, who were holding open land above the ruins near where the Lighthouse of Apulian once stood.",
+"where": "Clavidian Wilds, Apulus, Spiral"
+},
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/382YE_Autumn_Equinox_winds_of_war#game-information---kahraman"
+],
+"name": "Competa del Bosque",
+"out": "Apparently not taken: the Jotun seized the Damatian Cliffs during the Summer Solstice while the Military Council's attention was elsewhere.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Summer_Solstice_winds_of_war#de-profundis-28major-conjunctions29",
+"what": "Strike at a vital supply line for the invading Jotun armies in the wild woodlands of southern Serra Damata, near the border with the former Lasambrian territory.",
+"where": "Competa del Bosque, Serra Damata, Kahraman"
+},
+{
+"foe": "Jotun",
+"more": [],
+"name": "Firehand's Taiga",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Summer_Solstice_winds_of_war#de-profundis-28major-conjunctions29",
+"what": "Reach a large number of refugees from Atalaq who were trapped between the advancing Jotun and the shores of the Atkonaroq.",
+"where": "Firehand's Taiga, northern Sealtoq, Sermersuaq"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Summer_Solstice_winds_of_war",
+"k": [
+{
+"foe": "",
+"more": [],
+"name": "The Green Maw (first conjunction)",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Summer_Solstice_winds_of_war#de-profundis-28major-conjunctions29",
+"what": "Travel to the Green Maw regio in the Westwood via the first of two large conjunctions opening in quick succession on the Saturday evening, in a skirmish aimed at the Navarr.",
+"where": "The Green Maw, a Spring regio in the depths of the Westwood, Liathaven"
+},
+{
+"foe": "",
+"more": [],
+"name": "The Green Maw (second conjunction)",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Summer_Solstice_winds_of_war#de-profundis-28major-conjunctions29",
+"what": "Travel to the Green Maw regio in the Westwood via the second of two large conjunctions opening in quick succession on the Saturday evening, in a skirmish aimed at the Navarr.",
+"where": "The Green Maw, a Spring regio in the depths of the Westwood, Liathaven"
+}
+],
+"key": "75e2330a677fa7c8"
+},
+"382YE Winter": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Spring_Equinox_winds_of_war",
+"b": [
+{
+"foe": "Druj",
+"more": [],
+"name": "Splinterthorn Woods",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Winter_Solstice_winds_of_war#held-up-by-standards-28major-conjunctions29",
+"what": "Strike at the tangled forest at the heart of the Near Weald, reported to be of vital significance to the continued conquest of Ossium.",
+"where": "Splinterthorn Woods, Near Weald, Ossium"
+},
+{
+"foe": "Druj",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Spring_Equinox_winds_of_war#morrow"
+],
+"name": "Arbiter's Green",
+"out": "The heroes fought a vicious battle against a Druj force camped near the terraces and farms, capturing a significant amount of supplies for the Citadel Guard. This allowed the Urizen army to sustain itself and begin to recover from its dire situation.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Winter_Solstice_winds_of_war#held-up-by-standards-28major-conjunctions29",
+"what": "Strike behind Druj lines at the farms, orchards and stores of Arbiter's Green, which have long supplied the Citadel Guard.",
+"where": "Arbiter's Green, Caeli, Morrow"
+},
+{
+"foe": "Lasambrian Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Spring_Equinox_winds_of_war#out-of-the-earth"
+],
+"name": "Sobral Stand",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Winter_Solstice_winds_of_war#held-up-by-standards-28major-conjunctions29",
+"what": "Attack the force of Lasambrian Jotun warriors and raiders who had recently occupied the remote woodland of the Sobral Stand.",
+"where": "Sobral Stand, Sobral Grasses, Segura"
+},
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Spring_Equinox_winds_of_war#winter-and-sorrow",
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Spring_Equinox_winds_of_war#return-to-the-ford-of-berusen",
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Spring_Equinox_winds_of_war#a-pause-for-breath"
+],
+"name": "Atalaq Tasanko",
+"out": "The heroes defeated the Jotun queen and her champions, after which the Jotun armies withdrew from Atalaq and the town was retaken unharmed. The heroes' raid also created an opening in the Jotun defences that helped the Imperial armies push westward into Stark.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Winter_Solstice_winds_of_war#held-up-by-standards-28major-conjunctions29",
+"what": "Fight the Jotun on the grasslands before the gates of Atalaq, the Suaq capital held by the Jotun Queen Yrsa Jansdóttir.",
+"where": "Atalaq Tasanko, before the gates of Atalaq, Sealtoq, Sermersuaq"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Winter_Solstice_winds_of_war",
+"k": [
+{
+"foe": "Jotun",
+"more": [],
+"name": "Atalaq Tasanko (Saturday conjunction)",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Winter_Solstice_winds_of_war#held-up-by-standards-28major-conjunctions29",
+"what": "Send up to 40 heroes through an additional Saturday evening portal to the same site as the Atalaq Tasanko major conjunction.",
+"where": "Atalaq Tasanko, Sealtoq, Sermersuaq"
+}
+],
+"key": "849022d83c345350"
+},
+"383YE Autumn": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war",
+"b": [
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#game-information-3a-bregasland",
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#five-return2c-one-go-alone-28conjunctions29",
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war#homeward-bounders"
+],
+"name": "Defence of Bill Sabbey",
+"out": "The heroes countered some of the Jotun forces but could not turn the orcs aside. The abbot and many of his monks fell and Bill Sabbey was lost, though the Jotun did not push further into Ottermire and The Rushes and instead raised a burial mound over the ruined fort.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#water",
+"what": "Travel through the Sentinel Gate to the lands around Bill Sabbey and defend the abbey against the advancing Jotun, so that the monks can rally the Marches to take up arms.",
+"where": "Bill Sabbey, Ottermire, Bregasland"
+},
+{
+"foe": "Druj",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#game-information-3a-brocéliande",
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#five-return2c-one-go-alone-28conjunctions29"
+],
+"name": "Strike at the Gouged Oaks",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#wood",
+"what": "Strike at the retreating Druj warbands at the Gouged Oaks to scatter their Tepel and Het leaders and inflict heavy casualties on the Druj armies in the Barrens.",
+"where": "Gouged Oaks, Boar's Dell, Brocéliande"
+},
+{
+"foe": "Grendel",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#game-information-3a-feroz",
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#five-return2c-one-go-alone-28conjunctions29"
+],
+"name": "Interception of the Grendel bound for Afar",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#bronze",
+"what": "Intercept the Iron Gulls and Naguerro force marching on Afar while it is encamped behind its stockade, turning it back or delaying it so that the hakima can complete their Night magic.",
+"where": "Afarjasse, Feroz"
+},
+{
+"foe": "Druj",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#game-information-3a-holberg",
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#five-return2c-one-go-alone-28conjunctions29"
+],
+"name": "Defence of the Sand Fishers",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#fire",
+"what": "Place the heroes between the Black Wind and Arrow Viper warriors and the Sand Fisher settlements to stop the Druj slaughtering the orcs.",
+"where": "Woods of Holberg, between the Druj and the Sand Fisher settlements on the Semmerlak, Holberg"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war",
+"k": [],
+"key": "8a26d2f5d1551edb"
+},
+"383YE Spring": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war",
+"b": [
+{
+"foe": "Jotun",
+"more": [],
+"name": "Lansipari Head",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Spring_Equinox_winds_of_war#major-conjunctions",
+"what": "Strike at an area of heavy thrall activity near the shores of the western-most lake, where supplies and wagons have been arriving from Kalsea.",
+"where": "Lansipari Head, central Tanikipari, Sermersuaq"
+},
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#vow",
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#blood-for-poppies"
+],
+"name": "Silent Stand",
+"out": "The heroes stopped the Bear-Who-Swims from prising open the Paths of Lan Thúven, so the Jotun could not move freely through the vallorn. The Empire kept control of West Ranging, and the Jotun army later left for Kahraman.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Spring_Equinox_winds_of_war#major-conjunctions",
+"what": "Attack the Jotun at the ruined steading of Silent Stand, which watches over the northern gateway to the Paths of Lan Thúven.",
+"where": "Ruins of the Silent Stand steading, West Ranging, Liathaven"
+},
+{
+"foe": "Grendel",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#the-world-is-not-enough"
+],
+"name": "Pillars of the Osseini",
+"out": "The heroes stopped the Grendel sorcerers from raising the spirits of the drowned as a spectral army, and exorcised the ghosts bound to the island. However, many of the Osseini priests who tended the island were slain or enslaved.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Spring_Equinox_winds_of_war#major-conjunctions",
+"what": "Assault the unusual site on the island, which is defended by Grendel heavy infantry.",
+"where": "Pillars of the Osseini, Isle of the Osseini, Cazar Straits, Feroz"
+},
+{
+"foe": "Druj",
+"more": [],
+"name": "Twilight Way",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Spring_Equinox_winds_of_war#major-conjunctions",
+"what": "Strike along the road through the Twilight Gate that the Druj used for their invasion, under the oppressive effects of the Black Plateau.",
+"where": "Twilight Way, Ossuary, Spiral"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Spring_Equinox_winds_of_war",
+"k": [
+{
+"foe": "the vallorn",
+"more": [],
+"name": "Darkening Boughs wayhouse",
+"out": "The wayhouse was turned into a fortified sanctuary that gives respite to those travelling through the vallorn.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#keep-breathing",
+"what": "Strike against the vallorn's forces to secure the wayhouse at Darkening Boughs.",
+"where": "Darkening Boughs, Brocéliande"
+},
+{
+"foe": "the vallorn",
+"more": [],
+"name": "Herald of the North Weaver Wood",
+"out": "The herald was destroyed, so it could no longer strengthen the vallornspawn attacking Boar's Dell.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#keep-breathing",
+"what": "Destroy the herald of the North Weaver Wood that was strengthening the vallornspawn attacking Boar's Dell.",
+"where": "North Weaver Wood, Brocéliande"
+},
+{
+"foe": "Druj",
+"more": [],
+"name": "Safe haven in the Barrens",
+"out": "The safe haven held, and children rescued from Drycastle stopped there on their way to the Lower Tarn Valley.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#the-hare",
+"what": "Secure a safe haven in the Barrens.",
+"where": "The Barrens"
+}
+],
+"key": "0ff3e34fd0c32af7"
+},
+"383YE Summer": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war",
+"b": [
+{
+"foe": "Grendel",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#the-world-is-not-enough",
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#circle-and-track",
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#bronze"
+],
+"name": "Scorrero Bluffs",
+"out": "The heroes stopped the Grendel from seizing the Scorrero crossing, so the Grendel could not block land movement between Madruga and Oranseri. The Grendel still held northern Feroz, forcing Imperial armies to go round through Segura.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#battle-in-me-28conjunctions29",
+"what": "Take the high ground above the Scorrero River to control the area, defend the crossing, or engage the Grendel forces in the region.",
+"where": "Scorrero Bluffs, northern Oranseri, Feroz"
+},
+{
+"foe": "",
+"more": [],
+"name": "Ambergris Valley",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#battle-in-me-28conjunctions29",
+"what": "Travel to the Ambergris Valley, a fertile headwater of the Scorrero settled by Zemress Islanders, to strike against the barbarians.",
+"where": "Ambergris Valley, Yellow Chase, Segura"
+},
+{
+"foe": "Jotun",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#game-information-3a-kahraman",
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war#circle-and-track"
+],
+"name": "Rojota Road",
+"out": "The heroes helped to relieve the garrison of Fort Braydon. The Jotun later withdrew from Serra Damata, and Kahraman became entirely Imperial again.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#battle-in-me-28conjunctions29",
+"what": "Intercept a force of Jotun warriors following the road south-east past Rojota, helping the hard-pressed Fort Braydon garrison.",
+"where": "Rojota Road, Serra Briante, Kahraman"
+},
+{
+"foe": "Jotun",
+"more": [],
+"name": "Fallen Thorn Stead",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#battle-in-me-28conjunctions29",
+"what": "Strike at Fallen Thorn Stead, an important meeting point for the Jotun Jarls who control southern Liathaven.",
+"where": "Fallen Thorn Stead, Western Scout, Liathaven"
+},
+{
+"foe": "",
+"more": [],
+"name": "The Heartway",
+"out": "Not taken",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war#battle-in-me-28conjunctions29",
+"what": "Travel deep into the forests of Westwood to the Heartway, an area saturated by Spring magic flowing out of Liath's Heart (Saturday only).",
+"where": "Heartway, Westwood, Liathaven"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war",
+"k": [],
+"key": "803e82b3266a9d20"
+},
+"383YE Winter": {
+"after": "https://www.profounddecisions.co.uk/empire-wiki/384YE_Spring_Equinox_winds_of_war",
+"b": [
+{
+"foe": "Lasambrian Jotun (Escuta and Corazón)",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war#game-information-3a-segura-and-feroz",
+"https://www.profounddecisions.co.uk/empire-wiki/All_the_way#maybe-tomorrow-is-a-better-day"
+],
+"name": "The Caida dig-site",
+"out": "The Imperial heroes were repulsed and the orcs' excavations proved fruitful. The Lasambrian Jotun recovered relics of their ancestors, then abandoned Anduz and withdrew from Segura.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war#the-game",
+"what": "Reach the Lasambrian Jotun excavation at the Caida and discover or disrupt why the orcs are digging there, where the shaman Junda the Grim is present.",
+"where": "The Caida, northern part, hills south of Yellow Chase near the border with Reinos, Segura"
+},
+{
+"foe": "Jotun and human Yegarra (Hordalant and Mournwold)",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war#participation-3a-bregasland",
+"https://www.profounddecisions.co.uk/empire-wiki/False_kings#where-do-we-draw-the-line3f",
+"https://www.profounddecisions.co.uk/empire-wiki/False_kings#illusion-and-dream",
+"https://www.profounddecisions.co.uk/empire-wiki/False_kings#game-information"
+],
+"name": "The Battle of Miresend",
+"out": "Imperial heroes brought a large number of Jotun and Yegarra to battle and recovered part of the equipment meant to arm Bregas rebels. This dampened the impact of Mathilda Fisher's words and led the Jotun to fall back to defensive positions.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war#homeward-bounders",
+"what": "Engage and disrupt the Yegarra force gathered near Fisher's Rock, damaging the credibility of Mathilda Fisher and Steven of Sarcombe before locals could join them.",
+"where": "Miresend, North Fens, near Fisher's Rock, Bregasland"
+},
+{
+"foe": "Druj",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/Carnival_of_rust#late-goodbye-28battle-opportunity29"
+],
+"name": "The Halls of Lutum",
+"out": "The miasma pillars, now called the Bulwark of Lutum, were not destroyed at the Winter Solstice; a further opportunity to deal with them was offered at the Spring Equinox.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war#power-of-three",
+"what": "Destroy the central miasma pillars for Clypion and aid the escape of several hundred Urizeni warriors held captive beneath the ruined Halls.",
+"where": "Halls of Lutum, south-western hills of Clypion, Zenith"
+},
+{
+"foe": "Jotun (Yegarra of Eisa Winterborn and the Skjaldirborn)",
+"more": [
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war#game-information-3a-skarsind",
+"https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war#participation-3a-skarsind",
+"https://www.profounddecisions.co.uk/empire-wiki/384YE_Spring_Equinox_winds_of_war#in-the-west",
+"https://www.profounddecisions.co.uk/empire-wiki/Given_and_denied#locking-up-the-sun",
+"https://www.profounddecisions.co.uk/empire-wiki/Given_and_denied#game-information"
+],
+"name": "The Battle for Pakaanan's Pass",
+"out": "Immediately after the Winter Solstice the Jotun collapsed the western end of Pakaanan's Pass, destroying the Clattering Gulley and the Krampushall and closing passage between Skarsind and Sermersuaq.",
+"u": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war#hidden-turnings",
+"what": "Reach Pakaanan's Pass and stop the Jotun bringing down the mountains to seal the pass and destroy the Clattering Gulley.",
+"where": "Pakaanan's Pass, near the Clattering Gulley, Skarsind"
+}
+],
+"before": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war",
+"k": [],
+"key": "fb491451eb947326"
+}
+}
