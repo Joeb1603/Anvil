@@ -97,7 +97,9 @@ function invariants(phone) {  // runs in the page
     for (let n = w.nextNode(); n; n = w.nextNode()) {
       const m = /^[.,;:!?)]/.exec(n.textContent); if (!m || !n.previousSibling) continue;
       const r = document.createRange(); r.setStart(n, 0); r.setEnd(n, 1); const a = r.getBoundingClientRect();
-      const prev = n.previousSibling.getBoundingClientRect ? n.previousSibling.getBoundingClientRect() : null;
+      // compare with the last line of what comes before (a link can wrap over two lines)
+      const pr = n.previousSibling.getClientRects ? [...n.previousSibling.getClientRects()] : [];
+      const prev = pr.length ? pr[pr.length - 1] : null;
       if (prev && a.top > prev.top + prev.height / 2) { out.push(`"${m[0]}" starts a line on its own after "${n.previousSibling.textContent.slice(-20)}"`); break; }
     }
   }
@@ -139,7 +141,11 @@ const ACTIONS = {
   'follow a link in the panel': async p => { const n = await p.locator('#pbody .plink:visible').count(); if (!n) return null; const l = p.locator('#pbody .plink:visible').nth(Math.floor(rnd() * Math.min(n, 12))); const t = await l.textContent(); await l.click(); return t; },
   'follow a link in the card': async p => { const n = await p.locator('#peek .plink:visible').count(); if (!n) return null; const l = p.locator('#peek .plink:visible').nth(Math.floor(rnd() * n)); const t = await l.textContent(); await l.click(); return t; },
   // a battle, skirmish or campaign from a list or callout opens its fight card, which must name a fight and show the wiki's record
-  'open a fight': async (p, ph) => { const l = p.locator('#pbody .fbtn:visible, #peek .fbtn:visible'); const n = await l.count(); if (!n) return null;
+  'open a fight': async (p, ph) => { const l = p.locator('#pbody .fbtn:visible, #peek .fbtn:visible'); let n = await l.count();
+    if (!n) { // open the season's fighting folds, as a person looking for the fighting would
+      const f = p.locator('#pbody details:not([open]) > summary:visible').filter({ hasText: /^(Military action|Battles|Skirmishes)/ });
+      if (!await f.count()) return null; const s = f.first(); await s.scrollIntoViewIfNeeded(); ph ? await s.tap() : await s.click(); await p.waitForTimeout(400);
+      n = await l.count(); if (!n) return null; }
     const b = l.nth(Math.floor(rnd() * n)); const t = (await b.textContent()).trim(); await b.scrollIntoViewIfNeeded(); ph ? await b.tap() : await b.click(); await p.waitForTimeout(500);
     if (!await p.locator('#peek .ffacts').count()) fightMiss = `"${t}" didn't open a fight card`;
     else if (!(await p.locator('#peek-h').textContent()).trim()) fightMiss = `the fight card for "${t}" has no title`;
