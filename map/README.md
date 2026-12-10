@@ -120,7 +120,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   names, ignore clicks and fade with the land when a card dims the map. River and lake names appear only from
   the territory zoom (and never in Nations or None labels), are placed only where they hit no other name, and
   follow the river; a named river (the River of Sighs, the Gancio, the Couros...) or lake that has a wiki page
-  opens that place when clicked. Every build checks the water (`water.problems` in `mapbuilder/water.py`): no gap
+  opens that place when clicked, and the map pans (without zooming in) to show its region if that is off screen. Every build checks the water (`water.problems` in `mapbuilder/water.py`): no gap
   over 6 miles along a river, every river ending exactly on the sea, lake or river it flows into, no river
   crossing the sea or another lake, no bend sharper than 55° (unless that river is marked as meandering), no
   river doubling back on itself in a tiny hook (over 100° within 1.5 miles), no river crossing itself, no two mouths within 12 miles, and lakes not overlapping each other or the sea.
@@ -185,7 +185,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   and armies sent at the top, then changes of control and events); the place's lands (towns, regions, exploration)
   where a nation lists its lands; then Earlier history.
 - **Phones:** long lists fold, closed until tapped (the season's Territories table, a territory's Regions, a
-  nation's Lands, under its region count), and a card's overview shows two lines and "More". The armies-sent and
+  nation's Lands, under its region count), and a card's overview shows its first sentence (or first words, ending on a
+  whole word) and "More". The armies-sent and
   fighting dashes stay at full strength whatever is selected.
 - **Earlier history tab:** dated entries from before play began; each place name opens its card.
 - **Season summaries:** the season overview (Info tab, nothing selected) opens with a headline and two short
@@ -264,7 +265,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   names open a card on the map, beside the panel (across the top of the map on phones, with the info sheet folded down until you close it), with who holds
   it, any fighting and that season's events there; the map moves to it, outlines it with a dashed
   line and fades everything else. The panel is untouched. Close the card (×, Esc or empty map) and the view goes back to where
-  it was; "Open in Info" selects it instead. Following a place name inside the card opens that place in the card,
+  it was; "Open in Info" selects it instead (from an event's page, the panel then offers "← Back to" the event).
+  A card doesn't link its own name, and a card with more below fades at its foot. Following a place name inside the card opens that place in the card,
   with "← Back to …" at the top to step back through the places you opened, each scrolled to where you left it
   with its folds as you left them. A nation's card has its latest gains and losses in a fold, like its events. The map moves each place into the
   middle of the part you can see beside the card (or below it on phones), sliding past its edges if needed. The card always describes the season on the timeline:
@@ -276,11 +278,14 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     names a region ("Secure Beladrarsh") marks just that region when every army sent to the territory names one;
     otherwise the whole territory. Each territory's mark stays until a Wind of War of that season names it, so the map
     goes from intent to results territory by territory as the reports come out. A mark still there at the next Anvil
-    stays on that season only (the build lists these; there are three in the whole history).
+    stays on that season only, as "Armies sent, no fighting reported" (the build lists these); only the newest season
+    says "not yet reported".
   - **Fighting reported** (cross-hatching, with a bold dashed border round each season's whole hatched area,
     neighbouring regions merged; `fightEdge` in data.json): a region changed hands through fighting that season (conquered,
     liberated or lost; a territory-level change counts for all its regions), or a Wind of War that season names it
-    and armies were sent into its territory, so defences that held, stalemates and raids count too. Peaceful changes
+    and armies were sent into its territory, so defences that held, stalemates and raids count too. From 384YE each
+    season's "<season> winds of war" page is an index of rules and tables beside the reports, so a territory named
+    only there isn't counted (`war_reports`). Peaceful changes
     (ceded, assigned, abandoned) and regions a report merely mentions aren't fighting. Battles fought at Anvil itself
     stay in the season panel, off the map.
   - The season overview's Pre-Anvil has a "Military action" fold listing both. Each entry's title (the written

@@ -710,6 +710,18 @@ def polylabel_of(g):
 FIGHT_KINDS = ("conquered", "liberated", "lost")  # changes of control won or lost by fighting
 
 
+def war_reports(events):
+    """The season's Wind of War reports. From 384YE each season's "<season> winds of war" page is an index (rules,
+    tables, battle opportunities) beside the reports themselves, so a territory named only there (a rule about its
+    borders, say) has no report of fighting; before then that page is the report."""
+    import re
+    wars = [e for e in events if e["type"] == "Wind of War"]
+    per = {}
+    for e in wars:
+        per[e["event"]] = per.get(e["event"], 0) + 1
+    return [e for e in wars if not (re.search(r"^\d+YE .*winds of war$", e["title"], re.I) and per[e["event"]] > 1)]
+
+
 def contested(state, seasons, events, changes, orders, regions):
     """{territory: {region: {season index: [sources]}}}: where fighting is reported, region by region.
 
@@ -718,7 +730,8 @@ def contested(state, seasons, events, changes, orders, regions):
       whole territory counts for each of its regions), or
     - a Wind of War that season names it, and the previous event's orders sent fighting armies into its territory
       (defences that held, stalemates and raids count, not just changes). A report naming only the territory counts
-      for every region of it.
+      for every region of it. A season's index page of the Winds of War (rules and tables, beside the reports) doesn't
+      count.
     Peaceful changes (ceded, assigned, abandoned and so on) aren't fighting, and a region a report merely mentions,
     with no armies there, isn't either.
     """
@@ -730,9 +743,7 @@ def contested(state, seasons, events, changes, orders, regions):
             for r in ([c["r"]] if c.get("r") else regions[c["t"]]):
                 if r in regions[c["t"]]:
                     add(c["t"], r, c["s"], c.get("src") or "Changes of control")
-    for e in events:
-        if e["type"] != "Wind of War":
-            continue
+    for e in war_reports(events):
         i = idx[e["event"]]
         for t, rs in e["places"].items():
             if t in regions and t in orders.get(i, {}):
@@ -784,9 +795,8 @@ def armies_sent(seasons, events, orders):
     """The armies sent into each territory that no Wind of War of the season names yet: the map's "armies sent"
     marks, which clear territory by territory as the reports come out. In a past season anything left is a gap."""
     named = {}
-    for e in events:
-        if e["type"] == "Wind of War":
-            named.setdefault(e["event"], set()).update(e["places"])
+    for e in war_reports(events):
+        named.setdefault(e["event"], set()).update(e["places"])
     out = {}
     for i, ts in orders.items():
         for t, armies in ts.items():

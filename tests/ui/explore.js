@@ -87,6 +87,18 @@ function invariants(phone) {  // runs in the page
       if (heavy) out.push(`two places lit: the card shows "${(pk.querySelector('h3') || {}).textContent}" but the selected territory keeps its heavy border`);
       if (cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05 && r.width > 0)
         out.push(`two places lit: the card shows "${(pk.querySelector('h3') || {}).textContent}" but "${st.sel ? (st.sel.town || st.sel.r || st.sel.t) : st.iso}" is still outlined`); } }
+  // the page itself never scrolls (only its panels do): a few stray pixels shift everything when a control is used
+  if (!phone && document.documentElement.scrollHeight > innerHeight + 1) out.push(`the page is ${document.documentElement.scrollHeight - innerHeight}px taller than the window, so it can scroll`);
+  // a card doesn't link its own name: tapping it would only reopen the same card
+  { const pk = document.getElementById('peek'), t = pk && !pk.hidden && (pk.querySelector('#peek-h') || {}).textContent;
+    if (t) { const self = [...pk.querySelectorAll('button.plink')].find(b => b.textContent.trim() === t.trim()); if (self) out.push(`the card for "${t}" links its own name`); } }
+  // a fold with nothing in it, but filters to filter it by
+  for (const d of document.querySelectorAll('#pbody details[open], #peek details[open]'))
+    if (d.querySelector(':scope > .evtypes') && !d.querySelector('.ev, .pev') && /\(0\)/.test((d.querySelector('summary') || {}).textContent || '')) {
+      const all = d.querySelector('.empty'); if (all && !/types shown/.test(all.textContent)) out.push(`"${d.querySelector('summary').textContent}" offers type filters over nothing`); }
+  // armies sent in a season whose Winds of War are out aren't "not yet reported"
+  { const SS = (window.__ATLAS__ || {}).seasons || [];
+    if (SS.length && st.s < SS.length - 1 && /Armies sent, not yet reported/.test(document.body.innerText)) out.push(`a past season (${SS[st.s]}) says "Armies sent, not yet reported"`); }
   // a place reached from another place or nation offers a way back to it
   if (st.sel && st.tab === 'place' && st.back.length && !(phone && st.sheet === 'closed') && !document.querySelector('#pbody button.back'))
     out.push(`no Back button on "${st.sel.town || st.sel.r || st.sel.t}", reached from another place`);
