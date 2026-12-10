@@ -586,6 +586,7 @@ def build(archive_links=True):
     front, nlabels = frontiers.compute(terr, shapes, state, seasons, SEAS, side_of, view,
                                        lambda h: None if h in ("Unknown", "Uncontrolled") else h)
     orders = army_orders(seasons, set(terr), regions)
+    unfought(ctl["changes"])
     data_contested = contested(state, seasons, ev["events"], ctl["changes"], orders, regions)
     data_sent = armies_sent(seasons, ev["events"], orders)
     for i in sorted(data_sent):
@@ -710,6 +711,20 @@ def polylabel_of(g):
 FIGHT_KINDS = ("conquered", "liberated", "lost")  # changes of control won or lost by fighting
 
 
+def unfought(changes):
+    """A territory page can call a change "liberated" that the season's reports say was given up unfought (the Jotun
+    abandoning Mitwold in 388YE). Where a report's change of the same territory to the same holder, a season either
+    side, is peaceful, the page's change is marked nf (not fighting): it still paints the map, but isn't fighting."""
+    for c in changes:
+        if c.get("from") == "territory page" and c.get("kind") in FIGHT_KINDS:
+            for o in changes:
+                if (o is not c and o.get("from") != "territory page" and o["t"] == c["t"] and o.get("h") == c.get("h")
+                        and abs(o["s"] - c["s"]) <= 1 and o.get("kind") not in FIGHT_KINDS + ("status",)
+                        and (not o.get("r") or not c.get("r") or o["r"] == c["r"])):
+                    c["nf"] = 1
+                    break
+
+
 def war_reports(events):
     """The season's Wind of War reports. From 384YE each season's "<season> winds of war" page is an index (rules,
     tables, battle opportunities) beside the reports themselves, so a territory named only there (a rule about its
@@ -739,7 +754,7 @@ def contested(state, seasons, events, changes, orders, regions):
     out = {}
     add = lambda t, r, i, why: out.setdefault(t, {}).setdefault(r, {}).setdefault(i, []).append(why) if why not in out.get(t, {}).get(r, {}).get(i, []) else None
     for c in changes:
-        if c.get("kind") in FIGHT_KINDS and c["t"] in regions:
+        if c.get("kind") in FIGHT_KINDS and not c.get("nf") and c["t"] in regions:
             for r in ([c["r"]] if c.get("r") else regions[c["t"]]):
                 if r in regions[c["t"]]:
                     add(c["t"], r, c["s"], c.get("src") or "Changes of control")

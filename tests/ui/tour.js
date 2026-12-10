@@ -44,7 +44,8 @@ fs.mkdirSync(OUT, { recursive: true });
     // on a big screen Pre-Anvil and At Anvil start open, on a phone closed
     { const pre = p.locator('#pbody details.part').first(); if (await pre.count()) { const open = await pre.evaluate(e => e.open);
         if (open === phone) errors.push(`${name}: Pre-Anvil starts ${open ? 'open' : 'closed'}; it should be ${phone ? 'closed on a phone' : 'open on a big screen'}`); } }
-    for (const f of ['Pre-Anvil', 'Military action', 'At Anvil']) if (await openFold(f)) await shot('season_' + f.toLowerCase().replace(/[ -]/g, '_'), `#pbody details[open] > summary:has-text("${f}")`);
+    // (on a big screen Pre-Anvil is open already and in the first shot)
+    for (const f of ['Pre-Anvil', 'Military action', 'At Anvil']) if (await openFold(f) && (phone || f !== 'Pre-Anvil')) await shot('season_' + f.toLowerCase().replace(/[ -]/g, '_'), `#pbody details[open] > summary:has-text("${f}")`);
     { const mil = p.locator('#pbody .mil .plink').first();  // a place in the military list opens its card
       if (await mil.count()) { const n = (await mil.textContent()).trim(); await mil.scrollIntoViewIfNeeded(); phone ? await mil.tap() : await mil.click(); await p.waitForTimeout(900);
         if ((await p.locator('#peek-h').textContent().catch(() => '')).trim() !== n) errors.push(`${name}: ${n} in Military action didn't open its card`);
@@ -70,7 +71,7 @@ fs.mkdirSync(OUT, { recursive: true });
     await shot('season_after_folds', '#pbody h3:has-text("Territories")');
     // the latest season
     for (let i = 0; i < 2; i++) { await p.locator('button[aria-label="Next season"]:visible').first().click(); await p.waitForTimeout(400); }
-    await shot('latest_season', '#pbody .ssum');
+    await shot('latest_season_top'); await shot('latest_season', '#pbody .ssum');
     // a nation, a territory, a region, each from the top and at its events
     await search('Wintermark'); await shot('nation_top');
     await fold('Key history'); await shot('nation_key_history', '#pbody details.khist'); await fold('Key history');
@@ -99,7 +100,10 @@ fs.mkdirSync(OUT, { recursive: true });
     phone ? await tb.tap() : await tb.click(); await p.waitForTimeout(1000); await sheet();
     if (await p.locator('#peek:not([hidden])').count()) errors.push(`${name}: "${tn}" from Towns and places opened a card instead of its page`);
     if ((await p.locator('#pbody h2').first().textContent()) !== tn) errors.push(`${name}: "${tn}" from Towns and places didn't open its page in the panel`);
-    await shot('town_page'); await openEvents(); await shot('town_events', '#pbody .evtypes');
+    await shot('town_page'); await openEvents();
+    // a town with nothing this season: its events are in Earlier history
+    if (!(await p.locator('#pbody > details.hist > summary', { hasText: /^Events \(/ }).count())) { await fold('Earlier history'); await fold('Events ('); }
+    await shot('town_events', '#pbody details[open] .ev');
     await p.locator('#pbody').evaluate(e => e.scrollTop = 0); await p.locator('#pbody button.back').click(); await p.waitForTimeout(800); await sheet();
     if ((await p.locator('#pbody h2').first().textContent()) !== 'Gravenmarch') errors.push(`${name}: Back from ${tn} didn't return to Gravenmarch`);
     { const s1 = await p.locator('#pbody').evaluate(e => e.scrollTop);  // Back puts the reader where they were
@@ -146,7 +150,7 @@ fs.mkdirSync(OUT, { recursive: true });
     // every hatched region has a reason: a change of control through fighting, or a war report plus armies sent there
     { const bad = await p.evaluate(() => { const A = window.__ATLAS__, out = [];
         for (const [t, rs] of Object.entries(A.contested || {})) for (const [r, v] of Object.entries(rs)) for (const i of Object.keys(v)) {
-          const fought = A.control.changes.some(c => c.s == i && c.t === t && (!c.r || c.r === r) && ["conquered", "liberated", "lost"].includes(c.kind));
+          const fought = A.control.changes.some(c => c.s == i && c.t === t && (!c.r || c.r === r) && ["conquered", "liberated", "lost"].includes(c.kind) && !c.nf);
           const reported = A.events.some(e => e.s == i && e.ty === "Wind of War" && e.pl[t] && (!e.pl[t].length || e.pl[t].includes(r)));
           const armies = ((A.ordered || {})[i] || []).includes(t);
           if (!fought && !(reported && armies)) out.push(`${t}/${r} in ${A.seasons[i]}`); }
@@ -162,7 +166,7 @@ fs.mkdirSync(OUT, { recursive: true });
     { const lit = await p.evaluate(() => [...document.querySelectorAll('#map path.sea:not(.wrip)')].filter(e => !e.classList.contains('dim')).length);  // sea territories fade with the land
       if (await p.locator('#peek:not([hidden])').count() && lit) errors.push(`${name}: a card is open but ${lit} sea${lit === 1 ? '' : 's'} didn't fade with the land`); }
     const a2 = await tapLink('#peek'); await hop('3_card_' + a2);
-    const a3 = await tapLink('#peek'); await hop('4_card_' + a3);
+    const a3 = await tapLink('#peek'); if (a3) await hop('4_card_' + a3);  // a card with no other place named has nowhere to go
     if (await p.locator('#peek .pback').count()) { const want = lastTop; await p.locator('#peek .pback').click(); await hop('5_card_back');
       const got = await p.locator('#peek').evaluate(e => e.scrollTop);
       if (Math.abs(got - want) > 40) errors.push(`${name}: the card's Back went to scroll ${Math.round(got)}, not back to where the reader was (${Math.round(want)})`); }
@@ -170,7 +174,14 @@ fs.mkdirSync(OUT, { recursive: true });
     // 2: an event, a place in it, its card, then Open in Info
     await search('Only forward'); await hop('7_event');
     const a4 = await tapLink('#pbody'); await hop('8_card_' + a4);
-    if (await p.locator('#peek .open').count()) { await p.locator('#peek .open').click(); await sheet(); await hop('9_open_in_info'); }
+    if (await p.locator('#peek .open').count()) { await p.locator('#peek .open').click(); await p.waitForTimeout(900);
+      // what the panel now shows is outlined in the part of the map still showing (above a phone's sheet)
+      const seen = await p.evaluate(() => { const m = document.getElementById('map').getBoundingClientRect(), pn = document.getElementById('panel').getBoundingClientRect();
+        const sl = document.querySelector('.selline'), r = sl && sl.getBoundingClientRect(); if (!r || !r.width) return 'no outline';
+        const bottom = innerWidth <= 860 && document.getElementById('panel').dataset.sheet !== 'closed' ? Math.min(m.bottom, pn.top) : m.bottom;
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2; return cx > m.left && cx < m.right && cy > m.top && cy < bottom ? '' : 'off the visible map'; });
+      if (seen) errors.push(`${name}: after Open in Info the place's outline is ${seen}`);
+      await sheet(); await hop('9_open_in_info'); }
     // 3: rivers and lakes. Zoomed out (nation names) they carry no names; zoomed in, their names sit only where
     // no other name is, and a river's name opens its place
     await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);

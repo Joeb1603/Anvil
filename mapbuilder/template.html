@@ -205,7 +205,7 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
 .peek .ptop .pback { padding: 0; margin-right: auto; flex: none; }
 .peek .ptop > span { margin-right: auto; }
 .peek .xnote { border: 0; background: none; padding: 4px 0; font: inherit; font-size: .8rem; line-height: 1.25; color: var(--muted); cursor: pointer;
-  text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  text-align: right; min-width: 0; }  /* beside a Back button it wraps rather than losing its end */
 .peek .x { border: 1px solid var(--line); background: var(--sunk); border-radius: 6px; width: 28px; height: 28px; cursor: pointer; flex: none; }
 .peek .sub { color: var(--muted); font-size: .82rem; }
 .peek .pev { border-top: 1px solid var(--line); padding: 6px 0; }
@@ -286,6 +286,7 @@ details.hist.sub { margin-top: 8px; background: var(--surface); padding: 4px 8px
 details.hist.sub > summary { font-weight: 600; font-size: .92rem; }
 .psum { margin: 8px 0 2px; }
 .evtypes { margin: 2px 0 8px; }
+.callout + .empty { margin-top: 8px; }
 .evtypes .psh { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
 .towns { margin: 6px 0 2px; font-size: .92rem; line-height: 1.6; }
 .towns > summary { cursor: pointer; }  /* the same plain fold as Key history above it */
@@ -321,6 +322,7 @@ details.hist.part { margin-top: 10px; }
 .fsum p { margin: 0 0 2px; }
 .ffacts { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; font-size: .86rem; }
 .ffacts p { margin: 2px 0; }
+.fobj { color: var(--ink) !important; margin-top: 2px; }
 .ffacts .src { margin-top: 4px; }
 #peek .pev button.linkish { text-align: left; font-weight: 600; }
 .towns .tk { color: var(--muted); font-size: .8em; }
@@ -612,9 +614,12 @@ function init(D) {
   // where fighting is reported: the reports, by name, and why the map counts it
   const andList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
   const fightFrom = (t, rs, s) => {
-    const src = [...new Set(rs.flatMap(r => fightAt(t, r, s) || []))].map(x => `“${x}”`);
-    const moved = D.control.changes.some(c => c.t === t && c.s === s && c.kind !== "status" && (!c.r || rs.includes(c.r)));
-    return `Reported in ${andList(src)}.` + (moved ? " It changed hands through the fighting." : " The armies sent here at the last Anvil are in that report."); };
+    const evTitle = x => { const lx = x.toLowerCase(), e = D.events.find(y => y.ti.toLowerCase() === lx); return e ? e.ti : x; };
+    const src = [...new Set(rs.flatMap(r => fightAt(t, r, s) || []))].filter(x => x !== "Changes of control")
+      .map(x => / \(territory page\)$/.test(x) ? `the ${x.replace(/ \(territory page\)$/, "")} page` : `“${evTitle(x)}”`);
+    const moved = D.control.changes.some(c => c.t === t && c.s === s && /^(conquered|liberated|lost)$/.test(c.kind) && !c.nf && (!c.r || rs.includes(c.r)));
+    return (src.length ? `Told in ${andList(src)}. ` : "") + (moved ? "It changed hands through the fighting."
+      : `The armies sent here at the last Anvil feature in ${src.length > 1 ? "these reports" : "it"}.`); };
   const sentText = (t, s) => { const a = sentAt(t, s); if (!a) return "";
     return `${a.length} arm${a.length === 1 ? "y" : "ies"} sent here at Anvil in ${S[s - 1]}: ` + a.map(x => `${x.a} (${x.x})`).join(", ")
       + (s < S.length - 1 ? ". The Winds of War reported no fighting here." : ". The fighting isn't reported until the Winds of War before the next event."); };
@@ -737,11 +742,8 @@ function init(D) {
         select(best.t, best.r || "", false, false, w.n);
         // the place it belongs to may lie off screen (a river's name can sit far down its course): bring the region
         // and the name both into view, without zooming in
-        const R_ = byName[best.t].regions.find(x => x.name === best.r), [ax, ay, aw, ah] = viewArea();
-        if (R_) { const [cx, cy] = R_.centre, sx = st.x + cx * st.k, sy = st.y + cy * st.k;
-          if (sx < ax + aw * .1 || sx > ax + aw * .9 || sy < ay + ah * .1 || sy > ay + ah * .9) {
-            const b = bboxOf(R_.curPolys || R_.polys), x0 = Math.min(b[0], at[0]), y0 = Math.min(b[1], at[1]);
-            frameBox([x0, y0, Math.max(b[0] + b[2], at[0]) - x0, Math.max(b[1] + b[3], at[1]) - y0], st.k, 1); } } }); } }
+        const R_ = byName[best.t].regions.find(x => x.name === best.r);
+        if (R_) keepInView(R_.curPolys || R_.polys, at); }); } }
   // a dark layer under the land: faded places show it through, so they go darker in light mode as well as dark
   const dimWorld = el("rect", { class: "dimworld", x: -5000, y: -5000, width: 12000, height: 12000, style: "display:none" }); gLand.before(dimWorld);
   const dimBack = el("path", { class: "dimback", d: T.map(t => pathOf(t.polys)).join(""), style: "display:none" }); gLand.prepend(dimBack);  // the dashed border round each season's hatched area
@@ -1539,6 +1541,15 @@ function init(D) {
     while (got.off > 0.12 && k * 1.15 <= Math.min(maxK, Math.max(fit * 0.95, 1.15))) { k *= 1.15; got = place(k); }
     moveTo(got.end.k, got.end.x, got.end.y);
   }
+  // move the map (never zooming in) only if a place's middle is outside the part of the map that can be seen;
+  // also: a point that should stay in view with it (a river's name)
+  function keepInView(polys, also) {
+    const b = bboxOf(polys), cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2, [ax, ay, aw, ah] = viewArea();
+    const sx = st.x + cx * st.k, sy = st.y + cy * st.k;
+    if (sx > ax + aw * .1 && sx < ax + aw * .9 && sy > ay + ah * .1 && sy < ay + ah * .9) return;
+    const x0 = also ? Math.min(b[0], also[0]) : b[0], y0 = also ? Math.min(b[1], also[1]) : b[1];
+    const x1 = also ? Math.max(b[0] + b[2], also[0]) : b[0] + b[2], y1 = also ? Math.max(b[1] + b[3], also[1]) : b[1] + b[3];
+    frameBox([x0, y0, x1 - x0, y1 - y0], st.k, 1); }
   const bboxOf = polys => { const xs = polys.flat().map(p => p[0]), ys = polys.flat().map(p => p[1]);
     const x0 = Math.min(...xs), y0 = Math.min(...ys); return [x0, y0, Math.max(...xs) - x0, Math.max(...ys) - y0]; };
   function focusOn(t) { frameBox(t.bbox); }
@@ -1735,7 +1746,7 @@ function init(D) {
   // whole word); null when the summary is that short already
   function leadOf(o) {
     const m = /^.+?[.!?](?=\s+[A-Z“"‘(])/.exec(o); let t = m ? m[0] : o;
-    if (t.length > 190) { t = t.slice(0, 180); t = t.slice(0, t.lastIndexOf(" ")).replace(/[,;:—–-]+$/, "") + "…"; }
+    if (t.length > 125) { t = t.slice(0, 110); t = t.slice(0, t.lastIndexOf(" ")).replace(/[,;:—–-]+$/, "") + "…"; }  // the phone card is short
     return t.length < o.length - 5 ? t : null; }
   function placeSummary(key, url, compact) {
     const x = PLACE[key]; if (!x || !(x.o || x.s)) return document.createDocumentFragment();
@@ -1773,10 +1784,15 @@ function init(D) {
   }
   const KIND = { city: "City", town: "Town", village: "Village", landmark: "Landmark" };
   // the town's summary block (or its one-line note until the summaries arrive)
-  function townSummary(t, r, n, x) {
+  function townSummary(t, r, n, x, compact) {
     needTowns();
     const sum = TOWNSUM && TOWNSUM[`${t.name}/${r}/${n}`], d = h("div", { className: "psum" });
-    d.append(sum ? para("", sum.s, { pl: {} }) : h("p", { textContent: x.note || "" }));
+    const full = sum ? para("", sum.s, { pl: {} }) : h("p", { textContent: x.note || "" }); d.append(full);
+    const lead = sum && compact && phone() && leadOf(sum.s);
+    if (lead) {  // a card on a phone: the first sentence and "More", as for regions and territories
+      const sv = para("", lead, { pl: {} }); full.hidden = true; full.before(sv);
+      const more = h("button", { className: "linkish moreov", textContent: "More", onclick: ev => { ev.stopPropagation();
+        full.hidden = !full.hidden; sv.hidden = !full.hidden; more.textContent = full.hidden ? "More" : "Less"; } }); d.append(more); }
     const src = h("div", { className: "src" }, sum ? "Summary written by AI from the wiki. " : "");
     src.append(h("a", { href: placeUrl(t, r), target: "_blank", rel: "noopener", textContent: "Read the wiki\u00a0page\u00a0→" })); d.append(src);
     return d;
@@ -1875,7 +1891,7 @@ function init(D) {
         onclick: () => peek({ kind: "r", name: r, t: t.name, r }) }), `, ${t.name}`));
       const hid = holderAt(t.name, r, st.s);
       pk.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r}: ${heldBy(hid)} in ${S[st.s]}` })));
-      pk.append(townSummary(t, r, target.town, x));
+      pk.append(townSummary(t, r, target.town, x, true));
       const evs = townEvents(x).filter(e => e.s <= st.s), later = (x.ev || []).length - evs.length;
       cardEvents(pk, `Events naming it up to ${S[st.s]}`, evs, true, () => ({ k: "r", id: t.name + "/" + r }));
       if (later) pk.append(h("div", { className: "empty", textContent: `${later} later; move the timeline forward to see them.` }));
@@ -1905,14 +1921,17 @@ function init(D) {
     }
     if (target.kind !== "f") pk.append(h("button", { className: "open", textContent: "Open in Info", onclick: () => {
       const tg = peekState.target; endPeek(false);
-      if (tg.kind === "n") pickNation(tg.name, "map"); else { select(tg.t, tg.kind === "r" || tg.kind === "p" ? tg.r : "", false, false, tg.kind === "p" ? tg.town : ""); } } }));
+      if (tg.kind === "n") pickNation(tg.name, "map"); else { select(tg.t, tg.kind === "r" || tg.kind === "p" ? tg.r : "", false, false, tg.kind === "p" ? tg.town : "");
+        // the info sheet comes up on a phone: keep the place in the part of the map still showing
+        const T_ = byName[tg.t], R_ = T_ && (tg.r ? T_.regions.find(x => x.name === tg.r) : null);
+        if (T_) requestAnimationFrame(() => keepInView(R_ ? R_.curPolys || R_.polys : T_.curPolys || T_.polys)); } } }));
     pk.scrollTop = refresh ? pkTop : back && target.top ? target.top : 0;  // a new place starts at its top; a redraw (a season change) stays put
     // one place lit at a time: the card's place, not also the panel's selection of somewhere else
     $("mapwrap").classList.toggle("peek-other", !!peekLine.getAttribute("d") && peekLine.getAttribute("d") !== selLine.getAttribute("d"));
     if (!refresh || hadFocus) try { ph.focus({ preventScroll: true }); } catch (e) {}
     cardSelf = null; peekBelow();
   }
-  const peekBelow = () => { const pk = $("peek"); pk.classList.toggle("below", !pk.hidden && pk.scrollTop + pk.clientHeight < pk.scrollHeight - 6); };
+  const peekBelow = () => { const pk = $("peek"); pk.classList.toggle("below", !pk.hidden && pk.scrollTop + pk.clientHeight < pk.scrollHeight - 40); };  // a few pixels more isn't worth a fade over the last button
   $("peek").addEventListener("scroll", peekBelow, { passive: true }); $("peek").addEventListener("toggle", peekBelow, true); addEventListener("resize", peekBelow);
   const cardName = tg => tg.kind === "p" ? tg.town : tg.kind === "r" ? tg.r : tg.kind === "f" ? fightTitle(tg.name, tg.label || "Fighting") : tg.name;
   // a battle's, skirmish's or campaign's card: what it was, who fought, why, how it went and what it changed (written by
@@ -1924,7 +1943,11 @@ function init(D) {
     const meta = [KINDNAME[f.kind], f.season];
     if (f.kind === "b" && f.day) meta.push(f.day);
     if (f.kind === "k") { if (f.day) meta.push(f.day + (f.time ? " " + f.time : "")); if (f.n) meta.push(f.n + " people"); }
-    pk.append(h("div", { className: "sub" }, meta.join(" · "), sum && sum.r ? h("span", { className: "tag fres" + resultClass(sum.r), textContent: sum.r }) : ""));
+    pk.append(h("div", { className: "sub" }, ...meta.flatMap((m, i) => [i ? " · " : "", h("span", { className: "nowrap", textContent: m })]),
+      sum && sum.r ? h("span", { className: "tag fres" + resultClass(sum.r), textContent: sum.r }) : ""));
+    // the name it has in the season's list (the account's title is often the Wind of War's own heading), so the card
+    // plainly answers the row that was picked
+    if (f.kind !== "c" && f.what) pk.append(h("div", { className: "sub fobj" }, h("b", { textContent: "Objective: " }), f.what.replace(/([^.!?])$/, "$1.")));
     const tt = f.kind === "c" ? byName[f.t] : null;
     if (tt) pk.append(h("div", { className: "sub" }, "In ", h("button", { className: "plink", textContent: f.t, onclick: () => peek({ kind: "t", name: f.t, t: f.t }) }),
       f.regions.length && f.regions.length < tt.regions.length ? ": " + f.regions.join(", ") : f.regions.length ? ": the whole territory" : ""));
@@ -1948,7 +1971,6 @@ function init(D) {
           p.append(i ? ", " : "", e && e.u ? h("a", { href: e.u, target: "_blank", rel: "noopener", textContent: ti }) : ti); });
         p.append("."); facts.append(p); }
     } else {
-      if (f.what) facts.append(h("p", {}, h("b", { textContent: "Objective: " }), f.what.replace(/([^.!?])$/, "$1.")));
       facts.append(f.out ? h("p", {}, h("b", { textContent: /^not taken/i.test(f.out) ? "" : "Reported outcome: " }), sentences(f.out))
         : h("p", { className: "empty", textContent: f.rec.after ? "No result reported." : "Result not reported yet." }));
     }
@@ -2212,7 +2234,9 @@ function init(D) {
     b.append(townSummary(t, r, n, x));
     const all = townEvents(x);
     seasonAndHistory(b, [], all.filter(e => e.s === st.s), [], all.filter(e => e.s < st.s).sort((a, c) => c.s - a.s),
-      all.filter(e => e.s > st.s).length, false, () => ({ k: "r", id: t.name + "/" + r }));
+      all.filter(e => e.s > st.s).length, false, () => ({ k: "r", id: t.name + "/" + r }), null, false,
+      // armies sent to its territory, as its region's page shows them
+      () => { if (sentAt(t.name, st.s)) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ " + sentLabel(st.s) }), sentText(t.name, st.s))); });
   }
   // what happened in the chosen season, then everything before it in a fold-out box
   // what happened in the chosen season (its own filter), then everything before it (another filter) in a fold
@@ -2226,14 +2250,16 @@ function init(D) {
     // with no events at all there is nothing to fold or filter: one line says so
     if (!evNowAll.length) b.append(h("div", { className: "empty", textContent: chNow.length ? "No events this season." : "No events or changes of control this season." }));
     else { const ef = fold(b, "ev", `Events (${evNow.length})`);
-      ef.append(chips(P.types, "now", "Show event types"));
+      // filters only where there is a choice: events of more than one type (or a type already switched off)
+      if (new Set(evNowAll.map(e => e.ty)).size > 1 || P.types.size < types.length) ef.append(chips(P.types, "now", "Show event types"));
       if (!evNow.length) ef.append(h("div", { className: "empty", textContent: "No events of the types shown this season." }));
       evList(ef, evNow, false, ctxOf); }
     if (chNow.length) { const dn = fold(b, "ch", `${gains ? "Gains and losses" : "Changes of control"} (${chNow.length})`); chNow.forEach(c => dn.append(changeItem(c, withPlace))); }
     if (between) between();
-    const d = fold(b, "hist", `Earlier history (${chBefore.length} change${chBefore.length === 1 ? "" : "s"} of control, ${evBefore.length} event${evBefore.length === 1 ? "" : "s"})`);
+    const parts = [chBefore.length && `${chBefore.length} change${chBefore.length === 1 ? "" : "s"} of control`, evBefore.length && `${evBefore.length} event${evBefore.length === 1 ? "" : "s"}`].filter(Boolean);
+    const d = fold(b, "hist", `Earlier history (${parts.length ? parts.join(", ") : "nothing recorded"})`);
     const de = fold(d, "hev", `Events (${evBefore.length})`, "hist sub");
-    if (evBeforeAll.length) de.append(chips(P.htypes, "earlier", "Show event types"));
+    if (new Set(evBeforeAll.map(e => e.ty)).size > 1 || (evBeforeAll.length && P.htypes.size < types.length)) de.append(chips(P.htypes, "earlier", "Show event types"));
     if (!evBefore.length) de.append(h("div", { className: "empty", textContent: P.htypes.size < types.length && evBeforeAll.length ? "No earlier events of the types shown." : "No events recorded before " + S[st.s] + "." }));
     evList(de, evBefore.slice(0, 80), true, ctxOf);
     if (evBefore.length > 80) de.append(h("div", { className: "empty", textContent: `${evBefore.length - 80} older events not shown; move the timeline back to see them.` }));
@@ -2476,10 +2502,14 @@ function init(D) {
     phoneNow();
     $("now").innerHTML = `${esc(S[st.s])}<small>${re ? esc(re.n) + " · " : ""}${evBySeason[st.s].length} located event${evBySeason[st.s].length === 1 ? "" : "s"}</small>`;
     bars.forEach((r, i) => r.classList.toggle("on", i === st.s));
-    $("tab-place").textContent = st.sel ? (st.sel.town || st.sel.r || st.sel.t) : st.feat && !st.iso ? st.feat.name.replace(/^The /, "") : st.ev && !st.iso ? "Event" : st.iso && st.isoFrom === "map" ? hname(st.iso).replace(/\s*\(.*\)$/, "") : "Info";
+    $("tab-place").textContent = st.sel ? (st.sel.town || st.sel.r || st.sel.t) : st.feat && !st.iso ? st.feat.name.replace(/^The /, "") : st.ev && !st.iso ? "Event" : st.iso && st.tab === "place" ? hname(st.iso).replace(/\s*\(.*\)$/, "") : "Info";
     for (const [id, tab] of [["tab-place", "place"], ["tab-holders", "holders"], ["tab-history", "history"]]) $(id).setAttribute("aria-selected", st.tab === tab);
     const b = $("pbody"), top = b.scrollTop; b.innerHTML = "";
+    // the page's own name isn't a link on its page (it would only open a card of the same place)
+    cardSelf = st.tab !== "place" ? null : st.sel ? (st.sel.town ? { kind: "p", town: st.sel.town } : st.sel.r ? { kind: "r", t: st.sel.t, r: st.sel.r } : { kind: "t", name: st.sel.t })
+      : st.iso ? { kind: "n", name: st.iso } : null;
     (st.tab === "holders" ? panelHolders : st.tab === "history" ? panelHistory : panelPlace)(b);
+    cardSelf = null;
     b.scrollTop = st.keep ? top : 0; paint();
     if (peekState) peek(peekState.target, true);
   }
