@@ -74,6 +74,10 @@ not the `__atlas` helpers); test the moments around the change, not just the cha
 phone turned sideways, a panel open); look at every screen after every action, not only the ones you expect to
 change; and ask "would someone using this be happy right now", not only "did my change work".
 
+**Fight accounts.** After any change to the fight prompt or sources, and after a summary run, run
+`python3 tests/fight_accounts.py` (no browser needed): layout tests can't see an account that reads wrongly, such as
+an offered battle told as if fought. Also read a few cards of each result against their wiki record.
+
 **Water.** After any change to rivers or lakes run `python3 tests/water_places.py` (no browser needed): every lake,
 pool or spring the wiki names as a place must have a lake drawn in its region, unless it is listed as one the
 wiki's maps don't draw. It caught nothing the eye hadn't, so also sweep the illustrated map tile by tile: some water

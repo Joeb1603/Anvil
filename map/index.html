@@ -1699,6 +1699,12 @@ function init(D) {
   // the wiki's outcome cells run sentences together with semicolons ("Not taken; the Fishers have…")
   const sentences = o => o.split(/;\s*/).map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(". ").replace(/([^.!?])$/, "$1.");
   const resultClass = r => /victory|success/i.test(r || "") ? " win" : /defeat/i.test(r || "") ? " loss" : "";
+  // "not reported yet" only while the result can still come: once a later season is out and nothing was reported,
+  // nothing ever will be
+  // (a battle's comes with the next event's; a campaign's, with the Winds of War before the next event)
+  const lastEvent = () => Math.max(-1, ...Object.keys(BATTLES).map(k => S.indexOf(k)));
+  const resultDue = (s, kind) => kind === "c" ? s < last : s < lastEvent();
+  const fightResult = (r, s, kind) => r === "Not reported yet" && resultDue(s, kind) ? "No result recorded" : r;
   // the season's military picture, as on the map: where the last Anvil sent armies (not yet reported) and where
   // fighting is reported, each place opening its card
   function militaryFold(b) {
@@ -1733,8 +1739,8 @@ function init(D) {
     const src = d => { const s = h("div", { className: "src" }, x.early ? "Found by AI in the prose of the " : "From the ", h("a", { href: x.before, target: "_blank", rel: "noopener", textContent: "Winds of War" }));
       if (x.after) s.append(x.early ? " (the wiki has no list of battles before 384YE), with how they went from the next season's " : " and the next season's ",
         h("a", { href: x.after, target: "_blank", rel: "noopener", textContent: x.early ? "Winds of War" : "Winds of Fortune" }));
-      s.append(x.after ? "." : "; how they went isn't reported yet."); s.append(" Pick one for who fought, why, and how it went."); d.append(s); };
-    const outLine = o => { if (!o) return h("div", { className: "bout none", textContent: x.after ? "No result reported." : "Result not reported yet." });
+      s.append(x.after ? "." : resultDue(st.s) ? "; no results were reported." : "; how they went isn't reported yet."); s.append(" Pick one for who fought, why, and how it went."); d.append(s); };
+    const outLine = o => { if (!o) return h("div", { className: "bout none", textContent: x.after || resultDue(st.s) ? "No result reported." : "Result not reported yet." });
       const taken = !/^not taken/i.test(o);
       return h("div", { className: "bout" + (taken ? "" : " none") }, h("b", { textContent: "Outcome: " }), sentences(o)); };  // a battle not taken still says what it is
     fold("ovBt", "Battles", x.b.length, d => {
@@ -1974,7 +1980,7 @@ function init(D) {
     if (f.kind === "b" && f.day) meta.push(f.day);
     if (f.kind === "k") { if (f.day) meta.push(f.day + (f.time ? " " + f.time : "")); if (f.n) meta.push(f.n + " people"); }
     pk.append(h("div", { className: "sub" }, ...meta.flatMap((m, i) => [i ? " " : "", h("span", { className: "nowrap", textContent: (i ? "· " : "") + m })]),  // a wrapped line starts with its "·", none left dangling
-      sum && sum.r ? h("span", { className: "tag fres" + resultClass(sum.r), textContent: sum.r }) : ""));
+      sum && sum.r ? h("span", { className: "tag fres" + resultClass(sum.r), textContent: fightResult(sum.r, f.s, f.kind) }) : ""));
     // the name it has in the season's list (the account's title is often the Wind of War's own heading), so the card
     // plainly answers the row that was picked
     if (f.kind !== "c" && f.what) pk.append(h("div", { className: "sub fobj" }, h("b", { textContent: "Objective: " }), f.what.replace(/([^.!?])$/, "$1.")));
@@ -1987,8 +1993,11 @@ function init(D) {
     const d = h("div", { className: "psum fsum" });
     if (sum) {
       d.append(para("", sum.o, { pl: {} }));
-      const open = /^(Under way|Not reported yet)$/.test(sum.r || ""), quiet = sum.r === "No fighting reported";
-      for (const [title, text] of [[open ? "Who's fighting" : quiet ? "Who was sent" : "Who fought", sum.w], ["Why", sum.y], [open ? "How it's going" : "How it went", sum.h], ["Aftermath", sum.a]])
+      const r = fightResult(sum.r, f.s, f.kind), open = /^(Under way|Not reported yet)$/.test(r || ""), quiet = r === "No fighting reported",
+        // a battle or skirmish with no result, or not taken, may never have been fought: name the sides, not "who fought"
+        offer = f.kind !== "c" && /^(Not reported yet|No result recorded|Not taken)$/.test(r || "");
+      for (const [title, text] of [[offer ? "The sides" : open ? "Who's fighting" : quiet ? "Who was sent" : "Who fought", sum.w], ["Why", sum.y],
+        [offer ? (r === "Not taken" ? "What happened" : "Result") : open ? "How it's going" : "How it went", sum.h], ["Aftermath", sum.a]])
         if (text) d.append(h("div", { className: "psh", textContent: title }), para("", text, { pl: {} }));
     } else d.append(h("p", { className: "empty", textContent: FIGHTSUM ? "There's no written account of this yet; the wiki's own record is below." : "Loading the account…" }));
     pk.append(d);
@@ -2002,7 +2011,7 @@ function init(D) {
         p.append("."); facts.append(p); }
     } else {
       facts.append(f.out ? h("p", {}, h("b", { textContent: /^not taken/i.test(f.out) ? "" : "Reported outcome: " }), sentences(f.out))
-        : h("p", { className: "empty", textContent: f.rec.after ? "No result reported." : "Result not reported yet." }));
+        : h("p", { className: "empty", textContent: f.rec.after || resultDue(f.s) ? "No result reported." : "Result not reported yet." }));
     }
     const src = h("div", { className: "src" }, sum ? "Account written by AI from the wiki's Winds of War and Fortune. " : "");
     const links = f.kind === "c" ? [] : [[f.u, f.kind === "b" ? "The battle on the wiki" : "The skirmish on the wiki"], [f.rec.after, f.rec.early ? "The next Winds of War" : "The Winds of Fortune result"]];

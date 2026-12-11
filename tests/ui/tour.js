@@ -62,6 +62,11 @@ fs.mkdirSync(OUT, { recursive: true });
       if (await fb.count()) { await fb.scrollIntoViewIfNeeded(); phone ? await fb.tap() : await fb.click(); await p.waitForTimeout(900);
         if (!(await p.locator('#peek .ffacts').count())) errors.push(`${name}: a row in ${f} didn't open its fight card`);
         await shot('fight_' + cls, null, '#peek');
+        // the tour is a season back, whose results are out: nothing here can still be "not reported yet", and a fight
+        // with no result (or not taken) mustn't be headed as if it was fought
+        { const badge = await p.locator('#peek .fres').first().innerText().catch(() => ''), heads = (await p.locator('#peek .psh').allInnerTexts()).join('|');
+          if (/not reported yet/i.test(badge)) errors.push(`${name}: a ${f} card in a past season says "${badge}"`);
+          if (/no result|not taken/i.test(badge) && /who fought|how it went/i.test(heads)) errors.push(`${name}: a ${f} card marked "${badge}" is headed as if fought (${heads})`); }
         // read to the end: the Aftermath and where the account came from, with the close button still in reach
         await p.locator('#peek .ffacts .src').last().scrollIntoViewIfNeeded(); await p.waitForTimeout(300); await shot('fight_' + cls + '_end', null, '#peek');
         { const [x, k] = await Promise.all(['#peek .x', '#peek'].map(q => p.locator(q).first().boundingBox()));
