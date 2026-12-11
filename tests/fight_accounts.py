@@ -25,7 +25,9 @@ MAP = ROOT / "map"
 FOUGHT = re.compile(r"\b(faced|fought|defeated|routed|drove (?:back|off|out)|repelled|held off|clashed|slew|stormed|"
                     r"overran|broke through|were beaten|won the|lost the)\b", re.I)
 META = re.compile(r"\b(the (?:source )?text|the pages|the sources|is not (?:given|named|stated)|available information)\b", re.I)
-NO_RESULT = ("Not reported yet", "No result recorded", "Not taken")
+# (a fight not taken may tell of the one fought instead)
+NO_RESULT = ("Not reported yet", "No result recorded")
+NOT_FOUGHT = re.compile(r"\b(?:fought at all|not fought|never fought|was fought|had been fought|would (?:have )?\w+)\b", re.I)
 
 
 def main():
@@ -48,7 +50,7 @@ def main():
         if f["kind"] == "c" and f.get("reported") and a["r"] in ("Not reported yet", "Under way"):
             problems.append((i, f"says {a['r']!r}, but that season's Winds of War report the fighting"))
         if f["kind"] != "c" and not f.get("out") and a["r"] in NO_RESULT:
-            m = FOUGHT.search(" ".join((a["o"], a["w"], a["h"])))
+            m = FOUGHT.search(NOT_FOUGHT.sub("", " ".join((a["o"], a["w"], a["h"]))))
             if m:
                 problems.append((i, f"no outcome is reported, but it reads as fought ({m.group(0)!r})"))
         m = META.search(" ".join(a[k] for k in "owyha"))

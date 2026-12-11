@@ -48,7 +48,7 @@ Write:
 - why: one to three sentences: what was at stake and why the fight happened (the objective, the threat, the wider campaign).
 - how: two to four sentences on how it went (for a battle or skirmish with no outcome, one sentence). For a battle or skirmish, the reported outcome and anything later pages add about the fighting. For a campaign, how the armies fared, territory won or lost, and casualties if given: its result part is the season's Winds of War report of the fighting itself, so tell how it went from that, and use "Under way" or "Not reported yet" only when the result part is empty. If the result is not reported yet, say so plainly in one sentence and never guess.
 - aftermath: one to three sentences on what it changed afterwards: territory, towns or people saved or lost, consequences later pages mention. Empty if nothing is known yet.
-- result: one of the listed values. "Not taken" when the Military Council chose another opportunity; "Not reported yet" when the outcome is "not reported yet" (the next season's report isn't out); "No result recorded" when the outcome is "not reported" (the report is out but says nothing of it) and later text doesn't say how it went; "Under way" for a campaign whose armies are in the field with no report yet; "No fighting reported" for a campaign whose season's Winds of War are out but report no fighting there (the armies held or moved through unopposed, as far as anyone reported).
+- result: one of the listed values. "Not taken" when the Military Council chose another opportunity; "Not reported yet" when the outcome is "not reported yet" (the next season's report isn't out); "No result recorded" when the outcome is "not reported" (the report is out but says nothing of it), or says the result is unknown or wasn't made public, and later text doesn't say how it went; "Under way" for a campaign whose armies are in the field with no report yet; "No fighting reported" for a campaign whose season's Winds of War are out but report no fighting there (the armies held or moved through unopposed, as far as anyone reported).
 
 Rules:
 - Use only the text given. Never invent names, numbers, outcomes or consequences. Where the text is thin, write less rather than padding.
@@ -68,13 +68,25 @@ SCHEMA = {"type": "object", "additionalProperties": False,
 UNREPORTED_VERSION = 3
 
 
+def result_due(season: str) -> bool:
+    """Whether a battle's or skirmish's result is out by now: a later event's battles are listed (some seasons' pages
+    don't link the next season's, so the link alone can't say)."""
+    order = load(MAP_DIR / "data.json", {}).get("seasons", [])
+    events = [order.index(s) for s in load(MAP_DIR / "battles.json", {}) if s in order]
+    return season in order and bool(events) and order.index(season) < max(events)
+
+
 def jobs() -> list[dict]:
     done = load(OUT, {})
     def suffix(f):
+        prev = done.get(f["id"]) or {}
         if f["kind"] != "c":
+            # a result long out, written as "Not reported yet", is written again once (and keeps the mark after)
+            due = f"{f['key']}{PROMPT_VERSION}" + (f"u{UNREPORTED_VERSION}" if not f.get("out") else "")
+            if prev.get("key") == due + "d" or (prev.get("r") == "Not reported yet" and result_due(f["season"])):
+                return due[len(f"{f['key']}{PROMPT_VERSION}"):] + "d"
             return f"u{UNREPORTED_VERSION}" if not f.get("out") else ""
         # a campaign whose report is out, written as if it weren't, is written again once (and keeps the mark after)
-        prev = done.get(f["id"]) or {}
         if prev.get("key") == f"{f['key']}{PROMPT_VERSION}r":
             return "r"
         return "r" if f.get("reported") and prev.get("r") in ("Not reported yet", "Under way") else ""
@@ -94,7 +106,7 @@ def request(job: dict) -> dict:
             lst.append(f"Against: {job['foe']}")
         if job.get("who"):
             lst.append(f"Responsibility of: {job['who']}")
-        lst.append("Outcome: " + (job.get("out") or ("not reported" if job.get("after") else "not reported yet")))
+        lst.append("Outcome: " + (job.get("out") or ("not reported" if job.get("after") or result_due(job["season"]) else "not reported yet")))
     user = "\n".join(lst) + "\n\n" + "\n\n".join(
         f"<{k}>\n{job[k] or '(none)'}\n</{k}>" for k in ("setup", "result", "later"))
     return {"model": MODEL, "max_tokens": 16000,
