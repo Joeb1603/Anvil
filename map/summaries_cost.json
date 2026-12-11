@@ -7,7 +7,7 @@
 "from": "start"
 }
 ],
-"dollars": 102.2221,
+"dollars": 103.2892,
 "runs": [
 {
 "direct": true,
@@ -139,6 +139,13 @@
 "direct": true,
 "dollars": 0.0448,
 "fights": 1,
+"what": "fights"
+},
+{
+"batch": "msgbatch_0158qdpC4exu9WuhoX1r3scC",
+"dollars": 1.0671,
+"failed": 0,
+"fights": 98,
 "what": "fights"
 }
 ]
