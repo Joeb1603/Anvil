@@ -64,8 +64,21 @@ SCHEMA = {"type": "object", "additionalProperties": False,
                          "result": {"type": "string", "enum": RESULTS}}}
 
 
+# a battle or skirmish with no listed outcome was written as if fought before this rule existed (version 3)
+UNREPORTED_VERSION = 3
+
+
 def jobs() -> list[dict]:
-    return [dict(f, key=f"{f['key']}{PROMPT_VERSION}") for f in build()]
+    done = load(OUT, {})
+    def suffix(f):
+        if f["kind"] != "c":
+            return f"u{UNREPORTED_VERSION}" if not f.get("out") else ""
+        # a campaign whose report is out, written as if it weren't, is written again once (and keeps the mark after)
+        prev = done.get(f["id"]) or {}
+        if prev.get("key") == f"{f['key']}{PROMPT_VERSION}r":
+            return "r"
+        return "r" if f.get("reported") and prev.get("r") in ("Not reported yet", "Under way") else ""
+    return [dict(f, key=f"{f['key']}{PROMPT_VERSION}{suffix(f)}") for f in build()]
 
 
 def request(job: dict) -> dict:
