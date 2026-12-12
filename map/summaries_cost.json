@@ -7,7 +7,7 @@
 "from": "start"
 }
 ],
-"dollars": 120.2517,
+"dollars": 122.3804,
 "runs": [
 {
 "direct": true,
@@ -173,6 +173,12 @@
 "dollars": 10.3249,
 "events": 124,
 "failed": 0
+},
+{
+"batch": "msgbatch_01KgsGJ3DNYPmf28wU7uBk1H",
+"dollars": 2.1287,
+"failed": 0,
+"seasons": 49
 }
 ]
 }

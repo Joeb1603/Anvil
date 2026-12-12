@@ -2,9 +2,9 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): fight 1, place_history 392, place_overview 392, recap 49, town 635
+Out of date (sources changed since written; the next summary run rewrites them): fight 1, place_history 392, place_overview 392, town 635
 
-## names (640)
+## names (644)
 
 - event:377YE Autumn Equinox Synod judgements: "Irada" isn't in its sources
 - event:377YE Autumn Equinox Synod judgements: "Catchie" isn't in its sources
@@ -646,39 +646,22 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - fight:k|388YE Spring|to-the-meeting-place-conjunction: "Mark" isn't in its sources
 - fight:k|388YE Summer|a-call-to-stand-the-barrens: "Knight" isn't in its sources
 - fight:k|388YE Summer|a-call-to-stand-the-barrens: "Dread" isn't in its sources
+- recap:379YE Autumn: "Asavea" isn't in its sources
+- recap:382YE Winter: "Fisher" isn't in its sources
+- recap:387YE Summer: "Arrow" isn't in its sources
+- recap:387YE Summer: "Tongue" isn't in its sources
 
-## scope (30)
+## scope (9)
 
-- recap:378YE Autumn: headline "Holberg holds against the Druj as the Thule seize Karsk under a Grand Conjunction" takes all of Karsk, but that season's changes of control cover 1 of its 7 regions (Nitrost)
-- recap:378YE Winter: headline "Karsk reclaimed and Segura freed as the Senate accepts a Grendel truce" takes all of Karsk, but that season's changes of control cover 1 of its 7 regions (Nitrost)
-- recap:379YE Summer: headline "Holberg liberated as Grendel seize Ossuary and foreign envoys crowd Anvil" takes all of Holberg, but that season's changes of control cover 2 of its 7 regions (Misericorde, Utterlund)
-- recap:381YE Summer: headline "Druj break their treaty to conquer Dawnguard and eastern Zenith as the Mournwold turns against the Empire" takes all of Mournwold, but that season's changes of control cover 3 of its 7 regions (Chalkdowns, Freemoor, Greensward)
-- recap:381YE Summer: headline "Druj break their treaty to conquer Dawnguard and eastern Zenith as the Mournwold turns against the Empire" takes all of Zenith, but that season's changes of control cover 2 of its 5 regions (Lustri, Occursion)
-- recap:382YE Spring: headline "Zenith falls to the Druj as Urizen conquers Spiral and Semmerholm is freed" takes all of Spiral, but that season's changes of control cover 3 of its 7 regions (Ankra, Ossuary, Screed)
-- recap:383YE Autumn: headline "Feroz and Spiral lost to the Grendel as the Senate ratifies a peace ceding them" takes all of Feroz, but that season's changes of control cover 1 of its 5 regions (Fontargenta)
-- recap:383YE Autumn: headline "Feroz and Spiral lost to the Grendel as the Senate ratifies a peace ceding them" takes all of Spiral, but that season's changes of control cover 1 of its 7 regions (Apstrus)
-- recap:383YE Spring: headline "Empire burns Beoraidh and claims Ossium as Druj seize Spiral; Synod pauses recognitions" takes all of Ossium, but that season's changes of control cover 2 of its 7 regions (Drownbark Forest, Nearweald)
-- recap:383YE Spring: headline "Empire burns Beoraidh and claims Ossium as Druj seize Spiral; Synod pauses recognitions" takes all of Spiral, but that season's changes of control cover 2 of its 7 regions (Ossuary, Screed)
-- recap:383YE Winter: headline "Grendel take ceded Spiral and Feroz as the Senate trades land for Thule armies" takes all of Feroz, but that season's changes of control cover 2 of its 5 regions (Afarjasse, Morajasse)
-- recap:383YE Winter: headline "Grendel take ceded Spiral and Feroz as the Senate trades land for Thule armies" takes all of Spiral, but that season's changes of control cover 3 of its 7 regions (Ankra, Ateri, Cinion)
-- recap:384YE Autumn: headline "Zenith retaken and Sermersuaq freed as Bregasland falls wholly to the Jotun" takes all of Bregasland, but that season's changes of control cover 2 of its 5 regions (Gravenmarch, The Rushes)
-- recap:384YE Autumn: headline "Zenith retaken and Sermersuaq freed as Bregasland falls wholly to the Jotun" takes all of Sermersuaq, but that season's changes of control cover 2 of its 7 regions (Stark, Tanikipari)
-- recap:384YE Autumn: headline "Zenith retaken and Sermersuaq freed as Bregasland falls wholly to the Jotun" takes all of Zenith, but that season's changes of control cover 3 of its 5 regions (Clypion, Iteri, Lustri)
-- recap:384YE Summer: headline "Bregasland and Kahraman fall to the Jotun as Sermersuaq is freed" takes all of Bregasland, but that season's changes of control cover 1 of its 5 regions (Ottermire)
-- recap:384YE Summer: headline "Bregasland and Kahraman fall to the Jotun as Sermersuaq is freed" takes all of Kahraman, but that season's changes of control cover 2 of its 5 regions (Gambit, Jade Range)
-- recap:384YE Summer: headline "Bregasland and Kahraman fall to the Jotun as Sermersuaq is freed" takes all of Sermersuaq, but that season's changes of control cover 2 of its 7 regions (Suaq Fount, Suaq Wastes)
-- recap:384YE Winter: headline "Zenith liberated and Rachensgrab razed as a Jotun host overruns Liathaven" takes all of Liathaven, but that season's changes of control cover 6 of its 7 regions (Beacon Point, Liath's Ring, Liaven's Glen, West Ranging, Western Scout, Westwood)
-- recap:385YE Summer: headline "Dawn conquers the Barrens, Spiral joins the League and Imperial armies invade Skallahn" takes all of Skallahn, but that season's changes of control cover 1 of its 7 regions (Greenwall)
-- recap:385YE Winter: headline "Vesna Borkovna Prochnost crowned Empress as Cold Sun ravages the Empire and Madruga falls" takes all of Madruga, but that season's changes of control cover 4 of its 7 regions (Free Landing, Lightsea, Quiet Grasses, Siroc Bayou)
-- recap:386YE Autumn: headline "Mournwold falls to the Jotun as Feroz is won and Vardas is struck down" takes all of Mournwold, but that season's changes of control cover 4 of its 7 regions (Chalkdowns, Greensward, Ore Hills, Southmoor)
-- recap:386YE Spring: headline "Mareave falls to the Empire and is assigned to the Imperial Orcs" takes all of Mareave, but that season's changes of control cover 1 of its 7 regions (Clisearn)
-- recap:386YE Summer: headline "Druj invade Therunin and Jotun push into the Marches as Kahraman is liberated" takes all of Therunin, but that season's changes of control cover 2 of its 7 regions (East Ashes, Eastring)
-- recap:386YE Winter: headline "Senate cedes Bitter Strand to the Rahvin and assigns the liberated Mournwold to the Marches" takes all of Mournwold, but that season's changes of control cover 1 of its 7 regions (Southmoor)
-- recap:387YE Spring: headline "Jotun overrun Bregasland as Imperial armies invade Reinos and the Senate cedes Mieriada" takes all of Bregasland, but that season's changes of control cover 3 of its 5 regions (Grey Fens, North Fens, The Rushes)
-- recap:387YE Spring: headline "Jotun overrun Bregasland as Imperial armies invade Reinos and the Senate cedes Mieriada" takes all of Reinos, but that season's changes of control cover 1 of its 7 regions (Ribeira)
-- recap:387YE Winter: headline "Jotun overrun Mitwold while Grendel take Siluri and Imperial armies storm Skallahn" takes all of Mitwold, but that season's changes of control cover 2 of its 5 regions (Meade March, Oddmire)
-- recap:387YE Winter: headline "Jotun overrun Mitwold while Grendel take Siluri and Imperial armies storm Skallahn" takes all of Skallahn, but that season's changes of control cover 1 of its 7 regions (Greenwall)
-- recap:388YE Spring: headline "Redoubt and Sarangrave freed as Vesna wins the Rose Throne and urges a final push" takes all of Sarangrave, but that season's changes of control cover 1 of its 7 regions (Thornfen)
+- recap:379YE Summer: headline "Holberg liberated as Grendel seize Ossuary; Senate accepts Thule peace and abrogates Jotun ceasefire" takes all of Holberg, but that season's changes of control cover 2 of its 7 regions (Misericorde, Utterlund)
+- recap:379YE Winter: headline "Reikos liberated and assigned to Highguard as Liathaven falls wholly to the Jotun" takes all of Liathaven, but that season's changes of control cover 2 of its 7 regions (Beacon Point, Western Scout)
+- recap:380YE Spring: headline "Lisabetta von Holberg elected Throne as the Grendel conquer Cigno and loot Sarvos" takes all of Sarvos, but that season's changes of control cover 1 of its 5 regions (Cigno)
+- recap:382YE Spring: headline "Druj overrun Zenith as Dawn regains Semmerholm and Spiral is assigned to Urizen" takes all of Spiral, but that season's changes of control cover 3 of its 7 regions (Ankra, Ossuary, Screed)
+- recap:384YE Summer: headline "Bregasland falls to the Jotun as Sermersuaq is retaken and assigned to Wintermark" takes all of Bregasland, but that season's changes of control cover 1 of its 5 regions (Ottermire)
+- recap:384YE Summer: headline "Bregasland falls to the Jotun as Sermersuaq is retaken and assigned to Wintermark" takes all of Sermersuaq, but that season's changes of control cover 2 of its 7 regions (Suaq Fount, Suaq Wastes)
+- recap:386YE Summer: headline "Druj overrun Therunin as the Senate renounces Thule claims and Navarr commit against the vallorn" takes all of Therunin, but that season's changes of control cover 2 of its 7 regions (East Ashes, Eastring)
+- recap:387YE Autumn: headline "Sarangrave assigned to Urizen as Grendel take Naris and Jotun retake Liathaven" takes all of Liathaven, but that season's changes of control cover 2 of its 7 regions (Liath's Ring, Liaven's Glen)
+- recap:387YE Summer: headline "Bregasland falls to the Jotun as twelve Imperial armies converge on the Sarangrave" takes all of Sarangrave, but that season's changes of control cover 2 of its 7 regions (Bloodwater Marsh, Turan Flats)
 
 ## motions (0)
 
