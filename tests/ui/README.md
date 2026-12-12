@@ -14,7 +14,9 @@ misses. Serve the map first, then run a check:
 - `gestures.js <outdir>` pinches and drags the map on a phone with real touch events, on a CPU slowed four times
   (a mid-range phone). It fails if the map stutters while fingers are on it (one frame in ten over 70 ms, or any
   over 400 ms), if the map doesn't zoom or move with the fingers, or if the names aren't laid out again within a
-  second of the fingers lifting. Saves a screenshot after each gesture; read them. About a minute.
+  second of the fingers lifting. It also checks that moving two fingers together pans at the same zoom, a slow
+  drag keeps the selected place, and Search focuses the input inside the tap handler. Saves a screenshot after
+  each gesture; read them. About a minute.
 
 - `tour.js <outdir>` is a fixed tour of every kind of screen, with real clicks, on a desktop, a phone and in dark
   mode: the season overview from the top and with each fold open, the latest season, a nation (Key history
