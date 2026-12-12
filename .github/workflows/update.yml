@@ -86,8 +86,9 @@ jobs:
           python3 -m mapbuilder.build
           # battles, skirmishes and campaigns whose sources changed (a result reported, later news): at most 40 a day
           python3 -m mapbuilder.summarise_fights --limit 40 || echo "::warning::Fight summaries not updated"
-          # every new or rewritten summary checked against its sources (mapbuilder/verify.py): at most 30 a day
-          python3 -m mapbuilder.verify --limit 30 || echo "::warning::Summaries not checked"
+          # new or rewritten fight accounts, towns, places and recaps checked against their sources
+          # (mapbuilder/verify.py): at most 15 a day; events, the most accurate, are checked by sampled passes
+          python3 -m mapbuilder.verify --types recap,fight,town,place_history,place_overview --limit 15 || echo "::warning::Summaries not checked"
           python3 tests/summary_checks.py || true  # the free checks, written to map/summary_checks.md
 
       # The build also runs the atlas checks (map/checks.md). A wiki change can't be refused, so failures

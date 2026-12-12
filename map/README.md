@@ -496,6 +496,10 @@ recaps) are checked against the wiki, not just for how they look:
   later item) or misspelt. A record is checked again only when its text or sources change. Run from the "Summarise
   events" workflow with `what: verify` (`scope: sample` for the reviewed records, or types and a share, such as
   `recap,fight` or `event:0.25`). Every problem it finds is read against the wiki before anything is fixed.
+  The daily update checks up to 15 new or rewritten fight accounts, towns, places and recaps; the monthly check
+  verifies what it rewrote. Records no pass has checked are marked "unchecked", so the daily run never works through
+  that backlog at full price; sampled passes pick from them. On the hand-reviewed sample the checker flagged 15 of the
+  16 records with a major error, and found real errors the hand review had missed, mostly in recaps.
 - **Pinned corrections** (`summary_corrections.json`): `{record id: [{fact, source, expect}]}`. A checked fact goes
   into that record's prompt and its key, so it's rewritten with it and keeps it on every later rewrite; `expect` is a
   phrase the text must then contain.
