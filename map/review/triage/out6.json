@@ -1729,6 +1729,96 @@
      "expect": ""
     }
    ]
+  },
+  {
+   "id": "town:Sarangrave/Thornfen/Jarangir's Levy",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "The Thornfen is controlled by the Marshlizard Clan of the Druj (region text); Since the Spring Equinox 388YE, it has been claimed by the Axou, along with the rest of Thornfen. (OOC: As of the start of the Summer Solstice 388YE ... Axos control Thornfen)",
+     "page": "wiki/in-character/nations/urizen/Sarangrave.md",
+     "fact": "The Marshlizard Clan held only the Thornfen region, not the whole Sarangrave, and Thornfen is no longer Druj-held: the Senate acknowledged the Axou claim in Spring 388YE and Axos controls it from Summer 388YE.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Sarangrave",
+     "expect": "Axou"
+    }
+   ]
+  },
+  {
+   "id": "town:Sarangrave/Thornfen/Path of the Eye",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "The Axou are moving large amounts of white granite into the region through the pass that links the Mallum with Axos (the Path of the Eye) ... Along with labourers and caravans of white granite, a steadily growing trickle of citizens from all five citadels travel up the Path of the Eye (Those memories of you, Autumn 388YE)",
+     "page": "wiki/in-character/winds-of-fortune/Those_memories_of_you.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Sarangrave/Whisperwood/Uklead",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "On the Saturday of the equinox, the Sentinel Gate can be used to access the Uklead Groves in the central Whisperwood. (Uklead is roughly in the middle of the region.)",
+     "page": "wiki/in-character/winds-of-war/Even_darkness_must_pass.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Segura/Anduzjasse/Kabalai Palace",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "As of the beginning of the Spring Equinox 384YE, the whole territory is in the hands of the Brass Coast (and by extension the Empire) making it an Imperial territory. (Segura OOC notes)",
+     "page": "wiki/in-character/nations/the-brass-coast/Segura.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Segura/Anduzjasse/Longing Circle",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The circle possessed a potent regio whose alignment was said to shift, making it a centre of power for three groups of hakima (one for each tribe) in an uneasy alliance. Connected as those stars are with family, loss and regret they had a dark reputation",
+     "page": "wiki/in-character/nations/the-brass-coast/Segura.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Segura/Sobral Grasses/Ghita's Veils",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Each of the basalt pillars cracked and broke. Some still stand, but most fell into rubble.",
+     "page": "wiki/in-character/nations/the-brass-coast/Ghita-s_Veils.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
   }
  ]
 }

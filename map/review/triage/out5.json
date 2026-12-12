@@ -1189,6 +1189,261 @@
      "expect": ""
     }
    ]
+  },
+  {
+   "id": "place_history:r:Miekarova/Mieriada",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "To come into effect at the end of the Summer Solstice 387YE at the expiration of the previous peace treaty. The Empire will: Cede the region of Mieriada in Miekarova to Otkodov",
+     "page": "wiki/in-character/senate-motions/Ratify_Thule_Treaty_Spring_387YE.md",
+     "fact": "The treaty the Senate ratified in Spring 387YE ceded Mieriada to Otkodov only from the end of the Summer Solstice 387YE, so the region stayed Varushkan until then.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Ratify_Thule_Treaty_Spring_387YE",
+     "expect": "end of the Summer Solstice"
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Necropolis/Coursmouth",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "According to some of the documents recovered before the Grendel spies could destroy them... The Grendel spies have identified that if they want to raid the Necropolis they will need to take and hold either Sanctuary Sands or Naris in Redoubt... an Imperial counterattack against a weak holding in one of these regions might leave their army trapped in Coursmouth",
+     "page": "wiki/in-character/winds-of-fortune/The_cities_and_the_city.md",
+     "fact": "Grendel documents recovered from a spy ring in Necropolis in 385YE Autumn showed that to raid the Necropolis in Coursmouth they would need to take and hold Sanctuary Sands or Naris, and that a counterattack might trap their army in Coursmouth (the 'captured' wording itself is fair).",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/The_cities_and_the_city",
+     "expect": "Sanctuary Sands or Naris"
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Redoubt/Naris",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "387YE Autumn (To ruin): They have likewise, seized the Tower of Light and Shadow... It's not clear if they have penetrated the tower, but it is no longer in Imperial hands. 387YE Winter (Blood-red blooms): A greater loss, for the Urizen at least, is the Tower of Light and Shadow... The Rays of Uanán coven have torn away the shrouds... The delicate balance of Night magic that upheld the tower could not survive this rough treatment.",
+     "page": "wiki/in-character/winds-of-war/Blood-red_blooms.md",
+     "fact": "The Grendel seized Elos and the Tower of Light and Shadow in 387YE Autumn; the tower was ruined by Grendel Day magic afterwards, as reported in 387YE Winter.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Blood-red_blooms",
+     "expect": "387YE Winter"
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Reikos/Chalcis Mount",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The ruins of Chalcis Mount, Haros Water, Longshire, and Riverwatch are gone. In their place, untouched greenery flourishes. (380YE Autumn); the Gardens were rebuilt with work finished shortly before the Winter Solstice 380YE",
+     "page": "wiki/in-character/winds-of-war/380YE_Autumn_Equinox_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Reinos/Corghosa",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Corghosa is home to the Tiding; a group of yegarra who appear to operate with a surprising amount of autonomy. By all accounts the region was granted to Gudmundur Arason to Jarl Vigdis for their exemplary service during the campaign in Menendram.",
+     "page": "wiki/in-character/barbarians/Reinos.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Sarangrave/Nesustak Forest",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "As of the start of the Summer Solstice 388YE ... rebels control Nesustak Forest. (No later change is recorded; the 388YE Winter Solstice interlude lists Forge the Wooden Fastness cast on Nesustak Forest.)",
+     "page": "wiki/in-character/nations/urizen/Sarangrave.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Segura/Iron Plains",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "Near two thousand Imperial soldiers will not fight again. But the Empire prevails. The Red Wind drives the last Lasambrian stragglers northwards, reclaiming the Iron Plains for the Freeborn people.",
+     "page": "wiki/in-character/winds-of-war/378YE_Summer_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Sermersuaq/Suaq Wastes",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Wintermark heroes and their warbands base themselves here when hunting the Suaq wastes, slaying the beasts of Hayaak and Blood-on-the-Snow... It is the responsibility of the Banner-bearer of Atkonaroq... to see a group of heroes travel to the Suaq Wastes and kill the Ceaseless Hunter.",
+     "page": "wiki/mixed/titles/Banner-bearer_of_Atkonaroq.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Tassato/Tassato Regario",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "Bishop Luis Calazan di Regario begins drawing up plans for a rival stadium on the other side of the river. There is simply no question that Tassato might have only one team, not when there is an opportunity to get one over on their rivals.",
+     "page": "wiki/in-character/winds-of-fortune/Out_of_these_convertites.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:The Barrens/Heart of Peytaht",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The Empire wishes to reassure the Great Forest Orcs of our intention to concede the Heart of Peytaht to them when the Barrens are secured",
+     "page": "wiki/in-character/senate-sessions/384YE_Summer_Solstice_Senate_sessions.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:The Barrens/The Untrod Groves",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "QUEST INTO THE UNTROD GROVES. When the matter of the monarch of Dawn is settled and the Manticore has been destroyed, let the brave knights of Dawn seek glory in the Untrod Groves (Dawnish national assembly of the Synod, 388YE Spring)",
+     "page": "wiki/in-character/synod-judgements/388YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Zenith/Proceris",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "In the days after the Spring Equinox, a great creaking labyrinth of sigil-studded rotting wood and mud and coiling mist rose around the dripping ruins of the Golden Cascade. / The Druj have tainted the marshes of Proceris in Zenith with Night magic.",
+     "page": "wiki/in-character/winds-of-war/This_little_light_of_mine.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:t:Mitwold",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "The Battle of Wayford following the Spring Equinox 388YE was a decisive engagement in the Jotun invasion of Mitwold. The Empire was ultimately victorious, going on to drive the Jotun out of the Marcher territory entirely / The Jotun have abandoned Mitwold in the face of the concerted counter-attack by the Empire",
+     "page": "wiki/in-character/nations/the-marches/Mitwold.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:t:Sermersuaq",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "Three years of campaigning has defeated the threats from Agramant and Hayaak in the Sermersuaq Wastes... Now those threats are largely gone.",
+     "page": "wiki/in-character/winds-of-fortune/Shadow_in_the_grass.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "recap:380YE Summer",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "To construct a spy network in the Lasambrian Hills, in the territory of Reinos ... Failed",
+     "page": "wiki/in-character/senate-motions/Construct_Reinos_Spy_Network.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "recap:384YE Autumn",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "major",
+     "wiki_quote": "The Iron Helms attack Echofell to drive back the Druj Infestation... The Druj have left Ossium; the Echofell is quickly brought back under Imperial control.",
+     "page": "wiki/in-character/winds-of-war/Beyond_this_dark_house.md",
+     "fact": "The Echofell in Ossium was recovered from the Druj, not the Jotun, in 384YE Autumn: the Druj had already left Ossium; the Jotun were driven from Sermersuaq and the Lasambrian Jotun from Jade Range.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Beyond_this_dark_house",
+     "expect": "Druj"
+    }
+   ]
+  },
+  {
+   "id": "recap:387YE Summer",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Seven Imperial armies meet in the Mournwold, in Green March. Three armies of Wintermark are here... With them come the orcs of the Autumn Hammers, both the Drakes and the Bounders of the Marches, and the Highborn soldiers of the Seventh Wave... The walls of Schogsfestnir are high and thick but they are no match for the Autumn Hammers and their borrowed weaponry. The castle is breached",
+     "page": "wiki/in-character/winds-of-war/Axe-bite_and_ploughshare.md",
+     "fact": "Seven Imperial armies (three from Wintermark with the Imperial Orc Autumn Hammers, the Marcher Drakes and Bounders and the Highborn Seventh Wave) took Liaven's Glen, Liath's Ring and Schogsfestnir; the Autumn Hammers' siege engines breached the castle.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Axe-bite_and_ploughshare",
+     "expect": "Seven Imperial armies"
+    }
+   ]
   }
  ]
 }

@@ -794,6 +794,13 @@
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Salt_lions"
   }
  ],
+ "place_history:r:Miekarova/Mieriada": [
+  {
+   "expect": "end of the Summer Solstice",
+   "fact": "The treaty the Senate ratified in Spring 387YE ceded Mieriada to Otkodov only from the end of the Summer Solstice 387YE, so the region stayed Varushkan until then.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Ratify_Thule_Treaty_Spring_387YE"
+  }
+ ],
  "place_history:r:Mitwold/Golden Downs": [
   {
    "expect": "Master of Works",
@@ -801,11 +808,25 @@
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Mitwold"
   }
  ],
+ "place_history:r:Necropolis/Coursmouth": [
+  {
+   "expect": "Sanctuary Sands or Naris",
+   "fact": "Grendel documents recovered from a spy ring in Necropolis in 385YE Autumn showed that to raid the Necropolis in Coursmouth they would need to take and hold Sanctuary Sands or Naris, and that a counterattack might trap their army in Coursmouth (the 'captured' wording itself is fair).",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/The_cities_and_the_city"
+  }
+ ],
  "place_history:r:Otkodov/Sküld": [
   {
    "expect": "Wither the Seed",
    "fact": "The Thule keep the vallornheart of Emrys quiescent with their own version of the Winter curse Wither the Seed; the rings of white granite stones begun in 387YE Winter are to prepare for the vallorn's rise and were to be warded only once completed.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Invited_with_asperity"
+  }
+ ],
+ "place_history:r:Redoubt/Naris": [
+  {
+   "expect": "387YE Winter",
+   "fact": "The Grendel seized Elos and the Tower of Light and Shadow in 387YE Autumn; the tower was ruined by Grendel Day magic afterwards, as reported in 387YE Winter.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Blood-red_blooms"
   }
  ],
  "place_history:r:Redoubt/Optarion": [
@@ -1018,6 +1039,13 @@
    "source": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war"
   }
  ],
+ "recap:384YE Autumn": [
+  {
+   "expect": "Druj",
+   "fact": "The Echofell in Ossium was recovered from the Druj, not the Jotun, in 384YE Autumn: the Druj had already left Ossium; the Jotun were driven from Sermersuaq and the Lasambrian Jotun from Jade Range.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Beyond_this_dark_house"
+  }
+ ],
  "recap:386YE Autumn": [
   {
    "expect": "bounty on any ships",
@@ -1042,6 +1070,13 @@
    "expect": "Lustri in Zenith",
    "fact": "Lustri, retaken from the Druj in Summer 387YE, is a region of Zenith; Kroll, claimed the same season, is in the Sarangrave.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Even_darkness_must_pass"
+  }
+ ],
+ "recap:387YE Summer": [
+  {
+   "expect": "Seven Imperial armies",
+   "fact": "Seven Imperial armies (three from Wintermark with the Imperial Orc Autumn Hammers, the Marcher Drakes and Bounders and the Highborn Seventh Wave) took Liaven's Glen, Liath's Ring and Schogsfestnir; the Autumn Hammers' siege engines breached the castle.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Axe-bite_and_ploughshare"
   }
  ],
  "town:Astolat/Coombe/Caer Faucon": [
@@ -1111,6 +1146,13 @@
    "expect": "quiescent",
    "fact": "After being roused in Summer 388YE and driven back, the vallorn of Béantal Dol is quiescent as of Autumn 388YE, so it should not be called seething now.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Skull_beneath_the_skin"
+  }
+ ],
+ "town:Sarangrave/Thornfen/Jarangir's Levy": [
+  {
+   "expect": "Axou",
+   "fact": "The Marshlizard Clan held only the Thornfen region, not the whole Sarangrave, and Thornfen is no longer Druj-held: the Senate acknowledged the Axou claim in Spring 388YE and Axos controls it from Summer 388YE.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Sarangrave"
   }
  ],
  "town:Sermersuaq/Stark/Fortress of Kalant": [
