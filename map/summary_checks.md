@@ -2,9 +2,9 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): place_history 46, place_overview 46, recap 25, town 15
+Out of date (sources changed since written; the next summary run rewrites them): place_history 46, place_overview 46, town 15
 
-## names (672)
+## names (674)
 
 - event:377YE Autumn Equinox Synod judgements: "Irada" isn't in its sources
 - event:377YE Autumn Equinox Synod judgements: "Catchie" isn't in its sources
@@ -678,15 +678,18 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - place_overview:r:Volodmartz/Murupa: "Tyrant" isn't in its sources
 - place_overview:r:Volodmartz/Murupa: "Boyar" isn't in its sources
 - recap:382YE Winter: "Fisher" isn't in its sources
+- recap:387YE Summer: "Arrow" isn't in its sources
+- recap:387YE Summer: "Tongue" isn't in its sources
 
-## scope (1)
+## scope (2)
 
-- recap:386YE Summer: headline "Druj overrun Therunin as the Senate renounces Thule claims and Navarr commit against the vallorn" takes all of Therunin, but that season's changes of control cover 2 of its 7 regions (East Ashes, Eastring)
+- recap:383YE Autumn: headline "Feroz and Spiral fall, and the Senate cedes five regions to the Grendel for peace" takes all of Spiral, but that season's changes of control cover 1 of its 7 regions (Apstrus)
+- recap:385YE Winter: headline "Madruga falls to Grendel and Asavean invaders as Vesna takes the Throne" takes all of Madruga, but that season's changes of control cover 4 of its 7 regions (Free Landing, Lightsea, Quiet Grasses, Siroc Bayou)
 
 ## motions (0)
 
 
-## corrections (92)
+## corrections (87)
 
 - event:382YE Autumn Equinox Synod judgements: doesn't say "with the support of" (Gilah, Daughter of the Chantry, raised a Prosperity assembly statement of principle (not a mandate), upheld 152-0, to travel to Calvos Sound, perform insight on the Kraken's Bane and consecrate it with true liao if it had no true consecration.)
 - event:384YE Spring Equinox Senate sessions: doesn't say "no legally binding" (In 384YE Spring the Senate passed Sarvos's motion empowering the Ambassador to Axos to offer a proposed treaty, but the Constitutional Court found it was not a legally valid treaty, since Axos had not agreed it, so the motion had no legally binding effect.)
@@ -760,13 +763,8 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - place_overview:t:Liathaven: doesn't say "once a Navarr" (Liaven's Dance was a Navarr place of pilgrimage in its heyday, but it was lost to the Jotun and has never been conclusively recovered; the Jotun hold Liathaven outside Liath's Heart.)
 - place_overview:t:Ossium: doesn't say "Weirwater and Semmerholm" (Ossium borders Karsk, Holberg and the Forest of Ulnak, and it is Weirwater and Semmerholm, not the Forest of Ulnak, that lie across the Semmerlak from it.)
 - place_overview:t:Sarangrave: doesn't say "quiescent" (The warding stones that kept the vallorn in Bendol contained were lost when the Tainted Basilisk roused it in Summer 388YE; Imperial forces drove it back and it is quiescent as of Autumn 388YE.)
-- recap:378YE Winter: doesn't say "200 wains of weirwood" (The Freeborn navy the Senate raised at 500 thrones in Winter 378YE needed only 200 wains of weirwood, thanks to the victories in Segura and a judgement of the Assembly of Pride; there was no separate motion cutting weirwood costs.)
-- recap:379YE Winter: doesn't say "Longshire and Broken Ride" (Chalcis Mount was won when Urith Barath fell at the Autumn Equinox 379YE to the Bounders, Strong Reeds, Citadel Guard and Valiant Pegasus with the heroes' attack; the Dawnish and Navarr armies then freed only Longshire and Broken Ride.)
 - recap:386YE Autumn: doesn't say "bounty on any ships" (Asavea's threat was over Imperial missionaries; once a veto of the Senate's ban on preaching the Way in Asavea was sought, the Asaveans carried it out and put a bounty on any ships travelling to or from Imperial ports.)
 - recap:386YE Autumn: doesn't say "Eleven of the twenty-nine" (Eleven of the Empire's twenty-nine armies went to the Mournwold (nine to attack the Jotun, with the Tusks and Granite Pillar defending): the largest single deployment, but not most of the Empire's armies.)
-- recap:386YE Summer: doesn't say "six regions" (The Thule refused to begin negotiating until the Senate recognised six regions (Silver Peaks, Miechernya, Krevsaty, Crow's Ridge, Bonewood and Webwood) as part of Otkodov forever; these are regions, not territories.)
-- recap:387YE Autumn: doesn't say "Lustri in Zenith" (Lustri, retaken from the Druj in Summer 387YE, is a region of Zenith; Kroll, claimed the same season, is in the Sarangrave.)
-- recap:387YE Summer: doesn't say "Seven Imperial armies" (Seven Imperial armies (three from Wintermark with the Imperial Orc Autumn Hammers, the Marcher Drakes and Bounders and the Highborn Seventh Wave) took Liaven's Glen, Liath's Ring and Schogsfestnir; the Autumn Hammers' siege engines breached the castle.)
 - town:Astolat/Coombe/Caer Faucon: doesn't say "Winter 384YE" (The sepulchre of House de Gauvain in Caer Faucon was raided at the summit before the Spring Equinox 385YE, that is the Winter Solstice 384YE, and the Synod condemned the murder in Spring 385YE.)
 - town:Hahnmark/Valasmark/Valashal: doesn't say "Autumn Equinox" (The scions of the Cold Sun came through the Lantern Gate in Valasmark a fortnight before the Autumn Equinox 385YE; the invasion was reported in the Winter 385YE wind of war.)
 - town:Madruga/Lightsea/Quzar: doesn't say "commissioned in Winter 384YE" (The Parador of Salt and Sand was commissioned in Winter 384YE and completed later, once its materials were supplied after the Spring Equinox 385YE; it was not built in Winter 384YE.)
