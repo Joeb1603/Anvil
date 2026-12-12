@@ -193,7 +193,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Earlier history tab:** dated entries from before play began; each place name opens its card.
 - **Season summaries:** the season overview (Info tab, nothing selected) opens with a headline and two short
   parts, written by Claude (`map/season_summaries.json`, `mapbuilder/summarise_seasons.py`) and marked as an AI
-  summary. A season runs from the end of one event to the end of the next:
+  summary, from each event's fuller summary (not its one-line overview), the season's changes of control and each
+  Senate motion in its own words with its outcome. A season runs from the end of one event to the end of the next:
   - Pre-Anvil and At Anvil are each a fold under the headline (closed until tapped, remembered per page), so the
     overview stays short on a phone.
   - **Pre-Anvil:** what happened since the last event and the situation as this one began, from the Winds of War
@@ -263,7 +264,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   - A card's events are in a closed "Events (N)" fold, each with Read more and Read full article, as in the
     panel.
   - Every place has its own card: its kind and region (a link), who holds the region, a short summary written by
-    Claude from what the territory page says about it (`mapbuilder/summarise_towns.py`,
+    Claude from what the territory page says about it, its region's section of that page, the Senate, Synod and
+    Conclave decisions that name it, and dated passages from the later reports that mention it, so a place since
+    ceded, rebuilt or lost says so (`mapbuilder/summarise_towns.py`,
     `map/town_summaries.json`, fetched the first time a place card opens; until then the one-line note shows),
     and the events whose pages name it up to the season shown. Events about the place come first, most mentions
     first; round-ups such as election results and judgement lists come after.
@@ -273,7 +276,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Place summaries:** a nation, territory or region opened in the Info panel starts with an **Overview** (what
   the place is, from its wiki page) and a **Key history** (who holds it and the few most important events so far),
   written by Claude (`map/place_summaries.json`, `mapbuilder/summarise_places.py`), marked as an AI summary, with
-  a link to the wiki page. Both stay the same whatever season is shown; Key history is folded (tap to read it) in
+  a link to the wiki page. The Key history is written from the place's lines in the event summaries, its changes of
+  control, and the Senate, Synod and Conclave decisions that name it (or, for a region, any of its towns) in their
+  own words (`mapbuilder/sources.py`). Both stay the same whatever season is shown; Key history is folded (tap to read it) in
   the panel and in cards, and in the panel it stays open once you open it.
   A monthly check keeps the histories up to date.
 - **Place names in text are links:** in event summaries and control notes, territory, region and nation
@@ -298,7 +303,13 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   - **Fighting reported** (cross-hatching, with a bold dashed border round each season's whole hatched area,
     neighbouring regions merged; `fightEdge` in data.json): a region changed hands through fighting that season (conquered,
     liberated or lost; a territory-level change counts for all its regions), or a Wind of War that season names it
-    and armies were sent into its territory, so defences that held, stalemates and raids count too. From 384YE each
+    and armies were sent into its territory, so defences that held, stalemates and raids count too. Before the
+    archived orders pages begin (386YE Autumn) there's no record of where armies were sent, so a report section counts
+    by itself when it names an Imperial army, is about fighting (at least four words such as battle, attack or siege),
+    and is about the territory: named in its heading, or named (with its regions) more than any other territory and
+    at least six times (`report_fighting`; Hahnmark 386YE Spring and Summer, with no change of hands). Sections read
+    by hand and found not to be fighting are listed in `control_raw/not_fighting.json`. A change a territory page
+    dates only by year is listed but never marks a season's fighting. From 384YE each
     season's "<season> winds of war" page is an index of rules and tables beside the reports, so a territory named
     only there isn't counted (`war_reports`). Peaceful changes
     (ceded, assigned, abandoned) and regions a report merely mentions aren't fighting. Battles fought at Anvil itself
@@ -342,7 +353,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 | Territory outlines | The polygons of the wiki's clickable Gazetteer map | Exact copy |
 | Region positions | The name labels on the wiki's hand-drawn territory maps, read by eye | Good: 293 of 306 placed from a label |
 | Region borders | Each territory outline divided around those label positions | **Approximate.** The wiki has no border data |
-| Events | 1,970 dated archive pages, placed by the territories and regions they link to or name in the text (ignoring people's surnames, donors, sponsors, senators' titles and rosters; region names that usually mean something else, like Terunael, count only beside their territory) | Mechanical |
+| Events | 1,970 dated archive pages, placed by the territories and regions they link to or name in the text (ignoring people's surnames, donors, sponsors, senators' titles and rosters; region names that usually mean something else, like Terunael, count only beside their territory). Senate, Synod and Conclave session pages are placed decision by decision, by the territories, regions and towns each decision's own text names (`decision_index` in `mapbuilder/events.py`), and `events.json` records which decisions name which territory | Mechanical |
 | Control over time | Read out of the Winds of War reports and territory pages | **Interpretation**, see below |
 
 Thirteen regions had no usable label (Ayereed and the Mountains of the Moon have no map;
@@ -395,7 +406,7 @@ It warns about things that may be missing: regions positioned by guesswork rathe
 Winds of War attached to no place, holders known only from today's territory page with no date,
 changes a territory page dates only by year, and "the Empire" with no nation where the territory
 has one. Explained exceptions, each with its reason, are in `checks_accepted.json`; today there are
-12 (the Mountains of the Moon have no region map, and seven reports describe a partial occupation
+11 (the Mountains of the Moon have no region map, and six reports describe a partial occupation
 or a change undone between summits). The daily update flags failures on its run; an update from the
 scheduled Claude task is refused if it adds a failure.
 
@@ -414,8 +425,13 @@ compared. They also settled one conflict between sources: Nitrost in Karsk retur
 reading the sources when the checks flagged them: Deer's Folly in Hercynia held by the vallorn
 throughout, Crowslook and Branoc retaken by the Golden Axe in 379YE Winter, Dogri Thulebane's
 Winterfolk rebels holding Crow's Ridge 379YE Winter to 381YE Spring, Miechernya ceded to the Thule in
-383YE Winter, the Jotun sweep of Liathaven in 384YE Winter, and Ribeira back in Jotun hands by 387YE
-Summer.
+383YE Winter, the Jotun sweep of Liathaven in 384YE Winter, Ribeira back in Jotun hands by 387YE
+Summer, the Senate's assignments of Holberg to the League (379YE Spring) and Ossium to Varushka (382YE Winter) after
+conquests by several nations' armies, and the Bleaks ceded to the Karass by the treaty the Senate ratified in 388YE
+Autumn. A high-confidence correction there outranks a territory page that hasn't caught up (The Barrens page still
+gives the Bleaks to Dawn). The accuracy review of December 2026 also moved Sobral Grasses' liberation to 378YE Spring
+and the Sarangrave and Feroz assignments to the summits that passed them, and corrected who took Holberg, Skarsind,
+Grey Fens, Reinos and Ossium.
 
 Ayereed's regions are read from "Ayereed regions.png", which appears on other pages rather than
 Ayereed's own. Madruga's are from "Madruga Made Anew.png", the post-blight map that adds the
@@ -457,6 +473,37 @@ real and in-game years drift apart by two:
 The timeline marks the break and shows the real-world event for every season. The naming rule
 agrees with all 31 wiki event pages that state their in-game season, and with the 4 that give
 their running number.
+
+### Accuracy of the written summaries
+
+The texts Claude writes (event summaries, fight accounts, town entries, place overviews and key histories, season
+recaps) are checked against the wiki, not just for how they look:
+
+- **Sources:** each is written from primary text: the page itself, and for places, towns and recaps the Senate, Synod
+  and Conclave decisions in their own words (`mapbuilder/sources.py`). Summaries built only from other summaries lost
+  precision at each step ("much of Spiral" became "Druj seize Spiral"), and a town or place missed decisions that
+  changed it.
+- **Rules in every prompt:** keep scope exact (a region isn't the territory, "much of" isn't all), keep the source's
+  verbs and certainty, only passed motions happened, copy names exactly, and describe as current only what the latest
+  material supports.
+- **Review log** (`review/log.json`, `mapbuilder/review.py`): every check of a record, by hand or by AI, with the hash
+  of the text checked, its status (verified, minor only, correction needed) and each finding with the wiki's words.
+  The first hand review (December 2026, 60 records drawn at random, `review/samples/seed28.json`, plus the 12 named in
+  issues #16-27) found 9 of the 60 with a major error, most of them from missing sources; recaps and towns were worst.
+  `python3 -m mapbuilder.review stats` sums it up.
+- **AI checking pass** (`mapbuilder/verify.py`, results in `review/verify.json`): each record and the request it was
+  written from go to Claude, which lists every claim that is overstated, unsupported, contradicted (including by a
+  later item) or misspelt. A record is checked again only when its text or sources change. Run from the "Summarise
+  events" workflow with `what: verify` (`scope: sample` for the reviewed records, or types and a share, such as
+  `recap,fight` or `event:0.25`). Every problem it finds is read against the wiki before anything is fixed.
+- **Pinned corrections** (`summary_corrections.json`): `{record id: [{fact, source, expect}]}`. A checked fact goes
+  into that record's prompt and its key, so it's rewritten with it and keeps it on every later rewrite; `expect` is a
+  phrase the text must then contain.
+- **Free checks** (`python3 tests/summary_checks.py`, writing `summary_checks.md`, run after every summary run): name
+  words a text uses that its sources never do ("the Pipe" for "the Piper"), recap headlines that take a whole
+  territory when only some regions changed hands, passed motions ceding land with no change of control, and pinned
+  corrections a text has lost. It also counts records written from older sources. `tests/fight_accounts.py` does the
+  same for fight accounts.
 
 ## Rebuilding
 

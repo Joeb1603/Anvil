@@ -78,6 +78,12 @@ change; and ask "would someone using this be happy right now", not only "did my 
 `python3 tests/fight_accounts.py` (no browser needed): layout tests can't see an account that reads wrongly, such as
 an offered battle told as if fought. Also read a few cards of each result against their wiki record.
 
+**What the summaries say.** Every AI-written text can look perfect and still be wrong. After a change to what a
+summariser is given or told, and after a summary run, run `python3 tests/summary_checks.py` (no browser needed; it
+writes `map/summary_checks.md`): names its sources never use, recap headlines claiming a whole territory, passed
+motions with no change of control, pinned corrections lost. Then read a few new texts of each kind against the wiki
+page they came from, and log what you checked (`python3 -m mapbuilder.review`, `map/review/log.json`).
+
 **Water.** After any change to rivers or lakes run `python3 tests/water_places.py` (no browser needed): every lake,
 pool or spring the wiki names as a place must have a lake drawn in its region, unless it is listed as one the
 wiki's maps don't draw. It caught nothing the eye hadn't, so also sweep the illustrated map tile by tile: some water

@@ -49,6 +49,8 @@ jobs:
           python3 -m mapbuilder.summarise_towns --batch --wait
           python3 -m mapbuilder.early_battles --batch --wait
           python3 -m mapbuilder.summarise_fights --batch --wait
+          # whatever this rewrote, checked against its sources (mapbuilder/verify.py)
+          python3 -m mapbuilder.verify --types recap,town,place_history,place_overview,fight --batch --wait
       - name: Rebuild the atlas
         run: python3 -m mapbuilder.build
       - name: Commit and push
