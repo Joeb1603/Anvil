@@ -1049,6 +1049,411 @@
      "expect": ""
     }
    ]
+  },
+  {
+   "id": "fight:c|386YE Summer|Kahraman",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"Much of that resistance comes from the Tusks; while the Corazón are able to launch some successful raids against caravans passing through Serra Briante, they're unable to rob the people of the grasslands or threaten the labourers working on the kamkrag.\"",
+     "page": "wiki/in-character/winds-of-war/Another_verse.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|387YE Autumn|Zenith",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "\"In the south, the six armies that attacked out of Zenith are in an even worse state - they have been forced out of the Bloodwater Marshes but they cannot retreat into Lustri without facing catastrophic losses at the hands of the two armies there\"",
+     "page": "wiki/in-character/winds-of-war/Even_darkness_must_pass.md",
+     "fact": "The six Druj armies had already been forced out of the Bloodwater Marshes and could not retreat into Lustri without catastrophic losses at the hands of the two Imperial armies there.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Even_darkness_must_pass",
+     "expect": "out of the Bloodwater Marshes"
+    }
+   ]
+  },
+  {
+   "id": "fight:c|388YE Autumn|Zenith",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Orders only: \"Pilgrim's Defiance: Give Ground\"; the season's report (\"Forward into depthless dark\") covers the Sanath and says nothing of Zenith. Give Ground is an order for a fighting retreat that \"is much less effective at holding the territory\".",
+     "page": "wiki/in-character/winds-of-war/Forward_into_depthless_dark.md",
+     "fact": "In 388YE Autumn the Pilgrim's Defiance was only ordered to give ground in Zenith; no report says how it, or Zenith's other defenders, fared.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Forward_into_depthless_dark",
+     "expect": "ordered to give ground"
+    }
+   ]
+  },
+  {
+   "id": "place_history:n:Druj",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "\"The Tower of the Skink has fallen to the Empire and their allies, and with it the Thornfen. And with that victory, the dominion of the Druj over the Sarangrave is brought to a conclusive end.\" The surviving armies \"manage to cross the border north through Kroll\" into the Salt Flats.",
+     "page": "wiki/in-character/winds-of-war/Other_monstrous_geographies.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:n:The Brass Coast",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "Kahraman page: the 384YE invasion was blocked \"and by the end of the year they were once again driven out\"; the next offensive captured Fort Braydon but \"The Imperial counter-attack was quick to push them back out\"; 386YE Summer: \"Kahraman is liberated again.\"",
+     "page": "wiki/in-character/nations/the-brass-coast/Kahraman.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Astolat/Withy",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "388YE Summer winds of fortune results: \"Astolat, Withy, Igraine's Regio | Senator for Astolat | Fix the regio | Regio fixed\"; then a separate opportunity at the Summer Solstice, \"Find out why the regio keeps shifting back to Spring, and resolve it\", is reported in 388YE Autumn as \"Unclear\". It was a further attempt (made at the Summer Solstice, result reported at the Autumn Equinox).",
+     "page": "wiki/in-character/winds-of-fortune/388YE_Autumn_Equinox_winds_of_fortune.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Feroz/Cazar Straits",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"The islands of Cazar are now *theirs*, by right of conquest. This, says Katerine, is not a matter for debate\"",
+     "page": "wiki/in-character/winds-of-fortune/Poets_light_but_lamps.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Hercynia/Northpines",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "The Cold Sun army in Northpines and the Still Walkers are the same force: \"several thousand *scions* of Cold Sun ... The *Still Walkers* had arrived in Hercynia\"; after the Wooden Fastness was forged \"the entire army of the Still Walkers vanished\" from Northpines (they reappeared in Summersend and were beaten by the Black Thorns).",
+     "page": "wiki/in-character/winds-of-war/Things_that_burn.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Karov/Skoremujac",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Judgement: \"we can help them quell the fear that has overtaken their bees ... We send Ada of Balthazar's Vineyard with 50 doses of liao to spread auras of Prosperity, and to support the work of the vale of Zoloto to right what the Cold Sun has unbalanced.\"",
+     "page": "wiki/in-character/synod-judgements/388YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Liathaven/Liath's Ring",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "\"Since 382YE ... [the Feni] have extensively settled in Liath's Ring and Liaven's Glen ... Until the Jotun invasion in late 384YE\"; the orcs began \"an orderly retreat back into Hordalant in 381YE\"; after the Autumn Equinox 384YE the Jotun \"quickly conquered the entire territory\".",
+     "page": "wiki/in-character/nations/navarr/Liathaven.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Miekarova/Perumaki",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "387YE Summer Senate: \"Abrogate Upgrade of Grimhold ... Passed\" and the announcement \"Upgrade Grimhold ... Announced by: Dima, Master of the Koboldi\"; motion page: \"Once complete, Grimhold will be a rank 2 fortification\". The order of the two is not given, but the reader's takeaway (Senate motion abrogated, upgrade done through the Master of the Koboldi) holds.",
+     "page": "wiki/in-character/senate-motions/Upgrade_Grimhold.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Ossium/Bonewood",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Judgement 152: \"Creatures from the Webwood menace our people in Ossium's northern borders, down from the Webwood and the Bonewood\"; 388YE Spring: rot-empowered heralds and magic caused ruin in the Bonewood.",
+     "page": "wiki/in-character/synod-judgements/387YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Redoubt/Optarion",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "\"a second raiding force of wreckers put ashore in southern Tomari ... they descended on the *Littilian Fast* ... The raiders then turned south and headed into Optarion. As news of the attack spread toward Visten, alarms were raised as raiders' ships were sighted off the coast\" (the battle opportunity at Visten Head was to intercept them).",
+     "page": "wiki/in-character/winds-of-war/On_southern_sands.md",
+     "fact": "In 386YE Winter, wreckers who had sacked the Littilian Fast headed into Optarion before the Battle of Visten Head, which was the chance to stop them reaching the coast.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/On_southern_sands",
+     "expect": "Littilian Fast"
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Reikos/Haros Water",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"The first encounters with wild husks occur as the last major enclaves of Druj resistance are rooted out of Haros Water\"",
+     "page": "wiki/in-character/winds-of-war/379YE_Autumn_Equinox_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Reinos/Flareizo",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "\"There are significant benefits to both nations if the Empire can secure a safe land trade route. From the Faraden point of view, the best way to do this would be to capture Flareizo, Chaveiro, and Cimeira.\" The two nations are the Empire and Faraden.",
+     "page": "wiki/in-character/winds-of-fortune/A_pillow_of_winds.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Sarangrave/Turan Flats",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"The Red Lizard meanwhile seem more concerned with recapturing Turan ... a two-way battle erupts around the settlement. Days of vicious fighting see part of the town burn, but in the end the Empire is victorious and manages to push Traaka's allies back.\" (387YE Winter)",
+     "page": "wiki/in-character/winds-of-war/Fire_and_the_flood.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Segura/Sobral Grasses",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "383YE Summer Senate commissions include the Iron Qanat; the motion page: \"The Iron Qanat has been built in the Sobral Grasses\".",
+     "page": "wiki/in-character/senate-motions/Construct_Iron_Qanat_II.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Skallahn/Bjarkey",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "\"The city where Jarl Ustigar once ruled in the name of the Queen lies at one end of the Kongegőr\"; \"the walls of Kierheim, the great fortification that has proudly ringed the seat of the Jarl since before the days of Emperor Guntherm\"; taking Bjarkey \"would give the Empire the northern end of the Kongegőr\".",
+     "page": "wiki/in-character/winds-of-war/Rubies_in_the_snow.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Temeschwar/Locul",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Upheld judgement: \"The Mellfort should be a place of pilgrimage for those who are burdened by sorrow\". Temeschwar page: \"These ruins were ultimately repurposed to create the prestigious Reaper's Repose ... a premiere location for exhausted merchant-princes to rest and recuperate\"; 384YE Autumn Senate: \"Construct Reapers' Repose ... Passed\".",
+     "page": "wiki/in-character/nations/the-league/Temeschwar.md",
+     "fact": "The upheld Synod judgement only said the Mellfort should be a place of pilgrimage for those burdened by sorrow; in 384YE Autumn the Senate instead commissioned the Reapers' Repose there, a retreat for merchant-princes.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Temeschwar",
+     "expect": "should be a place"
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:The Barrens/Hope's Rest",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"Since a month or so before the Autumn Equinox, the bark-marked humans of Hope's Rest gathered at the ruins of Dourfell Keep for a council.\"",
+     "page": "wiki/in-character/winds-of-war/Ripples_and_shadows.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Therunin/East Ashes",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"The docks were restored in 377YE and are overseen by the Dredgemaster of Feverwater. These were supplemented by the construction of Mudlark's Haven\". The sentence ties \"after the Senate passed its construction\" to the Haven; at most ambiguous.",
+     "page": "wiki/in-character/nations/navarr/Therunin.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:t:Ayereed",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Summer 386YE announcement outcome: \"Work on the smugglers cove had to be abandoned shortly after the Winter Solstice 386YE, when mercenaries under the pay of Maistir Varden overran the area.\" A second cove was announced in Spring 387YE (funded after that Equinox), and 387YE Autumn Senate: \"I decommission the smugglers cove in Ayereed\".",
+     "page": "wiki/in-character/senate-motions/Construct_Smugglers_Cove_in_Ayereed.md",
+     "fact": "Work on the first Imperial smugglers cove in Ayereed was abandoned, unfinished, when Maistir Varden's mercenaries overran the area after the 386YE Winter Solstice; a second cove, commissioned in 387YE Spring, was decommissioned in 387YE Autumn.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Construct_Smugglers_Cove_in_Ayereed",
+     "expect": "abandoned"
+    }
+   ]
+  },
+  {
+   "id": "place_history:t:Ossium",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"Cede the Palace of Orieb to the Night eternal Azoth. Azoth has sworn to return it once one year has passed.\" Notes: returned \"by the start of the Winter Solstice 389YE\".",
+     "page": "wiki/in-character/senate-sessions/388YE_Autumn_Equinox_Senate_sessions.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:t:Upwold",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"Some of the worst fighting of the short-lived Marcher civil war took place in western Upwold ... Hepton Bridge. Widely regarded as the bloodiest conflict of the civil war\"",
+     "page": "wiki/in-character/nations/the-marches/Upwold.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "recap:381YE Autumn",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Judgements 11 and 29 \"Not upheld\" under Custodian of Virtue; judgement 51 (Urizen) \"Upheld 154 – 22\" but \"Zeno has opted not to take up the mandate, therefore it will not take effect.\" None took effect.",
+     "page": "wiki/in-character/synod-judgements/381YE_Autumn_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "recap:384YE Spring",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"while many have done so, many more remain trapped under Grendel rule ... Imperial citizens in Morajasse and Afarjasse have six months to leave Feroz.\"",
+     "page": "wiki/in-character/winds-of-fortune/384YE_Spring_Equinox_winds_of_fortune.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "recap:388YE Autumn",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"The Empire has reclaimed the Rushes and Ottermire, and is seven tenths of the way toward claiming North Fens\"; \"Bregasland is once again an Imperial territory\".",
+     "page": "wiki/in-character/winds-of-war/Mud-_blood-_and_manacles.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
   }
  ]
 }

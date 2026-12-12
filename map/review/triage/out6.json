@@ -1549,6 +1549,186 @@
      "expect": ""
     }
    ]
+  },
+  {
+   "id": "town:Mareave/Clisearn/Mount Finnoderi",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "a large village built around a wide opening cut deep into one of the mountains. This is Fundindelve; a mine with ready access to abundant veins of mithril that lie beneath Mount Finnoderi.",
+     "page": "wiki/in-character/nations/imperial-orcs/Mareave.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Mareave/Nadir/Rathmonna",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "The Unshackled and Marchers who escorted the drovers over the past two seasons have received an unexpected reward... Funded by a combination of the Imperial Orcs and the residents of Rathmonna (the Unshackled and the Marchers are both Imperial nations)",
+     "page": "wiki/in-character/winds-of-fortune/387YE_Autumn_Equinox_winds_of_fortune.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Miaren/Greenfalls/Rhonwen’s Fall",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "both steadings at Rhonwen's Fall were utterly ruined. What the scions themselves did not destroy was broken during the battle with Imperial forces.",
+     "page": "wiki/in-character/nations/navarr/Miaren.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Mitwold/Maiden Downs/The Maiden Stone",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "the farmers of the area weave the largest straw dolly ... she is placed atop the stone. The landskeepers of the Maiden Downs then perform a night-long ritual",
+     "page": "wiki/in-character/nations/the-marches/Mitwold.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Mitwold/Oddmire/Steward's Landing",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "the people of Meade rise up beneath their banner ... The few siege engines mounted on the walls are already turned inward, aiming toward the harbour ... The fisherfolk and merchants have already withdrawn many of their ships west to Steward's Landing (the passage is about the Asavean raid on Meade)",
+     "page": "wiki/in-character/winds-of-war/Harvest_of_infamy.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Morrow/Ravion/Caves of the Claw",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Announcement by the Crystal Architect of his intention to create two Sinecures: - The Caves of the Claw, overseen by the Custodian of the Claw in Morrow",
+     "page": "wiki/in-character/announcements/379YE_Spring_Equinox_Announcements_by_the_Crystal_Architect.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Morrow/Ravion/Phoenix Reach",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The Caves of the Claw are a series of deep caves recently excavated by ushabti associated with the citadel of Phoenix Reach. ... [Ravion:] Morrow is home to a number of spires and citadels including the citadel of Phoenix Reach. It is also the location of the Caves of the Claw.",
+     "page": "wiki/in-character/nations/urizen/Morrow.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Mountains of the Moon/Naucini/Maze of Zora",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "A campaign army would need to fight its way through one of the great fortifications to gain access to the interior (Mountains of the Moon); In recent times, the Empire had cause to scout out the Mountains of the Moon ... Entry into the territory is incredibly difficult, for it is protected by an incredibly elaborate maze (Birds, Summer 383YE)",
+     "page": "wiki/in-character/foreign-nations/Mountains_of_the_Moon.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Ossium/Bittershore/Golden Causeway",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "In the history of the Empire, two Dawnish armies have borne the name and banner of the Gryphon's Pride ... Today, the third Dawnish general leads the Gryphon's Pride army",
+     "page": "wiki/mixed/government/military/Gryphon-s_Pride.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Ossium/Bittershore/Kostjyas Respite",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Construct Dima's Light of Ossium - Constructs an edifice in Bittershore, Ossium - Date: Autumn 388YE - Six months to construct - Progress: ... provided ... after Autumn Equinox 388YE - Once complete, Dima's Light of Ossium will have the following effects: Warns of threats against Kostjyas Respite; Establishes a beacon in Bittershore",
+     "page": "wiki/in-character/senate-motions/Construct_Dima-s_Light_of_Ossium.md",
+     "fact": "Dima's Light of Ossium, a beacon on the Bittershore, was commissioned in Autumn 388YE and takes six months to build, so it was not yet standing at the end of 388YE.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Construct_Dima%27s_Light_of_Ossium",
+     "expect": "commissioned"
+    }
+   ]
+  },
+  {
+   "id": "town:Reinos/Bastasor/Crown of Bastasor",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "Weighing the odds, the commanders turn south ... So the armies move towards the Arena of Virtue, the little city of Grismont Township, and the high fount of the Scorrero, the Crown of Bastasor. ... With the current disposition of Imperial forces - having cut off the Arena of Virtue and secured access to the Crown of Bastasor",
+     "page": "wiki/in-character/winds-of-war/Follow_me_my_friend.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Reinos/Pedreira/Cantera Balanka",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Much of the white granite is moved out of Reinos to contribute to whatever projects the Jotun are undertaking elsewhere",
+     "page": "wiki/in-character/barbarians/Reinos.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
   }
  ]
 }

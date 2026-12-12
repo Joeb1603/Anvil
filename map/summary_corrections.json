@@ -627,6 +627,13 @@
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Stand_amid_the_roar"
   }
  ],
+ "fight:c|387YE Autumn|Zenith": [
+  {
+   "expect": "out of the Bloodwater Marshes",
+   "fact": "The six Druj armies had already been forced out of the Bloodwater Marshes and could not retreat into Lustri without catastrophic losses at the hands of the two Imperial armies there.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Even_darkness_must_pass"
+  }
+ ],
  "fight:c|387YE Spring|Tassato": [
   {
    "expect": "Wintermark army",
@@ -637,6 +644,13 @@
    "expect": "billeted",
    "fact": "The Fist of the Mountains had been billeted (quartered as an Imperial army), not occupying, in the Twin City since the Autumn Equinox 386YE.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Follow_me_my_friend"
+  }
+ ],
+ "fight:c|388YE Autumn|Zenith": [
+  {
+   "expect": "ordered to give ground",
+   "fact": "In 388YE Autumn the Pilgrim's Defiance was only ordered to give ground in Zenith; no report says how it, or Zenith's other defenders, fared.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Forward_into_depthless_dark"
   }
  ],
  "fight:c|388YE Spring|Bregasland": [
@@ -794,6 +808,13 @@
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Invited_with_asperity"
   }
  ],
+ "place_history:r:Redoubt/Optarion": [
+  {
+   "expect": "Littilian Fast",
+   "fact": "In 386YE Winter, wreckers who had sacked the Littilian Fast headed into Optarion before the Battle of Visten Head, which was the chance to stop them reaching the coast.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/On_southern_sands"
+  }
+ ],
  "place_history:r:Reinos/Bastasor": [
   {
    "expect": "Lasambrian Jotun",
@@ -849,6 +870,13 @@
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Construct_the_Five_Cities_Military_Academy"
   }
  ],
+ "place_history:r:Temeschwar/Locul": [
+  {
+   "expect": "should be a place",
+   "fact": "The upheld Synod judgement only said the Mellfort should be a place of pilgrimage for those burdened by sorrow; in 384YE Autumn the Senate instead commissioned the Reapers' Repose there, a retreat for merchant-princes.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Temeschwar"
+  }
+ ],
  "place_history:r:The Barrens/Bitter Strand": [
   {
    "expect": "raising an army",
@@ -886,6 +914,13 @@
    "expect": "386YE Spring",
    "fact": "Most of Murupa's people fled to the hills of Opascari after the Winter Solstice 385YE, when the Shepherds of Ash moved into Murupa (reported in 386YE Spring); in 385YE Winter the Varushkan assembly had only called on Opascari's vales to take in the refugees.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Eclipse"
+  }
+ ],
+ "place_history:t:Ayereed": [
+  {
+   "expect": "abandoned",
+   "fact": "Work on the first Imperial smugglers cove in Ayereed was abandoned, unfinished, when Maistir Varden's mercenaries overran the area after the 386YE Winter Solstice; a second cove, commissioned in 387YE Spring, was decommissioned in 387YE Autumn.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Construct_Smugglers_Cove_in_Ayereed"
   }
  ],
  "place_history:t:Casinea": [
@@ -1057,6 +1092,13 @@
    "expect": "orcs and humans of Temna",
    "fact": "The terraced gardens with settlements around them are found in a few places across Temna; the wiki does not say they surround the Bisir Meditative Gardens.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Mountains_of_the_Moon"
+  }
+ ],
+ "town:Ossium/Bittershore/Kostjyas Respite": [
+  {
+   "expect": "commissioned",
+   "fact": "Dima's Light of Ossium, a beacon on the Bittershore, was commissioned in Autumn 388YE and takes six months to build, so it was not yet standing at the end of 388YE.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Construct_Dima%27s_Light_of_Ossium"
   }
  ],
  "town:Sarangrave/Bendol/Béantal Dol": [
