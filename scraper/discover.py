@@ -1,7 +1,7 @@
 """Stage 1: enumerate every page and redirect. Writes data/manifest.json."""
 from __future__ import annotations
 
-from .common import DATA, RAW_NAMESPACES, RENDER_NAMESPACES, Api, write_json
+from .common import DATA, RAW_NAMESPACES, RENDER_NAMESPACES, Api, read_json, write_json
 
 
 def discover(api: Api) -> dict:
@@ -26,10 +26,13 @@ def discover(api: Api) -> dict:
         r["fragment"] = t.get("fragment", "")
 
     stats = api.get(action="query", meta="siteinfo", siprop="general|statistics")["query"]
+    # the snapshot stays as it was until fetch() has every page's latest revision (a first run starts from the
+    # wiki's clock)
+    old = DATA / "manifest.json"
     manifest = {
         "site": stats["general"]["sitename"],
         "generator": stats["general"]["generator"],
-        "snapshot": stats["general"]["time"],
+        "snapshot": (read_json(old).get("snapshot") if old.exists() else None) or stats["general"]["time"],
         "statistics": stats["statistics"],
         "pages": pages,
         "redirects": redirects,
