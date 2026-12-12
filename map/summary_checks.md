@@ -2,7 +2,7 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): fight 1
+Out of date (sources changed since written; the next summary run rewrites them): fight 1, place_history 1, place_overview 1
 
 ## names (671)
 
@@ -685,5 +685,6 @@ Out of date (sources changed since written; the next summary run rewrites them):
 ## motions (0)
 
 
-## corrections (0)
+## corrections (1)
 
+- place_history:r:Hahnmark/Bruckland: doesn't say "collaps" (In 386YE Summer the Granite Pillar, the Summer Storm and the Autumn Hammers stormed the Tower of the Eagle: the Silence Arc, the last army of scions in the Empire, was destroyed and the ruined tower collapsed in a column of blue-green flame. The scions' camp there is over.)
