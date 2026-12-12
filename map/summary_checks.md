@@ -2,9 +2,9 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): fight 1, town 635
+Out of date (sources changed since written; the next summary run rewrites them): fight 1
 
-## names (655)
+## names (671)
 
 - event:377YE Autumn Equinox Synod judgements: "Irada" isn't in its sources
 - event:377YE Autumn Equinox Synod judgements: "Catchie" isn't in its sources
@@ -646,6 +646,22 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - fight:k|388YE Spring|to-the-meeting-place-conjunction: "Mark" isn't in its sources
 - fight:k|388YE Summer|a-call-to-stand-the-barrens: "Knight" isn't in its sources
 - fight:k|388YE Summer|a-call-to-stand-the-barrens: "Dread" isn't in its sources
+- town:Bregasland/Ottermire/Westmere: "Troll" isn't in its sources
+- town:Miekarova/Mieriada/Coldmere: "Speaks" isn't in its sources
+- town:Miekarova/Mieriada/Coldmere: "Dragon" isn't in its sources
+- town:Miekarova/Mieriada/Coldmere: "Undivided" isn't in its sources
+- town:Miekarova/Mieriada/Embassy to Otkodov: "Speaks" isn't in its sources
+- town:Miekarova/Mieriada/Embassy to Otkodov: "Dragon" isn't in its sources
+- town:Miekarova/Mieriada/Embassy to Otkodov: "Undivided" isn't in its sources
+- town:Mountains of the Moon/Temna/Fengari Gate: "Axou" isn't in its sources
+- town:Mournwold/Green March/High Courage: "Jarls" isn't in its sources
+- town:Necropolis/Coursmouth/Couros: "Jarm" isn't in its sources
+- town:Sermersuaq/Suaq Wastes/The Hall of the Hunters: "Blood" isn't in its sources
+- town:Sermersuaq/Suaq Wastes/The Hall of the Hunters: "Snow" isn't in its sources
+- town:Spiral/Cinion/The Block: "Thrice" isn't in its sources
+- town:Volodmartz/Brez/Ruin: "Warden" isn't in its sources
+- town:Volodmartz/Livardz/Triosk: "Boyar" isn't in its sources
+- town:Volodmartz/Murupa/The Star Caverns: "Terunael" isn't in its sources
 - place_history:r:Hahnmark/Southridge: "Woods" isn't in its sources
 - place_history:r:Semmerholm/Estmure: "Eater" isn't in its sources
 - place_history:r:Semmerholm/Estmure: "Hope" isn't in its sources
