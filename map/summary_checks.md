@@ -2,14 +2,13 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): fight 1, place_history 1, place_overview 1
+Out of date (sources changed since written; the next summary run rewrites them): event 40, place_history 44, place_overview 44, recap 6, town 10
 
-## names (671)
+## names (656)
 
 - event:377YE Autumn Equinox Synod judgements: "Irada" isn't in its sources
 - event:377YE Autumn Equinox Synod judgements: "Catchie" isn't in its sources
 - event:377YE Winter Solstice Synod judgements: "Valeria" isn't in its sources
-- event:378YE Autumn Equinox Senate sessions: "Works" isn't in its sources
 - event:379YE Autumn Equinox Imperial elections: "Valeria" isn't in its sources
 - event:379YE Autumn Equinox Imperial elections: "Zulgan" isn't in its sources
 - event:379YE Autumn Equinox Imperial elections: "Tash" isn't in its sources
@@ -27,9 +26,6 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:381YE Autumn Equinox winds of war: "Cloaked" isn't in its sources
 - event:381YE Spring Equinox Imperial elections: "Sol" isn't in its sources
 - event:381YE Spring Equinox Imperial elections: "Devorador" isn't in its sources
-- event:381YE Spring Equinox Synod judgements: "Steel" isn't in its sources
-- event:381YE Spring Equinox Synod judgements: "Cardinalcies" isn't in its sources
-- event:381YE Summer Solstice Senate sessions: "Business" isn't in its sources
 - event:381YE Winter Solstice Imperial elections: "Del" isn't in its sources
 - event:381YE Winter Solstice Imperial elections: "Tero" isn't in its sources
 - event:381YE Winter Solstice Synod judgements: "Copperhill" isn't in its sources
@@ -48,10 +44,8 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:383YE Spring Equinox Synod judgements: "Walker" isn't in its sources
 - event:383YE Spring Equinox winds of fortune: "Newly" isn't in its sources
 - event:383YE Winter Solstice Conclave sessions: "Double" isn't in its sources
-- event:383YE Winter Solstice Synod judgements: "Shield" isn't in its sources
 - event:383YE Winter Solstice winds of war: "Spore" isn't in its sources
 - event:384YE Autumn Equinox winds of fortune: "Oath" isn't in its sources
-- event:384YE Spring Equinox Senate sessions: "Sharing" isn't in its sources
 - event:384YE Spring Equinox winds of fortune: "Backed" isn't in its sources
 - event:384YE Summer Solstice Imperial elections: "Arrow" isn't in its sources
 - event:384YE Summer Solstice Imperial elections: "Tongue" isn't in its sources
@@ -76,8 +70,6 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:385YE Summer Solstice Imperial elections: "Tongue" isn't in its sources
 - event:385YE Summer Solstice Senate sessions: "Office" isn't in its sources
 - event:385YE Summer Solstice Senate sessions: "Owning" isn't in its sources
-- event:385YE Winter Solstice Conclave sessions: "Zulgan" isn't in its sources
-- event:385YE Winter Solstice Conclave sessions: "Tash" isn't in its sources
 - event:385YE Winter Solstice Imperial elections: "Vanek" isn't in its sources
 - event:385YE Winter Solstice Imperial elections: "Vessely" isn't in its sources
 - event:385YE Winter Solstice Imperial elections: "Rune" isn't in its sources
@@ -97,16 +89,12 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:386YE Autumn Equinox winds of fortune: "Sol" isn't in its sources
 - event:386YE Autumn Equinox winds of fortune: "Devorador" isn't in its sources
 - event:386YE Autumn Equinox winds of war: "Knight" isn't in its sources
-- event:386YE Spring Equinox Conclave sessions: "Citing" isn't in its sources
-- event:386YE Spring Equinox Conclave sessions: "Troll" isn't in its sources
 - event:386YE Spring Equinox Senate sessions: "Wise" isn't in its sources
 - event:386YE Spring Equinox winds of fortune: "Oath" isn't in its sources
 - event:386YE Spring Equinox winds of fortune: "Fearless" isn't in its sources
 - event:386YE Spring Equinox winds of war: "Yoorn" isn't in its sources
 - event:386YE Spring Equinox winds of war: "Naeve" isn't in its sources
 - event:386YE Spring Equinox winds of war: "Smith" isn't in its sources
-- event:386YE Summer Solstice Senate sessions: "Reed" isn't in its sources
-- event:386YE Summer Solstice Senate sessions: "Bailiff" isn't in its sources
 - event:386YE Summer Solstice Synod judgements: "Sage" isn't in its sources
 - event:386YE Summer Solstice Synod judgements: "Fletcher" isn't in its sources
 - event:386YE Summer Solstice winds of fortune: "Husk" isn't in its sources
@@ -138,8 +126,6 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:387YE Summer Solstice winds of fortune: "Ott" isn't in its sources
 - event:387YE Summer Solstice winds of war: "Contested" isn't in its sources
 - event:387YE Summer Solstice winds of war: "Banner" isn't in its sources
-- event:387YE Winter Solstice Conclave sessions: "White" isn't in its sources
-- event:387YE Winter Solstice Conclave sessions: "Winged" isn't in its sources
 - event:387YE Winter Solstice Military Council orders: "Orcish" isn't in its sources
 - event:387YE Winter Solstice Synod judgements: "Buruk" isn't in its sources
 - event:387YE Winter Solstice Synod judgements: "Tepel" isn't in its sources
@@ -161,20 +147,17 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:388YE Spring Equinox Conclave sessions: "Al" isn't in its sources
 - event:388YE Spring Equinox Conclave sessions: "Pulpi" isn't in its sources
 - event:388YE Spring Equinox Senate sessions: "Banner" isn't in its sources
-- event:388YE Spring Equinox Synod judgements: "Eye" isn't in its sources
 - event:388YE Spring Equinox winds of fortune: "Eye" isn't in its sources
 - event:388YE Spring Equinox winds of fortune: "Tooth" isn't in its sources
 - event:388YE Spring Equinox winds of war: "Talon" isn't in its sources
 - event:388YE Spring Equinox winds of war: "Mark" isn't in its sources
 - event:388YE Summer Solstice Military Council orders: "Snow" isn't in its sources
-- event:388YE Summer Solstice Synod judgements: "Citing" isn't in its sources
 - event:388YE Summer Solstice event schedule: "Knight" isn't in its sources
 - event:388YE Summer Solstice interlude: "Blood" isn't in its sources
 - event:388YE Summer Solstice interlude: "Thanks" isn't in its sources
 - event:388YE Summer Solstice winds of fortune: "Talon" isn't in its sources
 - event:388YE Summer Solstice winds of fortune: "Scutt" isn't in its sources
 - event:388YE Summer Solstice winds of fortune: "Tadgh" isn't in its sources
-- event:388YE Summer Solstice winds of war: "Wards" isn't in its sources
 - event:388YE Winter Solstice interlude: "Zulgan" isn't in its sources
 - event:388YE Winter Solstice interlude: "Tash" isn't in its sources
 - event:A beacon of smoke: "Azul" isn't in its sources
@@ -201,7 +184,6 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:All the way to Anvil: "Cursed" isn't in its sources
 - event:All the way to Anvil: "Prince" isn't in its sources
 - event:All too well: "Moved" isn't in its sources
-- event:An unexpected alignment: "Emboldened" isn't in its sources
 - event:Anyone but you: "White" isn't in its sources
 - event:Appoint Throne IV: "Arrow" isn't in its sources
 - event:Appoint Throne IV: "Tongue" isn't in its sources
@@ -459,7 +441,6 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:The bird and the child: "Splitter" isn't in its sources
 - event:The cry of gulls: "Wraith" isn't in its sources
 - event:The day writes the words: "Bishop" isn't in its sources
-- event:The dose makes the poison: "Holdout" isn't in its sources
 - event:The final countdown: "Recalled" isn't in its sources
 - event:The illusion of majesty: "Singer" isn't in its sources
 - event:The keys of blood: "Ceding" isn't in its sources
@@ -540,6 +521,7 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - fight:b|387YE Summer|tinkers-tribute-battle-opportunity: "Sings" isn't in its sources
 - fight:b|388YE Spring|battle-opportunity-wealth-of-water: "Scutt" isn't in its sources
 - fight:b|388YE Summer|battle-salt-and-stone: "Saim" isn't in its sources
+- fight:c|380YE Summer|Liathaven: "Ushkan" isn't in its sources
 - fight:c|380YE Winter|Kahraman: "Sol" isn't in its sources
 - fight:c|380YE Winter|Kahraman: "Devorador" isn't in its sources
 - fight:c|381YE Spring|Liathaven: "Sol" isn't in its sources
@@ -561,6 +543,9 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - fight:c|385YE Spring|Bregasland: "Footed" isn't in its sources
 - fight:c|385YE Spring|Kahraman: "Sol" isn't in its sources
 - fight:c|385YE Spring|Kahraman: "Devorador" isn't in its sources
+- fight:c|385YE Winter|Bastion: "Oath" isn't in its sources
+- fight:c|385YE Winter|Skallahn: "Sol" isn't in its sources
+- fight:c|385YE Winter|Skallahn: "Devorador" isn't in its sources
 - fight:c|385YE Winter|The Barrens: "Weapon" isn't in its sources
 - fight:c|385YE Winter|The Barrens: "Wise" isn't in its sources
 - fight:c|386YE Autumn|Feroz: "Sol" isn't in its sources
@@ -568,6 +553,7 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - fight:c|386YE Spring|Bastion: "Knight" isn't in its sources
 - fight:c|386YE Spring|Kahraman: "Sol" isn't in its sources
 - fight:c|386YE Spring|Kahraman: "Devorador" isn't in its sources
+- fight:c|386YE Spring|Kallavesa: "Blood" isn't in its sources
 - fight:c|387YE Spring|Bregasland: "Sal" isn't in its sources
 - fight:c|387YE Spring|Bregasland: "Ott" isn't in its sources
 - fight:c|387YE Summer|Liathaven: "Sings" isn't in its sources
@@ -670,7 +656,6 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - place_history:r:Tromsa/Nemfjord: "Jarls" isn't in its sources
 - place_overview:r:Tsirku/Warriors' Gate: "Blood" isn't in its sources
 - place_history:r:Tsirku/Warriors' Gate: "Banner" isn't in its sources
-- place_overview:r:Volodmartz/Brez: "Warden" isn't in its sources
 - place_overview:r:Volodmartz/Murupa: "Tyrant" isn't in its sources
 - place_overview:r:Volodmartz/Murupa: "Boyar" isn't in its sources
 - recap:379YE Autumn: "Asavea" isn't in its sources
@@ -685,6 +670,106 @@ Out of date (sources changed since written; the next summary run rewrites them):
 ## motions (0)
 
 
-## corrections (1)
+## corrections (101)
 
+- event:378YE Spring Equinox Synod judgements: doesn't say "not named" (Morrow is not named on the 378YE Spring Equinox Synod judgements page; the only echo is the word Caeli (also a Morrow region) inside the personal name of the League Gatekeeper Serrusto Caeli Rezia di Tassato.)
+- event:379YE Autumn Equinox Synod judgements: doesn't say "seven of the eight" (At the 379YE Autumn Equinox the cardinals filled seven of the eight new Virtue Inquisitor titles; the Virtue Inquisitor of Prosperity was still awaiting confirmation.)
+- event:379YE Autumn Equinox Synod judgements: doesn't say "reappointed" (Jared of Highguard was reappointed (already the sitting Cardinal of Loyalty since 377YE), while Ozren de Orzel of Dawn was newly appointed Cardinal of Pride.)
+- event:379YE Summer Solstice Senate sessions: doesn't say "Hierro" (Only the Thule treaty was a peace treaty; the Lasambrian treaty, with the Hierro clan of the Lasambrian hills orcs, let Imperial captains help the Hierro army against the Jotun, which is why the Jotun ceasefire was abrogated.)
+- event:379YE Summer Solstice Senate sessions: doesn't say "Silver Peaks" (Besides abrogating the Jotun ceasefire, this session accepted the Thule peace treaty, which ceded Wintermark's Silver Peaks in Sermersuaq to the Thule, with Imperial forces withdrawing, in return for the Thule leaving the rest of Sermersuaq and Varushka's Branoc and Crowslook.)
+- event:381YE Spring Equinox Senate sessions: doesn't say "Legion's Rookery" (Many motions on the page name their location; the session passed Construct The Legion's Rookery, a great work in Skarsind turning Cardinal Atla's congregation into a source of votes and liao for Skarsind's congregations.)
+- event:381YE Summer Solstice Synod judgements: doesn't say "First Empress reborn" (The Highborn assembly urged only those who followed Yael solely because they believed her the First Empress reborn (not all her followers) to return home and seek guidance from a priest outside her congregation.)
+- event:382YE Autumn Equinox Synod judgements: doesn't say "human or orc" (Urizen's national assembly upheld a statement of principle that anyone dedicated to Urizen's principles who wishes to join the nation should be considered, human or orc; it stated a position rather than changing any membership rule.)
+- event:382YE Autumn Equinox Synod judgements: doesn't say "with the support of" (Gilah, Daughter of the Chantry, raised a Prosperity assembly statement of principle (not a mandate), upheld 152-0, to travel to Calvos Sound, perform insight on the Kraken's Bane and consecrate it with true liao if it had no true consecration.)
+- event:382YE Autumn Equinox Synod judgements: doesn't say "Assembly of Nine" (Bregasland is not named on the page; Mel of Bleak House Farm, revoked as Conscience of the Senate by the Assembly of Nine and given a penance by the Marcher assembly, is recorded as from Mournwold, so the judgements give no link to Bregasland.)
+- event:383YE Autumn Equinox Synod judgements: doesn't say "vigilant" (The Marcher judgement on the warbands still at large after the Singing Caves raid asked workers to be vigilant and report rumours and sightings (and said how such assailants could be stopped if they came to a village); it did not urge citizens to hunt them.)
+- event:384YE Spring Equinox Conclave sessions: doesn't say "293 mana" (At the Spring Equinox 384YE the Conclave distributed 293 mana among its seven orders (from 295 mana income plus a 2 mana remainder), leaving 4 mana for the next summit.)
+- event:384YE Spring Equinox Senate sessions: doesn't say "no legally binding" (In 384YE Spring the Senate passed Sarvos's motion empowering the Ambassador to Axos to offer a proposed treaty, but the Constitutional Court found it was not a legally valid treaty, since Axos had not agreed it, so the motion had no legally binding effect.)
+- event:384YE Summer Solstice Synod judgements: doesn't say "not prosperous" (The Highborn assembly held that it is not prosperous to work the Syrene's Wisdom at any cost: if Imperial magic worsens conditions there, labourers should stop and wait until the Senate repairs it (it did not say the mine should never be worked).)
+- event:384YE Winter Solstice Synod judgements: doesn't say "statements of principle" (The pilgrims' trail of Imperatrix and Emperor tombs in Necropolis was backed by statements of principle from Highguard and several virtue assemblies, not by mandates.)
+- event:385YE Summer Solstice Synod judgements: doesn't say "called on priests" (At the 385YE Summer Solstice the Vigilance and League assemblies only passed statements calling on priests to go to Spiral among the Apulian Orcs; no priests were sent by mandate.)
+- event:385YE Summer Solstice Synod judgements: doesn't say "saying" (Wintermark's 385YE Summer statement called for Pakaanan's Pass to be rebuilt and claimed this would restore the home of the Krampus; the Krampushall had been utterly destroyed when the Jotun collapsed the pass.)
+- event:385YE Winter Solstice Conclave sessions: doesn't say "magicians of the Sarcophan Delves" (The Conclave sent the Shuttered Lantern to investigate the rebel spires of Spiral and the Unfettered Mind (with the Rod and Shield) to research the Dry Grasses; the Celestial Arch went to meet magicians of the Sarcophan Delves to learn how to remove the Dry Patricians' blight, not to investigate the Delves.)
+- event:385YE Winter Solstice Synod judgements: doesn't say "four other recognitions" (Ozren de Orzel was recognised as an Exemplar of Pride, while four other recognitions (Tom Drake, Ravadi Founder's Dance, Dogri Thulebane and Lorenzo von Temeschwar) failed for lack of a greater majority.)
+- event:385YE Winter Solstice Synod judgements: doesn't say "Kahraman, Segura and Sarvos" (Most Brass Coast refugees were sheltering in Kahraman, Segura and Sarvos together, not in Kahraman alone.)
+- event:387YE Spring Equinox Senate sessions: doesn't say "seconded the election" (Miekarova's senator proposed the Thule treaty and seconded (not proposed) the election of the Ambassador to the Sumaah Republic, which Ossium proposed.)
+- event:387YE Summer Solstice Synod judgements: doesn't say "mystics" (The Wintermark Assembly invited the Jotun ghodi to break bread and share ideas with their counterparts among Wintermark's mystics, as a meeting place with the Jotun was being built.)
+- event:387YE Winter Solstice Conclave sessions: doesn't say "Six orders" (At the 387YE Winter Solstice the Conclave sent six orders against the Cold Sun: the Rod and Shield and the Golden Pyramid to the Commonwealth, the Silver Chalice to Lantir, and the Celestial Arch, the Sevenfold Path and the Shuttered Lantern to the Principalities of Jarm.)
+- event:388YE Autumn Equinox Conclave sessions: doesn't say "Fortune Favours the Bold" (Vossk of Sarangrave Reforged's 60 mana paid the other half of the endorsed projection Fortune Favours the Bold on its completion; only Rashid i Hayim i Riqueza's 150 mana was for building grand lodges and colleges of magic.)
+- event:388YE Summer Solstice Synod judgements: doesn't say "honoured" (At the 388YE Summer Solstice the Wintermark assembly passed a statement honouring the Fist of the Mountains; the consecration of Elos Harbour, where the army fell, was a General Assembly mandate, not a Wintermark one.)
+- event:388YE Summer Solstice winds of war: doesn't say "future liberation" (In Summer 388YE the Lower Tarn Valley was in Druj hands (the Druj nominally held Therunin); destroying the miasma pillar there would stop the miasma hampering a future Imperial liberation of the region, not protect a region Navarr shared.)
+- event:A lasting commitment: doesn't say "Spring 388YE" (The Ambition Assembly declared completing the Grand Inspiration within a single year its highest calling at the Spring Equinox 388YE (the page is the following Summer's wind of fortune).)
+- event:An unexpected alignment: doesn't say "better offer" (The Jotun had sent envoys to extend their expired peace with the Thule, but the Thule had not rebuffed them: the Dragons simply believed the Empire could make them a better offer.)
+- event:Faded from the winter: doesn't say "the Empire was offered" (The Empire (not specifically Navarr vates, stridings and steadings) was offered skirmishes to free the captive Frozen Steps vates in Therunin and to recover the Marshstalker Steading's stolen Promise of Home in Hercynia.)
+- event:The dose makes the poison: doesn't say "core of his supporters" (Most of the Druj at Razorhill died in the fighting and Egrech's fire trap, but Egrech Skinrazor had already fled west with the tepel herbalists and the core of his supporters.)
+- fight:b|379YE Autumn|assaultonurithbarath: doesn't say "fell when the Bounders" (Much of the Urith Barath garrison fell when (because) the Bounders, Strong Reeds, Citadel Guard and Valiant Pegasus broke through the fortress walls, before the Sentinel Gate assault.)
+- fight:c|378YE Spring|Segura: doesn't say "not been driven back" (After the Battle of the Iron Plains in 378YE Summer the Lasambrians had not been driven back into their hills: three Lasambrian armies still held Anduzjasse, Yellow Chase and Burnish, facing three Imperial armies across the grasslands of Segura.)
+- fight:c|378YE Spring|Segura: doesn't say "three regions" (The Battle of the Iron Plains in 378YE Summer made Segura count as reclaimed, but the Lasambrians still held three of its regions until they ceded them under the peace accepted at the Autumn Equinox 378YE.)
+- fight:c|378YE Summer|Holberg: doesn't say "outer suburbs" (Holmauer was the ruined outer suburbs outside the walls of Holberg proper; its tattered walls were the outer defence, with the upper city behind the walls of Holfried. The wiki names no lower city.)
+- fight:c|379YE Winter|Spiral: doesn't say "despite being outnumbered" (In 379YE Winter the Grendel struck into Ateri the morning after Fort Mezudan fell despite being outnumbered; the wiki gives no Grendel expectation of facing only the Granite Pillar and the Quiet Step, only that they would have outnumbered those two armies two-to-one had they been alone.)
+- fight:c|381YE Autumn|Spiral: doesn't say "stolen mithril" (In 381YE Autumn the Wolves of War and the Red Wind Corsairs captured the Grendel mithril caravan bound for Apulian and carried off its mithril; the Grendel's attacks to recover the stolen mithril failed.)
+- fight:c|381YE Winter|Madruga: doesn't say "rich purple" (A fortnight before the Winter Solstice the Shining Pillar's light went out and re-ignited an hour later burning a rich purple instead of white; the wiki does not call purple a Grendel colour.)
+- fight:c|381YE Winter|Spiral: doesn't say "kept open" (The Crow Road was never closed: heroes stopped a Grendel warband collapsing it at the Autumn Equinox 381YE, so the pass stayed open for Imperial reinforcements into Spiral.)
+- fight:c|383YE Summer|The Barrens: doesn't say "driven back" (The invasion of the Barrens failed: the Druj drove the Imperial attack back and the armies that tried to liberate Dawnguard ended the season back in Semmerholm; only the separate Mission of Mercy succeeded, freeing many Imperial and orc slaves and securing 10 wains of weirwood.)
+- fight:c|383YE Winter|Liathaven: doesn't say "Imperial gains were lost" (The vallorn itself did not spread or take Liathaven in 383YE Winter: vallornspawn infested the territory's regions, whose woodlands were still dominated by the Jotun, and the Imperial gains there were lost.)
+- fight:c|385YE Summer|Spiral: doesn't say "mixed welcome" (The Wolves of War skirmished only with a few pockets of orcs still loyal to the Salt Lords (and the maddened wretches of Screed); the Urizeni they met in Ankra and Cinion gave them a mixed, resentful welcome but did not fight them.)
+- fight:c|385YE Winter|Skallahn: doesn't say "keen to test" (The Summer Storm were keen to test themselves against the walls of the Ulfrsborg but never reached them, since the path to Ulfrsmoor was blocked; they fought in the stalemate below Oversgaard instead.)
+- fight:c|386YE Winter|Tassato: doesn't say "Summer 385YE" (The Jotun orcs and yegarra who attacked the Sapphire Stair near Cascatas did so in Eisa Winterborn's raid of Summer 385YE, not during the Winter 386YE defence of Tassato; some of their dead were later raised as ghouls by Quickening Cold Meat.)
+- fight:c|387YE Autumn|Zenith: doesn't say "out of the Bloodwater Marshes" (The six Druj armies had already been forced out of the Bloodwater Marshes and could not retreat into Lustri without catastrophic losses at the hands of the two Imperial armies there.)
+- fight:c|387YE Spring|Tassato: doesn't say "Wintermark army" (The Fist of the Mountains was an Imperial (Wintermark) army billeted in Tassato, not an enemy facing the Burning Falcon and Red Wind Corsairs; the Tassatan dead rose to join it through the Empire's own Quickening Cold Meat enchantment, and it then marched into Kahraman with the Bloodcloaks to campaign against the Lasambrian Jotun.)
+- place_history:n:Iron Confederacy: doesn't say "Free Landing" (The Iron Confederacy claimed the islands of the Cazar Straits (a region of Feroz) in 387YE Winter and the islands of Free Landing (a region of Madruga) in 388YE Summer; Feroz and Madruga themselves are Brass Coast territories, not islands.)
+- place_history:n:Navarr: doesn't say "349YE" (The Jotun had held most of Liathaven since the Empire lost control of it in 349YE; in Winter 379YE a Jotun invasion overran the last Navarr-held settlements in the south of the territory.)
+- place_history:n:The League: doesn't say "five of its seven regions" (When the Senate assigned Holberg to the League in Spring 379YE the Empire held five of its seven regions; the Druj still held the forests of Utterlund and Misericorde until they were driven out in Summer 379YE.)
+- place_history:n:The Marches: doesn't say "The Jotun invaded Mitwold" (The Jotun, not the Marchers, invaded Mitwold in 387YE Winter and captured and sacked Meade; Imperial armies drove them out and liberated Mitwold in 388YE Summer.)
+- place_history:n:Varushka: doesn't say "Nitrost" (A Thule counter-offensive in Autumn 378YE took Nitrost and with it Imperial control of Karsk; Varushkan, Navarr and Urizen forces drove the Thule out of Nitrost again by the Winter Solstice 378YE.)
+- place_history:r:Bastion/Sybella Cross: doesn't say "Lord Rain" (The famine-wind gyre left round the White Tower by the Winnowers' destruction was a threat only until the Spring Equinox 386YE, when heroes aided by Lord Rain blunted the Winnowers' dying curse; the tower is not still wrapped in it.)
+- place_history:r:Forest of Ulnak/The Bonewall: doesn't say "the Thule claimed" (The Bonewall did not stay Druj: after taking about three-quarters of it in 388YE Spring, the Thule claimed the whole Bonewall and the Great Pit from the Druj, as reported at the Autumn Equinox 388YE.)
 - place_history:r:Hahnmark/Bruckland: doesn't say "collaps" (In 386YE Summer the Granite Pillar, the Summer Storm and the Autumn Hammers stormed the Tower of the Eagle: the Silence Arc, the last army of scions in the Empire, was destroyed and the ruined tower collapsed in a column of blue-green flame. The scions' camp there is over.)
+- place_history:r:Holberg/Misericorde: doesn't say "stopped before reaching" (In 383YE Autumn an elite Druj war band set out to slaughter the practically defenceless Sand Fishers in Misericorde and was stopped before it reached them; the Sand Fishers did not withstand it themselves.)
+- place_history:r:Kallavesa/Rundhal Marsh: doesn't say "385YE Winter" (A major Cold Sun army was reported in Rundhal Marsh at the 385YE Autumn Equinox; its destruction of the Swanmere, its attempt to purge the Sovevann, the slaying of its grand archon and its defeat are reported in 385YE Winter.)
+- place_history:r:Karov/Duzekani: doesn't say "commissioned in Spring" (The Delev Grand Market and the Golden Bee Assayer's Office were commissioned in Spring 388YE but were not built then; the market's materials were still being donated through Autumn 388YE.)
+- place_history:r:Karsk/Moresvah: doesn't say "380YE" (The Malinov, Sloev and Pravin miners of Moresvah helped provide materials and soldiers for the new Iron Helms, but the army was not raised in 379YE: the Senate authorised it in 379YE and it was completed shortly before the Winter Solstice 380YE.)
+- place_history:r:Madruga/Calvos Sound: doesn't say "commissioned the Municipal Docks" (The Senate commissioned the Municipal Docks at Calvos in 387YE Winter; the twelve-month work was completed in 388YE (by the Autumn Equinox), when they began protecting Calvos Sound as a fortification.)
+- place_history:r:Madruga/Calvos Sound: doesn't say "commissioned the Red Wind Wharfs" (In 388YE Summer the Senate passed a commission to add the Red Wind Wharfs to the Municipal Docks; the wiki does not record them as completed.)
+- place_history:r:Mareave/Icarion: doesn't say "under-developed" (The Icarion Qanat and the Apstrus Dam made Icarion an oasis; Curstag's Way, a road in Spiral, only removed the region's under-developed quality.)
+- place_history:r:Mareave/Icarion: doesn't say "quays" (As of 388YE Autumn the Grendel were building quays beneath the cliffs of the Syagrian Haven so their forces could land and move inland through the tunnels already riddling the headland; they were not digging the tunnels.)
+- place_history:r:Mitwold/Golden Downs: doesn't say "Master of Works" (Forte Fidelis was approved in 377YE Winter by the Imperial Master of Works, Richard Tunstall, not by the Senate, and was completed shortly before the Winter Solstice 378YE; it significantly reduced, but did not end, Golden Downs' need for war-readiness against Jotun raids.)
+- place_history:r:Otkodov/Sküld: doesn't say "Wither the Seed" (The Thule keep the vallornheart of Emrys quiescent with their own version of the Winter curse Wither the Seed; the rings of white granite stones begun in 387YE Winter are to prepare for the vallorn's rise and were to be warded only once completed.)
+- place_history:r:Redoubt/Optarion: doesn't say "Littilian Fast" (In 386YE Winter, wreckers who had sacked the Littilian Fast headed into Optarion before the Battle of Visten Head, which was the chance to stop them reaching the coast.)
+- place_history:r:Reinos/Bastasor: doesn't say "Lasambrian Jotun" (The wiki does not say when Bastasor itself fell: in 379YE Autumn the Jotun routed the Lasambrians and took more than half of Reinos, and by 387YE every region of Reinos, Bastasor included, was held by the Lasambrian Jotun.)
+- place_history:r:Reinos/Ribeira: doesn't say "more than half" (In 379YE Autumn the Jotun routed the Lasambrians and took more than half of Reinos, not all of it; the wiki does not say when Ribeira itself fell, only that it was Jotun-held when five Imperial armies conquered it in 387YE Spring.)
+- place_history:r:Salt Flats of Sanath/Lower Saarnath: doesn't say "thousand Imperial lives" (In Summer 388YE the Gryphon's Pride, Quiet Step, Black Thorns, Lions of Adelmar and Citadel Guard fought through the Druj defences to capture all of Lower Saarnath, losing a thousand Imperial lives.)
+- place_history:r:Segura/Yellow Chase: doesn't say "382YE Winter" (The Zemress refugees settled in Yellow Chase suffered Corazón raids in 382YE Winter, a year after the Jotun reoccupied the old Lasambrian camp in 381YE Winter.)
+- place_history:r:Sermersuaq/Stark: doesn't say "in Stark" (The Jotun turned Rest into their base of operations, and Igya Olgafsdottir built the Fortress of Kalant for the Jarl of Kierheim in Stark; the wiki does not place the fortress at Rest.)
+- place_history:r:Skarsind/Pakaanan's Pass: doesn't say "381YE Spring" (The Senate approved the Krampushall at the 380YE Winter Solstice, and the Krampus had settled into it by the 381YE Spring Equinox.)
+- place_history:r:Tassato/Tassato Mestra: doesn't say "385YE" (The Five Cities Military Academy was commissioned in Autumn 385YE and completed, before the 386YE Winter fight in Felladonni Woods; only the Grand Guildhouse of the Printers' Guild (Spring 388YE) and the Clattering Curtain Theatre (Summer 388YE) were commissioned after it.)
+- place_history:r:Temeschwar/Locul: doesn't say "should be a place" (The upheld Synod judgement only said the Mellfort should be a place of pilgrimage for those burdened by sorrow; in 384YE Autumn the Senate instead commissioned the Reapers' Repose there, a retreat for merchant-princes.)
+- place_history:r:The Barrens/Bitter Strand: doesn't say "raising an army" (The Rahvin were forging Fangs mithril into weapons for an army from 387YE Summer, and as of 388YE Summer were still rumoured to be raising it.)
+- place_history:r:The Barrens/Dawnguard: doesn't say "387YE" (The Senate commissioned the rebuilding of Drycastle in Summer 386YE; the work was completed after the Spring Equinox 387YE, and the Knight of Dawnguard and Reeve of Drycastle were first appointed at the Summer Solstice 387YE.)
+- place_history:r:Volodmartz/Brez: doesn't say "Winter Solstice 385YE" (The Senate commissioned the Deep Place at the Autumn Equinox 385YE, and the work, including the Deep Chamber beneath the Mountains of Brez, was complete by the Winter Solstice 385YE.)
+- place_history:r:Volodmartz/Brez: doesn't say "before reaching Brez" (The Shepherds of Ash vanished in the Star Caves in 386YE Spring before ever reaching Brez; the wiki does not say whether Brez's people fled.)
+- place_history:r:Volodmartz/Opascari: doesn't say "386YE Spring" (Most of Murupa's people fled to the hills of Opascari after the Winter Solstice 385YE, when the Shepherds of Ash moved into Murupa (reported in 386YE Spring); in 385YE Winter the Varushkan assembly had only called on Opascari's vales to take in the refugees.)
+- place_history:t:Ayereed: doesn't say "abandoned" (Work on the first Imperial smugglers cove in Ayereed was abandoned, unfinished, when Maistir Varden's mercenaries overran the area after the 386YE Winter Solstice; a second cove, commissioned in 387YE Spring, was decommissioned in 387YE Autumn.)
+- place_history:t:Redoubt: doesn't say "Grendel withdrew" (When the Imperial armies pushed into Siluri and Naris after the 387YE Winter Solstice the Grendel were already in full retreat, and after few engagements they sailed away, leaving Redoubt reclaimed.)
+- place_overview:r:Holberg/Rebeshof: doesn't say "Adelaarskade" (Rebeshof is still marsh as of Autumn 388YE, but the Adelaarskade dykes, completed shortly before the Spring Equinox 388YE, are slowly draining it and it is due to lose its marsh quality by the Spring Equinox 389YE.)
+- place_overview:r:Liathaven/Liath's Ring: doesn't say "was known" (The wiki describes Liath's Ring in the past tense, as it was before the Jotun took it; the Jotun hold the region as of Autumn 387YE and no significant Navarr presence remains in Liathaven.)
+- place_overview:r:Miekarova/Mieriada: doesn't say "ceded to the Thule" (The Empire ceded Mieriada to the Thule of Otkodov by the treaty ratified in Spring 387YE, and the Thule have held it since Autumn 387YE.)
+- place_overview:r:Sarangrave/Nesustak Forest: doesn't say "Summer 388YE" (The Grynbor no longer log or ship lumber: in Summer 388YE, as the vallorn of Béantal Dol rose, almost all of them crossed the river into Bendol and became vallornspawn husks, and only a handful of children were saved.)
+- place_overview:t:Liathaven: doesn't say "once a Navarr" (Liaven's Dance was a Navarr place of pilgrimage in its heyday, but it was lost to the Jotun and has never been conclusively recovered; the Jotun hold Liathaven outside Liath's Heart.)
+- place_overview:t:Ossium: doesn't say "Weirwater and Semmerholm" (Ossium borders Karsk, Holberg and the Forest of Ulnak, and it is Weirwater and Semmerholm, not the Forest of Ulnak, that lie across the Semmerlak from it.)
+- place_overview:t:Sarangrave: doesn't say "quiescent" (The warding stones that kept the vallorn in Bendol contained were lost when the Tainted Basilisk roused it in Summer 388YE; Imperial forces drove it back and it is quiescent as of Autumn 388YE.)
+- recap:378YE Winter: doesn't say "200 wains of weirwood" (The Freeborn navy the Senate raised at 500 thrones in Winter 378YE needed only 200 wains of weirwood, thanks to the victories in Segura and a judgement of the Assembly of Pride; there was no separate motion cutting weirwood costs.)
+- recap:379YE Winter: doesn't say "Longshire and Broken Ride" (Chalcis Mount was won when Urith Barath fell at the Autumn Equinox 379YE to the Bounders, Strong Reeds, Citadel Guard and Valiant Pegasus with the heroes' attack; the Dawnish and Navarr armies then freed only Longshire and Broken Ride.)
+- recap:386YE Autumn: doesn't say "bounty on any ships" (Asavea's threat was over Imperial missionaries; once a veto of the Senate's ban on preaching the Way in Asavea was sought, the Asaveans carried it out and put a bounty on any ships travelling to or from Imperial ports.)
+- recap:386YE Autumn: doesn't say "Eleven of the twenty-nine" (Eleven of the Empire's twenty-nine armies went to the Mournwold (nine to attack the Jotun, with the Tusks and Granite Pillar defending): the largest single deployment, but not most of the Empire's armies.)
+- recap:386YE Summer: doesn't say "six regions" (The Thule refused to begin negotiating until the Senate recognised six regions (Silver Peaks, Miechernya, Krevsaty, Crow's Ridge, Bonewood and Webwood) as part of Otkodov forever; these are regions, not territories.)
+- recap:387YE Autumn: doesn't say "Lustri in Zenith" (Lustri, retaken from the Druj in Summer 387YE, is a region of Zenith; Kroll, claimed the same season, is in the Sarangrave.)
+- town:Astolat/Coombe/Caer Faucon: doesn't say "Winter 384YE" (The sepulchre of House de Gauvain in Caer Faucon was raided at the summit before the Spring Equinox 385YE, that is the Winter Solstice 384YE, and the Synod condemned the murder in Spring 385YE.)
+- town:Hahnmark/Valasmark/Valashal: doesn't say "Autumn Equinox" (The scions of the Cold Sun came through the Lantern Gate in Valasmark a fortnight before the Autumn Equinox 385YE; the invasion was reported in the Winter 385YE wind of war.)
+- town:Madruga/Lightsea/Quzar: doesn't say "commissioned in Winter 384YE" (The Parador of Salt and Sand was commissioned in Winter 384YE and completed later, once its materials were supplied after the Spring Equinox 385YE; it was not built in Winter 384YE.)
+- town:Miekarova/Miechernya/Mormyk: doesn't say "373YE" (Mormyk's good relations with Krysse and its trade on the road to Skarsind ended when Skarsind fell to the Thule in 373YE, after which Mormyk fortified itself.)
+- town:Mountains of the Moon/Temna/Bisir Meditative Gardens: doesn't say "exemplified" (The wiki calls the Bisir Meditative Gardens an example of Temna's devotion to contemplation, not its finest example.)
+- town:Mountains of the Moon/Temna/Bisir Meditative Gardens: doesn't say "orcs and humans of Temna" (The terraced gardens with settlements around them are found in a few places across Temna; the wiki does not say they surround the Bisir Meditative Gardens.)
+- town:Ossium/Bittershore/Kostjyas Respite: doesn't say "commissioned" (Dima's Light of Ossium, a beacon on the Bittershore, was commissioned in Autumn 388YE and takes six months to build, so it was not yet standing at the end of 388YE.)
+- town:Sarangrave/Bendol/Béantal Dol: doesn't say "reminiscent of Navarr" (The warding stones around Bendol bear carvings only somewhat reminiscent of Navarr patterns; the wiki credits the containment to the last act of the Terunael magicians, not to the Navarr.)
+- town:Sermersuaq/Stark/Fortress of Kalant: doesn't say "Skallahn" (The armies that gathered at the Fortress of Kalant in Summer 385YE crossed west into Skallahn; only the Autumn 385YE offensive from Kalant drove west into Tromsa.)

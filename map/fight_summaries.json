@@ -50,14 +50,14 @@
 "y": "Some thirty-six thousand Imperial soldiers had the crumbling fortress of Rebeshof under siege, and it was the Druj stronghold in Holberg. Striking at the defenders offered the chance to break the siege and drive the Druj from the territory."
 },
 "b|379YE Autumn|assaultonurithbarath": {
-"a": "The citadel's walls were torn down, the Stone Toad banners trampled and the surviving slaves within freed, and the Highborn chapters' banners flew again over the ruins of Chalcis Mount. The scattered Stone Toad were hunted down as the Dawnish swept Longshire and the Black Thorns caught the fleeing Druj in Broken Ride. By the Winter Solstice Reikos was Imperial once more.",
-"h": "Much of the garrison had already fallen when the Bounders, Strong Reeds, Citadel Guard and Valiant Pegasus broke through the walls. At the height of the Autumn Equinox, after days of vicious fighting, the Sentinel Gate opened to the foot of the citadel and the heroes poured through. In a brutal and risky battle they broke the defenders, giving the armies the final opening to take High Chalcis and Chalcis Mount. Orcs who did not flee were killed, and many who ran survived only a day or so longer.",
-"key": "b34a007431951e642",
-"o": "A Sentinel Gate assault at the Autumn Equinox on the besieged Druj citadel of Urith Barath, raised where High Chalcis once stood. The heroes broke the Stone Toad garrison, letting the Imperial armies retake High Chalcis and Chalcis Mount.",
+"a": "The citadel's walls were torn down, the Stone Toad banners trampled into the mud and the surviving slaves freed, and Highborn chapter banners flew again over the ruins of Chalcis Mount. The Dawnish and Navarr armies went on to sweep Longshire and Broken Ride and hunt down the fleeing orcs. By the Winter Solstice Reikos was Imperial once more, apart from a few pockets of resistance.",
+"h": "Much of the garrison had already fallen when the besieging armies broke through the fortress walls. At the height of the Equinox, after days of vicious fighting, the Sentinel Gate opened at the foot of the citadel and the heroes poured through. In a brutal and risky battle they broke the defenders, giving the armies the final opening they needed. Orcs who stood their ground were killed, and many who fled lived only a day or so longer.",
+"key": "b34a007431951e64f015f12",
+"o": "An Autumn Equinox assault through the Sentinel Gate on the besieged Druj citadel of Urith Barath, built where High Chalcis once stood. The heroes broke the Stone Toad garrison, the citadel was torn down and the clan was scattered.",
 "r": "Imperial victory",
 "t": "The fall of Urith Barath",
-"w": "The heroes of the Empire came through the Sentinel Gate in support of the besieging armies: the Highborn Valiant Pegasus, the Marcher Strong Reeds and Bounders, the Urizen Citadel Guard, and the League's Wolves of War with Varushkan wagon-raiders and three companies of Imperial orcs. They faced the Druj garrison of the Stone Toad clan.",
-"y": "After clearing Haros Water, five Imperial armies spent two months besieging Urith Barath, losing perhaps fifteen hundred to the fighting and another two thousand to the Reikos flux, Druj miasma and Spring corruption. They cut the garrison and toppled one of its two central towers, but the Druj stayed hunkered behind the walls. Breaking the citadel was the key to ending the Stone Toad's hold on Reikos."
+"w": "The heroes of the Empire went through the Sentinel Gate alongside the armies already besieging the citadel: the Valiant Pegasus, the Bounders, the Strong Reeds and the Citadel Guard. They faced the Stone Toad clan of the Druj, most of whose army had retreated into Urith Barath after its defeat in the field in the Summer.",
+"y": "Five Imperial armies had besieged Urith Barath for months amid torrential rain, Druj miasma, corrupting Spring magic and the Reikos flux. Perhaps fifteen hundred soldiers fell to the fighting and the land's dark magic, and another two thousand died of sickness. The garrison was dug in for a long siege, and breaking it was the key to retaking High Chalcis and Chalcis Mount."
 },
 "b|379YE Summer|strikeagainstthescorpionsting": {
 "a": "",
@@ -610,14 +610,14 @@
 "y": "The Heartway lies deep in Westwood and had only recently been explored for the first time. It is saturated by Spring magic flowing out of Liath's Heart to the east, and the conjunction offered a chance to reach it. It was one of five major conjunctions identified before the summit, of which the Military Council could choose two."
 },
 "b|383YE Winter|thebattleforpakaananspass": {
-"a": "The Clattering Gulley and the Krampushall were destroyed, and passage between Skarsind and Sermersuaq was closed, leaving only the Thule-controlled northern passes until the Empire can clear the way; the route between Hahnmark and Skarsind stayed open. The Jotun responsible withdrew into Sermersuaq, where the Empire and the Thule attacked them, and Eisa Winterborn and Yanya Uranduln remained a thorn in the Empire's side.",
-"h": "The Jotun were not stopped. Immediately after the Winter Solstice, Eisa Winterborn and her allies collapsed the western end of Pakaanan's Pass. A Navarr messenger brought the news to the Summer Storm in East Floes on the same day the Jotun camp at Wreck fell.",
-"key": "cb3438006acb8a6a2",
-"o": "A Winter Solstice battle opportunity to reach Pakaanan's Pass in Skarsind and stop the Jotun bringing down the mountains. The effort failed: the Jotun collapsed the western end of the pass, destroying the Clattering Gulley and the Krampushall.",
-"r": "Imperial defeat",
+"a": "The Clattering Gulley and the Krampushall were destroyed, and passage between Skarsind and Sermersuaq was closed except through northern passes controlled by the Thule, though the way between Hahnmark and Skarsind stayed open. The Jotun responsible withdrew into Sermersuaq, where Imperial armies and their Thule allies met them, and Eisa Winterborn's Yegarra went on to trouble the Empire throughout the Sermersuaq campaign.",
+"h": "The opportunity was not taken; the Military Council sent the Empire's heroes to Miresend in Bregasland instead. With nobody to stop them, the Jotun collapsed the western end of the pass immediately after the Winter Solstice.",
+"key": "cb3438006acb8a6a3609582",
+"o": "A battle opportunity at the 383YE Winter Solstice to stop the Jotun collapsing the western end of Pakaanan's Pass. The Empire's heroes went to Miresend in Bregasland instead, and the Jotun brought the mountains down unopposed.",
+"r": "Not taken",
 "t": "Pakaanan's Pass",
-"w": "The Imperial objective was to break through Jotun forces at the pass: the Yegarra of Eisa Winterborn and the Skjaldirborn, the Queen of Kalsea's honour guard under her champion Jorgen Hylasson. Yanya Uranduln's Howling Bears and Torrfyr Blood-drunk's Shield of the Mountain were also involved in the destruction of the pass.",
-"y": "Some fifteen thousand Jotun had poured through Pakaanan's Pass into Skarsind to test themselves against the Imperial Orcs, and had already fought the Imperial Orcs and the Fire of the South at the Clattering Gulley. They now meant to seal the pass by bringing down the mountains, which would destroy the Clattering Gulley, an ancient mana site important to Imperial Orc magicians and home to the Krampushall."
+"w": "Heroes taking this opportunity would have faced the human Yegarra under the walrus banner of the draughir hero Eisa Winterborn, alongside the Skjaldirborn, the Queen of Kalsea's honour guard led by her champion Jorgen Hylasson.",
+"y": "Jotun forces had poured through Pakaanan's Pass into Skarsind and were fighting to take the Clattering Gulley, an ancient mana site valued by Winterfolk runesmiths and Imperial Orc magicians and home to the Krampushall, lair of the Krampus. Heroes would have had to reach the pass and stop the Jotun bringing down the mountains to seal it and destroy the gully."
 },
 "b|383YE Winter|thebattleofmiresend": {
 "a": "The captured cache was used to repair and replace weapons and armour for the Strong Reeds, though the rest armed a comparatively small number of Bregas in the western fens who took up Fisher's cause, while the Jotun hunkered down behind palisades in North Fens and Grey Fens. Steven of Sarcombe and his Mournwold Exiles left Bregasland within a week, later appearing alongside the Lasambrian Jotun of the Corazón, while Mathilda Fisher brought several hundred more followers out of Hordalant, swelling her warband by half again.",
@@ -1260,14 +1260,14 @@
 "y": "The Vileshrike ghulai intend to unleash the Reign of the Delirium King on Lower Saarnath, Upper Saarnath and Beladrarsh, turning thousands of Druj and enslaved orcs of the subject septs into terror-maddened people who would attack any Imperial army there. Each shackle broken would spare one region, and the released power could let the Citadel Guard finish destroying the Beacon of Iskrid, seat of Prince Tristain the Golden."
 },
 "b|388YE Spring|battle-opportunity-a-broken-rock": {
-"a": "The Howling Night army improved its quality, the Grey Fens gained the haunted quality and the Grey Walkers remained in the area. Friar Bloughton's fate is unknown, and the chance to reconcile with House Brawness passed.",
-"h": "The heroes did not take this opportunity, and the Jotun carried off the stone unopposed. The Strong Reeds reported that the left leg of the dolmen had already left Bregasland, presumably bound for the Howling Night's kirkja.",
-"key": "d05a07dd25aea6802",
-"o": "A battle opportunity at Drayham Mere in the Grey Fens to stop the Jotun stealing the Ullsmere Rock. The Military Council chose elsewhere, the Rock was taken to Hordalant, and the Grey Fens became haunted.",
+"a": "The Howling Night improved in quality, and the Grey Fens became haunted, with the Grey Walkers remaining in the area. The fate of Friar Bloughton is unknown, so the chance to reach out to House Brawness was lost.",
+"h": "The Military Council chose another opportunity, so no Imperial heroes went to Drayham Mere. The Jotun completed their plan unopposed, and by summer the Strong Reeds reported that the left leg of the dolmen had already left Bregasland, presumably bound for the Howling Night's kirkja.",
+"key": "d05a07dd25aea6806e2a932",
+"o": "A battle opportunity at Drayham Mere in the Grey Fens to stop the Jotun stealing the Ullsmere Rock, a warding dolmen, and to lay the shades its removal had released. The Military Council chose another battle, and the Jotun carried the stone off.",
 "r": "Not taken",
 "t": "A Broken Rock",
-"w": "Heroes taking this would have faced warriors of the Jotun Howling Night army led by the ghodi Sunne Astar, along with the restless shades the locals call Grey Walkers. Friar Bloughton of House Brawness was held captive by the Jotun.",
-"y": "Astar believed the Ullsmere Rock, a dolmen long thought to ward Drayham from restless spirits, was a relic hurled by Ulven, and meant to install it in the Howling Night kirkja at Vallorberg to inspire the army. Moving it had broken the warding, and restoring it would banish the Grey Walkers; rescuing Friar Bloughton offered a chance to open talks with the once-rebellious House Brawness."
+"w": "Heroes taking this would face warriors of the Jotun Howling Night army led by Sunne Astar, a ghodi who claims to hear the voice of Ulven. Restless Marcher shades known as Grey Walkers had also risen from the meres, and the Jotun held captive Friar Bloughton of House Brawness, who had come to exorcise them.",
+"y": "Astar believed the Ullsmere Rock was a relic hurled by Ulven at a troll, and meant to drag it to the Howling Night kirkja in Vallorberg in Hordalant to inspire the army. Moving it broke an old warding, so the dead were rising and the Grey Fens risked becoming haunted. Rescuing the friar offered a chance to open talks with House Brawness, Mathilda Fisher's former supporters who remained resentful after the magistrates punished them."
 },
 "b|388YE Spring|battle-opportunity-plundered-gold": {
 "a": "The Lasambrians used Meade's plundered gold to hire a large Fjorknae warband, which may stay and raises the threat of piracy on the Sea of Snow. The loss of the Beater Cup struck hard at Marcher pride; the foot-the-ball season in Mitwold was cut short.",
@@ -1349,16 +1349,6 @@
 "w": "The Highborn of Highguard held the last Imperial regions of Reikos against the Druj orcs.",
 "y": "Riverwatch and Haros Water were the last parts of Reikos still in Highborn hands, and the Druj pressed to drive the Empire from the territory entirely."
 },
-"c|377YE Spring|Skarsind": {
-"a": "Skogei Glens returned to Wintermark control, restoring part of Skarsind to the Empire.",
-"h": "The Imperial campaign in Skarsind succeeded in driving the Thule out of Skogei Glens, which was recaptured early in the push of 377YE.",
-"key": "cd161efec518d1102",
-"o": "Fighting in Skarsind in which Wintermark recaptured the region of Skogei Glens from the Thule, part of the great Imperial push of 377YE.",
-"r": "Imperial victory",
-"t": "The liberation of Skogei Glens",
-"w": "The Empire, with the region passing back into Wintermark's hands, fought against the Thule who had held Skogei Glens.",
-"y": "Skogei Glens was Wintermark land in Skarsind under Thule occupation. Retaking it was part of the wider Imperial drive of 377YE to push the Thule back."
-},
 "c|377YE Winter|Liathaven": {
 "a": "The Navarr of Liathaven were left suffering under the raiders, cut off from the Empire. Meanwhile an Imperial army led by the Hounds of Glory broke the Lasambrian siege of Anozel in Segura, though not all of the Lasambrian forces had been committed there.",
 "h": "The Winter Solstice reports carried only rumours of the orcs moving north into Beacon Point and Western Scout, with no Imperial force there to meet them. By the Spring Equinox they were working their way through the trees of Beacon Point and sending scouts into Western Scout. The reports were sketchy, but told of burned steadings, slaughtered stridings and widespread theft, and the Lasambrians appeared to be unopposed.",
@@ -1368,16 +1358,6 @@
 "t": "Lasambrian incursion into Liathaven",
 "w": "The invaders were a well-armed orc army out of the Lasambrian Hills, described as brigands and bandits. Against them stood only the last Navarr of Liathaven, isolated from the rest of the Empire, with no Imperial army in the territory.",
 "y": "The Lasambrians were keen to exploit the weakness of the Navarr in Liathaven, already beset by the vallorn, sickness and the Jotun. Their rising strength also threatened the Brass Coast, where the Freeborn army was barely holding Segura against two armies, and a third could join them from Liathaven."
-},
-"c|377YE Winter|Segura": {
-"a": "The following season the Hounds of Glory, marching across the Empire, broke the Lasambrians outside beleaguered Anozel, burnt their camps in the Sobral Grasses and, joined by freedom fighters from the hills of Morajasse, drove them out of Anozeseri and reclaimed its farms. The Lasambrians retreated in disarray across the Iron Plains of central Segura.",
-"h": "The Red Wind Corsairs slowly pushed the Lasambrians back in Segura, although the Freeborn army was hard pressed and barely holding against the enemy. An offensive by the Red Wind Corsairs and the Hounds of Glory liberated the Sobral Grasses, returning the region to the Brass Coast.",
-"key": "7d399ced710776862",
-"o": "Freeborn forces fought the orcs of the Lasambrian Hills in Segura through the winter of 377YE, slowly pushing them back and liberating the Sobral Grasses for the Brass Coast.",
-"r": "Imperial victory",
-"t": "Driving the Lasambrians from Segura",
-"w": "The Brass Coast's Red Wind Corsairs, with the Hounds of Glory, fought the barbarian orcs of the Lasambrian Hills, a well-armed host of brigands and bandits.",
-"y": "The Lasambrian orcs had overrun Freeborn land in Segura, and Imperial forces sought to drive them out and reclaim it while the barbarians also threatened Navarr lands in Liathaven."
 },
 "c|377YE Winter|Skarsind": {
 "a": "Skarsind passed fully to Wintermark, and the Winterfolk began slowly returning to find the devastation left behind; the taint of the Thule's shadowed touch remained, and not all the dead lay still upon the battlefields. The Thule in Otkodov were said to be preparing their next assault.",
@@ -1440,24 +1420,24 @@
 "y": "The Thule held the hills of Karsk, and the Empire sought to drive them out and restore the territory to Varushka as the eastern war against the barbarians opened in the new year."
 },
 "c|378YE Spring|Segura": {
-"a": "The Sobral Grasses and Anozeseri were returned to Freeborn hands. The following season the Red Wind Corsairs, the Eastern Sky and the Hounds of Glory fought the costly Battle of the Iron Plains, reclaiming those plains and with them Segura as a whole, though three Lasambrian armies remained in the territory's hills.",
-"h": "The Hounds of Glory made a forced march from Necropolis through Sarvos and Madruga, then pushed across the Scorrero into Segura. With the Red Wind Corsairs, they smashed the Lasambrians from the walls of Anozel, burnt their camps in the Sobral Grasses and drove them out of Anozeseri, reclaiming farm after farm. The Lasambrians, in disarray but not yet beaten, attempted a desperate retreat across the Iron Plains, where the first engagements went the Empire's way.",
-"key": "027820b93394495e2",
-"o": "The Hounds of Glory marched across the Empire to relieve the Red Wind Corsairs at besieged Anozel, driving the Lasambrian orcs from the walls and liberating the Sobral Grasses and Anozeseri.",
+"a": "Anozeseri and the Sobral Grasses were liberated for the Brass Coast. The pursuit led to the bloody Battle of the Iron Plains the following season, after which Segura counted as reclaimed, though three Lasambrian armies still held Anduzjasse, Yellow Chase and Burnish until they ceded them under the peace accepted at the Autumn Equinox 378YE.",
+"h": "The Hounds of Glory marched from Necropolis through Sarvos and Madruga, then pushed across the Scorrero to strike the Lasambrians, driving them from the walls of Anozel. Their camps in the Sobral Grasses were burnt and the campaign swept them out of Anozeseri, with farm after farm reclaimed. The Lasambrians fell back across the Iron Plains in disarray, and the first engagements there also went to the Empire.",
+"key": "027820b93394495e2bc6c12",
+"o": "In the season after the Winter Solstice 377YE, the Hounds of Glory marched across the Empire to relieve beleaguered Anozel in Segura, smashing the Lasambrian orcs from its walls and liberating Anozeseri and the Sobral Grasses.",
 "r": "Imperial victory",
 "t": "The relief of Anozel",
-"w": "The Dawnish Hounds of Glory, accompanied by Imperial heroes, joined the Freeborn Red Wind Corsairs who were holding Anozel, with freedom fighters from the hills of Morajasse fighting alongside them. They faced the Lasambrian orcs, the barbarians of the western hills.",
-"y": "The Lasambrians had the Red Wind Corsairs besieged in Anozel, and the Empire sent the Hounds of Glory to defend the Brass Coast and drive the invaders out of Segura. A ruse had made the Lasambrian armies cautious, believing another army was already in Segura."
+"w": "The Dawnish army the Hounds of Glory, alongside the Freeborn Red Wind Corsairs who held Anozel, fought the Lasambrian orcs besieging the town. Freedom fighters from the hills of Morajasse joined the Imperial advance.",
+"y": "The Red Wind Corsairs were holding Anozel against the Lasambrian barbarians and their approaching allies. The Hounds of Glory came to the defence of the Brass Coast, aided by a ruse that left the Lasambrians wary of a second army in Segura."
 },
 "c|378YE Summer|Holberg": {
-"a": "The Druj catapulted the remains of slain soldiers into the upper city, panic spread, and citizens and refugees began fleeing west. Several hundred soldiers thought lost in the retreat later reached safety at Drycastle and rejoined their armies, as the Druj prepared a full assault on the walls of Holfried.",
-"h": "Bloody Spring magic fouled Holberg's waters, turning the ground to strength-sapping mud and making even minor wounds fester. The Scorpion Sting led an overwhelming assault from Rebeshof that broke Holmauer's walls in several places, and the defenders retreated into the upper city behind the walls of Holfried. Over four thousand Imperial troops died from poison, festering wounds, beasts and stealthy attacks, and the Druj retook the ruined suburbs and outer walls.",
-"key": "0096b54fffa6dfdb2",
-"o": "A summer assault in which the Druj stormed the outer walls of Holmauer, killing over four thousand Imperial troops and driving the defenders back behind the walls of Holfried in the upper city of Holberg.",
+"a": "The Druj took the ruined suburbs and outer walls of Holmauer, catapulting the remains of the slain into the upper city and stirring panic among its citizens, many of whom fled west. Several hundred soldiers believed lost in the retreat later reached Drycastle and rejoined their armies. The following season the Druj launched a great assault on the walls of Holfried itself.",
+"h": "Bloody Spring magic fouled the waters of Holberg, turning the ground to strength-sapping mud and making even minor wounds fester. From Rebeshof the Scorpion Sting led an overwhelming assault on Holmauer, breaking the walls in several places until the orcs flooded through. The Empire retreated into the upper city behind the walls of Holfried, and over four thousand Imperial troops were killed.",
+"key": "0096b54fffa6dfdba5d3932",
+"o": "A summer of fighting in Holberg in which a larger Druj host stormed the outer walls of Holmauer. The Imperial defenders fell back behind the walls of Holfried, leaving the ruined suburbs in orc hands.",
 "r": "Imperial defeat",
 "t": "The Siege of Holmauer",
-"w": "Perhaps fifteen thousand Freeborn, Dawnish and Marcher soldiers held Holfried and Holmauer for the Empire. Against them stood perhaps twenty-five thousand Druj orcs under the banner of the striking scorpion, commanded from the fortress at Rebeshof, with the Scorpion Sting leading the assault.",
-"y": "Holberg was under siege, and the tattered walls of Holmauer were the outer defence of the city. Holding them kept the Druj out of the lower city and away from the walls of Holfried itself."
+"w": "About fifteen thousand Freeborn, Dawnish and Marcher soldiers held the solid walls of Holfried and the tattered walls of Holmauer. Against them stood perhaps twenty-five thousand Druj orcs under the banners of the striking scorpion, commanded from the fortress at Rebeshof, with the Scorpion Sting leading the assault.",
+"y": "The Druj were pressing on Holberg, and Holmauer's outer walls were the city's first line of defence. Behind them stood the upper city within the walls of Holfried, the Empire's last bastion in the territory."
 },
 "c|378YE Summer|Karsk": {
 "a": "The following season the sovereign of the Broken Barrow joined the Empire, but the Thule went on the offensive, cut the Northern Eagle's supplies and drove the Varushkans back on their citadel. Their counter-offensive took Nitrost and with it control of Karsk.",
@@ -1530,14 +1510,14 @@
 "y": "Elerael, the untainted southern region of Brocéliande on the border with Reikos, had been overrun by vallornspawn, with the miasma held in place by anchors of spring magic. The Navarr set out to clear the invading beasts and secure the region."
 },
 "c|379YE Autumn|Karsk": {
-"a": "Crowslook and Branoc were left neutral, belonging to neither side. The following season the Golden Axe swept through both regions and claimed them for Varushka, while the question of the Charnel Lord's troops in Karsk remained unresolved.",
-"h": "Without fanfare the Thule packed up their camps in the hills of Crowslook and Branoc and within days had marched north and west into Krevsaty, greatly expanding their fortified camp at the ruins of old Oloy as the isolated defenders of the Krevsaty Yelta watched warily. The Golden Axe camped near the ruins of Ivarsgard on the shores of the Semmerlak, where a few companies cleared wolves from the ruins and empty mine workings, and otherwise rested its wounded and repaired its equipment, to the profit of the miners of Moresvah. The Charnel Lord's forces showed no sign of their undying warriors, while raven messengers passed between their leaders and the Senators and Generals of Varushka.",
-"key": "a3e5d41d8cf379cd2",
-"o": "Under the Senate's peace treaty, the Thule quietly abandoned Crowslook and Branoc in Autumn 379YE and pulled back into Krevsaty, leaving the two regions neutral. No fighting took place between the Empire and the Thule in Karsk.",
+"a": "Crowslook and Branoc were left neutral, held by neither side, until the Golden Axe swept through them the following season and claimed both for Varushka. The Senate voted to raise the Iron Helms from the Charnel Lord's Varushkan warriors in Branoc, Crowslook and eastern Nitrost, an army completed shortly before the Winter Solstice 380YE.",
+"h": "With no fanfare, the Thule packed up their camps and marched north and west within days, taking up new positions in Krevsaty, where the fortified camp at the ruins of old Oloy was greatly expanded. The Golden Axe camped near the remnants of the vale of Ivarsgard on the shores of the Semmerlak and maintained a solid defence. A few companies cleared out wolves from the ruins and empty mine workings, while injured troops rested and equipment was repaired to the profit of the miners of Moresvah. The Charnel Lord's warriors held their positions, though there was no sign of the undying warriors who had fought the Thule in earlier seasons.",
+"key": "a3e5d41d8cf379cdfe23ed2",
+"o": "Under the Senate's peace treaty, the Thule quietly abandoned Crowslook and Branoc and pulled back into Krevsaty. The Golden Axe held its positions, and there were no engagements between the Empire and the Thule in Karsk.",
 "r": "No fighting reported",
-"t": "The Thule withdrawal from Karsk",
-"w": "The Varushkan army the Golden Axe held Lestazny for the Empire, while the Thule withdrew their forces from Crowslook and Branoc into Krevsaty. A third power, the warriors of the Charnel Lord, Varushkan and orc alike, held their positions around the Broken Barrow in the north.",
-"y": "The Senate had signed a peace treaty with the Thule, under which the orcs ceded two regions of Karsk. The Golden Axe stood guard against any sign of Thule treachery as the withdrawal took place."
+"t": "The Thule withdraw from Karsk",
+"w": "The Varushkan army the Golden Axe held Lestazny, facing the Thule, who had occupied the hills of Crowslook and Branoc. A third force loyal to the Charnel Lord, made up of Varushkan and orc warriors, held its ground around the Broken Barrow in the north.",
+"y": "The Senate had signed a peace treaty with the Thule, under which the orcs ceded two regions of Karsk to the Empire. The Golden Axe stayed on guard against any sign of Thule treachery."
 },
 "c|379YE Autumn|Reikos": {
 "a": "Haros Water was liberated and held by Highguard. The Bounders, Strong Reeds, Citadel Guard and Valiant Pegasus went on to break through the walls of Urith Barath, and with the heroes' battle through the Sentinel Gate at the Autumn Equinox the citadel fell, Chalcis Mount was retaken and the Stone Toad broken; by the following season Longshire and Broken Ride had also been freed and Reikos was Imperial again.",
@@ -1600,14 +1580,14 @@
 "y": "Reikos had lain under Druj control for a year, its chapterhouses shattered and its Highborn people slaughtered, and the Empire sought to reclaim the territory and free any survivors."
 },
 "c|379YE Spring|Sermersuaq": {
-"a": "The ice citadel and its Cathan Canae garrison remained a centre of the defence into the summer, when the Empire finally held its line and forced the Thule back slightly. The Red Wind's plundering bred lasting resentment among the Winterfolk, who took to calling the Freeborn \"maggots\", while tensions between the Steinr, Kallavesi and Suaq continued to strain the Wintermark armies.",
-"h": "From the frozen citadel overlooking the Stonefield Ice Caves the Imperial commanders directed a defensive campaign: the Winter Sun struck the Thule flanks and blocked the easy routes from the upper peaks with rockslides and an avalanche, the Winterfolk armies fought fiercely on home ground, and the Red Wind Corsairs raided Thule war parties and plundered their leavings behind a shield of undead. The Thule nonetheless came in an overwhelming assault against every Imperial position, aided by uncanny coordination, mastery of the terrain and their Summer allies. By the following season the Thule held all but the last areas of the Silver Peaks, and the Empire had yet to hold its positions since the war began.",
-"key": "8a6560d4b44725cc2",
-"o": "Through the winter of 379YE some twenty thousand Imperial soldiers held a defensive line in Sermersuaq, around a conjured citadel of ice and iron, against an overwhelming Thule assault backed by Summer knights and barbarian sorcery.",
-"r": "Imperial defeat",
-"t": "The Thule winter assault on Sermersuaq",
-"w": "The Empire fielded the Dawnish Hounds of Glory, the Winter Sun, Wintermark's Green Shield and Fist of the Mountains, and the Freeborn Red Wind Corsairs with about a thousand animated corpses, supported by knights of Cathan Canae garrisoning a fortress of glacial ice and black iron; the Fire of the South had withdrawn. Against them came the Thule with ogres, dire wolves, great blind apes and a cohort of eternal knights of Summer bearing the runes of Tykonus and Feresh.",
-"y": "The Thule were pushing down from the Silver Peaks and up from the Stonefields to seize more of Sermersuaq, and the Imperial armies were ordered to hold their ground rather than pursue the foe."
+"a": "The fighting ran straight on into the following season, when the Thule renewed their assault and the Imperial armies held their positions for the first time in the war. The strain between the Wintermark armies passed as the curse of tradition was broken and the Green Shield and Fist of the Mountains were joined in fellowship once more.",
+"h": "From a tower of glacial ice and black iron overlooking the Stonefield Ice Caves, the Imperial generals ordered a defensive stand; the Winter Sun struck the Thule flanks and used rockslides and an avalanche to block the easy routes down from the upper peaks until the thaw. The Wintermark armies fought side by side despite growing tensions between Steinr, Kallavesi and Suaq, while the Red Wind Corsairs raided Thule parties for plunder behind a shield of walking dead, earning the scorn of the Winterfolk. The Thule then fell on every Imperial position at once, driven on by drums, sorcery that granted uncanny coordination and knowledge of the terrain, and their Summer allies riding great golden cats.",
+"key": "8a6560d4b44725ccce22e52",
+"o": "Through the harsh winter after the 378YE Winter Solstice, some twenty thousand Imperial soldiers dug in across Sermersuaq to hold back a relentless Thule assault from the Silver Peaks and the Stonefields.",
+"r": "Inconclusive",
+"t": "Thule assault on Sermersuaq",
+"w": "The Empire fielded the Dawnish Hounds of Glory, the Winter Sun, Wintermark's Green Shield and Fist of the Mountains (eight thousand Winterfolk together), and the Freeborn Red Wind Corsairs with around a thousand undead auxiliaries, while two hundred knights of Cathan Canae garrisoned a conjured ice citadel. Against them came the Thule horde with packs of ogres, a cohort of Summer eternal knights under the banners of Tykonus and Feresh, and monstrous beasts such as dire wolves and great blind apes.",
+"y": "The Thule were pressing down from the high passes to seize more of Sermersuaq, and the Imperial commanders aimed to hold their ground and keep the barbarians from the Wintermark lowlands."
 },
 "c|379YE Summer|Holberg": {
 "a": "Utterlund and Misericorde were liberated and returned to the League, with the Druj driven across the river into the Mallum. Holberg continued to suffer from Druj magic: Old Tom's Finest spent the following season fighting animated trees attacking its walls, while scattered Druj remnants turned to banditry in the northern forests.",
@@ -1650,14 +1630,14 @@
 "y": "Crowslook and Branoc had been lost to Imperial control. The Thule withdrawal under the peace treaty left them open for Varushka to reclaim."
 },
 "c|379YE Winter|Liathaven": {
-"a": "With every region in Jotun hands, Liathaven became a fully conquered barbarian territory. By the following spring the Jotun had recovered the ground the Freeborn had claimed, the Fire of the South had withdrawn to the Mournwold, and Jotun forces marched freely through the forest to reinforce the Mourn and strike into Kahraman.",
-"h": "Joining forces in Bregasland, the Freeborn struggled to build a beachhead against stubborn Jotun defenders, slowed by the need to guard supply lines and by the Corsairs' focus on plunder; after three months they were only a little over halfway to taking Liath's Ring, almost ready to besiege Mournstead, and their husks collapsed as the Solstice neared. Meanwhile the Jotun took Western Scout and Beacon Point in under two months, burning the fortified steading at Beacon Point after a two-day siege. Unlike their first invasion, many Jotun butchered every Navarr they caught, and southern Liathaven went dark, with survivors hiding or fleeing towards the south-east.",
-"key": "b1ded534f364ae852",
-"o": "In winter 379YE two Brass Coast armies pushed into northern Liathaven towards Mournstead, while a vast Jotun host overran the south, burning Beacon Point and leaving the whole territory in Jotun hands.",
+"a": "The Jotun now held every region of Liathaven. By the following Spring they had recovered the ground the Freeborn had claimed, and the Fire of the South had left Liathaven for the Mournwold. Jotun reinforcements marched freely through the forest to the Mourn, and a great host struck from Liathaven into Kahraman.",
+"h": "Joining forces in Bregasland, the Freeborn fought through fiercely defended forts. Building and guarding supply lines slowed them, as did the Corsairs' focus on plunder, and by the Solstice they were about halfway to claiming Liath's Ring and close to besieging Mournstead. Their husks collapsed as the Solstice approached. In the south the Jotun smashed steading after steading, burnt the fortified steading at Beacon Point after a two-day siege, and slaughtered any Navarr they caught, until southern Liathaven went dark within two months.",
+"key": "b1ded534f364ae8595443b2",
+"o": "In Winter 379YE two Freeborn armies pushed into northern Liathaven and got about halfway to taking Liath's Ring. Meanwhile a vast Jotun host overran the south, conquering Western Scout and Beacon Point and leaving the whole territory in Jotun hands.",
 "r": "Imperial defeat",
-"t": "Liathaven: Freeborn advance, Jotun conquest",
-"w": "The Freeborn armies of the Red Wind Corsairs, still with their husk horde, and the Fire of the South, aided by scattered Navarr resistance fighters, fought scattered Jotun fort garrisons in the north. In the south some forty thousand Jotun from Reinos and the kingdom of Narkyst, including the army of the Southern Bear, fell upon the isolated Navarr steadings and stridings.",
-"y": "The Freeborn aimed to free Liath's Ring and its fortress of Mournstead, cutting the Jotun supply lines between their western lands and their invasion force in the Mournwold. The Jotun answered with a fresh invasion of southern Liathaven, apparently driven by a new rage against the Navarr."
+"t": "The Mists of Liathaven",
+"w": "The Brass Coast armies, the Red Wind Corsairs with their husk horde and the Fire of the South, advanced into Liathaven, aided by scattered Navarr resistance fighters. Against them stood Jotun fort garrisons guarding the supply routes. In the south, perhaps forty thousand Jotun from Reinos and the southern kingdom of Narkyst, including an army under the Southern Bear banner, fell on the isolated Navarr steadings.",
+"y": "The Freeborn aimed to free northern Liathaven and cut the Jotun supply line between their western lands and their invasion force in the Mournwold. The Jotun invasion of the south began shortly before the Freeborn attack and was not a response to it."
 },
 "c|379YE Winter|Mournwold": {
 "a": "The Ore Hills were returned to the Marches, and work soon began on a Marcher castle there. The following season Jotun reinforcements arrived through Liathaven, rallied under a banner bearing an elder mandowla's skull, and halted the Imperial advance entirely at a terrible cost in lives.",
@@ -1680,14 +1660,14 @@
 "y": "The Empire was liberating the Highborn territory of Reikos from Druj occupation. Taking the Stone Toad citadel of Urith Barath on Chalcis Mount would break the last significant barbarian stronghold, and the slaves held in the region still needed to be freed."
 },
 "c|379YE Winter|Spiral": {
-"a": "Fort Mezudan, the Fist, lay in ruins and no longer stood watch in the east, but Ateri was liberated. By the following spring a frozen citadel garrisoned by one-eyed giants guarded Ateri's hills, and Imperial armies pushed on to capture Cinion and Ankra.",
-"h": "Shortly after the Autumn Equinox, a magical storm culminating in a Spring-summoned gyre tore apart Fort Mezudan, killing seventy people including its commander, Illuminate Nissea. The next morning the Grendel launched a spear-thrust of orcs, beasts and siege engines into Ateri, expecting to face only the Granite Pillar and the Quiet Step. They instead met the full relief column, and although they countered Imperial feints and avoided Navarr ambushes with uncanny skill, they were outnumbered. The Granite Pillar and the Quiet Step meanwhile marched north-east towards Screed, and Ateri was recaptured for Urizen.",
-"key": "967fc77deda1a2ab2",
-"o": "A winter of fighting in Spiral, where a magical storm destroyed Fort Mezudan before a Grendel offensive in Ateri ran into a much larger Imperial force. By season's end Ateri was back in Urizen hands.",
+"a": "Ateri was recaptured and held by Urizen, but Fort Mezudan, the lonely sentinel in the east, lay in ruins. By the following spring a frozen citadel in the hills of Ateri, garrisoned by one-eyed giants, watched for Grendel aggression as the Imperial campaign moved on to take Cinion and Ankra.",
+"h": "Shortly after the Autumn Equinox a Spring-magic storm battered Fort Mezudan and ended in a tempest that tore apart its central tower, killing seventy, including its commander Illuminate Nissea and most of the stone-crafters guild, with sixty seriously injured and eight lost. The Granite Pillar and the Quiet Step had already marched north-east towards Screed, and the relief armies arrived only days after the disaster. The morning after the fortress fell, the outnumbered Grendel drove a spear-thrust into Ateri, reacting with uncanny speed to cut off the Imperial advance, avoid Navarr ambushes and counter the Wolves of War's feints, while pushing towards the Fist itself. Even so, by the end of the season Ateri was back in Imperial hands.",
+"key": "967fc77deda1a2aba7239b2",
+"o": "A Winter 379YE campaign in Spiral in which a magical storm destroyed the Urizen fortress of Fort Mezudan, after which a large Imperial force met a Grendel offensive into Ateri. By season's end Ateri had been recaptured for the Empire.",
 "r": "Imperial victory",
 "t": "The storms of Spiral and the war for Ateri",
-"w": "The Imperial side comprised the Granite Pillar and the Quiet Step, joined by a relief column of the Northern Eagle, the Wolves of War and the Citadel Guard, nearly thirty thousand strong. The Wolves of War were backed by almost ten thousand independent captains, including Urizeni strategists and Varushkan and Wintermark sellswords. Against them stood perhaps twenty thousand Grendel under the banner of the wading bird, led by captains in cinnamon and scarlet silks and supplied by marines from ships anchored on the southern coast.",
-"y": "The Grendel sought to consolidate the gains they had made in Ateri the previous season and pushed towards the Fist. The Empire aimed to drive them out of Ateri, then press on to Screed and the Black Plateau, and finally liberate the Legacy."
+"w": "The Empire fielded the Highborn Granite Pillar and the Quiet Step, joined by the Northern Eagle, the Citadel Guard and the Wolves of War. The Wolves were backed by nearly ten thousand independent captains, including Urizeni strategists and Varushkan and Wintermark sellswords, making nearly thirty thousand Imperials in all. Against them came perhaps a thousand-score Grendel with siege weapons and unfamiliar warbeasts, among them soldiers under the banner of the wading bird led by captains in cinnamon and scarlet silks, supported by marines from Grendel ships off the southern coast.",
+"y": "The Grendel sought to consolidate the ground they had taken in Ateri the previous season. The Empire meant to drive them out of Ateri, then press on to Screed and the Black Plateau, and ultimately liberate the Legacy."
 },
 "c|380YE Autumn|Kahraman": {
 "a": "Serra Briante and its Great Mine returned to Brass Coast hands, though the town of Briante was badly damaged. Within a month of the equinox a massive Jotun force poured out of Kahraman into Liathaven against the Black Thorns. By the following winter the Jotun had also withdrawn west from Serra Damata, and Damata was recovered.",
@@ -1820,14 +1800,14 @@
 "y": "Having taken Serra Damata and the Damatian Cliffs the previous season, the Jotun sought to conquer Serra Briante and its Great Mine with the same speed. The Empire fought to hold the eastern Serra and stop the Freeborn hills falling."
 },
 "c|380YE Summer|Liathaven": {
-"a": "The following season, with a thousand murdered Navarr risen to fight beside them and terror tactics driving the Jotun out, the Black Thorns liberated Beacon Point within six weeks and made significant gains in Western Scout. Southern Liathaven looked set to be freed by the Winter Solstice.",
-"h": "Moving swiftly in small groups through Serra Damata and a mountain pass, the Navarr avoided the Jotun and reunited in Beacon Point a month after the Spring Equinox. Their guerrilla campaign gave and received no quarter, but they found no Jotun armies in southern Liathaven, only outposts along the south-eastern borders that they struck and then melted back into the woods. Liberating Beacon Point remained a hard task for a single army, but survivors began to come forward and messengers went out to Western Scout and the edges of the vallorn in search of other resistance.",
-"key": "cd220a0a37ee46822",
-"o": "The Navarr army of the Black Thorns slipped past the Jotun in Kahraman and raised its standard in Beacon Point, beginning a ruthless guerrilla war to take back Liathaven while the territory's scattered survivors rallied to it.",
+"a": "Over the following season, the Black Thorns, reinforced by new recruits, allied captains and a thousand risen Navarr dead, used terror tactics that drove the Jotun to quit southern Liathaven. Beacon Point was liberated and significant gains were made in Western Scout, putting the Navarr in reach of freeing all of southern Liathaven.",
+"h": "Moving swiftly and in small groups, the Navarr avoided the Jotun in Serra Damata and the Cliffs and reunited in Beacon Point, where some seven thousand raised the standard of the Black Thorns. They waged a merciless guerrilla war on either side, striking fast at the outposts along the south-eastern borders and melting back into the woods. No organised Jotun army held southern Liathaven, but freeing Beacon Point and Western Scout remained hard work for a single army, and the Navarr risked being trapped if the Jotun conquered Kahraman. By the end of the second month, the Thorns of the Blackscar and other survivors began to rally to the standard.",
+"key": "cd220a0a37ee46825612982",
+"o": "The Navarr army of the Black Thorns slipped past the Jotun in Kahraman and raised its standard in Beacon Point, opening a guerrilla campaign to retake Liathaven. The campaign led on to the liberation of Beacon Point the following season.",
 "r": "Partial success",
 "t": "The Black Thorns return to Liathaven",
-"w": "Around seven thousand Navarr under the Black Thorns, including nearly three thousand warriors with allied captains from Liathaven, Therunin, Miaren, Brocéliande and Hercynia. They were joined by Highborn, Ushkan and Wintermark companies, servants of Kaela answering the Clarion Call of Ivory and Dust, and later the Thorns of the Blackscar, guided in by Freeborn scouts. They faced Jotun outposts and watchers, while the main Jotun host was fighting in Kahraman.",
-"y": "Liathaven, the Navarr homeland, lay under Jotun occupation and many of the Thorns had left friends and family there. They meant to free Beacon Point and Western Scout and save as many of their people as they could. It was a gamble, because a Jotun conquest of Kahraman could trap them in the forest."
+"w": "The Black Thorns, the Navarr army later led by General Ulric Y'Basden, fought alongside Navarr warbands from Liathaven, Therunin, Miaren, Brocéliande and Hercynia, joined by a Highborn company, two Ushkan bands from Miekarova, Wintermark warrior-mystics and servants of Kaela called by the Clarion Call of Ivory and Dust. Freeborn scouts guided them through a mountain pass, and survivors of Liathaven, led by the Thorns of the Blackscar, came forward to join them. They faced Jotun outposts and watchers left behind in southern Liathaven.",
+"y": "Liathaven had been overrun by the Jotun, and many Navarr had lost friends and family there. The Black Thorns came to take back their homeland and save as many of its people as they could, while the main Jotun host fought for Serra Briante in Kahraman."
 },
 "c|380YE Summer|Madruga": {
 "a": "Serra Briante was left balanced on a knife edge, at risk of falling to the Jotun at the slightest push. Tales spread that the ghostly Jonah Gold was warning the remaining miners to lay down their picks and flee.",
@@ -1950,14 +1930,14 @@
 "y": "Following the fall of Dawnguard, the Druj pushed on into Semmerholm on the heels of the Barrens refugees, aiming at the Gate and the lands beyond it. Its loss raised fears that Dawn might no longer have enough land to support all four of its armies."
 },
 "c|381YE Autumn|Spiral": {
-"a": "Imperial heroes stopped a Grendel attempt to collapse the Crow Road, keeping the pass to Redoubt open so the Towerjacks could withdraw to resupply and the Green Shield and Iron Helms could come in. The Fire of the South and Red Wind Corsairs marched round through the Twilight Gate, Zenith and Redoubt to join the main force in Cinion, joined by a small force from Axos. Meanwhile the Wolves of War and Citadel Guard began the Empire's first major push into Screed.",
-"h": "Both sides advanced cautiously, and the Fire of the South and the Brine Turtles fought wary skirmishes across northern Ossuary, while both Imperial and Grendel raiders struck at baggage trains, mana sites and mines. Once the Corsairs arrived, the Fire of the South drew the Brine Turtles out of position and the Towerjacks and Citadel Guard launched an offensive into Ankra as a feint. The Corsairs and Wolves then struck into northern Apstrus: the Corsairs hit the Brine Turtles' baggage train while the Wolves seized the passes and fell on the rear of the mithril caravan, which the Grendel could not save before the raiders fell back to prepared positions. At sea the Storm met the Grendel armada south of Ateri, lost three ships for every one the orcs lost, and was driven back to Rebekah's Leap.",
-"key": "6ad9b1f96dde932f2",
-"o": "An autumn campaign in Spiral in which Imperial armies on two fronts raided Grendel supply lines and, in a coordinated strike, destroyed a vital mithril caravan bound for Apulian. At sea, the Freeborn Storm was badly beaten south of Ateri.",
+"a": "Imperial heroes stopped a Grendel attempt to collapse the Crow Road, keeping the pass open so the Towerjacks could resupply and the Green Shield and Iron Helms could reinforce Spiral. The Fire of the South and Red Wind Corsairs marched round through Zenith and Redoubt to join the main force in Cinion, while the Wolves of War and Citadel Guard began the first major Imperial push into Screed.",
+"h": "Grendel forces under the turtle banner and the Fire of the South fought cautious skirmishes across northern Ossuary until the Red Wind Corsairs arrived three weeks into the season and began destroying Grendel baggage trains. In the west, the Wolves of War did the same, and both sides clashed repeatedly over mana sites and mines. Then the Fire of the South drew the Brine Turtles out of position while the Towerjacks and Citadel Guard struck into Ankra as a feint. The Corsairs hit the Brine Turtles' baggage train to block any relief from Apulian, while the Wolves seized the passes from Ankra into Apstrus and fell on the caravan from behind, carrying off its mithril; Grendel efforts to recover it failed.",
+"key": "6ad9b1f96dde932f4036692",
+"o": "An autumn of cautious manoeuvre and raiding in Spiral, ending in a hammer-and-anvil strike in northern Apstrus. The Wolves of War and Red Wind Corsairs captured the Grendel mithril caravan bound for Apulian.",
 "r": "Partial success",
-"t": "Striking the Grendel mithril caravan",
-"w": "In the west the Wolves of War under General Gabriel Barossa, the Towerjacks and the Citadel Guard held most of Cinion, while in north-eastern Ossuary the Fire of the South under General Marciel i Riqueza were joined by the Red Wind Corsairs under General Estana i Mestiere i Guerra, with many independent captains. Offshore the Freeborn Storm under Admiral Edgardo i Ruiloba i Guerra sailed with fleet captains from every nation except Varushka. They faced the Grendel, including the Brine Turtles, their mercenaries and the Grendel armada.",
-"y": "The Empire was answering Urizen's call for aid and trying to make the Grendel war unprofitable by bleeding the orcs of coin and taking back what they had looted from the Legacy and Sarvos. The Freeborn Storm aimed to stop the Grendel navies supporting their land forces."
+"t": "The raid on the mithril caravan",
+"w": "In the west, the Wolves of War under General Gabriel Barossa, the Towerjacks and the Citadel Guard held most of Cinion, joined by dozens of independent captains. In northern Ossuary, the Fire of the South under General Marciel i Riqueza were reinforced by the Red Wind Corsairs under General Estana i Mestiere i Guerra. Against them stood the Grendel, including the Brine Turtles, along with orc soldiers and mercenaries.",
+"y": "The Empire sought to aid Urizen and to strike the Grendel where it hurt: their profits from plundering the Legacy, especially the mithril shipped south to their headquarters in Apulian. Both sides were on the offensive, each raiding the other's supply lines and resources."
 },
 "c|381YE Autumn|Weirwater": {
 "a": "The unliving broke and retreated north towards Karov, their numbers reduced to around two and a half thousand creatures in Weirwater. The invaders were defeated for the time being, though not destroyed.",
@@ -1970,14 +1950,14 @@
 "y": "The unliving invaders were preying on the yeofolk of Weirwater, slaughtering them to gain fresh corpses for their Winter host. The Golden Sun marched to shield the people of Dawn and drive the abominations from the territory."
 },
 "c|381YE Autumn|Zenith": {
-"a": "The Druj unleashed a marshwalker on the dam of the Golden Cascade, and the resulting flood destroyed the terraced farms, drowned refugees and forced the Highborn armies out of Proceris, with the Druj claiming their abandoned defences. The Druj also overran and burned the Arch of the Sky, and the people of eastern Zenith fled west towards the Seventh Wave.",
-"h": "The Pillar and the Wave repelled the first disorganised assaults, but the Black Wind's cruelty and uncanny strategic sense shook Imperial morale as several spires became charnel houses. The Blazing Sun coven raised a citadel of black ice in Clypion as a refuge, while the Druj held a woven-tree fortress in Lustri where prisoners were tormented for their secrets. An Autumn enchantment from the Grape & The Grain coven helped hundreds of refugees reach the west but aided the Druj just as much. Relentless assaults gave the Druj the upper hand, and the Highborn fell back a few miles at a time to prepared positions.",
-"key": "487fcdf457f7d1212",
-"o": "The Druj, having taken Lustri and Occursion, swept onto the plains of Proceris against three Highguard armies defending Zenith. The Highborn held at first but were slowly forced back in a disciplined fighting retreat.",
+"a": "During the Autumn Equinox a marshwalker loosed by the Druj broke the dam of the Golden Cascade, flooding Proceris and destroying its terraced farms. The Highborn armies withdrew from Proceris just ahead of the flood, the Druj claimed their abandoned defences, and the observatories of the Arch of the Sky were looted and burned. Soon after, the Red Wind Corsairs and the Fire of the South passed through Proceris, Clypion and Iteri on their way to Redoubt.",
+"h": "The early, disorganised Druj attacks were handily repulsed. Then the main force arrived: the Black Wind butchered spires and crucified prisoners to spread terror, and showed an uncanny strategic sense that some Highborn recognised from fighting the Grendel. Relentless assaults slowly pushed the Highborn back in a careful, measured retreat. A citadel of black ice raised in Clypion by Highguard's Blazing Sun coven sheltered magicians and refugees, while Wintermark's Grape & The Grain coven wove Autumn magic over Zenith that guided hundreds of Urizen westward to safety, though it aided the Druj just as much.",
+"key": "487fcdf457f7d121674d422",
+"o": "The Druj swept out of Lustri and Occursion across the plains of Proceris. Three Highguard armies fought a disciplined defence, but the orcs, aided by the cruel Black Wind, gradually forced them back.",
 "r": "Imperial defeat",
-"t": "The Druj assault on Zenith",
-"w": "The Granite Pillar under General Mathayus led the defence, with the Seventh Wave and the Valiant Pegasus under General Cayleb, plus independent captains. Against them came the Druj, spearheaded by the Black Wind, once-rebellious Barrens orcs led by a vicious female general, with reports of Grendel mercenaries supporting other Druj armies.",
-"y": "The Druj invasion of Zenith threatened the spires and people of Urizen, and the Highborn armies came to defend the territory and halt the enemy offensive. Many Highborn soldiers were driven by what the Druj had done in Reikos."
+"t": "The Druj onslaught in Zenith",
+"w": "Highguard's Granite Pillar under General Mathayus led the defence, coordinating the Seventh Wave under General Cuth, the Valiant Pegasus under General Cayleb and independent captains. Against them came the Druj, spearheaded by the Black Wind, Barrens orcs led by a ruthless female general, with signs of Grendel involvement and possibly Grendel mercenaries among other Druj armies.",
+"y": "The Druj invasion of Urizen threatened to overrun Zenith. Its spires and people faced slaughter or capture, and Highborn soldiers who had seen Druj atrocities in Reikos were determined to stop them."
 },
 "c|381YE Spring|Liathaven": {
 "a": "The Jotun conquered Western Scout, leaving no Imperial-held region in Liathaven, and no significant Navarr presence is thought to remain in the territory, so any recapture would require extensive rebuilding. A week later the Black Thorns crossed from West Ranging into Hordalant, while the Fire of the South marched across the Empire to fight the Grendel in Spiral.",
@@ -2030,14 +2010,14 @@
 "y": "After a season of regrouping the Grendel set out to retake Spiral, just as Urizen citizens were cautiously returning to rebuild spires in the north. The two Imperial armies were ordered to hold fast and make the enemy work for any land it claimed."
 },
 "c|381YE Summer|Hordalant": {
-"a": "The village near the Hellis river was the last ground the Black Thorns gained in Hordalant. The Jotun supply convoys meant for their armies were disrupted while the Navarr were in the territory.",
-"h": "Slipping past a large Jotun force heading east into Liathaven, the Black Thorns crossed into Vallorberg and spent a fortnight taking farmsteads, where most farmers fled or surrendered and small bands fought to the death; the freed thralls, orc and human alike, were wary of their liberators. Their presence thwarted Jotun convoys of food, supplies and mithril bound for the armies in the field, a strategic victory of sorts. The Jotun then struck in force: after a last Navarr success near the Hellis river, a larger army pushed them back across the Volg from the south-east, and the northern force drove them westward. The orcs struck one place after another, day after day, leaving few openings for the outnumbered Navarr.",
-"key": "b9565e48825843f52",
-"o": "A Navarr lightning strike from Liathaven into the Jotun homeland of Hordalant, the Empire's first serious attack on barbarian lands in generations. The Black Thorns made steady gains in Vallorberg before heavy Jotun counter-attacks drove them back.",
-"r": "Inconclusive",
-"t": "The Black Thorns raid Hordalant",
-"w": "The Navarr army the Black Thorns, led by General Ulric Y'Basden, fought alone. Against them stood Jotun farmers and scattered warbands in Vallorberg, then at least one significant Jotun army left behind to resupply, backed by the garrison of a major fortification and a larger force striking from the south-east.",
-"y": "General Y'Basden meant to strike behind enemy lines and cause disruption, hoping to draw a reaction from the Jotun armies occupying Imperial lands. Hordalant had long been the staging ground for Jotun aggression in the south, and no Imperial army had seriously attacked the Jotun at home since the reign of Empress Brannan."
+"a": "The village near the Hellis river was the last gain the Navarr made in Hordalant, and by the season's end they were being pushed back westward.",
+"h": "Crossing from West Ranging, the Black Thorns evaded a large Jotun army heading east into Liathaven and spent a fortnight taking farmsteads in Vallorberg against short, scattered resistance, freeing orc and human thralls who were wary of their liberators. Their presence thwarted Jotun convoys of food, supplies and mithril bound for the armies in the east. The Jotun then struck back in force; the Navarr won a first engagement near the Hellis river, but a larger force pushed them back across the Volg and further attacks drove them westward. Striking in a different place each day, the outnumbered Navarr found few openings to exploit.",
+"key": "b9565e48825843f5c6c1ea2",
+"o": "A Navarr strike behind Jotun lines in the summer of 381YE. The Black Thorns slipped into Vallorberg, disrupted Jotun resupply and made steady early gains, before strong Jotun counter-attacks halted their advance and drove them back.",
+"r": "Partial success",
+"t": "The Black Thorns' raid into Hordalant",
+"w": "The Navarr army of the Black Thorns, led by General Ulric Y'Basden, was the only Imperial army in Hordalant, its depleted ranks swelled to nearly double their size by independent captains. They faced Jotun farmstead warriors, at least one significant Jotun army left behind to manage resupply, and the garrison of a major fortification.",
+"y": "Hordalant has long been a staging ground for Jotun aggression in the south, and this was the Empire's first serious attack on barbarian homelands in a very long time. General Y'Basden meant it as a lightning strike to cause noise and disruption and force the Jotun armies in Imperial lands to react."
 },
 "c|381YE Summer|Liathaven": {
 "a": "Thanks to the actions of Imperial heroes at the Solstice, thousands of Navarr lives were saved, and Varushkan magicians hid the army beneath a shroud of Night magic. Under it, the Black Thorns escaped east through Liath's Ring and Liaven's Glen into the Mournwold, losing only some soldiers to Jotun interception. Meanwhile the Quiet Step entered Beacon Point, harrying Jotun supply lines and beginning its liberation.",
@@ -2110,14 +2090,14 @@
 "y": "The Druj came south from the Mallum in overwhelming force, seeking to take eastern Zenith with its spires, mana sites, mines, forests and especially its herb gardens. The defenders fought to save their spires and to buy time for the people of Zenith to escape."
 },
 "c|381YE Winter|Madruga": {
-"a": "All of Free Landing and half of Lightsea passed to the Grendel, the Freeborn Storm was disbanded, and the Shining Pillar's light was relit in Grendel purple. The following season the Drakes and Strong Reeds retook Lightsea and most of Free Landing against little resistance, but Atalaya stayed in Grendel hands and much of its wealth and many priceless relics had already been carried off.",
-"h": "With little warning, the armada bypassed Calvos Sound, took the Shining Pillar almost at once and swept south across Free Landing. While their ships held a cordon, orcs landed on Atalaya's northern beaches and overwhelmed the town in under eight hours; that night the shipyard and the Freeborn Storm were burnt to the waterline. The Grendel then besieged Quzar, where the Black Thorns could only delay them, losing perhaps five hundred more soldiers before retreating, and Atalaya, Quzar, Midport and many smaller villages and estates fell to looting.",
-"key": "a01e3ae398065ca82",
-"o": "In the winter of 381YE a vast Grendel armada swept into Madruga, conquering Free Landing and half of Lightsea, burning the Atalaya shipyard and destroying the Freeborn Storm navy.",
+"a": "The Freeborn Storm was disbanded, all of Free Landing and half of Lightsea passed to the Grendel, and the Black Thorns were pushed to the brink and withdrew north towards Miaren. The following season the Marcher armies the Drakes and the Strong Reeds retook Lightsea and most of the islands of Free Landing as the main Grendel force withdrew, but Atalaya stayed in Grendel hands and many priceless relics looted from its museums were carried off.",
+"h": "With little warning the armada bypassed Calvos Sound, took the Shining Pillar almost at once and swept through the islands, then landed troops on Atalaya's northern beaches while its ships cordoned the island; the town fell in under eight hours despite the Freeborn sailors and two hundred Black Thorns, and the shipyard and the Freeborn Storm were burnt to the waterline. The Grendel then besieged Quzar, where the already exhausted Black Thorns could only delay them, losing perhaps five hundred more soldiers before retreating. Atalaya, Quzar, Midport and many smaller villages and estates fell and were looted, and a fortnight before the Winter Solstice the Shining Pillar's light went out and re-ignited burning purple.",
+"key": "a01e3ae398065ca8f898232",
+"o": "A huge Grendel armada fell on Madruga after the Autumn Equinox, conquering Free Landing and half of Lightsea, burning the shipyard at Atalaya and destroying the Freeborn Storm. It was a heavy Imperial defeat.",
 "r": "Imperial defeat",
-"t": "The fall of Atalaya",
-"w": "The Empire's defenders were the Freeborn Storm under Admiral Edgardo i Ruiloba i Guerra, the small Atalaya militia and the Navarr Black Thorns. They faced the entire Grendel armada, with fleets under crimson-and-gold and emerald sails and several thousand orc warriors marching under the banner of a black eel.",
-"y": "The Freeborn Storm had limped home to Atalaya to recover after its campaign against the Grendel, and the battered Black Thorns had come to Madruga to rest and resupply. Three weeks later the armada followed, aiming for Atalaya, the birthplace of the Brass Coast."
+"t": "The Grendel armada takes Free Landing",
+"w": "The Brass Coast navy, the Freeborn Storm under Admiral Edgardo i Ruiloba i Guerra, and the Navarr army the Black Thorns defended Madruga alongside Atalaya's small militia, with a lone Marcher mariner from the Mournwold helping some escape. Against them came the entire Grendel armada, ships under crimson and gold and under emerald sails, carrying several thousand orc warriors marching under the banner of a black eel.",
+"y": "The Freeborn Storm had limped home to Atalaya to recover from its campaign against the Grendel, and the battered Black Thorns had come to Madruga to rest and resupply after fighting the Jotun. The Grendel followed the fleet three weeks later, aiming for Atalaya, the birthplace of the Brass Coast."
 },
 "c|381YE Winter|Mournwold": {
 "a": "The Marches now hold every region of the Mournwold, though Sarcombe is once again a broken ruin and many of the very old and very young are gone. With the Mourn secure, the Drakes and the Strong Reeds marched south the following season to drive the Grendel out of Madruga.",
@@ -2150,14 +2130,14 @@
 "y": "The Druj held Semmerholm and were pressing north into Estmure towards the Semmerlak and Holberg, and west into Ulvenholm. Dawn meant to drive them out and restore Semmerholm to Dawnish rule."
 },
 "c|381YE Winter|Spiral": {
-"a": "The progress in Screed set up a battle opportunity at Fulgentius' Solitary, ahead of the Imperial advance. The following season the Empire exploited its footholds to liberate Ankra, retake the Legacy mithril mine in Ossuary, and drive the Grendel from Screed, returning much of Spiral to Urizen.",
-"h": "For nearly a month the Wolves of War and Citadel Guard held Spiral alone, drawing soldiers from Ateri and Ossuary to edge south-east into Screed while the Towerjacks withdrew to Sarvos to resupply. Once the Green Shield, Iron Helms and the Freeborn armies arrived, the Imperial force pushed slowly forward, conserving its strength, with mercenaries in the van consolidating and fortifying each gain. The Black Plateau's malign watchfulness unnerved the soldiers, and the husks grew vicious and hard to control, even snapping at Imperial troops.",
-"key": "c71176b90dc123e82",
-"o": "The Imperial armies in Spiral, reinforced through the reopened Crow Road, pressed into Screed, the Grendel-held heart of Spiral beneath the Black Plateau. A slow, grinding advance won ground that later heroes and armies built upon.",
+"a": "After the Solstice the Fire of the South and Green Shield left Spiral as fresh armies arrived; in the following season the Empire liberated Ankra and Ossuary, retaking the Legacy mithril mine, and the Iron Helms carried the fight across Screed, leaving the Empire holding four regions of Spiral.",
+"h": "For nearly a month the Wolves of War and the Citadel Guard held Spiral alone, drawing soldiers back from Ateri and Ossuary and moving into Screed while the Towerjacks withdrew to Sarvos to resupply. The Fire of the South and Red Wind Corsairs marched round from northern Ossuary through Zenith and Redoubt, and the Green Shield and Iron Helms came down the Crow Road to join them. The armies advanced slowly, conserving their strength, with mercenaries in the van consolidating and fortifying each gain, all while the Black Plateau unnerved the soldiers and the Green Shield's husks grew vicious and hard to control. It was the first significant engagement between the Empire and the Grendel in Screed.",
+"key": "c71176b90dc123e842c7752",
+"o": "The Imperial armies in Spiral, reinforced through the open Crow Road, pushed for the first time into Screed, the Grendel-held heart of Spiral beneath the Black Plateau, and made a slow, grinding advance across its barren plains.",
 "r": "Partial success",
 "t": "The advance into Screed",
-"w": "The Wolves of War led the Imperial force, backed by nearly nine thousand troops under independent captains, heavily armoured Free Company cohorts and Imperial Orc reavers, alongside General Nicassia's Citadel Guard, the Fire of the South, the Red Wind Corsairs, the Green Shield with a thousand Wasteland husks, and the Iron Helms. Three hundred Axou agema and toxatai under Circe Icastos joined the Citadel Guard to repay a debt to Urizen. They faced the combined Grendel armies.",
-"y": "After heroes stopped the Grendel collapsing the Crow Road at the Autumn Equinox, the Empire could reinforce Spiral rather than risk being cut off. The Grendel had held Screed largely uncontested for nearly thirty years, and this was the first significant Imperial attempt to fight for it."
+"w": "The Wolves of War, the largest Imperial force, with nearly nine thousand troops under independent captains, Free Company cohorts and Imperial Orc reavers, fought alongside General Nicassia's Citadel Guard, the Fire of the South, the Red Wind Corsairs, the Green Shield with a thousand husks, and the Iron Helms. Three hundred Axou agema and toxatai under Circe Icastos joined to repay a debt to the Urizen. They faced the combined Grendel armies.",
+"y": "The Grendel had controlled Screed almost uncontested for nearly thirty years, and the Empire sought to reconquer Spiral and drive them out. Heroes had stopped a Grendel warband collapsing the Crow Road at the Autumn Equinox, which kept the pass open for reinforcements and resupply."
 },
 "c|381YE Winter|Zenith": {
 "a": "An enchantment laid across Zenith purified its waters, and by spring they carried healing power. Soon after the Winter Solstice some thirty thousand Druj overran the Highborn foothold, then Clypion and Iteri, and the whole of Zenith fell to the Druj as the last Urizen escaped to Morrow and Redoubt.",
@@ -2220,14 +2200,14 @@
 "y": "The Jotun, having already taken Atalaq, sought to claim the rest of Sermersuaq and continue their conquest of the northern Empire. Without Imperial armies in the territory, the remaining Winterfolk had little hope of holding them back."
 },
 "c|382YE Spring|Liathaven": {
-"a": "By the Summer Solstice no further news had come out of Liathaven.",
-"h": "The soldiers fought as gardeners first, uprooting the fast-growing vines, ferns and spore-breathing plants with scythes and sickles and burning them; away from the vallorn's heart, the cleared growth was slow to return. The Quiet Step's Oil of Blackthorn and venom withered the husks, but they came in their thousands, with briarborn healing them and monstrous aberrations joining the assault, some of which the vates warned were not natural expressions of the vallorn. Last came the ettercaps, chitin-clad insect creatures bearing looted arms and armour, who fought with self-awareness and simple tactics, flanking and ambushing. Many soldiers were left infested with parasitic plants or blinded by spores.",
-"key": "8b4ec35af31c05cc2",
-"o": "Three Imperial armies marched south from Bregasland to fight the expanding vallorn in West Ranging in Liathaven. They cut and burned its growth and met thousands of vallornspawn and new horrors, including the ettercaps. No clear outcome was reported.",
+"a": "Soldiers who fought here were left infested with parasitic plants, with possible lasting damage to anyone whose wounds were not carefully treated. By the Summer Solstice there was still no news from Liathaven.",
+"h": "The soldiers fought as gardeners first, cutting and burning the fast-growing plants with scythes, sickles and fire; once uprooted, the growth was slow to return. Golden spores sprouted in open wounds, and a few soldiers who got spores in their eyes kept their sight only if a physick was close at hand. Husks withered before blades coated in Oil of Blackthorn and venom, but there were thousands of them, with briarborn healing the fallen. The green wave broke against the defenders, fell back and surged again, bringing twisted aberrations and finally ettercaps: chitin-wrapped, self-aware insect-creatures in looted armour that flanked, ambushed and hunted out weak links.",
+"key": "8b4ec35af31c05cc96bad82",
+"o": "Three Imperial armies marched south from Bregasland into West Ranging to fight the expanding vallorn in Liathaven. The armies held against wave after wave of vallornspawn and new horrors, but no decisive outcome was reported.",
 "r": "Inconclusive",
 "t": "Immolation in West Ranging",
-"w": "The Navarr army the Quiet Step led the assault, supported by the Marcher armies the Tusks and the Bounders. They faced the vallorn itself: vallornspawn husks of dead Navarr and orcs, overgrown ogres and briarborn, twisted aberrations from the deep vallorn, and ettercaps emerging from the Westwood.",
-"y": "The vallorn was spreading across Liathaven, its intent most focused on West Ranging, and the Quiet Step resolved to return to the old war against it. The Tusks marched in support, declaring that their Navarr neighbours and Bregasland needed them."
+"w": "The Navarr Quiet Step led the assault, supported by the Marcher armies the Tusks and the Bounders. Against them stood the vallorn itself: its smothering plant growth, thousands of vallornspawn husks, briarborn, aberrations from the deep vallorn, and a new breed of ettercaps out of the Westwood.",
+"y": "The vallorn was spreading across Liathaven, its intent most focused on West Ranging. The Quiet Step's general called it a return to the old war, an overwhelming assault on the expanding vallorn, while the Tusks came because their Navarr neighbours and Bregasland needed them."
 },
 "c|382YE Spring|Madruga": {
 "a": "Lightsea was retaken and Free Landing was mostly liberated. The following season the Drakes, helped by the heroes' strikes at the Spring Equinox, took Atalaya, where Captain Innevia, daughter of Moorvain, surrendered her last fifty or so troops. All of Madruga was back in Imperial hands.",
@@ -2290,14 +2270,14 @@
 "y": "Grendel still held Atalaya and Free Landing in Madruga after the Spring Equinox. The garrison's orders were to hold them as a beachhead for a larger Grendel force expected to return with the armada."
 },
 "c|382YE Summer|Sermersuaq": {
-"a": "Imperial forces withdrew south, and within six weeks the Jotun held all of Sermersuaq except the Thule-held Silver Peaks, with halls such as Fjellreven, Saker, Sussivari and Nanuk falling. The dead then rose from fresh barrows, among them heroes who fell at Atalaq, and many blamed the Empire. The Jotun pressed on with raids into Pakaanan's Pass, Northspires, Bruckland and Skymark.",
-"h": "The Jotun finished securing Tanikipari soon after the Solstice, then advanced on Sealtoq with overwhelming numbers. The Imperial armies and their Summer allies made camp around Atalaq and sent scouts against Jotun raiders, but even with the Knights of Glory they could not hold. The Jotun took Sealtoq and seized Atalaq, while Spring magic laid across the territory's waters eased the toll on the wounded.",
-"key": "09d87584605dbdb12",
-"o": "A vast Jotun host, led by the Jarls of Jarls of north and south, advanced into Sermersuaq. Four Imperial armies and their Summer allies gathered at Atalaq to stop them but failed: Sealtoq and Atalaq fell, and Sermersuaq ceased to be Imperial.",
+"a": "The Imperial armies withdrew south, and within six weeks all of Sermersuaq except the Thule-held Silver Peaks was in Jotun hands, its halls falling one by one and many Winterfolk taking the Choice to live as thralls. Soon after, the dead began to rise, the fallen of Atalaq among the first, and many blamed the Empire. Jotun raiders then pressed on into Pakaanan's Pass, Northspires, Bruckland and Skymark.",
+"h": "Tanikipari fell entirely to the Jotun within a week of the Spring Equinox, after kirkja seized the Hot Springs of Taniki. The Imperial armies converged on Atalaq, the Fire of the South scouting ahead to intercept raiders and aid returning hunters, while Spring magic filled the waters with healing power. Even so, against such numbers it was not enough: the Jotun took Sealtoq and seized Atalaq, though some Imperial soldiers were rescued by the hylje, seal-folk who carried them to safety underwater.",
+"key": "09d87584605dbdb142f9a72",
+"o": "In Summer 382YE a vast Jotun host, swollen by fifty thousand reinforcements, drove into Sealtoq. Five Imperial armies and Summer heralds gathered to defend Atalaq, but the Jotun took Sealtoq and its Suaq heartland, and Sermersuaq ceased to be Imperial.",
 "r": "Imperial defeat",
 "t": "The fall of Atalaq",
-"w": "The Empire fielded the Wintermark armies of the Bloodcloaks (General Llofyn Bloodcloak) and the Fist of the Mountain (General Theoderic Ulfarsson), the Dawnish Fire of the South (General Marciel i Riqueza) and the Marcher Tusks and Bounders. Thousands of Knights of Glory, champions of Eleonaris, independent forces and Suaq hunters fought with them, and the seal-shaped hylje rescued some soldiers. Against them came some eighteen thousand Jotun, reinforced by fifty thousand more under the King of Narkyst and the Queen of Kalsea, with around six thousand kirkja and champions.",
-"y": "Having taken Stark and Tanikipari with the help of the Ice Fishers of Ldansk, the Jotun turned on Sealtoq and Atalaq, the largest settlement in Sermersuaq and the heart of the Suaq tradition. The Empire massed its armies there to hold the territory against the western orcs."
+"w": "The Empire sent the Bloodcloaks under Llofyn Bloodcloak, the Fist of the Mountain under Theoderic Ulfarsson, the Fire of the South under Marciel i Riqueza, and the Marcher Tusks and Bounders, alongside soldiers of the independent armies and three companies of Knights of Glory, heralds of Eleonaris called by Summer magic, with Suaq hunters and warriors defending Atalaq. Against them came some eighteen thousand Jotun, their way prepared by the Ice Fishers of Ldansk, then fifty thousand more under the King of Narkyst and the Queen of Kalsea with around six thousand kirkja and champions.",
+"y": "Having taken Stark and Tanikipari, the Jotun turned on Sealtoq, the most hospitable region of Sermersuaq and home to Atalaq, its largest settlement and the heart of the Suaq tradition. Without the Imperial armies the territory would have fallen in short order."
 },
 "c|382YE Summer|Spiral": {
 "a": "Apstrus and Ateri returned to Urizen hands and the town of Apulian was liberated, freeing mundane Urizeni farmers and miners, a few captured Imperial soldiers, and Asavean slaves belonging to an agent of the Tarquinius family of Nemoria, who had been trading white granite and slaves to the Grendel; the Asaveans asked for sanctuary in the Empire. Most enslaved Urizeni magicians and captured soldiers, however, had already been shipped south to Grendel slave markets and mines.",
@@ -2340,14 +2320,14 @@
 "y": "Having won a foothold in Ossium before the Autumn Equinox, the Imperial armies aimed to break the Druj fort at Echofell, the symbol of Druj oppression, and drive the Mallum's armies before them. The push into Ossium also drew pressure away from the Druj invasion of Urizen. By agreement, the Imperial armies avoided the Bonewood, leaving it to the Thule."
 },
 "c|382YE Winter|Segura": {
-"a": "Anduzjasse fell to the Lasambrian Jotun, who set drummers at the Longing Circle and sent ghodi to scour Old Anduz. Around the solstice they broke open an ancient burial mound in the Sobral Stand and burned the woods, and the following season the Quiet Step and the Strong Reeds marched into Segura to halt the invasion.",
-"h": "After an envoy's demand for surrender was mocked, several thousand orcs marched on Anduz and took it in a siege of less than three hours, having already silenced the Towers of Anduz. They then secured Old Anduz and the Longing Circle and advanced north and east through Anduzjasse into Anozeseri. Meanwhile the Corazón raided widely, taking the Golden Terraces and striking the Red Fields on the Iron Plains and Sunsong Ranch in Burnish, which brought them into conflict with the Zemress exiles.",
-"key": "48319f178802f7602",
-"o": "Lasambrian orcs under the firebird banner seized the town of Anduz and overran Anduzjasse, pressing on into Anozeseri and raiding across Segura while no Imperial army stood in their way.",
+"a": "Anduzjasse fell to the Lasambrian Jotun, along with seven Towers of Anduz. At the Solstice a Lasambrian party camped in the Sobral Stand, broke open an ancient burial mound and burned the woods as it left. The following season the Quiet Step and the Strong Reeds marched into Segura to halt the invasion.",
+"h": "After a herald's demand for surrender was mocked, several thousand orcs fell on Anduz and took it within three hours, seizing Old Anduz and the Longing Circle, where ghodi set drummers working and searched the ruins. The main force advanced north and east, taking the Kabalai Palace and the Garden of Sighs and pushing into Anozeseri unopposed. The Corazón raided far ahead, sacking the Golden Terraces before striking the Red Fields on the Iron Plains and Sunsong Ranch in Burnish, which brought them into conflict with the Zemress exiles.",
+"key": "48319f178802f7606ef9b82",
+"o": "Lasambrian Jotun under the firebird banner swept into undefended Segura, taking the town of Anduz in a siege of under three hours, conquering Anduzjasse and pressing into Anozeseri while their raiders struck across the territory.",
 "r": "Imperial defeat",
 "t": "The Lasambrian conquest of Anduzjasse",
-"w": "The Lasambrian Jotun, orcs marching under the firebird banner and wearing the orange mantles of the Hierro and the Corazón over Jotun red, invaded Segura. No organised Imperial force defended the territory; resistance fell to the citizens of Anduz, the soldiers at the Towers of Anduz, and the Zemress exiles living in Yellow Chase and the Sobral Grasses.",
-"y": "Driven out of Kahraman earlier in the year, the Lasambrians turned on Segura, land they claim the first Freeborn settlers stole from them and which they had ruled for a decade before. They also showed a marked interest in the ancient ruins of Old Anduz and the Longing Circle regio."
+"w": "The invaders were the Lasambrian orcs of the southern Jotun, marching under the firebird banner, among them the Hierro and the raiding Corazón. No organised Imperial force defended Segura; the only resistance came from the townsfolk and from the Zemress refugees living in Yellow Chase and the Sobral Grasses.",
+"y": "Freshly driven out of Kahraman, the Lasambrians turned south to reclaim land they say the first Freeborn settlers stole from them, and which they had ruled for a decade before the Empire expelled them. Their converted zeal for Ambition, Courage and Pride drove them to conquer rather than merely raid."
 },
 "c|382YE Winter|Sermersuaq": {
 "a": "After the queen and her champions were defeated at the Winter Solstice, the Jotun armies withdrew in good order north and west, and Atalaq was retaken unharmed. Wintermark regained Sealtoq, and the Imperial armies pressed on towards Stark the following season.",
@@ -2370,14 +2350,14 @@
 "y": "The Bear-Who-Swims, which had already struck into Liathaven and Kahraman, crossed from Narkyst into North Fens seeking to drive into poorly defended Imperial territory. The larger Jotun force that followed aimed to claim the western marshes of Bregasland and push on towards the heart of the territory."
 },
 "c|383YE Autumn|Brocéliande": {
-"a": "The Northern Eagle left Brocéliande having helped hold back the vallorn, marching via Therunin alongside the Valiant Pegasus to join the push into Zenith. Distrust of those who embrace Spring magic grew in the wake of the Heirs of Terunael's treachery.",
-"h": "The fighting was an order of magnitude more violent than any previous season, and those who fought to slow the vallorn came away with lasting wounds. Imperial magic aided them, with Autumn magic guiding defenders along safe paths and Winter magic called down over Boar's Dell. Briar defenders were troubled by dreams of a flower-draped figure calling them home, and some sprouted unnatural flowers, stirring suspicion among their comrades. The Druj in Boar's Dell mostly avoided the defenders and retreated when attacked.",
-"key": "78191ea29259368d2",
-"o": "In autumn 383YE the vallorn of Brocéliande surged at its full, terrible strength to reclaim Boar's Dell and Elerael. Defenders from every Imperial nation fought to slow it, suffering heavily, and held back the green tide.",
+"a": "The Northern Eagle broke its journey briefly in Therunin and then marched on to join the push into Zenith, while the Valiant Pegasus stayed in Therunin to defend it against the vallorn. The treachery of the Heirs of Terunael left many in the Empire wary of those who wield Spring magic.",
+"h": "The fighting was an order of magnitude more violent than in any earlier season, and everyone who took part came away with lasting wounds. Imperial Autumn magic found safe paths and resting places for the defenders, and Winter magic was called down over Boar's Dell. Briars among the defenders were troubled by dreams of a flower-draped figure calling them home, and some sprouted unnatural flowers, which stirred suspicion against them. The Druj largely avoided the Imperial defenders, and in the end the vallorn's green tide was held back.",
+"key": "78191ea29259368de335402",
+"o": "The Empire's defence of Brocéliande against the vallorn at the height of its drive to retake the territory. It was the most violent season of the fighting yet, but the defenders held back the green tide.",
 "r": "Imperial victory",
-"t": "Holding back the vallorn's flood",
-"w": "Defending Brocéliande were the Valiant Pegasus of Highguard under Lucifer, the Northern Eagle of Varushka under Pavel Denisovich Patriciu, and many warbands from every nation, chiefly Wintermark, Navarr and Dawn, alongside Imperial Orcs, Grey Pilgrims and the servants of the Bound King. Against them came the vallorn's ettercaps, vallornspawn and Spring horrors, aided by the heralds of the Green Mother and the traitorous Scions of Terunael, while Druj and heralds of Arhallogen prowled Boar's Dell.",
-"y": "The vallorn's urge to spread was in full flood, seeking to overwhelm the Navarr steadings of Boar's Dell and Elerael and retake cleared land. The vates foretold this would be the worst and, for now, the last season of its direct threat to the people of Brocéliande."
+"t": "Slowing the vallorn's final surge",
+"w": "The Highborn Valiant Pegasus under Lucifer and the Northern Eagle under Pavel Denisovich Patriciu fought beside warbands from every nation, chiefly Navarr, Imperial Orcs and Wintermark, along with Dawnish knights, Grey Pilgrims and the Bound King's Winter servants. They faced the vallorn's ettercaps and vallornspawn, backed by heralds of the Green Mother and the Scions of Terunael, while Druj and heralds of Arhallogen prowled Boar's Dell.",
+"y": "The vallorn of Brocéliande was in full flood, seeking to overrun the Navarr steadings of Boar's Dell and Elerael and reclaim the land cleared of its influence. The vates foretold that this would be the last and worst season of the threat, and the Empire committed itself to slowing the vallorn."
 },
 "c|383YE Autumn|Feroz": {
 "a": "Afarjasse and Morajasse were handed over to the Grendel under the Autumn 383YE peace treaty. The Red Wind Corsairs and the Black Thorns moved on to fight the Lasambrian Jotun in Segura, where Vrael spoke of the high price paid to the Grendel and the time that Feroz had bought.",
@@ -2490,34 +2470,34 @@
 "y": "Having been forced out of Morrow, the Druj turned south into Spiral. Their first target was the Legacy and its mithril, but their real purpose seemed to lie at the Black Plateau in Screed, where they soon began working rituals. Their reasons remained a mystery."
 },
 "c|383YE Summer|Brocéliande": {
-"a": "After the Summer Solstice the vallorn's drive reached full flood. The vates of Navarr predicted that the coming season would be the last, and the worst, in which its expansion directly threatened the people of Brocéliande.",
-"h": "Fighting raged along the borders of Boar's Dell and Elerael and into Terunael as the vallorn's urge to expand strengthened yet again, making it harder to hold back than in any season before. The Citadel Guard and the volunteer warbands kept the steadings of the free regions from being overrun, and the Empire endured into the following season.",
-"key": "aa8f55a840248c422",
-"o": "A defensive campaign against the vallorn of Brocéliande, roused by fallen Navarr and servants of Yaw'nagrah, as it pushed north and south into the free regions of Boar's Dell and Elerael. The defenders held, though each season the pressure grew.",
+"a": "In the season that followed, the vallorn's drive reached full flood, overwhelming steadings in Boar's Dell and Elerael. The vates predicted this would be the worst and, for now, final season of its direct threat. Briars fighting there began to suffer strange dreams of a flower-draped figure calling them home.",
+"h": "The vallorn pushed outwards into Boar's Dell and Elerael, its urge to expand growing stronger each season, and this season was no different. Holding it back and keeping the safe places safe grew steadily harder. The defenders held the line through a grinding struggle in which neither side won a decisive result.",
+"key": "aa8f55a840248c427ab8872",
+"o": "A defensive struggle in Brocéliande, where the roused vallorn pressed north into Boar's Dell and south into Elerael. The Citadel Guard and many warbands fought to keep the cleansed regions safe, with no decisive outcome.",
 "r": "Inconclusive",
 "t": "Holding back the vallorn of Brocéliande",
-"w": "The Highguard army of the Citadel Guard, under General Nicassia Avicia of Phoenix Reach, marched to defend the Broch and Elerael. They were joined by volunteer warbands from Navarr, Dawn, Wintermark, Urizen, the League, the Brass Coast, Highguard and the Imperial Orcs. Against them stood the vallorn, guided by Yaw'nagrah and the traitorous 'heirs of Terunael'.",
-"y": "After close to nine months of growing malice, the vallorn sought to spread into Boar's Dell and Elerael, reclaiming ground the Navarr had won from it over ten centuries and infesting places they had cleansed. The defenders fought to keep those safe places safe and to protect the souls of the Navarr people."
+"w": "The Urizen army of the Citadel Guard, under General Nicassia Avicia of Phoenix Reach, defended the Broch and Elerael. Warbands from across the Empire fought beside them, led by many Navarr and including Dawnish houses, Wintermark halls, and contingents from Highguard, Urizen, the League, the Brass Coast and the Imperial Orcs. They faced the vallorn itself, guided by Yaw'nagrah and by fallen Navarr calling themselves heirs of Terunael.",
+"y": "For close to nine months the vallorn had been roused to wakefulness by a conspiracy of fallen Navarr and servants of Yaw'nagrah. It sought to reclaim the ground the Navarr had won back over ten centuries and to infest the places they had cleansed. The defenders fought to stop it spreading and, in Nicassia Avicia's words, to protect the very souls of the Nation."
 },
 "c|383YE Summer|Feroz": {
-"a": "At the Summer Solstice, Imperial heroes stopped the Grendel from seizing the Scorrero crossing. In the following season the orc marines secured the last of Fontargenta and two further Grendel armies landed in Oranseri, leaving Feroz in Grendel hands as five Imperial armies gathered in Morajasse to strike back.",
-"h": "The Grendel held Oranseri and the Cazar Straits uncontested. They raided Bramar within a week of the Spring Equinox and attacked the islands and shores of Fontargenta, while slavers carried off Imperial citizens to the Broken Shore. Brennos Brackensong ordered the Quiet Step to scatter among their Marcher allies, hunt Grendel captains, poison water and burn supplies. The Grendel commanders set their forces to raiding instead of conquering, their plundering was hampered by subtle Autumn magic, and they failed to secure Fontargenta before the Summer Solstice.",
-"key": "79f8ca51291cc19e2",
-"o": "The Grendel armada, holding Oranseri and the Cazar Straits, pressed into Fontargenta against the Strong Reeds and Quiet Step. Its commanders turned to raiding and plunder rather than conquest, and Fontargenta was not fully taken before the Summer Solstice.",
-"r": "Partial success",
-"t": "The Grendel invasion of Feroz",
-"w": "The Strong Reeds and the Quiet Step, under Brennos Brackensong, marched into Feroz to defend the Freeborn against the Grendel armada, a swarm of warships, marines, sailors and mercenaries. The orcs were governed in Feroz by Lord Rahab.",
-"y": "The Grendel had seized Oranseri, the Cazar Straits and the coastal towns of Oran, Joharra, Cazar and Shantarim, and were moving to complete their hold on the coast by capturing Fontargenta. Their grip on the southern ends of the Scorrero bridges threatened to cut the land route from Madruga into Feroz."
+"a": "At the Summer Solstice, Imperial heroes stopped the Grendel seizing the Scorrero crossing, though armies still had to enter Feroz through Segura. The Grendel replaced the commanders who had favoured raiding, and their marines then secured the rest of Fontargenta, leaving the coast in orc hands. The Strong Reeds and Bounders moved to Segura while four Imperial armies gathered with the Quiet Step in Morajasse to strike back.",
+"h": "The Grendel raided Bramar within a week of the Spring Equinox and pushed onto the islands and shores of Fontargenta, while the Quiet Step dispersed among the Marchers to poison water, burn supplies and strike at Grendel captains. Many Grendel commanders turned to raiding rather than conquest, and subtle Autumn magic frustrated their plundering. By the season's end they held most of Fontargenta but had not secured all of it. At sea, Imperial captains struck at Grendel ships to challenge orc mastery of the Bay of Catazar.",
+"key": "79f8ca51291cc19e3762002",
+"o": "The Grendel armada, already holding Oranseri and the Cazar Straits, pressed west into Fontargenta while Marcher and Navarr armies tried to stem the tide. The orcs took most of the region, though raiding slowed them from completing the conquest.",
+"r": "Imperial defeat",
+"t": "The Grendel push into Fontargenta",
+"w": "Imperial defenders in Feroz included the Navarr Quiet Step under Brennos Brackensong and the Marcher Strong Reeds under Jack Flint, with the Bounders also fighting there. Imperial captains from every nation, the largest contingent from the Brass Coast, put to sea against Grendel shipping in the Bay. They faced the Grendel armada of warships, marines, sailors and mercenaries, with Lord Rahab installed as the new orc governor of Feroz.",
+"y": "The Grendel sought to dominate the whole Freeborn coast after seizing Oran, Joharra, Cazar and Shantarim. Their hold on the southern ends of the Scorrero bridges threatened to cut Feroz off from Madruga, and orc slavers were carrying off Freeborn citizens to the Broken Shore."
 },
 "c|383YE Summer|Liathaven": {
-"a": "The Westwood was freed from the vallorn and is now held by the Navarr, the first such great victory over it in living memory and one that brings Liathaven's vallorn closer to the brink. The rest of Liathaven beyond the Imperial-held regions remains in Jotun hands.",
-"h": "The armies came down from Sermersuaq through Kallavesa and Bregasland under orders to ignore the Jotun and drive through West Ranging into the Westwood at any cost. The Bear-Who-Swims had gone, so they crossed West Ranging unopposed, and because heroes had stopped the Jotun scheme to open the Paths of Lan Thúven in Spring, the Empire still held the region and could keep its supply lines open. The fighting against the vallorn on its own ground, amid choking miasma and with every fallen soldier at risk of rising as a husk, was brutal: every unit that took part came away wounded and badly depleted. In the end the Imperial armies cleared the vallorn from the Westwood.",
-"key": "2a05604b22126e3a2",
-"o": "In Summer 383YE some twenty-eight thousand Imperial soldiers marched through West Ranging to strike at the weakened vallorn in the Westwood of Liathaven before it regained its strength. They cleared the vallorn and the Navarr reclaimed the region.",
+"a": "The Westwood passed into Navarr hands. The Empire now held West Ranging and the Westwood, while the vallorn still held Liath's Heart and the Jotun held the rest of Liathaven, which remained a Jotun territory.",
+"h": "The armies marched from Sermersuaq through Kallavesa and Bregasland into West Ranging with orders to ignore the Jotun and strike through to the Westwood whatever the cost. The Bear-Who-Swims had gone, so they crossed West Ranging unopposed, and because Imperial heroes had foiled the Jotun scheme at the Spring Equinox the Empire could keep its supply lines open. The Navarr were at the forefront of every assault against the vallorn on its own ground, fighting in choking miasma where every fallen soldier risked being raised as a slave of the vallorn. The Westwood was cleared, but every unit that fought there came away wounded and depleted, its soldiers lost to vallornspawn and miasma or shaken by what they had seen.",
+"key": "2a05604b22126e3a734b142",
+"o": "In Summer 383YE some twenty-eight thousand Imperial soldiers marched into Liathaven to strike at the weakened vallorn before it regained its strength. They broke its hold on the Westwood and claimed the region for the Navarr, at a heavy cost.",
 "r": "Imperial victory",
-"t": "The liberation of the Westwood",
-"w": "The Navarr Black Thorns under General Lleu Tarw led the assault, joined by the Drakes of the Marches, the Freeborn Fire of the South, the Summer Storm of the Imperial Orcs, and the Bloodcloaks under Lofyn Blood-cloak and the Fist of the Mountains from Wintermark, with more than a score of independent captains. Their foe was the vallorn of Liathaven and its vallornspawn; the Jotun army of the Bear-Who-Swims, which had contested West Ranging, had already left.",
-"y": "Fighting off the vallorn's push into West Ranging, the spread of the trods and a grim Winter curse laid by the Navarr had left the vallorn weak enough that the Westwood might be reclaimed. By the Summer Solstice it would have returned to full strength and the chance would be gone, so the Navarr staked everything on this season."
+"t": "The cleansing of the Westwood",
+"w": "The Navarr Black Thorns under General Lleu Tarw led the way, alongside the Marcher Drakes, the Freeborn Fire of the South, the Summer Storm of the Imperial Orcs, and the Bloodcloaks under General Lofyn Blood-cloak and the Fist of the Mountains from Wintermark, supported by more than a score of independent captains. Their enemy was the vallorn of Liathaven and its vallornspawn. The Jotun army of the Bear-Who-Swims, which had threatened West Ranging, had already left.",
+"y": "The vallorn had been weakened by its failed push into West Ranging and held back by a grim Winter curse, but it was about to return to full strength, after which any hope of clearing the Westwood would be gone. This was the Navarr's chance to reclaim lost land of Terunael and free the souls trapped as husks."
 },
 "c|383YE Summer|Reikos": {
 "a": "Tamarbode was liberated from Llofir and rejoined the Empire, held by Highguard. Many soldiers who fought there were left with lingering effects of the Garden, including tainted wounds, and some humans healed of grave injuries by ritual magic came away touched by the briar lineage.",
@@ -2540,14 +2520,14 @@
 "y": "The Quiet Step and the Strong Reeds had marched east to fight the Grendel in Feroz, leaving the Highborn to protect Segura from the Lasambrian Jotun, who continued to press their claim to the territory. General Mathayus's orders spoke of the Grendel, and the Granite Pillar at first prepared for the wrong enemy before adjusting their tactics."
 },
 "c|383YE Summer|The Barrens": {
-"a": "Lost Dawnish nobles, children and others held by the Druj were recovered and reunited with their families. By the following season a Druj host of more than twenty thousand had crossed from Farweald into Holberg, apparently to punish the Sand Fishers for leaving Ossium and siding with the Empire.",
-"h": "After conquering Ossium, the armies crossed into Holberg, passed west through Semmerholm and regrouped in Axmure before invading. The Hounds of Glory led a zealous charge towards Drycastle, the Gryphon's Pride and Eastern Sky pressed the attack, while the Golden Axe and Golden Sun liberated towns, villages and manors and cleared Druj ambushers from conquered land. The knights of Eleonaris fought with near-mad fervour, and the Mission of Mercy freed enslaved Imperials and children, freed orcs and secured weirwood, though it came close to rescuing only half as many.",
-"key": "496a7411efbd5e1e2",
-"o": "Five Imperial armies marched through Holberg to invade the Barrens in Summer 383YE, aiming to drive the Druj from Dawnguard. Alongside the invasion, a Mission of Mercy freed enslaved Imperials and captive children from the Mallum orcs.",
-"r": "Partial success",
-"t": "The Dawnish return to the Barrens",
-"w": "The Dawnish Hounds of Glory under Tancred de Rondell, the Golden Sun under Zoran De Orzel and the Eastern Sky under Vincent 'The Scorpion' Vexille, with the Gryphon's Pride and the Varushkan Golden Axe, fought the Druj. Elfin knights of Eleonaris rode with the Hounds and the Golden Sun, and the Children of Papa Otec and heralds of Irra Harah aided the rescue of captives.",
-"y": "Dawnguard had fallen to the Druj after the Spring Equinox 381YE, leaving Dawnish nobles and yeofolk enslaved and oppressed. When the Druj threatened to kill children and yeofolk, the Empire resolved to rescue the captives and drive the orcs from Dawnguard."
+"a": "Dawnguard remained in Druj hands, but many captive Dawnish nobles and children, Urizen, and people of Holberg were freed and reunited with their families, along with liberated orc slaves. By the following autumn a Druj host of more than twenty thousand had crossed from Farweald into Holberg.",
+"h": "The Hounds of Glory led a reckless, glory-hungry charge for Drycastle, with the Gryphon's Pride and Eastern Sky pressing hard behind, while the Golden Axe and Golden Sun liberated outlying towns and swept the conquered lands of ambushers. The elfin knights fought with a fervour bordering on madness. Despite this, the Druj drove the invasion back and the armies ended the season back in Semmerholm. Only the separate Mission of Mercy succeeded, freeing many Imperial and orc slaves and securing 10 wains of weirwood, though it came very close to achieving far less.",
+"key": "496a7411efbd5e1ecc9b182",
+"o": "Five Imperial armies invaded the Barrens to liberate Dawnguard from the Druj, but the attack was thrown back and the armies ended the season in Semmerholm. A separate Mission of Mercy freed many enslaved Imperials and orcs.",
+"r": "Imperial defeat",
+"t": "The failed invasion of Dawnguard",
+"w": "The Dawnish Hounds of Glory (General Tancred de Rondell), Eastern Sky (General Vincent 'The Scorpion' Vexille) and Golden Sun (General Zoran De Orzel) marched with the Gryphon's Pride and the Varushkan Golden Axe, aided by elfin knights of Eleonaris, the Summer Queen's knights of glory. They fought the Druj, while the Mission of Mercy worked alongside the Children of Papa Otec and the heralds of Irra Harah.",
+"y": "Dawnguard had fallen to the Druj shortly after the Spring Equinox 381YE, and the nobles and yeofolk left behind had suffered slavery and tyranny since. The Druj issued an ultimatum threatening to kill captive children and yeofolk, so the armies that had conquered Ossium marched via Holberg, Semmerholm and Axmure to drive them out and make Dawnguard Imperial again."
 },
 "c|383YE Winter|Bregasland": {
 "a": "By the following season the Jotun had dug in behind palisades in North Fens and Grey Fens, expecting the Empire to press its attempt to liberate the territory. Imperial heroes fought the Jotun and their Yegarra at Miresend during the Winter Solstice and recovered part of a cache meant to arm Bregas rebels. Mathilda Fisher began rallying Bregas to her call for an independent Bregasland allied with the Jotun.",
@@ -2580,14 +2560,14 @@
 "y": "With the Druj grip on Ossium largely broken, the Empire took the fight onward into the Forest of Ulnak, the next Druj territory in the Mallum, to begin its conquest."
 },
 "c|383YE Winter|Liathaven": {
-"a": "Liathaven was lost to the Empire, and the territory was left uncontrolled and in the grip of the vallorn.",
-"h": "As the Heirs' scheme spread, vallornspawn rose across Liathaven. The Imperial gains in the territory could not be held, and control of Liathaven passed back to the vallorn.",
-"key": "621280f00f49abb82",
-"o": "During the winter of 383YE the Heirs of Terunael roused vallornspawn across Liathaven, and the Empire's hard-won gains in the territory were lost to the vallorn.",
+"a": "Liathaven slipped out of Imperial control, its regions infested with vallornspawn while the Jotun still dominated its woodlands. The vallorn itself did not spread or claim the territory.",
+"h": "The Heirs' scheme in Liathaven went unchallenged because no Imperial force was there to defend the territory. Vallornspawn infested its regions, and the few Navarr who still lived among the Jotun-dominated woods suffered for it. The Imperial gains that had been made in the territory were lost.",
+"key": "621280f00f49abb8cbd6972",
+"o": "In the winter of 383YE the Heirs of Terunael roused vallornspawn across Liathaven. With no Imperial force there to oppose them, the Empire's gains in the territory were lost.",
 "r": "Imperial defeat",
-"t": "Vallornspawn overrun Liathaven",
-"w": "On one side stood the Imperial defenders of Liathaven, the Navarr above all. Against them were the vallornspawn and ettercaps of the vallorn, stirred up by the Heirs of Terunael, Navarr and foreign sympathisers who serve Yaw'nagrah.",
-"y": "The Heirs of Terunael set out to wake the slumbering vallorns. Their agents used betrayal, sabotage, assassination, deception and corrupt Spring magic to weaken the defenders and clear the way for the vallornspawn. The same season saw the vallorn of Hercynia roused to deadly fury."
+"t": "Vallornspawn rise across Liathaven",
+"w": "The Heirs of Terunael, the vallornspawn and the heralds of Yaw'nagrah stood against the few Navarr still living in Liathaven, a territory whose woodlands remained dominated by the Jotun. No Imperial army came to their defence.",
+"y": "The Heirs of Terunael, allies of Yaw'nagrah who preach that the vallorn brings life rather than death, stirred up the vallornspawn as part of a wider effort that also struck Hercynia. Liathaven, largely in Jotun hands, was left without Imperial protection."
 },
 "c|383YE Winter|Skarsind": {
 "a": "Soon after the Winter Solstice, Eisa Winterborn and her allies collapsed the western end of Pakaanan's Pass, closing the road between East Floes and Skarsind, and the Clattering Gully and the Krampushall were destroyed. The Shield of the Mountain and the Skjaldirborn then withdrew into Sermersuaq, where Imperial armies and their Thule allies fell upon them.",
@@ -2600,14 +2580,14 @@
 "y": "The Jotun seemed driven by a zeal to face the Imperial Orcs on their own ground and prove themselves against worthy foes. It later emerged that they also meant to seal Pakaanan's Pass, cutting the route between Skarsind and Sermersuaq."
 },
 "c|383YE Winter|Therunin": {
-"a": "The people of Therunin rewarded the captains of the units that defended them with herbs, while those supporting the Valiant Pegasus were left to be recompensed by the Military Council.",
-"h": "The defence of Therunin was a costly struggle against the savage vallornspawn. The Valiant Pegasus suffered casualties, and the citizens' units that fought alongside it lost soldiers dead or crippled, their fighting strength diminished for the following six months. Many who fought carried away lingering wounds from ettercaps, the influence of the vallorn, and curses laid by the Heirs of Terunael.",
-"key": "5aeec76f1e7f7f892",
-"o": "Imperial forces, led by the Valiant Pegasus and backed by citizens' military units, fought to protect Therunin from savage vallornspawn as the vallorn stirred and the Heirs of Terunael worked against the Empire. The fighting cost the defenders dearly without a decisive outcome.",
-"r": "Inconclusive",
-"t": "Holding back the vallornspawn in Therunin",
-"w": "The Valiant Pegasus held Therunin, supported by the military units of citizens who took up its defence; the Northern Eagle briefly broke its journey there alongside the Pegasus on its way south to Zenith. Against them came vallornspawn and ettercaps, abetted by the Heirs of Terunael and their allies.",
-"y": "The so-called Heirs of Terunael had roused the vallorn to a vicious wakefulness, and its creatures were spilling out to strike at the people of the forest territories. Imperial forces stood in Therunin to protect its inhabitants from the onslaught."
+"a": "The Heirs of Terunael could not threaten Therunin again for at least a year. Every resource in the territory lost a rank of production until the Winter Solstice, and the Thimble's output was halved for a season.",
+"h": "The defenders stymied the Heirs' schemes in Therunin and prevented widespread loss of life. The fighting against the savage vallornspawn was costly: the Valiant Pegasus took casualties, and the military units that joined the defence lost soldiers killed or crippled, weakening them for the following six months. The people of Therunin rewarded the captains of those units with herbs.",
+"key": "5aeec76f1e7f7f898542dc2",
+"o": "In Winter 383YE the Valiant Pegasus and Imperial military units defended Therunin against vallornspawn and the schemes of the Heirs of Terunael. The defence succeeded and prevented widespread loss of life, though at real cost to the territory.",
+"r": "Imperial victory",
+"t": "Defence of Therunin against the Heirs",
+"w": "The Valiant Pegasus held Therunin, supported by Imperial military units whose captains took up the protection of the territory. Against them stood the Heirs of Terunael, their sympathisers and agents, and the ettercaps and vallornspawn of the vallorn.",
+"y": "The Heirs of Terunael had stirred the vallorn and turned to betrayal, sabotage, assassination, deception and corrupt Spring magic to weaken the Navarr and open the way for the vallorn's creatures. Therunin, like neighbouring Hercynia, had to be held against both threats."
 },
 "c|383YE Winter|Zenith": {
 "a": "By the following spring, clustered miasma pillars in Clypion, the Bulwark of Lutum, were impeding the Imperial advance in central Zenith, and diviners of the Citadel Guard reported that destroying them would also collapse the miasma over Iteri.",
@@ -2650,14 +2630,14 @@
 "y": "The Druj had torn down the Tower of the Scorpion and threatened the people of Ossium, holding the Echofell. The Imperial generals marched to drive them back into Ulnak and protect Varushkans from slaughter and slavery."
 },
 "c|384YE Autumn|Sermersuaq": {
-"a": "With the Empire holding every region of Sermersuaq and both fortresses, the war in the frozen north came to an end and the Jotun fell back to Skallahn. As they retreated, a Jotun force struck at the Thule camp at Vankileiri with heralds of Hayaak, prompting a battle to save the Thule warlocks, and the Empire went on to raid the Jotun holdings in Skallahn.",
-"h": "As magical storms swept the Empire, the alliance advanced under enchantments that let the Green Shield, Bounders, Tusks and Drakes coordinate closely, while the Rivers of Life kept the armies fed and healed all but mortal wounds overnight. The hylje, grateful for the rescue of their hostage at the Solstice, guided the armies through hidden ways and helped the Suaq ambush Jotun champions. The victory was emphatic and decisive: the Jotun were expelled from Tanikipari and Stark, and both Olgafsdottirshal and the Fortress of Kalant were captured.",
-"key": "3dd40a23fbc8748f2",
-"o": "The alliance of Imperial and Thule armies stormed the Jotun castles of Olgafsdottirshal and the Fortress of Kalant in Autumn 384YE, driving the western orcs out of Tanikipari and Stark and completing the liberation of Sermersuaq.",
+"a": "Tanikipari and Stark were liberated and returned to Wintermark, ending the war in Sermersuaq. The Empire went on to raid the Jotun holdings in Skallahn, while Igya Olgafsdottir, despite losing the Tanikipari fortress that bears her name, turned her siegecraft to Liathaven.",
+"h": "Aided by enchantments that let the armies coordinate with supernatural clarity, and by the Rivers of Life, which healed all but the most mortal of wounds overnight, the alliance won an emphatic and decisive victory. The hylje's scouts guided the armies along hidden ways through the lakes and helped the Suaq ambush Jotun champions. The Empire took every region of the territory along with the newly expanded fortifications of Olgafsdottirshal and Kalant, and the Jotun fell back to Skallahn. As they retreated, a Jotun force struck at the Thule encampment at Vankileiri, seeking to unleash the heralds of Hayaak upon the warlocks there.",
+"key": "3dd40a23fbc8748f82a63f2",
+"o": "The alliance of Empire and Thule drove the last Jotun out of Sermersuaq in Autumn 384YE, capturing the castles of Olgafsdottirshal and the Fortress of Kalant and ending the war in the frozen north.",
 "r": "Imperial victory",
 "t": "The final liberation of Sermersuaq",
-"w": "The Wintermark Bloodcloaks (Lofyn Blood-cloak) and the Dawnish Drakes (Hal Talbot) and Green Shield (Iron Osric) were joined by the Marcher Bounders (Ciaphas 'Black Jack' Dekar) and Tusks (Tomothy Crowle). Beside them fought more than twenty thousand Thule warriors of the Jaws of Winter's Lightning (Tomoreh Galdramathur), the Shard of Winter (Keya Prityanka) and the White Mountain Fire (Stürmherra), backed by the garrison of the Citadel of Silver and Bone, with scouts and subtle magic from the hylje of the lakes. They faced the Jotun holding Tanikipari and Stark.",
-"y": "The Jotun had conquered Sermersuaq years before, and the alliance of Empire and Otkodov had already broken their hold and driven them westward. Their last strongholds, the castles of Olgafsdottirshal and Kalant, stood between the alliance and the territory's full liberation; the Marcher generals fought here so that their Wintermark allies would then help retake Bregasland."
+"w": "The Wintermark Bloodcloaks (Lofyn Blood-cloak) and Green Shield (Iron Osric) fought alongside the Marcher Drakes (Hal Talbot), Bounders (Ciaphas 'Black Jack' Dekar) and Tusks (Tomothy Crowle). With them marched more than twenty thousand Thule orcs of the Jaws of Winter's Lightning, the Shard of Winter and the White Mountain Fire, backed by the garrison of the Citadel of Silver and Bone and aided by the hylje, the shapeshifters of Sermersuaq's lakes. They faced the Jotun holding Tanikipari and Stark.",
+"y": "Having broken the Jotun hold on Sermersuaq and driven them westward, the alliance sought to take the grim castles of Olgafsdottirshal and Kalant and free the Suaq from Jotun rule for good. The Marcher generals also aimed to close the northern front so that their Winter-born allies could help them retake Bregasland."
 },
 "c|384YE Autumn|Zenith": {
 "a": "At the Autumn Equinox Imperial heroes broke the Druj gathering at the Glade of Night Enshrouding, though four of the seven Druj generals were still shrouded. The Druj fled north through Lustri to the Sarangrave, losing perhaps four thousand orcs to the Eastern Sky and Golden Axe, and by the following season all of Zenith was back in Urizen hands.",
@@ -2810,14 +2790,14 @@
 "y": "With Bregasland fallen, the Imperial garrisons in Liathaven were isolated and the vallorn weakened, giving the Jotun an opening. Taking Liathaven brought them to the threshold of the Mournwold and within reach of Kahraman, as when the Jotun last forged a path through the forest before invading the Mourn."
 },
 "c|384YE Winter|Mitwold": {
-"a": "The Jotun did not invade Mitwold in the weeks after the Winter Solstice, instead extending the Otterway towards Graven Rock. Meanwhile Bushel Sykes spread Loyalty among Bregas households and helped hunt the Empire's hidden supporters. The Empire did not wait for an invasion: the Strong Reeds and the Drakes prepared to strike into Bregasland.",
-"h": "Warriors and thralls strengthened the causeway, widened bridges and expanded the road until it could carry twenty soldiers abreast. A battle at Sot's 'Ole offered the chance to rouse the ancient marshwalker Old Marjoram with rough music to wreck the causeway, or to capture Bushel Sykes at the Oathstone. Old Marjoram stayed asleep, and the Jotun finished expanding the Otterway.",
-"key": "df79a7a53f1bd8dc2",
-"o": "During the Winter of 384YE the Jotun and Mathilda Fisher turned the Otterway in Bregasland into a military causeway aimed at the Mitwold border, threatening Oddmire. The causeway was completed, but no invasion of Mitwold followed that season.",
+"a": "After the Winter Solstice the Jotun extended the Otterway further towards Graven Rock, probably to bring white granite from Liathaven to fortify the fens. Bushel Sykes stayed free, spreading loyalty to the Fishers with stolen liao and helping the orcs hunt the hidden refuges of House Greywater and the Strong Reeds. The Empire then took the fight into Bregasland rather than wait for an invasion of Mitwold.",
+"h": "There was no simple way to halt construction along a route running through so much impassable fen. Old Marjoram stayed asleep, so with Bushel Sykes's help the Jotun completed the causeway, leaving the region under threat. Even so, the Jotun did not invade Mitwold that season, and no fighting was reported there.",
+"key": "df79a7a53f1bd8dc67da372",
+"o": "In Winter 384YE the Jotun and Mathilda Fisher widened the Otterway causeway from Ottery to the Mitwold border, threatening Oddmire and Odd's End. Old Marjoram was never roused, the causeway was finished, but the Jotun did not invade Mitwold.",
 "r": "No fighting reported",
-"t": "Jotun threat to Mitwold via the Otterway",
-"w": "Mathilda Fisher and her Jotun allies, aided by the Bregas traitor Bushel 'Old 'Shel' Sykes, built the causeway. Against them in occupied Bregasland, the Strong Reeds and House Greywater carried out sabotage and espionage, and Lil' Sykes offered to guide Imperial heroes against her treacherous relative.",
-"y": "Completing the widened causeway east of Ottery would let Jotun armies move quickly to the Mitwold border, pour into Oddmire and lay claim to Odd's End. The route was too long, and ran through too much impassable fenland, to block along its whole length."
+"t": "The Otterway threat to Oddmire",
+"w": "On one side were Mathilda Fisher, her Jotun allies and the Bregas collaborator Bushel 'Old 'Shel' Sykes, who lent them his fenlore. Opposing them were the Empire, House Greywater and the Strong Reeds working covertly in Bregasland, and Lil' Sykes, a loyal kinswoman who revealed Bushel's treason.",
+"y": "Turning the Otterway from a provincial road into a causeway wide enough for twenty soldiers abreast would let Jotun armies reach the Mitwold border swiftly, pour into Oddmire and claim Odd's End. Imperial heroes were offered a chance to stop it at Sot's 'Ole, either by using rough music to rouse the ancient marshwalker Old Marjoram against the causeway or by capturing Bushel Sykes at the Oathstone."
 },
 "c|384YE Winter|Zenith": {
 "a": "Zenith is wholly Imperial again, but it is ravaged: Proceris is a poisoned swamp infested with Sarangrave bog octopuses, and many exiles have settled elsewhere. Scattered Druj bands, hidden tormented souls and several miasma pillars remained, and by the Spring Equinox the Granite Pillar, aided by mercenaries paid by the Senate, had cleared two more pillars while the Citadel Guard and Eastern Sky marched on to the Barrens.",
@@ -2920,14 +2900,14 @@
 "y": "Following the triumphant Autumn raid of the previous year, the armies marched from the Fortress of Kalant in the footsteps of Emperor Guntherm to take the western war onto Jotun soil, conquering land and liberating thralls."
 },
 "c|385YE Summer|Spiral": {
-"a": "Spiral became a League territory of the Empire, but Kaliact's supporters were only just in control and the City of Nets remained tense, with many orcs hiding their true loyalties. Paymaster Muireall and other Grendel who rejected the change kept a hidden camp along the southern borders of Apstrus, protected from attack by the peace treaty unless they struck first.",
-"h": "The Wolves were welcomed at Ballaghadruh and advanced through Ossuary, Ankra, Cinion and Ateri against little resistance, with a few brief skirmishes against Salt Lord loyalists and some uneasy Urizeni. In Screed, minds hollowed out by the Black Plateau attacked the army and a score or so soldiers were slain before the region was secured, while the Black Plateau's miasma caused more desertions in one season than in the previous two years. Two Grendel armies, the Black Eels and the Brine Turtles, had left for Mareave after Kaliact sent them forged orders. In Apulian her supporters had already crushed the loyalists in fierce fighting at the docks and the palace before the Wolves arrived.",
-"key": "c488c4841808050b2",
-"o": "After the treaty with Salt Lord Kaliact, the Wolves of War marched through the Twilight Gate and took possession of Spiral for the League. They met only scattered resistance, and by the season's end the whole territory was part of the Empire.",
+"a": "By the end of the season Spiral was a League territory of the Empire. Apulian remained on a knife-edge, with Kaliact's supporters in charge but only just, and some Urizeni prepared to leave for Redoubt, Morrow or Zenith.",
+"h": "The advance met little real fighting. Loyalist bands surrendered or fled, and Paymaster Muireall's hidden camp in southern Apstrus refused to accept Imperial rule but avoided violence. In Screed the hollowed-out victims of the Black Plateau killed a score or so soldiers before the region was secured, while the Plateau's miasma drove more Wolves to desert in one season than in the previous two years. In Apulus, Kaliact's forces had already beaten the loyalists in bloody fighting at the docks and her palace, helped by forged orders that sent the Black Eels and Brine Turtles away to Mareave.",
+"key": "c488c4841808050b5a57822",
+"o": "The Wolves of War marched through the Twilight Gate to take possession of Spiral, ceded to the League by treaty with Salt Lord Kaliact. Meeting little resistance, they secured the whole territory in a single season, and Spiral became part of the Empire.",
 "r": "Imperial victory",
-"t": "The League's occupation of Spiral",
-"w": "The League army the Wolves of War, under General Jean di Sarvos, supported by scouts that included former Regario Dossier agents, Hercynian Navarr and Suaq hunters. They were escorted by orcs loyal to Salt Lord Kaliact, first under Rhababahrúns of the Ballaghadruh garrison and later under Kaliact's guard captain Chevahn with two magicians of the Circle of Black Sand. Opposing them were pockets of Grendel loyal to the Salt Lords, members of the Lamhaich family at the Legacy, and maddened wretches in Screed.",
-"y": "Salt Lord Kaliact had agreed a treaty with the Imperial Senate to hand Spiral over to the Empire as a League territory. The Wolves were sent to claim and secure it, and their procession through each region was meant to discourage dissenters and show the League that nothing was being hidden."
+"t": "The conquest of Spiral",
+"w": "The League's Wolves of War, a Free Company army under General Jean di Sarvos, were backed by scouts including former Regario Dossier agents, Hercynian Navarr and Suaq hunters. They were escorted by Kaliact's followers: Captain Rhababahrúns of Ballaghadruh, then Captain Chevahn with Kaliact's personal guard and two magicians of the Circle of Black Sand. Against them stood scattered pockets of orcs loyal to the Salt Lords, Lamhaich family holdouts at the Legacy, and the maddened wretches of Screed.",
+"y": "Kaliact had agreed to hand Spiral to the Empire, and the Wolves came to claim it while her supporters seized control from those still loyal to Dubhtraig. A procession through every region, ending at the City of Nets, was meant to discourage doubters and show the League that nothing was being hidden."
 },
 "c|385YE Summer|The Barrens": {
 "a": "Only Murderdale and the Heart of Peytaht still held Druj, and many orcs were uneasy about their new rulers: the Karass of the Bleaks refused all cooperation, the Vendarri sought control of the Saltmarsh, the Rahvin kept the mithril mine of the Fangs, and the Menrothat and Great Forest orcs pressed claims of their own. The following season the Citadel Guard, Valiant Pegasus and Iron Helms crossed from Saltmarsh into the Salt Flats of Sanath, while the Golden Sun went home to rest in Astolat.",
@@ -2940,14 +2920,14 @@
 "y": "The Towers of the Dusk had fallen, the Dawnish slaves had risen and the Senate had given the Barrens to Dawn, but the Druj were scattered rather than beaten. The armies set out to consolidate those gains, drive the Druj from their remaining hiding places and free the orcs still held in their grip."
 },
 "c|385YE Winter|Bastion": {
-"a": "Oath-heart was carried towards the grand archon to be reforged, and the Champion of Loyalty was charged with recovering it. The next season the Granite Pillar marched for Miaren, and the Black Thorns and Gryphon's Pride came to Bastion to contain the Winnowers and storm the White Tower, though the famine-wind continued to threaten the gardens of Bastion.",
-"h": "The Winnowers erupted from a small Day regio in eastern Woodbury, shattering its ring of statues, and an assault force overwhelmed the lone watchtower at the White Tower despite the heroes' efforts. Oath-heart, the Shield of Loyalty, was lost in the fighting. Within a day the rest of the army arrived and raised a strange keep crowned with a glowing blue-white dome. The defenders nearest the tower were overwhelmed and forced to retreat or be slaughtered, while the scions spread outward and raided into Woodbury, Stoneside and the Elms, and their famine-wind blighted herb gardens across Bastion.",
-"key": "552adcd98b0cdcfc2",
-"o": "The scions of Cold Sun known as the Winnowers burst into Bastion, seized the ruined White Tower in Sybella Cross and raised a fortress there. They overwhelmed nearby defenders and spread a withering famine-wind across the territory.",
-"r": "Imperial defeat",
-"t": "The Winnowers take Sybella Cross",
-"w": "The Winnowers, an army of Cold Sun's scions led by archons and channellers, fought the Highborn chapters of Sybella Cross and the Imperial heroes who tried to hold the White Tower at the Autumn Equinox.",
-"y": "The scions sought to purify Bastion and threatened the heart of Highguard and of the Way itself. The ruined White Tower, which watched over the trods into Reikos, became the anchor of their invasion."
+"a": "The Champion of Loyalty was charged with recovering Oath-heart before the scions could reforge it. The next season the Granite Pillar left for Miaren, and the Black Thorns and Gryphon's Pride took up the fight, launching a full assault on the White Tower that broke the Winnowers, though their famine-wind still threatened Bastion's gardens.",
+"h": "The Winnowers struck at the ruined White Tower in northern Sybella Cross and overwhelmed the lone watchtower there. During that attack the shield Oath-heart, the Shield of Loyalty, fell into Cold Sun's hands. The rest of their army raised a strange keep crowned with a glowing dome, then drove back nearby chapters and raided Woodbury, Stoneside and the Elms. The Granite Pillar marched into Sybella Cross and forced the scions back to the White Tower, containing them there, though the famine-wind they carried withered herb gardens across Bastion.",
+"key": "552adcd98b0cdcfc402f592",
+"o": "The Winnowers, scions of Cold Sun, took the ruined White Tower in Sybella Cross and raised a fortress there. The Granite Pillar forced them back to it and contained them, but their famine-wind spread across Bastion.",
+"r": "Partial success",
+"t": "The Winnowers in Bastion",
+"w": "The Highborn chapters of Sybella Cross and the Granite Pillar faced the Winnowers, an army of Cold Sun's scions led by archons and supported by channellers.",
+"y": "The Winnowers erupted from a Day regio in eastern Woodbury to begin the 'purification' of Bastion. Their advance threatened the heart of Highguard and of the Way itself."
 },
 "c|385YE Winter|Bregasland": {
 "a": "After the Winter Solstice the Bounders, the Drakes and the Strong Reeds left Bregasland and marched south to fight the Grendel in Madruga.",
@@ -2990,24 +2970,24 @@
 "y": "The Empty Hands came through from the Day realm as the Imperial enchantment opening it waned, bent on destruction. They sought to visit ruin on Miaren's forests and plains, and a band of scions was moving methodically towards the heart of Oakways, channelling Cold Sun's radiance into trees along its path to an unknown end."
 },
 "c|385YE Winter|Segura": {
-"a": "The Sunsong Ranch was saved, but the Fire Beacon was not destroyed. The Burning Falcon marched east and south within days of the Winter Solstice, leaving the Fist of the Mountains to finish the fight as the scions regrouped, feinted at the Ranch again and struck south-east towards Sobral and Anozel.",
-"h": "The Fire Beacon advanced through Burnish leaving burning settlements, ash and pillars of smoke behind it, though most people fled to the safety of eastern Segura. As it closed on the Sunsong Ranch, the Burning Falcon and the Fist of the Mountains engaged it in pitched battle and drove it from the field, forcing the scions to retreat and regroup.",
-"key": "ed044f78fece5cf82",
-"o": "In Winter 385YE the Cold Sun army known as the Fire Beacon burned its way out of the hills of Burnish towards the Sunsong Ranch. Two Imperial armies met it in pitched battle and drove the scions from the field.",
+"a": "The Burning Falcon marched east and south within days of the Winter Solstice, leaving the Fist of the Mountains to finish the fight. The Fire Beacon later feinted at the Sunsong Ranch again while its main force struck south-east towards Sobral and Anozel. The Winterfolk saw through the ruse and were waiting for it at Sobral.",
+"h": "The Fire Beacon left only ruin as it came down from the hills. Its blue flames burned grass, beasts and homes, and an ashen wind spread despair among the Freeborn. The Burning Falcon and the Fist of the Mountains met the scions before the Sunsong Ranch and, in pitched battle, drove them from the field, forcing them to retreat and regroup. Settlements, caravans and farms were burned in the heralds' wake, but most of the people fled to safety in eastern Segura.",
+"key": "ed044f78fece5cf88f58422",
+"o": "Two Imperial armies marched into Burnish to stop Cold Sun's Fire Beacon, an army of burning scions, from destroying the Sunsong Ranch. In pitched battle they drove the heralds from the field and forced them to retreat.",
 "r": "Imperial victory",
-"t": "Holding back the Fire Beacon",
-"w": "The Burning Falcon under General Aracelis i Erigo and the Fist of the Mountains under General Kindra Surefoot, who welcomed Thule guests to the fight, with captains and banners from the Brass Coast, Wintermark, Dawn, Navarr, Varushka, Urizen and the Marches. They faced the Fire Beacon, an army of Cold Sun scions led by archons who each bear an ember of oblivion.",
-"y": "Weeks after other Cold Sun heralds overwhelmed the Cerevado Nets and stole a bounty of ilium, the Fire Beacon emerged from a regio in the northern hills and marched straight for the Sunsong Ranch, the largest settlement on the plains and a symbol of Seguran defiance. Its cold blue flame burned everything in its path and spread a creeping despair among the Freeborn."
+"t": "The defence of the Sunsong Ranch",
+"w": "The Burning Falcon under General Aracelis i Erigo and the Wintermark Fist of the Mountains under General Kindra Surefoot, whose general spoke of standing alongside Thule guests. Captains drawn from across the Empire marched with them. They faced the Fire Beacon, an army of Cold Sun scions led by archons who burn with a cold blue flame.",
+"y": "Weeks before the Autumn Equinox the Fire Beacon had emerged from a regio in the northern hills of Segura, overwhelmed the Cerevado Nets and stolen its ilium. Its march through Burnish put it on a direct line for the Sunsong Ranch, the largest settlement on the plains and a symbol of Seguran defiance, which seemed defenceless against the forces of oblivion."
 },
 "c|385YE Winter|Skallahn": {
-"a": "By the Spring Equinox the armies had withdrawn across the taiga into Sermersuaq, leaving no garrisons, and the Jotun took back the land the Empire had seized. The Summer Storm, which had found a new ancestor while fighting in Skallahn, marched on to Skarsind to face the heralds of Cold Sun.",
-"h": "After a brief camp at Olgafsdottirshal in Tanikipari, where the Red Wind Corsairs joined them, the armies crossed into the Iron Stand, the Bloodcloaks and Tusks setting the pace, and fought across Greenwall, the Iron Stand and Ulfrsmoor. The Wintermark armies held their allies to an honourable fight with no wholesale looting or slaughter, so quarter was given and asked for. The Corsairs' restraint went far to bury old Winterfolk scorn for the Freeborn, while the Summer Storm threw themselves at the walls of the Ulfrsborg. Delphysius proposed a decapitation strike against Jarl Ebbe before the fyrd could gather, a skirmish at Hralfstor's Orchard led by the Imperial Seer.",
-"key": "5e91dd5b1a24f66d2",
-"o": "In Winter 385YE five Imperial armies crossed from Tromsa into Skallahn, sweeping across the Iron Stand to besiege the Ulfrsborg. By the following spring they had withdrawn without leaving garrisons, and the Jotun reclaimed what had been taken.",
+"a": "The following spring the Imperial armies withdrew across the taiga into Sermersuaq without leaving garrisons, and the Jotun reclaimed what land had been taken. The Summer Storm marched on to Skarsind to fight the Still Walkers, having found a new ancestor while fighting in Skallahn.",
+"h": "The Bloodcloaks and Tusks set the pace, but four Jotun armies blocked the road to Ulfrsmoor and the main fighting became a three-day stalemate below Oversgaard; the Summer Storm never reached the walls of the Ulfrsborg. The Wintermark armies in particular fought with honour, sparing settlements and thralls, and the Red Wind Corsairs' restraint did much to bury old Winterfolk prejudice against the Freeborn. The Empire got only a quarter of the way towards taking the Iron Stand.",
+"key": "5e91dd5b1a24f66db75a2f2",
+"o": "In Winter 385YE five Imperial armies crossed from Tromsa into the Iron Stand of Skallahn, aiming to besiege the Ulfrsborg. Four Jotun armies blocked them, and the fighting became a three-day stalemate below Oversgaard with only modest gains.",
 "r": "Inconclusive",
-"t": "The thrust into the Iron Stand",
-"w": "The Bloodcloaks, Green Shield, Tusks, Red Wind Corsairs and Summer Storm fought here, with more than sixty independent warbands, chiefly from Wintermark and the Imperial Orcs. They were joined by knights of the Summer court and emissaries of Fire Muse with the Green Shield, heralds of Janon with the Corsairs and Summer Storm, and Delphysius, Zakalwe's Polemarch of Strategy, advising the Bloodcloaks. They faced the Jotun of Skallahn, among them Jarl Ebbe of Overgaard, who called the fyrd of the Iron Stand.",
-"y": "After their push into Tromsa, the generals planned to trick the Jotun into defending the wrong place, then sweep across the Iron Stand and besiege the stone keep of the Ulfrsborg in Ulfrsmoor. Jarl Ebbe's call to raise a fyrd threatened to strengthen the Jotun defence of Skallahn."
+"t": "The Imperial push into the Iron Stand",
+"w": "The Green Shield (Iron Osric), Bloodcloaks (Lofyn Blood-cloak), Red Wind Corsairs (Delora i Sol-Devorador i Erigo), Summer Storm (Irontide Skorr) and Tusks (Stanley of Chalkdown) marched with more than sixty independent warbands, chiefly from Wintermark and the Imperial Orcs. With them came knights of Eleonaris's Summer court and emissaries of Fire Muse, heralds of Janon, and Delphysius, Zakalwe's Polemarch of Strategy. Against them stood four southern Jotun armies, while Jarl Ebbe of Overgaard sought to raise the Iron Stand's fyrd.",
+"y": "After their push into Tromsa, the generals planned to trick the Jotun into fighting in the wrong place, then sweep across the Iron Stand and lay siege to the stone keep of the Ulfrsborg in Ulfrsmoor. Jarl Ebbe's call to arms threatened to raise a fyrd twice the usual strength, and heroes were offered a strike to kill the Jarl before it gathered."
 },
 "c|385YE Winter|Spiral": {
 "a": "The armies that passed through Apulian claimed just over two regions of Mareave that season. The following season they took Clisearn and the Fundindelve mithril mine, giving the Empire control of Mareave.",
@@ -3160,14 +3140,14 @@
 "y": "Gravenmarch was part of a wider Jotun offensive out of Liathaven, launched alongside invasions of Braydon's Jasse and Southmoor. This was a straightforward Jotun conquest rather than a reprise of the earlier attempt to install Mathilda Fisher as steward, with few yegarra in their ranks."
 },
 "c|386YE Summer|Hahnmark": {
-"a": "Hahnmark was not yet free of the scions. A separate scion force that had escaped south from Skarsind was found trying to channel a similar destructive power on a peak in Wood Heath, threatening New Dunhall and its many structures. Stopping it fell to Tobrytan Dunning, thane of Dunhearth Hall.",
-"h": "The scions fortified the Tower of the Eagle, a ruined former beacon on a hill marking a powerful Day regio, ringing it with blue-green crystal spears while their warbands harried nearby halls. The orcs fought with the names of their dead on their lips, Highborn zeal balanced by the steadier tactics of the Autumn Hammers. In the battle the gate the Silence Arc had built was disrupted, and the energies it released battered everyone nearby with injuries from unravelling Day magic and from blinding light and deafening noise.",
-"key": "5fc5613e6162429d2",
-"o": "Three Imperial armies marched into Hahnmark in Summer 386YE to destroy the Silence Arc, Cold Sun's last army in the territory, which was dug in at the Tower of the Eagle in Kronemark. The scions' gate there was disrupted, at painful cost.",
-"r": "Partial success",
-"t": "The assault on the Tower of the Eagle",
-"w": "The Granite Pillar of Highguard under Asenath, the Summer Storm under Irontide Skorr and the newly mustered Autumn Hammers under Vana marched with about four thousand independent warriors, Wintermark champions and the host of the red bear from Cathan Canae. Heralds of the Shadowed Flame fought with the orcs, and three iron-masked observers from the City of Bar and Bond travelled with the Autumn Hammers. Against them stood around three thousand scions of the Silence Arc, heralds of Cold Sun.",
-"y": "For six months the Wintermark heroes and the Hahnmark beacons had held the Silence Arc back, driving them from Valashal and across Kronemark. The armies aimed to destroy the Silence Arc before it could use Cold Sun's power to devastate the Steinr heartlands, made more urgent by the destruction the Still Walkers had unleashed in Skarsind."
+"a": "The destruction of the Silence Arc ended the Cold Sun incursion, though the ruined gate left a deadly Sungate regio in Kronemark. A smaller scion force was meanwhile found threatening Wood Heath, where Tobrytan Dunning, thane of Dunhearth Hall, was charged with stopping it.",
+"h": "The Silence Arc dug in around the Tower of the Eagle, a ruined beacon atop a hill marking a powerful Day regio, ringing it with crystal defences while sending warbands to harass nearby halls. The Imperial assault reached the scions before their gate was finished: their Grand Archon and channellers fell, and almost no scion survived. The disrupted gate unleashed its energies on everyone nearby, leaving many wounded by unravelling Day magic, light and noise.",
+"key": "5fc5613e6162429d7bf6162",
+"o": "Three Imperial armies marched into Hahnmark to destroy the Silence Arc, the last scion army of Cold Sun there, and wiped it out at the Tower of the Eagle in Kronemark before its gate to the Day realm could be completed.",
+"r": "Imperial victory",
+"t": "The fall of the Silence Arc",
+"w": "The Granite Pillar of Highguard under Asenath, the Summer Storm under Irontide Skorr and the newly mustered Autumn Hammers under Vana fought alongside four thousand independent warriors, Wintermark champions of the Hahnmark beacons and the host of the red bear from Cathan Canae. Heralds of the Shadowed Flame fought with the Summer Storm, and three iron-masked observers from the City of Bar and Bond accompanied the Autumn Hammers. Against them stood around three thousand scions of the Silence Arc, heralds of Cold Sun.",
+"y": "For six months the heroes of Wintermark had held the Silence Arc back by the light of the beacons, driving it from Valashal and across Kronemark. The armies aimed to destroy it before it could use Cold Sun's power to devastate the Steinr heartlands, as the Still Walkers had done in Skarsind."
 },
 "c|386YE Summer|Kahraman": {
 "a": "Kahraman was liberated again, allowing work on the kamkrags and new roads to be completed so long as the orcs took no ground in the Jade Range before the Autumn Equinox. The Tusks, with little time to rest, marched north through Braydon's Jasse to face the Jotun in the Mournwold.",
@@ -3200,14 +3180,14 @@
 "y": "Fleisardh was the last part of Mareave not under Imperial control. Taking it would leave the Imperial Orcs holding the territory uncontested."
 },
 "c|386YE Summer|Miaren": {
-"a": "The Empty Hands were wiped out, and with Cold Sun destroyed Miaren was safe for the moment, though the steadings and scholarly works of Rhonwen's Fall lay ruined. The Quiet Step left Miaren to join the Tusks and Wintermark's armies against the Jotun in Mournwold, a possible prelude to liberating Liathaven.",
-"h": "The Quiet Step entered at Serenael and moved warily south, clashing with scion warbands sent out from Greenfalls against defiant steadings and finding burnt villages and transmuted woodland. At Rhonwen's Fall the general held back the enraged thorns until scouts and probing strikes had tested the defences, then attacked at sunrise. The scions fought to the last without asking or giving quarter, and when the walls broke the survivors, the Grand Archon among them, retreated into the caves of Fallshome, where they were cut down one by one. A score or more Imperial dead were left calcified like Miaren's trees.",
-"key": "292ef58d1d80ed7a2",
-"o": "In Summer 386YE the Quiet Step and allied warbands marched into Miaren to finish the Empty Hands, the last scions of Cold Sun there. They stormed Rhonwen's Fall and slew every one, including their Grand Archon.",
+"a": "With the Empty Hands gone, Cold Sun's threat to Miaren was ended and the territory was safe for the moment, and the Quiet Step marched west to fight the Jotun in Mournwold. Both steadings at Rhonwen's Fall were left ruined and much of their ancient artwork damaged, though the old designs that drew scholars there were mostly intact.",
+"h": "Entering at Serenael, the Quiet Step moved cautiously south, clashing with scion warbands sent out from Greenfalls to attack defiant steadings, through burnt villages and woodland turned to bone-like stone. They found the Empty Hands holding the broken steadings of Rhonwen's Fall, and after scouting and probing attacks assaulted at dawn, the general holding back thorns maddened by grief. The scions fought to the death without asking or giving quarter, and a score or more Imperial dead calcified where they fell, but the defences broke and the Navarr pursued the last defenders, the Grand Archon among them, into the caves of Fallshome until every one had fallen.",
+"key": "292ef58d1d80ed7a48de492",
+"o": "The Quiet Step marched into Miaren to finish the Empty Hands, the last scions of Cold Sun in the territory. They stormed the ruined refuge of Rhonwen's Fall and destroyed the army to the last.",
 "r": "Imperial victory",
 "t": "The destruction of the Empty Hands",
-"w": "The Quiet Step under General Farenthar Shattersong, marching down from Karov, joined by warbands from Navarr, Urizen and Highguard that nearly doubled the soldiers in Miaren. They faced the Empty Hands, an army of scions of Cold Sun led by their Grand Archon.",
-"y": "The Empty Hands had burned First Voice Glade, sought to destroy Seren, and were tainting Miaren's trees and razing its steadings. Highguard's armies had protected the territory the previous season but could not destroy them, and the Navarr Assembly urged the nation's thorns to destroy Cold Sun and protect Miaren."
+"w": "The Navarr army the Quiet Step under General Farenthar Shattersong, its ranks nearly doubled by warbands from Navarr, Urizen and Highguard, fought the Empty Hands, an army of scions of Cold Sun led by their Grand Archon. The Granite Pillar and Valiant Pegasus, which had defended Miaren the season before, were withdrawn to Hahnmark and Kahraman.",
+"y": "The Empty Hands had burned First Voice Glade, sought to destroy Seren, and were tainting the trees of Miaren and slaughtering its people. The Highguard armies had protected the territory but could not destroy them, so the Navarr Assembly urged the nation's thorns to end the threat and the Quiet Step marched from Karov to strike the final blow."
 },
 "c|386YE Summer|Therunin": {
 "a": "Eastring and East Ashes fell to the Druj and the Navarr lost control of Therunin, with the Feverwater Docks and Mudlark's Haven in Druj hands and refugees fleeing into the Barrens. The Tainted Basilisk's Spring magic flooded the territory's waters with vitality, stirring the vallorn, and at the Summer Solstice Imperial heroes overturned the Druj's Sephals Cauldron, which poisoned the Tarn Valley but spared Hope's Rest.",
@@ -3270,14 +3250,14 @@
 "y": "The Grendel, roughly twice the Imperial numbers, came to seize a foothold on the Urizen coast, chiefly the port of Elos, and the Children of Wrecks followed with their own raid. The Urizen Assembly had urged Redoubt to prepare and to guard the Ribbon of Salt and Evenstar."
 },
 "c|386YE Winter|Tassato": {
-"a": "After the Winter Solstice, the Quickening Cold Meat enchantment raised many dead in Tassato as ghouls that joined the Fist of the Mountains. Among them were wealthy citizens from their tombs, murder victims, and some of the Jotun and yegarra slain at the Sapphire Stair. No living Tassatans were harmed, but the desecration of graves horrified many.",
-"h": "Fighting took place in Cascatas, Enterio, Madeiras, Tassato Mestra and Tassato Regario, but no account of its course or outcome appeared in the season's Winds of War. Jotun orcs and yegarra died attacking the Sapphire Stair around Cascatas.",
-"key": "f9d06762c4fffb6a2",
-"o": "The Red Wind Corsairs held Tassato through the Winter of 386YE with orders for a solid defence. Fighting took place across the territory, but no account of how it went was published.",
+"a": "After the Winter Solstice, the Quickening Cold Meat enchantment cast in Tassato raised the bodies of wealthy former citizens, murder victims, and some of the Jotun orcs and yegarra slain at the Sapphire Stair in 385YE as ghouls to join the Fist of the Mountains. By the Spring Equinox, wreckers guided by the traitor Maurizia Spada di Sarvos were also moving through Madeiras to curse Tassato.",
+"h": "Fighting broke out in Cascatas, Enterio, Madeiras, Tassato Mestra and Tassato Regario over the winter, but the Winds of War gave no account of how it went for the Red Wind Corsairs or what ground, if any, changed hands.",
+"key": "f9d06762c4fffb6a625b3c2",
+"o": "The Red Wind Corsairs held Tassato on a solid defence through the winter of 386YE. Fighting touched several regions of the territory, but no report of how it went has been made.",
 "r": "No result recorded",
 "t": "The defence of Tassato",
-"w": "The Red Wind Corsairs defended Tassato for the Empire. Later reports mention Jotun orcs and yegarra who attacked the Sapphire Stair near Cascatas.",
-"y": "The Corsairs were ordered to hold Tassato and protect the League territory from attack."
+"w": "The Red Wind Corsairs defended Tassato for the Empire.",
+"y": "The Military Council sent the Red Wind Corsairs to Tassato with orders to mount a solid defence and hold the territory against any threat to its regions, from Cascatas and Enterio to Madeiras, Tassato Mestra and Tassato Regario."
 },
 "c|386YE Winter|The Barrens": {
 "a": "The Rahvin were bought a season's grace and vowed to try to retake the mine, while the other peoples of the Barrens waited to see what the Empire would do. The Senate then ceded the Bitter Strand and its mithril mine to the Rahvin sept, and the magistrates set out the tests that any of those involved would have to meet to seek clemency.",
@@ -3380,14 +3360,14 @@
 "y": "The Empire was pressing its conquest of the Sarangrave, which some called a liberation, to break Druj rule over the marshes. The Druj answered with a desperate assault from Zenith on Bloodwater Marsh, trying to crush the Imperial forces there against the vallorn of Béantal Dol and the Tower of the Skink."
 },
 "c|387YE Autumn|Sermersuaq": {
-"a": "After the Autumn Equinox the Fire of the South, the Burning Falcon, the Valiant Pegasus, the Autumn Hammers and the Green Shield joined the Narwhal's Spear in Stark, camping around the Fortress of Kalant. From there the combined host prepared to strike west at the Jotun fortress of Kierheim in Skallahn.",
-"h": "The season's Winds of War describe no fighting in Sermersuaq. The Narwhal's Spear held its position through the autumn, as far as anyone reported.",
-"key": "e6a5c1e10466e4b72",
-"o": "In Autumn 387YE the Wintermark army the Narwhal's Spear held Sermersuaq, guarding the gates. The season's reports tell of no fighting there, and by winter five more Imperial armies had gathered alongside it in Stark.",
+"a": "The Narwhal's Spear was still in Sermersuaq the following season, when five more Imperial armies joined it around the Fortress of Kalant in Stark. From there they prepared to strike west into Skallahn against the Jotun city of Kierheim.",
+"h": "No battles involving the Narwhal's Spear were reported in Sermersuaq that season. The trouble came instead from the cultists guarding four obelisks: a Winterfolk band that tried to destroy the pillar at Tanikipari was driven back, several of them badly wounded. Skirmishes to destroy the pillars were offered to Imperial heroes at the Autumn Equinox.",
+"key": "e6a5c1e10466e4b725eb362",
+"o": "In Autumn 387YE the Narwhal's Spear was ordered to guard Sermersuaq. No fighting involving the army was reported, though the territory was far from quiet, with cultists guarding sinister obelisks across it.",
 "r": "No fighting reported",
 "t": "The Narwhal's Spear guards Sermersuaq",
-"w": "The Narwhal's Spear, a Wintermark army under General Determination of Ice Kaisa, held Sermersuaq for the Empire. No enemy force is reported engaging it there this season.",
-"y": "The Military Council ordered the Narwhal's Spear to guard the gates of Sermersuaq, keeping watch over the territory while the Jotun threatened the west of the Empire."
+"w": "The Wintermark army the Narwhal's Spear held Sermersuaq for the Empire, later commanded by its general Determination of Ice Kaisa. Cultists guarded four obelisks in the territory, and a band of Winterfolk tried to destroy one of them.",
+"y": "The Military Council sent the Narwhal's Spear to guard Sermersuaq while the Jotun threatened the west and cultist obelisks stood within the territory."
 },
 "c|387YE Autumn|Therunin": {
 "a": "Peakedge Stead, for centuries a place of healing, was destroyed. Its healers either took sanctuary in the Primal Forest or embraced the Gift of Kaela, and Lord Rain turned his face from the Empire. By the Winter Solstice the Imperial armies had withdrawn and Eastring had been overrun by the vallorn.",
@@ -3410,14 +3390,14 @@
 "y": "The Bounders were ordered to watch the passes and keep Upwold secure while war with the Jotun raged elsewhere in the Marches, as Imperial soldiers fought to free Bregasland and Mournwold from western invaders."
 },
 "c|387YE Autumn|Zenith": {
-"a": "Lustri was liberated and held by Urizen once more, leaving the six Druj armies in the Bloodwater Marshes unable to retreat into Zenith without catastrophic losses. The Tainted Basilisk later wrapped them in a veil of Night magic that let them slip through Imperial lines to the Tower of the Skink in Thornfen. The Towerjacks went on to march through Spiral with the Winter Sun to fight the Grendel in Mareave.",
-"h": "Warned of the trap by the Urizen of Zenith, the armies spent nearly a week reworking their strategy, then stormed the ward with the Towerjacks in the vanguard, defusing traps and breaking through barricades of writhing thorns. The fighting was slow and bloody, and the Argent Sword struggled with unfamiliar woodland warfare, but the Druj armies were not in Lustri itself. Ten days before the Autumn Equinox the armies of Urizen and the League were reported victorious. Meanwhile a ward of Night magic over Proceris let sentinels hunt down the Druj remaining in the marshes.",
-"key": "0c7acc921b9734552",
-"o": "In Autumn 387YE the Towerjacks and the Argent Sword stormed a Druj ward of Spring magic woven over the forest of Lustri in Zenith. After a slow, bloody season they broke through and returned Lustri to Imperial hands.",
+"a": "Lustri returned to Urizen control, and the six Druj armies driven from the Bloodwater Marshes could not fall back into Lustri without catastrophic losses. The Tainted Basilisk later cloaked them in a veil of shadows so they could slip through Imperial lines to the Tower of the Skink, and the Towerjacks went on to march through Spiral with the Winter Sun to fight in Mareave.",
+"h": "Warned by the Urizen of Zenith, the armies spent nearly a week reworking their strategy, then stormed the warded woods with the Towerjacks leading, the League engineers reading the traps as just another kind of fortification. The fighting was slow, bloody and terrible, the Argent Sword disciplined but unused to woodland war, yet the armies pressed on, disabling traps and breaking barricades of writhing thorns. The main Druj armies proved not to be in Lustri at all, and ten days before the Autumn Equinox word came that Urizen and the League had won. Meanwhile a ward of Night magic over neighbouring Proceris helped sentinels root out remaining Druj there.",
+"key": "0c7acc921b97345555ae2a2",
+"o": "The Towerjacks and the Argent Sword stormed the Druj-warded forest of Lustri in Zenith in Autumn 387YE, breaking through a web of Spring-magic traps after a bloody season to return the region to Imperial hands.",
 "r": "Imperial victory",
 "t": "The liberation of Lustri",
-"w": "The League's Towerjacks, Holberg engineers, fought alongside the Argent Sword, Urizen's second army: minotaurs, bronze colossi, smiths and other soldiers from the Iron Labyrinth and the Cities of Autumn, marching under a human general. Against them stood the defences of the Druj, chiefly the ward woven by the Tainted Basilisk and the warriors and venomous abominations it sheltered.",
-"y": "Druj armies out of Therunin had cast down the Stork's Gaze and pressed into the Sarangrave, relying on the Tainted Basilisk's entangling ward over Lustri to hold back any Imperial counterattack. Breaking that ward would free Lustri and cut off the Druj line of retreat."
+"w": "The League's Towerjacks, with Holberg engineers in the vanguard, fought alongside Urizen's Argent Sword: minotaurs, bronze colossi, smiths of the City of Fire and Stone and silver spiders of the City of Bridges, marching under a human general by bargain with the Sovereign Lords of the Cities of Autumn. Against them were Druj warriors and venomous abominations sheltering behind a ward woven by the Tainted Basilisk.",
+"y": "The Druj held Lustri and had laced the forest with an entangling Spring ward to hold back any Imperial counterattack, while six Druj armies out of Therunin pressed into the Sarangrave hoping to slaughter the Imperial soldiers there. Retaking Lustri would free the region and cut off their retreat."
 },
 "c|387YE Spring|Astolat": {
 "a": "Several of these armies took part in the grand tourneys and feasting of the Golden Magicians fayre in Astolat. The following season the Granite Pillar, the Gryphon's Pride and the Northern Eagle marched through the Barrens and into the Mallum with the Eastern Sky and the Lions of Adelmar. Ten thousand Knights of Glory sent by Eleonaris, the Lady of Pennants, accompanied them.",
@@ -3480,14 +3460,14 @@
 "y": "The campaign was a bold push to carry the war into the Mallum and establish a beachhead in the Sarangrave, the Druj heartland. It caught the three Druj armies resting on furlough in the north, recovering from earlier losses, and forced them to fight while still weakened."
 },
 "c|387YE Spring|Tassato": {
-"a": "The Fist of the Mountains left Tassato, but folk on both sides of the Vassa were left with shattered tombs and the knowledge that their ancestors had become hosts for murderous winter spirits, leaving many citizens furious.",
-"h": "Just after the Winter Solstice the Quickening Cold Meat enchantment caused the interred dead of Tassato, among them princes, guildmasters, bishops, murder victims, old orc slaves and the Jotun fallen of the Sapphire Stair around Cascatas, to rise and flock to the Fist of the Mountains. Terrified Tassatans struck many of them down, and no living citizen was harmed. Less than a week later the Fist of the Mountains marched south-west into Kahraman with the Bloodcloaks, and the Imperial armies in Tassato spent the season preparing for the year to come.",
-"key": "6548a001b1bcf05d2",
-"o": "Over the Spring of 387YE the Burning Falcon and the Red Wind Corsairs stood in solid defence of Tassato. The dead rose to join the Fist of the Mountains, which then marched away into Kahraman, and no battle with the armies was reported.",
+"a": "",
+"h": "The season's reports describe no battle in Tassato; the armies there readied themselves and recovered from the previous year's campaigns. Soon after the Winter Solstice, the Empire's Quickening Cold Meat enchantment raised the interred dead of Tassato, including some Jotun fallen at the Sapphire Stair around Cascatas, to join the Fist of the Mountains. No living citizens were harmed, but tombs and gravesites were desecrated. Within a week the Fist of the Mountains marched into Kahraman with the Bloodcloaks.",
+"key": "6548a001b1bcf05db61d252",
+"o": "In Spring 387YE the Burning Falcon and the Red Wind Corsairs stood in solid defence of Tassato. No fighting against them was reported; the armies spent the season preparing for the year's campaigns while war raged in neighbouring territories.",
 "r": "No fighting reported",
-"t": "The Imperial defence of Tassato",
-"w": "The Burning Falcon and the Red Wind Corsairs held Tassato for the Empire. Opposite them was the Fist of the Mountains, billeted in the Twin City since the previous Autumn, swelled by ghouls raised from Tassato's dead; it left alongside the Bloodcloaks.",
-"y": "The Fist of the Mountains had occupied the Twin City since the Autumn Equinox of 386YE, and orcs and yegarra had recently attacked the Sapphire Stair near Cascatas. The two armies were sent to hold the territory, while wreckers guided by the traitor Maurizia Spada di Sarvos also sought to curse Tassato from a Spring regio in Madeiras."
+"t": "The armies hold Tassato",
+"w": "The Burning Falcon and the Red Wind Corsairs held Tassato for the Empire. No enemy army was reported moving against them. The Fist of the Mountains, another Imperial army billeted in the Twin City, left the territory early in the season.",
+"y": "Tassato lies close to the fighting against the Jotun in the south-west, whose forces had recently attacked the Sapphire Stair near Cascatas. The two armies were sent to secure the territory. Separately, a band of wreckers guided by the traitor Maurizia Spada di Sarvos was heading for the Circle of Decay in Madeiras to curse Tassato, a threat left to Imperial heroes to stop."
 },
 "c|387YE Spring|Therunin": {
 "a": "Refugees found welcome in Reikos, the Barrens and northern Urizen. Navarr's ability to support armies fell from six to five, the Garden of Glory, Peakedge Brokerage and Stones from Blood were lost, and the poison of the Lower Tarn cannot be removed until the Druj are driven out. By the following season the Druj were letting the vallorn rise across Therunin, its miasma spreading into Morrow, while Peakedge Stead survived only under Ossegrahn's protection, which would end after the Summer Solstice.",
@@ -3761,13 +3741,13 @@
 },
 "c|388YE Autumn|Zenith": {
 "a": "",
-"h": "The season's Winds of War, \"Forward into depthless dark\", dwell on the Imperial invasion of Lower Saarnath in the Sanath, which drew forces from Ossium, Semmerholm and Zenith. They say nothing of how the defenders of Zenith itself fared.",
-"key": "2ac9f3ea7c3641272",
-"o": "Four Imperial armies held Zenith in autumn 388YE, three of them ordered to a solid defence while the Pilgrim's Defiance gave ground. How the fighting there went has not been recorded.",
+"h": "The season's Winds of War, \"Forward into depthless dark\", gave its attention to the Imperial invasion of the Sanath and said nothing of how the Pilgrim's Defiance or Zenith's other defenders fared.",
+"key": "2ac9f3ea7c364127425e682",
+"o": "In Autumn 388YE four Imperial armies held Zenith, with fighting across Clypion, Iteri, Lustri, Occursion and Proceris. No account of how the defence went was ever reported.",
 "r": "No result recorded",
 "t": "The defence of Zenith",
-"w": "The Imperial defenders were the Pilgrim's Defiance, the Summer Storm, the Towerjacks and the Argent Sword.",
-"y": "The armies were sent to hold Zenith, where fighting touched Clypion, Iteri, Lustri, Occursion and Proceris. The Summer Storm, Towerjacks and Argent Sword were ordered to a solid defence, and the Pilgrim's Defiance to give ground."
+"w": "The Pilgrim's Defiance, the Summer Storm, the Towerjacks and the Argent Sword were the Imperial armies in Zenith. Their enemy goes unnamed in any report of this season's fighting.",
+"y": "The Military Council sent these armies to hold Zenith. The Summer Storm, Towerjacks and Argent Sword were ordered to mount a solid defence, while the Pilgrim's Defiance was ordered to give ground."
 },
 "c|388YE Spring|Astolat": {
 "a": "",
@@ -3780,14 +3760,14 @@
 "y": "The Granite Pillar was ordered to hold Astolat in strategic defence. The withdrawal also gave it the chance to recover from wounds, physical and spiritual, taken under the heavy Druj miasma of the Sarangrave."
 },
 "c|388YE Spring|Bregasland": {
-"a": "Gravenmarch was liberated and held by the Marches, the first Imperial beachhead in Bregasland, though the Jotun were driven out at heavy cost. Five Jotun armies remained to defend the rest of the territory, and the generals of the Autumn Hammers, the Burning Falcon and the Fire of the South declared they would march to Bregasland's aid.",
-"h": "The Imperial armies pressed their advantage, but the Jotun stood immovable, matching blade with shield and arrow with armour. Fifty thousand Jotun returned over Odd's Way from Mitwold, but they came to replace the forces already there rather than reinforce them, and the other Jotun armies left the Fenlands. The Bounders and the Strong Reeds tried to exploit the confusion, but the Jotun left few cracks, and by the time reinforcements arrived they were once again arrayed against the Empire. Throughout the season, soldiers and Bregas folk on both sides were troubled by dreams of a looming grey tower, a snow-topped mountain and a titanic tree.",
-"key": "ccaf5ec5e3b980722",
-"o": "Marcher and Wintermark armies pressed the Jotun in Bregasland's Gravenmarch in Spring 388YE. The Jotun held firm and the two sides proved evenly matched, though Gravenmarch was recorded as liberated, the Empire's first beachhead in the Fens.",
+"a": "Gravenmarch was liberated and returned to the Marches, the first Imperial foothold in occupied Bregasland. The Jotun armies remained in the rest of the territory.",
+"h": "The Jotun would not give ground, and the two sides seemed evenly matched. Early alarm at fifty thousand Jotun returning from Mitwold proved unfounded: they came to replace the forces already there, and four armies stayed behind while the rest departed, soon joined by the Bear Who Swims from the west. The Bounders and Strong Reeds tried to exploit the confusion but found few gaps in the Jotun lines. Even so, the Jotun were driven from Gravenmarch at heavy cost. Throughout the season, soldiers on both sides were troubled by strange dreams of a great stone tower, a snow-topped mountain and a titanic tree.",
+"key": "ccaf5ec5e3b98072b391782",
+"o": "Six Imperial armies fought to win back Bregasland from the Jotun, concentrating on Gravenmarch, the only dry ground in the fens. Against stubborn resistance, they drove the Jotun out of Gravenmarch at heavy cost and gained the Empire's first foothold in the territory.",
 "r": "Partial success",
-"t": "The struggle for Gravenmarch",
-"w": "The Marcher armies of the Bounders, under Fitzwilliam Thorn, and the Strong Reeds, under Amberlain P. Black, fought alongside the Wintermark Narwhal's Spear, led by Determination of Ice Kaisa. They faced the Jotun occupiers of Bregasland, whose garrison of the Howling Night, the Iron Host, the Shield of the Mountain and the Southern Bear was joined later by the Bear Who Swims.",
-"y": "The Jotun had seized the Dour Fens of Bregasland, and the Empire sought to take them back, building on the previous season's successes. The fighting centred on Gravenmarch, the only dry land in the marshes, and the old stone plateau that dominates it."
+"t": "The battle for Gravenmarch",
+"w": "The Bounders under Fitzwilliam Thorn, the Strong Reeds under Amberlain P. Black and the Narwhal's Spear under Determination of Ice Kaisa fought alongside the Autumn Hammers (Ashborn Vana), the Burning Falcon (Aracelis I Erigo) and the Fire of the South (Velasco i Guerra), which forced-marched from Skallahn. They faced five Jotun armies: the Howling Night, the Iron Host, the Shield of the Mountain, the Southern Bear, and later the Bear Who Swims.",
+"y": "The Jotun occupied the Dour Fens of Bregasland, and the Empire meant to take them back, building on its successes of the previous season. The fighting centred on Gravenmarch and the old stone plateau that dominates it. The Narwhal's Spear vowed to fight with honour, in contrast to the slaughter that followed Stephen of Sarcombe."
 },
 "c|388YE Spring|Forest of Ulnak": {
 "a": "The Thule now hold Oerwealt. By the next season a sizeable Druj force of the Amber Scorpion sept under the buruk tepel Taramid Skinwreath had moved out of Oerwealt into the Ghul'thak Forest at the territory's heart, carrying its black lotus, with the Thule advancing in pursuit. This gave the Empire a chance to try to seize that black lotus, or to thwart the Thule's efforts to claim another one held by the Sawscaled Vipers.",
@@ -3881,13 +3861,13 @@
 },
 "c|388YE Summer|Kallavesa": {
 "a": "",
-"h": "The season's Winds of War report no fighting in Kallavesa. The Tusks and the Narwhal's Spear kept to their defensive orders and met no opposition worth reporting.",
-"key": "70491e6f087ae1b22",
-"o": "In Summer 388YE two Imperial armies stood guard in Kallavesa under defensive orders. They met no opposition worth reporting, and no fighting took place there that season.",
+"h": "The armies met no opposition worth reporting in Kallavesa. That summer the Jotun were not pressing forward: the Lasambrian Jotun abandoned Mitwold and withdrew through Bregasland into Liathaven, and in Bregasland the Jotun only consolidated their hold.",
+"key": "70491e6f087ae1b26492742",
+"o": "In Summer 388YE two Imperial armies stood guard in Kallavesa while the war with the Jotun raged further south. The season passed with no fighting reported there.",
 "r": "No fighting reported",
 "t": "Holding Kallavesa",
-"w": "The Tusks, ordered to mount a solid defence, and the Narwhal's Spear, ordered to guard the gates, held Kallavesa for the Empire. No enemy force was reported acting against them.",
-"y": "The two armies were sent to secure Kallavesa while the Empire's war with the Jotun raged elsewhere. That season the Jotun were pressing hard in Bregasland and had thrown a great host into Mitwold."
+"w": "The Tusks, under orders to mount a solid defence, and the Narwhal's Spear, ordered to guard the gates, held Kallavesa for the Empire. No enemy force came against them.",
+"y": "The Jotun had struck hard in the west. Over the winter a great host of nearly fifty thousand Jotun, with knights of the Summer realm, swept into Mitwold while other Jotun armies fought the Empire in Bregasland. The two armies were posted to keep Kallavesa secure against any such threat."
 },
 "c|388YE Summer|Madruga": {
 "a": "Free Landing passed to the Iron Confederacy, though Freeborn corsairs carried the surviving relics of the Founding to safety in Quzar and the Suranni released imprisoned Imperial citizens to the Brass Coast. The Children of Wrecks no longer threaten the Bay of Catazar, and a powerful Autumn enchantment lay over Madruga. The Fire of the South marched on to Mareave the following season.",
@@ -3930,14 +3910,14 @@
 "y": "The Bounders were ordered to watch the passes in the Mournwold, the territory where the Empire's crusade of liberation against the Jotun had begun with support for the Oakleaf rebellion."
 },
 "c|388YE Summer|Ossium": {
-"a": "By the following season the Gryphon's Pride, along with the Quiet Step, had marched out of Ossium to join the invasion of Sanath. There they led the spear-strike to seize Lower Saarnath from the Druj.",
-"h": "Fighting took place in Bittershore, Bonewood, Drownbark Forest, Echofell, Galath Fields, Nearweald and Webwood. The season's Winds of War gave no account of how it went or what it cost.",
-"key": "fb57b1b1b8c84f0e2",
-"o": "The Gryphon's Pride held Ossium during the summer of 388YE under orders of solid defence. Fighting took place across several regions of the territory, but no account of how it went was ever reported.",
+"a": "By the following season the Gryphon's Pride had marched out of Ossium to join the invasion of Sanath. There it led the push to seize Lower Saarnath from the Druj.",
+"h": "Fighting is recorded in Bittershore, Bonewood, Drownbark Forest, Echofell, Galath Fields, Nearweald and Webwood, but the season's Winds of War say nothing of how it went in Ossium.",
+"key": "fb57b1b1b8c84f0e8c41ed2",
+"o": "The Gryphon's Pride held Ossium through Summer 388YE under orders for a solid defence. Fighting is recorded across several of its regions, but how it went was never reported.",
 "r": "No result recorded",
-"t": "Gryphon's Pride in Ossium",
-"w": "The Imperial army in Ossium was the Gryphon's Pride, ordered to mount a solid defence.",
-"y": "Ossium is a territory where the Great Forest Orcs were ultimately freed from the Druj. The Gryphon's Pride were sent to guard it."
+"t": "The defence of Ossium",
+"w": "The Gryphon's Pride was the Imperial army in Ossium that season. No opposing force or commander is recorded.",
+"y": "The Gryphon's Pride was ordered to hold Ossium in solid defence. The territory is home to Great Forest Orcs liberated from the Druj in recent years."
 },
 "c|388YE Summer|Salt Flats of Sanath": {
 "a": "Imperial forces claimed Lower Saarnath, though Vileshrikes hidden in the north-east meant to resist Imperial control. The isolation lapsed at the Autumn Equinox, after which the remaining Druj garrisons could rejoin the fighting.",
@@ -5080,14 +5060,14 @@
 "y": "Witnesses reported someone alive in the blight, dressed as a Highborn magister and believed to be of the Aldea di Tutamen family, possibly descended from the Tutamen, a patrician family of old Highguard thought lost in the civil war. The unconquered wanted this person questioned, in the blight or back in Anvil, and Magistrate Tuomisbarn noted that, as a likely foreigner, the individual was protected by Imperial law."
 },
 "k|385YE Summer|an-empty-road-28conjunction29": {
-"a": "At the Summer Solstice the Marcher Assembly unanimously raised the hue and cry, warning that Siakha heralds were in Marcher lands and had begun hunting Mitwolders, and calling on priests to anoint their fellows, consecrate their spaces and hallow their weapons.",
-"h": "The outcome of the fighting on the Long Road is uncertain; Sally Thresher is assumed to know more about what happened.",
-"key": "49f9da895969578b2",
-"o": "A conjunction on the Long Road in Golden Downs, Mitwold, where heralds of Siakha were challenging Marcher travellers to fights to the death. What happened there remains unclear, though Sally Thresher is believed to know more.",
-"r": "Inconclusive",
+"a": "At the same summit the Marcher Assembly raised a hue and cry, upheld 174 to 0, warning that Siakha heralds were in Marcher lands and had begun hunting Mitwolders, and calling on priests to anoint their fellows, consecrate their spaces and hallow their weapons.",
+"h": "The outcome of the conjunction was never made public; it is known only that Sally Thresher is assumed to know more.",
+"key": "49f9da895969578b56a64c2",
+"o": "A Sentinel Gate conjunction to the Long Road in Mitwold, where a band of Siakha's heralds were challenging local folk to fights to the death. How it ended was never made public.",
+"r": "No result recorded",
 "t": "An Empty Road",
-"w": "Imperial heroes, with Sally Thresher of House Talbot responsible for resolving the matter, faced more than half a dozen heralds of Siakha, the Mother of Wrecks. The beater Steely Charlie brought word of the problem; John Grindecobbe of House Balston and Sebastian Shaw of House Talbot were named to step in if Sally was unavailable.",
-"y": "Since the Spring Equinox the heralds had been challenging anyone using the little-travelled track from Odd's End to Hay to fight to the death, held back only by their mistress's command. The heroes were to give them the fight they craved, drive them off the people of Mitwold, and ideally discover who had made a deal with them to vandalise and destroy along the road."
+"w": "Threshers of the Marches were called on, with Sally Thresher of House Talbot made responsible, and John Grindecobbe of House Balston or Sebastian Shaw of House Talbot named to step in if she could not. Against them stood more than half a dozen heralds of Siakha, the Mother of Wrecks. The news came from Steely Charlie, a beater on their bounds.",
+"y": "Since the Spring Equinox the heralds had been challenging anyone travelling the little-used track from Odd's End to Hay to fight to the death, held back from outright attack only by their mistress's leash. The heralds had to be given the fight they craved and driven off, and the Marchers wanted to know who had struck a deal with them to wreak destruction along the road."
 },
 "k|385YE Summer|benson27s-orchard": {
 "a": "Benson's Orchard, near Pickham Monastery, became an inspirational tomb for Joshua Benson during the Summer Solstice. The Navarr Assembly afterwards urged all Vigilant Navarr to make pilgrimage there and be inspired by Major Benson.",
