@@ -143,7 +143,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   everything earlier in a fold-out Earlier history box, each linked to its wiki page. A place's or nation's events for the season
   are in an "Events (N)" box like the season overview's, with its own "Show event types" filter (shown only when the events are of more than one type; "Other" comes
   last), and a count that says "N of M" while some types are hidden (Earlier history's own count never changes with
-  the filter). Earlier
+  the filter). With every type switched off, the box (and the season overview) keeps the season's count and says
+  "No events match these filters", with a Reset filters button that shows every type again; "No events recorded"
+  is only for a season or place with none. Switching a type from the keyboard (Space or Enter) keeps focus on it. Earlier
   history holds two folds, "Changes of control" and "Events", the second with a filter of its own. A nation's
   "In <season>" comes before its "Lands in <season>". Filters and folds belong to their page: a page reached anew
   starts with every type shown and its folds closed, and Back returns to a page as you left it, scrolled to where
@@ -156,7 +158,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **The Great Sinkhole** (Lorenzo's Deep Pockets), which the wiki's map draws inside Miaren, shows as a
   black pit from 381YE Summer, when it opened (Wind of Fortune "Rocks and gravel"); before that the
   spot is ordinary land shared between Wood Heath, Vardstein Vale and Goldglades, whose borders meet in
-  the middle. Hover or click it for what it is.
+  the middle. Hover or click it for what it is: clicking opens its page in the Info tab (on a phone, named in the
+  sheet's title), in place of any event that was open.
 - **Event summaries:** every event box shows a one-or-two sentence overview, a "Read more" with a
   short fuller description, and "Read full article" linking to the wiki page. With a nation,
   territory or region selected, the box says what the event means for that nation, territory or
@@ -167,7 +170,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   The page doesn't download that whole file (7 MB): each build splits it into `summaries/index.json`
   (every overview, and which lines each event has: about 260 KB gzipped) and one file per season with
   the fuller text and the lines (about 40 KB gzipped each), fetched the first time something from that
-  season is shown. Until it arrives a box shows the overview.
+  season is shown. Until it arrives a box shows the overview. If the download fails, the overview stays and the
+  season is asked for again the next time it's shown (waiting a little longer after each failure, up to a minute),
+  never in a loop.
   Spending is recorded in `summaries_cost.json` and capped at $95 per allowance (the full history cost
   $67.25: a 20-event pilot plus one batch of 1,951). The first allowance ran out at $80.85; a fresh $95 started in
   December 2026 (`allowance_from` in that file; `summarise.used()` counts from it).
@@ -320,8 +325,10 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     while none of the season's Winds of War are out.
 - **Nations:** picking a nation in the Nations tab or the key moves the map to show all its land as
   large as fits.
-- **Search** for a nation, territory, region or event title (places and nations first, an exact name before the rest). ↑ and ↓ pick a result, Enter
-  opens it (or the first one), Esc closes the list. An event opens on its own in the Info tab (its season,
+- **Search** for a nation, territory, region, town, landmark, river or lake, or event title (places and nations first, an
+  exact name before the rest). A town or landmark (named rivers and lakes are among them) is listed with its region and
+  territory, once for each region that has one of that name, and opens as if picked from the region's Towns and
+  places. ↑ and ↓ pick a result, Enter opens it (or the first one), Esc closes the list. An event opens on its own in the Info tab (its season,
   summary and full article), with every territory and region it touches listed with what happened there;
   the map frames them all and fades the rest, and picking one opens its card.
 - **On phones** the map fills the screen. The season bar is one slim row, ◀ season ▶: tap the season's name for
@@ -339,12 +346,15 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   Anywhere except while typing, + and − zoom, 0 resets the view, [ and ] step through the seasons and /
   jumps to search. Opening a place from a link moves focus into its card, and closing the card (Esc or ×)
   puts focus back where it was. Screen readers hear the season once the timeline settles, the number of
-  search results, and what a search result opened.
+  search results, and what a search result opened; the Play button is named Pause while the timeline plays.
 - **Nations key counts:** each nation in the key shows how many regions it holds that season.
-- **Shareable links:** the address keeps the season, what is open (a place, a nation or an event, or the
-  Nations or Earlier history tab), the label mode and the view, e.g.
-  `#s=388YE%20Autumn&t=Astolat&r=The%20Chase&v=6.00,1010,760`. Copy it to share exactly what you see;
-  opening it restores the same view, on any screen.
+- **Shareable links:** the address keeps the season, what is open (a place, and a town, landmark, river or lake
+  in it; a nation; the Great Sinkhole; or an event), the tab (Nations or Earlier history, with the event, feature or
+  nation still behind it), the label mode and the view, e.g.
+  `#s=388YE%20Autumn&t=Hahnmark&r=Valasmark&p=Valashal&v=4.33,753,660`. Copy it to share exactly what you see;
+  opening it restores the same view, on any screen. An event's link keeps the season the timeline was on: the event
+  opens over it with an "Another season" note, as it did when the link was copied. Older links still open: one without `p`, or naming a
+  place its region doesn't have, opens the region.
 
 ## Where the data comes from
 

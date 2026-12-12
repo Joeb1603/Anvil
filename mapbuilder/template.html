@@ -532,7 +532,7 @@ details.hist.part { margin-top: 10px; }
     </div>
     <div class="transport">
       <button id="prev" aria-label="Previous season">◀</button>
-      <button id="play" aria-label="Play">▶ Play</button>
+      <button id="play"><span aria-hidden="true">▶ </span>Play</button>
       <button id="next" aria-label="Next season">▶</button>
     </div>
   </footer>
@@ -1417,35 +1417,49 @@ function init(D) {
   }
 
   // ---- shareable links: the season, what is open, the label mode and the camera live in the address
-  // (#s=388YE%20Autumn&t=Astolat&r=The%20Chase&v=6.00,1010,760); opening such a link restores them
+  // (#s=388YE%20Autumn&t=Astolat&r=The%20Chase&v=6.00,1010,760); opening such a link restores them. What is open is a
+  // place (t, r, and p for a town, landmark, river or lake in that region), a nation (n), a feature such as the Great
+  // Sinkhole (f) or an event (e); tab names the Nations or Earlier history tab when that is the one showing (an event
+  // or feature can sit behind it, in the Info tab)
   let hashTimer = 0, restoring = false;
   function toHash() {
     if (restoring) return; clearTimeout(hashTimer);
     hashTimer = setTimeout(() => {
       const q = new URLSearchParams(); q.set("s", S[st.s]);
       if (st.lab !== "auto") q.set("lab", st.lab);
-      if (st.sel) { q.set("t", st.sel.t); if (st.sel.r) q.set("r", st.sel.r); }
+      if (st.sel) { q.set("t", st.sel.t); if (st.sel.r) q.set("r", st.sel.r); if (st.sel.r && st.sel.town) q.set("p", st.sel.town); }
       else if (st.iso) q.set("n", st.iso);
+      else if (st.feat) q.set("f", st.feat.name);
       else if (st.ev) q.set("e", st.ev.ti);
-      else if (st.tab !== "place") q.set("tab", st.tab);
+      if (st.tab !== "place") q.set("tab", st.tab);
       if (st.k > 1.01) q.set("v", [st.k.toFixed(2), ((vx + vw / 2 - st.x) / st.k).toFixed(0), ((vy + vh / 2 - st.y) / st.k).toFixed(0)].join(","));
       const hs = "#" + q.toString().replace(/\+/g, "%20").replace(/%2C/g, ",");
       if (hs !== location.hash) try { history.replaceState(null, "", hs); } catch (e) {}
     }, 300);
   }
+  // a place named in a link (p), if it really is in that region: one of its towns and landmarks, or a river or lake
+  // whose name opens that region (as clicking the name on the map does); otherwise none, and the region opens
+  const placeIn = (t, r, p) => !p || !r ? "" : townOf(t, r, p) || waterIn(t, r, p) ? p : "";
+  const waterIn = (t, r, n) => wNames.find(w => w.n === n && w.places.some(([a, b]) => a === t.name && b === r));
   function fromHash() {
     let q; try { q = new URLSearchParams(location.hash.slice(1)); } catch (e) { return; }
-    if (!q.has("s") && !q.has("t") && !q.has("n") && !q.has("e")) return;
+    if (!["s", "t", "n", "e", "f", "tab"].some(k => q.has(k))) return;
     restoring = true;
     try {
       const si = S.indexOf(q.get("s")); if (si >= 0) { st.s = si; range.value = si; }
       const lb = LABS.includes(q.get("lab")) ? q.get("lab") : "auto"; st.lab = lb; st.labOverride = null; for (const x of LABS) $("lab-" + x).setAttribute("aria-pressed", x === lb);
-      const t = byName[q.get("t")], r = q.get("r") || "", n = q.get("n"), ev = q.get("e") && D.events.find(x => x.ti === q.get("e")), tab = q.get("tab");
+      const t = byName[q.get("t")], r = q.get("r") || "", n = q.get("n"), ev = q.get("e") && D.events.find(x => x.ti === q.get("e"));
+      const f = q.get("f") && (D.features || []).find(x => x.name === q.get("f")), tab = ["holders", "history"].includes(q.get("tab")) ? q.get("tab") : "place";
       endPeek(false); leaveList(); st.back = [];
-      if (t && !t.sea) select(t.name, t.regions.some(x => x.name === r) ? r : "", true);
-      else if (n && H[n]) { st.iso = null; pickNation(n, "map"); }
-      else if (ev) openEvent(ev);
-      else { st.sel = null; st.iso = null; st.ev = null; st.feat = null; st.tab = tab === "holders" || tab === "history" ? tab : "place"; render(); }
+      if (t && !t.sea) { const rr = t.regions.some(x => x.name === r) ? r : ""; select(t.name, rr, true, false, placeIn(t, rr, q.get("p"))); }
+      else {
+        // a nation picked in the Nations tab comes back there, with its lands picked out; one picked on the map, in Info
+        if (n && H[n]) { st.iso = null; pickNation(n, tab === "holders" ? "list" : "map"); }
+        else if (f) selectFeature(f);
+        else if (ev) openEvent(ev, si >= 0);  // on the season the link was on (the event's own if it names none)
+        else { st.sel = null; st.iso = null; st.ev = null; st.feat = null; }
+        st.tab = tab; render();  // the Nations or Earlier history tab, with the event or feature still behind Info
+      }
       // the camera: as saved, or else framed on what the link opens (an event frames itself)
       const v = (q.get("v") || "").split(",").map(Number);
       if (v.length === 3 && v.every(Number.isFinite)) { cancelAnimationFrame(anim);
@@ -1623,7 +1637,10 @@ function init(D) {
   // and region. summaries/index.json has every event's overview and which lines it has (and whether each is a
   // passing mention); each season's detail and line texts are in summaries/s<season>.json, fetched the first
   // time something from that season is shown. ctx picks the line: {k: "n"|"t"|"r", id}; none gives the overview.
-  const SUM = {}, sumAsked = new Set(), sumWant = new Set(); let sumTimer = 0;
+  // a season's file is loaded once; while it is on its way it isn't asked for again; one that failed (a dropped
+  // connection) is asked for again the next time something from that season is shown, once a short wait has passed
+  // (2 s, doubling with each failure up to a minute), so a failure never turns into a loop of requests
+  const SUM = {}, sumHave = new Set(), sumBusy = new Set(), sumWant = new Set(), sumRetry = {}; let sumTimer = 0;
   const canFetch = location.protocol !== "file:";  // browsers can't fetch beside a page opened as a local file
   const sumEntry = ti => SUM[ti] || (SUM[ti] = {});
   const sumLine = (x, k, nm) => { const g = x[k] || (x[k] = {}); return g[nm] || (g[nm] = { p: false }); };
@@ -1632,15 +1649,18 @@ function init(D) {
       for (const k of ["n", "t", "r"]) for (const [nm, pass] of Object.entries(v[k] || {})) sumLine(x, k, nm).p = !!pass; }
     st.keep = true; render(); st.keep = false; }).catch(() => {});
   function need(s) {
-    if (!canFetch || sumAsked.has(s) || sumWant.has(s)) return;
+    if (!canFetch || sumHave.has(s) || sumBusy.has(s) || sumWant.has(s) || (sumRetry[s] && Date.now() < sumRetry[s].at)) return;
     sumWant.add(s); clearTimeout(sumTimer); sumTimer = setTimeout(fetchSeasons, 0);  // one batch per render
   }
   function fetchSeasons() {
-    const ss = [...sumWant]; sumWant.clear(); ss.forEach(s => sumAsked.add(s));
-    Promise.all(ss.map(s => fetch(`summaries/s${s}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(part => {
+    const ss = [...sumWant]; sumWant.clear(); ss.forEach(s => sumBusy.add(s));
+    Promise.all(ss.map(s => fetch(`summaries/s${s}.json`).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(part => {
       for (const [ti, v] of Object.entries(part || {})) { const x = sumEntry(ti); if (v.d) x.d = v.d;
-        for (const k of ["n", "t", "r"]) for (const [nm, t] of Object.entries(v[k] || {})) sumLine(x, k, nm).t = t; } })))
-      .then(() => { st.keep = true; render(); st.keep = false; });
+        for (const k of ["n", "t", "r"]) for (const [nm, t] of Object.entries(v[k] || {})) sumLine(x, k, nm).t = t; }
+      sumHave.add(s); delete sumRetry[s]; return true;
+    }).catch(() => { const n = ((sumRetry[s] || {}).n || 0) + 1; sumRetry[s] = { n, at: Date.now() + Math.min(60000, 2000 * 2 ** (n - 1)) }; return false; })
+      .finally(() => sumBusy.delete(s))))
+      .then(got => { if (got.some(Boolean)) { st.keep = true; render(); st.keep = false; } });  // nothing new to show if every one failed
   }
   const moreOpen = new Set();  // "Read more" sections the reader has opened
   // a short summary of each nation, territory and region (place_summaries.json, written by summarise_places.py)
@@ -1811,7 +1831,7 @@ function init(D) {
     k.append(h("summary", { textContent: `Towns and places (${ts.length})` }), list);
     return k;
   }
-  const KIND = { city: "City", town: "Town", village: "Village", landmark: "Landmark" };
+  const KIND = { city: "City", town: "Town", village: "Village", landmark: "Landmark", river: "River", lake: "Lake" };
   // the town's summary block (or its one-line note until the summaries arrive)
   function townSummary(t, r, n, x, compact) {
     needTowns();
@@ -1826,6 +1846,9 @@ function init(D) {
   }
   const townEvents = x => (x.ev || []).map(i => D.events[i]);  // events about it first, most mentions first
   const townOf = (t, r, n) => ((t.regions.find(x => x.name === r) || {}).towns || []).find(x => x.n === n);
+  // a place opened by name: one of the region's towns and landmarks, else a river or lake whose name opens the region
+  const placeOf = (t, r, n) => { const w = !townOf(t, r, n) && waterIn(t, r, n);
+    return townOf(t, r, n) || (w ? { k: w.river ? "river" : "lake", note: "" } : { k: "landmark", note: "" }); };
   // a summary of each town and landmark (town_summaries.json, written by summarise_towns.py), fetched when first needed
   let TOWNSUM = null, townsAsked = false;
   function needTowns() { if (townsAsked || !canFetch) return; townsAsked = true;
@@ -1915,7 +1938,7 @@ function init(D) {
       cardEvents(pk, `Events in ${S[st.s]}`, mine, false, () => ({ k: "n", id: hname(id) }));
       if (!refresh) frameNation(id); peekLine.setAttribute("d", cells.filter(c => !c.t.sea && c.hid === id).map(c => c.base.getAttribute("d")).join(""));
     } else if (target.kind === "p") {
-      const t = byName[target.t], r = target.r, x = townOf(t, r, target.town) || { k: "landmark", note: "" };
+      const t = byName[target.t], r = target.r, x = placeOf(t, r, target.town);
       pk.append(h("div", { className: "sub" }, `${KIND[x.k]} in `, h("button", { className: "plink", textContent: r, title: `Show ${r} on the map`,
         onclick: () => peek({ kind: "r", name: r, t: t.name, r }) }), `, ${t.name}`));
       const hid = holderAt(t.name, r, st.s);
@@ -2086,8 +2109,10 @@ function init(D) {
     for (const ty of types) { const b = h("button", { textContent: ty }); b.setAttribute("aria-pressed", set.has(ty));
       b.onclick = () => { set.has(ty) ? set.delete(ty) : set.add(ty); renderKeeping(b, `.chips[data-set="${tag}"] button`); }; c.append(b); } return c; }
   // redraw the panel in place, keeping the control just used (el) where it was on screen: the lines above it can
-  // change (a filter can empty this season's list), so the panel scrolls by however far that control moved
-  function renderKeeping(el, sel) {
+  // change (a filter can empty this season's list), so the panel scrolls by however far that control moved. The
+  // control is rebuilt with the panel: if it had focus (a keyboard user switching it), its replacement takes the focus
+  // (without scrolling), so the keyboard carries on from there
+  function renderKeeping(el, sel, focus = document.activeElement === el) {
     const body = $("pbody"), text = el.textContent, y0 = el.getBoundingClientRect().top;
     st.keep = true; render(); st.keep = false;
     const now = [...body.querySelectorAll(sel)].find(x => x.textContent === text);
@@ -2096,9 +2121,20 @@ function init(D) {
     // a shorter list below can leave too little to scroll: pad the end so the control can stay put
     if (want > room) body.append(h("div", { style: `height:${Math.ceil(want - room)}px`, ariaHidden: "true" }));
     body.scrollTop = want;
+    if (focus) try { now.focus({ preventScroll: true }); } catch (e) {}
+  }
+  // every event of a list hidden by its type filter (tag: which filter): say so, and offer them all back. Reset keeps
+  // the filter's switches where they were, and a keyboard user's focus goes to the first of them
+  function noMatch(box, set, tag) {
+    const sel = `.chips[data-set="${tag}"] button`;
+    const b = h("button", { className: "linkish", textContent: "Reset filters", onclick: () => { const first = $("pbody").querySelector(sel);
+      types.forEach(t => set.add(t)); renderKeeping(first || b, sel, document.activeElement === b); } });
+    box.append(h("div", { className: "empty" }, "No events match these filters. ", b));
   }
 
-  function selectFeature(f, fromMap) { fresh("f:" + f.name); st.feat = f; st.sel = null; st.iso = null; st.back = []; st.tab = "place";
+  // a feature such as the Great Sinkhole: it replaces whatever was open (an event, a card), so the sheet's title, the
+  // panel and the address all name it
+  function selectFeature(f, fromMap) { fresh("f:" + f.name); endPeek(false); st.feat = f; st.sel = null; st.iso = null; st.ev = null; st.back = []; st.tab = "place";
     if (phone() && !fromMap) st.sheet = st.sheet === "full" ? "full" : "half"; render(); }
   function panelFeature(b, f) {
     b.append(h("div", { className: "crumb" }, h("button", { textContent: "Season overview", onclick: () => { st.feat = null; st.ev = null; render(); } })),
@@ -2111,10 +2147,12 @@ function init(D) {
     if (f.tu) links.append(" · ", h("a", { href: f.tu, target: "_blank", rel: "noopener", textContent: f.title }));
     b.append(links);
   }
-  // one event, opened from search: its story, then every place it touches (each opens its card on the map)
-  function openEvent(e) { fresh("e:" + e.ti);
+  // one event, opened from search: its story, then every place it touches (each opens its card on the map). It moves
+  // the timeline to the event's season, except from a link that names the season it was on (keepSeason)
+  function openEvent(e, keepSeason) { fresh("e:" + e.ti);
     endPeek(false); leaveList();
-    st.s = e.s; range.value = e.s; st.sel = null; st.iso = null; st.feat = null; st.back = []; st.ev = e; st.tab = "place";
+    if (!keepSeason) { st.s = e.s; range.value = e.s; }
+    st.sel = null; st.iso = null; st.feat = null; st.back = []; st.ev = e; st.tab = "place";
     if (phone()) st.sheet = st.sheet === "full" ? "full" : "half";
     render();
     const bs = Object.keys(e.pl).map(t => byName[t] && byName[t].bbox).filter(Boolean);
@@ -2145,7 +2183,7 @@ function init(D) {
     if (st.feat && !st.sel && !st.iso) return panelFeature(b, st.feat);
     if (st.ev && !st.sel && !st.iso) return panelEvent(b, st.ev);
     if (!st.sel && !st.iso) {
-      const evs = evBySeason[st.s].filter(e => ps().types.has(e.ty));
+      const all = evBySeason[st.s], evs = all.filter(e => ps().types.has(e.ty));  // the season's events, and those the filter shows
       b.append(h("h2", { textContent: S[st.s] }));
       const re = (D.real || [])[st.s], when = eventWhen(re);
       if (re) b.append(h("div", { className: "crumb" }, "Real-world event: ", re.u ? h("a", { href: re.u, target: "_blank", rel: "noopener", textContent: re.n }) : re.n,
@@ -2166,13 +2204,15 @@ function init(D) {
           battleFolds(at);  // the battles and skirmishes on offer at this Anvil, and how they went
         } else d.append(para("", ssum.s, { pl: {} }));
         d.append(h("div", { className: "src", textContent: "Pre-Anvil and At Anvil written by AI from the season's events; battles and skirmishes from the wiki's own lists." })); b.append(d); }
-      b.append(h("div", { className: "crumb", textContent: `${evs.length} located event${evs.length === 1 ? "" : "s"} this season. Click a territory or region for its story.` }));
+      b.append(h("div", { className: "crumb", textContent: `${all.length} located event${all.length === 1 ? "" : "s"} this season. Click a territory or region for its story.` }));
       for (const br of D.breaks || []) if (br.i === st.s) b.append(h("div", { className: "callout" }, h("b", { textContent: "Covid break" }), br.note));
       const ch = D.control.changes.filter(c => c.s === st.s && c.kind !== "status");
       const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }), o = ps().open; d.open = !!o[key];
         d.addEventListener("toggle", () => { o[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fill(d); b.append(d); };
-      fold("ovEv", "Events", evs.length, d => { if (!evs.length) d.append(h("div", { className: "empty", textContent: "No events recorded this season." }));
+      fold("ovEv", "Events", evs.length < all.length ? `${evs.length} of ${all.length}` : evs.length, d => {
+        if (!all.length) d.append(h("div", { className: "empty", textContent: "No events recorded this season." }));
         d.append(h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: "Show event types" }), typeChips(ps().types)));
+        if (all.length && !evs.length) noMatch(d, ps().types, "now");  // the season has events; the filter hides them all
         evs.forEach(e => d.append(evItem(e, false, null))); });
       fold("ovCh", "Changes of control", ch.length, d => { if (!ch.length) d.append(h("div", { className: "empty", textContent: "None recorded for this season." }));
         for (const c of ch) d.append(changeItem(c, true)); });
@@ -2256,7 +2296,7 @@ function init(D) {
   }
   // a town or landmark as a page of its own: picked from a region's "Towns and places" (a card is for names in text)
   function panelTown(b, t, r, n) {
-    const x = townOf(t, r, n) || { k: "landmark", note: "" };
+    const x = placeOf(t, r, n);
     if (st.back.length) { const p = st.back[st.back.length - 1];
       b.append(h("button", { className: "back", textContent: "← Back to " + (p.iso ? hname(p.iso) : p.ev ? p.ev.ti : (p.town || p.r || p.t)), onclick: goBack })); }
     b.append(h("div", { className: "crumb" }, h("button", { textContent: "All territories", onclick: () => select(null) }), " › ",
@@ -2286,7 +2326,7 @@ function init(D) {
     else { const ef = fold(b, "ev", `Events (${evNow.length < evNowAll.length ? `${evNow.length} of ${evNowAll.length}` : evNow.length})`);
       // filters only where there is a choice: events of more than one type (or a type already switched off)
       if (new Set(evNowAll.map(e => e.ty)).size > 1 || P.types.size < types.length) ef.append(chips(P.types, "now", "Show event types"));
-      if (!evNow.length) ef.append(h("div", { className: "empty", textContent: "No events of the types shown this season." }));
+      if (!evNow.length) noMatch(ef, P.types, "now");
       evList(ef, evNow, false, ctxOf); }
     if (chNow.length) { const dn = fold(b, "ch", `${gains ? "Gains and losses" : "Changes of control"} (${chNow.length})`); chNow.forEach(c => dn.append(changeItem(c, withPlace))); }
     if (between) between();
@@ -2294,7 +2334,8 @@ function init(D) {
     const d = fold(b, "hist", `Earlier history (${parts.length ? parts.join(", ") : "nothing recorded"})`);
     const de = fold(d, "hev", `Events (${evBefore.length < evBeforeAll.length ? `${evBefore.length} of ${evBeforeAll.length}` : evBefore.length})`, "hist sub");
     if (new Set(evBeforeAll.map(e => e.ty)).size > 1 || (evBeforeAll.length && P.htypes.size < types.length)) de.append(chips(P.htypes, "earlier", "Show event types"));
-    if (!evBefore.length) de.append(h("div", { className: "empty", textContent: P.htypes.size < types.length && evBeforeAll.length ? "No earlier events of the types shown." : "No events recorded before " + S[st.s] + "." }));
+    if (!evBefore.length) { if (P.htypes.size < types.length && evBeforeAll.length) noMatch(de, P.htypes, "earlier");
+      else de.append(h("div", { className: "empty", textContent: "No events recorded before " + S[st.s] + "." })); }
     evList(de, evBefore.slice(0, 80), true, ctxOf);
     if (evBefore.length > 80) de.append(h("div", { className: "empty", textContent: `${evBefore.length - 80} older events not shown; move the timeline back to see them.` }));
     const dc = fold(d, "hch", `Changes of control (${chBefore.length})`, "hist sub");
@@ -2406,9 +2447,11 @@ function init(D) {
   const announce = (text, wait = 0) => { clearTimeout(annT); annT = setTimeout(() => { $("announce").textContent = text; }, wait); };
   const announceSeason = () => { if (!st.playing) announce(`${S[st.s]}: ${evBySeason[st.s].length} located event${evBySeason[st.s].length === 1 ? "" : "s"}`, 700); };
   $("prev").onclick = () => setSeason(st.s - 1); $("next").onclick = () => setSeason(st.s + 1);
+  // the button says what it does next, to the eye and to screen readers alike (its symbol is hidden from them)
+  const playLabel = () => { $("play").innerHTML = st.playing ? '<span aria-hidden="true">❚❚ </span>Pause' : '<span aria-hidden="true">▶ </span>Play'; };
   $("play").onclick = () => { if (st.playing) { clearInterval(st.playing); st.playing = null; } else { if (st.s === last) setSeason(0);
-      st.playing = setInterval(() => { if (st.s >= last) { clearInterval(st.playing); st.playing = null; $("play").textContent = "▶ Play"; announceSeason(); } else setSeason(st.s + 1); }, 1100); }
-    $("play").textContent = st.playing ? "❚❚ Pause" : "▶ Play"; if (!st.playing) announceSeason(); };
+      st.playing = setInterval(() => { if (st.s >= last) { clearInterval(st.playing); st.playing = null; playLabel(); announceSeason(); } else setSeason(st.s + 1); }, 1100); }
+    playLabel(); if (!st.playing) announceSeason(); };
 
   // ---- controls
   // highlight one holder's lands (click again to clear); used by the map in Nations mode and the Holders tab
@@ -2447,6 +2490,16 @@ function init(D) {
   for (const x of D.holders) if (!/^(Unknown|Uncontrolled)$/i.test(x.id) && cells.some(c => !c.t.sea))
     index.push({ label: x.name, sub: x.group === "Imperial nations" ? "Imperial nation" : x.group === "Barbarian powers" ? "Barbarian power" : "Power", place: true,
       go: () => { st.iso = null; pickNation(x.id, "key"); if (phone()) { st.sheet = st.sheet === "full" ? "full" : "half"; render(); } } });
+  // towns and landmarks, each with its region and territory (one name can be in several places). Named rivers and lakes
+  // are among the landmarks (mapbuilder/water.py takes their places from them), so they're found here too; pairing a
+  // river's names with all of its places instead would put the Gancio in Withy, where the River of Sighs runs. Each opens
+  // as if picked from its region's "Towns and places", framed like a region found by search. Listed after the
+  // territories, regions and nations, so one of those keeps first place over a town of the same name.
+  { const seen = new Set();
+    for (const t of T) if (!t.sea) for (const r of t.regions) for (const x of r.towns || []) {
+      const key = [x.n, t.name, r.name].join("|"); if (seen.has(key)) continue; seen.add(key);
+      index.push({ label: x.n, sub: `${KIND[x.k] || "Place"} in ${r.name}, ${t.name}`, place: true,
+        go: () => { select(t.name, r.name, false, false, x.n); focusOn(t); } }); } }
   D.events.forEach(e => index.push({ label: e.ti, sub: `${e.ty}, ${S[e.s]}`, go: () => openEvent(e) }));
   // results: places before events, best match first; ↑/↓ move, Enter opens (the first result if none is picked), Esc closes
   res.setAttribute("role", "listbox"); q.setAttribute("aria-controls", "results"); q.setAttribute("aria-autocomplete", "list");
@@ -2531,7 +2584,8 @@ function init(D) {
     if (phone() && st.sheet !== "closed" && peekState) yieldPeek();  // the panel opening over a card closes the card
     const sheet = phone() ? st.sheet : "closed"; if (panel.dataset.sheet !== sheet) { panel.dataset.sheet = sheet; relayout(); }
     $("mapwrap").classList.toggle("side-open", sheet !== "closed");
-    $("htitle").textContent = st.sel ? (st.sel.town || st.sel.r || st.sel.t) : st.iso ? hname(st.iso) : st.ev && st.tab === "place" ? st.ev.ti : (st.tab === "holders" ? "Nations in " : st.tab === "history" ? "Earlier history" : "") + (st.tab === "history" ? "" : S[st.s]);
+    $("htitle").textContent = st.sel ? (st.sel.town || st.sel.r || st.sel.t) : st.iso ? hname(st.iso) : st.feat && st.tab === "place" ? st.feat.name : st.ev && st.tab === "place" ? st.ev.ti
+      : (st.tab === "holders" ? "Nations in " : st.tab === "history" ? "Earlier history" : "") + (st.tab === "history" ? "" : S[st.s]);
     const re = (D.real || [])[st.s];
     phoneNow();
     $("now").innerHTML = `${esc(S[st.s])}<small>${re ? esc(re.n) + " · " : ""}${evBySeason[st.s].length} located event${evBySeason[st.s].length === 1 ? "" : "s"}</small>`;

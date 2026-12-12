@@ -49,6 +49,18 @@ misses. Serve the map first, then run a check:
   flags catch the mechanical problems, your eye catches the rest. Check it wrote `<outdir>/report.json`; a run
   that died early must not pass for a clean one. Run several seeds after any change.
 
+- `regressions.js <outdir> [port] [issues]` has one section for each bug reported on GitHub (#1, #4–#11), each met
+  the way the reporter met it: a town or lake opened and its link reopened in a fresh tab, an event's link reloaded
+  with the timeline on another season, a season's summaries failing to download once, every event type switched off,
+  a reload on the Earlier history tab with an event open, search for a town or lake, Tab and Space on a type filter,
+  the Great Sinkhole picked after an event on a phone, and the Play button's name as screen readers hear it (read
+  from the accessibility tree). Give issue numbers (`1,8`) to run only those. Each section failed on the page before
+  its fix. Writes `<outdir>/report.json` and a screenshot per step; about three minutes.
+
+`python3 tests/scraper_strict.py` (no browser, no network) runs the wiki update (`scraper/run.py --strict`) against a
+stub wiki in a throwaway folder: a page whose new revision fails to download must fail the run and leave the
+manifest snapshot and the rendered page where they were, and the next run must catch up.
+
 How to read a screenshot. For each one, first say in a sentence what the person is looking at and what they
 expect to see lit up, named and selected. Then check that the map's outlines, the card, the panel, the tab and the
 title all agree with that, and only then look at the layout. Judge the whole screen (the tour saves every desktop
@@ -68,6 +80,12 @@ Why problems got past testing, and what changed:
   water names show at the nations zoom. In explore.js, half the steps carry on from what just
   opened. Run against the page before the fix, these found the outline problem 9 times and the scrolled card 9
   times in two sessions.
+- Nothing reopened what it had opened, and nothing used the keyboard or a bad network: every check carried on
+  in the tab it started in, so share links that dropped a town, a tab or the season (#1, #4, #7, #10) all looked
+  right; no check pressed Space on a filter (#9), switched every filter off (#6), let a download fail (#5) or read
+  the names screen readers hear (#11); and search was only ever tried with territory, region and event names (#8).
+  regressions.js now copies the address bar into a fresh tab after each journey, drives filters with Tab and Space,
+  fails a download once, and reads the accessibility tree.
 
 How to test a change (what these were built from): drive the page the way a person does (real clicks and taps,
 not the `__atlas` helpers); test the moments around the change, not just the change (a card or event open, a
