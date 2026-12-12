@@ -1,7 +1,7 @@
 {
 "Astolat/Coombe/Caer Faucon": {
-"key": "811b4b5e22adc8e3",
-"s": "Caer Faucon is a village near the southern border of Coombe in Astolat, the seat of House de Gauvain and perhaps the most prosperous settlement in the region, home to the House of the Proffered Hand, which shelters and heals the recently freed. Its sepulchre was raided in 385YE, a murder condemned by the Synod. Since Spring 386YE the Free Folk, former Asavean slaves invited in 384YE, have settled in a village of their own nearby."
+"key": "198cdbef88d42b68",
+"s": "Caer Faucon is a village near the southern border of Coombe in Astolat, the seat of House de Gauvain and perhaps the region's most prosperous settlement, home to the House of the Proffered Hand, which shelters and heals those freed from slavery. At Winter Solstice 384YE the de Gauvain sepulchre was raided in a murderous attack later condemned by the Synod. Since Spring 386YE the Free Folk, former Asavean slaves, have settled in a village nearby."
 },
 "Astolat/Grovesyard/Aurelie's Garden": {
 "key": "4adae539f02f15e5",
@@ -364,8 +364,8 @@
 "s": "Moot is a small trading village in Southridge, in the Wintermark territory of Hahnmark, among rolling downs and woodlands. It is where the final peace treaty ending pre-Imperial skirmishes between the Winterfolk and the Marchers was signed, and it grew into a market where Marcher grain goes north and Wintermark's worked metal and leather go south. Tales persist of haunted battlefields and incidents with rowdy Marchers."
 },
 "Hahnmark/Valasmark/Valashal": {
-"key": "1c49596ad8d40546",
-"s": "Valashal is a great hall in the settlement of Valasheim, in a populous valley in central Valasmark, Hahnmark. Built by Brigid, daughter of Emperor Guntherm, in 248YE on the site of the cursed Runehall, it trains Steinr warriors as a focus of martial heroism, with the nearby Galenhall housing scops. In 385YE Winter scions of the Cold Sun invaded, but by Summer 386YE Wintermark's heroes had driven them away from Valashal."
+"key": "6229180fc75f5dec",
+"s": "Valashal is a great hall in the settlement of Valasheim, in a populous valley in the hills of Valasmark, Hahnmark, built by Brigid, daughter of Emperor Guntherm, in 248YE on the site of the cursed Runehall. Peopled mostly by Steinr, it trains Wintermark's greatest warriors. After the scions of the Cold Sun invaded in 385YE, its defenders, aided by magical fortifications in Spring 386YE, drove them away from Valashal, as reported in Summer 386YE."
 },
 "Hahnmark/Wood Heath/Arnburh": {
 "key": "6e5d795f3e4ad109",
@@ -816,8 +816,8 @@
 "s": "The Shining Pillar was a massive white-and-gold lighthouse of white granite, built in Free Landing, Madruga, during the reign of Empress Aenea, whose mithril-mirrored beacon guided Freeborn sailors home and became a symbol of the Brass Coast. In Winter 385YE servants of Siakha destroyed it, slaughtered the Beacon Watch and drowned its island, opening a maelstrom in its place. In Spring 387YE the Senate commissioned an appraisal of restoring it, and in Summer 388YE Iron Confederacy forces closed the Maw of Siakha."
 },
 "Madruga/Lightsea/Quzar": {
-"key": "78794cda7c8a3a25",
-"s": "Quzar is a bustling port town of white towers and stained glass in Lightsea, Madruga, often called the soul of the Brass Coast and one of its oldest settlements. Long a midsummer gathering place for hakima, it became home to a large magical community, many versed in Autumn magic, after the Parador of Salt and Sand was built there in Winter 384YE. Plundered by the Grendel in 381YE and magically restored in 382YE, it later suffered Children of Wrecks attacks and flooding."
+"key": "dbb932d9d5bb7864",
+"s": "Quzar is a bustling port town of white towers and stained glass in Lightsea, Madruga, the region's largest settlement and sometimes called the soul of the Brass Coast. Raided by the Grendel in late 381YE and magically restored in late 382YE, it later suffered Children of Wrecks attacks and flooding. Since the Parador of Salt and Sand was completed after Spring 385YE, it has been home to a large community of hakima, especially Autumn magicians."
 },
 "Madruga/Siroc Bayou/Siroc": {
 "key": "e0b39975cfcafb79",
@@ -936,8 +936,8 @@
 "s": "Eldfell is a Thule fortification in Miechernya, Miekarova, built supernaturally quickly through Autumn magic and finished shortly before the 384YE Summer Solstice. It overlooks the passes to Otkodov and secures the eastern end of Ustyma's Gate, which Winterfolk call Wulfric's Fall. By Autumn 386YE great white wolves attended it, and in Summer 387YE ice spread across its walls as white bear-like figures, likely servants of Cathan Canae, joined its orcs."
 },
 "Miekarova/Miechernya/Mormyk": {
-"key": "8cfe15ccecfcca3f",
-"s": "Mormyk is a fortified trade-town in Miechernya, the furthest western vale of Miekarova and closest to Skarsind, long known for good relations with Krysse and for guarding the road from Varushka to Skarsind. Since Miechernya was ceded to the Thule under the Sermersuaq treaty in 383YE, most Varushkan inhabitants have left, and the town now serves as the seat of the warlock Vatnafjöll, who oversees settlement by the orcs of Otkodov."
+"key": "1f7a090bf9674614",
+"s": "Mormyk is a fortified trade-town in Miechernya, Miekarova, once the furthest western vale and closest to Skarsind, guarding the road from Varushka and long enjoying good relations with Krysse. That trade ended when Skarsind fell to the Thule in 373YE and Mormyk fortified itself. Since Miechernya was ceded to the Thule under the Sermersuaq treaty in 383YE, most Varushkans have left, and the town serves as the seat of the warlock Vatnafjöll, who oversees orc settlement from Otkodov."
 },
 "Miekarova/Miechernya/Ustyma's Gate": {
 "key": "b4d42268102162e3",
@@ -1096,8 +1096,8 @@
 "s": "The Spire of Golden Wood is one of the richest spires in Urizen. It overlooks the Canterspire Circle weirwood forest on the lower slopes of Operus in Morrow, owns rich farms and beggarwood forests, and is known for fine mutton and delicate yellow dyes made from local heather. In Winter 385YE the Rising Tide took up residence there, and the Synod commended the spire for its role in an opportunity to build the Gloaming Forum, a ministry to buy weirwood."
 },
 "Morrow/Operus/The Weave": {
-"key": "a40f298e1fce2415",
-"s": "The Weave is one of the oldest spires in Urizen, standing in the hill region of Operus in Morrow and dedicated to the study of the Net of the Heavens. Its seers are known for radical interpretations, including the belief that places can act as nodes in the net. Arria wrote her treatise A Light In Dark Places here. The spire overlooks Three Watchers Pass, whose creation, proposed in Spring 383YE, was facilitated by Furia Severia."
+"key": "21892ee1f1549cd1",
+"s": "The Weave is one of the oldest spires in Urizen, standing in the hills of Operus in Morrow and dedicated to the study of the Net of the Heavens, with particular importance to the illuminate philosophy. The writer Arria wrote her influential treatise A Light In Dark Places here. The spire overlooks Three Watchers Pass, whose creation in 383YE Spring was facilitated by Furia Severia, who proposed having koboldi carve statues of Highborn soldiers into the Three Sorrows."
 },
 "Morrow/Peregro/Glorious Fountain of Dawn and Dusk": {
 "key": "765b90593bcdda01",
@@ -1168,8 +1168,8 @@
 "s": "The Zanaeti Tunnels lie in the south of Obrotnik, in the Mountains of the Moon, and are large enough for an army to pass beneath the mountains to a deephold in what is probably Skouran territory. They are ringed by the Sentinel's Watchmen fortifications. Beside their mouth stands a metal-clad, jewelled Skouran embassy, where water piped up through tubes in the tunnel wall is traded with the Tsark-folk for dried algae."
 },
 "Mountains of the Moon/Temna/Bisir Meditative Gardens": {
-"key": "aeac348033aa6709",
-"s": "The Bisir Meditative Gardens are a celebrated landmark in Temna, a barren, hilly region to the north-east of Tsark in the Mountains of the Moon. Temna is, outside Visoko, the region where most time is given to meditation and contemplation, and the wondrous gardens are held up as its finest example. The orcs and humans of the surrounding terraced settlements work hard for their food yet live with stoic cheerfulness and considered stillness."
+"key": "ec324a729658ae14",
+"s": "The Bisir Meditative Gardens are a landmark in Temna, a barren, hilly region to the north-east of Tsark in the Mountains of the Moon. Outside Visoko, Temna is the region where the most time is given to meditation and contemplation, and the wondrous gardens are cited as an example of that devotion. The region's orcs and humans live with a stoic cheerfulness and considered stillness despite the hard work of farming its bare slopes."
 },
 "Mountains of the Moon/Temna/East Rising": {
 "key": "aeac348033aa6709",
@@ -1300,8 +1300,8 @@
 "s": "The Golden Causeway is a shimmering magical bridge, a boon from Eleonaris, anchored in Bittershore on the eastern banks of the Semmerlak and stretching across the lake to Laroc in Semmerholm when opened by a Dawnish witch. Dawnish armies, including the Gryphon's Pride, crossed it to conquer Ossium from the Druj. In Autumn 384YE the Synod urged opening it monthly for trade, and a statue to Eleonaris now stands at its Semmerholm end."
 },
 "Ossium/Bittershore/Kostjyas Respite": {
-"key": "479c335d5eeba338",
-"s": "Kostjyas Respite is a Varushkan port town on the Bittershore in Ossium, built in late 384YE by Kostjya of Cabal Lyktan and the Wulfen Reavers. Walled in white granite, it has warded quays, a market square trading goods from the Semmerlak ports, and the hall of the Merchant Boyar of the Bittershore. By Winter 386YE a journeymage tower there helped curb the sovereign Dho'uala's effect on lake trade, and in Autumn 388YE Dima's Light of Ossium was raised in Bittershore."
+"key": "a5a2b1721f90a85d",
+"s": "Kostjyas Respite is a Varushkan port town on the Bittershore in Ossium, built in late 384YE by Kostjya of Cabal Lyktan and the Wulfen Reavers on the Semmerlak. It is known for its warded quays, white-granite walls, busy market square, and the hall of the Merchant Boyar of the Bittershore. By Winter 386YE a journeymage tower there helped curb the sovereign Dho'uala's harm to lake trade, and in Autumn 388YE a beacon, Dima's Light of Ossium, was commissioned nearby."
 },
 "Ossium/Bonewood/Fljajokep": {
 "key": "cd6d7a5c41b2037e",
@@ -1580,8 +1580,8 @@
 "s": "The Witness is an immense, ancient fortress of black basalt and granite at the centre of Ûrinth in the Druj-held Salt Flats of Sanath, its dozen squat towers ringing a central keep. A rank three fortification haunted by ghosts, it is garrisoned by veterans and, with the territory's miasma, exudes an aura of fear. In Summer 388YE its garrison was still in place, inflicting heavy casualties on the Northern Eagle during a strike at the Grove of Woe."
 },
 "Sarangrave/Bendol/Béantal Dol": {
-"key": "97a45e86de6a77f7",
-"s": "Béantal Dol is the ruined Terunael city at the heart of Bendol in the Sarangrave, now a seething vallornheart once held in check by a ring of misshapen, Navarr-patterned warding stones. The Navarr declared it rediscovered in Winter 384YE. In Summer 388YE the Tainted Basilisk roused the vallorn and the warding stones could not be saved, but Imperial heroes stemmed the tide in Bloodwater Marsh, and by Autumn 388YE the vallorn was again quiescent."
+"key": "39d26478e6278eb9",
+"s": "Béantal Dol is the ruined Terunael city at the heart of Bendol in the Sarangrave, now a vallornheart long contained by a ring of misshapen carved stones and shunned by the Druj. The Navarr Synod recorded its rediscovery in Winter 384YE. In Summer 388YE the Tainted Basilisk roused its vallorn to devour the Sarangrave, but Imperial heroes stemmed the tide at Bloodwater Marsh; the warding stones could not be saved, and by Autumn 388YE the vallorn is quiescent."
 },
 "Sarangrave/Bloodwater Marsh/Lahkev": {
 "key": "37f35bdd1c8a3bda",
@@ -1596,16 +1596,16 @@
 "s": "Grynbor is a small town in the dank Nesustak Forest of Sarangrave, standing where the river leaves the vallorn-infested region of Bendol. It is home to a predominantly human sept of the same name, once Druj subjects with some freedom, who farmed timber, scavenged the vallorn and ritually offered their sick and old to it. Now counted a sept of the Sarangrave, the Grynbor were described by Summer 388YE as being one with the Vallorn."
 },
 "Sarangrave/Thornfen/Jarangir's Levy": {
-"key": "b7c45164a9ca2dfb",
-"s": "Jarangir's Levy is a landmark in the Thornfen region of the Sarangrave, a Druj-held marsh controlled by the Marshlizard Clan. During the battle for the Sarangrave after the Autumn Equinox 387YE, a great battle erupted around the crossroad where it meets the Path of the Tail, and the Druj broke the levy. The resulting flood scattered attackers and defenders alike and washed away roads, farms and smaller settlements across the northern Thornfen. By Spring 388YE the waters had subsided."
+"key": "0c3e80dfc22e6bb2",
+"s": "Jarangir's Levy is a levy in the Thornfen region of the Sarangrave, meeting the Path of the Tail at a crossroad where a great battle erupted during the Imperial campaign against the Tower of the Skink. In Winter 387YE the Druj broke the levy, unleashing a flood that scattered attackers and defenders alike. By Spring 388YE the waters had subsided, but the flood had washed away roads, farms and smaller settlements across the northern Thornfen."
 },
 "Sarangrave/Thornfen/Path of the Eye": {
 "key": "70bbfc0ab8d6323b",
 "s": "The Path of the Eye is a broad mountain pass in the Thornfen region of the Sarangrave, linking it with the Axou territory of Kabanja, and the only route by which armies can move between the Mallum and Axos. Guarded by the Tower of the Skink, it was long the Druj route for invading Axos. In Winter 387YE the Axou Shield of Ipotavo marched up it to assault the Tower. Through Summer and Autumn 388YE the Axou used it to bring white granite and labourers to rebuild the Tower."
 },
 "Sarangrave/Thornfen/Sephals": {
-"key": "600e41a87b7e57ef",
-"s": "Sephals is the sprawling, stinking almost-city of the Marshlizard Clan of the Druj in the Thornfen, by far the largest settlement in the Sarangrave. It squats beneath the Tower of the Skink, with wattle-and-daub slave hovels around a few limestone and marble manors, one home to the buruk tepel Grahkunuz. By Autumn 388YE the city lay wrecked, and the Axou were tearing it apart for loot and building materials to rebuild the Tower."
+"key": "2cad39a73999057c",
+"s": "Sephals was the heart of the Marshlizard Clan's territory in the Thornfen, the most significant settlement in the Sarangrave: a sprawling, stinking almost-city of wattle-and-daub slave hovels in the shadow of the Tower of the Skink, with a few fine limestone manors near its gates, one home to the buruk tepel Grahkunuz. After the Druj lost the Sarangrave, by Autumn 388YE the wrecked city was being torn apart by the Axou for loot and building materials."
 },
 "Sarangrave/Thornfen/Tower of the Skink": {
 "key": "75bb9fadfeb84b7d",
@@ -1788,8 +1788,8 @@
 "s": "The Rose Towers are a place of pilgrimage in Lacuve, Semmerholm, celebrating the Pride of Dawn and Dawn's victories in Semmerholm and Weirwater. They were created from squat fortified watchtowers and beacons built around Lacre and along the shore in early 377YE. Commissioned at the Winter Solstice 381YE by Sandro Visconti di Sarvos under an Imperial Wayleave, the work was completed by the architect Lord Caradoc, and the sinecure provides liao and Synod votes."
 },
 "Semmerholm/Lacuve/The Golden Causeway": {
-"key": "c9320170ab119ef4",
-"s": "The Golden Causeway is a white granite arch just outside Lacre in Lacuve, completed shortly before the Summer Solstice 382YE as a gift of the Lady of the Semmerlak, a herald of Eleonaris. Any Dawnish witch can evoke its pillars to raise a magical bridge across the Semmerlak for Dawnish armies, and it was instrumental in reclaiming Ossium. A statue honouring Eleonaris and the Knights of Glory, completed before the Autumn Equinox 384YE, faces its southern gate."
+"key": "bf16ef0301814153",
+"s": "The Golden Causeway is a white granite arch just outside Lacre in Lacuve, completed shortly before the Summer Solstice 382YE as a gift of the Lady of the Semmerlak, herald of Eleonaris. Any Dawnish witch can evoke its pillars to raise a magical bridge across the Semmerlak for Dawnish armies, and it was instrumental in reclaiming Ossium. A statue facing it, completed before the Autumn Equinox 384YE, was ceded to the Lady of the Pennants."
 },
 "Semmerholm/Ulvenholm/Arnet": {
 "key": "8ce33b96b227c8f9",
@@ -1824,8 +1824,8 @@
 "s": "The Stonefield Ice Caves were a Bourse resource in the Silver Peaks of Sermersuaq, producing 5 rings of ilium each season. Their custodianship was an Imperial Title with a Seat on the Bourse, allocated each Spring Equinox to the Wintermark military unit that performed the biggest raid. They were ceded to the Thule under the ceasefire, and by Spring 383YE their loss was said to have made it harder for Wintermark's smiths to fashion new artefacts."
 },
 "Sermersuaq/Stark/Fortress of Kalant": {
-"key": "b92f3457d846291c",
-"s": "The Fortress of Kalant is a great Jotun-style fortification in Stark, western Sermersuaq, built by Igya Olgafsdottir for the Jarl of Kierheim, where statues of Skjaldi stand alongside the wily Raðljóst, unsettling Winterfolk runesmiths. Imperial armies gathered here in Summer and Autumn 385YE before offensives west into Tromsa. In Summer 386YE it was noted as needing constant upkeep from the treasury, and by Winter 387YE its garrison was helping contain the remaining cultists in Sermersuaq."
+"key": "50e2f9c8a4627e76",
+"s": "The Fortress of Kalant is a great Jotun-style fortification in Stark, western Sermersuaq, built by Igya Olgafsdottir for the Jarl of Kierheim; its statues of Raðljóst unsettle Winterfolk runesmiths. Imperial armies mustered there in Summer 385YE before crossing into Skallahn, and again in Autumn 385YE before driving into Tromsa. In Summer 386YE it was noted as needing constant upkeep from the treasury, and by Winter 387YE its garrison was helping contain remaining cultists in the wilds."
 },
 "Sermersuaq/Stark/Rest": {
 "key": "c30761f28e4cd23d",
@@ -1956,8 +1956,8 @@
 "s": "Red Blade Memorial is a landmark in Gildermark, Skarsind, built in memory of Imperial Orcs who never saw their homeland, inspired by the Navarr Memorial Gardens at Treji. It is the base of the Fellowship of the Red Blade, older bonesetters who spread the healing arts of chirurgeon, physick and apothecary. By Winter 385YE they had exchanged herb lore with the Yerende, and in Autumn 388YE it was proposed for reassignment to reduce a project's mithril needs."
 },
 "Skarsind/Gildermark/Sorrowful Tunnels": {
-"key": "2ea17890376f1588",
-"s": "The Sorrowful Tunnels are an ancient delve in the mountains above Gildermark in Skarsind, predating Wintermark and reputedly home to a troll, whose dolorous aura overwhelms visitors with melancholy. Rediscovered in Spring 386YE, they hold troll runes and rich seams of mithril. The upper levels were built as a mithril mine in Autumn 387YE, and in Winter 387YE it became an Imperial Orc national position, with the Legion's Rookery amended to halve the cost of additional mithril."
+"key": "f562592a5cda771f",
+"s": "The Sorrowful Tunnels are a deep delve in the mountains above Gildermark in Skarsind, predating Wintermark, bearing troll runes and long shunned for a dolorous aura that overwhelms visitors with melancholy. Rediscovered in Spring 386YE, they hold rich seams of mithril. The Senate built a mithril mine in the upper levels in Autumn 387YE and in Winter 387YE allocated it as an Imperial Orc national Bourse seat, also amending the Legion Rookery to halve the cost of additional mithril."
 },
 "Skarsind/Pakaanan's Pass/Clattering Gulley": {
 "key": "5240b06fee1352f9",
@@ -2016,8 +2016,8 @@
 "s": "Solvi is a well-defended foresting town in Solvihill, Skarsind, once supplying Wintermark with wood, charcoal and beggarwood from the barrens above it. During the Thule occupation it served as the base for Imperial campaigns under General Dunstan Irontongue, who fell on a sortie early in 376YE alongside Empress Britta. Near its outskirts stands the House of the Broken Shield, whose orcs maintain a memorial to Dunstan and all who fell with the Empress."
 },
 "Skarsind/Southpine/Ossuary": {
-"key": "1ef8467cc8ffb3a1",
-"s": "The Ossuary Temple is a temple of the Illarawm sept in Southpine, Skarsind, around which many of the sept make their homes. Commissioned by the Senate in Winter 385YE to house the bones the Illarawm recovered from Ossium and ceded to them, its gift persuaded the Illarawm to join the Imperial Orcs. It is the destination of the Bone Pilgrimage, and in Spring 386YE orcs fleeing the Cold Sun's scions gathered there."
+"key": "8fd9232017060d46",
+"s": "The Ossuary is the temple of the Illarawm sept in Southpine, Skarsind, around which many of the sept make their homes; it houses the bones recovered from Ossium. The Senate commissioned it as a folly of white granite at the Winter Solstice 384YE, ceded to the Illarawm, and the gift persuaded them to join the Imperial Orcs. It is the destination of the Bone Pilgrimage, and in Spring 386YE orcs fleeing the Cold Sun gathered there."
 },
 "Skarsind/Southpine/Torfast": {
 "key": "42cb9d4d24fbe471",
@@ -2480,8 +2480,8 @@
 "s": "The Couros is a river that flows from Redoubt in the south through the plains of Iteri in western Zenith, fed by its tributary the Utique. The Gardens of Pallas sinecure once stood along its banks, until the Druj looted their herbs, smashed the ushabti gardeners and burnt everything in a bonfire whose smoke was visible in both Morrow and Redoubt."
 },
 "Zenith/Iteri/Crucible of Fate": {
-"key": "687c52e10b775802",
-"s": "The Crucible of Fate is a vast foundry in Iteri, western Zenith, built by Urizen in a single season in Winter 384YE with koboldi help and Autumn magic. Overseen by the Architect of the Crucible, it produces bespoke ushabti for Urizen holdings, was consecrated to Prosperity, and gained Damakan's Forge after the Summer Solstice 385YE. By Summer 388YE the Northern Way let it boost the Legacy's output and upgrade personal resources."
+"key": "29a091268a6e8e50",
+"s": "The Crucible of Fate is a vast foundry in Iteri, Zenith, built in a single season in Winter 384YE and overseen by the Architect of the Crucible, who directs the making of bespoke ushabti for Urizen holdings. It was consecrated to Prosperity in Summer 385YE, Damakan's Forge was moved there after the Summer Solstice 385YE, and koboldi were invited to dwell beneath it. In Summer 388YE the Senate considered the Northern Way to let it boost the Legacy."
 },
 "Zenith/Iteri/Gardens of Pallas": {
 "key": "0a55d8f2aa7f2ae2",

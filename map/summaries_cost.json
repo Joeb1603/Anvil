@@ -7,7 +7,7 @@
 "from": "start"
 }
 ],
-"dollars": 162.5308,
+"dollars": 162.6381,
 "runs": [
 {
 "direct": true,
@@ -249,6 +249,12 @@
 "dollars": 0.949,
 "failed": 0,
 "places": 46
+},
+{
+"batch": "msgbatch_0186izQgDcVrX1Xhi4CA9CL4",
+"dollars": 0.1073,
+"failed": 0,
+"towns": 15
 }
 ]
 }

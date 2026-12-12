@@ -2,7 +2,7 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): town 15
+Out of date (sources changed since written; the next summary run rewrites them): none
 
 ## names (675)
 
@@ -690,7 +690,7 @@ Out of date (sources changed since written; the next summary run rewrites them):
 ## motions (0)
 
 
-## corrections (67)
+## corrections (61)
 
 - event:382YE Autumn Equinox Synod judgements: doesn't say "with the support of" (Gilah, Daughter of the Chantry, raised a Prosperity assembly statement of principle (not a mandate), upheld 152-0, to travel to Calvos Sound, perform insight on the Kraken's Bane and consecrate it with true liao if it had no true consecration.)
 - event:384YE Spring Equinox Senate sessions: doesn't say "no legally binding" (In 384YE Spring the Senate passed Sarvos's motion empowering the Ambassador to Axos to offer a proposed treaty, but the Constitutional Court found it was not a legally valid treaty, since Axos had not agreed it, so the motion had no legally binding effect.)
@@ -749,13 +749,7 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - town:Astolat/Coombe/Caer Faucon: doesn't say "Winter 384YE" (The sepulchre of House de Gauvain in Caer Faucon was raided at the summit before the Spring Equinox 385YE, that is the Winter Solstice 384YE, and the Synod condemned the murder in Spring 385YE.)
 - town:Hahnmark/Valasmark/Valashal: doesn't say "Autumn Equinox" (The scions of the Cold Sun came through the Lantern Gate in Valasmark a fortnight before the Autumn Equinox 385YE; the invasion was reported in the Winter 385YE wind of war.)
 - town:Madruga/Lightsea/Quzar: doesn't say "commissioned in Winter 384YE" (The Parador of Salt and Sand was commissioned in Winter 384YE and completed later, once its materials were supplied after the Spring Equinox 385YE; it was not built in Winter 384YE.)
-- town:Miekarova/Miechernya/Mormyk: doesn't say "373YE" (Mormyk's good relations with Krysse and its trade on the road to Skarsind ended when Skarsind fell to the Thule in 373YE, after which Mormyk fortified itself.)
 - town:Mountains of the Moon/Temna/Bisir Meditative Gardens: doesn't say "exemplified" (The wiki calls the Bisir Meditative Gardens an example of Temna's devotion to contemplation, not its finest example.)
 - town:Mountains of the Moon/Temna/Bisir Meditative Gardens: doesn't say "orcs and humans of Temna" (The terraced gardens with settlements around them are found in a few places across Temna; the wiki does not say they surround the Bisir Meditative Gardens.)
-- town:Ossium/Bittershore/Kostjyas Respite: doesn't say "commissioned" (Dima's Light of Ossium, a beacon on the Bittershore, was commissioned in Autumn 388YE and takes six months to build, so it was not yet standing at the end of 388YE.)
 - town:Sarangrave/Bendol/Béantal Dol: doesn't say "reminiscent of Navarr" (The warding stones around Bendol bear carvings only somewhat reminiscent of Navarr patterns; the wiki credits the containment to the last act of the Terunael magicians, not to the Navarr.)
 - town:Sarangrave/Thornfen/Jarangir's Levy: doesn't say "Axou" (The Marshlizard Clan held only the Thornfen region, not the whole Sarangrave, and Thornfen is no longer Druj-held: the Senate acknowledged the Axou claim in Spring 388YE and Axos controls it from Summer 388YE.)
-- town:Sarangrave/Thornfen/Sephals: doesn't say "was the" (Sephals was the Marshlizard Clan's almost-city until the Druj lost the Sarangrave; by Autumn 388YE it was a wrecked city being torn apart by the Axou, so describe its Druj life in the past tense.)
-- town:Semmerholm/Lacuve/The Golden Causeway: doesn't say "Lady of the Pennants" (The statue honouring Eleonaris and the Knights of Glory, completed shortly before the Autumn Equinox 384YE, was ceded to the Lady of the Pennants.)
-- town:Sermersuaq/Stark/Fortress of Kalant: doesn't say "Skallahn" (The armies that gathered at the Fortress of Kalant in Summer 385YE crossed west into Skallahn; only the Autumn 385YE offensive from Kalant drove west into Tromsa.)
-- town:Skarsind/Southpine/Ossuary: doesn't say "384YE" (The Senate commissioned the Ossuary Temple at the Winter Solstice 384YE, not 385YE.)
