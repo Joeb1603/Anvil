@@ -14919,6 +14919,284 @@
    "status": "verified"
   }
  ],
+ "place_overview:n:Jotun": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "637125225656fa97",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:n:Tsark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "30e55691719bdbf9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Astolat/Coombe": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the most prestigious being Caer Faucon on the southern border",
+     "fix": "the most prestigious probably being Caer Faucon on the southern border",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"the most prestigious is probably **Caer Faucon** along the southern border\""
+    }
+   ],
+   "hash": "737789efe05d611f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Ayereed/Cornaghan": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4de2b666e0a5b74a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Bregasland/North Fens": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d5aaa7257cab5243",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Bregasland/Ottermire": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "84186d6060f6d8bc",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Bregasland/The Rushes": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1482e7a24660f9db",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Brocéliande/Greenweald": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1f50ef8539190b52",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Brocéliande/Terunael": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "072838d94d56114b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Brocéliande/Vale's Lament": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0d79ae30bb464d79",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Casinea/Mareholm": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "63542fe8d4f33b19",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Casinea/Woodwych": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "its chapters trade along the woodland road linking the League to Casca's Doom",
+     "fix": "several of its chapters trade along the woodland road linking the League to Casca's Doom",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Several of the chapters of Woodwych maintain extensive forest reserves, or make a reasonable profit trading along the woodland road that links the League to Casca's Doom\""
+    }
+   ],
+   "hash": "5f600bc55809c41d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Forest of Ulnak/Deathsgate": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "8cef1dbbc91a0770",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Hahnmark/Kronemark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "a stretch of downs covered in fishing villages and farms clustered around the icy lake Kronevann and the streams linking it to Bruckland's lakes",
+     "fix": "A patchwork of fishing villages and farms, whose largest settlements sprawl around the shore of Kronevann or along the streams linking it to its sister lakes in Bruckland.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"the downs of Kronemark are a patchwork of fishing villages and farms. The largest settlements sprawl around the shore of the icy lake Kronevann, or along the many streams that connect it to its sister lakes in Bruckland.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Its best-known settlement, Kronehal",
+     "fix": "The best-known settlement on the Kronevann is Kronehal.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The best known of the settlements on the Kronevann is Kronehal.\""
+    }
+   ],
+   "hash": "1473cc595db11194",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Hercynia/Deer's Folly": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "26e442d745d80b45",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Hercynia/Summersend": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "25593cff7f002c8c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Holberg/Rebeshof": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The waters of the southern marshes have since reclaimed the land, and the region is now classed as marsh.",
+     "fix": "The region is classed as marsh as of 388YE Autumn, though the Adelaarskade dykes are slowly draining its wetlands and it is due to lose its marsh quality by Spring 389YE.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "388YE Autumn: \"The Adelaarskade dykes are slowly draining Rebeshof's wetlands, which will lose their marsh quality by Spring 389YE.\""
+    }
+   ],
+   "hash": "e14054406c9aed49",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Hordalant/Ashahon": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "005fa931e97c96d8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
  "place_overview:r:Hordalant/Kalmar": [
   {
    "by": "manual sample, seed 28",
@@ -14946,6 +15224,155 @@
     }
    ],
    "hash": "7fdebda6c2b0b4bb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Kahraman/Gambit": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "is famed for sutannir who foretell the future from scraps of wood weathered by the Delés",
+     "fix": "Rojota is traditionally known for sutannir who read the future from scraps of wood weathered by the Delés, though by 387YE Summer the seers were said to have been driven from Gambit.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "387YE Summer: \"A Freeborn statement said the seers have been displaced by the Lasambrians and driven from Gambit\""
+    }
+   ],
+   "hash": "7894f1b121725bca",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Kallavesa/Rundhal Marsh": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Its western stretches towards Hahnmark are higher and drier",
+     "fix": "Its western stretches towards Hahnmark are somewhat elevated and drier",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"the western stretches towards Hahnmark are somewhat elevated and drier\""
+    }
+   ],
+   "hash": "94afdfd7aedcad72",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Kallavesa/Skymark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "small fishing fleets with ties to Sermersuaq via the Rikkivesi and the Atkonaroq",
+     "fix": "Small fishing fleets are common, and several villages maintain ties with their cousins in Sermersuaq via the Rikkivesi and the Atkonaroq.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Small fishing fleets are common here, and several of the villages here maintain ties with their cousins in Sermersuaq via the Rikkivesi and the Atkonaroq.\""
+    }
+   ],
+   "hash": "a9061a2e43fdef74",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Kallavesa/West Marsh": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "55da056c3aa1bf8e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Kallavesa/Wittal Grove": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1cee0a0140f4dee0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Karov/Skoremujac": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Kolvy is known as the site of the last major engagement of the Orc Rebellion",
+     "fix": "Kolvy is known outside Karov as the site of what is called the \"last\" major engagement of the Orc Rebellion, keeping the material's quotation marks rather than stating it flatly as the last.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Kolvy is primarily known outside of Karov as the site of the \"last\" major engagement between the Varushkan armies and the ex-slave orc forces during the Orc Rebellion"
+    }
+   ],
+   "hash": "5e0580eaad8704c7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Karsk/Moresvah": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "8f6ab0227ea672d9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Liathaven/Liath's Ring": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "It is known for sprawling groves of beggarwood trees and for the standing stones and dolmens found in out-of-the-way places",
+     "fix": "It was known for sprawling groves of beggarwood trees and for the occasional standing stone or dolmen in out-of-the-way places.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"The region was known both for sprawling groves of beggarwood trees, and for the occasional standing stone or dolmen in out-of-the-way places.\" The territory overview also assumes \"no significant Navarr presence remaining in the territory\" as of Spring 381YE."
+    }
+   ],
+   "hash": "bd68c6f737b8e4f1",
    "sources": [
     "(its request)"
    ],
@@ -14983,6 +15410,52 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e5b9031b891b024e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Madruga/Crucible": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "it is rich in magical marsh flowers",
+     "fix": "It is where peculiar marsh flowers, some of them magical, are most abundant.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"the peculiar *marsh flowers*, some of which possess magical properties, are most abundant\""
+    }
+   ],
+   "hash": "22bf89056088e241",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Miaren/Greenfalls": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f0409911d647f2cf",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "place_overview:r:Miaren/Holtford": [
@@ -15007,6 +15480,594 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "once a staging post against the Miaren vallorn",
+     "fix": "once a staging post for expeditions to explore the land claimed by the Miaren vallorn",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"historically served as a staging post for expeditions to explore the land claimed by the Miaren vallorn\""
+    }
+   ],
+   "hash": "388f9adf536f1586",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Miekarova/Mieriada": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Mieriada is a forested region of Miekarova in Varushka",
+     "fix": "Mieriada is a forested region of Miekarova, ceded by Varushka to the Thule in 387YE Autumn.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "387YE Autumn: Miekarova/Mieriada: taken by Thule (from Varushka) - Listed as Thule-held and ceded; \"The Thule took Mieriada along with the Night Quarry...\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "grew up around a tavern that is a place of pilgrimage for the dedicates of Courage",
+     "fix": "Wendell's Hope is a mining vale that grew up around a tavern and trading post; its largest tavern is a place of pilgrimage for the dedicates of Courage.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Wendell’s Hope is a mining vale that grew up around a tavern and trading post. It is unusual in that its boyar is traditionally the owner of the largest tavern in the vale, which is a place of pilgrimage for the dedicates of Courage.\""
+    }
+   ],
+   "hash": "e3d5c222a4318859",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Miekarova/Srodkoja": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "while nearby stand ... Olga's Ashes, a place of virtuous study",
+     "fix": "Say that the region also contains the Butterfly Holt, Volchitrava, the tower of Gorowac and Olga's Ashes, without placing all of them near Olodny.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material says only \"Srodkoja is also the location of Olga’s Ashes ... part-built into caverns above the road\" and gives no position relative to Olodny. Only the Butterfly Holt is said to stand \"Not far from Olodny\"; Volchitrava is \"south-west of Olodny, near the Imperial Orc border\" and Sciany is \"to the north of Olodny\"."
+    }
+   ],
+   "hash": "1afe768614a3dc27",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Mitwold/Meade March": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "whose yeomen bear a largely undeserved Marcher reputation for giving themselves \"airs and graces\"",
+     "fix": "whose yeomen have a somewhat undeserved reputation elsewhere in the Marches for giving themselves \"airs and graces\"",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The yeomen here have a somewhat undeserved reputation in the rest of the Marches\""
+    }
+   ],
+   "hash": "5604952726f9fda4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Mitwold/The Meadows": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0dcd58e1e8dfca8d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Mournwold/Alderly": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "are considered peculiar even by other Mournwolders",
+     "fix": "and have always been considered peculiar.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"The Marchers who lived in the forest were always considered peculiar\" – the material does not say by whom, or that other Mournwolders held this view."
+    }
+   ],
+   "hash": "4b6d545155b1b0ba",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Mournwold/Chalkdowns": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Today they live alongside orcs and human thralls who endured the Jotun occupation.",
+     "fix": "Some yeomen who fled north may return to find new neighbours, orcs and human thralls who endured the Jotun occupation.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"With the Imperial liberation, it is likely that some of the yeomen who fled north (or their children) will want to return. What they will make of their new neighbours - orcs, and human thralls who endured the Jotun occupation - remains to be seen.\""
+    }
+   ],
+   "hash": "6003331ec2a082e7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Necropolis/Coursmouth": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5ef802249f15a16b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Necropolis/Sanctuary Sand": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "efdc254d0d3ebe3c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Ossium/Echofell": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Its woods teem with unpleasant insects and poisonous creatures that feed on human blood.",
+     "fix": "Its woods are home to a disturbing number of unpleasant insects and poisonous creatures that seem to enjoy feasting on human blood.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"the woods are home to a disturbing number of unpleasant insects and poisonous creatures that seem to enjoy feasting on human blood\""
+    }
+   ],
+   "hash": "e42e2488deebe04d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Otkodov/Sküld": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "with Verthandi it holds much of the Thule civilian population",
+     "fix": "With Verthandi, it appears to hold much of the Thule civilian population.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "The territory, along with Verthandi, appears to be where much of the Thule “civilian” population is found."
+    }
+   ],
+   "hash": "8d42c0cd4b245128",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Redoubt/Ventosi": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Its best-known spire is The Hollows",
+     "fix": "One of its more prominent spires is The Hollows",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"One of the more prominent spires here is called The Hollows\""
+    }
+   ],
+   "hash": "b23da87914c2f9f7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Reikos/Grey Charge": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "52f5038aa661fd12",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Reikos/Longshire": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Longshire is a forest region in the west of Reikos",
+     "fix": "Longshire is a forest region of Reikos",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material never places Longshire within Reikos. Its only directional phrase is \"helped coordinate the resistance in the western territory\", which refers to the territory, not the region's position in it."
+    }
+   ],
+   "hash": "17f9fcaf279aaa49",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Reinos/Chaveiro": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Families live in small farming communities",
+     "fix": "Families are scattered across Chaveiro, usually clustered in small communities surrounded by farmland.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Families are scattered across Chaveiro, usually clustered in small communities surrounded by farmland.\""
+    }
+   ],
+   "hash": "8aa884d6bbb8516e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Reinos/Cimeira": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e18748b92b9b99db",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Salt Flats of Sanath/Leen Rarckan": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "17e4e7941033adbd",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Salt Flats of Sanath/Ûrinth": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b8c2c3246d98f076",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Sarangrave/Nesustak Forest": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "raft lumber downriver",
+     "fix": "carry lumber down the river in flat-bottomed boats",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"They also operate flat-bottomed boats that carry lumber down the river.\""
+    }
+   ],
+   "hash": "9852017232028072",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Sarangrave/Turan Flats": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "09c90641522cc370",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Sarangrave/Whisperwood": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "a great plateau next to the Mountains of the Moon and Tsark",
+     "fix": "a great plateau bordering the Mountains of the Moon, the isolated nation of Tsark (one place, not two)",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"which borders the Mountains of the Moon - the isolated nation of Tsark\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "whose Thornwasp palace has unusually tall towers",
+     "fix": "whose Thornwasp palace is unusual among Druj settlements in having several tall towers",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"is notable because unlike most Druj towns and villages it has several tall towers rather than being largely one-and-two storey ramshackle buildings\""
+    }
+   ],
+   "hash": "8cea04ce13ac84b8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Semmerholm/Axmure": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Axmure is a wild, untamed forest region",
+     "fix": "Axmure is a relatively wild and untamed forest region",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The forests of Axmure are relatively wild and untamed\""
+    }
+   ],
+   "hash": "a47bf68c6bbaebca",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Semmerholm/Ferrond": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Its best-known town, Auvanne",
+     "fix": "Its most famous town is probably Auvanne",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The most famous is probably **Auvanne**.\""
+    }
+   ],
+   "hash": "0211553fa9483382",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Semmerholm/Ulvenholm": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "whose white marble towers were built by Dawnish masons on the site of a great orc fastness",
+     "fix": "The former orc fastness was claimed, repaired and extended by Dawnish masons, and its white marble towers stand as a monument to Dawnish Pride and Ambition.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Once the orcs were driven off, the castle was claimed and repaired, extended by Dawnish masons and its white marble towers stand as a monument to the Pride and Ambition of the Dawnish spirit.\""
+    }
+   ],
+   "hash": "7471f6876b5e6d6e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Sermersuaq/Silver Peaks": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "a fortification called forth permanently from the Summer realm",
+     "fix": "a fortification that appears to have been called forth permanently from the Summer realm",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"the Citadel of Silver and Bone which appears to have been called forth permanently from the Summer realm\""
+    }
+   ],
+   "hash": "604cc246e16598e9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Sermersuaq/Stark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Stark is a region in the far west of Sermersuaq",
+     "fix": "Stark is a region of Sermersuaq, whose southern border reaches out into the far West.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material says only that Rest was \"built at the meeting point of two trods out in the far West\" and is \"the furthest wayside inn from the heart of the Empire\". It never places Stark itself in the far west of Sermersuaq."
+    }
+   ],
+   "hash": "775b6475175c1ada",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Skallahn/Ulfrsmoor": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "a small settlement of thralls who work the stone",
+     "fix": "a small settlement near the quarry populated mostly by thralls who work the stone",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"There is a small settlement near to the quarry which is populated mostly by those thralls who work the stone\""
+    }
+   ],
+   "hash": "5217cc5252b0fa49",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Skarsind/Estermark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Krysse, long tied by trade to nearby Mormyk in Miekarova",
+     "fix": "Krysse, which in happier days had close trade ties with nearby Mormyk in Miekarova",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"In happier days it had close ties with nearby Mormyk in the Varushkan territory of Miekarova and was a local centre of trade between the two nations\""
+    }
+   ],
+   "hash": "d0c451e15ae022c5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Skarsind/Gildermark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the troll-haunted Sorrowful Tunnels",
+     "fix": "the Sorrowful Tunnels, said to have been (or still be) home to an ancient troll",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"a deep delve that predates the foundation of Wintermark which by all accounts was, or is, home to an ancient troll\"; later \"centuries-old troll ruins\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "rebuilt by the Imperial Orcs as an administrative centre",
+     "fix": "largely rebuilt by the Imperial Orcs and serving as an administrative centre",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The town has been largely rebuilt by the Imperial Orcs, and serves as an administrative centre\""
+    }
+   ],
+   "hash": "1ce0d4ee66425776",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "place_overview:r:Skarsind/Solvihill": [
@@ -15057,6 +16118,136 @@
    "status": "verified"
   }
  ],
+ "place_overview:r:Tassato/Tassato Mestra": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "83460c6abba75884",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Tassato/Tassato Regario": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "is best known for its workshops, magicians and printers",
+     "fix": "is best known for its workshops and magicians, and has several printers",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Tassato Regario, is best known for its workshops and magicians.\" Printers are mentioned separately (\"There are several printers in Regario\"), not as part of what it is best known for."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "The Regarian Walls parklands surround it",
+     "fix": "The Regarian Walls parklands lie to its east and south",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"it is also surrounded to the east and south by wide parklands often referred to as the Regarian Walls\""
+    }
+   ],
+   "hash": "ead4b9716cdbd3c0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Temeschwar/Locul": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "6c31a4eb7882ca15",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Temeschwar/Metri": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "57d6bdde78b93e40",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Temeschwar/Vardstein Vale": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "fd0bb8f809c546da",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Therunin/East Ashes": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "26c1c6c5b99f5f09",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Therunin/Sweetglades": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c6c68d10615aee0f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Upwold/Stock March": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "dominated by the town of Stockland",
+     "fix": "dominated by Stockland",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"dominated by the presence of Stockland\". The material never says what kind of settlement Stockland is."
+    }
+   ],
+   "hash": "0f4a4e1da436c64b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
  "place_overview:r:Verthandi/Hengill": [
   {
    "by": "manual sample, seed 28",
@@ -15098,6 +16289,156 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Its wild woods ... bear what look like orcish faces carved into the trunks.",
+     "fix": "Scouts report what look like orcish faces carved into the trunks of its wild woods.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"several report what look to be orcish faces carved into their trunks\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "the Wheel of Sighs, an enigmatic place of punishment",
+     "fix": "the Wheel of Sighs, an enigmatic place that appears to serve as a place of punishment",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"an enigmatic locale that appears to serve as a place of punishment\""
+    }
+   ],
+   "hash": "80f71d4228194f70",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Verthandi/Skaftafell": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4370e5821470980d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Verthandi/Yurah": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "a crystal-clear waterfall that some of the Thule venerate",
+     "fix": "a crystal-clear waterfall that appears to be venerated by some of the Thule",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"this waterfall is crystal clear and appears to be an object of veneration by some of the Thule\""
+    }
+   ],
+   "hash": "231d39bf2e9c2851",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Volodmartz/Murupa": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Relics scoured from old battlefields are traded briskly, above all from Alderei's Run",
+     "fix": "Items scoured from the old battlefields are traded briskly; the largest of these battlefields is Alderei's Run, the valley where the Tyrant-Boyar's forces were finally destroyed.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"There is also a brisk trade in items scoured from the old battlefields... The valley known as Alderei's Run is the largest of these battlefields\" – nothing says most of the trade comes from Alderei's Run."
+    }
+   ],
+   "hash": "5ee9e20c82ff0acb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:r:Weirwater/Garthmoor": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "fac683da64d9f1c4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Weirwater/Weirmoor": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "40a91c65d73210ab",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Zenith/Clypion": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b723cb9e4bc99423",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Zenith/Occursion": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7c008173a1414f4d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:t:Astolat": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1171f116231939d4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "place_overview:t:Casinea": [
@@ -15146,6 +16487,77 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "where the Freeborn pan precious metals and minerals from fast-flowing streams",
+     "fix": "where the Freeborn find precious metals and minerals, often as sediment in the streambeds",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"here, the Freeborn find precious metals and minerals, often as sediment lying in the streambeds.\" The material does not say how they are extracted; panning is not mentioned."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "wind-carved grass plains to the south",
+     "fix": "sweeping grass plains to the south, dotted with wind-shaped rock formations",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"sweeping grass plains, a seemingly desolate landscape dotted with strange rock formations shaped by the wind\". It is the rock formations that are wind-shaped, not the plains."
+    }
+   ],
+   "hash": "6e450e6980a5695e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:t:Karsk": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c077dabb8119842f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:t:Liathaven": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "It is known for immense, millennia-old trees",
+     "fix": "It is known for immense trees in parts of the forest, believed to be thousands of years old.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"There are immense trees in parts of Liathaven that are believed to be thousands of years old\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "the Navarr pilgrimage site of Liaven's Dance lie within it",
+     "fix": "Liaven's Dance, once a Navarr place of pilgrimage, lies within it.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "\"In its heyday it was a regular place of pilgrimage for Navarr practitioners of the Way... Its loss to the Jotun was a blow to the Navarr, and thanks to the ongoing chaos in the territory it has never been conclusively recovered.\""
+    }
+   ],
+   "hash": "6f26005e7fe8bac7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "place_overview:t:Madruga": [
@@ -15170,6 +16582,98 @@
     "(its request)"
    ],
    "status": "verified"
+  }
+ ],
+ "place_overview:t:Mitwold": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Mitwold is often called the richest of the Marcher territories",
+     "fix": "Mitwold is arguably the richest of the Marcher territories",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Mitwold is arguably the richest of the Marcher territories.\" The material does not say it is often called this."
+    }
+   ],
+   "hash": "bce94cc7700758ed",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:t:Mournwold": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5d91240d250801b9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:t:Necropolis": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ebff7cdcf91eb739",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:t:Ossium": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "bordering Karsk, Holberg and the Forest of Ulnak across the Semmerlak",
+     "fix": "bordering Karsk, Holberg and the Forest of Ulnak, and lying across the Semmerlak from Weirwater and Semmerholm",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"which borders Karsk, Holberg, and the Forest of Ulnak, and lies across the Semmerlak from Weirwater and Semmerholm\""
+    }
+   ],
+   "hash": "3f41fe7ae8aed892",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:t:Sarangrave": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "At its heart lies Bendol, a contained vallorn heart",
+     "fix": "At its heart lies Bendol, a vallorn heart once held in check by a ring of warding stones, and thought to hold the Terunael ruins of Béantal Dol.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "The wiki calls the vallorn 'contained', but later material says 'the unleashed vallorn, floods, a surge of vermin' (388YE Spring), 'the Druj-unleashed vallorn closes in on them', and 'The vallorn reared in the Sarangrave this season' (388YE Summer). The warding stones were 'not being completely broken'."
+    }
+   ],
+   "hash": "7bddf58204f5b277",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "place_overview:t:Sarvos": [
@@ -15204,6 +16708,111 @@
     "(its request)"
    ],
    "status": "verified"
+  }
+ ],
+ "place_overview:t:Semmerholm": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1a9b7ea782b56654",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:t:Shayeel": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0b630273cc392731",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:t:Skarsind": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "9f73bc0f82d1cd85",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:t:Tassato": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "An old rivalry between the two sides has turned into a famous love of wordplay, intrigue and diplomacy.",
+     "fix": "The two sides remain rivals, a rivalry that became famous verbal wordplay, and Tassatans are also known for their love of intrigue and their skilled diplomacy.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "The page says the rivalry \"was slowly transformed to verbal banter between the two sides\" and that the people \"became famous for their wordplay\", but it also says the rivalry \"occasionally boils up into open conflict\". Their love of intrigue and their diplomacy are described separately and are not said to come from the rivalry."
+    }
+   ],
+   "hash": "2dece0729fff7368",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:t:Tsirku": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Known places include ... the Grave of the Giants.",
+     "fix": "Leave out the Grave of the Giants, or describe it as an ice-cavern on the shore of Nutjuitoq rather than a place in Tsirku.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"the Grave of the Giants, an ice-cavern on the shore of Nutjuitoq\"; the material never places it within Tsirku."
+    }
+   ],
+   "hash": "cd87f7c9031d7045",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_overview:t:Weirwater": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "ghost-haunted Garthmoor",
+     "fix": "Garthmoor, an odd region of lightly wooded hills where many Dawnish ghost stories are set",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Garthmoor has a reputation as an odd region, and many Dawnish ghost stories take place on the roads and in the woods here.\""
+    }
+   ],
+   "hash": "6c8dde4fea1282e4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "recap:376YE Winter": [
@@ -17898,6 +19507,85 @@
    "status": "verified"
   }
  ],
+ "town:Astolat/Coombe/Caer Faucon": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Its sepulchre was raided in 385YE",
+     "fix": "The sepulchre of House de Gauvain was raided before the Spring 385YE summit, a murder condemned by the Synod in Spring 385YE.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The Spring 385YE Synod judgement says \"Last Summit the sepulchre of House de Gauvain in Caer Faucon was raided and ransacked\". The raid therefore came at the summit before Spring 385YE, and no year for it is given."
+    }
+   ],
+   "hash": "c4337d68f4837e54",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Astolat/Withy/Oldheart": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "though none was built",
+     "fix": "though as of 382YE there had been no movement on building one",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"So far, there has been no movement on these enclaves, but the Faraden remain optimistic.\" (382YE Autumn). Nothing later says whether one was built."
+    }
+   ],
+   "hash": "eb56182ba94319e8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Ayereed/Cornaghan/Amphitheatre of Salt and Sand": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "cb779d5407b93338",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Bastion/Sybella Cross/Sybella Cross Physician's Hall": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "none proved cursed or dangerous",
+     "fix": "none appeared to be cursed or dangerous",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"None appear to be cursed, or dangerous in any way.\""
+    }
+   ],
+   "hash": "44f0bb298765bb8a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
  "town:Bastion/Sybella Cross/White Tower": [
   {
    "by": "manual sample, seed 28",
@@ -17945,6 +19633,275 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5d99a87f3c1e5626",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Bregasland/Gravenmarch/Graven": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d830e48373877dd0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Bregasland/Gravenmarch/Graven Rock": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "after which it began echoing with unsettling resonances of song",
+     "fix": "The song rang out across the battlefield during the fighting, and by Spring 388YE the Rock was echoing with unsettling resonances (fading by Autumn 388YE); not that the echoing began after the recovery.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "388YE Spring: \"Graven Rock is echoing with unsettling resonances\"; 388YE Autumn: \"that rock that echoes still with the fading notes of that eerie song that once rang out across the battlefield\""
+    }
+   ],
+   "hash": "a27c9c5604bbb75f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Bregasland/Grey Fens/Rushring": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d8a2e9650e4ff892",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Bregasland/North Fens/Fisher's Rock": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c21b3f4d5d9bb1f4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Bregasland/North Fens/Greywater": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Its people live mainly by eel-fishing and gathering rare marsh plants sold through Meade",
+     "fix": "Its people live mainly by eel-fishing, while some of the more daring gather unusual marsh plants, which are dried and sold through the markets at Meade.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The locals make their living primarily from eel-fishing, but ... some of the more daring among them will scour the surrounding marsh for unusual plants and flowers. These are dried, and sold through the markets at Meade\""
+    }
+   ],
+   "hash": "88ead2492da49bf1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Brocéliande/Black Boughs/The Broch": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0b094ff3a7f13894",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Brocéliande/Terunael/Terunael": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "choked by deadly miasma and still largely unknown to scholars",
+     "fix": "lying in a territory whose interior is still largely unknown to modern scholars",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Much of the interior of the territory is still unknown to modern scholars, both within the Navarr and without.\" This describes the territory's interior, not the ruins of Terunael specifically."
+    }
+   ],
+   "hash": "0ec9b44a70f1125c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Casinea/Casfall/Casca's Fall": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f7b9d12d03aec8f3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Casinea/Mareholm/Silent Sentinel": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "97e6641d23937083",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Casinea/Syrwatch/Pool of Syrene": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "801a599af67485da",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Casinea/Syrwatch/Syrene's Wisdom": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "its magical pool tied to the Winter realm",
+     "fix": "its magical pool, which seems to be tied to the Winter realm",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"a magical pool with powerful properties seemingly tied to the Winter realm\""
+    }
+   ],
+   "hash": "4f0317fb9920aed0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Feroz/Cazar Straits/Shantarim": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 385YE Asavean warships allied to the Grendel wrecked and looted it, and many of its corsairs fled to Oran.",
+     "fix": "Corsair families of Shantarim have sought sanctuary on Oran, without saying 'many' or linking their flight directly to the 385YE attack.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The 387YE Spring report says only: \"The corsair families of Shantarim who have sought sanctuary on Oran\". It gives no number and does not tie their flight to the 385YE attack; of that attack the material says \"Many corsairs who had endured the occupation of the Grendel were slain\"."
+    }
+   ],
+   "hash": "b4f75c5c2950bf1a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Feroz/Morajasse/Mora's Rock": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4e70f5bb04fb5498",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Feroz/Morajasse/Spice Gardens of Feroz": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "their Imperial title of Keeper of the Spice Gardens has long been fiercely bargained over",
+     "fix": "The title has changed hands only a handful of times in recent centuries, and the bargaining before each new appointment has regularly involved the whole nation.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"the Imperial title of Keeper of the Spice Gardens has changed hands between families only a handful of times in the last few centuries, and the bargaining leading up to a new appointment has regularly involved the whole nation\""
+    }
+   ],
+   "hash": "d5e41ddffb5e9e4f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Feroz/Oranseri/Scorrero": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "From Spring 388YE the Senate sought the Protectorate of Morajasse's help to rebuild the crossings.",
+     "fix": "In Spring 388YE the Senate accepted an offer from the Protectorate of Morajasse to help reconnect the territories, and by Summer 388YE efforts to restore the bridges were proceeding.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"Last season, the Senate accepted an offer from the *Protectorate of Morajasse* to apply their expertise to the challenge of reconnecting the eastern Brass Coast.\""
+    }
+   ],
+   "hash": "6776ae8287202f92",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "town:Forest of Ulnak/Deathsgate/Cassad Ûln": [
@@ -17974,6 +19931,111 @@
    "status": "verified"
   }
  ],
+ "town:Forest of Ulnak/Ghul'thak Forest/Thistle of Barbs": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ef81f650e9e904de",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Forest of Ulnak/Shifting Basin/The Broken Crater": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "reportedly supplying the buruk tepel with star-metal, around 3 rings of ilium a season",
+     "fix": "The ghulai reportedly supply the buruk tepel with star-metal in exchange for being left alone; estimates suggest the Broken Crater provides only 3 rings of ilium each season.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material says separately that the ghulai 'reportedly have some form of an agreement to provide the buruk tepel with star-metal from the lake' and that 'Estimates suggest the Broken Crater provides only 3 rings of ilium each season.' It does not say the 3 rings are what goes to the buruk tepel."
+    }
+   ],
+   "hash": "d5daa506018f41c0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Hahnmark/Kalpamark/Gulnar’s Deeps": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Treacherous with ice and meltwater and never fully mapped, the caverns",
+     "fix": "The caves have never been fully mapped, as ice and meltwater make much of them treacherous.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The full extent of the caves has never been mapped, since ice and meltwater make much of it treacherous\""
+    }
+   ],
+   "hash": "ae719993df9e0be5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Hahnmark/Kronemark/Kronevann": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "cb8cd86634182d6b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Hahnmark/Valasmark/Valashal": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 385YE Winter scions of the Cold Sun invaded",
+     "fix": "Shortly before the Autumn Equinox of 385YE (reported in Winter 385YE), scions of the Cold Sun came through a portal and invaded.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "385YE Winter report: \"A fortnight before the Autumn Equinox, the door opened... Three thousand *scions* of the Cold Sun.\""
+    }
+   ],
+   "hash": "7e768ee9b3a163d5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Hahnmark/Wood Heath/Lorenzo's Deep Pockets": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "71579fb0e20dfe35",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
  "town:Hercynia/Deer's Folly/Bont Goch": [
   {
    "by": "manual sample, seed 28",
@@ -17996,6 +20058,131 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 383YE Autumn a conjunction was held at the Bont Goch Trail.",
+     "fix": "In 383YE Autumn a conjunction was announced at the Bont Goch Trail, in Deer's Folly.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "383YE Autumn: Conjunctions table lists \"Bont Goch Trail, Deer's Folly, Hercynia | 17:00 Saturday | 50 people | 20 minutes\". It is a schedule, and nothing reports that it took place."
+    }
+   ],
+   "hash": "6fb1e60ff57789d3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Hercynia/Summersend/High Pines Steading": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "alongside the Great Forest Steading in Miaren",
+     "fix": "Either drop the reference, or say a Great Forest Steading in Miaren was planned under the same mandate.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "The only source is the Winter 384YE report: \"If this mandate is endorsed, the Great Forest Orcs will create the *Great Forest Steading* in Miaren and the *High Pines Steading* in Hercynia.\" The Hercynia page confirms only that High Pines Steading was established; nothing confirms the Great Forest Steading was built."
+    }
+   ],
+   "hash": "90f74f059e2346dd",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Hercynia/Summersend/The Heartwood of the Great Vale": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Nearby lie the corpse glade",
+     "fix": "Summersend is also home to the corpse glade, where the remains dug from beneath its roots are interred.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Summersend is also the site of the Heartwood of the Great Vale, and of the corpse glade where the eerie unknown remains dug from beneath the roots of the ancient weirwood are interred.\" The material places both in Summersend but does not say the corpse glade lies near the Heartwood (only High Pines Steading is said to be \"near the weirwood forest\")."
+    }
+   ],
+   "hash": "b779b906d55e9633",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Holberg/Holmauer/Holmauer Park": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e5109aeedcb05396",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Holberg/Holmauer/Wunderkind Woods": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1807540426df1013",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Hordalant/Alsterbo/Dalvi": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7ccfb05f57388b20",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Hordalant/Angfors/the Hawk Eyrie": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "where few other settlements lie",
+     "fix": "There are few settlements in the east, and the Hawk Eyrie is the only one there.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"There are few settlements in the east, only the Hawk Eyrie\""
+    }
+   ],
+   "hash": "f9784081fb78f88d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "town:Hordalant/Kalmar/Foss": [
@@ -18025,6 +20212,282 @@
     }
    ],
    "hash": "7a219d9c0d60d8a0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Hordalant/Vallorberg/Green Iron Eye": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "9655e54abe79ae13",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Hordalant/Vallorberg/Hellis": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Summer 381YE the Black Thorns advanced into Vallorberg, meeting little resistance as many of the region's farmers fled.",
+     "fix": "In Summer 381YE the Black Thorns met minimal resistance in Vallorberg, at least at first, as it seemed the region's farmers would rather flee than fight.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Black Thorns encounter minimal resistance - at least at first. It seems that the farmers of Vallorberg would rather flee than fight.\""
+    }
+   ],
+   "hash": "04627b8d4e2f451f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Kahraman/Jade Range/Nestor’s Bounty": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "in Spring 385YE the Jotun poured onto the Jade Range just as it was rebuilding",
+     "fix": "In Spring 385YE the Jotun poured onto the Jade Range when the people had barely finished rebuilding.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "385YE Spring: Grind: \"The people have barely finished rebuilding from the last time, when war comes to them again.\""
+    }
+   ],
+   "hash": "a4f1fb169b1ec656",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Kahraman/Serra Briante/The Great Mine of Briante": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "36e9981cf90b92f6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Kallavesa/Kallavesa Marsh/Masi": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Hufi's Garden, an herb-garden sinecure, was created outside Masi in 384YE Spring",
+     "fix": "Hufi's Garden, an herb-garden sinecure, was proposed for construction outside Masi in 384YE Spring, and by 387YE Spring it was the target of a yegarra raiding warband.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "384YE Spring: Construct Hufi's Garden: ... motion to: Create a vibrant new herb-garden sinecure outside Masi in Kallavesa Marsh named \"Hufi's Garden\". The material quotes the motion, not its result. The garden's existence is only confirmed by the 387YE Spring report."
+    }
+   ],
+   "hash": "f53b78bef6975f10",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Kallavesa/Skymark/Ishal": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4afc0984357c993c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Karov/Duzekani/Delev": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Spring 388YE its merchants offered mithril to Empress Vesna",
+     "fix": "In Spring 388YE a consortium of Delev merchants offered to sell mithril to Empress Vesna for raising armies.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"A consortium of Delev merchants has offered to sell mithril to Emperor Vesna for the purpose of raising armies ... starting at three thrones per wain\""
+    }
+   ],
+   "hash": "8097621a54e729d8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Karov/Skoremujac/Kolvy": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Spring 386YE it was feared that the Deadwood Knight might soon attack it directly.",
+     "fix": "In Spring 386YE it was warned that the Deadwood Knight, active in Skoremujac, might in time attempt a direct attack on a town such as Kolvy.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"It is only a matter of time before the Schlacta of Rot feels emboldened enough to attempt a direct attack on a town such as Kolvy, or the Weirwater Vales.\""
+    }
+   ],
+   "hash": "0738c7c6a4a8a772",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Karov/Skoremujac/Zoloto": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d187c526330d9d15",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Karsk/Crowslook/Moye Mucheniye": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Orc Rebellion, which began at the nearby Krahsniy Moy mines",
+     "fix": "the Orc Rebellion, which began at the Krahsniy Moy mines in the region",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Indeed the rebellion began here, at the *Krahsniy Moy* mines.\" Nothing says where the mines lie relative to Moye Mucheniye."
+    }
+   ],
+   "hash": "b9a93c93925d605f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Karsk/Kopevnost/Travy Mudrosti": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "aae0640669ddd33a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Karsk/Krevsaty/Krevsaty Yelta": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Spring 383YE ... Otkodov ended that arrangement and cracked down on border crossings, leaving the forest under the control of the warlocks.",
+     "fix": "Drop the link between the 383YE crackdown and warlock control, e.g. state separately that the forest is described as under the control of the warlocks.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The territory page says only that both sites \"are now under the control of the warlocks\", with no date or cause; the Spring 383YE report says the arrangement \"has come to an end\" but does not mention warlocks."
+    }
+   ],
+   "hash": "496efe2bbd30b760",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Karsk/Krevsaty/Proritsatel Oloy": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Spring 383YE Otkodov ended this arrangement amid a dispute over tariffs, and no further production is available to Imperial citizens.",
+     "fix": "Say the arrangement ended in Spring 383YE, at least until the tariff dispute is resolved, so no further production is available for now.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"This arrangement has come to an end, at least until the business of tariffs can be addressed. No further production will be available from these …\""
+    }
+   ],
+   "hash": "a572bc75060c5db6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Karsk/Lestasny/Isember": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "504d284bcc5bbb74",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Liathaven/Liath's Ring/Mournstead": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "it was reached by Sentinel Gate conjunctions in 381YE",
+     "fix": "it was reached by a Sentinel Gate conjunction at the Winter Solstice 381YE",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"A third, smaller, conjunction has been identified to Mournstead in Liath's Ring, Liathaven on the Saturday\" (381YE Winter). It \"was visited from Anvil at the Autumn Equinox\", but the material does not say that visit was by a Sentinel Gate conjunction."
+    }
+   ],
+   "hash": "ee76f5a424887a43",
    "sources": [
     "(its request)"
    ],
@@ -18079,6 +20542,106 @@
    "status": "correction_needed"
   }
  ],
+ "town:Liathaven/Western Scout/Gate of Lan Thúven": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "It marks one end of a hidden path through the vallorn, following an old Terunael road woven with Night magic that blinds vallornspawn",
+     "fix": "According to refugees from the Hidden Walk steading, it marks one end of a hidden path through the vallorn...",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Between them, according to refugees from the Jotun-burnt Hidden Walk steading, there is a path through the vallorn.\""
+    }
+   ],
+   "hash": "dbb15f47de85ef5b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Liathaven/Western Scout/Hidden Walk": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "near the Gate of Lan Thúven on the edge of the vallorn miasma",
+     "fix": "Hidden Walk was an insular Navarr steading in Western Scout, Liathaven, whose people used the hidden path that runs between the Gate of Lan Thúven and a second gate in West Ranging.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"In Western Scout, on the very edge of the vallorn miasma, stand the crumbling pillars of an old gateway. The Gate of Lan Thúven...\" The material places the gate, not Hidden Walk, on the edge of the miasma, and never says the steading lay near the gate; it says only that Hidden Walk used the hidden path between the gates."
+    }
+   ],
+   "hash": "68ff22cd19624e38",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Madruga/Free Landing/Maw of Siakha": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e54f7bc6d220d51d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Madruga/Lightsea/Quzar": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "often called the soul of the Brass Coast",
+     "fix": "sometimes described as the soul of the Brass Coast",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"is sometimes described as the soul of the Brass Coast\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "after the Parador of Salt and Sand was built there in Winter 384YE",
+     "fix": "after the Parador of Salt and Sand, whose construction was announced in Winter 384YE, was completed there",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"384YE Winter Solstice Senate sessions: Construct Parador Salt and Sand (outcome not stated): I announce the construction of the Parador of Salt and Sand\"; the territory page says only \"Since the completion of the Parador of Salt and Sand\" and gives no completion date"
+    }
+   ],
+   "hash": "19a11908083486ce",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Madruga/Siroc Bayou/Siroc": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "a172236917000f1f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
  "town:Madruga/Torres/The Spider's Dream": [
   {
    "by": "manual sample, seed 28",
@@ -18098,6 +20661,167 @@
    "date": "2026-12-12",
    "findings": [],
    "hash": "74b780bdefae2407",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Mareave/Clisearn/Mount Finnoderi": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "a mine whose wide opening is cut deep into the mountain",
+     "fix": "a mine whose wide opening is cut deep into one of the mountains, giving ready access to the mithril beneath Mount Finnoderi",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"a large village built around a wide opening cut deep into one of the mountains. This is Fundindelve; a mine with ready access to abundant veins of mithril that lie beneath Mount Finnoderi.\" The material does not say the opening is cut into Mount Finnoderi itself."
+    }
+   ],
+   "hash": "6e9917e663a760f2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Mareave/Icarion/Lighthouse of Icarion": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "a5b782a81d8b8ff5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Mareave/Icarion/The Apulian Way": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "23b15feff5942b1c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Mareave/Nadir/Rathmonna": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "by Autumn 387YE its residents helped fund rewards for Imperial drover escorts",
+     "fix": "by Autumn 387YE its residents, with the Imperial Orcs, helped fund arms and armour for the Unshackled and Marchers who escorted the drovers",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"The Unshackled and Marchers who escorted the drovers over the past two seasons have received an unexpected reward... Funded by a combination of the Imperial Orcs and the residents of Rathmonna\". The escorts are never called Imperial."
+    }
+   ],
+   "hash": "caa5085e1de7f7b5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Miaren/Greenfalls/Rhonwen’s Fall": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Spring 386YE the Empty Hands scions of Cold Sun ruined both steadings",
+     "fix": "In Spring 386YE both steadings were ruined in the final battle against the Empty Hands scions of Cold Sun, partly by the scions and partly in the fighting with Imperial forces.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"both steadings at Rhonwen's Fall were utterly ruined. What the scions themselves did not destroy was broken during the battle with Imperial forces.\""
+    }
+   ],
+   "hash": "e9205af6c1acddb0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Miaren/Serenael/Temple of the Waking Dream": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c4068c7b77d9f153",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Miaren/Serenael/The Golden Trees of Seren": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ff479a43317eecc2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Miekarova/Miechernya/Mormyk": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Mormyk is a fortified trade-town in Miechernya, the furthest western vale of Miekarova",
+     "fix": "Mormyk, not Miechernya, is the vale: Mormyk is the furthest western vale in Miechernya, closest to Skarsind.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"In Mierchernya, Mormyk was the furthest western vale and closest to the territory of Skarsind.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "long known for good relations with Krysse and for guarding the road from Varushka to Skarsind",
+     "fix": "It once had long-standing good relations with Krysse and guarded the road to Skarsind, but this ended with the fall of Skarsind to the Thule in 373YE.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "\"It enjoyed a long history of good relations with the people of Krysse... This came to an end with the fall of Skarsind to the Thule in 373YE.\" Also: \"At one point, the trading vale of Mormyk protected the road from Varushka to Skarsind.\""
+    }
+   ],
+   "hash": "c4208fd28733fcef",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Miekarova/Mieriada/Coldmere": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "df5fdb14a84ac74b",
    "sources": [
     "(its request)"
    ],
@@ -18147,6 +20871,421 @@
    "status": "minor_only"
   }
  ],
+ "town:Miekarova/Srodkoja/Sciany": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "69770eff9f9f8869",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Miekarova/Srodkoja/The Icy Crag of the Eternal Sun": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5baf831f8cb0bb04",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Miekarova/Srodkoja/Volchitrava": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "8cfc141c84fa5dce",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Mitwold/Golden Downs/Silent Giant": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the largest of several stones that mark old farm boundaries there",
+     "fix": "the largest of several standing stones there, the others marking the old boundaries of one farm or another",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Several other stones mark the old boundaries of one farm or another but the Silent Giant is the largest.\" The material says the other stones mark farm boundaries, not that the Silent Giant itself does."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Poena, a herald of Tharim, visited the stone seeking Nicolas Reaper, the Keeper, and the other Upwold landskeepers",
+     "fix": "visited the stone, apparently looking for Nicolas Reaper, the Keeper, and the other Upwold landskeepers",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"visits the Silent Giant apparently looking for Nicolas Reaper (the Keeper of the Golden Fields) and the rest of the Upwold landskeepers\""
+    }
+   ],
+   "hash": "6127487bf9971443",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Mitwold/Maiden Downs/The Maiden Stone": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Each year before Spring the landskeepers set a 12-foot Straw Maiden atop it",
+     "fix": "Each year before the Spring festival local farmers weave a 12-foot Straw Maiden, which is placed atop the stone, and the landskeepers then perform a night-long ritual.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"the farmers of the area weave the largest straw dolly... she is placed atop the stone. The landskeepers of the Maiden Downs then perform a night-long ritual\": the material does not say who places her."
+    }
+   ],
+   "hash": "fd0f6634bc8bade3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Mitwold/Oddmire/Steward's Landing": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Autumn 386YE ships withdrew there from Meade",
+     "fix": "In Autumn 386YE fisherfolk and merchants withdrew many of their ships west to Steward's Landing, without naming Meade as the port they left.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "386YE Autumn: \"The fisherfolk and merchants have already withdrawn many of their ships west to Steward's Landing\". The passage does not name the port they withdrew from, and Meade is not mentioned in it."
+    }
+   ],
+   "hash": "9b5d3ad8b6fd904e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Morrow/Operus/Canterspire Circle": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "41515141224a1d92",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Morrow/Operus/Spire of Golden Wood": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Winter 385YE the Rising Tide took up residence there",
+     "fix": "In Winter 385YE much of the Rising Tide took up residence there",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Much of the group takes up residence at the Spire of Golden Wood\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "the Synod commended the spire for its role in an opportunity to build the Gloaming Forum",
+     "fix": "the Synod commended the Rising Tide, the people of Canterspire Circle and the Spire of Golden Wood, recognising the Rising Tide's opportunity to build a ministry to buy weirwood",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Judgement 148 (Upheld): \"The Rising Tide have presented excellent options for improving the Prosperity of Morrow. We commend them, the people of Canterspire Circle and the Spire of Golden Wood... They have presented an opportunity to build a ministry allowing the purchase of weirwood\". The judgement does not name the Gloaming Forum or credit the spire with a specific role; the Senate motion naming the Gloaming Forum has no stated outcome."
+    }
+   ],
+   "hash": "13502db85640db9f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Morrow/Operus/The Weave": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Its seers are known for radical interpretations, including the belief that places can act as nodes in the net.",
+     "fix": "Attribute this reputation as the material does, to the seers and stargazers of the Arch, or drop it.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"The seers and stargazers of the Arch have a reputation for radical interpretations of this key Urizen philosophy. They are credited as being the source of the school of thought that believes that places as well as people and events act as nodes in the net\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Three Watchers Pass, whose creation, proposed in Spring 383YE, was facilitated by Furia Severia",
+     "fix": "The spire overlooks Three Watchers Pass to Clypion, whose creation was facilitated by Furia Severia. If the report is used, say that in Spring 383YE Furia proposed carving three statues of Highborn soldiers to guard the pass.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The Spring 383YE report says only that \"Furia proposes to employ the koboldi to carve the mountains themselves, to create three statues of Highborn soldiers guarding the pass\". It does not say this proposal was the creation of Three Watchers Pass. The territory page says only that the pass's \"creation was facilitated by Furia Severia\"."
+    }
+   ],
+   "hash": "75e6bb22dc823ef8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Morrow/Peregro/Glorious Fountain of Dawn and Dusk": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "dcdeca061f9b2a0c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Morrow/Ravion/Caves of the Claw": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Spring 379YE the Crystal Architect announced a sinecure there, overseen by the Custodian of the Claw.",
+     "fix": "In Spring 379YE the Crystal Architect announced his intention to create a sinecure there, overseen by the Custodian of the Claw.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Announcement by the Crystal Architect of his intention to create two Sinecures: - The Caves of the Claw, overseen by the Custodian of the Claw in Morrow\""
+    }
+   ],
+   "hash": "3c71b03916d1ff44",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Morrow/Ravion/Phoenix Reach": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the nearby Caves of the Claw",
+     "fix": "the Caves of the Claw in Morrow",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material says only that Morrow \"is also the location of the Caves of the Claw\" and that they were \"excavated by ushabti associated with the citadel of Phoenix Reach\"; it never says the caves are near the citadel."
+    }
+   ],
+   "hash": "975c9c873ed2a45f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Mountains of the Moon/Borenj/Grand Vellut Arena": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ddcd8f393b023e39",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Mountains of the Moon/Borenj/Kamen Quarry": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "a0d38fd022f4eac1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Mountains of the Moon/Naucini/Maze of Zora": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "An army must capture or destroy it before entering the territory's heartlands, as Imperial scouts confirmed in Summer 383YE.",
+     "fix": "An army must destroy or conquer it before moving into the heartlands of Tsark; Imperial scouting in Summer 383YE found entry into the territory incredibly difficult because of the maze.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The 383YE Summer report says only that \"the Empire had cause to scout out the Mountains of the Moon\" and that \"Entry into the territory is incredibly difficult, for it is protected by an incredibly elaborate maze... known locally as the Maze of Zora.\" The capture-or-destroy requirement comes from the territory page, not from the scouts."
+    }
+   ],
+   "hash": "fb207ce99bad05ce",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Mountains of the Moon/Obrotnik/Sentinel's Watchers": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "22e02269a78b7233",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Mountains of the Moon/Obrotnik/Zanaeti Tunnels": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "28111ea277094da3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Mountains of the Moon/Temna/Bisir Meditative Gardens": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the wondrous gardens are held up as its finest example",
+     "fix": "the wondrous Bisir Meditative Gardens exemplify this",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"as exemplified in the wondrous Bisir Meditative Gardens\". The material calls the gardens an example of the region's contemplation, not its finest one."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Temna is, outside Visoko, the region where most time is given to meditation and contemplation",
+     "fix": "Temna appears to be, outside Visoko, the region where most time is given to meditation and contemplation",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"outside of Visoko, this is appears to be the region where the most time is dedicated to meditation and contemplation\". The material hedges this with \"appears to be\"."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "The orcs and humans of the surrounding terraced settlements",
+     "fix": "The orcs and humans of Temna, who tend terraced gardens in a few places",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"In a few places, there are terraced gardens as in Obrotnik to the south, with settlements set around them to tend\". The material describes terraced gardens in a few places across Temna; it does not say these settlements surround the Bisir Meditative Gardens."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "yet live with stoic cheerfulness and considered stillness",
+     "fix": "yet appear to live with stoic cheerfulness and considered stillness",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Still, they appear to live with the same stoic cheerfulness and considered stillness as the rest of the territory\". The material says they appear to live this way."
+    }
+   ],
+   "hash": "800e057ee7a25a91",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Mountains of the Moon/Temna/East Rising": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2feb80bccee3641c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Mournwold/Freemoor/Whittle Hill": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "49a49f953f86a1d8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Mournwold/Greensward/Honour's Rest": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "6e63ba4cb5bb6396",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Necropolis/Fishguard/Abbey of Reconciliation": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "6dc4e9473c5c80c2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
  "town:Necropolis/Longbeach/Crown's Quay": [
   {
    "by": "manual sample, seed 28",
@@ -18191,6 +21330,536 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "98223cf6b8be6b2b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Ossium/Bittershore/Golden Causeway": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Dawnish armies, including the Gryphon's Pride, crossed it",
+     "fix": "Dawnish armies crossed it to invade Ossium, and the Gryphon's Pride also marched across it and conquered.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material says \"the armies of Dawn\" marched across and that \"the Gryphon's Pride marched across the Golden Causeway and into Ossium and conquered\", but it never says the Gryphon's Pride is a Dawnish army. The Dawnish judgement speaks of \"our allies\" crossing the Causeway."
+    }
+   ],
+   "hash": "7f12ce092c01ee3c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Ossium/Bittershore/Kostjyas Respite": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "in Autumn 388YE Dima's Light of Ossium was raised in Bittershore",
+     "fix": "In Autumn 388YE a project to construct Dima's Light of Ossium, a beacon in Bittershore, was described (without confirmation that it was built).",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"388YE Autumn: Construct Dima's Light of Ossium: - Warns of threats against Kostjyas Respite - Establishes a beacon in Bittershore\" lists what the project would do. The material never says it was actually built."
+    }
+   ],
+   "hash": "d2e3e27ca5f83bf6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Ossium/Bonewood/Silent Pines": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "a52e3f4b7fa1afa7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Ossium/Echofell/Tower of the Scorpion": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "34ac9a9e3173c2fb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Ossium/Galath Fields/Lomaa": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "6eb051527c02ca50",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Ossium/Webwood/Fang Tree": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "6d7b89b8d26288eb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Otkodov/Sküld/Imperial Embassy": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2484324216082c91",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Redoubt/Limus/Cargo": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e6d230b81f21cc19",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Redoubt/Naris/Rebekah's Leap": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "9964e6ed714c784b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Redoubt/Optarion/The Court of the White Fountain": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f1046fc0f103d3b9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Redoubt/Tomari/Tabulous": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "8cda09b4d1c0f5a9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Redoubt/Tomari/Unmade": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "80498b0a52957784",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Reikos/Chalcis Mount/High Chalcis": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d12232784375fe9c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Reinos/Bastasor/Crown of Bastasor": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Spring 387YE Imperial forces pushed south through Bastasor towards Grismont Township.",
+     "fix": "In Spring 387YE the Winterfolk, Marchers and Imperial Orcs who had taken Ribeira turned south towards Bastasor and Grismont Township.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "The report says only that the Winterfolk, Marchers and Imperial Orcs weighed the options, one being to \"push south through Bastasor toward Grismont Township\", and that \"the commanders turn south\". It does not say they went through Bastasor. It also calls them \"the invaders\", not \"Imperial forces\"."
+    }
+   ],
+   "hash": "bdff8c14fb553d4b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Reinos/Bastasor/Grismont Township": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "590aacd16dad81e3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Reinos/Cimeira/The Shattered Mask": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5b0fbfdfb54f1a9b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Reinos/Corghosa/The Tiding": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "93fc9486062a5963",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Reinos/Pedreira/Cantera Balanka": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "mostly sent to Jotun projects elsewhere",
+     "fix": "much of it sent to Jotun projects elsewhere",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Much of the white granite is moved out of Reinos to contribute to whatever projects the Jotun are undertaking elsewhere\""
+    }
+   ],
+   "hash": "ba7fdce0fd4b852e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Salt Flats of Sanath/Leen Iskrid/Beacon of Iskrid": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5ac3fe2698a26ddf",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Sarangrave/Bendol/Béantal Dol": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "once held in check by a ring of misshapen, Navarr-patterned warding stones",
+     "fix": "misshapen stones bearing designs somewhat reminiscent of Navarr patterns",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"misshapen stones that circle the region ... which bear carved designs somewhat reminiscent of curling Navarr patterns\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "The Navarr declared it rediscovered in Winter 384YE.",
+     "fix": "A Synod judgement upheld in Winter 384YE declared it rediscovered.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The 384YE Winter Synod Judgement 126 (Upheld) speaks of \"our nation\" and \"the rediscovery of ... Béantal Dol in the Sarangrave\" but does not name the Navarr."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "now a seething vallornheart",
+     "fix": "a vallornheart, quiescent as of Autumn 388YE",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"388YE Autumn: ... The vallorn of Béantal Dol is quiescent.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "by Autumn 388YE the vallorn was again quiescent",
+     "fix": "by Autumn 388YE the vallorn was quiescent",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"the vallorn does not appear quiescent so much as *contained*\"; Autumn 388YE: \"The vallorn of Béantal Dol is quiescent.\""
+    }
+   ],
+   "hash": "2e078bef733d1665",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Sarangrave/Thornfen/Jarangir's Levy": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Sarangrave, a Druj-held marsh controlled by the Marshlizard Clan",
+     "fix": "Jarangir's Levy is a landmark in the Thornfen, the region of the Sarangrave controlled by the Marshlizard Clan of the Druj.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Thornfen is controlled by the Marshlizard Clan of the Druj\" — the material credits the Marshlizard Clan with the Thornfen region only, not the whole Sarangrave."
+    }
+   ],
+   "hash": "e45affdfc4af1d35",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Sarangrave/Thornfen/Path of the Eye": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Through Summer and Autumn 388YE the Axou used it to bring white granite and labourers to rebuild the Tower.",
+     "fix": "Through Summer and Autumn 388YE the Axou moved large amounts of white granite through it to rebuild the Tower of the Skink.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "Summer 388YE: \"the Axou are moving large amounts of white granite into the region through the Path of the Eye... They've also brought in a large number of labourers\". The reports do not say the labourers came through the Path, and Autumn mentions only granite."
+    }
+   ],
+   "hash": "f19a7fd86085d5e7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Sarangrave/Thornfen/Sephals": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "by far the largest settlement in the Sarangrave",
+     "fix": "by far the most significant settlement in the Sarangrave",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"by far the most significant settlement in the Sarangrave - a sprawling stinking almost-city with a population on par with Meade\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Sephals is the sprawling, stinking almost-city of the Marshlizard Clan of the Druj ... one home to the buruk tepel Grahkunuz.",
+     "fix": "Sephals was the almost-city of the Marshlizard Clan, and one manor was home to Grahkunuz, before the Druj lost the Sarangrave.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "Later reports speak of \"the loss of the Sarangrave\" for the Druj and of the Axou \"tearing apart the wrecked city of Sephals\" (388YE Autumn)."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "the Axou were tearing it apart for loot and building materials to rebuild the Tower",
+     "fix": "the Axou were apparently tearing it apart for loot and additional building materials while they rebuilt the Tower",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"They are also apparently involved in tearing apart the wrecked city of Sephals, both to loot it and to provide additional building materials.\""
+    }
+   ],
+   "hash": "dbc252fa04d4205c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Sarangrave/Turan Flats/Turan": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Autumn 388YE Imperial armies passed through, fording the Unnamed River at Turan",
+     "fix": "In Autumn 388YE the warriors of the Axe forded the Unnamed River at Turan on their march to Therunin, while five armies passed through the Turan Flats into the Sanath.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"the warriors of the Axe march to Therunin... Up out of the Turan Flats they go, fording the Unnamed River at Turan\"; separately, \"Five armies march out of northern Sarangrave, through the Turan Flats into the Sanath\" (the Flats, not the town)"
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Its ruler, Het Trakaa, is regarded with superstitious dread",
+     "fix": "Its ruler, Het Trakaa, is viewed with almost superstitious dread by the populace.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"viewed with almost superstitious dread by the populace\""
+    }
+   ],
+   "hash": "b88233a716957fc6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Sarangrave/Whisperwood/The Fingers of the Devourer": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "It was long held by the Thornwasp clan of the Druj",
+     "fix": "The region's woodlands were dominated by the Thornwasp clan of the Druj, and the grove seems to have been the source of much of their wealth.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The woodlands are dominated by the Thornwasp clan of the Druj... The Fingers of the Devourer which seems to be the source of a lot of the Thornwasp clan wealth. Nothing says for how long they held it."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "with control assigned by open auction at the Winter Solstice",
+     "fix": "Mention that the Senate allocated it as Imperial at the Winter Solstice 387YE, with a shortened-term auction set for the Spring Equinox 388YE, rather than presenting only the yearly Winter Solstice auction.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "387YE Winter Solstice Senate sessions: Allocate the Fingers of the Devourer... Outcome: Allocated as Imperial... will be available for auction for a shortened term at the Spring Equinox 388YE."
+    }
+   ],
+   "hash": "abb50fdaaee5ae4a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Sarangrave/Whisperwood/Uklead": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Sentinel Gate opened onto the nearby Uklead Groves",
+     "fix": "In 387YE Autumn the Sentinel Gate could be used to reach the Uklead Groves in central Whisperwood, in an opportunity to claim Whisperwood.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"the Sentinel Gate can be used to access the Uklead Groves in the central Whisperwood\" — nothing says the groves are near the town itself"
+    }
+   ],
+   "hash": "cca5d115bbf20960",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Sarvos/Cigno/Sarvos": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "eb8f57995420ffea",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Sarvos/Foracci/Anvil Library Scriptorium": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "aa040f311b49e202",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "town:Sarvos/Foracci/Rodez": [
@@ -18221,6 +21890,50 @@
    "status": "verified"
   }
  ],
+ "town:Segura/Anduzjasse/Kabalai Palace": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Orcs captured it again in Winter 382YE, but by Summer 387YE Faraden caravans traditionally entered the Empire past it.",
+     "fix": "Orcs captured it in Winter 382YE; a Summer 387YE report notes that most Faraden caravans enter the Empire through Segura, traditionally past the palace. Do not imply it was recovered.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"While their fellows capture the Kabalai Palace and the Garden of Sighs\" (382YE Winter); \"Most Faraden caravans enter the Empire through Segura - traditionally past the Kabalai Palace\" (387YE Summer). Nothing says the palace was retaken or how the caravan route relates to the capture."
+    }
+   ],
+   "hash": "df60649914ec92b5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Segura/Anduzjasse/Longing Circle": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Its potent regio, whose alignment was said to shift, made it a centre of power for three groups of hakima and gave it a dark reputation.",
+     "fix": "Its potent regio, whose alignment was said to shift, made it a centre of power for three groups of hakima, and its link to the Three Sisters, stars of family, loss and regret, gave it a dark reputation.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Connected as those stars are with family, loss and regret they had a dark reputation\": the material ties the dark reputation to the Three Sisters' associations, not to the regio."
+    }
+   ],
+   "hash": "0119ef0bae94e7e1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
  "town:Segura/Sobral Grasses/Anozel": [
   {
    "by": "manual sample, seed 28",
@@ -18246,6 +21959,552 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "771d283a36d777a8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Segura/Sobral Grasses/Ghita's Veils": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "shattered its basalt pillars",
+     "fix": "cracked and broke its basalt pillars, toppling most of them",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Each of the basalt pillars cracked and broke. Some still stand, but most fell into rubble.\""
+    }
+   ],
+   "hash": "8a162a219362209e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Semmerholm/Ferrond/Auvanne": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Auvanne is the most famous town on the windswept heaths of Ferrond",
+     "fix": "Auvanne is probably the most famous town on the windswept heaths of Ferrond",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The most famous is probably **Auvanne**.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "in Spring 386YE new fairs were held there celebrating Empress Vesna",
+     "fix": "in Spring 386YE new fairs were arranged there in celebration of Empress Vesna",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"New fairs are arranged in Dawnguard, Coombe, Culwich and Auvanne.\""
+    }
+   ],
+   "hash": "f92c652adbc9bff2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Semmerholm/Lacuve/Rose Towers": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "04675c5a692dcbce",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Semmerholm/Lacuve/The Golden Causeway": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "A statue honouring Eleonaris and the Knights of Glory, completed before the Autumn Equinox 384YE, faces its southern gate.",
+     "fix": "A statue honouring Eleonaris and the Knights of Glory was originally built facing its southern gate, completed shortly before the Autumn Equinox 384YE, and was then ceded to the Lady of the Pennants.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "\"Originally built on a promontory facing the southern gate of the Golden Causeway is a glorious statue... completed shortly before the Autumn Equinox 384YE, the statue was ceded to the *Lady of the Pennants*.\""
+    }
+   ],
+   "hash": "afe333f1e9ca7e43",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Semmerholm/Ulvenholm/The Pits of Brychel": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "none of whom were ever found",
+     "fix": "No sign of the scholars remained once the Druj were driven out of the territory.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"No sign of the raiders or the scholars remained once the Druj were driven out of the territory\""
+    }
+   ],
+   "hash": "999d67ac3f2ab65f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Sermersuaq/Stark/Fortress of Kalant": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "built by Igya Olgafsdottir for the Jarl of Kierheim",
+     "fix": "apparently built by Igya Olgafsdottir for the Jarl of Kierheim",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Apparently built by Igya Olgafsdottir for the Jarl of Kierheim\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Imperial armies gathered here in Summer and Autumn 385YE before offensives west into Tromsa.",
+     "fix": "Imperial armies gathered here in Summer 385YE for a coming offensive, and again in Autumn 385YE before driving west into Tromsa.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "Summer 385YE: \"plans are finalised for the coming offensive\" (no direction given); only Autumn 385YE says \"Imperial troops cross the southern arm of the Lansipari, and drive west into Tromsa.\""
+    }
+   ],
+   "hash": "de4b788b8c7d06d5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Sermersuaq/Stark/The Sentinel's Rest": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "29bebd69e957d682",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Sermersuaq/Suaq Fount/Face of Ikka": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "an Imperial raid in 383YE seriously damaged their operations there",
+     "fix": "An Imperial raid later seriously damaged their operations there (reported in Winter 384YE).",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The raid was planned in '383YE Autumn: ... winds of war', but the outcome comes from '384YE Winter: ... the Empire launched a daring raid against the mine, seriously damaging the Jotun operations there'. The material never gives the year the raid took place."
+    }
+   ],
+   "hash": "733d65b35ac08ef0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Sermersuaq/Suaq Fount/The Pride of Ikka's Tears": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "26d990290762ad5b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Sermersuaq/Suaq Wastes/The Hall of the Hunters": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "a desolate tundra region of Sermersuaq",
+     "fix": "a fairly desolate tundra region of Sermersuaq",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The wastes, like the Suaq Fount, are fairly desolate - there are few permanent settlements here but the tundra is littered with well known camping sites\""
+    }
+   ],
+   "hash": "f17ecf16319ea55c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Skallahn/Eyrarfell/Steelweaver's Crucible": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Its master is a four-armed bronze construct of the Autumn realm",
+     "fix": "Its master is said to be a four-armed bronze living statue, apparently one of the constructs of the Autumn realm.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The master of the Crucible is said to be a living statue\"; \"what appears to be one of the constructs of the Autumn realm\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "served by the Frostöxi yegarra",
+     "fix": "the Frostöxi yegarra are one of the groups linked with it.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"They are one of the groups linked with the Steelweaver's Crucible\""
+    }
+   ],
+   "hash": "1a13c6c0698cb660",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Skallahn/Eyrarfell/The Shining Caverns": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "283f5364af59ea48",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Skallahn/Ulfrsmoor/Temple of Ulfrskelf": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c8c42f0433dac0d7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Skarsind/Gildermark/Sorrowful Tunnels": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "reputedly home to a troll, whose dolorous aura overwhelms visitors with melancholy",
+     "fix": "Reputedly home to an ancient troll, and known for a dolorous aura that overwhelms visitors with melancholy. The material never says the aura comes from the troll.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The \"Sorrowful Tunnels\" already had a poor reputation due to the dolorous aura that plagued anyone who tried to explore them ... by all accounts was, or is, home to an ancient troll."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "with the Legion's Rookery amended to halve the cost of additional mithril",
+     "fix": "Note that the Senate amended the Rookery in Winter 387YE to halve the cost of additional mithril, but that the Unshackled Assembly then upheld a judgement opposing this, so the change may not stand.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "388YE Spring: \"The Senate voted to amend the Rookery to support hiring miners for the newly established Sorrowful Tunnels, but the Unshackled Assembly upheld a judgement by Bloodcrow Meep with a greater majority that made clear that the …\""
+    }
+   ],
+   "hash": "77470a5b14289b68",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Skarsind/Pakaanan's Pass/Krampushall": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "aa8a5ae014847120",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Skarsind/Skogei Glens/Skogei": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7f14f31844e517da",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Skarsind/Skogei Glens/Sylvihrafn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "04df9a97cb7f726e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Skarsind/Skogei Glens/The Will of the Wintermark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1a6c9b02095454c4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Skarsind/Solvihill/Solvi": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "3e5b9e189449cd68",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Skarsind/Southpine/Ossuary": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Commissioned by the Senate in Winter 385YE",
+     "fix": "Commissioned by the Senate in Winter 384YE",
+     "problem": "contradicted",
+     "severity": "major",
+     "wiki_says": "\"384YE Winter: 384YE Winter Solstice Senate sessions: Construct Ossuary Temple (Passed)\""
+    }
+   ],
+   "hash": "0a97d8dfce0bea8b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "town:Skarsind/Southpine/Torfast": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e4d6f1354b2dfc2b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Spiral/Ankra/Spire of Endless Horizen": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "395757e8e4dbbd22",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Spiral/Apulus/Apulian": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Merchant Prince Kaliact rebuilt it in white granite with mithril weaves, granite walls, extensive docks and a palace",
+     "fix": "After control passed back and forth and the Grendel rebuilt the docks and many buildings, Merchant Prince Kaliact spent white granite to restore it. It now has granite walls, extensive docks, mithril weaves and a palace that is a rank one fortification.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"The Grendel seem to see it as a prize, rebuilding the docks and many of the buildings. When Merchant Prince Kaliact took control of Spiral, she spent white granite like water to restore Apulian.\" The city has \"a melange of architectural styles both Grendel and Urizen\"; the mithril weaves were \"built with the aid of Urizen scholars\"."
+    }
+   ],
+   "hash": "c18544ce3c1552ec",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Spiral/Cinion/Ossen's Spire": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Ossen's Spire is a ruined spire in Cinion ... and stands not far from the Block",
+     "fix": "Ossen's Spire was a ruined spire in Cinion, near where the Block now stands; its ruins were torn apart in Winter 380YE.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"Most of the ruined spires - including the fire-damaged ruins of Ossen's Spire - were completely overrun by vines and trees, torn apart\" (Winter 380YE); \"almost all the ruined spires are now gone\""
+    }
+   ],
+   "hash": "135c13fee4689a13",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Spiral/Ossuary/Twilight Gate": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "87553d3caf806299",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Tassato/Cascatas/Sapphire Stair": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "493f0e4ed59e59a3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:The Barrens/Bitter Strand/The Fangs": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "are mined for mithril despite constant flooding",
+     "fix": "are mined for mithril despite the constant threat of flooding",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"the constant threat of flooding and the natural difficulty of mining at sea mean the Rahvin are exploiting only a fraction of the potential of this resource\""
+    }
+   ],
+   "hash": "84c56e217ea9cec3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:The Barrens/Dawnguard/White Bear": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "50794c14bc634e83",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:The Barrens/Hope's Rest/Dourfell Keep": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "built around a strong Spring regio",
+     "fix": "The keep appeared to surround a strong Spring regio.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"the castle itself appeared to surround a strong Spring regio\""
+    }
+   ],
+   "hash": "cf7763261ad56197",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "town:The Barrens/The Bleaks/Last Battle Wayhouse": [
@@ -18310,6 +22569,157 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e47d2fc0092ecb3d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Therunin/East Ashes/The Docks at Feverwater": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f67ebf8162bd35e5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Therunin/Peakedge Song/Peakedge Stead": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "725df53cb62cfadb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Tromsa/Majastind/Kirkja of Ulvenwar": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "dedicated to the name of Ulvenwar, eldest of the faðir",
+     "fix": "dedicated to the name of the eldest of the faðir (without naming Ulvenwar as that figure)",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material says the Jarl is \"dedicated to the name of the eldest of the faðir\" and separately that shrines are \"dedicated to the name of Ulvenwar\", \"the Jotun ancestor\". It never says Ulvenwar is the eldest of the faðir."
+    }
+   ],
+   "hash": "e9a0f1d4f2dfa7f7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Tromsa/Majastind/Mount Majastind": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "cb5ded9c1ed2fda7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Tromsa/Nemfjord/Skaldi's Watch": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "estimated to provide 22 wains of white granite and good quality stone to the Jotun each season",
+     "fix": "The 22-wain estimate covers white granite only. The text should say it is estimated to provide 22 wains of white granite each season and that the quarry also supplies good quality stone to the Jotun.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Estimates suggest Skaldi's Watch provides 22 wains of white granite each season.\" The stone is mentioned separately: \"a rich quarry that provides white granite and good quality stone to the Jotun.\""
+    }
+   ],
+   "hash": "f037f8962843efda",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Upwold/Ashbrook/The Woldstone": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d355094a09605c57",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Upwold/Birchland/Good Leaf Gardens": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "It was raised as a sinecure by Senate commission in Autumn 382YE",
+     "fix": "The Senate passed a motion to construct it as a sinecure in Autumn 382YE.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "The Autumn 382YE Senate list shows the motion \"Construct Good Le...\" as Passed. The commissions list says only that commissions \"were announced during the Summer Solstice\" (outcome not stated). Nothing dates the completion of the building to Autumn 382YE."
+    }
+   ],
+   "hash": "81f20c4482b7013e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Upwold/Stock March/Mumford": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "which ends with the crowning of the \"Earl of Mumford\" in a vat of beer",
+     "fix": "At the end of the fair, one of the entertainers is crowned with a wreath of daisies at the standing stones and then dumped into a vat of beer as the \"Earl of Mumford\".",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"one or another of their number is carried up to the standing stones and crowned with a wreath of daisies before being dumped unceremoniously into a vat of beer\""
+    }
+   ],
+   "hash": "f3bf75eaba722c8c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "town:Upwold/Stock March/the Mummers": [
@@ -18367,6 +22777,259 @@
     "(its request)"
    ],
    "status": "minor_only"
+  }
+ ],
+ "town:Upwold/The Heath/Sutton Stone Quarries": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "and are counted the most significant location in the region",
+     "fix": "and are probably the most significant location in the region, though Redston rivals it.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The most significant location here is probably the Sutton Stone Quarries, although historians would argue that the village of Redston would give it a run for its money.\""
+    }
+   ],
+   "hash": "238cdec3ec202759",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Verthandi/Askja/Stone Forest": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "its earth is supernaturally fertile",
+     "fix": "its earth seems supernaturally fertile",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"While the trees themselves appear dead, the earth itself seems supernaturally fertile.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "the whole area serves as a vast herb garden",
+     "fix": "the whole area appears to be a vast herb garden",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The entire area appears to be a massive herb garden.\""
+    }
+   ],
+   "hash": "e900616d983fad1e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Verthandi/Hengill/Lake Dauthötter": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ed264cb11b13cfa9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Verthandi/Yurah/Feyanksyothen": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "729ee6918858b2e0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Verthandi/Yurah/Virt Sasuihk Ussa": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "in the Thule-held territory of Verthandi",
+     "fix": "in the territory of Verthandi (without stating who holds it)",
+     "problem": "unsupported",
+     "severity": "major",
+     "wiki_says": "The material gives only \"territory of Verthandi\" and says the waterfall \"appears to be an object of veneration by some of the Thule\"; it never says who holds the territory."
+    }
+   ],
+   "hash": "e1e6af2c4bbd7bfb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "town:Volodmartz/Brez/Void": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b0f2354affe55ebb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Volodmartz/Murupa/Alderei's Run": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "it is known for trade in battlefield relics",
+     "fix": "The region around it has a brisk trade in items scoured from the old battlefields, of which Alderei's Run is the largest.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"There is also a brisk trade in items scoured from the old battlefields, where Varushkan and Imperial forces fought Alderei's armies. The valley known as Alderei’s Run is the largest of these battlefields\". The trade is described for central Volodmartz's battlefields generally, not as something the Run itself is known for."
+    }
+   ],
+   "hash": "137dff95c0bd6752",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Volodmartz/Opascari/Sungold Pass": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "17179f24ca83f110",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Zenith/Iteri/Crucible of Fate": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "By Summer 388YE the Northern Way let it boost the Legacy's output and upgrade personal resources.",
+     "fix": "A Summer 388YE report says that constructing the Northern Way would enable the Crucible to boost the Legacy's output and upgrade personal resources.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "388YE Summer: Construct the Northern Way: ... - Enables the Crucible of Fate to boost the output of the Legacy and upgrade personal resources (the material lists this as an effect of constructing the road; it does not confirm the road was built, and 387YE Winter only says a road 'could bring significant benefits')"
+    }
+   ],
+   "hash": "28d6c623f98aa974",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Zenith/Iteri/Utique": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "with Iteri under Druj occupation",
+     "fix": "Leave out the claim that Iteri is occupied, or say that the Druj held a slave camp in the region.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material says only that \"the Druj conquered the spire toward the end of 381YE\" and mentions a Druj-held \"Ceramic Meander Slave Camp\"; it never says Iteri as a whole is under Druj occupation."
+    }
+   ],
+   "hash": "d06cd5924f465e5a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Zenith/Occursion/Bountiful Autumn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c7fa4952e05f26a2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Zenith/Occursion/Starlight Drift of Shimmering Snow": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "616d63cc2fdbc88d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Zenith/Occursion/Tower of the Fall": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Tower of the Fall is a spire in Occursion, Zenith",
+     "fix": "The Tower of the Fall is a landmark in Occursion, Zenith",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material calls it a landmark and a tower, \"built as a retreat for just such an exploration of the inner magic of the spirit\". Spires are mentioned only as a general feature of the region (\"Occursion was home to spires dedicated to religious philosophy\"); the Tower itself is never called a spire."
+    }
+   ],
+   "hash": "22763182a5e76faf",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Zenith/Proceris/Storm Vault": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5527e513ea977690",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ]
 }
