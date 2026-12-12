@@ -1,0 +1,2212 @@
+{
+ "records": [
+  {
+   "id": "town:Mountains of the Moon/Temna/Bisir Meditative Gardens",
+   "type": "town",
+   "text": "The Bisir Meditative Gardens are a celebrated landmark in Temna, a barren, hilly region to the north-east of Tsark in the Mountains of the Moon. Temna is, outside Visoko, the region where most time is given to meditation and contemplation, and the wondrous gardens are held up as its finest example. The orcs and humans of the surrounding terraced settlements work hard for their food yet live with stoic cheerfulness and considered stillness.",
+   "page": "Mountains of the Moon",
+   "problems": [
+    {
+     "claim": "the wondrous gardens are held up as its finest example",
+     "kind": "overstated",
+     "material": "\"as exemplified in the wondrous Bisir Meditative Gardens\". The material calls the gardens an example of the region's contemplation, not its finest one.",
+     "severity": "minor",
+     "should_say": "the wondrous Bisir Meditative Gardens exemplify this",
+     "n": 0
+    },
+    {
+     "claim": "Temna is, outside Visoko, the region where most time is given to meditation and contemplation",
+     "kind": "overstated",
+     "material": "\"outside of Visoko, this is appears to be the region where the most time is dedicated to meditation and contemplation\". The material hedges this with \"appears to be\".",
+     "severity": "minor",
+     "should_say": "Temna appears to be, outside Visoko, the region where most time is given to meditation and contemplation",
+     "n": 1
+    },
+    {
+     "claim": "The orcs and humans of the surrounding terraced settlements",
+     "kind": "unsupported",
+     "material": "\"In a few places, there are terraced gardens as in Obrotnik to the south, with settlements set around them to tend\". The material describes terraced gardens in a few places across Temna; it does not say these settlements surround the Bisir Meditative Gardens.",
+     "severity": "minor",
+     "should_say": "The orcs and humans of Temna, who tend terraced gardens in a few places",
+     "n": 2
+    },
+    {
+     "claim": "yet live with stoic cheerfulness and considered stillness",
+     "kind": "overstated",
+     "material": "\"Still, they appear to live with the same stoic cheerfulness and considered stillness as the rest of the territory\". The material says they appear to live this way.",
+     "severity": "minor",
+     "should_say": "yet appear to live with stoic cheerfulness and considered stillness",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "town:Sarangrave/Bendol/Béantal Dol",
+   "type": "town",
+   "text": "Béantal Dol is the ruined Terunael city at the heart of Bendol in the Sarangrave, now a seething vallornheart once held in check by a ring of misshapen, Navarr-patterned warding stones. The Navarr declared it rediscovered in Winter 384YE. In Summer 388YE the Tainted Basilisk roused the vallorn and the warding stones could not be saved, but Imperial heroes stemmed the tide in Bloodwater Marsh, and by Autumn 388YE the vallorn was again quiescent.",
+   "page": "Sarangrave",
+   "problems": [
+    {
+     "claim": "once held in check by a ring of misshapen, Navarr-patterned warding stones",
+     "kind": "overstated",
+     "material": "\"misshapen stones that circle the region ... which bear carved designs somewhat reminiscent of curling Navarr patterns\"",
+     "severity": "minor",
+     "should_say": "misshapen stones bearing designs somewhat reminiscent of Navarr patterns",
+     "n": 0
+    },
+    {
+     "claim": "The Navarr declared it rediscovered in Winter 384YE.",
+     "kind": "unsupported",
+     "material": "The 384YE Winter Synod Judgement 126 (Upheld) speaks of \"our nation\" and \"the rediscovery of ... Béantal Dol in the Sarangrave\" but does not name the Navarr.",
+     "severity": "minor",
+     "should_say": "A Synod judgement upheld in Winter 384YE declared it rediscovered.",
+     "n": 1
+    },
+    {
+     "claim": "now a seething vallornheart",
+     "kind": "contradicted",
+     "material": "\"388YE Autumn: ... The vallorn of Béantal Dol is quiescent.\"",
+     "severity": "minor",
+     "should_say": "a vallornheart, quiescent as of Autumn 388YE",
+     "n": 2
+    },
+    {
+     "claim": "by Autumn 388YE the vallorn was again quiescent",
+     "kind": "unsupported",
+     "material": "\"the vallorn does not appear quiescent so much as *contained*\"; Autumn 388YE: \"The vallorn of Béantal Dol is quiescent.\"",
+     "severity": "minor",
+     "should_say": "by Autumn 388YE the vallorn was quiescent",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "town:Sarangrave/Thornfen/Sephals",
+   "type": "town",
+   "text": "Sephals is the sprawling, stinking almost-city of the Marshlizard Clan of the Druj in the Thornfen, by far the largest settlement in the Sarangrave. It squats beneath the Tower of the Skink, with wattle-and-daub slave hovels around a few limestone and marble manors, one home to the buruk tepel Grahkunuz. By Autumn 388YE the city lay wrecked, and the Axou were tearing it apart for loot and building materials to rebuild the Tower.",
+   "page": "Sarangrave",
+   "problems": [
+    {
+     "claim": "by far the largest settlement in the Sarangrave",
+     "kind": "overstated",
+     "material": "\"by far the most significant settlement in the Sarangrave - a sprawling stinking almost-city with a population on par with Meade\"",
+     "severity": "minor",
+     "should_say": "by far the most significant settlement in the Sarangrave",
+     "n": 0
+    },
+    {
+     "claim": "Sephals is the sprawling, stinking almost-city of the Marshlizard Clan of the Druj ... one home to the buruk tepel Grahkunuz.",
+     "kind": "contradicted",
+     "material": "Later reports speak of \"the loss of the Sarangrave\" for the Druj and of the Axou \"tearing apart the wrecked city of Sephals\" (388YE Autumn).",
+     "severity": "minor",
+     "should_say": "Sephals was the almost-city of the Marshlizard Clan, and one manor was home to Grahkunuz, before the Druj lost the Sarangrave.",
+     "n": 1
+    },
+    {
+     "claim": "the Axou were tearing it apart for loot and building materials to rebuild the Tower",
+     "kind": "overstated",
+     "material": "\"They are also apparently involved in tearing apart the wrecked city of Sephals, both to loot it and to provide additional building materials.\"",
+     "severity": "minor",
+     "should_say": "the Axou were apparently tearing it apart for loot and additional building materials while they rebuilt the Tower",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Hahnmark/Kronemark",
+   "type": "place_overview",
+   "text": "Kronemark is the flattest part of Hahnmark, a stretch of downs covered in fishing villages and farms clustered around the icy lake Kronevann and the streams linking it to Bruckland's lakes. Its best-known settlement, Kronehal, is claimed as the home of Sigrid Alvsdottir, the Steinr champion who slew the troll warleader Vatr. The region also holds the Sungate, a lethal, unapproachable regio on the hill that once bore the Tower of the Eagle.",
+   "page": "Hahnmark",
+   "problems": [
+    {
+     "claim": "a stretch of downs covered in fishing villages and farms clustered around the icy lake Kronevann and the streams linking it to Bruckland's lakes",
+     "kind": "overstated",
+     "material": "\"the downs of Kronemark are a patchwork of fishing villages and farms. The largest settlements sprawl around the shore of the icy lake Kronevann, or along the many streams that connect it to its sister lakes in Bruckland.\"",
+     "severity": "minor",
+     "should_say": "A patchwork of fishing villages and farms, whose largest settlements sprawl around the shore of Kronevann or along the streams linking it to its sister lakes in Bruckland.",
+     "n": 0
+    },
+    {
+     "claim": "Its best-known settlement, Kronehal",
+     "kind": "overstated",
+     "material": "\"The best known of the settlements on the Kronevann is Kronehal.\"",
+     "severity": "minor",
+     "should_say": "The best-known settlement on the Kronevann is Kronehal.",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Miekarova/Mieriada",
+   "type": "place_overview",
+   "text": "Mieriada is a forested region of Miekarova in Varushka, known for rich veins of orichalcum in its mountains and for the Painted Caves and the Night Quarry. Its best-known vale, Wendell's Hope on the shores of the Coldmere, grew up around a tavern that is a place of pilgrimage for the dedicates of Courage. The area around the town of Tolvi is home to many dubik.",
+   "page": "Miekarova",
+   "problems": [
+    {
+     "claim": "Mieriada is a forested region of Miekarova in Varushka",
+     "kind": "misleading_omission",
+     "material": "387YE Autumn: Miekarova/Mieriada: taken by Thule (from Varushka) - Listed as Thule-held and ceded; \"The Thule took Mieriada along with the Night Quarry...\"",
+     "severity": "minor",
+     "should_say": "Mieriada is a forested region of Miekarova, ceded by Varushka to the Thule in 387YE Autumn.",
+     "n": 0
+    },
+    {
+     "claim": "grew up around a tavern that is a place of pilgrimage for the dedicates of Courage",
+     "kind": "unsupported",
+     "material": "\"Wendell’s Hope is a mining vale that grew up around a tavern and trading post. It is unusual in that its boyar is traditionally the owner of the largest tavern in the vale, which is a place of pilgrimage for the dedicates of Courage.\"",
+     "severity": "minor",
+     "should_say": "Wendell's Hope is a mining vale that grew up around a tavern and trading post; its largest tavern is a place of pilgrimage for the dedicates of Courage.",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Sarangrave/Whisperwood",
+   "type": "place_overview",
+   "text": "Whisperwood is a forested region in the south of Sarangrave, its southern borders rising steeply into a great plateau next to the Mountains of the Moon and Tsark. The Thornwasp clan of the Druj long dominated these woods. The weirwood grove called the Fingers of the Devourer lies in the west, while the east holds farms worked beneath the trees. At its centre stands Uklead, whose Thornwasp palace has unusually tall towers.",
+   "page": "Sarangrave",
+   "problems": [
+    {
+     "claim": "a great plateau next to the Mountains of the Moon and Tsark",
+     "kind": "contradicted",
+     "material": "\"which borders the Mountains of the Moon - the isolated nation of Tsark\"",
+     "severity": "minor",
+     "should_say": "a great plateau bordering the Mountains of the Moon, the isolated nation of Tsark (one place, not two)",
+     "n": 0
+    },
+    {
+     "claim": "whose Thornwasp palace has unusually tall towers",
+     "kind": "overstated",
+     "material": "\"is notable because unlike most Druj towns and villages it has several tall towers rather than being largely one-and-two storey ramshackle buildings\"",
+     "severity": "minor",
+     "should_say": "whose Thornwasp palace is unusual among Druj settlements in having several tall towers",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Skarsind/Gildermark",
+   "type": "place_overview",
+   "text": "Gildermark is one of the more fertile and populous regions of Skarsind, centred on the town of Gildenheim, rebuilt by the Imperial Orcs as an administrative centre above an icy underworld cavern. Largely stripped of trees, it holds the Brilliant Shore white granite quarry, the Ethengraw Black Forge, the Red Blade Memorial, the Halls of Worth and the troll-haunted Sorrowful Tunnels.",
+   "page": "Skarsind",
+   "problems": [
+    {
+     "claim": "the troll-haunted Sorrowful Tunnels",
+     "kind": "overstated",
+     "material": "\"a deep delve that predates the foundation of Wintermark which by all accounts was, or is, home to an ancient troll\"; later \"centuries-old troll ruins\"",
+     "severity": "minor",
+     "should_say": "the Sorrowful Tunnels, said to have been (or still be) home to an ancient troll",
+     "n": 0
+    },
+    {
+     "claim": "rebuilt by the Imperial Orcs as an administrative centre",
+     "kind": "overstated",
+     "material": "\"The town has been largely rebuilt by the Imperial Orcs, and serves as an administrative centre\"",
+     "severity": "minor",
+     "should_say": "largely rebuilt by the Imperial Orcs and serving as an administrative centre",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Tassato/Tassato Regario",
+   "type": "place_overview",
+   "text": "Tassato Regario is the eastern half of Tassato, a city on the Vassa, and is best known for its workshops, magicians and printers. The Empire's first printing presses were built here. It is home to the University of Tassato and the School of Epistemology, founded by the Exemplar Avigliana. The Regarian Walls parklands surround it, beyond which secretive guilds cultivate the iridescent butterfly.",
+   "page": "Tassato",
+   "problems": [
+    {
+     "claim": "is best known for its workshops, magicians and printers",
+     "kind": "overstated",
+     "material": "\"Tassato Regario, is best known for its workshops and magicians.\" Printers are mentioned separately (\"There are several printers in Regario\"), not as part of what it is best known for.",
+     "severity": "minor",
+     "should_say": "is best known for its workshops and magicians, and has several printers",
+     "n": 0
+    },
+    {
+     "claim": "The Regarian Walls parklands surround it",
+     "kind": "overstated",
+     "material": "\"it is also surrounded to the east and south by wide parklands often referred to as the Regarian Walls\"",
+     "severity": "minor",
+     "should_say": "The Regarian Walls parklands lie to its east and south",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Verthandi/Hengill",
+   "type": "place_overview",
+   "text": "Hengill is a region of cold plains in Verthandi, with stretches of woodland and hills, especially in the north. Its wild woods, rare in Otkodov outside Sküld, bear what look like orcish faces carved into the trunks. The one major settlement, Samkǒma, lies on the northern shore of Lake Dauthötter, which rarely freezes solid, and nearby stands the Wheel of Sighs, an enigmatic place of punishment.",
+   "page": "Verthandi",
+   "problems": [
+    {
+     "claim": "Its wild woods ... bear what look like orcish faces carved into the trunks.",
+     "kind": "overstated",
+     "material": "\"several report what look to be orcish faces carved into their trunks\"",
+     "severity": "minor",
+     "should_say": "Scouts report what look like orcish faces carved into the trunks of its wild woods.",
+     "n": 0
+    },
+    {
+     "claim": "the Wheel of Sighs, an enigmatic place of punishment",
+     "kind": "overstated",
+     "material": "\"an enigmatic locale that appears to serve as a place of punishment\"",
+     "severity": "minor",
+     "should_say": "the Wheel of Sighs, an enigmatic place that appears to serve as a place of punishment",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Kahraman",
+   "type": "place_overview",
+   "text": "Kahraman is a Brass Coast territory of barren, broken mountains, known as the cinnabar hills, where the Freeborn pan precious metals and minerals from fast-flowing streams, and of wind-carved grass plains to the south where herds graze and communities shelter from the cold Delés wind in sunken tents. It holds the Great Mine of Briante, the story-covered walls of Damata, the Gilded Peak and the Azure Chorus.",
+   "page": "Kahraman",
+   "problems": [
+    {
+     "claim": "where the Freeborn pan precious metals and minerals from fast-flowing streams",
+     "kind": "unsupported",
+     "material": "\"here, the Freeborn find precious metals and minerals, often as sediment lying in the streambeds.\" The material does not say how they are extracted; panning is not mentioned.",
+     "severity": "minor",
+     "should_say": "where the Freeborn find precious metals and minerals, often as sediment in the streambeds",
+     "n": 0
+    },
+    {
+     "claim": "wind-carved grass plains to the south",
+     "kind": "unsupported",
+     "material": "\"sweeping grass plains, a seemingly desolate landscape dotted with strange rock formations shaped by the wind\". It is the rock formations that are wind-shaped, not the plains.",
+     "severity": "minor",
+     "should_say": "sweeping grass plains to the south, dotted with wind-shaped rock formations",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Liathaven",
+   "type": "place_overview",
+   "text": "Liathaven is an ancient western forest lying between the Freeborn mountains of Kahraman and Bregasland in the Marches, a spur of a far larger wood. It is known for immense, millennia-old trees, large wildlife such as forest lions and dire beasts, and heavy storms. Terunael ruins and the Navarr pilgrimage site of Liaven's Dance lie within it, while the vallorn still infests Liath's Heart.",
+   "page": "Liathaven",
+   "problems": [
+    {
+     "claim": "It is known for immense, millennia-old trees",
+     "kind": "overstated",
+     "material": "\"There are immense trees in parts of Liathaven that are believed to be thousands of years old\"",
+     "severity": "minor",
+     "should_say": "It is known for immense trees in parts of the forest, believed to be thousands of years old.",
+     "n": 0
+    },
+    {
+     "claim": "the Navarr pilgrimage site of Liaven's Dance lie within it",
+     "kind": "misleading_omission",
+     "material": "\"In its heyday it was a regular place of pilgrimage for Navarr practitioners of the Way... Its loss to the Jotun was a blow to the Navarr, and thanks to the ongoing chaos in the territory it has never been conclusively recovered.\"",
+     "severity": "minor",
+     "should_say": "Liaven's Dance, once a Navarr place of pilgrimage, lies within it.",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "town:Madruga/Lightsea/Quzar",
+   "type": "town",
+   "text": "Quzar is a bustling port town of white towers and stained glass in Lightsea, Madruga, often called the soul of the Brass Coast and one of its oldest settlements. Long a midsummer gathering place for hakima, it became home to a large magical community, many versed in Autumn magic, after the Parador of Salt and Sand was built there in Winter 384YE. Plundered by the Grendel in 381YE and magically restored in 382YE, it later suffered Children of Wrecks attacks and flooding.",
+   "page": "Madruga",
+   "problems": [
+    {
+     "claim": "often called the soul of the Brass Coast",
+     "kind": "overstated",
+     "material": "\"is sometimes described as the soul of the Brass Coast\"",
+     "severity": "minor",
+     "should_say": "sometimes described as the soul of the Brass Coast",
+     "n": 0
+    },
+    {
+     "claim": "after the Parador of Salt and Sand was built there in Winter 384YE",
+     "kind": "overstated",
+     "material": "\"384YE Winter Solstice Senate sessions: Construct Parador Salt and Sand (outcome not stated): I announce the construction of the Parador of Salt and Sand\"; the territory page says only \"Since the completion of the Parador of Salt and Sand\" and gives no completion date",
+     "severity": "minor",
+     "should_say": "after the Parador of Salt and Sand, whose construction was announced in Winter 384YE, was completed there",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "town:Miekarova/Miechernya/Mormyk",
+   "type": "town",
+   "text": "Mormyk is a fortified trade-town in Miechernya, the furthest western vale of Miekarova and closest to Skarsind, long known for good relations with Krysse and for guarding the road from Varushka to Skarsind. Since Miechernya was ceded to the Thule under the Sermersuaq treaty in 383YE, most Varushkan inhabitants have left, and the town now serves as the seat of the warlock Vatnafjöll, who oversees settlement by the orcs of Otkodov.",
+   "page": "Miekarova",
+   "problems": [
+    {
+     "claim": "Mormyk is a fortified trade-town in Miechernya, the furthest western vale of Miekarova",
+     "kind": "contradicted",
+     "material": "\"In Mierchernya, Mormyk was the furthest western vale and closest to the territory of Skarsind.\"",
+     "severity": "minor",
+     "should_say": "Mormyk, not Miechernya, is the vale: Mormyk is the furthest western vale in Miechernya, closest to Skarsind.",
+     "n": 0
+    },
+    {
+     "claim": "long known for good relations with Krysse and for guarding the road from Varushka to Skarsind",
+     "kind": "misleading_omission",
+     "material": "\"It enjoyed a long history of good relations with the people of Krysse... This came to an end with the fall of Skarsind to the Thule in 373YE.\" Also: \"At one point, the trading vale of Mormyk protected the road from Varushka to Skarsind.\"",
+     "severity": "minor",
+     "should_say": "It once had long-standing good relations with Krysse and guarded the road to Skarsind, but this ended with the fall of Skarsind to the Thule in 373YE.",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "town:Mitwold/Golden Downs/Silent Giant",
+   "type": "town",
+   "text": "The Silent Giant is a standing stone in the Golden Downs of Mitwold, the largest of several stones that mark old farm boundaries there. It watches over the rich fields around the village of Hay and is itself watched over by the Keeper of the Golden Fields. In Winter 387YE, as the Jotun advanced across Mitwold, Poena, a herald of Tharim, visited the stone seeking Nicolas Reaper, the Keeper, and the other Upwold landskeepers.",
+   "page": "Mitwold",
+   "problems": [
+    {
+     "claim": "the largest of several stones that mark old farm boundaries there",
+     "kind": "unsupported",
+     "material": "\"Several other stones mark the old boundaries of one farm or another but the Silent Giant is the largest.\" The material says the other stones mark farm boundaries, not that the Silent Giant itself does.",
+     "severity": "minor",
+     "should_say": "the largest of several standing stones there, the others marking the old boundaries of one farm or another",
+     "n": 0
+    },
+    {
+     "claim": "Poena, a herald of Tharim, visited the stone seeking Nicolas Reaper, the Keeper, and the other Upwold landskeepers",
+     "kind": "overstated",
+     "material": "\"visits the Silent Giant apparently looking for Nicolas Reaper (the Keeper of the Golden Fields) and the rest of the Upwold landskeepers\"",
+     "severity": "minor",
+     "should_say": "visited the stone, apparently looking for Nicolas Reaper, the Keeper, and the other Upwold landskeepers",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "town:Morrow/Operus/Spire of Golden Wood",
+   "type": "town",
+   "text": "The Spire of Golden Wood is one of the richest spires in Urizen. It overlooks the Canterspire Circle weirwood forest on the lower slopes of Operus in Morrow, owns rich farms and beggarwood forests, and is known for fine mutton and delicate yellow dyes made from local heather. In Winter 385YE the Rising Tide took up residence there, and the Synod commended the spire for its role in an opportunity to build the Gloaming Forum, a ministry to buy weirwood.",
+   "page": "Morrow",
+   "problems": [
+    {
+     "claim": "In Winter 385YE the Rising Tide took up residence there",
+     "kind": "overstated",
+     "material": "\"Much of the group takes up residence at the Spire of Golden Wood\"",
+     "severity": "minor",
+     "should_say": "In Winter 385YE much of the Rising Tide took up residence there",
+     "n": 0
+    },
+    {
+     "claim": "the Synod commended the spire for its role in an opportunity to build the Gloaming Forum",
+     "kind": "overstated",
+     "material": "Judgement 148 (Upheld): \"The Rising Tide have presented excellent options for improving the Prosperity of Morrow. We commend them, the people of Canterspire Circle and the Spire of Golden Wood... They have presented an opportunity to build a ministry allowing the purchase of weirwood\". The judgement does not name the Gloaming Forum or credit the spire with a specific role; the Senate motion naming the Gloaming Forum has no stated outcome.",
+     "severity": "minor",
+     "should_say": "the Synod commended the Rising Tide, the people of Canterspire Circle and the Spire of Golden Wood, recognising the Rising Tide's opportunity to build a ministry to buy weirwood",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "town:Morrow/Operus/The Weave",
+   "type": "town",
+   "text": "The Weave is one of the oldest spires in Urizen, standing in the hill region of Operus in Morrow and dedicated to the study of the Net of the Heavens. Its seers are known for radical interpretations, including the belief that places can act as nodes in the net. Arria wrote her treatise A Light In Dark Places here. The spire overlooks Three Watchers Pass, whose creation, proposed in Spring 383YE, was facilitated by Furia Severia.",
+   "page": "Morrow",
+   "problems": [
+    {
+     "claim": "Its seers are known for radical interpretations, including the belief that places can act as nodes in the net.",
+     "kind": "unsupported",
+     "material": "\"The seers and stargazers of the Arch have a reputation for radical interpretations of this key Urizen philosophy. They are credited as being the source of the school of thought that believes that places as well as people and events act as nodes in the net\"",
+     "severity": "minor",
+     "should_say": "Attribute this reputation as the material does, to the seers and stargazers of the Arch, or drop it.",
+     "n": 0
+    },
+    {
+     "claim": "Three Watchers Pass, whose creation, proposed in Spring 383YE, was facilitated by Furia Severia",
+     "kind": "unsupported",
+     "material": "The Spring 383YE report says only that \"Furia proposes to employ the koboldi to carve the mountains themselves, to create three statues of Highborn soldiers guarding the pass\". It does not say this proposal was the creation of Three Watchers Pass. The territory page says only that the pass's \"creation was facilitated by Furia Severia\".",
+     "severity": "minor",
+     "should_say": "The spire overlooks Three Watchers Pass to Clypion, whose creation was facilitated by Furia Severia. If the report is used, say that in Spring 383YE Furia proposed carving three statues of Highborn soldiers to guard the pass.",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "town:Sarangrave/Turan Flats/Turan",
+   "type": "town",
+   "text": "Turan is a town in the Turan Flats of Sarangrave, a heavily farmed marshland held by the Banded Snake clan, who also rule the Nesustak Forest from here. Its ruler, Het Trakaa, is regarded with superstitious dread and delights in breaking captured Imperial soldiers. In Autumn 388YE Imperial armies passed through, fording the Unnamed River at Turan, while Trakaa remained alive and his tortured souls stalked the Flats.",
+   "page": "Sarangrave",
+   "problems": [
+    {
+     "claim": "In Autumn 388YE Imperial armies passed through, fording the Unnamed River at Turan",
+     "kind": "overstated",
+     "material": "\"the warriors of the Axe march to Therunin... Up out of the Turan Flats they go, fording the Unnamed River at Turan\"; separately, \"Five armies march out of northern Sarangrave, through the Turan Flats into the Sanath\" (the Flats, not the town)",
+     "severity": "minor",
+     "should_say": "In Autumn 388YE the warriors of the Axe forded the Unnamed River at Turan on their march to Therunin, while five armies passed through the Turan Flats into the Sanath.",
+     "n": 0
+    },
+    {
+     "claim": "Its ruler, Het Trakaa, is regarded with superstitious dread",
+     "kind": "overstated",
+     "material": "\"viewed with almost superstitious dread by the populace\"",
+     "severity": "minor",
+     "should_say": "Its ruler, Het Trakaa, is viewed with almost superstitious dread by the populace.",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "town:Sarangrave/Whisperwood/The Fingers of the Devourer",
+   "type": "town",
+   "text": "The Fingers of the Devourer is a weirwood grove in western Whisperwood, in Sarangrave, whose sinuous trees with drooping, curved branches seem adapted to the damp soil. It was long held by the Thornwasp clan of the Druj and seems to have been the source of much of their wealth. It is an Imperial Bourse position producing 22 wains of weirwood each season, with control assigned by open auction at the Winter Solstice.",
+   "page": "Sarangrave",
+   "problems": [
+    {
+     "claim": "It was long held by the Thornwasp clan of the Druj",
+     "kind": "unsupported",
+     "material": "The woodlands are dominated by the Thornwasp clan of the Druj... The Fingers of the Devourer which seems to be the source of a lot of the Thornwasp clan wealth. Nothing says for how long they held it.",
+     "severity": "minor",
+     "should_say": "The region's woodlands were dominated by the Thornwasp clan of the Druj, and the grove seems to have been the source of much of their wealth.",
+     "n": 0
+    },
+    {
+     "claim": "with control assigned by open auction at the Winter Solstice",
+     "kind": "misleading_omission",
+     "material": "387YE Winter Solstice Senate sessions: Allocate the Fingers of the Devourer... Outcome: Allocated as Imperial... will be available for auction for a shortened term at the Spring Equinox 388YE.",
+     "severity": "minor",
+     "should_say": "Mention that the Senate allocated it as Imperial at the Winter Solstice 387YE, with a shortened-term auction set for the Spring Equinox 388YE, rather than presenting only the yearly Winter Solstice auction.",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "town:Semmerholm/Ferrond/Auvanne",
+   "type": "town",
+   "text": "Auvanne is the most famous town on the windswept heaths of Ferrond in Semmerholm, once renowned for the Empire's finest horseshoes and now for armour that even Wintermark's runesmiths respect. At its centre stands the Arbor of the Twin Roses, honouring the exemplar Elayne Silverlark, beneath Endric's Hill, a barrow of Dawnish knights. It lends its name to the song The Flowers of Auvanne, and in Spring 386YE new fairs were held there celebrating Empress Vesna.",
+   "page": "Semmerholm",
+   "problems": [
+    {
+     "claim": "Auvanne is the most famous town on the windswept heaths of Ferrond",
+     "kind": "overstated",
+     "material": "\"The most famous is probably **Auvanne**.\"",
+     "severity": "minor",
+     "should_say": "Auvanne is probably the most famous town on the windswept heaths of Ferrond",
+     "n": 0
+    },
+    {
+     "claim": "in Spring 386YE new fairs were held there celebrating Empress Vesna",
+     "kind": "overstated",
+     "material": "\"New fairs are arranged in Dawnguard, Coombe, Culwich and Auvanne.\"",
+     "severity": "minor",
+     "should_say": "in Spring 386YE new fairs were arranged there in celebration of Empress Vesna",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "town:Sermersuaq/Stark/Fortress of Kalant",
+   "type": "town",
+   "text": "The Fortress of Kalant is a great Jotun-style fortification in Stark, western Sermersuaq, built by Igya Olgafsdottir for the Jarl of Kierheim, where statues of Skjaldi stand alongside the wily Raðljóst, unsettling Winterfolk runesmiths. Imperial armies gathered here in Summer and Autumn 385YE before offensives west into Tromsa. In Summer 386YE it was noted as needing constant upkeep from the treasury, and by Winter 387YE its garrison was helping contain the remaining cultists in Sermersuaq.",
+   "page": "Sermersuaq",
+   "problems": [
+    {
+     "claim": "built by Igya Olgafsdottir for the Jarl of Kierheim",
+     "kind": "overstated",
+     "material": "\"Apparently built by Igya Olgafsdottir for the Jarl of Kierheim\"",
+     "severity": "minor",
+     "should_say": "apparently built by Igya Olgafsdottir for the Jarl of Kierheim",
+     "n": 0
+    },
+    {
+     "claim": "Imperial armies gathered here in Summer and Autumn 385YE before offensives west into Tromsa.",
+     "kind": "unsupported",
+     "material": "Summer 385YE: \"plans are finalised for the coming offensive\" (no direction given); only Autumn 385YE says \"Imperial troops cross the southern arm of the Lansipari, and drive west into Tromsa.\"",
+     "severity": "minor",
+     "should_say": "Imperial armies gathered here in Summer 385YE for a coming offensive, and again in Autumn 385YE before driving west into Tromsa.",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "town:Skallahn/Eyrarfell/Steelweaver's Crucible",
+   "type": "town",
+   "text": "Steelweaver's Crucible is a vast forge at the foot of a great mountain in eastern Eyrarfell, Skallahn, where thralls labour day and night making arms and armour for the Jotun. Its master is a four-armed bronze construct of the Autumn realm, and the Forgemistress is believed to be its patron. Imperial raiders threatened but did not sack it in Autumn 384YE, and by Winter 387YE it still stood, served by the Frostöxi yegarra.",
+   "page": "Skallahn",
+   "problems": [
+    {
+     "claim": "Its master is a four-armed bronze construct of the Autumn realm",
+     "kind": "overstated",
+     "material": "\"The master of the Crucible is said to be a living statue\"; \"what appears to be one of the constructs of the Autumn realm\"",
+     "severity": "minor",
+     "should_say": "Its master is said to be a four-armed bronze living statue, apparently one of the constructs of the Autumn realm.",
+     "n": 0
+    },
+    {
+     "claim": "served by the Frostöxi yegarra",
+     "kind": "overstated",
+     "material": "\"They are one of the groups linked with the Steelweaver's Crucible\"",
+     "severity": "minor",
+     "should_say": "the Frostöxi yegarra are one of the groups linked with it.",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "town:Skarsind/Gildermark/Sorrowful Tunnels",
+   "type": "town",
+   "text": "The Sorrowful Tunnels are an ancient delve in the mountains above Gildermark in Skarsind, predating Wintermark and reputedly home to a troll, whose dolorous aura overwhelms visitors with melancholy. Rediscovered in Spring 386YE, they hold troll runes and rich seams of mithril. The upper levels were built as a mithril mine in Autumn 387YE, and in Winter 387YE it became an Imperial Orc national position, with the Legion's Rookery amended to halve the cost of additional mithril.",
+   "page": "Skarsind",
+   "problems": [
+    {
+     "claim": "reputedly home to a troll, whose dolorous aura overwhelms visitors with melancholy",
+     "kind": "unsupported",
+     "material": "The \"Sorrowful Tunnels\" already had a poor reputation due to the dolorous aura that plagued anyone who tried to explore them ... by all accounts was, or is, home to an ancient troll.",
+     "severity": "minor",
+     "should_say": "Reputedly home to an ancient troll, and known for a dolorous aura that overwhelms visitors with melancholy. The material never says the aura comes from the troll.",
+     "n": 0
+    },
+    {
+     "claim": "with the Legion's Rookery amended to halve the cost of additional mithril",
+     "kind": "misleading_omission",
+     "material": "388YE Spring: \"The Senate voted to amend the Rookery to support hiring miners for the newly established Sorrowful Tunnels, but the Unshackled Assembly upheld a judgement by Bloodcrow Meep with a greater majority that made clear that the …\"",
+     "severity": "minor",
+     "should_say": "Note that the Senate amended the Rookery in Winter 387YE to halve the cost of additional mithril, but that the Unshackled Assembly then upheld a judgement opposing this, so the change may not stand.",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "town:Verthandi/Askja/Stone Forest",
+   "type": "town",
+   "text": "The Stone Forest is a woodland of petrified trees stretching for several miles across eastern Askja in Verthandi, scattered with hot springs. Despite the dead trees and cold climate, its earth is supernaturally fertile, and the whole area serves as a vast herb garden yielding a significant bounty of herbs each season, notably Cerulean Mazzarine. The herbs are tended by slaves who, according to the scouts who discovered the place, are all blind.",
+   "page": "Verthandi",
+   "problems": [
+    {
+     "claim": "its earth is supernaturally fertile",
+     "kind": "overstated",
+     "material": "\"While the trees themselves appear dead, the earth itself seems supernaturally fertile.\"",
+     "severity": "minor",
+     "should_say": "its earth seems supernaturally fertile",
+     "n": 0
+    },
+    {
+     "claim": "the whole area serves as a vast herb garden",
+     "kind": "overstated",
+     "material": "\"The entire area appears to be a massive herb garden.\"",
+     "severity": "minor",
+     "should_say": "the whole area appears to be a vast herb garden",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Astolat/Coombe",
+   "type": "place_overview",
+   "text": "Coombe is a heavily forested region of Astolat, its eastern woods rising toward granite mountains that hold some of the richest mines in Dawn. It has no large settlements, the most prestigious being Caer Faucon on the southern border, and its noble households are thought rustic and woodwise. Deep dells hold regio tied to Night and Spring, old battlefields lie swallowed by forest, and patrols guard against vallorn-haunted woods near Brocéliande.",
+   "page": "Astolat",
+   "problems": [
+    {
+     "claim": "the most prestigious being Caer Faucon on the southern border",
+     "kind": "overstated",
+     "material": "\"the most prestigious is probably **Caer Faucon** along the southern border\"",
+     "severity": "minor",
+     "should_say": "the most prestigious probably being Caer Faucon on the southern border",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Casinea/Woodwych",
+   "type": "place_overview",
+   "text": "Woodwych is a heavily forested region of Casinea in Highguard, less dense than Greatwood to the north, and home to some of the oldest chapterhouses in the nation. It is known for fine timber and rich dragonbone deposits, and its chapters trade along the woodland road linking the League to Casca's Doom. They have long embraced change, which has fuelled a cool rivalry with the more insular chapters of Greatwood.",
+   "page": "Casinea",
+   "problems": [
+    {
+     "claim": "its chapters trade along the woodland road linking the League to Casca's Doom",
+     "kind": "overstated",
+     "material": "\"Several of the chapters of Woodwych maintain extensive forest reserves, or make a reasonable profit trading along the woodland road that links the League to Casca's Doom\"",
+     "severity": "minor",
+     "should_say": "several of its chapters trade along the woodland road linking the League to Casca's Doom",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Holberg/Rebeshof",
+   "type": "place_overview",
+   "text": "Rebeshof is a wide plain in Holberg, originally marshland that the people of Holberg drained at great expense to create farmland. During the orc occupation it was dominated by an unsightly fortification built from looted stone, and the Druj destroyed many of the dikes and dams holding back the Morass. The waters of the southern marshes have since reclaimed the land, and the region is now classed as marsh.",
+   "page": "Holberg",
+   "problems": [
+    {
+     "claim": "The waters of the southern marshes have since reclaimed the land, and the region is now classed as marsh.",
+     "kind": "misleading_omission",
+     "material": "388YE Autumn: \"The Adelaarskade dykes are slowly draining Rebeshof's wetlands, which will lose their marsh quality by Spring 389YE.\"",
+     "severity": "minor",
+     "should_say": "The region is classed as marsh as of 388YE Autumn, though the Adelaarskade dykes are slowly draining its wetlands and it is due to lose its marsh quality by Spring 389YE.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Kahraman/Gambit",
+   "type": "place_overview",
+   "text": "Gambit is a region of wide, arid plains in Kahraman, said to be named because every venture begun there runs a little extra risk but offers a little extra profit. Its town, Rojota, lies in a natural depression amid hard goat-farming land and is famed for sutannir who foretell the future from scraps of wood weathered by the Delés. Western Gambit holds the Sand Forest, gnarled red-wood trees fit for little but burning.",
+   "page": "Kahraman",
+   "problems": [
+    {
+     "claim": "is famed for sutannir who foretell the future from scraps of wood weathered by the Delés",
+     "kind": "misleading_omission",
+     "material": "387YE Summer: \"A Freeborn statement said the seers have been displaced by the Lasambrians and driven from Gambit\"",
+     "severity": "minor",
+     "should_say": "Rojota is traditionally known for sutannir who read the future from scraps of wood weathered by the Delés, though by 387YE Summer the seers were said to have been driven from Gambit.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Kallavesa/Rundhal Marsh",
+   "type": "place_overview",
+   "text": "Rundhal Marsh is a boggy, damp region of Kallavesa and the site of Rundhal, the largest permanent settlement in the territory, a place dedicated to wisdom and the mystic learning of the Kallavesi. Its western stretches towards Hahnmark are higher and drier, with copses of beggarwood and other softwoods tended by stewards to supply timber for the marshes' stilted buildings. Tales of shattered halls buried beneath the marsh are largely considered fanciful.",
+   "page": "Kallavesa",
+   "problems": [
+    {
+     "claim": "Its western stretches towards Hahnmark are higher and drier",
+     "kind": "overstated",
+     "material": "\"the western stretches towards Hahnmark are somewhat elevated and drier\"",
+     "severity": "minor",
+     "should_say": "Its western stretches towards Hahnmark are somewhat elevated and drier",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Kallavesa/Skymark",
+   "type": "place_overview",
+   "text": "Skymark is the northernmost region of Kallavesa, chilled by northern winds but home to rich farms, sprawling holds and small fishing fleets with ties to Sermersuaq via the Rikkivesi and the Atkonaroq. In the south lies Ishal, where the wise read the future in birds and night skies at the Aviary of Ishal. Hyljehal, a floating hall, serves as a meeting place between the hylje and their Wintermark cousins.",
+   "page": "Kallavesa",
+   "problems": [
+    {
+     "claim": "small fishing fleets with ties to Sermersuaq via the Rikkivesi and the Atkonaroq",
+     "kind": "unsupported",
+     "material": "\"Small fishing fleets are common here, and several of the villages here maintain ties with their cousins in Sermersuaq via the Rikkivesi and the Atkonaroq.\"",
+     "severity": "minor",
+     "should_say": "Small fishing fleets are common, and several villages maintain ties with their cousins in Sermersuaq via the Rikkivesi and the Atkonaroq.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Karov/Skoremujac",
+   "type": "place_overview",
+   "text": "Skoremujac is a forested region of Karov in Varushka, a centre for fur-trapping and the production of ambergelt and dragonbone, much of it based around Kolvy. Hunters work carefully to avoid disturbing slumbering horrors. Kolvy is known as the site of the last major engagement of the Orc Rebellion, while the northern vale of Zoloto is a historic centre of beekeeping and the birthplace of the exemplar Kvetmir of the Bees.",
+   "page": "Karov",
+   "problems": [
+    {
+     "claim": "Kolvy is known as the site of the last major engagement of the Orc Rebellion",
+     "kind": "overstated",
+     "material": "Kolvy is primarily known outside of Karov as the site of the \"last\" major engagement between the Varushkan armies and the ex-slave orc forces during the Orc Rebellion",
+     "severity": "minor",
+     "should_say": "Kolvy is known outside Karov as the site of what is called the \"last\" major engagement of the Orc Rebellion, keeping the material's quotation marks rather than stating it flatly as the last.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Liathaven/Liath's Ring",
+   "type": "place_overview",
+   "text": "Liath's Ring is a forested region of Liathaven, the ancient western forest of the Navarr. It is known for sprawling groves of beggarwood trees and for the standing stones and dolmens found in out-of-the-way places, whose eerie monoliths drew regular visits from Marcher Landskeepers, especially those from nearby Bregasland. Near its eastern border stands Mournstead, a stout steading.",
+   "page": "Liathaven",
+   "problems": [
+    {
+     "claim": "It is known for sprawling groves of beggarwood trees and for the standing stones and dolmens found in out-of-the-way places",
+     "kind": "contradicted",
+     "material": "\"The region was known both for sprawling groves of beggarwood trees, and for the occasional standing stone or dolmen in out-of-the-way places.\" The territory overview also assumes \"no significant Navarr presence remaining in the territory\" as of Spring 381YE.",
+     "severity": "minor",
+     "should_say": "It was known for sprawling groves of beggarwood trees and for the occasional standing stone or dolmen in out-of-the-way places.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Madruga/Crucible",
+   "type": "place_overview",
+   "text": "Crucible is a wild, underpopulated marsh region of Madruga, north of the Scorrero, formed from the southern Great Grasses and the western Siroc Plains. It is the part of the territory most transfigured by unleashed magic, and it is rich in magical marsh flowers and natural sources of vis. Its oddities include a shifting tower rising from the river, a pool of ebony water and a parador fountain whose rainbow waters can grant lineage.",
+   "page": "Madruga",
+   "problems": [
+    {
+     "claim": "it is rich in magical marsh flowers",
+     "kind": "overstated",
+     "material": "\"the peculiar *marsh flowers*, some of which possess magical properties, are most abundant\"",
+     "severity": "minor",
+     "should_say": "It is where peculiar marsh flowers, some of them magical, are most abundant.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Miaren/Holtford",
+   "type": "place_overview",
+   "text": "Holtford is a thriving region of Miaren, known for its orichalcum mines and deep clay pits rich in dragonbone. Near its southern borders stands the large steading of Holt, once a staging post against the Miaren vallorn and now famed for strong pottery, merchants and wealthy wayhouses on the route between Highguard and Wintermark. Nearby lies the Nighthaven Steading and the strange Darkwater Pool.",
+   "page": "Miaren",
+   "problems": [
+    {
+     "claim": "once a staging post against the Miaren vallorn",
+     "kind": "contradicted",
+     "material": "\"historically served as a staging post for expeditions to explore the land claimed by the Miaren vallorn\"",
+     "severity": "minor",
+     "should_say": "once a staging post for expeditions to explore the land claimed by the Miaren vallorn",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Miekarova/Srodkoja",
+   "type": "place_overview",
+   "text": "Srodkoja is a forested region of Miekarova in Varushka and the centre of the northern fur trade. Its largest vale, Olodny, is fortified against wolf packs and grew wealthy from trapping, while nearby stand the Butterfly Holt, Volchitrava with its college of Summer magic on the Icy Crag of the Eternal Sun, the tower of Gorowac near Sciany, and Olga's Ashes, a place of virtuous study.",
+   "page": "Miekarova",
+   "problems": [
+    {
+     "claim": "while nearby stand ... Olga's Ashes, a place of virtuous study",
+     "kind": "unsupported",
+     "material": "The material says only \"Srodkoja is also the location of Olga’s Ashes ... part-built into caverns above the road\" and gives no position relative to Olodny. Only the Butterfly Holt is said to stand \"Not far from Olodny\"; Volchitrava is \"south-west of Olodny, near the Imperial Orc border\" and Sciany is \"to the north of Olodny\".",
+     "severity": "minor",
+     "should_say": "Say that the region also contains the Butterfly Holt, Volchitrava, the tower of Gorowac and Olga's Ashes, without placing all of them near Olodny.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Mitwold/Meade March",
+   "type": "place_overview",
+   "text": "Often called the heart of Mitwold, Meade March is home to the small, prosperous city of Meade, whose bustling port sits at the mouth of the river Meade. Since the Westmere was dredged, its waters are deep enough for a navy. Beyond the city lie farms, scattered villages and a few small towns, whose yeomen bear a largely undeserved Marcher reputation for giving themselves \"airs and graces\".",
+   "page": "Mitwold",
+   "problems": [
+    {
+     "claim": "whose yeomen bear a largely undeserved Marcher reputation for giving themselves \"airs and graces\"",
+     "kind": "overstated",
+     "material": "\"The yeomen here have a somewhat undeserved reputation in the rest of the Marches\"",
+     "severity": "minor",
+     "should_say": "whose yeomen have a somewhat undeserved reputation elsewhere in the Marches for giving themselves \"airs and graces\"",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Mournwold/Alderly",
+   "type": "place_overview",
+   "text": "Alderly is a forest region of the Mournwold, a woodland of old oak and sycamore once home to a hidden Feni enclave of Marcher faerie tales. Its charcoal burners and woodcutters live in insular hamlets and small villages, are said to have more than a little Feni blood, and are considered peculiar even by other Mournwolders. The deep woods are now mostly deserted, save for a few isolated hamlets that shun outsiders.",
+   "page": "Mournwold",
+   "problems": [
+    {
+     "claim": "are considered peculiar even by other Mournwolders",
+     "kind": "unsupported",
+     "material": "\"The Marchers who lived in the forest were always considered peculiar\" – the material does not say by whom, or that other Mournwolders held this view.",
+     "severity": "minor",
+     "should_say": "and have always been considered peculiar.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Mournwold/Chalkdowns",
+   "type": "place_overview",
+   "text": "The Chalkdowns is a region of the Mournwold, a land of rolling chalk downland with close-cropped turf and dry valleys. Its yeomen practise a distinctly Mourn agriculture, raising both corn and sheep, and their farming wealth once gave them outsized influence in Mournwold politics, breeding resentment among the miners of Ore Hills and Southmoor. Today they live alongside orcs and human thralls who endured the Jotun occupation.",
+   "page": "Mournwold",
+   "problems": [
+    {
+     "claim": "Today they live alongside orcs and human thralls who endured the Jotun occupation.",
+     "kind": "overstated",
+     "material": "\"With the Imperial liberation, it is likely that some of the yeomen who fled north (or their children) will want to return. What they will make of their new neighbours - orcs, and human thralls who endured the Jotun occupation - remains to be seen.\"",
+     "severity": "minor",
+     "should_say": "Some yeomen who fled north may return to find new neighbours, orcs and human thralls who endured the Jotun occupation.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Ossium/Echofell",
+   "type": "place_overview",
+   "text": "Echofell is a forested region of Ossium, once home to the Amber Scorpion clan of the Druj and the site of their Tower of the Scorpion. Its woods teem with unpleasant insects and poisonous creatures that feed on human blood. The region is also home to the Dreamers of the Dark Forest, an orc sept that chose not to relocate to Skarsind.",
+   "page": "Ossium",
+   "problems": [
+    {
+     "claim": "Its woods teem with unpleasant insects and poisonous creatures that feed on human blood.",
+     "kind": "overstated",
+     "material": "\"the woods are home to a disturbing number of unpleasant insects and poisonous creatures that seem to enjoy feasting on human blood\"",
+     "severity": "minor",
+     "should_say": "Its woods are home to a disturbing number of unpleasant insects and poisonous creatures that seem to enjoy feasting on human blood.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Otkodov/Sküld",
+   "type": "place_overview",
+   "text": "Sküld is the eastern territory of Otkodov, a cold barbarian nation dominated by the Thule. Roughly half is ancient coniferous forest and a great fresh-water lake covers a further quarter; with Verthandi it holds much of the Thule civilian population. A vallorn in Stathas is believed to surround the lost Terunael city of Emrys, and a draughty former watchpost in the mountains of Kógur serves as the Imperial Embassy to the Thule.",
+   "page": "Otkodov",
+   "problems": [
+    {
+     "claim": "with Verthandi it holds much of the Thule civilian population",
+     "kind": "overstated",
+     "material": "The territory, along with Verthandi, appears to be where much of the Thule “civilian” population is found.",
+     "severity": "minor",
+     "should_say": "With Verthandi, it appears to hold much of the Thule civilian population.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Redoubt/Ventosi",
+   "type": "place_overview",
+   "text": "Ventosi is a broad, shallow basin of valleys in Redoubt, ringed by peaks to the north, east and south. Wild forests haunted by orcs and drakes give way to fertile farmland and sheer white cliffs above the Bay of Catazar, the only known Imperial nesting grounds of the Imperial Albatross. Its best-known spire is The Hollows, a sandstone cave-dwelling devoted to spiritual study and to contemplating the nature of time.",
+   "page": "Redoubt",
+   "problems": [
+    {
+     "claim": "Its best-known spire is The Hollows",
+     "kind": "overstated",
+     "material": "\"One of the more prominent spires here is called The Hollows\"",
+     "severity": "minor",
+     "should_say": "One of its more prominent spires is The Hollows",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Reikos/Longshire",
+   "type": "place_overview",
+   "text": "Longshire is a forest region in the west of Reikos, once open plains that were never heavily settled and are now densely wooded. Its best-known site is the rebuilt Granite Chain chapterhouse, home to surviving Unconquered, who work closely with the School of Exorcism in Riverwatch to lay to rest the wraiths that still haunt the region and to support new chapters establishing themselves amid the new-grown forests.",
+   "page": "Reikos",
+   "problems": [
+    {
+     "claim": "Longshire is a forest region in the west of Reikos",
+     "kind": "unsupported",
+     "material": "The material never places Longshire within Reikos. Its only directional phrase is \"helped coordinate the resistance in the western territory\", which refers to the territory, not the region's position in it.",
+     "severity": "minor",
+     "should_say": "Longshire is a forest region of Reikos",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Reinos/Chaveiro",
+   "type": "place_overview",
+   "text": "Chaveiro is a region of Reinos, one of the Lasambrian Hills, and by far the flattest part of the territory. Cenotes, sudden openings in the earth revealing deep freshwater pools, are scattered across it and treated with great respect by the Lasambrians; their water lets the southern farms thrive. Families live in small farming communities, each of which keeps a patch of madder for the distinctive Lasambrian orange.",
+   "page": "Reinos",
+   "problems": [
+    {
+     "claim": "Families live in small farming communities",
+     "kind": "overstated",
+     "material": "\"Families are scattered across Chaveiro, usually clustered in small communities surrounded by farmland.\"",
+     "severity": "minor",
+     "should_say": "Families are scattered across Chaveiro, usually clustered in small communities surrounded by farmland.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Sarangrave/Nesustak Forest",
+   "type": "place_overview",
+   "text": "Nesustak Forest is a dank and unpleasant forest region of Sarangrave, bordering the vallorn-infested Bendol. Under the Druj it was dominated by the Banded Snake clan from nearby Turan, though most of its people are orc septs. Where the river leaves Bendol lies the town of the Grynbor, a largely human sept who log the forest, raft lumber downriver and send expeditions into the vallorn.",
+   "page": "Sarangrave",
+   "problems": [
+    {
+     "claim": "raft lumber downriver",
+     "kind": "unsupported",
+     "material": "\"They also operate flat-bottomed boats that carry lumber down the river.\"",
+     "severity": "minor",
+     "should_say": "carry lumber down the river in flat-bottomed boats",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Semmerholm/Axmure",
+   "type": "place_overview",
+   "text": "Axmure is a wild, untamed forest region of Semmerholm whose depths are home to rare and unusual beasts. Secluded manors favoured by privacy-minded nobles stand among the trees, watchful against creatures and raiders from The Barrens to the south. Its road is vital for supplying Drycastle, and memories of battles fought here during the Freedom Heresy mean briars still receive a frosty reputation in Axmure.",
+   "page": "Semmerholm",
+   "problems": [
+    {
+     "claim": "Axmure is a wild, untamed forest region",
+     "kind": "overstated",
+     "material": "\"The forests of Axmure are relatively wild and untamed\"",
+     "severity": "minor",
+     "should_say": "Axmure is a relatively wild and untamed forest region",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Semmerholm/Ferrond",
+   "type": "place_overview",
+   "text": "Ferrond is a region of windswept heaths in Semmerholm, scattered with villages and small towns. Its best-known town, Auvanne, was once famed for its farriers and now for armour that even the runesmiths of Wintermark acknowledge, and is home to the white granite Arbor of the Twin Roses. Overlooking the town is Endric's Hill, a barrow mound of glorious Dawnish knights and the site of Elayne Silverlark's empty tomb.",
+   "page": "Semmerholm",
+   "problems": [
+    {
+     "claim": "Its best-known town, Auvanne",
+     "kind": "overstated",
+     "material": "\"The most famous is probably **Auvanne**.\"",
+     "severity": "minor",
+     "should_say": "Its most famous town is probably Auvanne",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Semmerholm/Ulvenholm",
+   "type": "place_overview",
+   "text": "Ulvenholm is a region of light woodland in Semmerholm, dominated by the ancient fortress of Arnet, whose white marble towers were built by Dawnish masons on the site of a great orc fastness. A hall there commemorating Adelmar the Lion, an Exemplar of Ambition, draws pilgrims of the Way. The Ulvenwater rises in its hills, and its villages are known for fine freshwater fish, including the rare glimmering bullhead.",
+   "page": "Semmerholm",
+   "problems": [
+    {
+     "claim": "whose white marble towers were built by Dawnish masons on the site of a great orc fastness",
+     "kind": "overstated",
+     "material": "\"Once the orcs were driven off, the castle was claimed and repaired, extended by Dawnish masons and its white marble towers stand as a monument to the Pride and Ambition of the Dawnish spirit.\"",
+     "severity": "minor",
+     "should_say": "The former orc fastness was claimed, repaired and extended by Dawnish masons, and its white marble towers stand as a monument to Dawnish Pride and Ambition.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Sermersuaq/Silver Peaks",
+   "type": "place_overview",
+   "text": "The Silver Peaks are a hilly region of Sermersuaq whose mines yield silver, iron, weltsilver, tempest jade and even ilium. At their foot lie the Stonefields, a cratered plain strewn with rock fragments, known for shallow veins of tempest jade and for mana sites that packs of trogoni scavenge however often their caves are blocked. The region is home to the Citadel of Silver and Bone, a fortification called forth permanently from the Summer realm.",
+   "page": "Sermersuaq",
+   "problems": [
+    {
+     "claim": "a fortification called forth permanently from the Summer realm",
+     "kind": "overstated",
+     "material": "\"the Citadel of Silver and Bone which appears to have been called forth permanently from the Summer realm\"",
+     "severity": "minor",
+     "should_say": "a fortification that appears to have been called forth permanently from the Summer realm",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Sermersuaq/Stark",
+   "type": "place_overview",
+   "text": "Stark is a region in the far west of Sermersuaq, the Suaq homeland of forests, tundra and frigid lakes. On its southern border stands Rest, sometimes called the \"Last Lantern\", a hall at the meeting of two trods that welcomes far-travelling Navarr and houses a small garrison of Suaq scouts. Nearby, the partially ruined Sentinel's Rest is a pilgrimage site for Vigilance and a beacon to warn of Jotun invasion.",
+   "page": "Sermersuaq",
+   "problems": [
+    {
+     "claim": "Stark is a region in the far west of Sermersuaq",
+     "kind": "unsupported",
+     "material": "The material says only that Rest was \"built at the meeting point of two trods out in the far West\" and is \"the furthest wayside inn from the heart of the Empire\". It never places Stark itself in the far west of Sermersuaq.",
+     "severity": "minor",
+     "should_say": "Stark is a region of Sermersuaq, whose southern border reaches out into the far West.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Skallahn/Ulfrsmoor",
+   "type": "place_overview",
+   "text": "Ulfrsmoor is a region of Skallahn, in the Jotun kingdom of Kalsea, made up of low rolling moors carpeted in light purple heather. The deep quarry of the Broken Chasm cuts through its centre, with a small settlement of thralls who work the stone and a barracks garrisoned by the warband of Jarl Alvilda Ottesen. In the north, the sacred temple of Ulfrskelf lies at the bottom of a deep gorge, surrounded by herb gardens tended by thralls.",
+   "page": "Skallahn",
+   "problems": [
+    {
+     "claim": "a small settlement of thralls who work the stone",
+     "kind": "overstated",
+     "material": "\"There is a small settlement near to the quarry which is populated mostly by those thralls who work the stone\"",
+     "severity": "minor",
+     "should_say": "a small settlement near the quarry populated mostly by thralls who work the stone",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Skarsind/Estermark",
+   "type": "place_overview",
+   "text": "Estermark is a region of forested hills in Skarsind, home to the settlements of Krysse and Gulhule. Krysse, long tied by trade to nearby Mormyk in Miekarova, hosts the Weavers' Market, built on the ruins of the Four-Seasons Market. Gulhule is a valley settlement known for its runesmiths and fine weaponry. Today Imperial Orc lumberjacks and forest owners live alongside a sizeable population of human miners.",
+   "page": "Skarsind",
+   "problems": [
+    {
+     "claim": "Krysse, long tied by trade to nearby Mormyk in Miekarova",
+     "kind": "overstated",
+     "material": "\"In happier days it had close ties with nearby Mormyk in the Varushkan territory of Miekarova and was a local centre of trade between the two nations\"",
+     "severity": "minor",
+     "should_say": "Krysse, which in happier days had close trade ties with nearby Mormyk in Miekarova",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Upwold/Stock March",
+   "type": "place_overview",
+   "text": "Stock March is a region of green farmlands in Upwold, dominated by the town of Stockland at the junction of major roads linking Mitwold, Hahnmark and Tassato. It is the richest region in Upwold and one of the most prosperous in the Marches. The sprawling Applewood is known for its fine, fat apples, and the nearby village of Applewood for the Applewood Arms and its ciders. Mumford, on the western border, is famous for its Spring fair and magical monoliths.",
+   "page": "Upwold",
+   "problems": [
+    {
+     "claim": "dominated by the town of Stockland",
+     "kind": "unsupported",
+     "material": "\"dominated by the presence of Stockland\". The material never says what kind of settlement Stockland is.",
+     "severity": "minor",
+     "should_say": "dominated by Stockland",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Verthandi/Yurah",
+   "type": "place_overview",
+   "text": "Yurah is a hilly region of Verthandi, a Thule territory in Otkodov, with several settlements set low in the hills. The largest, Sasuihk, stands beside a deep mountain pool fed by Virt Sasuihk Ussa, a crystal-clear waterfall that some of the Thule venerate. Yurah has far fewer mines than Tinfjalla, but its mithril mine of Feyanksyothen is the wealthiest and most prominent in Verthandi.",
+   "page": "Verthandi",
+   "problems": [
+    {
+     "claim": "a crystal-clear waterfall that some of the Thule venerate",
+     "kind": "overstated",
+     "material": "\"this waterfall is crystal clear and appears to be an object of veneration by some of the Thule\"",
+     "severity": "minor",
+     "should_say": "a crystal-clear waterfall that appears to be venerated by some of the Thule",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Volodmartz/Murupa",
+   "type": "place_overview",
+   "text": "Murupa is a forested region in central Volodmartz, home to several vales and outposts drawn by its rich bounty of dragonbone. Some vales keep close ties with Razorwatch in Miekarova and watch the dark power beneath the Razors. Relics scoured from old battlefields are traded briskly, above all from Alderei's Run, the valley where the Tyrant-Boyar's forces were finally destroyed and where, rumour says, Alderei can still be heard.",
+   "page": "Volodmartz",
+   "problems": [
+    {
+     "claim": "Relics scoured from old battlefields are traded briskly, above all from Alderei's Run",
+     "kind": "unsupported",
+     "material": "\"There is also a brisk trade in items scoured from the old battlefields... The valley known as Alderei's Run is the largest of these battlefields\" – nothing says most of the trade comes from Alderei's Run.",
+     "severity": "minor",
+     "should_say": "Items scoured from the old battlefields are traded briskly; the largest of these battlefields is Alderei's Run, the valley where the Tyrant-Boyar's forces were finally destroyed.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Mitwold",
+   "type": "place_overview",
+   "text": "Mitwold is often called the richest of the Marcher territories, a land of fertile chalk downs, orchards, large farms and prosperous market towns behind a rocky coast of fishing villages. Its chief settlement, Meade, is the largest in the Marches and its spiritual and administrative heart. The territory is known for its ball games, its feuding households, the castle of Forte Fidelis and the golden fields of Hay.",
+   "page": "Mitwold",
+   "problems": [
+    {
+     "claim": "Mitwold is often called the richest of the Marcher territories",
+     "kind": "unsupported",
+     "material": "\"Mitwold is arguably the richest of the Marcher territories.\" The material does not say it is often called this.",
+     "severity": "minor",
+     "should_say": "Mitwold is arguably the richest of the Marcher territories",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Ossium",
+   "type": "place_overview",
+   "text": "Ossium is the north-western territory of the Mallum, bordering Karsk, Holberg and the Forest of Ulnak across the Semmerlak. It is a land of dense, twisted forest and dripping marsh, home mostly to orcs once dominated by the Druj and to scattered humans such as the Ketsov. Its forests are rich in timber, but it is very poor in metals. Notable sites include Lomaa above the Sunless Depths, the port of Kostjyas Respite and the Palace of Orieb.",
+   "page": "Ossium",
+   "problems": [
+    {
+     "claim": "bordering Karsk, Holberg and the Forest of Ulnak across the Semmerlak",
+     "kind": "contradicted",
+     "material": "\"which borders Karsk, Holberg, and the Forest of Ulnak, and lies across the Semmerlak from Weirwater and Semmerholm\"",
+     "severity": "minor",
+     "should_say": "bordering Karsk, Holberg and the Forest of Ulnak, and lying across the Semmerlak from Weirwater and Semmerholm",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Sarangrave",
+   "type": "place_overview",
+   "text": "Sarangrave is the south-western territory of the Mallum, a wide, fertile land of marshes, forests and farmland bounded to the south by the Mountains of the Moon and the peaks of Axos. At its heart lies Bendol, a contained vallorn heart thought to hold the Terunael ruins of Béantal Dol. Other notable sites include the Tower of the Skink above Sephals, the Path of the Eye into Axos, the Fingers of the Devourer weirwood grove and the Palace of the Sleepers.",
+   "page": "Sarangrave",
+   "problems": [
+    {
+     "claim": "At its heart lies Bendol, a contained vallorn heart",
+     "kind": "contradicted",
+     "material": "The wiki calls the vallorn 'contained', but later material says 'the unleashed vallorn, floods, a surge of vermin' (388YE Spring), 'the Druj-unleashed vallorn closes in on them', and 'The vallorn reared in the Sarangrave this season' (388YE Summer). The warding stones were 'not being completely broken'.",
+     "severity": "minor",
+     "should_say": "At its heart lies Bendol, a vallorn heart once held in check by a ring of warding stones, and thought to hold the Terunael ruins of Béantal Dol.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Tassato",
+   "type": "place_overview",
+   "text": "Tassato, the Twin City, straddles the fast-flowing Vassa at its only easy crossing, divided into Tassato Mestra on the western bank and Tassato Regario on the eastern. An old rivalry between the two sides has turned into a famous love of wordplay, intrigue and diplomacy. Notable sites include the Sapphire Stair locks, the Imperial Mint on its river island and the School of Epistemology.",
+   "page": "Tassato",
+   "problems": [
+    {
+     "claim": "An old rivalry between the two sides has turned into a famous love of wordplay, intrigue and diplomacy.",
+     "kind": "overstated",
+     "material": "The page says the rivalry \"was slowly transformed to verbal banter between the two sides\" and that the people \"became famous for their wordplay\", but it also says the rivalry \"occasionally boils up into open conflict\". Their love of intrigue and their diplomacy are described separately and are not said to come from the rivalry.",
+     "severity": "minor",
+     "should_say": "The two sides remain rivals, a rivalry that became famous verbal wordplay, and Tassatans are also known for their love of intrigue and their skilled diplomacy.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Tsirku",
+   "type": "place_overview",
+   "text": "Tsirku is a storm-wracked, ice-bound wasteland lying beyond the inland sea of Nutjuitoq, separated from the Empire by a glacier border. It is plagued by baleful Northern lights, the deadly storm Sydanjaa and the regio of Blood-on-the-Snow. Its ice-choked waters are said to hide frozen-buried jungles and man-eating sea monsters. Known places include Warriors' Gate, the Fractured Silence with its Great Pit Firefall, and the Grave of the Giants.",
+   "page": "Tsirku",
+   "problems": [
+    {
+     "claim": "Known places include ... the Grave of the Giants.",
+     "kind": "unsupported",
+     "material": "\"the Grave of the Giants, an ice-cavern on the shore of Nutjuitoq\"; the material never places it within Tsirku.",
+     "severity": "minor",
+     "should_say": "Leave out the Grave of the Giants, or describe it as an ice-cavern on the shore of Nutjuitoq rather than a place in Tsirku.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Weirwater",
+   "type": "place_overview",
+   "text": "Weirwater is a Dawnish territory of craggy hills, deep untouched forests and caves of dark reputation, home to many weavers and noble houses with more than their share of witches. Its regions include Sandling, with the rich lakeside port of Culwich, ghost-haunted Garthmoor, the wild hills of Hawksmoor, and forested Weirmoor, where Spiral Castle stands. Wickmoor holds the eerie Weirwater Vales, a source of weirwood.",
+   "page": "Weirwater",
+   "problems": [
+    {
+     "claim": "ghost-haunted Garthmoor",
+     "kind": "overstated",
+     "material": "\"Garthmoor has a reputation as an odd region, and many Dawnish ghost stories take place on the roads and in the woods here.\"",
+     "severity": "minor",
+     "should_say": "Garthmoor, an odd region of lightly wooded hills where many Dawnish ghost stories are set",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Astolat/Coombe/Caer Faucon",
+   "type": "town",
+   "text": "Caer Faucon is a village near the southern border of Coombe in Astolat, the seat of House de Gauvain and perhaps the most prosperous settlement in the region, home to the House of the Proffered Hand, which shelters and heals the recently freed. Its sepulchre was raided in 385YE, a murder condemned by the Synod. Since Spring 386YE the Free Folk, former Asavean slaves invited in 384YE, have settled in a village of their own nearby.",
+   "page": "Astolat",
+   "problems": [
+    {
+     "claim": "Its sepulchre was raided in 385YE",
+     "kind": "unsupported",
+     "material": "The Spring 385YE Synod judgement says \"Last Summit the sepulchre of House de Gauvain in Caer Faucon was raided and ransacked\". The raid therefore came at the summit before Spring 385YE, and no year for it is given.",
+     "severity": "minor",
+     "should_say": "The sepulchre of House de Gauvain was raided before the Spring 385YE summit, a murder condemned by the Synod in Spring 385YE.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Astolat/Withy/Oldheart",
+   "type": "town",
+   "text": "Oldheart is an ancient small town in southern Withy, Astolat, on the banks of one of the region's larger lakes. It is famed for juniper brandies, weaver cabals who work willow withies into mage armour, rods, wands and staves, and wicker baskets from willows thought almost indestructible once shaped. In 382YE the Faraden named it an ideal site for a trade enclave, though none was built, and in Autumn 384YE an Oldheart Fayre offered rods for sale.",
+   "page": "Astolat",
+   "problems": [
+    {
+     "claim": "though none was built",
+     "kind": "overstated",
+     "material": "\"So far, there has been no movement on these enclaves, but the Faraden remain optimistic.\" (382YE Autumn). Nothing later says whether one was built.",
+     "severity": "minor",
+     "should_say": "though as of 382YE there had been no movement on building one",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Bastion/Sybella Cross/Sybella Cross Physician's Hall",
+   "type": "town",
+   "text": "The Sybella Cross Physician's Hall is an establishment in the Sybella Cross region of Bastion, a rich farmland of fortified chapters. It buys herbs from the citizens of Bastion and serves as a medical academy focused on the use of herbs. In the weeks after the Spring Equinox of 382YE it received weekly shipments of jars from worried Highborn, mostly in Reikos; most held nothing or rotten perishables, a few held dead spiders, and none proved cursed or dangerous.",
+   "page": "Bastion",
+   "problems": [
+    {
+     "claim": "none proved cursed or dangerous",
+     "kind": "overstated",
+     "material": "\"None appear to be cursed, or dangerous in any way.\"",
+     "severity": "minor",
+     "should_say": "none appeared to be cursed or dangerous",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Bregasland/Gravenmarch/Graven Rock",
+   "type": "town",
+   "text": "Graven Rock is a vast, smooth grey-stone plateau about four miles across in Gravenmarch, Bregasland, beside the town of Graven, long mined for its mineral wealth and home to a sinecure providing mana to the Keeper of the Dour Fens. After Imperial heroes dismissed the Jotun's enchanted Burhfæst anchored there in Summer 387YE, the Empire recovered the Rock in Spring 388YE amid heavy fighting, after which it began echoing with unsettling resonances of song.",
+   "page": "Bregasland",
+   "problems": [
+    {
+     "claim": "after which it began echoing with unsettling resonances of song",
+     "kind": "contradicted",
+     "material": "388YE Spring: \"Graven Rock is echoing with unsettling resonances\"; 388YE Autumn: \"that rock that echoes still with the fading notes of that eerie song that once rang out across the battlefield\"",
+     "severity": "minor",
+     "should_say": "The song rang out across the battlefield during the fighting, and by Spring 388YE the Rock was echoing with unsettling resonances (fading by Autumn 388YE); not that the echoing began after the recovery.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Bregasland/North Fens/Greywater",
+   "type": "town",
+   "text": "Greywater is a small town and the largest settlement in North Fens, Bregasland, said to mark the furthest west any wise Marcher will go. Its people live mainly by eel-fishing and gathering rare marsh plants sold through Meade, and it is named for storm-stirred slip clay, supporting a thriving trade in settled pure water. In Winter 386YE beaters from Greywater tracked a group of husks heading towards Reed's Roost.",
+   "page": "Bregasland",
+   "problems": [
+    {
+     "claim": "Its people live mainly by eel-fishing and gathering rare marsh plants sold through Meade",
+     "kind": "overstated",
+     "material": "\"The locals make their living primarily from eel-fishing, but ... some of the more daring among them will scour the surrounding marsh for unusual plants and flowers. These are dried, and sold through the markets at Meade\"",
+     "severity": "minor",
+     "should_say": "Its people live mainly by eel-fishing, while some of the more daring gather unusual marsh plants, which are dried and sold through the markets at Meade.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Brocéliande/Terunael/Terunael",
+   "type": "town",
+   "text": "Terunael is the ruined capital of the ancient Terunael empire and the most storied ancestral city of the Navarr, lying somewhere in the Terunael region of Brocéliande. Its ruins surround the immortal heart of the largest vallorn outside Visokuma in Axos, choked by deadly miasma and still largely unknown to scholars. By Summer 388YE, a Synod judgement had opened ventures exploring the ruins of Terunael to League military units alongside the wider quest against the vallorn.",
+   "page": "Brocéliande",
+   "problems": [
+    {
+     "claim": "choked by deadly miasma and still largely unknown to scholars",
+     "kind": "overstated",
+     "material": "\"Much of the interior of the territory is still unknown to modern scholars, both within the Navarr and without.\" This describes the territory's interior, not the ruins of Terunael specifically.",
+     "severity": "minor",
+     "should_say": "lying in a territory whose interior is still largely unknown to modern scholars",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Casinea/Syrwatch/Syrene's Wisdom",
+   "type": "town",
+   "text": "Syrene's Wisdom is a great ilium quarry and Bourse resource in the hills of Syrwatch, Casinea, near the small town of Syrene and its magical pool tied to the Winter realm; its custodianship carries a Bourse seat. After flooding, the Silver Chalice protected it in Autumn 384YE and the Senate passed a measure to modernise its pumps, leaving it producing 10 rings of ilium each season. Rumour in Winter 385YE links it to the history of the Tutamen.",
+   "page": "Casinea",
+   "problems": [
+    {
+     "claim": "its magical pool tied to the Winter realm",
+     "kind": "overstated",
+     "material": "\"a magical pool with powerful properties seemingly tied to the Winter realm\"",
+     "severity": "minor",
+     "should_say": "its magical pool, which seems to be tied to the Winter realm",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Feroz/Cazar Straits/Shantarim",
+   "type": "town",
+   "text": "Shantarim is a town in the southern islands of the Cazar Straits in Feroz, once a corsair stronghold known for its fierce rivalry with other corsair families, its suspicion of outsiders and its zeal in fighting the Grendel. In 385YE Asavean warships allied to the Grendel wrecked and looted it, and many of its corsairs fled to Oran. By Autumn 387YE servants of Siakha occupied Shantarim, and the Iron Confederacy then claimed the Straits.",
+   "page": "Feroz",
+   "problems": [
+    {
+     "claim": "In 385YE Asavean warships allied to the Grendel wrecked and looted it, and many of its corsairs fled to Oran.",
+     "kind": "unsupported",
+     "material": "The 387YE Spring report says only: \"The corsair families of Shantarim who have sought sanctuary on Oran\". It gives no number and does not tie their flight to the 385YE attack; of that attack the material says \"Many corsairs who had endured the occupation of the Grendel were slain\".",
+     "severity": "minor",
+     "should_say": "Corsair families of Shantarim have sought sanctuary on Oran, without saying 'many' or linking their flight directly to the 385YE attack.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Feroz/Morajasse/Spice Gardens of Feroz",
+   "type": "town",
+   "text": "The Spice Gardens of Feroz are a set of heavily-walled enclosures covering several acres in western Morajasse, where the finest spices in the Empire are grown, and their Imperial title of Keeper of the Spice Gardens has long been fiercely bargained over. After Morajasse passed to Grendel control, the Senate ratified a treaty in Spring 388YE under which the Protectorate of Morajasse ceded the gardens to the Empire. By Summer 388YE they were in business again, with Sadiq i Isa i Erigo restored as Keeper.",
+   "page": "Feroz",
+   "problems": [
+    {
+     "claim": "their Imperial title of Keeper of the Spice Gardens has long been fiercely bargained over",
+     "kind": "overstated",
+     "material": "\"the Imperial title of Keeper of the Spice Gardens has changed hands between families only a handful of times in the last few centuries, and the bargaining leading up to a new appointment has regularly involved the whole nation\"",
+     "severity": "minor",
+     "should_say": "The title has changed hands only a handful of times in recent centuries, and the bargaining before each new appointment has regularly involved the whole nation.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Feroz/Oranseri/Scorrero",
+   "type": "town",
+   "text": "The Scorrero is a wide, deep river dividing Feroz from Madruga, crossed west of Oran at the Scorrero Crossing. In Summer 383YE the Grendel tried to seize its two bridges, and in Summer 386YE the Imperial Conclave endorsed bursting its banks to wash the blight from Madruga, which carried away the bridges and cut army movement between the territories. From Spring 388YE the Senate sought the Protectorate of Morajasse's help to rebuild the crossings.",
+   "page": "Feroz",
+   "problems": [
+    {
+     "claim": "From Spring 388YE the Senate sought the Protectorate of Morajasse's help to rebuild the crossings.",
+     "kind": "contradicted",
+     "material": "\"Last season, the Senate accepted an offer from the *Protectorate of Morajasse* to apply their expertise to the challenge of reconnecting the eastern Brass Coast.\"",
+     "severity": "minor",
+     "should_say": "In Spring 388YE the Senate accepted an offer from the Protectorate of Morajasse to help reconnect the territories, and by Summer 388YE efforts to restore the bridges were proceeding.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Forest of Ulnak/Shifting Basin/The Broken Crater",
+   "type": "town",
+   "text": "The Broken Crater is a deep lake in the north of the Shifting Basin in the Forest of Ulnak, said by locals to have been made centuries ago when a star fell in fear of the Druj. Most inhabitants avoid it, but a secretive group of Night-magic ghulai dwell in a tower overlooking it, reportedly supplying the buruk tepel with star-metal, around 3 rings of ilium a season, in exchange for being left alone.",
+   "page": "Forest of Ulnak",
+   "problems": [
+    {
+     "claim": "reportedly supplying the buruk tepel with star-metal, around 3 rings of ilium a season",
+     "kind": "unsupported",
+     "material": "The material says separately that the ghulai 'reportedly have some form of an agreement to provide the buruk tepel with star-metal from the lake' and that 'Estimates suggest the Broken Crater provides only 3 rings of ilium each season.' It does not say the 3 rings are what goes to the buruk tepel.",
+     "severity": "minor",
+     "should_say": "The ghulai reportedly supply the buruk tepel with star-metal in exchange for being left alone; estimates suggest the Broken Crater provides only 3 rings of ilium each season.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Hahnmark/Kalpamark/Gulnar’s Deeps",
+   "type": "town",
+   "text": "Gulnar's Deeps is an old series of copper mines in northern Kalpamark, Hahnmark, that broke into a vast cave network beneath. Treacherous with ice and meltwater and never fully mapped, the caverns yield a wealth of minerals and metals, including mithril and occasionally ilium. It was home to the *Strengths of the Deeps* coven, and in Spring 388YE a covert Lasambrian warband with some Jotun was reported camped around the Deeps, searching for something.",
+   "page": "Hahnmark",
+   "problems": [
+    {
+     "claim": "Treacherous with ice and meltwater and never fully mapped, the caverns",
+     "kind": "overstated",
+     "material": "\"The full extent of the caves has never been mapped, since ice and meltwater make much of it treacherous\"",
+     "severity": "minor",
+     "should_say": "The caves have never been fully mapped, as ice and meltwater make much of them treacherous.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Hahnmark/Valasmark/Valashal",
+   "type": "town",
+   "text": "Valashal is a great hall in the settlement of Valasheim, in a populous valley in central Valasmark, Hahnmark. Built by Brigid, daughter of Emperor Guntherm, in 248YE on the site of the cursed Runehall, it trains Steinr warriors as a focus of martial heroism, with the nearby Galenhall housing scops. In 385YE Winter scions of the Cold Sun invaded, but by Summer 386YE Wintermark's heroes had driven them away from Valashal.",
+   "page": "Hahnmark",
+   "problems": [
+    {
+     "claim": "In 385YE Winter scions of the Cold Sun invaded",
+     "kind": "contradicted",
+     "material": "385YE Winter report: \"A fortnight before the Autumn Equinox, the door opened... Three thousand *scions* of the Cold Sun.\"",
+     "severity": "minor",
+     "should_say": "Shortly before the Autumn Equinox of 385YE (reported in Winter 385YE), scions of the Cold Sun came through a portal and invaded.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Hercynia/Deer's Folly/Bont Goch",
+   "type": "town",
+   "text": "Bont Goch is the oldest steading in Deer's Folly, a small but ancient village in the western mountains of Hercynia, which shelter it from the worst of the vallorn's poisonous miasma. The region is not in Imperial hands. By 382YE Autumn the village was reported to have been instrumental in founding a striding, and its Elders supplied unusual items given as thanks. In 383YE Autumn a conjunction was held at the Bont Goch Trail.",
+   "page": "Hercynia",
+   "problems": [
+    {
+     "claim": "In 383YE Autumn a conjunction was held at the Bont Goch Trail.",
+     "kind": "overstated",
+     "material": "383YE Autumn: Conjunctions table lists \"Bont Goch Trail, Deer's Folly, Hercynia | 17:00 Saturday | 50 people | 20 minutes\". It is a schedule, and nothing reports that it took place.",
+     "severity": "minor",
+     "should_say": "In 383YE Autumn a conjunction was announced at the Bont Goch Trail, in Deer's Folly.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Hercynia/Summersend/High Pines Steading",
+   "type": "town",
+   "text": "High Pines Steading is a village in Summersend, Hercynia, lying near the weirwood forest. It was established by a community of Great Forest Orcs following a welcome offered by the Navarr national assembly in Winter 384YE, alongside the Great Forest Steading in Miaren. Most of its inhabitants work as herbalists, cultivate forests or trade, while others are employed at the weirwood groves, drawing on the Great Forest Orcs' well-known expertise in working weirwood.",
+   "page": "Hercynia",
+   "problems": [
+    {
+     "claim": "alongside the Great Forest Steading in Miaren",
+     "kind": "overstated",
+     "material": "The only source is the Winter 384YE report: \"If this mandate is endorsed, the Great Forest Orcs will create the *Great Forest Steading* in Miaren and the *High Pines Steading* in Hercynia.\" The Hercynia page confirms only that High Pines Steading was established; nothing confirms the Great Forest Steading was built.",
+     "severity": "minor",
+     "should_say": "Either drop the reference, or say a Great Forest Steading in Miaren was planned under the same mandate.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Hercynia/Summersend/The Heartwood of the Great Vale",
+   "type": "town",
+   "text": "The Heartwood of the Great Vale is an ancient weirwood forest and Bourse resource in northern Summersend, Hercynia, on the edge of the Glen of Shadows. Its custodianship is an Imperial Title with a Bourse seat, auctioned each Winter Solstice, and it yields 25 wains of weirwood a season. Nearby lie the corpse glade, holding remains dug from beneath its roots, and High Pines Steading, settled by Great Forest Orcs after Winter 384YE, some of whom work the groves.",
+   "page": "Hercynia",
+   "problems": [
+    {
+     "claim": "Nearby lie the corpse glade",
+     "kind": "unsupported",
+     "material": "\"Summersend is also the site of the Heartwood of the Great Vale, and of the corpse glade where the eerie unknown remains dug from beneath the roots of the ancient weirwood are interred.\" The material places both in Summersend but does not say the corpse glade lies near the Heartwood (only High Pines Steading is said to be \"near the weirwood forest\").",
+     "severity": "minor",
+     "should_say": "Summersend is also home to the corpse glade, where the remains dug from beneath its roots are interred.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Hordalant/Angfors/the Hawk Eyrie",
+   "type": "town",
+   "text": "The Hawk Eyrie is a tall and imposing tower of mithril and white granite in the hilly eastern part of Angfors, Hordalant, near the line between the Ash Mountains and the Dead Forest, where few other settlements lie. Built for the Hawk Lord Hayaak, it appears to serve as an embassy between the Jotun and that Summer eternal, a type of construction unfamiliar to the Empire.",
+   "page": "Hordalant",
+   "problems": [
+    {
+     "claim": "where few other settlements lie",
+     "kind": "contradicted",
+     "material": "\"There are few settlements in the east, only the Hawk Eyrie\"",
+     "severity": "minor",
+     "should_say": "There are few settlements in the east, and the Hawk Eyrie is the only one there.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Hordalant/Vallorberg/Hellis",
+   "type": "town",
+   "text": "The Hellis is a river in the north of Vallorberg, a largely uninhabited forest region of Hordalant under the grip of the Dead Forest, the Jotun name for the great forest covering Liathaven and beyond. Some of the forest has been cleared for farming along its banks. It meets the Volg in the south at the Green Iron Eye. In Summer 381YE the Black Thorns advanced into Vallorberg, meeting little resistance as many of the region's farmers fled.",
+   "page": "Hordalant",
+   "problems": [
+    {
+     "claim": "In Summer 381YE the Black Thorns advanced into Vallorberg, meeting little resistance as many of the region's farmers fled.",
+     "kind": "overstated",
+     "material": "\"The Black Thorns encounter minimal resistance - at least at first. It seems that the farmers of Vallorberg would rather flee than fight.\"",
+     "severity": "minor",
+     "should_say": "In Summer 381YE the Black Thorns met minimal resistance in Vallorberg, at least at first, as it seemed the region's farmers would rather flee than fight.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Kahraman/Jade Range/Nestor’s Bounty",
+   "type": "town",
+   "text": "Nestor’s Bounty is probably the largest settlement on the grassy plains of the Jade Range in Kahraman, named for a scrivener who grew rich writing contracts for hill claims, and known for its mines of precious stones and tempest jade. In Summer 384YE Imperial soldiers and Lasambrian orcs fought a pitched battle for the town, and in Spring 385YE the Jotun poured onto the Jade Range just as it was rebuilding. By Winter 385YE blightbound had gathered south of it.",
+   "page": "Kahraman",
+   "problems": [
+    {
+     "claim": "in Spring 385YE the Jotun poured onto the Jade Range just as it was rebuilding",
+     "kind": "contradicted",
+     "material": "385YE Spring: Grind: \"The people have barely finished rebuilding from the last time, when war comes to them again.\"",
+     "severity": "minor",
+     "should_say": "In Spring 385YE the Jotun poured onto the Jade Range when the people had barely finished rebuilding.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Kallavesa/Kallavesa Marsh/Masi",
+   "type": "town",
+   "text": "Masi is the largest settlement in Kallavesa Marsh, the haunted marshes of Kallavesa where the heroes of Wintermark rest. It is home to the dead and those who guard them, funerals are usually held there, and its warriors drive back any Feni or Jotun raid that passes the borders. Hufi's Garden, an herb-garden sinecure, was created outside Masi in 384YE Spring, and was targeted by a yegarra raiding warband in 387YE Spring.",
+   "page": "Kallavesa",
+   "problems": [
+    {
+     "claim": "Hufi's Garden, an herb-garden sinecure, was created outside Masi in 384YE Spring",
+     "kind": "overstated",
+     "material": "384YE Spring: Construct Hufi's Garden: ... motion to: Create a vibrant new herb-garden sinecure outside Masi in Kallavesa Marsh named \"Hufi's Garden\". The material quotes the motion, not its result. The garden's existence is only confirmed by the 387YE Spring report.",
+     "severity": "minor",
+     "should_say": "Hufi's Garden, an herb-garden sinecure, was proposed for construction outside Masi in 384YE Spring, and by 387YE Spring it was the target of a yegarra raiding warband.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Karov/Duzekani/Delev",
+   "type": "town",
+   "text": "Delev is the oldest and proudest vale on the road from the Semmerlak to Seren, the foremost trading town of Karov in Duzekani, with a long rivalry with Temeschwar. Defended at the Battle of the Weirwater Gate against Cold Sun's Blade of Skies in late 385YE and early 386YE, it was then walled as the Little Boyar's Welcome. In Spring 388YE its merchants offered mithril to Empress Vesna, and a self-funded Delev Grand Market was announced.",
+   "page": "Karov",
+   "problems": [
+    {
+     "claim": "In Spring 388YE its merchants offered mithril to Empress Vesna",
+     "kind": "overstated",
+     "material": "\"A consortium of Delev merchants has offered to sell mithril to Emperor Vesna for the purpose of raising armies ... starting at three thrones per wain\"",
+     "severity": "minor",
+     "should_say": "In Spring 388YE a consortium of Delev merchants offered to sell mithril to Empress Vesna for raising armies.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Karov/Skoremujac/Kolvy",
+   "type": "town",
+   "text": "Kolvy is a town in the forested region of Skoremujac in Karov, the centre of a careful trade in furs, ambergelt and dragonbone. It is best known as the site of the \"last\" major battle of the Orc Rebellion, where the revolt's agitator is said to have died, and since 385YE the Iron Roads have linked it to Delev, Olvanshka and the port of Korotny. In Spring 386YE it was feared that the Deadwood Knight might soon attack it directly.",
+   "page": "Karov",
+   "problems": [
+    {
+     "claim": "In Spring 386YE it was feared that the Deadwood Knight might soon attack it directly.",
+     "kind": "overstated",
+     "material": "\"It is only a matter of time before the Schlacta of Rot feels emboldened enough to attempt a direct attack on a town such as Kolvy, or the Weirwater Vales.\"",
+     "severity": "minor",
+     "should_say": "In Spring 386YE it was warned that the Deadwood Knight, active in Skoremujac, might in time attempt a direct attack on a town such as Kolvy.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Karsk/Crowslook/Moye Mucheniye",
+   "type": "town",
+   "text": "Moye Mucheniye is a cursed landmark in Crowslook, a desolate, hilly and heavily mined region of Karsk. Crowslook is known for the Orc Rebellion, which began at the nearby Krahsniy Moy mines, for a powerful Winter regio raised by the Thule in 376YE, and for repeated troubles with the eternal Agramant. Little else is recorded about the site beyond its cursed reputation.",
+   "page": "Karsk",
+   "problems": [
+    {
+     "claim": "the Orc Rebellion, which began at the nearby Krahsniy Moy mines",
+     "kind": "unsupported",
+     "material": "\"Indeed the rebellion began here, at the *Krahsniy Moy* mines.\" Nothing says where the mines lie relative to Moye Mucheniye.",
+     "severity": "minor",
+     "should_say": "the Orc Rebellion, which began at the Krahsniy Moy mines in the region",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Karsk/Krevsaty/Krevsaty Yelta",
+   "type": "town",
+   "text": "The Krevsaty Yelta is one of the richest ambergelt forests in all of Karsk, lying among the rolling hills of Krevsaty, a region ceded to the orcs of Otkodov under the Thule peace treaty. For a while Otkodov informally let Imperial citizens harvest ambergelt there. In Spring 383YE, after an exchange of tariffs, Otkodov ended that arrangement and cracked down on border crossings, leaving the forest under the control of the warlocks.",
+   "page": "Karsk",
+   "problems": [
+    {
+     "claim": "In Spring 383YE ... Otkodov ended that arrangement and cracked down on border crossings, leaving the forest under the control of the warlocks.",
+     "kind": "unsupported",
+     "material": "The territory page says only that both sites \"are now under the control of the warlocks\", with no date or cause; the Spring 383YE report says the arrangement \"has come to an end\" but does not mention warlocks.",
+     "severity": "minor",
+     "should_say": "Drop the link between the 383YE crackdown and warlock control, e.g. state separately that the forest is described as under the control of the warlocks.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Karsk/Krevsaty/Proritsatel Oloy",
+   "type": "town",
+   "text": "The Proritsatel Oloy is a mana site on the southern borders of Krevsaty in Karsk, a region of rolling hills ceded to the orcs of Otkodov under the Thule peace treaty. For a while informal agreements let Imperial citizens harvest crystal mana there, but the site came under the control of the warlocks. In Spring 383YE Otkodov ended this arrangement amid a dispute over tariffs, and no further production is available to Imperial citizens.",
+   "page": "Karsk",
+   "problems": [
+    {
+     "claim": "In Spring 383YE Otkodov ended this arrangement amid a dispute over tariffs, and no further production is available to Imperial citizens.",
+     "kind": "overstated",
+     "material": "\"This arrangement has come to an end, at least until the business of tariffs can be addressed. No further production will be available from these …\"",
+     "severity": "minor",
+     "should_say": "Say the arrangement ended in Spring 383YE, at least until the tariff dispute is resolved, so no further production is available for now.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Liathaven/Liath's Ring/Mournstead",
+   "type": "town",
+   "text": "Mournstead is an old Navarr steading near the eastern border of Liath's Ring in Liathaven, the last Navarr redoubt to fall to the barbarians in 346YE, and long visited by Marcher Landskeepers for the nearby dolmens and monoliths. Lying close to vallorn miasma, it was reached by Sentinel Gate conjunctions in 381YE. By Summer 387YE the steading had vanished, the Jotun having built stone walls on its site while leaving the monoliths untouched.",
+   "page": "Liathaven",
+   "problems": [
+    {
+     "claim": "it was reached by Sentinel Gate conjunctions in 381YE",
+     "kind": "overstated",
+     "material": "\"A third, smaller, conjunction has been identified to Mournstead in Liath's Ring, Liathaven on the Saturday\" (381YE Winter). It \"was visited from Anvil at the Autumn Equinox\", but the material does not say that visit was by a Sentinel Gate conjunction.",
+     "severity": "minor",
+     "should_say": "it was reached by a Sentinel Gate conjunction at the Winter Solstice 381YE",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Liathaven/Western Scout/Gate of Lan Thúven",
+   "type": "town",
+   "text": "The Gate of Lan Thúven is a pre-Imperial gateway of crumbling pillars, possibly Terunael in origin, standing on the edge of the vallorn miasma in Western Scout, Liathaven. It marks one end of a hidden path through the vallorn, following an old Terunael road woven with Night magic that blinds vallornspawn, leading to a second gate in West Ranging. The Hidden Walk steading once used the route, before the Jotun destroyed it.",
+   "page": "Liathaven",
+   "problems": [
+    {
+     "claim": "It marks one end of a hidden path through the vallorn, following an old Terunael road woven with Night magic that blinds vallornspawn",
+     "kind": "overstated",
+     "material": "\"Between them, according to refugees from the Jotun-burnt Hidden Walk steading, there is a path through the vallorn.\"",
+     "severity": "minor",
+     "should_say": "According to refugees from the Hidden Walk steading, it marks one end of a hidden path through the vallorn...",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Liathaven/Western Scout/Hidden Walk",
+   "type": "town",
+   "text": "Hidden Walk was an insular Navarr steading in Western Scout, Liathaven, near the Gate of Lan Thúven on the edge of the vallorn miasma. Its people used a hidden Terunael path through the vallorn, woven with Night magic, to reach their cousins at Silent Stand. The Jotun seized and burnt it. In Spring 381YE the Navarr army gathered at its ruins, where hungry dead bound to the army were loosed against the orcs.",
+   "page": "Liathaven",
+   "problems": [
+    {
+     "claim": "near the Gate of Lan Thúven on the edge of the vallorn miasma",
+     "kind": "unsupported",
+     "material": "\"In Western Scout, on the very edge of the vallorn miasma, stand the crumbling pillars of an old gateway. The Gate of Lan Thúven...\" The material places the gate, not Hidden Walk, on the edge of the miasma, and never says the steading lay near the gate; it says only that Hidden Walk used the hidden path between the gates.",
+     "severity": "minor",
+     "should_say": "Hidden Walk was an insular Navarr steading in Western Scout, Liathaven, whose people used the hidden path that runs between the Gate of Lan Thúven and a second gate in West Ranging.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Mareave/Clisearn/Mount Finnoderi",
+   "type": "town",
+   "text": "Mount Finnoderi is a mountain in northern Clisearn, in the territory of Mareave, standing deep in the eastern peaks near the source of the Ohwinn river. It is known for the abundant veins of mithril beneath it, worked through the Fundindelve, a mine whose wide opening is cut deep into the mountain and around which a large village has grown.",
+   "page": "Mareave",
+   "problems": [
+    {
+     "claim": "a mine whose wide opening is cut deep into the mountain",
+     "kind": "unsupported",
+     "material": "\"a large village built around a wide opening cut deep into one of the mountains. This is Fundindelve; a mine with ready access to abundant veins of mithril that lie beneath Mount Finnoderi.\" The material does not say the opening is cut into Mount Finnoderi itself.",
+     "severity": "minor",
+     "should_say": "a mine whose wide opening is cut deep into one of the mountains, giving ready access to the mithril beneath Mount Finnoderi",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Mareave/Nadir/Rathmonna",
+   "type": "town",
+   "text": "Rathmonna is the only village of note in Nadir, the hilly north-eastern region of Mareave, nestled in a lee near the mountains of Borenj. Its low walls protect inhabitants from the drake packs that sustain a risky hunting trade, and it is associated with the Dracaild of Rathmonna, mercenaries bought off in Spring 386YE. In Winter 385YE the Brine Turtles held it for a fortnight before the Grendel retreated south; by Autumn 387YE its residents helped fund rewards for Imperial drover escorts.",
+   "page": "Mareave",
+   "problems": [
+    {
+     "claim": "by Autumn 387YE its residents helped fund rewards for Imperial drover escorts",
+     "kind": "unsupported",
+     "material": "\"The Unshackled and Marchers who escorted the drovers over the past two seasons have received an unexpected reward... Funded by a combination of the Imperial Orcs and the residents of Rathmonna\". The escorts are never called Imperial.",
+     "severity": "minor",
+     "should_say": "by Autumn 387YE its residents, with the Imperial Orcs, helped fund arms and armour for the Unshackled and Marchers who escorted the drovers",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Miaren/Greenfalls/Rhonwen’s Fall",
+   "type": "town",
+   "text": "Rhonwen's Fall is a Navarr steading built into the cliff beneath the falls feeding the upper Gancio in Greenfalls, Miaren, once a refuge called Sanctuary Falls and renamed in 30YE for the archmage Rhonwen. Famed for ancient carvings recording trods and ritual dances, it was recognised in Autumn 384YE as where Thorn first swore the Binding of Thorns. In Spring 386YE the Empty Hands scions of Cold Sun ruined both steadings, and in Summer 386YE the Synod urged Navarr to rebuild it.",
+   "page": "Miaren",
+   "problems": [
+    {
+     "claim": "In Spring 386YE the Empty Hands scions of Cold Sun ruined both steadings",
+     "kind": "overstated",
+     "material": "\"both steadings at Rhonwen's Fall were utterly ruined. What the scions themselves did not destroy was broken during the battle with Imperial forces.\"",
+     "severity": "minor",
+     "should_say": "In Spring 386YE both steadings were ruined in the final battle against the Empty Hands scions of Cold Sun, partly by the scions and partly in the fighting with Imperial forces.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Mitwold/Maiden Downs/The Maiden Stone",
+   "type": "town",
+   "text": "The Maiden Stone is an ancient menhir standing in a scorched patch of land within an ash grove in Maiden Downs, Mitwold. Each year before Spring the landskeepers set a 12-foot Straw Maiden atop it, where she stays unspoiled until she is burned at Autumn Harvest, ceremonies long criticised by Synod priests as idolatry. In Spring 387YE it was named as one possible site for a Stone Smith's Workshop sinecure.",
+   "page": "Mitwold",
+   "problems": [
+    {
+     "claim": "Each year before Spring the landskeepers set a 12-foot Straw Maiden atop it",
+     "kind": "unsupported",
+     "material": "\"the farmers of the area weave the largest straw dolly... she is placed atop the stone. The landskeepers of the Maiden Downs then perform a night-long ritual\": the material does not say who places her.",
+     "severity": "minor",
+     "should_say": "Each year before the Spring festival local farmers weave a 12-foot Straw Maiden, which is placed atop the stone, and the landskeepers then perform a night-long ritual.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Mitwold/Oddmire/Steward's Landing",
+   "type": "town",
+   "text": "Steward's Landing is a small coastal village in Oddmire, Mitwold, overseen by Jarvey \"Strongoar\" Oddsboy of House Oddsboy. Saved from a Jotun raid by Imperial heroes in early 384YE, it was expanded with raiding profits and, from Autumn 384YE, made a permanent staging post for Marcher ship captains raiding Kalsea, gaining jetties and a boatyard. In Autumn 386YE ships withdrew there from Meade, and in Summer 388YE the Corazón reportedly handed stolen loot to an orc fleet there.",
+   "page": "Mitwold",
+   "problems": [
+    {
+     "claim": "In Autumn 386YE ships withdrew there from Meade",
+     "kind": "unsupported",
+     "material": "386YE Autumn: \"The fisherfolk and merchants have already withdrawn many of their ships west to Steward's Landing\". The passage does not name the port they withdrew from, and Meade is not mentioned in it.",
+     "severity": "minor",
+     "should_say": "In Autumn 386YE fisherfolk and merchants withdrew many of their ships west to Steward's Landing, without naming Meade as the port they left.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Morrow/Ravion/Caves of the Claw",
+   "type": "town",
+   "text": "The Caves of the Claw are a series of deep caves in the Ravion region of Morrow, a flat territory of western Urizen, recently excavated by ushabti associated with the citadel of Phoenix Reach. Local records spoke of \"bloody crystals\", but their location was lost until the Minister of Historical Research uncovered it in 378YE, revealing rich subterranean mana flows and crystal mana. In Spring 379YE the Crystal Architect announced a sinecure there, overseen by the Custodian of the Claw.",
+   "page": "Morrow",
+   "problems": [
+    {
+     "claim": "In Spring 379YE the Crystal Architect announced a sinecure there, overseen by the Custodian of the Claw.",
+     "kind": "overstated",
+     "material": "\"Announcement by the Crystal Architect of his intention to create two Sinecures: - The Caves of the Claw, overseen by the Custodian of the Claw in Morrow\"",
+     "severity": "minor",
+     "should_say": "In Spring 379YE the Crystal Architect announced his intention to create a sinecure there, overseen by the Custodian of the Claw.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Morrow/Ravion/Phoenix Reach",
+   "type": "town",
+   "text": "Phoenix Reach is a citadel in the Ravion region of Morrow, a remarkably flat territory in western Urizen. It is known for its ushabti, who excavated the nearby Caves of the Claw, rich in subterranean mana flows and crystal mana, after the Minister of Historical Research uncovered their lost location in 378YE. Several notable Urizen bear its name, including Juliana, Ioseph, Berrak and Nicassia Avicia of Phoenix Reach.",
+   "page": "Morrow",
+   "problems": [
+    {
+     "claim": "the nearby Caves of the Claw",
+     "kind": "unsupported",
+     "material": "The material says only that Morrow \"is also the location of the Caves of the Claw\" and that they were \"excavated by ushabti associated with the citadel of Phoenix Reach\"; it never says the caves are near the citadel.",
+     "severity": "minor",
+     "should_say": "the Caves of the Claw in Morrow",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Mountains of the Moon/Naucini/Maze of Zora",
+   "type": "town",
+   "text": "The Maze of Zora is a rank three fortification built into the chasms and crags of the Mislitel Pass in Naucini, the north-western region of the Mountains of the Moon, guarding the only viable military route from Occursion in Zenith into Tsark. Of a design unfamiliar in the Empire, it is full of pit traps, dead ends, false doors, shifting walls and winding pathways. An army must capture or destroy it before entering the territory's heartlands, as Imperial scouts confirmed in Summer 383YE.",
+   "page": "Mountains of the Moon",
+   "problems": [
+    {
+     "claim": "An army must capture or destroy it before entering the territory's heartlands, as Imperial scouts confirmed in Summer 383YE.",
+     "kind": "unsupported",
+     "material": "The 383YE Summer report says only that \"the Empire had cause to scout out the Mountains of the Moon\" and that \"Entry into the territory is incredibly difficult, for it is protected by an incredibly elaborate maze... known locally as the Maze of Zora.\" The capture-or-destroy requirement comes from the territory page, not from the scouts.",
+     "severity": "minor",
+     "should_say": "An army must destroy or conquer it before moving into the heartlands of Tsark; Imperial scouting in Summer 383YE found entry into the territory incredibly difficult because of the maze.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Ossium/Bittershore/Golden Causeway",
+   "type": "town",
+   "text": "The Golden Causeway is a shimmering magical bridge, a boon from Eleonaris, anchored in Bittershore on the eastern banks of the Semmerlak and stretching across the lake to Laroc in Semmerholm when opened by a Dawnish witch. Dawnish armies, including the Gryphon's Pride, crossed it to conquer Ossium from the Druj. In Autumn 384YE the Synod urged opening it monthly for trade, and a statue to Eleonaris now stands at its Semmerholm end.",
+   "page": "Ossium",
+   "problems": [
+    {
+     "claim": "Dawnish armies, including the Gryphon's Pride, crossed it",
+     "kind": "unsupported",
+     "material": "The material says \"the armies of Dawn\" marched across and that \"the Gryphon's Pride marched across the Golden Causeway and into Ossium and conquered\", but it never says the Gryphon's Pride is a Dawnish army. The Dawnish judgement speaks of \"our allies\" crossing the Causeway.",
+     "severity": "minor",
+     "should_say": "Dawnish armies crossed it to invade Ossium, and the Gryphon's Pride also marched across it and conquered.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Ossium/Bittershore/Kostjyas Respite",
+   "type": "town",
+   "text": "Kostjyas Respite is a Varushkan port town on the Bittershore in Ossium, built in late 384YE by Kostjya of Cabal Lyktan and the Wulfen Reavers. Walled in white granite, it has warded quays, a market square trading goods from the Semmerlak ports, and the hall of the Merchant Boyar of the Bittershore. By Winter 386YE a journeymage tower there helped curb the sovereign Dho'uala's effect on lake trade, and in Autumn 388YE Dima's Light of Ossium was raised in Bittershore.",
+   "page": "Ossium",
+   "problems": [
+    {
+     "claim": "in Autumn 388YE Dima's Light of Ossium was raised in Bittershore",
+     "kind": "overstated",
+     "material": "\"388YE Autumn: Construct Dima's Light of Ossium: - Warns of threats against Kostjyas Respite - Establishes a beacon in Bittershore\" lists what the project would do. The material never says it was actually built.",
+     "severity": "minor",
+     "should_say": "In Autumn 388YE a project to construct Dima's Light of Ossium, a beacon in Bittershore, was described (without confirmation that it was built).",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Reinos/Bastasor/Crown of Bastasor",
+   "type": "town",
+   "text": "The Crown of Bastasor is a large lake high in the hills of Bastasor in Reinos, fed by snowmelt from the Balankas mountains and marking the start of the Scorrero proper. Rich in fish, it is often used as a place of negotiation, with a common tradition of drinking its water when talks begin. In Spring 387YE Imperial forces pushed south through Bastasor towards Grismont Township.",
+   "page": "Reinos",
+   "problems": [
+    {
+     "claim": "In Spring 387YE Imperial forces pushed south through Bastasor towards Grismont Township.",
+     "kind": "overstated",
+     "material": "The report says only that the Winterfolk, Marchers and Imperial Orcs weighed the options, one being to \"push south through Bastasor toward Grismont Township\", and that \"the commanders turn south\". It does not say they went through Bastasor. It also calls them \"the invaders\", not \"Imperial forces\".",
+     "severity": "minor",
+     "should_say": "In Spring 387YE the Winterfolk, Marchers and Imperial Orcs who had taken Ribeira turned south towards Bastasor and Grismont Township.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Reinos/Pedreira/Cantera Balanka",
+   "type": "town",
+   "text": "Cantera Balanka is a large open-air white granite quarry in Pedreira, Reinos, near the borders with Liathaven and the unknown Jotun territory to the west, watched over by the fortress of Getshal. Its workers and overseers fly the pennants of the King of Narkyst and keep apart from the Lasambrians, producing about 22 wains of white granite a season, mostly sent to Jotun projects elsewhere. In Winter 387YE Mistress Karadragha noted that controlling Pedreira would give the Empire the quarry.",
+   "page": "Reinos",
+   "problems": [
+    {
+     "claim": "mostly sent to Jotun projects elsewhere",
+     "kind": "overstated",
+     "material": "\"Much of the white granite is moved out of Reinos to contribute to whatever projects the Jotun are undertaking elsewhere\"",
+     "severity": "minor",
+     "should_say": "much of it sent to Jotun projects elsewhere",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Sarangrave/Thornfen/Jarangir's Levy",
+   "type": "town",
+   "text": "Jarangir's Levy is a landmark in the Thornfen region of the Sarangrave, a Druj-held marsh controlled by the Marshlizard Clan. During the battle for the Sarangrave after the Autumn Equinox 387YE, a great battle erupted around the crossroad where it meets the Path of the Tail, and the Druj broke the levy. The resulting flood scattered attackers and defenders alike and washed away roads, farms and smaller settlements across the northern Thornfen. By Spring 388YE the waters had subsided.",
+   "page": "Sarangrave",
+   "problems": [
+    {
+     "claim": "the Sarangrave, a Druj-held marsh controlled by the Marshlizard Clan",
+     "kind": "overstated",
+     "material": "\"The Thornfen is controlled by the Marshlizard Clan of the Druj\" — the material credits the Marshlizard Clan with the Thornfen region only, not the whole Sarangrave.",
+     "severity": "minor",
+     "should_say": "Jarangir's Levy is a landmark in the Thornfen, the region of the Sarangrave controlled by the Marshlizard Clan of the Druj.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Sarangrave/Thornfen/Path of the Eye",
+   "type": "town",
+   "text": "The Path of the Eye is a broad mountain pass in the Thornfen region of the Sarangrave, linking it with the Axou territory of Kabanja, and the only route by which armies can move between the Mallum and Axos. Guarded by the Tower of the Skink, it was long the Druj route for invading Axos. In Winter 387YE the Axou Shield of Ipotavo marched up it to assault the Tower. Through Summer and Autumn 388YE the Axou used it to bring white granite and labourers to rebuild the Tower.",
+   "page": "Sarangrave",
+   "problems": [
+    {
+     "claim": "Through Summer and Autumn 388YE the Axou used it to bring white granite and labourers to rebuild the Tower.",
+     "kind": "unsupported",
+     "material": "Summer 388YE: \"the Axou are moving large amounts of white granite into the region through the Path of the Eye... They've also brought in a large number of labourers\". The reports do not say the labourers came through the Path, and Autumn mentions only granite.",
+     "severity": "minor",
+     "should_say": "Through Summer and Autumn 388YE the Axou moved large amounts of white granite through it to rebuild the Tower of the Skink.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Sarangrave/Whisperwood/Uklead",
+   "type": "town",
+   "text": "Uklead is a large Druj town roughly in the middle of Whisperwood in the Sarangrave, notable for the Thornwasp palace at its centre, whose tall towers rise above the thick trees, unlike most ramshackle Druj settlements. The Tainted Basilisk was founded here, supplied by the Thornwasp sept. In 387YE Autumn the Sentinel Gate opened onto the nearby Uklead Groves to claim Whisperwood, and by 388YE Summer the Thornwasp sept were described as its erstwhile rulers.",
+   "page": "Sarangrave",
+   "problems": [
+    {
+     "claim": "the Sentinel Gate opened onto the nearby Uklead Groves",
+     "kind": "unsupported",
+     "material": "\"the Sentinel Gate can be used to access the Uklead Groves in the central Whisperwood\" — nothing says the groves are near the town itself",
+     "severity": "minor",
+     "should_say": "In 387YE Autumn the Sentinel Gate could be used to reach the Uklead Groves in central Whisperwood, in an opportunity to claim Whisperwood.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Segura/Anduzjasse/Kabalai Palace",
+   "type": "town",
+   "text": "Kabalai Palace is a parador built in a rare fusion of Freeborn and Faraden styles, overlooking Anduz from the western hills in Anduzjasse, Segura. It survived the orcish destruction as a Naguerro captain's residence before being liberated by the Hounds of Glory, and lies near the start of the Gloaming Road. Orcs captured it again in Winter 382YE, but by Summer 387YE Faraden caravans traditionally entered the Empire past it.",
+   "page": "Segura",
+   "problems": [
+    {
+     "claim": "Orcs captured it again in Winter 382YE, but by Summer 387YE Faraden caravans traditionally entered the Empire past it.",
+     "kind": "unsupported",
+     "material": "\"While their fellows capture the Kabalai Palace and the Garden of Sighs\" (382YE Winter); \"Most Faraden caravans enter the Empire through Segura - traditionally past the Kabalai Palace\" (387YE Summer). Nothing says the palace was retaken or how the caravan route relates to the capture.",
+     "severity": "minor",
+     "should_say": "Orcs captured it in Winter 382YE; a Summer 387YE report notes that most Faraden caravans enter the Empire through Segura, traditionally past the palace. Do not imply it was recovered.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Segura/Anduzjasse/Longing Circle",
+   "type": "town",
+   "text": "The Longing Circle is a series of concentric monoliths several miles south-east of Anduz in Anduzjasse, Segura, linked to the astronomantic sign of the Three Sisters. Its potent regio, whose alignment was said to shift, made it a centre of power for three groups of hakima and gave it a dark reputation. Dawnish forces camped above it in Summer 378YE, and by Winter 382YE the Lasambrian orcs were reported to be taking pains to control it.",
+   "page": "Segura",
+   "problems": [
+    {
+     "claim": "Its potent regio, whose alignment was said to shift, made it a centre of power for three groups of hakima and gave it a dark reputation.",
+     "kind": "unsupported",
+     "material": "\"Connected as those stars are with family, loss and regret they had a dark reputation\": the material ties the dark reputation to the Three Sisters' associations, not to the regio.",
+     "severity": "minor",
+     "should_say": "Its potent regio, whose alignment was said to shift, made it a centre of power for three groups of hakima, and its link to the Three Sisters, stars of family, loss and regret, gave it a dark reputation.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Segura/Sobral Grasses/Ghita's Veils",
+   "type": "town",
+   "text": "Ghita's Veils is an ancient mana site in the northern Sobral Grasses of Segura: a four-mile circle of shallow interlocking trenches with granite basins that collect crystal mana, tended by hermits of the Quiet Order and possibly of Terunael origin. An earthquake centred on it in Spring 382YE shattered its basalt pillars and disrupted the design, an event later linked to the Sobral Terror. In Autumn 387YE the Synod upheld a judgement calling for an urgent investigation of strange occurrences there.",
+   "page": "Segura",
+   "problems": [
+    {
+     "claim": "shattered its basalt pillars",
+     "kind": "overstated",
+     "material": "\"Each of the basalt pillars cracked and broke. Some still stand, but most fell into rubble.\"",
+     "severity": "minor",
+     "should_say": "cracked and broke its basalt pillars, toppling most of them",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Semmerholm/Lacuve/The Golden Causeway",
+   "type": "town",
+   "text": "The Golden Causeway is a white granite arch just outside Lacre in Lacuve, completed shortly before the Summer Solstice 382YE as a gift of the Lady of the Semmerlak, a herald of Eleonaris. Any Dawnish witch can evoke its pillars to raise a magical bridge across the Semmerlak for Dawnish armies, and it was instrumental in reclaiming Ossium. A statue honouring Eleonaris and the Knights of Glory, completed before the Autumn Equinox 384YE, faces its southern gate.",
+   "page": "Semmerholm",
+   "problems": [
+    {
+     "claim": "A statue honouring Eleonaris and the Knights of Glory, completed before the Autumn Equinox 384YE, faces its southern gate.",
+     "kind": "misleading_omission",
+     "material": "\"Originally built on a promontory facing the southern gate of the Golden Causeway is a glorious statue... completed shortly before the Autumn Equinox 384YE, the statue was ceded to the *Lady of the Pennants*.\"",
+     "severity": "minor",
+     "should_say": "A statue honouring Eleonaris and the Knights of Glory was originally built facing its southern gate, completed shortly before the Autumn Equinox 384YE, and was then ceded to the Lady of the Pennants.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Semmerholm/Ulvenholm/The Pits of Brychel",
+   "type": "town",
+   "text": "The Pits of Brychel lie south of castle Arnet in Ulvenholm, Semmerholm, where the earth has fallen away to reveal an underground complex believed to be of Terunael origin. Long since stripped of obvious valuables, its ruins and partially buried buildings still draw small bands of scholars from across the Empire. During the Winter Solstice 381YE a Druj strike force raided the Pits and carried off a band of scholars, none of whom were ever found.",
+   "page": "Semmerholm",
+   "problems": [
+    {
+     "claim": "none of whom were ever found",
+     "kind": "overstated",
+     "material": "\"No sign of the raiders or the scholars remained once the Druj were driven out of the territory\"",
+     "severity": "minor",
+     "should_say": "No sign of the scholars remained once the Druj were driven out of the territory.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Sermersuaq/Suaq Fount/Face of Ikka",
+   "type": "town",
+   "text": "The Face of Ikka is a great glacier in Suaq Fount, Sermersuaq, grinding into the water on the border with Tsirku. Prospectors prize salvage rights to its face, where they find ruined artefacts of a troll nation said to lie beneath, entombed creatures and lore. Its lower reaches hold the Pride of Ikka's Tears mithril mine, built after the Senate approved it in Winter 379YE. The Jotun later seized the mine, and an Imperial raid in 383YE seriously damaged their operations there.",
+   "page": "Sermersuaq",
+   "problems": [
+    {
+     "claim": "an Imperial raid in 383YE seriously damaged their operations there",
+     "kind": "unsupported",
+     "material": "The raid was planned in '383YE Autumn: ... winds of war', but the outcome comes from '384YE Winter: ... the Empire launched a daring raid against the mine, seriously damaging the Jotun operations there'. The material never gives the year the raid took place.",
+     "severity": "minor",
+     "should_say": "An Imperial raid later seriously damaged their operations there (reported in Winter 384YE).",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Sermersuaq/Suaq Wastes/The Hall of the Hunters",
+   "type": "town",
+   "text": "The Hall of the Hunters is a landmark on the shores of Lake Atkonaroq in the Suaq Wastes, a desolate tundra region of Sermersuaq. It serves as a haven for those who hunt the monsters unleashed by the cruel Blood-on-the-Snow and the vengeful Hayaak that still haunt the territory. Thanks to its establishment, these scattered beasts remain a danger to individual travellers but are not expected to become a coherent threat to Sermersuaq's security.",
+   "page": "Sermersuaq",
+   "problems": [
+    {
+     "claim": "a desolate tundra region of Sermersuaq",
+     "kind": "overstated",
+     "material": "\"The wastes, like the Suaq Fount, are fairly desolate - there are few permanent settlements here but the tundra is littered with well known camping sites\"",
+     "severity": "minor",
+     "should_say": "a fairly desolate tundra region of Sermersuaq",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Skarsind/Southpine/Ossuary",
+   "type": "town",
+   "text": "The Ossuary Temple is a temple of the Illarawm sept in Southpine, Skarsind, around which many of the sept make their homes. Commissioned by the Senate in Winter 385YE to house the bones the Illarawm recovered from Ossium and ceded to them, its gift persuaded the Illarawm to join the Imperial Orcs. It is the destination of the Bone Pilgrimage, and in Spring 386YE orcs fleeing the Cold Sun's scions gathered there.",
+   "page": "Skarsind",
+   "problems": [
+    {
+     "claim": "Commissioned by the Senate in Winter 385YE",
+     "kind": "contradicted",
+     "material": "\"384YE Winter: 384YE Winter Solstice Senate sessions: Construct Ossuary Temple (Passed)\"",
+     "severity": "major",
+     "should_say": "Commissioned by the Senate in Winter 384YE",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Spiral/Apulus/Apulian",
+   "type": "town",
+   "text": "Apulian, the \"City of Nets\", is a League city on the coast of Apulus in Spiral, once a Urizen sea-trading hub whose Lighthouse was destroyed by its last Keeper, Hadrian of Apulian, during the Grendel invasion. After devastation in 378YE and the sinking of the Apulus coast in 380YE, Merchant Prince Kaliact rebuilt it in white granite with mithril weaves, granite walls, extensive docks and a palace that is a rank one fortification.",
+   "page": "Spiral",
+   "problems": [
+    {
+     "claim": "Merchant Prince Kaliact rebuilt it in white granite with mithril weaves, granite walls, extensive docks and a palace",
+     "kind": "unsupported",
+     "material": "\"The Grendel seem to see it as a prize, rebuilding the docks and many of the buildings. When Merchant Prince Kaliact took control of Spiral, she spent white granite like water to restore Apulian.\" The city has \"a melange of architectural styles both Grendel and Urizen\"; the mithril weaves were \"built with the aid of Urizen scholars\".",
+     "severity": "minor",
+     "should_say": "After control passed back and forth and the Grendel rebuilt the docks and many buildings, Merchant Prince Kaliact spent white granite to restore it. It now has granite walls, extensive docks, mithril weaves and a palace that is a rank one fortification.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Spiral/Cinion/Ossen's Spire",
+   "type": "town",
+   "text": "Ossen's Spire is a ruined spire in Cinion, a region of lush valleys and rolling woodland in Spiral, and stands not far from the Block, the construction built in a blasted grove to shield Spiral's spires from the Black Plateau. In Spring 380YE brutal fighting took place in the valleys below it as a great wildfire swept the battlefield, and in Winter 380YE its fire-damaged ruins were overrun and torn apart by vines and trees unleashed by Spring magic.",
+   "page": "Spiral",
+   "problems": [
+    {
+     "claim": "Ossen's Spire is a ruined spire in Cinion ... and stands not far from the Block",
+     "kind": "contradicted",
+     "material": "\"Most of the ruined spires - including the fire-damaged ruins of Ossen's Spire - were completely overrun by vines and trees, torn apart\" (Winter 380YE); \"almost all the ruined spires are now gone\"",
+     "severity": "minor",
+     "should_say": "Ossen's Spire was a ruined spire in Cinion, near where the Block now stands; its ruins were torn apart in Winter 380YE.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:The Barrens/Bitter Strand/The Fangs",
+   "type": "town",
+   "text": "The Fangs are about a dozen massive rocky columns rising from the eastern Barren sea in Bitter Strand, where it narrows into the Saltmarsh, and are mined for mithril despite constant flooding. Held by the Rahvin, they were seized by the Gryphon's Pride in Winter 386YE, but the Senate ceded Bitter Strand and the mine to the Rahvin that same season. The seizure drew fierce Synod condemnation, and the Rahvin General Utmar was based there in Spring 388YE.",
+   "page": "The Barrens",
+   "problems": [
+    {
+     "claim": "are mined for mithril despite constant flooding",
+     "kind": "overstated",
+     "material": "\"the constant threat of flooding and the natural difficulty of mining at sea mean the Rahvin are exploiting only a fraction of the potential of this resource\"",
+     "severity": "minor",
+     "should_say": "are mined for mithril despite the constant threat of flooding",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:The Barrens/Hope's Rest/Dourfell Keep",
+   "type": "town",
+   "text": "Dourfell Keep is a ruined fortification high in the hills of Hope's Rest in the Barrens, once held by a community of humans of strong briar lineage, the Montanians, and built around a strong Spring regio. Allied with the Great Forest orcs, they displayed Druj corpses on spikes and trees. The keep was destroyed before Spring 381YE, reputedly by its own defenders. Its ruins remain, and by Spring 388YE servants of the Thane of the Rimebound Shore were sheltering there.",
+   "page": "The Barrens",
+   "problems": [
+    {
+     "claim": "built around a strong Spring regio",
+     "kind": "overstated",
+     "material": "\"the castle itself appeared to surround a strong Spring regio\"",
+     "severity": "minor",
+     "should_say": "The keep appeared to surround a strong Spring regio.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Tromsa/Majastind/Kirkja of Ulvenwar",
+   "type": "town",
+   "text": "The Kirkja of Ulvenwar is a Jotun kirkja built on the slopes of Mount Majastind, the mountain at the heart of Tromsa that gives the Majastind region its name. It also serves as the hall of the Jarl, Moltke Myhren, said to combine the callings of warrior and ghodi, dedicated to the name of Ulvenwar, eldest of the faðir, and once one of the most devastating champions of the Jotun.",
+   "page": "Tromsa",
+   "problems": [
+    {
+     "claim": "dedicated to the name of Ulvenwar, eldest of the faðir",
+     "kind": "unsupported",
+     "material": "The material says the Jarl is \"dedicated to the name of the eldest of the faðir\" and separately that shrines are \"dedicated to the name of Ulvenwar\", \"the Jotun ancestor\". It never says Ulvenwar is the eldest of the faðir.",
+     "severity": "minor",
+     "should_say": "dedicated to the name of the eldest of the faðir (without naming Ulvenwar as that figure)",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Tromsa/Nemfjord/Skaldi's Watch",
+   "type": "town",
+   "text": "Skaldi's Watch is a rich white granite quarry in western Nemfjord, Tromsa, lying west of the fjord near the border with Bryadvik, and estimated to provide 22 wains of white granite and good quality stone to the Jotun each season. Local myth holds that Skaldi, the faðir worshipped by the Skjaldir, buried her axe deep in the ground there as her last act, and the Jotun have long sought it, believing a great champion will come forward to claim it.",
+   "page": "Tromsa",
+   "problems": [
+    {
+     "claim": "estimated to provide 22 wains of white granite and good quality stone to the Jotun each season",
+     "kind": "overstated",
+     "material": "\"Estimates suggest Skaldi's Watch provides 22 wains of white granite each season.\" The stone is mentioned separately: \"a rich quarry that provides white granite and good quality stone to the Jotun.\"",
+     "severity": "minor",
+     "should_say": "The 22-wain estimate covers white granite only. The text should say it is estimated to provide 22 wains of white granite each season and that the quarry also supplies good quality stone to the Jotun.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Upwold/Birchland/Good Leaf Gardens",
+   "type": "town",
+   "text": "Good Leaf Gardens is a wayhouse in Birchland, Upwold, lying just north of a bend in the road, where the Steward of Good Leaf Gardens distributes herbs donated by passing Navarr traders to those in need. The herbs are given in thanks for the Marchers' continuing aid against the vallorn. It was raised as a sinecure by Senate commission in Autumn 382YE, supported by a Brat Umbral Path mandate costing every Navarr herb garden two herbs per season for a year.",
+   "page": "Upwold",
+   "problems": [
+    {
+     "claim": "It was raised as a sinecure by Senate commission in Autumn 382YE",
+     "kind": "overstated",
+     "material": "The Autumn 382YE Senate list shows the motion \"Construct Good Le...\" as Passed. The commissions list says only that commissions \"were announced during the Summer Solstice\" (outcome not stated). Nothing dates the completion of the building to Autumn 382YE.",
+     "severity": "minor",
+     "should_say": "The Senate passed a motion to construct it as a sinecure in Autumn 382YE.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Upwold/Stock March/Mumford",
+   "type": "town",
+   "text": "Mumford is a sleepy village on the western border of Stock March in Upwold, standing on the northern bank of the Meade at a shallow crossing long used by travellers and shepherds. To its north stand the Mummers, a ring of named monoliths with a seventh stone, the Piper, marking a strong Night regio tied to Janon or Sadogua. It is famous for its Spring Mumford Fair, which ends with the crowning of the \"Earl of Mumford\" in a vat of beer.",
+   "page": "Upwold",
+   "problems": [
+    {
+     "claim": "which ends with the crowning of the \"Earl of Mumford\" in a vat of beer",
+     "kind": "contradicted",
+     "material": "\"one or another of their number is carried up to the standing stones and crowned with a wreath of daisies before being dumped unceremoniously into a vat of beer\"",
+     "severity": "minor",
+     "should_say": "At the end of the fair, one of the entertainers is crowned with a wreath of daisies at the standing stones and then dumped into a vat of beer as the \"Earl of Mumford\".",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Upwold/The Heath/Sutton Stone Quarries",
+   "type": "town",
+   "text": "The Sutton Stone Quarries are a Bourse resource on the Heath, the rolling grasslands of Upwold, and are counted the most significant location in the region. Custodianship is an Imperial Title carrying a seat on the Bourse, allocated by open auction at the Summer Solstice, and the quarries produce 23 wains of white granite each season. In Winter 385YE a breakaway force of the Empty Hands raided Upwold to attack the quarries.",
+   "page": "Upwold",
+   "problems": [
+    {
+     "claim": "and are counted the most significant location in the region",
+     "kind": "overstated",
+     "material": "\"The most significant location here is probably the Sutton Stone Quarries, although historians would argue that the village of Redston would give it a run for its money.\"",
+     "severity": "minor",
+     "should_say": "and are probably the most significant location in the region, though Redston rivals it.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Verthandi/Yurah/Virt Sasuihk Ussa",
+   "type": "town",
+   "text": "Virt Sasuihk Ussa is a magnificent, crystal-clear waterfall in the hills of Yurah, in the Thule-held territory of Verthandi. It cascades down the side of a mountain into a deep pool, on whose shores stands Sasuihk, the largest of the region's settlements. The waterfall appears to be an object of veneration among some of the Thule.",
+   "page": "Verthandi",
+   "problems": [
+    {
+     "claim": "in the Thule-held territory of Verthandi",
+     "kind": "unsupported",
+     "material": "The material gives only \"territory of Verthandi\" and says the waterfall \"appears to be an object of veneration by some of the Thule\"; it never says who holds the territory.",
+     "severity": "major",
+     "should_say": "in the territory of Verthandi (without stating who holds it)",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Volodmartz/Murupa/Alderei's Run",
+   "type": "town",
+   "text": "Alderei's Run is a wide valley in Murupa, central Volodmartz, and the largest of the old battlefields where the tyrant-boyar Alderei's forces were finally destroyed by the Imperial Armies; a 386YE Spring report names Tom Drake as the one who ended him. Mostly abandoned save for a few outposts and vales on the flanking hills, it is known for trade in battlefield relics and rumours that Alderei can still be heard ordering his forces back into the fray.",
+   "page": "Volodmartz",
+   "problems": [
+    {
+     "claim": "it is known for trade in battlefield relics",
+     "kind": "overstated",
+     "material": "\"There is also a brisk trade in items scoured from the old battlefields, where Varushkan and Imperial forces fought Alderei's armies. The valley known as Alderei’s Run is the largest of these battlefields\". The trade is described for central Volodmartz's battlefields generally, not as something the Run itself is known for.",
+     "severity": "minor",
+     "should_say": "The region around it has a brisk trade in items scoured from the old battlefields, of which Alderei's Run is the largest.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Zenith/Iteri/Crucible of Fate",
+   "type": "town",
+   "text": "The Crucible of Fate is a vast foundry in Iteri, western Zenith, built by Urizen in a single season in Winter 384YE with koboldi help and Autumn magic. Overseen by the Architect of the Crucible, it produces bespoke ushabti for Urizen holdings, was consecrated to Prosperity, and gained Damakan's Forge after the Summer Solstice 385YE. By Summer 388YE the Northern Way let it boost the Legacy's output and upgrade personal resources.",
+   "page": "Zenith",
+   "problems": [
+    {
+     "claim": "By Summer 388YE the Northern Way let it boost the Legacy's output and upgrade personal resources.",
+     "kind": "overstated",
+     "material": "388YE Summer: Construct the Northern Way: ... - Enables the Crucible of Fate to boost the output of the Legacy and upgrade personal resources (the material lists this as an effect of constructing the road; it does not confirm the road was built, and 387YE Winter only says a road 'could bring significant benefits')",
+     "severity": "minor",
+     "should_say": "A Summer 388YE report says that constructing the Northern Way would enable the Crucible to boost the Legacy's output and upgrade personal resources.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Zenith/Iteri/Utique",
+   "type": "town",
+   "text": "The Utique is a river crossing the plains of Iteri in western Zenith, a tributary of the Couros flowing from Redoubt in the south. Its lands are rich in fine clay and dragonbone deposits that give Iteri its reputation for beautiful ceramics. In Spring 382YE, with Iteri under Druj occupation, Imperial war scouts and volunteer unconquered stood ready to escort escapees from the Ceramic Meander Slave Camp to safety across the Utique.",
+   "page": "Zenith",
+   "problems": [
+    {
+     "claim": "with Iteri under Druj occupation",
+     "kind": "unsupported",
+     "material": "The material says only that \"the Druj conquered the spire toward the end of 381YE\" and mentions a Druj-held \"Ceramic Meander Slave Camp\"; it never says Iteri as a whole is under Druj occupation.",
+     "severity": "minor",
+     "should_say": "Leave out the claim that Iteri is occupied, or say that the Druj held a slave camp in the region.",
+     "n": 0
+    }
+   ]
+  },
+  {
+   "id": "town:Zenith/Occursion/Tower of the Fall",
+   "type": "town",
+   "text": "The Tower of the Fall is a spire in Occursion, Zenith, believed to have been built as a retreat for exploring the inner magic of the spirit, and once a sinecure providing crystal mana. It was torn apart in the Druj invasion, but the Senate passed a motion in Autumn 385YE to reconstruct it as part of the Proffered Hand network. In Spring 386YE its Keeper concorded with Wise Rangara to protect Urizen from the creatures of Agramant.",
+   "page": "Zenith",
+   "problems": [
+    {
+     "claim": "The Tower of the Fall is a spire in Occursion, Zenith",
+     "kind": "unsupported",
+     "material": "The material calls it a landmark and a tower, \"built as a retreat for just such an exploration of the inner magic of the spirit\". Spires are mentioned only as a general feature of the region (\"Occursion was home to spires dedicated to religious philosophy\"); the Tower itself is never called a spire.",
+     "severity": "minor",
+     "should_say": "The Tower of the Fall is a landmark in Occursion, Zenith",
+     "n": 0
+    }
+   ]
+  }
+ ]
+}

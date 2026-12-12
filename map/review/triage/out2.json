@@ -1,0 +1,1444 @@
+{
+ "records": [
+  {
+   "id": "event:The dose makes the poison",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Razorhill is consumed, the roaring of the conflagration almost drowning out the screams of the Druj left behind, immolated by flames set by their own leader. ... Egrech Razorscale is not here. The self-styled het of the Blackrazors was never here.",
+     "page": "wiki/in-character/winds-of-war/The_dose_makes_the_poison.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Along with the tepel herbalists they had impressed, along with the core of their supporters, they have fled west towards the Upper Tarn Valley, leaving the bulk of those foolish enough to trust to their leadership to die.",
+     "page": "wiki/in-character/winds-of-war/The_dose_makes_the_poison.md",
+     "fact": "Most of the Druj at Razorhill died in the fighting and Egrech's fire trap, but Egrech Skinrazor had already fled west with the tepel herbalists and the core of his supporters.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/The_dose_makes_the_poison",
+     "expect": "core of his supporters"
+    },
+    {
+     "n": 2,
+     "verdict": "false_alarm",
+     "wiki_quote": "The wicked eternal Agramant has been offering aid to the Navarr ... There are signs of heralds of the Whisperer everywhere in Therunin (and Our elaborate plans: \"the Whisperer\" is another name for Agramant)",
+     "page": "wiki/in-character/winds-of-war/The_dose_makes_the_poison.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 3,
+     "verdict": "trivial",
+     "wiki_quote": "They march in part to deepen the bonds between Varushka and Navarr ... they nonetheless welcome the Imperial soldiers as cousins",
+     "page": "wiki/in-character/winds-of-war/The_dose_makes_the_poison.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 4,
+     "verdict": "trivial",
+     "wiki_quote": "they have fled west towards the Upper Tarn Valley",
+     "page": "wiki/in-character/winds-of-war/The_dose_makes_the_poison.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 5,
+     "verdict": "trivial",
+     "wiki_quote": "each Imperial campaign army that moves through, or fights in, the region suffers 250 casualties during that season ... The ritual Why Sulemaine Walked Away From The Baker protects an army from this effect",
+     "page": "wiki/in-character/winds-of-war/The_dose_makes_the_poison.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:385YE Spring Equinox Synod judgements",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Enacted: This mandate urges the people of Zenith to use Spire Calator to make things that are prosperous and powerful. (Where do we go from here: the Crucible is ... the restoration and expansion of the forges of the Spire Calator)",
+     "page": "wiki/in-character/synod-judgements/385YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "Wintermark calls upon the Empire to take that threat seriously. The danger they pose is less apparent than the Druj but they are the greatest cultural and military threat we face. Outcome: Upheld with a Greater Majority",
+     "page": "wiki/in-character/synod-judgements/385YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 2,
+     "verdict": "trivial",
+     "wiki_quote": "Raised By: Astrid Rezia di Tassato ... I ask for 20T for the last few materials to restore it ... Rewarding to Astrid Fjellrevening Rezia di Tassato following Judgement 11 being upheld.",
+     "page": "wiki/in-character/synod-judgements/385YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 3,
+     "verdict": "trivial",
+     "wiki_quote": "J53: recognition of the loyalty of General Amberlain, the Strong Reeds, and every Army ... who took part in the return of Bregasland to the Empire. J166: recognise ... House Greywater ... for their superior knowledge of Bregasland's hidden paths, which they have put to virtuous use against the Jotun's tools of conquest.",
+     "page": "wiki/in-character/synod-judgements/385YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:386YE Spring Equinox Synod judgements",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Judgement 126 (Highborn, statement upheld 324-10): Let us take Pride in their achievements by joining our siblings in Navarr and sending forth units to explore the Terunael ruins.",
+     "page": "wiki/in-character/synod-judgements/386YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "The Highborn assembly's upheld statement only urged Highborn to send units to explore the Terunael ruins; no units were sent by it.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/386YE_Spring_Equinox_Synod_judgements",
+     "expect": "urged"
+    },
+    {
+     "n": 1,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Judgement 137 (Urizen, statement): This assembly calls upon the priests of Urizen to make all haste to Spiral and provide spiritual protection ... Judgement 167 (League, statement): calls upon the priests of the League to make all haste to Apulian and Spiral",
+     "page": "wiki/in-character/synod-judgements/386YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "Against the Grendel plot to weaponise the Black Plateau, the Urizen and League assemblies only called on their priests to hasten to Spiral (and, for the League, Apulian) in statements of principle; the separate enacted mandate sends the Vigilant to Spiral to root out threats.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/386YE_Spring_Equinox_Synod_judgements",
+     "expect": "called on"
+    },
+    {
+     "n": 2,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Judgement 167 (League, statement of principle, upheld 180-22): The assembly calls upon the priests of the League to make all haste to Apulian and Spiral, and provide spiritual protection to all citizens",
+     "page": "wiki/in-character/synod-judgements/386YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "The League assembly called on League priests to hasten to Apulian and Spiral; it did not send them.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/386YE_Spring_Equinox_Synod_judgements",
+     "expect": "called on"
+    },
+    {
+     "n": 3,
+     "verdict": "trivial",
+     "wiki_quote": "J177 (Urizen): Urizeni of Redoubt and Spiral prepare for storms to come ... J198 (League): This assembly warns League citizens on the coast: foam and spittle of the furious sea has been cast on the Bay of Catazar",
+     "page": "wiki/in-character/synod-judgements/386YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|388YE Spring|Bregasland",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "Narwhal's Spear page: categories Imperial Army, Wintermark ... 'The fourth Wintermark general leads the Narwhal's Spear army'; 387YE Winter orders table: 'Narwhal's Spear | Wintermark | Skallahn | Bregasland | Seek the Foe'",
+     "page": "wiki/mixed/government/military/Narwhal-s_Spear.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "false_alarm",
+     "wiki_quote": "The Narwhal's Spear are at the forefront, seeking their foe in the marshes of the south ... Six Imperial armies in Bregasland then, matched against five Jotun.",
+     "page": "wiki/in-character/winds-of-war/Old_blue_banners_dancing.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 2,
+     "verdict": "real",
+     "severity": "major",
+     "wiki_quote": "387YE Winter orders: Autumn Hammers / Burning Falcon / Fire of the South | Skallahn | Bregasland | Forced March. Old blue banners dancing: 'With them are the orcs of the Autumn Hammers ... two Freeborn armies forced march half the length of the western Empire to battle. The Fire of the South burns brightly ... Six Imperial armies in Bregasland then, matched against five Jotun. Battling for Gravenmarch'",
+     "page": "wiki/in-character/winds-of-war/Old_blue_banners_dancing.md",
+     "fact": "The Autumn Hammers, the Burning Falcon and the Fire of the South did not merely promise aid: they forced-marched from Skallahn and fought for Gravenmarch that same season alongside the Bounders, Strong Reeds and Narwhal's Spear, six Imperial armies against five Jotun.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Old_blue_banners_dancing",
+     "expect": "six Imperial armies"
+    },
+    {
+     "n": 3,
+     "verdict": "trivial",
+     "wiki_quote": "Six Imperial armies in Bregasland then, matched against five Jotun. Battling for Gravenmarch ... The Empire has liberated Gravenmarch, giving them a beachhead in the territory at last.",
+     "page": "wiki/in-character/winds-of-war/Old_blue_banners_dancing.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:384YE Spring Equinox Synod judgements",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "We send Saavi Aanasdottir with 25 doses of liao to urge those Winterfolk brave enough to risk the claws of the Trogoni ... When the Red Door is placed, every Wintermark military unit that takes part in the expedition into its depths will gain a bonus",
+     "page": "wiki/in-character/synod-judgements/384YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "Thanks to damages done to sites such as turning Spiral and the library of Hacynian, knowledge that we once knew may have been lost ... that we might use to learn what has been lost",
+     "page": "wiki/in-character/synod-judgements/384YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 2,
+     "verdict": "trivial",
+     "wiki_quote": "(General, upheld) I call on priests of any nation who feel able, to travel to Zenith and guide them to virtue. (Urizen J112) The House of the Wanderer exhorts all scholars of the sword to travel to Zenith and assure any devotee of Hate seeking to repent is offered fair trial and rededication.",
+     "page": "wiki/in-character/synod-judgements/384YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:An unexpected alignment",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Much of the territory lies under the control of the Jotun Jarls ... Now the Empire clings on to a foothold in Sealtoq in the face of a Jotun determined to push them out no matter the cost.",
+     "page": "wiki/in-character/winds-of-fortune/An_unexpected_alignment.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Now their peace treaty with the Jotun has expired - and while their old rivals have sent envoys looking to extend the agreement, the Dragons believe that the Empire are in a position to make them a better offer.",
+     "page": "wiki/in-character/winds-of-fortune/An_unexpected_alignment.md",
+     "fact": "The Jotun had sent envoys to extend their expired peace with the Thule, but the Thule had not rebuffed them: the Dragons simply believed the Empire could make them a better offer.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/An_unexpected_alignment",
+     "expect": "better offer"
+    },
+    {
+     "n": 2,
+     "verdict": "trivial",
+     "wiki_quote": "Either Hoosfa or their representative will attend Anvil to negotiate the terms of a deal with the Empire",
+     "page": "wiki/in-character/winds-of-fortune/An_unexpected_alignment.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|379YE Summer|Holberg",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Towards the mid-point of the campaign, the Imperial forces have pushed the remaining Druj back into Misericorde.",
+     "page": "wiki/in-character/winds-of-war/379YE_Summer_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "In some places, the Imperial forces burn them out - where the Druj cannot be flushed from their bolt holes, they perish in fire.",
+     "page": "wiki/in-character/winds-of-war/379YE_Summer_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 2,
+     "verdict": "trivial",
+     "wiki_quote": "The Empire in turn has lost perhaps a third of that number - but that is still a thousand soldiers. The Summer Storm bore the brunt of the casualties in their headlong rush to cut the enemy down",
+     "page": "wiki/in-character/winds-of-war/379YE_Summer_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|383YE Summer|Liathaven",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "The Empire has not assailed the vallorn directly in living memory. The last great victory was the cleansing of Miaren way back at the founding of the Empire ... There have been smaller victories since - a region claimed here and there",
+     "page": "wiki/in-character/winds-of-war/383YE_Summer_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "if the Empire can win in Liathaven they will bring it close to the brink - as close as Hercynia in the far north.",
+     "page": "wiki/in-character/winds-of-war/383YE_Summer_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 2,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "While the Empire controlled West Ranging in the north, the orcs controlled the rest of the territory - or at least as much of it as was not in the grip of the vallorn. (Liathaven: 'Forced out of the surrounding regions, Liathaven's vallorn has grown powerful in Liath's Heart')",
+     "page": "wiki/in-character/nations/navarr/Liathaven.md",
+     "fact": "After the Westwood was cleared the Empire held West Ranging and the Westwood, the vallorn still held Liath's Heart, and the Jotun held the rest of Liathaven, which remained a Jotun territory.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Liathaven",
+     "expect": "Liath's Heart"
+    }
+   ]
+  },
+  {
+   "id": "event:378YE Summer Solstice Senate sessions",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "Construct a fortified garrison in the town of Overton in the Mournwold. Passed at 15 Thrones",
+     "page": "wiki/in-character/senate-motions/Construct_fortified_garrison_in_Overton.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "Construct fortified garrison in Overton (the only motion on the session page touching the Jotun-bordered Mournwold; the Jotun are not named)",
+     "page": "wiki/in-character/senate-sessions/378YE_Summer_Solstice_Senate_sessions.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:379YE Summer Solstice Senate sessions",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Accept Lasambrian treaty: A delegation from the Hierro clan of the Lasambrian hills orcs negotiated a treaty ... Acceptance of this treaty required the abrogation of the Jotun ceasefire ... Imperial captains can deploy their forces to assist the general of the Hierro army. (Strange allies: 'the opportunity would exist for Imperial military units to assist that army against the Jotun')",
+     "page": "wiki/in-character/senate-motions/Accept_Lasambrian_treaty.md",
+     "fact": "Only the Thule treaty was a peace treaty; the Lasambrian treaty, with the Hierro clan of the Lasambrian hills orcs, let Imperial captains help the Hierro army against the Jotun, which is why the Jotun ceasefire was abrogated.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Accept_Lasambrian_treaty",
+     "expect": "Hierro"
+    },
+    {
+     "n": 1,
+     "verdict": "real",
+     "severity": "major",
+     "wiki_quote": "Accept Thule peace treaty (passed Summer 379YE): The Thule will receive the Silver Peaks and the Empire will withdraw all forces, and the Thule will leave the rest of Sermersuaq. (Sermersuaq: 'This required the Silver Peaks be ceded to the Thule')",
+     "page": "wiki/in-character/senate-motions/Accept_Thule_peace_treaty.md",
+     "fact": "Besides abrogating the Jotun ceasefire, this session accepted the Thule peace treaty, which ceded Wintermark's Silver Peaks in Sermersuaq to the Thule, with Imperial forces withdrawing, in return for the Thule leaving the rest of Sermersuaq and Varushka's Branoc and Crowslook.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Accept_Thule_peace_treaty",
+     "expect": "Silver Peaks"
+    }
+   ]
+  },
+  {
+   "id": "event:383YE Summer Solstice Conclave sessions",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "Concord: We the Conclave know this is Brocéliande's last chance and will use our power to strengthen our troops there. (383YE Summer winds of war, Brocéliande: 'any Dawnish character who supported the Slow the Vallorn action receives additional rewards representing the support of the noble houses and villages of Astolat and Semmerholm for those champions of Dawn who face the dangers of Brocéliande')",
+     "page": "wiki/in-character/winds-of-war/383YE_Summer_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "false_alarm",
+     "wiki_quote": "Skar's Gentle Push: This ritual is developed from work originally done by Irontide Lok of the Imperial Orcs.",
+     "page": "wiki/mixed/magic/rituals/Skar-s_Gentle_Push.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:385YE Summer Solstice Senate sessions",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Motion: To authorise the supply of weapons to the Dreamers of the Dark Forest. This is done with the sole intent that they will rise up and drive the Druj out of Echofell ... Passed. (385YE Autumn interlude: 'Highborn and Varushkan military units can help train the orcs of the Dreamers of the Dark Forest sept')",
+     "page": "wiki/in-character/senate-sessions/385YE_Summer_Solstice_Senate_sessions.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "To commission a folly of two mithril statues, one in southern Proceris and one in the peaks of Optarion. This creates the Urizen national title of Oblivion Sentinel, with the responsibility to keep watch over the Black Plateau and deal with any threats associated with it.",
+     "page": "wiki/in-character/senate-sessions/385YE_Summer_Solstice_Senate_sessions.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:388YE Autumn Equinox Conclave sessions",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "This Conclave endows 60 mana to Vossk of Sarangrave Reforged, to pay the other half of the endorsed projection Fortune Favours the Bold in recognition of its completion and Virtue. ... I, Rashid i Hayim i Riqueza, will endow 150 mana to myself, to support the construction of grand lodges and colleges of magic",
+     "page": "wiki/in-character/conclave-sessions/388YE_Autumn_Equinox_Conclave_sessions.md",
+     "fact": "Vossk of Sarangrave Reforged's 60 mana paid the other half of the endorsed projection Fortune Favours the Bold on its completion; only Rashid i Hayim i Riqueza's 150 mana was for building grand lodges and colleges of magic.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/388YE_Autumn_Equinox_Conclave_sessions",
+     "expect": "Fortune Favours the Bold"
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "Imperial Lore: Shadows Hide the Passing Spear ... Funding provided by Seren Embercast on behalf of the Vallornguard. Imperial Lore: The Arc of Sküld ... very effective against vallorn",
+     "page": "wiki/in-character/conclave-sessions/388YE_Autumn_Equinox_Conclave_sessions.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|377YE Winter|Liathaven",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "378YE Spring Equinox winds of war: 'the Navarr here are isolated from the Empire ... The Lasambrians seem unopposed.' Liathaven: 'When a ceasefire was agreed with the Jotun by the Senate in Summer 377YE, attempts to reclaim Liathaven ceased for a time.'",
+     "page": "wiki/in-character/winds-of-war/378YE_Spring_Equinox_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "rumours fly of barbarians moving north to Beacon Point and Western Scout ... (Spring) The hillborn-barbarians work their way northward through the trees of Beacon Point, sending scouts into Western Scout.",
+     "page": "wiki/in-character/winds-of-war/377YE_Winter_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|380YE Autumn|Necropolis",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "The Grendel armada follows the Imperial Navy into Necropolis, and the Battle of the Pharos begins in the waters below the cliffs atop which the Necropolis stands. The Valiant Pegasus are garrisoned here, protecting the tombs of the Thrones and the homes of the Highborn people.",
+     "page": "wiki/in-character/winds-of-war/380YE_Autumn_Equinox_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "In Necropolis, the Quiet Step and the Red Wind Corsairs hold a long vigil ... The scouts of the Quiet Step line the cliffs overlooking the Bay of Catazar ... By the tomb of Atuman, they build a makeshift beacon",
+     "page": "wiki/in-character/winds-of-war/380YE_Winter_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|381YE Autumn|Weirwater",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "The abominable invaders have slowly been driven north and east by the Golden Sun. ... They retreat again from Culwich, north toward Karov.",
+     "page": "wiki/in-character/winds-of-war/381YE_Autumn_Equinox_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "As night falls - the starless night with only a sliver-thin moon - the people of Culwich light great beacons along their walls ... for one vital hour, it is as if the sun has never set.",
+     "page": "wiki/in-character/winds-of-war/381YE_Autumn_Equinox_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|381YE Winter|Mournwold",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "At High Courage ... an abandoned camp ... the banner of Gudmundur Arason, Jarl-of-Jarls, King of Narkyst, flutters before the great stag statue.",
+     "page": "wiki/in-character/winds-of-war/381YE_Winter_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "they mostly fall back as soon as they see the slightest sign of Imperial forces",
+     "page": "wiki/in-character/winds-of-war/381YE_Winter_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|383YE Autumn|Brocéliande",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "Participation: Brocéliande force weights: Wintermark 46, Dawn 29, Navarr 29, Marches 16, Highguard 15, Brass Coast 12, League 12, Imperial Orcs 10, Urizen 8, Varushka 6 (the prose says 'The majority are Navarr and Imperial Orcs, but there are also a great number of Dawnish folk', but the participation figures put Wintermark, Navarr and Dawn first)",
+     "page": "wiki/in-character/winds-of-war/383YE_Autumn_Equinox_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "The Northern Eagle have come south from distant Brocéliande ... having broken their journey briefly in Therunin alongside the Valiant Pegasus. (383YE Winter: 'The Valiant Pegasus has come to Therunin, where they serve as the backbone of the defence against the might of the vallorn.')",
+     "page": "wiki/in-character/winds-of-war/383YE_Winter_Solstice_winds_of_war.md",
+     "fact": "Only the Northern Eagle went on to join the push into Zenith, after breaking its journey briefly in Therunin; the Valiant Pegasus stayed in Therunin to defend it against the vallorn.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|384YE Winter|Liathaven",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "They also speak of Summer warriors among the Jotun - a host of knights and squires from the Fields of Glory",
+     "page": "wiki/in-character/winds-of-war/No_Peace.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "Wherever possible, though, the Jotun have slaughtered any Navarr they can find and seem to struggle to differentiate Feni from Navarr.",
+     "page": "wiki/in-character/winds-of-war/No_Peace.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|386YE Spring|Miaren",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Wherever they pass, their channellers and archons evoke a terrible blue-green radiance that has a dreadful calcifying effect on living plants",
+     "page": "wiki/in-character/winds-of-war/Eclipse.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "The gates have been broken, the scars of desperate battle visible around the area. They take no prisoners, the scions of Cold Sun ... approach the former steading ... They make good use of the defences of the steading, but what failed to protect the Navarr people here",
+     "page": "wiki/in-character/winds-of-war/Last_rays_of_the_sun.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|388YE Summer|Kallavesa",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "major",
+     "wiki_quote": "Pride in the Marches (388YE Summer): 'They discovered the Lasambrian Jotun in full retreat. They had already abandoned their defence of Meade, and forced-marched westward back into Bregasland. From there, they swiftly withdrew south into Liathaven ... the victory of the Empire was bought with a few skirmishes' ... Bregasland: 'In the wake of their victory, the Empire pulled their troops out. All save the Strong Reeds ... There are still Jotun armies here, but they are braced for further Imperial efforts ... the barbarians simply continue to consolidate their hold'",
+     "page": "wiki/in-character/winds-of-fortune/Pride_in_the_Marches.md",
+     "fact": "In Summer 388YE the Jotun were not pressing forward: the Lasambrian Jotun abandoned Mitwold and withdrew through Bregasland into Liathaven, and in Bregasland, which the Empire had left to the Strong Reeds alone, the Jotun only consolidated their hold; the great Jotun host had swept into Mitwold the previous winter.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Pride_in_the_Marches",
+     "expect": "abandoned Mitwold"
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "wiki_quote": "388YE Spring Equinox Military Council orders: Tusks | The Marches | Mitwold | Kallavesa | Solid Defence; Narwhal's Spear | Wintermark | Bregasland | Kallavesa | Guard the Gates",
+     "page": "wiki/in-character/military-council-orders/388YE_Spring_Equinox_Military_Council_orders.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Kallavesa/Rundhal Marsh",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "To the last syllable (385YE Autumn): 'there are now major Cold Sun forces all across the Empire ... in Rundhal Marsh in Kallavesa'. Things that burn (385YE Winter): 'the scions of Cold Sun, the soldiers of the Exigent Span ... were practically at the gates of Rundahl'",
+     "page": "wiki/in-character/winds-of-war/Things_that_burn.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Things that burn (event: 385YE Winter): 'Shortly after the Autumn equinox, mists rise in ... the Rundhal Marsh itself ... When they come, the Exigent Span drive like a spear toward the very heart of the marshes ... against the Sovevann itself.'",
+     "page": "wiki/in-character/winds-of-war/Things_that_burn.md",
+     "fact": "A major Cold Sun army was reported in Rundhal Marsh at the 385YE Autumn Equinox; its destruction of the Swanmere, its attempt to purge the Sovevann, the slaying of its grand archon and its defeat are reported in 385YE Winter.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Things_that_burn",
+     "expect": "385YE Winter"
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Sarangrave/Kroll",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Metamorphosis (388YE Autumn): Kroll regenerating in its lair; 388YE Winter Solstice interlude: 'the nation will be able to put wards in place using seven rings of ilium ... a \"lock\" that will keep Kroll submerged until called by the magicians of Urizen'",
+     "page": "wiki/in-character/winds-of-fortune/388YE_Winter_Solstice_interlude.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "false_alarm",
+     "wiki_quote": "Of course, the creature could have been defeated ... But a different route was chosen: one of divination and wards that allow the magicians of Urizen to shackle the creature and see it defend the nation. If the venture succeeds, then the nation will be able to put wards in place using seven rings of ilium",
+     "page": "wiki/in-character/winds-of-fortune/388YE_Winter_Solstice_interlude.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Upwold/Birchland",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "One side stone, one side fire (384YE Spring): 'If the mandate is passed, then any Marcher military unit that supports the expedition into the depths of the sinkhole will receive additional payment from the grateful people of Upwold ... especially those of Birchland.' (No Marcher mandate on the sinkhole appears in the 384YE Spring or Summer Synod judgements; only Wintermark, Navarr and Dawn mandates were passed.)",
+     "page": "wiki/in-character/winds-of-fortune/One_side_stone-_one_side_fire.md",
+     "fact": "In 384YE Upwold's households, especially Birchland's, were only offered as paymasters if the Marcher assembly passed a mandate urging Marchers to help seal the sinkhole; no such Marcher mandate is recorded as passed, so the page does not show Birchland paying anyone.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/One_side_stone,_one_side_fire",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "false_alarm",
+     "wiki_quote": "Everything has rhythm (382YE Spring): 'those attempts both ended in failure, as more reports of Feni raids have continued to emerge ... the Feni warband that was active in Birchland has only become more active ... the raids the Feni are making appear to be more and more widespread.'",
+     "page": "wiki/in-character/winds-of-fortune/Everything_has_rhythm.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "recap:381YE Spring",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Their military support to and from Dawn, Highguard, the Marches and the Brass Coast was halved.",
+     "page": "wiki/in-character/winds-of-fortune/381YE_Spring_Equinox_winds_of_fortune.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    },
+    {
+     "n": 1,
+     "verdict": "false_alarm",
+     "wiki_quote": "381YE Spring Equinox Senate sessions, Passed: 'Construct runeforge in Redoubt', 'Amend motion to construct runeforge in Redoubt', 'Fortify Lestasny in Karsk', 'Amend motion to fortify Karsk' (all at the same summit); runeforge: 'Following an amendment to this motion the Asavean architect, Almodin Oktístis, has begun work on this construction'",
+     "page": "wiki/in-character/senate-sessions/381YE_Spring_Equinox_Senate_sessions.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:379YE Winter Solstice Synod judgements",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "12 | Dawn | supports actions taken by Nobles and Military Units in defence of The Barrens | Upheld 82 - 0; 26 | Dawn | supports actions taken by Nobles and Military Units in Glorious Battle and Crusade in The Barrens | Upheld 82 - 0",
+     "page": "wiki/in-character/synod-judgements/379YE_Winter_Solstice_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:381YE Autumn Equinox Synod judgements",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "the manipulation, ambushing and slaying of the Druj Magester Green Mask (the only place the wiki uses the word; 'Magester' is a title, apparently a typo for Magister, not part of the name Green Mask)",
+     "page": "wiki/in-character/synod-judgements/381YE_Autumn_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:382YE Spring Equinox Synod judgements",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Starting Value 93 Thrones / 2 Crowns / 2 Rings; Income 90 Thrones (Bourse Auction for the dose of True Liao); Closing Value 18 Thrones / 2 Crowns / 2 Rings",
+     "page": "wiki/in-character/synod-judgements/382YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:383YE Summer Solstice Synod judgements",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Judgement 36: Outcome: Upheld (674 - 305); Insufficient Funds.",
+     "page": "wiki/in-character/synod-judgements/383YE_Summer_Solstice_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:384YE Summer Solstice Conclave sessions",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Concord: Zenith and Zakalwe - The Archmage of Day on behalf of the Empire would announce the success of the battle in Zenith and sends gratitude to Zakalwe for this opportunity to work together may there be more in future.",
+     "page": "wiki/in-character/conclave-sessions/384YE_Summer_Solstice_Conclave_sessions.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:385YE Spring Equinox Senate sessions",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Construct Urdur Spy Network: To create a spy network in the territory of Urdur ... Proposed: Karov, Seconded: Skarsind. Passed Abrogated",
+     "page": "wiki/in-character/senate-sessions/385YE_Spring_Equinox_Senate_sessions.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:386YE Winter Solstice Senate sessions",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Construct Oathwright Press: Constructs a sinecure in Cascatas, Tassato; Construct Sergio's Kitchen: Constructs a sinecure in Cigno, Sarvos; Construct Timbermill and Sorting Yard: Constructs a great work in Temeschwar",
+     "page": "wiki/in-character/senate-sessions/386YE_Winter_Solstice_Senate_sessions.md",
+     "fact": "League sinecures were announced in Tassato (the Oathwright Press) and Sarvos (Sergio's Kitchen); the Timbermill and Sorting Yard in Temeschwar's Vardstein Vale is a great work, not a sinecure.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/386YE_Winter_Solstice_Senate_sessions",
+     "expect": "great work"
+    }
+   ]
+  },
+  {
+   "id": "event:387YE Summer Solstice Senate sessions",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "For the restoration of the throne room in the Castle of Thorns ... When consecrated with true liao, the work will generate historical research into the early monarchs of Dawn. ... Passed",
+     "page": "wiki/in-character/senate-sessions/387YE_Summer_Solstice_Senate_sessions.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "event:388YE Summer Solstice Conclave sessions",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Candidacy: Archmage of Night - Raised by: Vesna Borkovna Prochnost, as the Throne - Declaration: To appoint an Archmage of Night - Outcome: Brat Umbral Path was appointed as Archmage of Night",
+     "page": "wiki/in-character/conclave-sessions/388YE_Summer_Solstice_Conclave_sessions.md",
+     "fact": "The Conclave elected a new Witness of Conclave and Archmage of Autumn, but the Archmage of Night, Brat Umbral Path, was appointed by the Throne, Vesna Borkovna Prochnost, not elected.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/388YE_Summer_Solstice_Conclave_sessions",
+     "expect": "appointed"
+    }
+   ]
+  },
+  {
+   "id": "fight:b|378YE Autumn|thesiegeofholberg",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "over twenty-five thousand Marchers, Dawnish, Highborn, League soldiers and Imperial orcs issued from the great gates of Holberg. Those armies who had endured the great siege gained new support from fresh Marcher soldiers",
+     "page": "wiki/in-character/winds-of-war/378YE_Winter_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:b|385YE Autumn|breaking-down-28battle-opportunity29",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "If the Empire take the field then they will make themselves known to the Field Marshal and leaders of Highguard, offering what aid they can in the battle.",
+     "page": "wiki/in-character/winds-of-war/A_walk_in_shadow.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|379YE Autumn|Spiral",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "The Grendel cannot hold back the Imperial advance - over the course of three months they are slowly, slowly pushed back out of Ateri ... The Empire has recaptured the region of Ateri from the Grendel",
+     "page": "wiki/in-character/winds-of-war/379YE_Winter_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|380YE Summer|Reikos",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Outside of Tamarbode, the more supernatural effects of the Spring magic that has consumed the territory are beginning to fade ... The ruins of Chalcis Mount, Haros Water, Longshire, and Riverwatch are gone. In their place, untouched greenery flourishes.",
+     "page": "wiki/in-character/winds-of-war/380YE_Autumn_Equinox_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|381YE Summer|Liathaven",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "a much larger force attacks the Black Thorns from the south-east, pushing them back across the Volg. Then at dawn the following day, the force in the north attacks again, pushing the Navarr westward.",
+     "page": "wiki/in-character/winds-of-war/381YE_Summer_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|382YE Autumn|Sarvos",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "a number of citizens quit the city ... Some flee as far as Tassato, while most head for Foracci and Riposi.",
+     "page": "wiki/in-character/winds-of-war/382YE_Autumn_Equinox_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|383YE Autumn|Segura",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "The Lasambrian Jotun are content to remain in Anduzjasse, and in the scattered settlements of western Anozeseri that they have managed to claim.",
+     "page": "wiki/in-character/winds-of-war/383YE_Autumn_Equinox_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|383YE Summer|The Barrens",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "major",
+     "wiki_quote": "Game Information: The Barrens - The Imperial attack is driven back by the Druj; the armies that attempted to liberate Dawnguard are now back in Semmerholm. The Mission of Mercy managed to free significant numbers of Imperial and orc slaves from the Druj ... 10 wains of weirwood secured in the Barrens.",
+     "page": "wiki/in-character/winds-of-war/383YE_Summer_Solstice_winds_of_war.md",
+     "fact": "The invasion of the Barrens failed: the Druj drove the Imperial attack back and the armies that tried to liberate Dawnguard ended the season back in Semmerholm; only the separate Mission of Mercy succeeded, freeing many Imperial and orc slaves and securing 10 wains of weirwood.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Summer_Solstice_winds_of_war",
+     "expect": "driven back"
+    }
+   ]
+  },
+  {
+   "id": "fight:c|385YE Autumn|Salt Flats of Sanath",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "a powerful shroud over the Salt Flats ... Whatever happens here is concealed from prying eyes by the obfuscating weave of Night magic. ... the Druj miasma ... the potent aura is dragging on them. It slows the advance",
+     "page": "wiki/in-character/winds-of-war/A_walk_in_shadow.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|385YE Winter|Mareave",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "The control might be tenuous, but the Empire now controls Mareave.",
+     "page": "wiki/in-character/winds-of-war/Sea-wood_fed_with_copper.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|386YE Summer|Madruga",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "This is a direct result of the success in the battle of Siakha's Maw ... (Sea-Wraith:) Governor Rahab is visiting the village of Sabadellano",
+     "page": "wiki/in-character/winds-of-war/Below_the_thunders.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|387YE Spring|Astolat",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Across the Empire itself, in Astolat, in Reikos, in Upwold, and Tassato, the rest of the Imperial armies prepare themselves for the year to come. Just over the borders from the fighting, readying themselves",
+     "page": "wiki/in-character/winds-of-war/387YE_Spring_Equinox_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "fight:c|388YE Summer|Mournwold",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "388YE Summer Solstice orders: Bounders | The Marches | Mournwold | Bregasland | Steady Conquest. Mud, blood, and manacles (388YE Autumn): 'The Strong Reeds rise, flanked by the Tusks and the Bounders.'",
+     "page": "wiki/in-character/winds-of-war/Mud-_blood-_and_manacles.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:n:Great Forest Orcs",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Their freedom came to a decisive end a little over a century ago when the Druj pushed into the Barrens ... Most were enslaved, but some of the orcs fled west into Brocéliande",
+     "page": "wiki/in-character/barbarians/Great_Forest_Orcs.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:n:The League",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "379YE Spring Equinox winds of war: 'The Empire now holds everything south of the forests of Utterlund and Misericorde' (the Druj fled into those forests); 379YE Summer Solstice winds of war: Utterlund and Misericorde are 'the final battlefield of the Liberation of Holberg'",
+     "page": "wiki/in-character/winds-of-war/379YE_Spring_Equinox_winds_of_war.md",
+     "fact": "When the Senate assigned Holberg to the League in Spring 379YE the Empire held five of its seven regions; the Druj still held the forests of Utterlund and Misericorde until they were driven out in Summer 379YE.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/379YE_Spring_Equinox_winds_of_war",
+     "expect": "five of its seven regions"
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Ayereed/Petrified Forest",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "the Salt Lords Council have deep pockets. The Lord of Gainmeachdubh has sent a Maistir Varden with funds to pay mercenaries to reclaim the Empire's foothold in the Petrified Forest and destroy the newly-started smugglers cove.",
+     "page": "wiki/in-character/winds-of-war/On_southern_sands.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Forest of Ulnak/Ghul'thak Forest",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Black Wind bands led their fleeing people north into the Ghul'thak Forest on their way to the Mallum.",
+     "page": "wiki/in-character/winds-of-war/Ashes.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Hercynia/The Glen of Shadows",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Paulk Thornweaver created and funded the Treji Armoury (387YE Autumn J144); The Treji Wayhouse ... could be upgraded into a great work (387YE Winter); Treji ... would host the proposed Starsrest or Goodfellow Brokerage (388YE Autumn); The Treji Plaza would be built at Treji (388YE Autumn)",
+     "page": "wiki/in-character/synod-judgements/387YE_Autumn_Equinox_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Karsk/Moresvah",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Iron Helms: 'In 379YE, the Senator for Karov ... received authority from the Senate to raise the army. It was completed shortly before the Winter solstice 380YE.' ... 'The Malinov, Sloev, and Pravin again offered support to the creation of the army, and helped provide materials and soldiers.' (379YE Winter winds of fortune: no progress had yet been made on mustering it)",
+     "page": "wiki/mixed/government/military/Iron_Helms.md",
+     "fact": "The Malinov, Sloev and Pravin miners of Moresvah helped provide materials and soldiers for the new Iron Helms, but the army was not raised in 379YE: the Senate authorised it in 379YE and it was completed shortly before the Winter Solstice 380YE.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Iron_Helms",
+     "expect": "380YE"
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Liathaven/West Ranging",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "382YE Spring: the Empire holds only a partial beachhead ... Lethal and elusive (382YE Winter): West Ranging served as the Empire's vital beachhead for any campaign against the vallorn ... 383YE Summer: the Empire held West Ranging only by the slenderest margin",
+     "page": "wiki/in-character/winds-of-fortune/Lethal_and_elusive.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Mitwold/Meade March",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Where the slow river flows (388YE Spring): Meade March, including the city of Meade, stayed in Jotun hands and was thoroughly looted by the Corazón (the looting happened during the occupation that began in 387YE Winter)",
+     "page": "wiki/in-character/winds-of-war/Where_the_slow_river_flows.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Otkodov/Nithoggir",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "386YE Autumn Equinox winds of war: A small conjunction to Shaft #3 at Skarlans was offered to investigate the situation. 386YE Winter Solstice winds of fortune: The situation at Skarlans Shaft #3 was investigated, with the outcome known to Ambassador Kindra Surefoot.",
+     "page": "wiki/in-character/winds-of-fortune/386YE_Winter_Solstice_winds_of_fortune.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Redoubt/Tomari",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "From Magnus' Thicket, scions entered the Brilliant Star, took a large amount of mithril and permanently altered the mines.",
+     "page": "wiki/in-character/winds-of-fortune/385YE_Winter_Solstice_winds_of_fortune.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Reinos/Bastasor",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Reinos: 'While it ultimately owes its fealty to Gudmundr Arason, King of Narkyst ... in practice it is governed by the Hierro, the Corazón, and the Escuta' ... 'As of the start of the Summer Solstice 387YE, every region of Reinos belongs to the Lasambrian Jotun' (the 379YE Autumn reports name no regions)",
+     "page": "wiki/in-character/barbarians/Reinos.md",
+     "fact": "The wiki does not say when Bastasor itself fell: in 379YE Autumn the Jotun routed the Lasambrians and took more than half of Reinos, and by 387YE every region of Reinos, Bastasor included, was held by the Lasambrian Jotun.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Reinos",
+     "expect": "Lasambrian Jotun"
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Reinos/Ribeira",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "379YE Autumn: the Jotun rout the Lasambrians and take more than half of Reinos (no regions named). Reinos: 'As of the start of the Summer Solstice 387YE, every region of Reinos belongs to the Lasambrian Jotun'",
+     "page": "wiki/in-character/barbarians/Reinos.md",
+     "fact": "In 379YE Autumn the Jotun routed the Lasambrians and took more than half of Reinos, not all of it; the wiki does not say when Ribeira itself fell, only that it was Jotun-held when five Imperial armies conquered it in 387YE Spring.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Reinos",
+     "expect": "more than half"
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Sarvos/Foracci",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Fortify Foracci: 'Motion to build a fortification in Foracci, Sarvos' - Passed, Autumn 380YE (no reason given; it followed the Grendel sack of Sarvos in 380YE, during which raiders pushing upriver nearly obliterated the Gancio cranes)",
+     "page": "wiki/in-character/senate-motions/Fortify_Foracci.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Semmerholm/Axmure",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "A challenging time (386YE Autumn): At the Grove of the Thousand in Axmure, Barien's heralds set the year-long Victor's Challenge ... 387YE Winter: Wintermark beat Dawn in the grand challenge at the Grove of the Thousand.",
+     "page": "wiki/in-character/winds-of-fortune/A_challenging_time.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Skallahn/Fareskov",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "387YE Summer Solstice winds of war: A small group was to enter the dark woods of Fareskov on behalf of the Toad King. 387YE Autumn Equinox winds of fortune: Eerikki Korpi entered the Dark Woods for the Toad King, with the outcome unclear.",
+     "page": "wiki/in-character/winds-of-fortune/387YE_Autumn_Equinox_winds_of_fortune.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Temeschwar/Vardstein Vale",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "Part of the Vardstein Vale had fallen into the sinkhole, and the wilderness now faced mana-hungry trogoni drawn to nearby mana sites.",
+     "page": "wiki/in-character/winds-of-fortune/One_side_stone-_one_side_fire.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:The Barrens/Murderdale",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "The Druj armies may have fled the Barrens, but their forces remain firmly in control of Murderdale and the Heart of Peytaht (A walk in shadow, 385YE Autumn); Only two regions of the Barrens are not in Imperial control; Murderdale and the Heart of Peytaht (Taken at the flood)",
+     "page": "wiki/in-character/winds-of-war/A_walk_in_shadow.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:r:Therunin/Greenheart",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "wiki_quote": "The Druj have conquered the whole of Therunin, save only the vallorn regions of Sweetglades and Greenheart.",
+     "page": "wiki/in-character/winds-of-war/To_hold_death-s_hand_in_mine.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:t:Casinea",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Casinea page: 'In Summer 378YE, unknown forces attempted to spawn a vallorn in the Greatwood... the threat was contained and ultimately destroyed.' Unwelcome guest (filed 379YE Summer, listed in 379YE Summer Solstice winds of fortune): 'At the end of the day, the destruction is complete.'",
+     "page": "wiki/in-character/winds-of-fortune/Unwelcome_guest.md",
+     "fact": "The Casinea page dates the attempt to spawn a vallorn in the Greatwood to Summer 378YE, but the Seventh Wave's destruction of it is reported in 379YE Summer (Unwelcome guest), so it was not destroyed in 378YE.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Unwelcome_guest",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_history:t:Otkodov",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "It's an open secret that since freeing their slaves, the Thule have been having some problems keeping all their people well fed.",
+     "page": "wiki/in-character/winds-of-fortune/Pride_and_prejudice.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "recap:378YE Autumn",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "The crystal henge of Sylvihrafn stands in Skarsind near the Hold of Hrafnar in the north-eastern Skogei Glens.",
+     "page": "wiki/mixed/titles/Guardian_of_the_Cairn.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  },
+  {
+   "id": "recap:381YE Winter",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "The fighting lasts less than eight hours before Atalaya is in the hands of the Grendel... The shipyard is burning. The Freeborn Storm is burning... The conflagration that consumed the shipyard at Atalaya, and destroyed the Freeborn storm, is not repeated. The Grendel crush any resistance, but they loot anything of value",
+     "page": "wiki/in-character/winds-of-war/381YE_Winter_Solstice_winds_of_war.md",
+     "fact": "The Grendel captured Atalaya and burned its shipyard and the Freeborn Storm; the town itself was taken and looted, not burned.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war",
+     "expect": "shipyard"
+    }
+   ]
+  },
+  {
+   "id": "recap:385YE Autumn",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "wiki_quote": "We have lost the Grand Conservatory of Music, Freya's Garden, and the Unbound Steel Hall of Lost Chapters - we must not lose any more great works of our cultures. (Construct Grand Conservatory of Music: 'This great work...'; Construct Freya's Garden: 'To construct a Great Work in Hahnmark')",
+     "page": "wiki/in-character/winds-of-fortune/Watercolours_in_the_rain.md",
+     "fact": "",
+     "source": "",
+     "expect": "",
+     "severity": ""
+    }
+   ]
+  }
+ ]
+}

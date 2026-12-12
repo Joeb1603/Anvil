@@ -1,0 +1,1554 @@
+{
+ "records": [
+  {
+   "id": "town:Mountains of the Moon/Temna/Bisir Meditative Gardens",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "outside of Visoko, this is appears to be the region where the most time is dedicated to meditation and contemplation, as exemplified in the wondrous Bisir Meditative Gardens.",
+     "page": "wiki/in-character/foreign-nations/Mountains_of_the_Moon.md",
+     "fact": "The wiki calls the Bisir Meditative Gardens an example of Temna's devotion to contemplation, not its finest example.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Mountains_of_the_Moon",
+     "expect": "exemplified"
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "outside of Visoko, this is appears to be the region where the most time is dedicated to meditation and contemplation",
+     "page": "wiki/in-character/foreign-nations/Mountains_of_the_Moon.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 2,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "In a few places, there are terraced gardens as in Obrotnik to the south, with settlements set around them to tend, but they are much less fruitful, and the orcs and humans who make their home here clearly have to work harder to produce food",
+     "page": "wiki/in-character/foreign-nations/Mountains_of_the_Moon.md",
+     "fact": "The terraced gardens with settlements around them are found in a few places across Temna; the wiki does not say they surround the Bisir Meditative Gardens.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Mountains_of_the_Moon",
+     "expect": "orcs and humans of Temna"
+    },
+    {
+     "n": 3,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Still, they appear to live with the same stoic cheerfulness and considered stillness as the rest of the territory.",
+     "page": "wiki/in-character/foreign-nations/Mountains_of_the_Moon.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Sarangrave/Bendol/Béantal Dol",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "a series of misshapen stones that circle the region - several of them mired in the lake - which bear carved designs somewhat reminiscent of curling Navarr patterns.",
+     "page": "wiki/in-character/nations/urizen/Sarangrave.md",
+     "fact": "The warding stones around Bendol bear carvings only somewhat reminiscent of Navarr patterns; the wiki credits the containment to the last act of the Terunael magicians, not to the Navarr.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Sarangrave",
+     "expect": "reminiscent of Navarr"
+    },
+    {
+     "n": 1,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "Judgement 126 - Assembly: Navarr - Raised By: Telyn Stormtree - With the rediscovery of Emrys in Otkodov, Cavan in Axos, and Béantal Dol in the Sarangrave, we once again have the location of all cities of Terunael... Outcome: Upheld (124 - 16)",
+     "page": "wiki/in-character/synod-judgements/384YE_Winter_Solstice_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 2,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "The vallorn of Béantal Dol is quiescent. The Druj stranglehold on the Sarangrave has been broken. (Autumn 388YE)",
+     "page": "wiki/in-character/winds-of-war/Skull_beneath_the_skin.md",
+     "fact": "After being roused in Summer 388YE and driven back, the vallorn of Béantal Dol is quiescent as of Autumn 388YE, so it should not be called seething now.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Skull_beneath_the_skin",
+     "expect": "quiescent"
+    },
+    {
+     "n": 3,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "the vallorn of Béantal Dol slips back into uneasy restfulness (Thorn and bone); The vallorn of Béantal Dol is quiescent. (Skull beneath the skin)",
+     "page": "wiki/in-character/winds-of-war/Thorn_and_bone.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Hahnmark/Kronemark",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The flattest part of Hahnmark, the downs of Kronemark are a patchwork of fishing villages and farms. The largest settlements sprawl around the shore of the icy lake Kronevann, or along the many streams that connect it to its sister lakes in Bruckland.",
+     "page": "wiki/in-character/nations/wintermark/Hahnmark.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The best known of the settlements on the Kronevann is Kronehal.",
+     "page": "wiki/in-character/nations/wintermark/Hahnmark.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Miekarova/Mieriada",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "major",
+     "wiki_quote": "The Empire will: Cede the region of Mieriada in Miekarova to Otkodov (treaty passed Spring 387YE, in effect from the end of the Summer Solstice 387YE); Miekarova OOC notes: As of the Autumn Equinox 387YE, the Thule control Miechernya and Mieriada.",
+     "page": "wiki/in-character/senate-motions/Ratify_Thule_Treaty_Spring_387YE.md",
+     "fact": "The Empire ceded Mieriada to the Thule of Otkodov by the treaty ratified in Spring 387YE, and the Thule have held it since Autumn 387YE.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Ratify_Thule_Treaty_Spring_387YE",
+     "expect": "ceded to the Thule"
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Wendell's Hope is a mining vale that grew up around a tavern and trading post. It is unusual in that its boyar is traditionally the owner of the largest tavern in the vale, which is a place of pilgrimage for the dedicates of Courage.",
+     "page": "wiki/in-character/nations/varushka/Miekarova.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Sarangrave/Whisperwood",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "The southern borders of Whisperwood rise vertiginously into a great plateau, which borders the Mountains of the Moon - the isolated nation of Tsark.",
+     "page": "wiki/in-character/nations/urizen/Sarangrave.md",
+     "fact": "The plateau south of Whisperwood borders the Mountains of the Moon, which is the isolated nation of Tsark itself, not a second place beside it.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Sarangrave",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The Thornwasp palace squats in the centre of the settlement, and is notable because unlike most Druj towns and villages it has several tall towers rather than being largely one-and-two storey ramshackle buildings.",
+     "page": "wiki/in-character/nations/urizen/Sarangrave.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Skarsind/Gildermark",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The Sorrowful Tunnels are found in the mountains above Gildermark; a deep delve that predates the foundation of Wintermark which by all accounts was, or is, home to an ancient troll.",
+     "page": "wiki/in-character/nations/imperial-orcs/Skarsind.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The town has been largely rebuilt by the Imperial Orcs, and serves as an administrative centre",
+     "page": "wiki/in-character/nations/imperial-orcs/Skarsind.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Tassato/Tassato Regario",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Tassato Regario, is best known for its workshops and magicians. In the Empire, the first printing presses were designed and built in Tassato Regario ... There are several printers in Regario",
+     "page": "wiki/in-character/nations/the-league/Tassato.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "it is also surrounded to the east and south by wide parklands often referred to as the Regarian Walls.",
+     "page": "wiki/in-character/nations/the-league/Tassato.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Verthandi/Hengill",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "these trees appear to be given a wide berth by the scouts, although several report what look to be orcish faces carved into their trunks.",
+     "page": "wiki/in-character/barbarians/Verthandi.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "the Wheel of Sighs, an enigmatic locale that appears to serve as a place of punishment ... It seems to be some sort of punishment device",
+     "page": "wiki/in-character/barbarians/Verthandi.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Kahraman",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "here, the Freeborn find precious metals and minerals, often as sediment lying in the streambeds.",
+     "page": "wiki/in-character/nations/the-brass-coast/Kahraman.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "To the south of the mountains of Kahraman lie sweeping grass plains, a seemingly desolate landscape dotted with strange rock formations shaped by the wind.",
+     "page": "wiki/in-character/nations/the-brass-coast/Kahraman.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Liathaven",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "There are immense trees in parts of Liathaven that are believed to be thousands of years old",
+     "page": "wiki/in-character/nations/navarr/Liathaven.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "In its heyday it was a regular place of pilgrimage for Navarr practitioners of the Way ... Its loss to the Jotun was a blow to the Navarr, and thanks to the ongoing chaos in the territory it has never been conclusively recovered. (OOC: As of the start of Autumn Equinox 387YE, the vallorn occupies Liath's Heart, and the Jotun control the rest of the territory.)",
+     "page": "wiki/in-character/nations/navarr/Liathaven.md",
+     "fact": "Liaven's Dance was a Navarr place of pilgrimage in its heyday, but it was lost to the Jotun and has never been conclusively recovered; the Jotun hold Liathaven outside Liath's Heart.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Liathaven",
+     "expect": "once a Navarr"
+    }
+   ]
+  },
+  {
+   "id": "town:Madruga/Lightsea/Quzar",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "This bustling port town of white towers and stained glass is sometimes described as the soul of the Brass Coast",
+     "page": "wiki/in-character/nations/the-brass-coast/Madruga.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Construct Parador of Salt and Sand - Date: Winter 384YE - Three months to complete - Progress: ... 15 wains of mithril ... provided by Bakar i Riqueza after Spring Equinox 385YE",
+     "page": "wiki/in-character/senate-motions/Construct_Parador_of_Salt_and_Sand.md",
+     "fact": "The Parador of Salt and Sand was commissioned in Winter 384YE and completed later, once its materials were supplied after the Spring Equinox 385YE; it was not built in Winter 384YE.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Construct_Parador_of_Salt_and_Sand",
+     "expect": "commissioned in Winter 384YE"
+    }
+   ]
+  },
+  {
+   "id": "town:Miekarova/Miechernya/Mormyk",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "In Mierchernya, Mormyk was the furthest western vale and closest to the territory of Skarsind.",
+     "page": "wiki/in-character/nations/varushka/Miekarova.md",
+     "fact": "Mormyk itself was the furthest western vale in Miechernya, closest to Skarsind; Miechernya is a region, not a vale.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Miekarova",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "It enjoyed a long history of good relations with the people of Krysse... This came to an end with the fall of Skarsind to the Thule in 373YE. ... At one point, the trading vale of Mormyk protected the road from Varushka to Skarsind.",
+     "page": "wiki/in-character/nations/varushka/Miekarova.md",
+     "fact": "Mormyk's good relations with Krysse and its trade on the road to Skarsind ended when Skarsind fell to the Thule in 373YE, after which Mormyk fortified itself.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Miekarova",
+     "expect": "373YE"
+    }
+   ]
+  },
+  {
+   "id": "town:Mitwold/Golden Downs/Silent Giant",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Several other stones mark the old boundaries of one farm or another but the Silent Giant is the largest.",
+     "page": "wiki/in-character/nations/the-marches/Mitwold.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "a herald of Tharim named Poena ... visits the Silent Giant apparently looking for Nicolas Reaper (the Keeper of the Golden Fields) and the rest of the Upwold landskeepers.",
+     "page": "wiki/in-character/winds-of-fortune/In_the_ground.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Morrow/Operus/Spire of Golden Wood",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Much of the group takes up residence at the Spire of Golden Wood, where their mission comes into greater focus.",
+     "page": "wiki/in-character/winds-of-fortune/Bright_yellow_blooms.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Judgement: The Rising Tide have presented excellent options for improving the Prosperity of Morrow. We commend them, the people of Canterspire Circle and the Spire of Golden Wood... They have presented an opportunity to build a ministry allowing the purchase of weirwood (Upheld); Construct The Gloaming Forum: The Gloaming Merchant to be able to purchase weirwood as per the opportunity presented by the Basilisk of the Bourse and the Spire of Golden Wood.",
+     "page": "wiki/in-character/synod-judgements/385YE_Winter_Solstice_Synod_judgements.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Morrow/Operus/The Weave",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Like its newer sister spire the tragic Arch of the Sky that once stood in Zenith, this spire is dedicated to the study of the Net of the Heavens. The seers and stargazers of the Arch have a reputation for radical interpretations of this key Urizen philosophy. They are credited as being the source of the school of thought that believes that places as well as people and events act as nodes in the net",
+     "page": "wiki/in-character/nations/urizen/Morrow.md",
+     "fact": "The wiki gives the reputation for radical interpretations, and the belief that places act as nodes in the net, to the seers and stargazers of the Arch of the Sky, the Weave's sister spire in Zenith, not to the Weave's own seers.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Morrow",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "following the spring Equinox 383YE their countenance was irrevocably altered. Little koboldi ... carved their lower slopes under the guidance of an Urizen illuminate named Furia Severia (Morrow); The Three Watchers were created through the use of the ritual (An affirming flame, Spring 383YE: Furia Severia proposes creating a permanent monument)",
+     "page": "wiki/in-character/nations/urizen/Morrow.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Sarangrave/Turan Flats/Turan",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "the warriors of the Axe march to Therunin... Up out of the Turan Flats they go, fording the Unnamed River at Turan (The dose makes the poison, Autumn 388YE); Five armies march out of northern Sarangrave, through the Turan Flats into the Sanath (Forward into depthless dark, Autumn 388YE)",
+     "page": "wiki/in-character/winds-of-war/The_dose_makes_the_poison.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The ruler of Turan is a het of the Banded Snakes called Trakaa who is viewed with almost superstitious dread by the populace",
+     "page": "wiki/in-character/nations/urizen/Sarangrave.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Sarangrave/Whisperwood/The Fingers of the Devourer",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The woodlands are dominated by the Thornwasp clan of the Druj ... The Fingers of the Devourer which seems to be the source of a lot of the Thornwasp clan wealth.",
+     "page": "wiki/in-character/nations/urizen/Sarangrave.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "As with all weirwood Bourse seats, the holder of the title is determined during the Winter Solstice. As an Imperial seat, any Imperial citizen may participate in the auction and hold the title.",
+     "page": "wiki/mixed/titles/Fingers_of_the_Devourer.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Semmerholm/Ferrond/Auvanne",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The windswept heaths of Ferrond are scattered with villages and small towns. The most famous is probably Auvanne.",
+     "page": "wiki/in-character/nations/dawn/Semmerholm.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "New fairs are arranged in Dawnguard, Coombe, Culwich and Auvanne.",
+     "page": "wiki/in-character/winds-of-fortune/Promising_light.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Sermersuaq/Stark/Fortress of Kalant",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "She built Olgafsdottirshal herself, among the hot springs of Tanikipari, and she built the Fortress of Kalant for the Jarl of Kierheim.",
+     "page": "wiki/in-character/winds-of-war/In_good_company.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Summer 385YE: In the weeks following the Spring Equinox more than fifteen thousand Imperial soldiers gather at the Fortress of Kalant in Stark... Once the plan is finalised, the three armies cross the western border into the wealthy territory of Skallahn. Autumn 385YE (A tale told): The armies gather in Stark, at the Fortress of Kalant... Imperial troops cross the southern arm of the Lansipari, and drive west into Tromsa.",
+     "page": "wiki/in-character/winds-of-war/The_current_when_it_serves.md",
+     "fact": "The armies that gathered at the Fortress of Kalant in Summer 385YE crossed west into Skallahn; only the Autumn 385YE offensive from Kalant drove west into Tromsa.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/The_current_when_it_serves",
+     "expect": "Skallahn"
+    }
+   ]
+  },
+  {
+   "id": "town:Skallahn/Eyrarfell/Steelweaver's Crucible",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The master of the Crucible is said to be a living statue, six-foot tall and cast from bronze with four arms (Skallahn); a grand Autumn temple of sorts, lorded over by a huge four-armed bronze colossus (Rubies in the snow)",
+     "page": "wiki/in-character/barbarians/Skallahn.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The Frostöxi yegarra inhabit the north of the Jotun territory of Skallahn. They are one of the groups linked with the Steelweaver's Crucible",
+     "page": "wiki/in-character/winds-of-war/Rubies_in_the_snow.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Skarsind/Gildermark/Sorrowful Tunnels",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "The \"Sorrowful Tunnels\" already had a poor reputation due to the dolorous aura that plagued anyone who tried to explore them ... a deep delve that predates the foundation of Wintermark which by all accounts was, or is, home to an ancient troll.",
+     "page": "wiki/in-character/nations/imperial-orcs/Skarsind.md",
+     "fact": "The dolorous aura belongs to the Sorrowful Tunnels themselves; the wiki does not say it comes from the ancient troll said to have lived there.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Skarsind",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "Amend Legion Rookery (Passed) ... Outcome: This has changed the Legion Rookery into an edifice which halves the cost for purchasing additional wains of mithril. The Unshackled Assembly upheld a judgement by Bloodcrow Meep ... that made clear that the assembly still sought access to Hearkener's Hope, and called on the Black Tillers to present an alternative.",
+     "page": "wiki/in-character/winds-of-fortune/388YE_Spring_Equinox_winds_of_fortune.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Verthandi/Askja/Stone Forest",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "While the trees themselves appear dead, the earth itself seems supernaturally fertile.",
+     "page": "wiki/in-character/barbarians/Verthandi.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The entire area appears to be a massive herb garden.",
+     "page": "wiki/in-character/barbarians/Verthandi.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Astolat/Coombe",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Perhaps the most prosperous settlement in Coombe is the village of Caer Faucon, which stands near the southern border.",
+     "page": "wiki/in-character/nations/dawn/Astolat.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Casinea/Woodwych",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Several of the chapters of Woodwych maintain extensive forest reserves, or make a reasonable profit trading along the woodland road that links the League to Casca's Doom",
+     "page": "wiki/in-character/nations/highguard/Casinea.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Holberg/Rebeshof",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Completed shortly before the Spring Equinox 388YE ... Adelaarskade ... As a result, the wetlands of Rebeshof and Utterlund will be slowly drained, and, assuming nothing else changes, the regions will lose marsh quality by the start of the Spring Equinox 389YE.",
+     "page": "wiki/in-character/nations/the-league/Holberg.md",
+     "fact": "Rebeshof is still marsh as of Autumn 388YE, but the Adelaarskade dykes, completed shortly before the Spring Equinox 388YE, are slowly draining it and it is due to lose its marsh quality by the Spring Equinox 389YE.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Holberg",
+     "expect": "Adelaarskade"
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Kahraman/Gambit",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "Its fame is for a peculiar method of foretelling the future. Precious - for the Brass Coast - scraps of wood are left to weather in dust blown by the Delés and interpreted by sutannir skilled in such matters. (Kahraman OOC: As of the start of the Summer Solstice 385YE, all the regions of Kahraman are in Freeborn hands.) The 387YE Judgement 202 is an assembly's appeal for seers in general, not a report that Rojota's practice ended.",
+     "page": "wiki/in-character/nations/the-brass-coast/Kahraman.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Kallavesa/Rundhal Marsh",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "the western stretches towards Hahnmark are somewhat elevated and drier",
+     "page": "wiki/in-character/nations/wintermark/Kallavesa.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Kallavesa/Skymark",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Small fishing fleets are common here, and several of the villages here maintain ties with their cousins in Sermersuaq via the Rikkivesi and the Atkonaroq.",
+     "page": "wiki/in-character/nations/wintermark/Kallavesa.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Karov/Skoremujac",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Today, Kolvy is primarily known outside of Karov as the site of the \"last\" major engagement between the Varushkan armies and the ex-slave orc forces during the Orc Rebellion",
+     "page": "wiki/in-character/nations/varushka/Karov.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Liathaven/Liath's Ring",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "The region was known both for sprawling groves of beggarwood trees, and for the occasional standing stone or dolmen in out-of-the-way places. Marcher Landskeepers ... were regular visitors to this part of the forest (OOC: As of the start of Autumn Equinox 387YE, the vallorn occupies Liath's Heart, and the Jotun control the rest of the territory.)",
+     "page": "wiki/in-character/nations/navarr/Liathaven.md",
+     "fact": "The wiki describes Liath's Ring in the past tense, as it was before the Jotun took it; the Jotun hold the region as of Autumn 387YE and no significant Navarr presence remains in Liathaven.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Liathaven",
+     "expect": "was known"
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Madruga/Crucible",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Scouts report that this area is where the peculiar marsh flowers, some of which possess magical properties, are most abundant.",
+     "page": "wiki/in-character/nations/the-brass-coast/Madruga.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Miaren/Holtford",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The large steading of Holt that stands near the southern borders historically served as a staging post for expeditions to explore the land claimed by the Miaren vallorn.",
+     "page": "wiki/in-character/nations/navarr/Miaren.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Miekarova/Srodkoja",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Not far from Olodny stands the Butterfly Holt ... In the forest south-west of Olodny, near the Imperial Orc border, is the vale of Volchitrava ... In the forests to the north of Olodny lies the vale of Sciany ... Srodkoja is also the location of Olga's Ashes, a place of virtuous study",
+     "page": "wiki/in-character/nations/varushka/Miekarova.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Mitwold/Meade March",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The yeomen here have a somewhat undeserved reputation in the rest of the Marches",
+     "page": "wiki/in-character/nations/the-marches/Mitwold.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Mournwold/Alderly",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The Marchers who lived in the forest were always considered peculiar, and three decades of isolation under the orcs just intensified their strangeness.",
+     "page": "wiki/in-character/nations/the-marches/Mournwold.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Mournwold/Chalkdowns",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "With the Imperial liberation, it is likely that some of the yeomen who fled north (or their children) will want to return. What they will make of their new neighbours - orcs, and human thralls who endured the Jotun occupation - remains to be seen.",
+     "page": "wiki/in-character/nations/the-marches/Mournwold.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Ossium/Echofell",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "the woods are home to a disturbing number of unpleasant insects and poisonous creatures that seem to enjoy feasting on human blood",
+     "page": "wiki/in-character/nations/varushka/Ossium.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Otkodov/Sküld",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The territory, along with Verthandi, appears to be where much of the Thule \"civilian\" population is found.",
+     "page": "wiki/in-character/barbarians/Otkodov.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Redoubt/Ventosi",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "One of the more prominent spires here is called The Hollows",
+     "page": "wiki/in-character/nations/urizen/Redoubt.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Reikos/Longshire",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "An ambitious band of Unconquered soon took residence in the ruins, exploiting the superstitious dread of the local orcs to maintain a hidden chapterhouse that helped coordinate the resistance in the western territory.",
+     "page": "wiki/in-character/nations/highguard/Reikos.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Reinos/Chaveiro",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Families are scattered across Chaveiro, usually clustered in small communities surrounded by farmland.",
+     "page": "wiki/in-character/barbarians/Reinos.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Sarangrave/Nesustak Forest",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "major",
+     "wiki_quote": "These are the Grynbor, that sept of human slaves that lived on the very edge of the Nesustak Forest across the river from the vallorn... As Béantal Dol began to rise they bedecked themselves in their finery, adorned themselves in flowers, and crossed the river en masse to join with their ancestors. The heralds were barely able to save a handful of children from this madness. For the rest, they really did join their ancestors - as creatures of the vallorn (Thorn and bone, Summer 388YE). Earlier: They also operate flat-bottomed boats that carry lumber down the river.",
+     "page": "wiki/in-character/winds-of-war/Thorn_and_bone.md",
+     "fact": "The Grynbor no longer log or ship lumber: in Summer 388YE, as the vallorn of Béantal Dol rose, almost all of them crossed the river into Bendol and became vallornspawn husks, and only a handful of children were saved.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Thorn_and_bone",
+     "expect": "Summer 388YE"
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Semmerholm/Axmure",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The forests of Axmure are relatively wild and untamed, and their depths home to a number of rare and unusual beasts.",
+     "page": "wiki/in-character/nations/dawn/Semmerholm.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Semmerholm/Ferrond",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The windswept heaths of Ferrond are scattered with villages and small towns. The most famous is probably Auvanne.",
+     "page": "wiki/in-character/nations/dawn/Semmerholm.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Semmerholm/Ulvenholm",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The final battles to conquer Semmerholm took place here, on the site of what was once a great fastness of the orcs ... Once the orcs were driven off, the castle was claimed and repaired, extended by Dawnish masons and its white marble towers stand as a monument to the Pride and Ambition of the Dawnish spirit.",
+     "page": "wiki/in-character/nations/dawn/Semmerholm.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Sermersuaq/Silver Peaks",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "There is a fortification here - the Citadel of Silver and Bone which appears to have been called forth permanently from the Summer realm with the permission of Cathan Canae.",
+     "page": "wiki/in-character/nations/wintermark/Sermersuaq.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Sermersuaq/Stark",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "On the southern border of Stark is Rest, built at the meeting point of two trods out in the far West ... (The current when it serves, Summer 385YE: soldiers gather at the Fortress of Kalant in Stark ... the three armies cross the western border into the wealthy territory of Skallahn)",
+     "page": "wiki/in-character/nations/wintermark/Sermersuaq.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Skallahn/Ulfrsmoor",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "There is a small settlement near to the quarry which is populated mostly by those thralls who work the stone",
+     "page": "wiki/in-character/barbarians/Skallahn.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Skarsind/Estermark",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "During the Thule occupation, Krysse became a bastion for the barbarians protecting their eastern flank. In happier days it had close ties with nearby Mormyk in the Varushkan territory of Miekarova and was a local centre of trade between the two nations (Miekarova: This came to an end with the fall of Skarsind to the Thule in 373YE ... Now Miechernya has been ceded to the Thule, the town serves as the seat of power for the warlock Vatnafjöll)",
+     "page": "wiki/in-character/nations/imperial-orcs/Skarsind.md",
+     "fact": "Krysse's close trade ties with Mormyk belong to the days before the Thule took Skarsind in 373YE; Mormyk now lies in Thule-held Miechernya as the seat of the warlock Vatnafjöll.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Skarsind",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Upwold/Stock March",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "Dominating the fertile farmlands of Stock March, Stockland is a sprawling town known for its sheep and cattle markets.",
+     "page": "wiki/in-character/nations/the-marches/Upwold.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Verthandi/Yurah",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Called Virt Sasuihk Ussa, this waterfall is crystal clear and appears to be an object of veneration by some of the Thule.",
+     "page": "wiki/in-character/barbarians/Verthandi.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:r:Volodmartz/Murupa",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "There is also a brisk trade in items scoured from the old battlefields, where Varushkan and Imperial forces fought Alderei's armies. The valley known as Alderei's Run is the largest of these battlefields",
+     "page": "wiki/in-character/nations/varushka/Volodmartz.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Mitwold",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Mitwold is arguably the richest of the Marcher territories.",
+     "page": "wiki/in-character/nations/the-marches/Mitwold.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Ossium",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Ossium is the north-western territory of the Mallum, which borders Karsk, Holberg, and the Forest of Ulnak, and lies across the Semmerlak from Weirwater and Semmerholm.",
+     "page": "wiki/in-character/nations/varushka/Ossium.md",
+     "fact": "Ossium borders Karsk, Holberg and the Forest of Ulnak, and it is Weirwater and Semmerholm, not the Forest of Ulnak, that lie across the Semmerlak from it.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Ossium",
+     "expect": "Weirwater and Semmerholm"
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Sarangrave",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Nothing can save the warding stones that once kept the vallorn contained in Bendol (Thorn and bone, Summer 388YE); The vallorn of Béantal Dol is quiescent. (Skull beneath the skin, Autumn 388YE)",
+     "page": "wiki/in-character/winds-of-war/Thorn_and_bone.md",
+     "fact": "The warding stones that kept the vallorn in Bendol contained were lost when the Tainted Basilisk roused it in Summer 388YE; Imperial forces drove it back and it is quiescent as of Autumn 388YE.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Thorn_and_bone",
+     "expect": "quiescent"
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Tassato",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "the rivalry was slowly transformed to verbal banter between the two sides ... the people became famous for their wordplay ... Of all the people of the League, Tassatans are most likely to view life as a game and they are notorious for their love of intrigue",
+     "page": "wiki/in-character/nations/the-league/Tassato.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Tsirku",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "the Grave of the Giants, a great ice-cavern lies by the edge of the waters of Nutjuitoq in Tsirku.",
+     "page": "wiki/in-character/winds-of-war/In_good_company.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "place_overview:t:Weirwater",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Garthmoor has a reputation as an odd region, and many Dawnish ghost stories take place on the roads and in the woods here.",
+     "page": "wiki/in-character/nations/dawn/Weirwater.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Astolat/Coombe/Caer Faucon",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "Judgement (Spring Equinox 385YE): Last Summit the sepulchre of House de Gauvain in Caer Faucon was raided and ransacked by Dawnish, who perpetrated a murder to do so.",
+     "page": "wiki/in-character/synod-judgements/385YE_Spring_Equinox_Synod_judgements.md",
+     "fact": "The sepulchre of House de Gauvain in Caer Faucon was raided at the summit before the Spring Equinox 385YE, that is the Winter Solstice 384YE, and the Synod condemned the murder in Spring 385YE.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/385YE_Spring_Equinox_Synod_judgements",
+     "expect": "Winter 384YE"
+    }
+   ]
+  },
+  {
+   "id": "town:Astolat/Withy/Oldheart",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "The Faraden would like to gain access to Varushkan timber and ore, and to Dawnish luxuries, via similar enclaves in Volodmartz, and central Astolat but even the most optimistic are being forced to admit that the Empire seems to have little interest in encouraging such trade. (A force to be reckoned with, Winter 382YE)",
+     "page": "wiki/in-character/winds-of-fortune/A_force_to_be_reckoned_with.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Bastion/Sybella Cross/Sybella Cross Physician's Hall",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "None appear to be cursed, or dangerous in any way.",
+     "page": "wiki/in-character/winds-of-fortune/Easy_come-_worth_less.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Bregasland/Gravenmarch/Graven Rock",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The roar of Graven Rock echoes back and forth across the battlefield ... there are strange resonances running through Graven Rock which the landskeepers suspect may be connected to the sudden forest (Old blue banners dancing, Spring 388YE); that rock that echoes still with the fading notes of that eerie song (Autumn 388YE)",
+     "page": "wiki/in-character/winds-of-war/Old_blue_banners_dancing.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Bregasland/North Fens/Greywater",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The locals make their living primarily from eel-fishing, but ... some of the more daring among them will scour the surrounding marsh for unusual plants and flowers. These are dried, and sold through the markets at Meade",
+     "page": "wiki/in-character/nations/the-marches/Bregasland.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Brocéliande/Terunael/Terunael",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Much of the interior of the territory is still unknown to modern scholars, both within the Navarr and without. The vallorn covers the vast majority of the land here, choking any Terunael ruins or artefacts, and drowning those who venture too far with its powerful, deadly miasma. ... The ruins of Terunael itself ... lie somewhere here",
+     "page": "wiki/in-character/nations/navarr/Brocéliande.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Casinea/Syrwatch/Syrene's Wisdom",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "a magical pool with powerful properties seemingly tied to the Winter realm",
+     "page": "wiki/in-character/nations/highguard/Casinea.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Feroz/Cazar Straits/Shantarim",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "in 385YE, Shantarim was attacked and wrecked. Warships of the Asavean Archipelago, allies of the Grendel occupation ... Many corsairs who had endured the occupation of the Grendel were slain, and the town was looted and left in ruins (Feroz); The corsair families of Shantarim who have sought sanctuary on Oran (A circle sewn with fate)",
+     "page": "wiki/in-character/nations/the-brass-coast/Feroz.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Feroz/Morajasse/Spice Gardens of Feroz",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "the Imperial title of Keeper of the Spice Gardens has changed hands between families only a handful of times in the last few centuries, and the bargaining leading up to a new appointment has regularly involved the whole nation",
+     "page": "wiki/in-character/nations/the-brass-coast/Feroz.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Feroz/Oranseri/Scorrero",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Last season, the Senate accepted an offer from the Protectorate of Morajasse to apply their expertise to the challenge of reconnecting the eastern Brass Coast (Summer 388YE); Ratify Treaty with Protectorate of Morajasse (Spring 388YE): The Protectorate will allow Lutomysla Niegoslava and staff entry to evaluate ways to rebuild bridges across the Scorrero",
+     "page": "wiki/in-character/winds-of-fortune/388YE_Summer_Solstice_winds_of_fortune.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Forest of Ulnak/Shifting Basin/The Broken Crater",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The secretive ghulai reportedly have some form of an agreement to provide the buruk tepel with star-metal from the lake in exchange for being left alone there. Estimates suggest the Broken Crater provides only 3 rings of ilium each season.",
+     "page": "wiki/in-character/barbarians/Forest_of_Ulnak.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Hahnmark/Kalpamark/Gulnar’s Deeps",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The full extent of the caves has never been mapped, since ice and meltwater make much of it treacherous",
+     "page": "wiki/in-character/nations/wintermark/Hahnmark.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Hahnmark/Valasmark/Valashal",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "A fortnight before the Autumn Equinox, the door opened. The Steinr mystic camped there watched in horror as a legion of heavily-armed soldiers marched through the portal. Three thousand scions of the Cold Sun. (Things that burn, the Winter 385YE wind of war)",
+     "page": "wiki/in-character/winds-of-war/Things_that_burn.md",
+     "fact": "The scions of the Cold Sun came through the Lantern Gate in Valasmark a fortnight before the Autumn Equinox 385YE; the invasion was reported in the Winter 385YE wind of war.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Things_that_burn",
+     "expect": "Autumn Equinox"
+    }
+   ]
+  },
+  {
+   "id": "town:Hercynia/Deer's Folly/Bont Goch",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "| Bont Goch Trail, Deer's Folly, Hercynia | 17:00 Saturday | 50 people | 20 minutes | ... A band of Navarr trackers and a vate have become isolated in a swirling miasma as they make their way along the Bont Goch Trail",
+     "page": "wiki/in-character/winds-of-fortune/A_broken_frame.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Hercynia/Summersend/High Pines Steading",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "Following a welcome offered by the Navarr national assembly in Winter 384YE, a community of Great Forest Orcs established Great Forest Steading in Serenael near the Golden Trees weirwood forest.",
+     "page": "wiki/in-character/nations/navarr/Miaren.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Hercynia/Summersend/The Heartwood of the Great Vale",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Summersend is also the site of the Heartwood of the Great Vale, and of the corpse glade where the eerie unknown remains dug from beneath the roots of the ancient weirwood are interred.",
+     "page": "wiki/in-character/nations/navarr/Hercynia.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Hordalant/Angfors/the Hawk Eyrie",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "There are few settlements in the east, only the Hawk Eyrie",
+     "page": "wiki/in-character/barbarians/Hordalant.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Hordalant/Vallorberg/Hellis",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The Black Thorns encounter minimal resistance - at least at first. It seems that the farmers of Vallorberg would rather flee than fight.",
+     "page": "wiki/in-character/winds-of-war/381YE_Summer_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Kahraman/Jade Range/Nestor’s Bounty",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "The people have barely finished rebuilding from the last time, when war comes to them again.",
+     "page": "wiki/in-character/winds-of-war/Grind.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Kallavesa/Kallavesa Marsh/Masi",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Construct Hufi's Garden - Commissions a herb garden in Kallavesa Marsh, Kallavesa - Passed at 80 Thrones - Date: Spring 384YE - Three months to construct - 4 thrones and 16 wains of white granite provided by Hengest Dun after Spring Equinox 384YE",
+     "page": "wiki/in-character/senate-motions/Construct_Hufi-s_Garden.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Karov/Duzekani/Delev",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "A consortium of Delev merchants has offered to sell mithril to Emperor Vesna for the purpose of raising armies ... starting at three thrones per wain",
+     "page": "wiki/in-character/winds-of-fortune/Push_for_victory.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Karov/Skoremujac/Kolvy",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "It is only a matter of time before the Schlacta of Rot feels emboldened enough to attempt a direct attack on a town such as Kolvy, or the Weirwater Vales.",
+     "page": "wiki/in-character/winds-of-fortune/Momento_mori.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Karsk/Crowslook/Moye Mucheniye",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "A desolate hilly region ... Indeed the rebellion began here, at the Krahsniy Moy mines. ... and of the cursed Moye Mucheniye (Karsk). Moye Mucheniye: Weltsilver Mine / Rank 4. This Crowslook mine is tainted with the history of slavery and oppression and was the scene of several bloody battles at the start of the orc rebellion. (Karsk spoils of war)",
+     "page": "wiki/in-character/nations/varushka/Karsk.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Karsk/Krevsaty/Krevsaty Yelta",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "For a while, informal agreements allowed Imperial citizens access to both the Proritsatel Oloy ... and the Krevsaty Yelta ... though both are now under the control of the warlocks. (Karsk); This arrangement has come to an end, at least until the business of tariffs can be addressed. (Music of a distant drum)",
+     "page": "wiki/in-character/nations/varushka/Karsk.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Karsk/Krevsaty/Proritsatel Oloy",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "This arrangement has come to an end, at least until the business of tariffs can be addressed. No further production will be available from these resources until the current tense si[tuation is resolved] (Music of a distant drum); though both are now under the control of the warlocks (Karsk)",
+     "page": "wiki/in-character/winds-of-fortune/Music_of_a_distant_drum.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Liathaven/Liath's Ring/Mournstead",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "A third, smaller, conjunction has been identified to Mournstead in Liath's Ring, Liathaven on the Saturday. The old steading lies close to an area of vallorn miasma and was visited from Anvil at the Autumn Equinox. (381YE Winter Solstice winds of war; visits from Anvil are made through the Sentinel Gate)",
+     "page": "wiki/in-character/winds-of-war/381YE_Winter_Solstice_winds_of_war.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Liathaven/Western Scout/Gate of Lan Thúven",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Between them, according to refugees from the Jotun-burnt Hidden Walk steading, there is a path through the vallorn. A hidden way, following the route of an old Terunael road, woven with potent Night magic that blinds the eyes of the vallornspawn.",
+     "page": "wiki/in-character/nations/navarr/Liathaven.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Liathaven/Western Scout/Hidden Walk",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "In Western Scout, on the very edge of the vallorn miasma, stand the crumbling pillars of an old gateway. The Gate of Lan Thúven ... If the Navarr were to launch a surprise strike against one of the gates - either Hidden Walk or Silent Stand - then they would be able to bring the Paths of Lan Thúven under their control.",
+     "page": "wiki/in-character/winds-of-fortune/A_banner_of_Thorns.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  }
+ ]
+}
