@@ -487,7 +487,10 @@ their running number.
 ### Accuracy of the written summaries
 
 The texts Claude writes (event summaries, fight accounts, town entries, place overviews and key histories, season
-recaps) are checked against the wiki, not just for how they look:
+recaps) are checked against the wiki, not just for how they look. The December 2026 audit (issue #28) checked 1,002
+records with the AI checker: every recap and place history, every rewritten fight and event, and a quarter of towns and
+overviews. Of the 698 problems it flagged, a reviewer found 182 real against the wiki (pinned as corrections and
+rewritten), 146 false alarms and 370 trivial; the working files are in `review/triage/`.
 
 - **Sources:** each is written from primary text: the page itself, and for places, towns and recaps the Senate, Synod
   and Conclave decisions in their own words (`mapbuilder/sources.py`). Summaries built only from other summaries lost
