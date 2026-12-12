@@ -30,6 +30,12 @@ fs.mkdirSync(OUT, { recursive: true });
   const pinch = async (d0, d1) => { await touch('touchStart', [[cx - d0, cy], [cx + d0, cy]]);
     for (let i = 1; i <= 25; i++) { const d = d0 + (d1 - d0) * i / 25; await touch('touchMove', [[cx - d, cy], [cx + d, cy]]); }
     await touch('touchEnd', []); };
+  const twoFingerPan = async () => {
+    const points = x => [[x - 30, cy], [x + 30, cy]];
+    await touch('touchStart', points(cx));
+    for (let i = 1; i <= 25; i++) await touch('touchMove', points(cx + 3 * i));
+    await touch('touchEnd', []);
+  };
   const drag = async (dx, dy) => { await touch('touchStart', [[cx, cy]]);
     for (let i = 1; i <= 25; i++) await touch('touchMove', [[cx + dx * i / 25, cy + dy * i / 25]]); await touch('touchEnd', []); };
   const problems = [], shots = [];
@@ -45,12 +51,40 @@ fs.mkdirSync(OUT, { recursive: true });
   await step('pinch_in_again', () => pinch(30, 150), zoomed(true));
   await step('drag', () => drag(150, 75), moved);
   await step('drag_back', () => drag(-150, -75), moved);
+  await step('two_finger_pan', twoFingerPan, (a, z) =>
+    z.x - a.x < 60 || Math.abs(z.k / a.k - 1) > .01 ? "the map didn't follow the midpoint at the same zoom" : '');
   await step('pinch_out', () => pinch(150, 30), zoomed(false));
   await step('pinch_out_again', () => pinch(150, 30), zoomed(false));
   const fr = (await p.evaluate(() => window.__f)).slice(1).sort((a, c) => a - c), q = x => fr[Math.floor(x * (fr.length - 1))];
   const stats = { frames: fr.length, median: q(0.5), p90: q(0.9), worst: q(1) };
   if (stats.p90 > 70) problems.push(`stutters while fingers are on the map: one frame in ten takes ${stats.p90.toFixed(0)} ms`);
   if (stats.worst > 400) problems.push(`a frame took ${stats.worst.toFixed(0)} ms while fingers were on the map`);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  // A long drag made of small movements should keep the selected place, just like a fast drag.
+  await p.locator('#zin').tap();
+  const land = await p.evaluate(() => {
+    const box = document.querySelector('#map').getBoundingClientRect();
+    for (let y = box.top + 120; y < box.bottom - 110; y += 10) {
+      for (let x = box.left + 60; x < box.right - 90; x += 10) {
+        if (document.elementFromPoint(x, y)?.matches('.cell') &&
+            document.elementFromPoint(x + 30, y) === document.elementFromPoint(x, y)) return { x, y };
+      }
+    }
+    throw new Error('No visible land for slow drag');
+  });
+  const seasonTitle = await p.locator('#htitle').textContent();
+  await p.mouse.click(land.x, land.y);
+  const title = await p.locator('#htitle').textContent();
+  if (title === seasonTitle) problems.push('could not select a place for the slow drag');
+  await p.mouse.move(land.x, land.y);
+  await p.mouse.down();
+  await p.mouse.move(land.x + 30, land.y, { steps: 30 });
+  await p.mouse.up();
+  if (await p.locator('#htitle').textContent() !== title) problems.push('slow drag changed the selected place');
+  // iOS requires focus in the tap's click handler to open its keyboard.
+  await p.evaluate(() => window.addEventListener('click', () => { window.searchFocused = document.activeElement.id === 'q'; }, { once: true }));
+  await p.locator('#ph-search').tap();
+  if (!await p.evaluate(() => window.searchFocused)) problems.push('search did not focus in the tap');
   if (errors.length) problems.push(`page errors: ${errors.slice(0, 3).join(' | ')}`);
   fs.writeFileSync(`${OUT}/report.json`, JSON.stringify({ stats, problems, shots }, null, 1));
   console.log(`frames while touching: ${stats.frames}, median ${stats.median.toFixed(0)} ms, p90 ${stats.p90.toFixed(0)} ms, worst ${stats.worst.toFixed(0)} ms`);

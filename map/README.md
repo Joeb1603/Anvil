@@ -177,8 +177,12 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Keys:** ← and → step the timeline (as do [ and ]); once you've clicked the map, the arrows pan it instead.
 - **Smooth panning:** the map moves at once while you pan or pinch, and names, counts and line widths are laid out
   again a tenth of a second after it stops, and never while fingers are still on it (on a slow phone a single
-  frame can outlast the tenth of a second). Where the map sits on screen is measured once per gesture, and river
-  ribbons are rebuilt only when the zoom has changed their width by a tenth. `tests/ui/gestures.js` checks it.
+  frame can outlast the tenth of a second). A pinch follows the midpoint of your fingers as well as their distance.
+  Small movements add up to a drag, and releasing a drag or pinch leaves the selected place alone.
+  Where the map sits on screen is measured once per gesture, and river ribbons are rebuilt only when the zoom
+  has changed their width by a tenth. `tests/ui/gestures.js` checks it.
+- **Event loading:** event lists and their season summaries load when their fold opens. Incoming summaries
+  update the open info panel in one batch and wait until you lift your fingers off the map.
 - **Order:** Events come before Changes of control everywhere (the season overview, place and nation pages, and
   Earlier history). A card with fighting says where and from which reports, as the panel does.
 - **Big screens:** Pre-Anvil and At Anvil start open (closed on a phone); a place's or nation's Events box starts
@@ -321,8 +325,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   it away, and tap empty sea to clear. On a phone held sideways (any touch screen under 500 px tall, however wide)
   the phone layout stays, with a one-row season bar (phones leave out the year chart); the closed panel is just its handle and title, and it opens
   down the right-hand side instead. On phones the buttons, tabs and handle are at least 44px, and each event count
-  has a tap area at least 32px across. Double-tap zooms in one step; pinch and drag as usual. Tablets and computers keep
-  the side-by-side layout.
+  has a tap area at least 32px across. Double-tap zooms in one step. Search opens the keyboard on the same tap,
+  and results scroll within the space above it. Tablets and computers keep the side-by-side layout.
 
 - **Keyboard:** Tab reaches the map; with the map focused (click it, or Tab to it) the arrow keys pan.
   Anywhere except while typing, + and − zoom, 0 resets the view, [ and ] step through the seasons and /
