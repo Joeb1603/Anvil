@@ -2,9 +2,9 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): fight 1, place_history 392, place_overview 392, town 635
+Out of date (sources changed since written; the next summary run rewrites them): fight 1, town 635
 
-## names (644)
+## names (655)
 
 - event:377YE Autumn Equinox Synod judgements: "Irada" isn't in its sources
 - event:377YE Autumn Equinox Synod judgements: "Catchie" isn't in its sources
@@ -646,6 +646,17 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - fight:k|388YE Spring|to-the-meeting-place-conjunction: "Mark" isn't in its sources
 - fight:k|388YE Summer|a-call-to-stand-the-barrens: "Knight" isn't in its sources
 - fight:k|388YE Summer|a-call-to-stand-the-barrens: "Dread" isn't in its sources
+- place_history:r:Hahnmark/Southridge: "Woods" isn't in its sources
+- place_history:r:Semmerholm/Estmure: "Eater" isn't in its sources
+- place_history:r:Semmerholm/Estmure: "Hope" isn't in its sources
+- place_overview:r:Sermersuaq/Suaq Wastes: "Blood" isn't in its sources
+- place_overview:r:Spiral/Cinion: "Thrice" isn't in its sources
+- place_history:r:Tromsa/Nemfjord: "Jarls" isn't in its sources
+- place_overview:r:Tsirku/Warriors' Gate: "Blood" isn't in its sources
+- place_history:r:Tsirku/Warriors' Gate: "Banner" isn't in its sources
+- place_overview:r:Volodmartz/Brez: "Warden" isn't in its sources
+- place_overview:r:Volodmartz/Murupa: "Tyrant" isn't in its sources
+- place_overview:r:Volodmartz/Murupa: "Boyar" isn't in its sources
 - recap:379YE Autumn: "Asavea" isn't in its sources
 - recap:382YE Winter: "Fisher" isn't in its sources
 - recap:387YE Summer: "Arrow" isn't in its sources
