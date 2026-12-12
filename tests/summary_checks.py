@@ -45,8 +45,8 @@ North South East West Northern Southern Eastern Western Lord Lady Sir Saint Guar
 NAME = re.compile(r"(?<![\w'’-])([^\W\d_][\w'’-]*(?:[- ][^\W\d_][\w'’-]*)*)")  # a run of words (any alphabet)
 TAKE = re.compile(r"\b(seize|seizes|seized|take|takes|took|capture|captures|captured|conquer|conquers|conquered|overrun|"
                   r"overruns|overran|liberate|liberates|liberated|reclaim|reclaims|reclaimed|win|wins|won|fall|falls|"
-                  r"fell|lose|loses|lost)\b", re.I)
-PARTIAL = re.compile(r"\b(part|parts|much|most|half|regions?|corner|foothold|edge|border|south|north|east|west|"
+                  r"fell|lose|loses|lost|retake|retakes|retaken|retook|regain|regains|regained|taken)\b", re.I)
+PARTIAL = re.compile(r"\b(part|parts|partly|much|most|nearly|almost|some|half|regions?|corner|foothold|edge|border|south|north|east|west|"
                      r"two|three|four|five|six|seven)\b", re.I)
 CEDE = re.compile(r"(?i)\b(cede|cedes|ceding|hand over|hands over|give|gives)\b")
 
@@ -93,6 +93,16 @@ def names_check(recs, inputs):
     return problems
 
 
+def holder(data: dict, t: str, r: str, i: int):
+    """Who holds region r of territory t at the end of season i."""
+    tl = data["control"]["timeline"].get(t, {})
+    h = None
+    for s, who in tl.get(r) or tl.get("") or []:
+        if s <= i:
+            h = who
+    return h
+
+
 def scope_check():
     """Recap headlines that take or lose a whole territory when only some of its regions changed hands."""
     data = json.loads((MAP / "data.json").read_text())
@@ -107,14 +117,26 @@ def scope_check():
     problems = []
     for season, x in recaps.items():
         h = x.get("h") or ""
-        if season not in S or not TAKE.search(h) or PARTIAL.search(h):
+        if season not in S:
             continue
         i = S.index(season)
-        for t, rs in regions.items():
-            if not re.search(r"(?<![\w'’-])" + re.escape(t) + r"(?![\w'’-])", h) or not rs:
+        # judge each clause on its own: in "Druj overrun Zenith as Spiral is assigned to Urizen" nobody takes Spiral
+        for clause in re.split(r"\s+(?:as|and|while|after|but)\s+|[;,:]\s*", h):
+            if not TAKE.search(clause) or PARTIAL.search(clause):
                 continue
-            moved = by_season[i].get(t, set())
-            if moved and len(moved) < len(rs):
+            for t, rs in regions.items():
+                if not re.search(r"(?<![\w'’-])" + re.escape(t) + r"(?![\w'’-])", clause) or not rs:
+                    continue
+                moved = by_season[i].get(t, set())
+                if not moved or len(moved) >= len(rs):
+                    continue
+                # fine once whoever took those regions holds most of the territory (the wiki's own rule for whose a
+                # territory is: "Feroz falls" when Fontargenta leaves the Empire two of five), or all of it outside
+                # the vallorn
+                after = [holder(data, t, r, i) for r in rs]
+                taker = {holder(data, t, r, i) for r in moved}
+                if any(after.count(w) * 2 > len(rs) for w in taker) or len(set(after) - {"Vallorn"}) == 1:
+                    continue
                 problems.append(f"recap:{season}: headline \"{h}\" takes all of {t}, but that season's changes of "
                                 f"control cover {len(moved)} of its {len(rs)} regions ({', '.join(sorted(moved))})")
     return problems

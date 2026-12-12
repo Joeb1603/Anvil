@@ -678,17 +678,9 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - recap:387YE Summer: "Arrow" isn't in its sources
 - recap:387YE Summer: "Tongue" isn't in its sources
 
-## scope (9)
+## scope (1)
 
-- recap:379YE Summer: headline "Holberg liberated as Grendel seize Ossuary; Senate accepts Thule peace and abrogates Jotun ceasefire" takes all of Holberg, but that season's changes of control cover 2 of its 7 regions (Misericorde, Utterlund)
-- recap:379YE Winter: headline "Reikos liberated and assigned to Highguard as Liathaven falls wholly to the Jotun" takes all of Liathaven, but that season's changes of control cover 2 of its 7 regions (Beacon Point, Western Scout)
-- recap:380YE Spring: headline "Lisabetta von Holberg elected Throne as the Grendel conquer Cigno and loot Sarvos" takes all of Sarvos, but that season's changes of control cover 1 of its 5 regions (Cigno)
-- recap:382YE Spring: headline "Druj overrun Zenith as Dawn regains Semmerholm and Spiral is assigned to Urizen" takes all of Spiral, but that season's changes of control cover 3 of its 7 regions (Ankra, Ossuary, Screed)
-- recap:384YE Summer: headline "Bregasland falls to the Jotun as Sermersuaq is retaken and assigned to Wintermark" takes all of Bregasland, but that season's changes of control cover 1 of its 5 regions (Ottermire)
-- recap:384YE Summer: headline "Bregasland falls to the Jotun as Sermersuaq is retaken and assigned to Wintermark" takes all of Sermersuaq, but that season's changes of control cover 2 of its 7 regions (Suaq Fount, Suaq Wastes)
 - recap:386YE Summer: headline "Druj overrun Therunin as the Senate renounces Thule claims and Navarr commit against the vallorn" takes all of Therunin, but that season's changes of control cover 2 of its 7 regions (East Ashes, Eastring)
-- recap:387YE Autumn: headline "Sarangrave assigned to Urizen as Grendel take Naris and Jotun retake Liathaven" takes all of Liathaven, but that season's changes of control cover 2 of its 7 regions (Liath's Ring, Liaven's Glen)
-- recap:387YE Summer: headline "Bregasland falls to the Jotun as twelve Imperial armies converge on the Sarangrave" takes all of Sarangrave, but that season's changes of control cover 2 of its 7 regions (Bloodwater Marsh, Turan Flats)
 
 ## motions (0)
 
