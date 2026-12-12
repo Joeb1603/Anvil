@@ -181,6 +181,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   Small movements add up to a drag, and releasing a drag or pinch leaves the selected place alone.
   Where the map sits on screen is measured once per gesture, and river ribbons are rebuilt only when the zoom
   has changed their width by a tenth. `tests/ui/gestures.js` checks it.
+- **Event loading:** event lists and their season summaries load when their fold opens. Incoming summaries
+  update the open info panel in one batch and wait until you lift your fingers off the map.
 - **Order:** Events come before Changes of control everywhere (the season overview, place and nation pages, and
   Earlier history). A card with fighting says where and from which reports, as the panel does.
 - **Big screens:** Pre-Anvil and At Anvil start open (closed on a phone); a place's or nation's Events box starts

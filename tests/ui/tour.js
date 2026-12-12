@@ -17,6 +17,11 @@ fs.mkdirSync(OUT, { recursive: true });
                               ['desktop-dark', { viewport: { width: 1400, height: 900 }, colorScheme: 'dark' }]]) {
     const ctx = await b.newContext({ ...opts, reducedMotion: 'reduce' }); const p = await ctx.newPage();
     p.on('pageerror', e => errors.push(`${name}: ${e.message}`));
+    const summaryRequests = [];
+    p.on('request', r => {
+      const path = new URL(r.url()).pathname;
+      if (/\/summaries\/s\d+\.json$/.test(path)) summaryRequests.push(path);
+    });
     const phone = name === 'phone'; let n = 0;
     const shot = async (what, sel, area = '#panel') => {
       if (sel) { const l = p.locator(sel).first(); if (await l.count()) await l.scrollIntoViewIfNeeded(); }
@@ -35,6 +40,9 @@ fs.mkdirSync(OUT, { recursive: true });
     const fold = async (title) => { const s = p.locator(`#pbody details > summary:has-text("${title}")`).first(); if (!(await s.count())) return false; await s.scrollIntoViewIfNeeded(); await s.click(); await p.waitForTimeout(300); return true; };
 
     await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
+    if (await p.locator('#pbody .ev').count() || summaryRequests.length) {
+      errors.push(`${name}: the closed Events fold loaded event cards or season summaries`);
+    }
     // the season overview, from the top, then each fold opened in turn
     await p.locator('button[aria-label="Previous season"]:visible').first().click(); await p.waitForTimeout(600); await sheet();
     await shot('season_top', '#pbody h2');
@@ -55,7 +63,13 @@ fs.mkdirSync(OUT, { recursive: true });
         if (!(await p.locator('#peek .ffacts').count())) errors.push(`${name}: a campaign in Military action didn't open its fight card`);
         await shot('season_campaign_card', null, '#peek'); await p.locator('#peek .x').click(); await p.waitForTimeout(500); await sheet(); } }
     await shot('season_summary_end', '#pbody .ssum .src');
-    for (const f of ['Battles', 'Skirmishes', 'Changes of control', 'Events']) if (await fold(f)) { await shot('season_' + f.toLowerCase().replace(/ /g, '_'), `#pbody details[open] > summary:has-text("${f}")`); await fold(f); }
+    for (const f of ['Battles', 'Skirmishes', 'Changes of control', 'Events']) if (await fold(f)) {
+      if (f === 'Events' && (!(await p.locator('#pbody .ev:visible').count()) || !summaryRequests.length)) {
+        errors.push(`${name}: opening Events didn't load the season's event cards and summaries`);
+      }
+      await shot('season_' + f.toLowerCase().replace(/ /g, '_'), `#pbody details[open] > summary:has-text("${f}")`);
+      await fold(f);
+    }
     // a battle and a skirmish open their fight cards, and a place in the card opens its own card with Back to the fight
     for (const [f, cls] of [['Battles', 'batt'], ['Skirmishes', 'skirm']]) if (await fold(f)) {
       const fb = p.locator(`#pbody .${cls} .fbtn`).first();

@@ -1708,12 +1708,34 @@ function init(D) {
   // time something from that season is shown. ctx picks the line: {k: "n"|"t"|"r", id}; none gives the overview.
   const SUM = {}, sumAsked = new Set(), sumWant = new Set(); let sumTimer = 0;
   const canFetch = location.protocol !== "file:";  // browsers can't fetch beside a page opened as a local file
+  let contentTimer = 0;
+  function refreshContent() {
+    if (contentTimer) return;
+    contentTimer = setTimeout(() => {
+      contentTimer = 0;
+      if (ptrs.size) { refreshContent(); return; }
+      // Downloads change the text. Keep the camera and the reader's scroll position in place.
+      renderPanel(true);
+      if (peekState) peek(peekState.target, true);
+    }, 50);
+  }
+  function fillOnOpen(details, fill, parent) {
+    let filled = false;
+    const populate = () => {
+      if (filled || !details.open || (parent && !parent.open)) return;
+      filled = true;
+      fill(details);
+    };
+    details.addEventListener("toggle", populate);
+    if (parent) parent.addEventListener("toggle", populate);
+    populate();
+  }
   const sumEntry = ti => SUM[ti] || (SUM[ti] = {});
   const sumLine = (x, k, nm) => { const g = x[k] || (x[k] = {}); return g[nm] || (g[nm] = { p: false }); };
   if (canFetch) fetch("summaries/index.json").then(r => r.ok ? r.json() : {}).then(ix => {
     for (const [ti, v] of Object.entries(ix || {})) { const x = sumEntry(ti); x.o = v.o;
       for (const k of ["n", "t", "r"]) for (const [nm, pass] of Object.entries(v[k] || {})) sumLine(x, k, nm).p = !!pass; }
-    st.keep = true; render(); st.keep = false; }).catch(() => {});
+    refreshContent(); }).catch(() => {});
   function need(s) {
     if (!canFetch || sumAsked.has(s) || sumWant.has(s)) return;
     sumWant.add(s); clearTimeout(sumTimer); sumTimer = setTimeout(fetchSeasons, 0);  // one batch per render
@@ -1723,12 +1745,12 @@ function init(D) {
     Promise.all(ss.map(s => fetch(`summaries/s${s}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(part => {
       for (const [ti, v] of Object.entries(part || {})) { const x = sumEntry(ti); if (v.d) x.d = v.d;
         for (const k of ["n", "t", "r"]) for (const [nm, t] of Object.entries(v[k] || {})) sumLine(x, k, nm).t = t; } })))
-      .then(() => { st.keep = true; render(); st.keep = false; });
+      .then(refreshContent);
   }
   const moreOpen = new Set();  // "Read more" sections the reader has opened
   // a short summary of each nation, territory and region (place_summaries.json, written by summarise_places.py)
   let PLACE = {};
-  if (canFetch) fetch("place_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { PLACE = x || {}; st.keep = true; render(); st.keep = false; }).catch(() => {});
+  if (canFetch) fetch("place_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { PLACE = x || {}; refreshContent(); }).catch(() => {});
   // a summary of each season's major events (season_summaries.json, written by summarise_seasons.py)
   // When a season's event is held, from the wiki's published dates: {text: "23–25 April 2027", state, rel}.
   function eventWhen(re) {
@@ -1743,12 +1765,12 @@ function init(D) {
   }
   // the battles and skirmishes on offer each season, and how they went (battles.json, from mapbuilder/battles.py)
   let BATTLES = {};
-  if (canFetch) fetch("battles.json").then(r => r.ok ? r.json() : {}).then(x => { BATTLES = x || {}; st.keep = true; render(); st.keep = false; }).catch(() => {});
+  if (canFetch) fetch("battles.json").then(r => r.ok ? r.json() : {}).then(x => { BATTLES = x || {}; refreshContent(); }).catch(() => {});
   // the written account of each battle, skirmish and campaign (fight_summaries.json, from summarise_fights.py): who
   // fought, why, how it went and what it changed; fetched the first time a list of them or a fight card is shown
   let FIGHTSUM = null, fightsAsked = false;
   function needFights() { if (fightsAsked || !canFetch) return; fightsAsked = true;
-    fetch("fight_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { FIGHTSUM = x || {}; st.keep = true; render(); st.keep = false; }).catch(() => { FIGHTSUM = {}; }); }
+    fetch("fight_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { FIGHTSUM = x || {}; refreshContent(); }).catch(() => { FIGHTSUM = {}; }); }
   const KINDNAME = { b: "Battle", k: "Skirmish", c: "Campaign" };
   const campId = (s, t) => `c|${S[s]}|${t}`;
   // a fight from its id: "b|<season>|..." and "k|<season>|..." are in battles.json, "c|<season>|<territory>" is the
@@ -1839,7 +1861,7 @@ function init(D) {
       src(d); });
   }
   let SEASONSUM = {};
-  if (canFetch) fetch("season_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { SEASONSUM = x || {}; st.keep = true; render(); st.keep = false; }).catch(() => {});
+  if (canFetch) fetch("season_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { SEASONSUM = x || {}; refreshContent(); }).catch(() => {});
   const WIKI = "https://www.profounddecisions.co.uk/empire-wiki/";
   // the summary block for "n:<id>", "t:<territory>" or "r:<territory>/<region>"; nothing if there is none yet
   // in a card (compact), the key history is folded away to keep the card short
@@ -2121,9 +2143,12 @@ function init(D) {
   }
   function cardEvents(pk, title, evs, showSeason, ctxOf) {
     const d = cardFold(pk, "ev", `${title} (${evs.length})`);
-    if (!evs.length) d.append(h("div", { className: "empty", textContent: "None recorded." }));
-    evList(d, evs.slice(0, 40), showSeason, ctxOf);
-    if (evs.length > 40) d.append(h("div", { className: "empty", textContent: `${evs.length - 40} more; open it in Info for the full list.` }));
+    fillOnOpen(d, () => {
+      if (!evs.length) d.append(h("div", { className: "empty", textContent: "None recorded." }));
+      evList(d, evs.slice(0, 40), showSeason, ctxOf);
+      if (evs.length > 40) d.append(h("div", { className: "empty", textContent: `${evs.length - 40} more; open it in Info for the full list.` }));
+      peekBelow();
+    });
   }
   // the panel opening over a card closes it: the map goes back to where it was, with the selection in view
   const yieldPeek = () => { if (!peekState) return; const c = peekState.cam; endPeek(false); moveTo(c.k, c.x, c.y); };
@@ -2254,9 +2279,11 @@ function init(D) {
       const ch = D.control.changes.filter(c => c.s === st.s && c.kind !== "status");
       const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }), o = ps().open; d.open = !!o[key];
         d.addEventListener("toggle", () => { o[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fill(d); b.append(d); };
-      fold("ovEv", "Events", evs.length, d => { if (!evs.length) d.append(h("div", { className: "empty", textContent: "No events recorded this season." }));
+      fold("ovEv", "Events", evs.length, d => fillOnOpen(d, () => {
+        if (!evs.length) d.append(h("div", { className: "empty", textContent: "No events recorded this season." }));
         d.append(h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: "Show event types" }), typeChips(ps().types)));
-        evs.forEach(e => d.append(evItem(e, false, null))); });
+        evs.forEach(e => d.append(evItem(e, false, null)));
+      }));
       fold("ovCh", "Changes of control", ch.length, d => { if (!ch.length) d.append(h("div", { className: "empty", textContent: "None recorded for this season." }));
         for (const c of ch) d.append(changeItem(c, true)); });
       if (!(ssum && (ssum.g || ssum.w))) battleFolds(b);  // otherwise they sit under At Anvil
@@ -2367,19 +2394,24 @@ function init(D) {
     // with no events at all there is nothing to fold or filter: one line says so
     if (!evNowAll.length) b.append(h("div", { className: "empty", textContent: chNow.length ? "No events this season." : "No events or changes of control this season." }));
     else { const ef = fold(b, "ev", `Events (${evNow.length < evNowAll.length ? `${evNow.length} of ${evNowAll.length}` : evNow.length})`);
-      // filters only where there is a choice: events of more than one type (or a type already switched off)
-      if (new Set(evNowAll.map(e => e.ty)).size > 1 || P.types.size < types.length) ef.append(chips(P.types, "now", "Show event types"));
-      if (!evNow.length) ef.append(h("div", { className: "empty", textContent: "No events of the types shown this season." }));
-      evList(ef, evNow, false, ctxOf); }
+      fillOnOpen(ef, () => {
+        // filters only where there is a choice: events of more than one type (or a type already switched off)
+        if (new Set(evNowAll.map(e => e.ty)).size > 1 || P.types.size < types.length) ef.append(chips(P.types, "now", "Show event types"));
+        if (!evNow.length) ef.append(h("div", { className: "empty", textContent: "No events of the types shown this season." }));
+        evList(ef, evNow, false, ctxOf);
+      });
+    }
     if (chNow.length) { const dn = fold(b, "ch", `${gains ? "Gains and losses" : "Changes of control"} (${chNow.length})`); chNow.forEach(c => dn.append(changeItem(c, withPlace))); }
     if (between) between();
     const parts = [chBefore.length && `${chBefore.length} change${chBefore.length === 1 ? "" : "s"} of control`, evBeforeAll.length && `${evBeforeAll.length} event${evBeforeAll.length === 1 ? "" : "s"}`].filter(Boolean);  // all of them: the filter inside doesn't change what's there
     const d = fold(b, "hist", `Earlier history (${parts.length ? parts.join(", ") : "nothing recorded"})`);
     const de = fold(d, "hev", `Events (${evBefore.length < evBeforeAll.length ? `${evBefore.length} of ${evBeforeAll.length}` : evBefore.length})`, "hist sub");
-    if (new Set(evBeforeAll.map(e => e.ty)).size > 1 || (evBeforeAll.length && P.htypes.size < types.length)) de.append(chips(P.htypes, "earlier", "Show event types"));
-    if (!evBefore.length) de.append(h("div", { className: "empty", textContent: P.htypes.size < types.length && evBeforeAll.length ? "No earlier events of the types shown." : "No events recorded before " + S[st.s] + "." }));
-    evList(de, evBefore.slice(0, 80), true, ctxOf);
-    if (evBefore.length > 80) de.append(h("div", { className: "empty", textContent: `${evBefore.length - 80} older events not shown; move the timeline back to see them.` }));
+    fillOnOpen(de, () => {
+      if (new Set(evBeforeAll.map(e => e.ty)).size > 1 || (evBeforeAll.length && P.htypes.size < types.length)) de.append(chips(P.htypes, "earlier", "Show event types"));
+      if (!evBefore.length) de.append(h("div", { className: "empty", textContent: P.htypes.size < types.length && evBeforeAll.length ? "No earlier events of the types shown." : "No events recorded before " + S[st.s] + "." }));
+      evList(de, evBefore.slice(0, 80), true, ctxOf);
+      if (evBefore.length > 80) de.append(h("div", { className: "empty", textContent: `${evBefore.length - 80} older events not shown; move the timeline back to see them.` }));
+    }, d);
     const dc = fold(d, "hch", `Changes of control (${chBefore.length})`, "hist sub");
     if (!chBefore.length) dc.append(h("div", { className: "empty", textContent: "None recorded before " + S[st.s] + "." }));
     chBefore.forEach(c => dc.append(changeItem(c, withPlace)));
@@ -2636,14 +2668,18 @@ function init(D) {
     bars.forEach((r, i) => r.classList.toggle("on", i === st.s));
     $("tab-place").textContent = st.sel ? (st.sel.town || st.sel.r || st.sel.t) : st.feat && !st.iso ? st.feat.name.replace(/^The /, "") : st.ev && !st.iso ? "Event" : st.iso && st.tab === "place" ? hname(st.iso).replace(/\s*\(.*\)$/, "") : "Info";
     for (const [id, tab] of [["tab-place", "place"], ["tab-holders", "holders"], ["tab-history", "history"]]) $(id).setAttribute("aria-selected", st.tab === tab);
+    renderPanel(st.keep);
+    paint();
+    if (peekState) peek(peekState.target, true);
+  }
+  function renderPanel(keepScroll) {
     const b = $("pbody"), top = b.scrollTop; b.innerHTML = "";
     // the page's own name isn't a link on its page (it would only open a card of the same place)
     cardSelf = st.tab !== "place" ? null : st.sel ? (st.sel.town ? { kind: "p", town: st.sel.town } : st.sel.r ? { kind: "r", t: st.sel.t, r: st.sel.r } : { kind: "t", name: st.sel.t })
       : st.iso ? { kind: "n", name: st.iso } : null;
     (st.tab === "holders" ? panelHolders : st.tab === "history" ? panelHistory : panelPlace)(b);
     cardSelf = null;
-    b.scrollTop = st.keep ? top : 0; paint();
-    if (peekState) peek(peekState.target, true);
+    b.scrollTop = keepScroll ? top : 0;
   }
   render();
   fromHash();
