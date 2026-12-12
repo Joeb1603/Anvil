@@ -48,9 +48,9 @@
 "upto": 48
 },
 "n:Iron Confederacy": {
-"h": "The Suranni have clashed with the Empire several times, including rebuffed attacks during the Highborn civil war, a defeated assault on the Brass Coast and a short-lived landing near Rebekah's Leap under Empress Brannan. In 379YE they completed their conquest of Kalino from the Lasambrian orcs as their eighth duchy, later renamed Arbonne. More recently they scoured the Children of Wrecks from Feroz in the Cazar Straits in 387YE Winter, and broke the pirate cult on Madruga in 388YE Summer, claiming both islands.",
-"o": "The Iron Confederacy lies south-west of the Empire, beyond the Brass Coast: eight duchies bound in a loose confederacy, with forested north, craggy western hills and fertile central plains, behind a treacherous coastline. Its people, the Suranni, are a proud, warlike and strictly feudal people who revere their deified founder Surann, distrust magic, and live under iron-clad laws enforced by a neutral priesthood and its temple knights.",
-"okey": "08c37cbc92776040",
+"h": "Its duchies include Shavronne, ruled as of 376YE by Duke Jacques DuMoi, the Iron Wolf, and Veroigne, ruled by Duke Helen Gerradin. In 379YE it completed its conquest of Kalino from the Lasambrian orcs, later renamed Arbonne, as its eighth duchy. Its past attacks on Imperial lands were all rebuffed. In 387YE Winter Suranni forces claimed the islands of the Cazar Straits in Feroz from the Children of Wrecks, and in 388YE Summer they took the islands of Free Landing in Madruga.",
+"o": "The Iron Confederacy is a loose alliance of eight duchies to the south-west of the Empire, beyond the Brass Coast. Its north is forested, its west rises to craggy hills and low mountains, and its central plains are its breadbasket, along a treacherous coast. Its people, the Suranni, claim descent from the deified Queen Surann. They are feudal and warlike, ruled by noble dukes and duchesses, bound by laws kept by a neutral priesthood, and deeply suspicious of magic.",
+"okey": "3539a4b604cf694c",
 "upto": 46
 },
 "n:Jotun": {
@@ -66,9 +66,9 @@
 "upto": 26
 },
 "n:Navarr": {
-"h": "Navarr territories include Hercynia, Miaren and Brocéliande, where the Black Thorns cleared Elerael of vallornspawn in 379YE. Liathaven was overrun by the Jotun from 379YE. Navarr armies recaptured regions there more than once, but by 387YE Autumn the whole territory was said to be Jotun again. A Druj invasion in 386YE cost Navarr control of Therunin, and its last regions fell in 387YE Spring. The Golden Axe claimed the Lower Tarn Valley in 388YE Autumn. In 388YE the nation gained a third army, the Star Forged, and helped free the Great Forest Orcs.",
-"o": "The Navarr are the Empire's great travellers and pioneers, descended from a civilisation lost centuries ago to orcs and failed magic, whose cities now lie buried in forests infested by the vallorn. They live in forest steadings or wander in stridings along the trods, carrying news, messages and people. Practical and adaptable, they welcome strangers generously but fight ferociously, using ambush, poison and the barbed spear.",
-"okey": "a69e0751bd028396",
+"h": "The Navarr hold territories including Hercynia, Miaren and Brocéliande, where the Black Thorns cleared Elerael of vallornspawn in 379YE. In Winter 379YE a Jotun invasion overran their last settlements in Liathaven, and brief recaptures in 387YE were reversed. A Druj invasion took Therunin's regions in 386YE and 387YE, though the Golden Axe reclaimed the still-poisoned Lower Tarn Valley in Autumn 388YE. In 388YE the nation raised the Star Forged and a fourth army to fight the vallorn.",
+"o": "The Navarr are the Empire's great travellers and scouts, living in forest steadings or wandering in stridings along the trods, carrying news, messages and people across the land. Their forebears' cities were lost to orcs and the vallorn, so they value vigilance, self-sufficiency and the long view. They are generous hosts in peace, but fierce in war, favouring ambush, barbed spears and blood magic.",
+"okey": "90f23f1a490d1631",
 "upto": 48
 },
 "n:The Brass Coast": {
@@ -78,15 +78,15 @@
 "upto": 48
 },
 "n:The League": {
-"h": "In 379YE Spring the Senate assigned Holberg to the League after Imperial armies drove out the Druj, though its region of Misericorde was ceded to the Sand Fishers in 383YE. Grendel seized Cigno in Sarvos in 380YE but left after an uprising that summer. In 385YE Spiral joined the League by treaty with Salt Lord Kaliact, bringing in the Apulian Orcs, though Cinion has been held by the Silver Flame since 386YE. In 388YE Summer the League gained a third army, the Sparrows Reckoning.",
-"o": "The League is an Imperial nation of city-folk centred on five great cities: Sarvos, Tassato, Temeschwar, Holberg and Apulian, the last home to the Apulian Orcs, making it the only nation with both humans and orcs. Power lies with the guilds, and its fiercely competitive people prize loyalty, wealth, wit, the arts and theatre, and the strict observance of its rules.",
-"okey": "2c6cfc38035562c8",
+"h": "Druj breached Holberg's outer walls in 378YE, but Imperial armies retook most of the territory, and in Spring 379YE the Senate assigned Holberg to the League by 19 votes to 11. Grendel briefly seized Cigno in Sarvos in 380YE, and in 383YE the Senate ceded Misericorde to the Sand Fishers. In 385YE the Apulian Orcs joined the nation and Spiral passed to it by treaty, though Cinion has been held by the Silver Flame since 386YE. A third army, the Sparrows Reckoning, was raised in 388YE.",
+"o": "The League is an Imperial nation of city-folk centred on five great cities: Sarvos, Tassato, Temeschwar, Holberg and Apulian. Real power lies with the guilds, and its people prize competition, loyalty and strict respect for the rules. Known for theatre, opera, art, universities and organised charity, it is the only Imperial nation with both human and orc citizens.",
+"okey": "6f7101950be1467e",
 "upto": 48
 },
 "n:The Marches": {
-"h": "As of 388YE Winter the Marches holds Upwold, Mitwold, Mournwold and Bregasland. Bregasland fell to the Jotun in 384YE, was regained in 385YE and was conquered again by 387YE Summer. It was liberated in 388YE Autumn, and the Senate then assigned it to the Marches. The Jotun took the Mournwold in 386YE Autumn, but Marcher armies recovered it by 387YE Autumn. They invaded Mitwold in 387YE Winter and sacked Meade, which was retaken in 388YE Summer. A fifth Marcher army was raised in Upwold in 388YE.",
-"o": "The Marches is an Imperial nation of yeomen farmers and the breadbasket of the Empire, a land of green fields, silent marshes, sentinel hills and standing stones. Land lies at the heart of Marcher life: landowning Households, monasteries and Landskeepers shape its politics and magic. Marchers are proud, stubborn, thrifty and self-reliant, led by consent rather than ruled, and they hold their traditions and long memories dear.",
-"okey": "ca86dde9165959c8",
+"h": "The Marches holds Upwold, Mitwold, Mournwold and Bregasland. Bregasland fell to the Jotun in 384YE and again in 387YE Summer. Mournwold was lost in 386YE Autumn and wholly regained by 387YE Autumn. The Jotun invaded Mitwold in 387YE Winter and sacked Meade, but were driven out by 388YE Summer. Bregasland was liberated and reassigned to the Marches by the Senate in 388YE Autumn. That season a fifth army was raised in Upwold, while the Drakes were lost in Crucible.",
+"o": "The Marches is the agricultural heartland and breadbasket of the Empire, a land of green fields, sentinel hills, silent marshes and standing stones. Its proud, stubborn and self-reliant yeomen band together in rival Households, alongside monasteries, market towns and Landskeeper magicians who keep the land fertile. Marchers prize land above all, value thrift and sacrifice, cherish tradition and are led by consent rather than ruled.",
+"okey": "e1cfd12cca70345b",
 "upto": 48
 },
 "n:Thule": {
@@ -108,15 +108,15 @@
 "upto": 48
 },
 "n:Vallorn": {
-"h": "As of 388YE Autumn the vallorn holds Deer's Folly in Hercynia, Liath's Heart in Liathaven, Bendol in Sarangrave, and Sweetglades, Greenheart and Eastring in Therunin. Dark Ranging in Brocéliande was last recorded under it in 379YE. It has been pushed back twice: the Black Thorns cleared Elerael in 379YE Autumn, and Imperial armies cleared Westwood in 383YE Summer. In 387YE Winter the roused vallorn overran Eastring, taking it from the Druj.",
-"o": "The vallorn are malignant, hostile magical ecosystems: warped forests of superabundant life that grew around the fallen cities of Terunael and resist all attempts to cut or burn them. Their spores slowly transform living creatures, the air weakens intruders, and they harbour predatory plants, vallornspawn husks and swarming ettercaps. They are not thought to be self-aware. Navarr steadings watch over them and drain their Spring energy through the trods.",
-"okey": "9737daefcf621176",
+"h": "The vallorn holds Deer's Folly in Hercynia, Liath's Heart in Liathaven and Bendol in Sarangrave, and was recorded in Dark Ranging in Brocéliande in 379YE. In Therunin it held Sweetglades and Greenheart, and when roused in 387YE Winter it overran Eastring from the Druj. As of 388YE Autumn, all three of those Therunin regions were completely dominated by it. It has also been driven back: from Elerael in 379YE Autumn and Westwood in 383YE Summer, from West Ranging in 382YE Spring, and from Hercynia in 383YE Winter.",
+"o": "The vallorn are malignant magical forests that grew from the fallen cities of Terunael. They are places of superabundant, warped life, where spores slowly change living creatures and the air weakens all who enter. They are home to vallornspawn husks, predatory plants and swarming ettercaps. Their forests regenerate so fast that axe and fire only enrage them, and the Navarr slowly drain them through the magic of the trods.",
+"okey": "a61f265e5135b7d6",
 "upto": 47
 },
 "n:Varushka": {
-"h": "Varushka holds Karov, Karsk, Miekarova, Volodmartz and Ossium. It drove the Thule from Karsk in 378YE, held off a counter-offensive, and took Crowslook and Branoc after the Thule withdrew under a peace treaty in 379YE. The Senate assigned Ossium to Varushka in 382YE Winter. By treaty Webwood and Miechernya were ceded to the Thule in 383YE, and Mieriada is also listed as Thule-held. In 388YE its armies fought in the Salt Flats, and the Golden Axe claimed the Lower Tarn Valley.",
-"o": "Varushka is a hard land of dark forests spread over broken hills, where monsters lurk and most people live in watchful vales joined by warded roads. Boyars rule their dominions with their schlacta, wise ones teach the people how to follow the rules, and the wandering volhov meddle in everyone's business. Dour, cautious and pragmatic, Varushkans grow rich on ore, amber and timber.",
-"okey": "a8bf8c96bcd6f198",
+"h": "Varushka's lands include Karov, Karsk, Miekarova, Ossium and Volodmartz. Karsk was liberated from the Thule in 378YE, briefly lost Nitrost to a Thule counter-offensive, and gained Crowslook and Branoc after the Thule withdrew under a peace treaty. The Senate assigned Ossium to Varushka in Winter 382YE after its conquest from the Druj, though a treaty ratified in 383YE ceded the Webwood and Miechernya to the Thule, who also hold Mieriada. A fourth Varushkan army was raised in 388YE.",
+"o": "Varushka is an Imperial nation of dark forests and broken hills, where monsters lurk in the woods and people live in guarded vales linked by warded roads. Boyars rule with their schlacta, wise ones teach the rules that keep people safe, and itinerant volhov deal with dangerous powers. Varushkans are dour, cautious and uncompromising, prizing wisdom, respect for elders and hard choices, and grow rich from ore, amber and timber.",
+"okey": "76aa383fbefd03dd",
 "upto": 48
 },
 "n:Wintermark": {
@@ -210,9 +210,9 @@
 "upto": 36
 },
 "r:Bastion/Sybella Cross": {
-"h": "Sybella Cross has no recorded change of control and remains part of Bastion. Its great White Tower was brought down by the Druj in 369YE, and in 380YE a herb garden ministry was built here under the High Herbalist of Sybella. In 385YE heralds of the Cold Sun attacked Sybela and the Winnowers seized the White Tower, blighting herb gardens until the Granite Pillar fought them to a standstill. During the 386YE Spring eclipse the Winnowers were destroyed there, leaving the tower wrapped in a gyre of famine-wind.",
-"o": "Sybella Cross is a region of rich farmland in Bastion, the heart of the Highborn nation, scattered with fortified chapters, some of the oldest in the Empire, founded in the first diaspora from Pharos. The wealthy town of Sybela lies in the south, and the ruined White Tower watches the trods north into Reikos. It is home to the Sybella Cross Physician's Hall, a medical academy specialising in herbs.",
-"okey": "d08c915491f46df7",
+"h": "Sybella Cross remains part of Highborn Bastion, with no change of control recorded. The Druj of the Stone Toad clan brought down the White Tower in 369YE. In 380YE a herb garden ministry was built, overseen by the High Herbalist of Sybella. In 385YE heralds of the Cold Sun attacked Sybela, and the Winnowers seized the White Tower and blighted herb gardens. They were destroyed there in 386YE, and their dying famine-curse was blunted at the Spring Equinox.",
+"o": "Sybella Cross is a region of rich farmland in Bastion, scattered with fortified chapters, some of the oldest in the Empire, founded during the first diaspora from Pharos. The wealthy town of Sybela lies in the south, while in the north the partly restored ruins of the White Tower watch over the trods into Reikos. The region is home to the Sybella Cross Physician's Hall, a medical academy specialising in herbs.",
+"okey": "60bb50093c42e6c4",
 "upto": 38
 },
 "r:Bastion/The Elms": {
@@ -396,15 +396,15 @@
 "upto": 47
 },
 "r:Forest of Ulnak/The Bonewall": {
-"h": "The Bonewall lies in the Forest of Ulnak, which is held by the Druj; in 384YE Spring they retook the small Imperial foothold there. In 388YE Spring the Thule took about three-quarters of the region, though Druj fighters using caves and tunnels slowed them, and they prepared to besiege the Great Pit. As of 388YE Summer the Bonewall remained in Druj hands.",
-"o": "The Bonewall is a hilly region of the Forest of Ulnak, part of the Druj-controlled Mallum. In the north, the colossal mountains of northern Oerwealt continue, and the bones of untold generations hang from their outcroppings. A carved, menacing entrance at the foot of a north-eastern mountain leads down to the Great Pit, a white granite mine. Foothills dotted with mines rise towards the range, and their lowest slopes are forested and home to several species of venomous serpent.",
-"okey": "d1b9eeee56165f52",
+"h": "The Bonewall lay in Druj hands as part of the Forest of Ulnak, which the Druj secured in 384YE Spring when they retook a small Imperial foothold. In 388YE Spring the Thule took about three-quarters of the region, though Druj fighters slowed them using caves and tunnels, and they prepared to besiege the Great Pit. As of the Autumn Equinox 388YE, the Thule were reported to have claimed the whole Bonewall and the Great Pit from the Druj.",
+"o": "The Bonewall is a hilly region of the Forest of Ulnak, a Druj territory of the Mallum. In the north, the colossal mountains of northern Oerwealt continue, with the bones of untold generations hanging from their outcroppings. At the foot of a mountain in the north-east, a carved, menacing entrance leads down to the Great Pit, a white granite mine. Mine-dotted foothills lie to the south, and their lowest slopes are forested and home to several species of venomous serpents.",
+"okey": "b61e715d96fb7a83",
 "upto": 47
 },
 "r:Hahnmark/Bruckland": {
-"h": "No change of control over Bruckland is recorded. Jotun raiders began pressing into the region in 382YE Autumn, and in 384YE Summer a Sentinel Gate conjunction sought to help the restless spirits haunting Turelva pass on. In 386YE Spring the Eclipse's Silence Arc bypassed Kronehal to seize the ruined Tower of the Eagle, which marks a Day-aligned regio, and nearly three thousand scions were then reported camped around it.",
-"o": "Bruckland is a region of Hahnmark in Wintermark with the territory's highest concentration of halls where Suaq form the majority. Its cold, flat plains are dotted with low artificial hills topped by stone beacons and desolate watchtowers, and herds of deer, elk and the occasional mammoth roam between them. Its best-known settlement is the fishing hamlet of Turelva, whose annual fishing contest with Kronehal has grown into a four-day festival.",
-"okey": "8ee50c65fb28c292",
+"h": "No change of control over Bruckland is recorded. Jotun raiders began pressing into the region in 382YE Autumn. In 384YE Summer a Sentinel Gate conjunction at Turelva sought to help the restless spirits haunting the area pass on. In 386YE Spring the scion army the Silence Arc bypassed Kronehal and seized the ruined Tower of the Eagle. That Summer the Granite Pillar, the Summer Storm and the Autumn Hammers stormed it, destroying the Silence Arc, and the ruined tower collapsed in blue-green flame.",
+"o": "Bruckland is a region of cold, flat plains in Hahnmark, with the highest concentration of Suaq-majority halls in the territory. Low artificial hills topped by stone beacons and desolate watchtowers dot the land, while domesticated herds of deer, elk and the occasional mammoth roam between them. Its most famous settlement, the fishing hamlet of Turelva, holds a friendly rivalry with Kronehal across Kronevann, celebrated in a four-day fishing festival.",
+"okey": "0f991df0b92d3785",
 "upto": 37
 },
 "r:Hahnmark/Kalpamark": {
@@ -492,15 +492,15 @@
 "upto": 47
 },
 "r:Holberg/Misericorde": {
-"h": "The Druj held Misericorde until 379YE Summer, when the League drove them across the river into the Mallum after the campaign's most vicious fighting. In 383YE Spring the Senate ceded the region outright to the Sand Fishers, who settled it and withstood a Druj threat. Misericorde Market was built for trade with them. The Sand Fishers later built sawmills and discovered the Flaxen Pillars weirwood grove, and the Lakesedge Highway now links the region to the Holmauer Gate.",
-"o": "Misericorde is the northernmost region of Holberg, a dark forest on the shores of the Semmerlak that long had a poor reputation as a haunt of bandits and brigands; the bandit \"warlord\" Graffler made his base here. Since 383YE it has been home to the Sand Fisher orcs, who have built villages along the lakeshore, fish the waters to the north-west and have made inroads into the forest.",
-"okey": "67600b1da4fd292f",
+"h": "The Druj held Misericorde until 379YE Summer, when the League's forces drove them across the river into the Mallum after vicious fighting. In 383YE Spring the Senate ceded the region to the Sand Fishers from Ossium, and a Druj war band sent against them that autumn was stopped before it reached them. Since then the Misericorde Market, sawmills and the Lakesedge Highway have been built, and the Flaxen Pillars weirwood grove was found here. As of 388YE Autumn the Sand Fishers still hold it.",
+"o": "Misericorde is the northernmost region of Holberg, a stretch of dark forest touching the shores of the Semmerlak. It was once a haunt of bandits and brigands, among them the warlord Graffler, and still has a poor reputation. Sand Fisher orcs now live here in villages along the lakeshore, fishing the waters to the north-west and making inroads into the forest.",
+"okey": "698c1a4cc81953cd",
 "upto": 47
 },
 "r:Holberg/Rebeshof": {
-"h": "The Druj held Rebeshof as the fortress of the Scorpion's Sting during the war for Holberg until 379YE Spring, when Imperial armies breached it after a three-week siege and destroyed the fortress. The League has held it since the Senate assigned Holberg to the League. By 380YE the marshes had reclaimed the region. The Lakesedge Highway, built from 385YE Autumn, created the Rebeshof Roadwarden title. As of 388YE Autumn, the Adelaarskade dykes were slowly draining its wetlands.",
-"o": "Rebeshof is a wide plain in Holberg, originally marshland that the people of Holberg drained at great expense to create farmland. During the orc occupation it was dominated by an unsightly fortification built from looted stone, and the Druj destroyed many of the dikes and dams holding back the Morass. The waters of the southern marshes have since reclaimed the land, and the region is now classed as marsh.",
-"okey": "6a90c976b27f4e72",
+"h": "During the Druj occupation, Rebeshof's fortress was the base of the Scorpion's Sting, which repelled Imperial assaults and launched the attack on Holmauer in 378YE. In Spring 379YE Imperial armies breached it after a three-week siege, and the fortress was destroyed. The League has held it since the Senate assigned Holberg to the League. The region reverted to marsh in 380YE. The Lakesedge Highway, passed in 385YE, created the Rebeshof Roadwarden. As of Autumn 388YE the Adelaarskade dykes are slowly draining it, and it is due to lose its marsh quality by Spring 389YE.",
+"o": "Rebeshof is a wide plain in Holberg that was originally marshland, drained at great expense by the people of Holberg between 18YE and 20YE to create farmland. For decades it was dominated by an unsightly fortification built by orc invaders from looted stone, with human slaves working the remaining farms. With its dikes and dams broken, the waters of the southern marshes have since reclaimed it.",
+"okey": "82ff30761f0a9af9",
 "upto": 47
 },
 "r:Holberg/The Morass": {
@@ -594,9 +594,9 @@
 "upto": 47
 },
 "r:Kallavesa/Rundhal Marsh": {
-"h": "No change of control is recorded for Rundhal Marsh, which remains part of Kallavesa. In 384YE Winter Imperial magicians wrapped it in fortifying mists. A major Cold Sun army, the Exigent Span, was present in 385YE Autumn, where it destroyed the Swanmere and tried to purge the Sovevann. Its grand archon was slain and the army driven out after months of fighting. That winter the Senate commissioned the Hall of Rund in Rundhal, a liao sinecure for the Speaker of the Crows.",
-"o": "Rundhal Marsh is a boggy, damp region of Kallavesa and the site of Rundhal, the largest permanent settlement in the territory, a place dedicated to wisdom and the mystic learning of the Kallavesi. Its western stretches towards Hahnmark are higher and drier, with copses of beggarwood and other softwoods tended by stewards to supply timber for the marshes' stilted buildings. Tales of shattered halls buried beneath the marsh are largely considered fanciful.",
-"okey": "4d7f8cecd9c5ae71",
+"h": "No change of control is recorded for Rundhal Marsh, which remains part of Kallavesa. In 385YE Autumn a major Cold Sun army, the Exigent Span, was reported in the region. It destroyed the Swanmere and tried to purge the Sovevann, but its grand archon was slain and the army was driven out after months of fighting. In 385YE Winter the Senate commissioned the Hall of Rund in Rundhal, a liao sinecure for the Speaker of the Crows.",
+"o": "Rundhal Marsh is a marsh region of Kallavesa, the cold, boggy Kallavesi homeland that serves as Wintermark's national graveyard. It is home to Rundhal, the largest permanent settlement in Kallavesa, which is dedicated to wisdom and the mystic learning of the Kallavesi. Its western stretches towards Hahnmark are higher and drier, with tended copses of beggarwood and other softwoods that supply timber for the marshes' stilted buildings.",
+"okey": "c84bc091386290b4",
 "upto": 46
 },
 "r:Kallavesa/Skymark": {
@@ -618,9 +618,9 @@
 "upto": 47
 },
 "r:Karov/Duzekani": {
-"h": "Duzekani remains an Imperial region of Varushka. In late 385YE a Cold Sun army, the Blade of Skies, razed Bulgakov and other vales, leaving the region Sun Burned with black glass and driving off its bees, which as of 388YE Spring had still not returned. Delev was saved at the Battle of the Weirwater Gate in 386YE and was later walled by the Little Boyar's Welcome, since warded into a citadel. In 388YE Spring the Delev Grand Market and Golden Bee Assayer's Office were built.",
-"o": "Duzekani is a lightly wooded region of Karov, home to Delev, one of the major Varushkan trade hubs. It has long been known for the fine quality of its bees and for some of the best forests in Varushka for finding iridescent gloaming. Most of its woods have been cleared or tamed, making it the civilised heart of the most civilised territory of Varushka.",
-"okey": "5498977c1d135815",
+"h": "Duzekani has remained an Imperial region of Varushka. In late 385YE a Cold Sun army, the Blade of Skies, razed Bulgakov and other vales, leaving the region Sun Burned with black glass and driving off its bees. Delev was saved at the Battle of the Weirwater Gate in 386YE and was then surrounded by fortified walls, the Little Boyar's Welcome, later warded. Bulgakov was cleansed and a memorial was built there in 387YE Autumn.",
+"o": "Duzekani is a lightly wooded region of Karov, the civilised heart of Varushka's most civilised territory, where most of the woods have been cleared or tamed. It is home to Delev, one of the major Varushkan trade hubs, and is known for the fine quality of its bees and for some of Varushka's best forests for finding iridescent gloaming. Weirwood warding stakes stand around the vale of Bulgakov.",
+"okey": "804673d8bff238c2",
 "upto": 45
 },
 "r:Karov/Kamienczka": {
@@ -678,9 +678,9 @@
 "upto": 47
 },
 "r:Karsk/Moresvah": {
-"h": "Moresvah was one of the last regions taken by the Thule, and the mining families held out for years using their mines and tunnels to avoid capture. Imperial forces drove the Thule east, and the region came under Varushkan control in 378YE Spring. Its grateful miners supplied the Northern Eagle and were key to raising the Iron Helm in 379YE. In 385YE Winter a ministry for the Bursar of the Conclave was constructed there.",
-"o": "Moresvah is a reasonably hilly region of Karsk, a Varushkan territory scattered with fortresses, battlefields and ruins, with a long, rocky coast. It is home to the three largest mining families, the Malinov, the Sloev and the Pravin, whose isolated mines and tunnel networks are central to the region. Among its mines is the Zeleny Zheleza, which fell under the jurisdiction of the military council as a spoil of war.",
-"okey": "6282bf7349c279b9",
+"h": "Moresvah was one of the last regions to fall to the Thule, and the Malinov, Sloev and Pravin held out for years in its mines and tunnels. Imperial forces liberated it, and by Spring 378YE it was under Imperial control and part of Varushka again. The grateful miners supplied mithril, arms and recruits to the Northern Eagle and helped provide materials and soldiers for the new Iron Helms, completed shortly before Winter 380YE. In 385YE Winter a ministry for the Bursar of the Conclave was constructed there.",
+"o": "Moresvah is a reasonably hilly region of Karsk, a war-torn Varushkan territory scattered with fortresses, battlefields and ruins, with a long, rocky coast. It is known for its mines and tunnel networks, worked by the three largest mining families, the Malinov, the Sloev and the Pravin. Among its mines is the Zeleny Zheleza, which was thoroughly plundered by the barbarians and later fell under the jurisdiction of the military council as a spoil of war.",
+"okey": "b45a4afd050df473",
 "upto": 47
 },
 "r:Karsk/Nitrost": {
@@ -702,9 +702,9 @@
 "upto": 46
 },
 "r:Liathaven/Liath's Ring": {
-"h": "Mournstead was the last Navarr redoubt in Liathaven to fall to the barbarians in the original attack of 346YE, and the Jotun later used it as a supply fort. After a Jotun withdrawal in 381YE, the Feni settled the area, until a Jotun host captured the Ring from them in 384YE Winter. In 387YE Summer, aided by Feni intelligence, Imperial forces cleared the Jotun and took the region with the Schogsfestnir fortification. However, a record for 387YE Autumn lists the whole territory as Jotun again.",
-"o": "Liath's Ring is a forested region of Liathaven, the ancient western forest of the Navarr. It is known for sprawling groves of beggarwood trees and for the standing stones and dolmens found in out-of-the-way places, whose eerie monoliths drew regular visits from Marcher Landskeepers, especially those from nearby Bregasland. Near its eastern border stands Mournstead, a stout steading.",
-"okey": "f2c3bead62d918e2",
+"h": "Mournstead was the last Navarr redoubt in Liathaven to fall to the Jotun during their original attack of 346YE. In Winter 384YE combined Jotun forces captured Liath's Ring from the Feni, and in Summer 386YE four Jotun armies marched from it against Kahraman and Bregasland. In Summer 387YE Imperial forces, aided by Feni intelligence, cleared the Jotun from the Ring, but by Autumn 387YE the Jotun were again recorded as holding it.",
+"o": "Liath's Ring is a forest region of Liathaven, the ancient western forest of the Navarr. Near its eastern border stands Mournstead, a stout steading. The region was known for sprawling groves of beggarwood trees and for occasional standing stones and dolmens in out-of-the-way places. Marcher Landskeepers, especially from nearby Bregasland, were regular visitors to these eerie monoliths.",
+"okey": "28ce42a2b91de056",
 "upto": 43
 },
 "r:Liathaven/Liaven's Glen": {
@@ -732,9 +732,9 @@
 "upto": 42
 },
 "r:Madruga/Calvos Sound": {
-"h": "Calvos Sound has remained in Freeborn hands since Madruga returned to Imperial control in 382YE Summer. In 385YE Winter it was one of only two Madrugan regions the Brass Coast still held, and a Grendel assault on Calvos was broken in 386YE Spring. Floods and sea monsters struck that Summer, destroying the Seminary of Zemress. The Senate built the Municipal Docks there in 387YE Winter, fortifying the region, and added the Red Wind Wharfs in 388YE Summer.",
-"o": "Calvos Sound is a coastal region of Madruga, named for the great shallow bay that cuts into the eastern shores of the Brass Coast, with the town of Calvos on its shores. Its waters are prime fishing grounds and its slopes grow grapes, grapefruits and pomegranates. Long home to maritime families, it is a heartland of the corsairs, and many of its people bear a notable antipathy towards the Grendel.",
-"okey": "dca62a020ae1fbc5",
+"h": "Calvos Sound is held by the Brass Coast, and was one of only two Madrugan regions the Freeborn kept when the Grendel overran much of the territory in 385YE Winter. A Grendel assault on Calvos was broken in 386YE Spring. That summer floods and sea monsters struck the town, and waves destroyed the Seminary of Zemress. The Senate commissioned the Municipal Docks in 387YE Winter; completed in 388YE, they fortify the region, and the Red Wind Wharfs were commissioned as an addition in 388YE Summer.",
+"o": "Calvos Sound is a coastal region of Madruga, named for the great shallow bay that cuts into the eastern shores of the Brass Coast, with the town of Calvos on its shore. Its waters are prime fishing grounds and its slopes are known for grapes, grapefruits and pomegranates. Maritime families have lived on its islands since the earliest days of the Freeborn, and many locals hold a notable antipathy for the orcs of the Broken Shore.",
+"okey": "c77da46a34945b57",
 "upto": 46
 },
 "r:Madruga/Crucible": {
@@ -798,9 +798,9 @@
 "upto": 47
 },
 "r:Mareave/Icarion": {
-"h": "Icarion was taken from the Grendel by Imperial troops in 385YE Winter, the first region of Mareave to fall, and some slaves were freed from its mines. Mareave was assigned to the Imperial Orcs in 386YE Spring. Curstag's Way, the Icarion Qanat and the Apstrus Dam made the region an oasis. The Courath of Icarion was defeated in 387YE Autumn and Stormcaller recovered. A wave of Spring magic after 388YE Spring reduced the old ruins to rubble. As of 388YE Autumn, Grendel were digging tunnels inland from Syagrian Haven.",
-"o": "Icarion is a hill region of Mareave on the Broken Shore, dominated by the hills of Apulus that extend down into it. It is sparsely populated, with a handful of mining settlements that send iron, copper, orichalcum and green iron down to the town of Aghnayadh in Sinfoyard. A few small camps once made use of the neglected ruins of former Urizen spires.",
-"okey": "bedc55ee3885e8ba",
+"h": "Icarion was the first region of Mareave to fall, taken from the Grendel by Imperial troops in 385YE Winter, when some slaves were freed from its mines. It is held by the Imperial Orcs, to whom Mareave was assigned in 386YE Spring. The Icarion Qanat and the Apstrus Dam turned the once-arid region into an oasis, and in 387YE Autumn the Courath of Icarion was defeated and Stormcaller recovered. A wave of Spring magic after the 388YE Spring Equinox reduced its old Urizen spires to rubble.",
+"o": "Icarion is a hill region of Mareave on the Broken Shore, where the hills of Apulus extend southward and dominate the land. Like neighbouring Nadir it is sparsely populated, with a handful of mining settlements sending iron, copper, orichalcum and green iron down to the town of Aghnayadh in Sinfoyard, and a few small camps among old ruins.",
+"okey": "97b5f5c1c7f7cd4f",
 "upto": 48
 },
 "r:Mareave/Nadir": {
@@ -858,9 +858,9 @@
 "upto": 45
 },
 "r:Miekarova/Mieriada": {
-"h": "Mieriada was a Varushkan region until the Senate ratified a treaty in Spring 387YE ceding it to Otkodov, and by Autumn 387YE it was held by the Thule. The Night Quarry passed with it, its Imperial output halved. Earlier, the Hearth of the Tempest built there became the Heart of the Tempest in 380YE, and the Maze of Zoria was consecrated to Wisdom in 384YE. As of 388YE Summer, mists bar the Painted Caves to all but those who performed the ritual.",
-"o": "Mieriada is a forested region of Miekarova in Varushka, known for rich veins of orichalcum in its mountains and for the Painted Caves and the Night Quarry. Its best-known vale, Wendell's Hope on the shores of the Coldmere, grew up around a tavern that is a place of pilgrimage for the dedicates of Courage. The area around the town of Tolvi is home to many dubik.",
-"okey": "f66d6fc140f8ccfe",
+"h": "Long a Varushkan region, Mieriada saw the Hearth of the Tempest built in 379YE, which became the Heart of the Tempest at the Spring Equinox 380YE, and the Maze of Zoria consecrated to Wisdom with true liao. In Spring 387YE the Senate ratified a treaty ceding it to Otkodov from the end of the Summer Solstice, and the Thule have held it since Autumn 387YE, halving the Night Quarry's Imperial output. In 388YE the Painted Caves were sealed off by mists.",
+"o": "Mieriada is a forested region of Miekarova bordering Otkodov, known for rich veins of orichalcum in its mountains and once for Thule raids following the rivers down to the vales and mines. It holds the Painted Caves, the Night Quarry, and the town of Tolvi with its Tolvoli Slaughterhouse amid many dubik. Its most famous vale, Wendell's Hope on the Coldmere, is a pilgrimage site for Courage, facing the Thule Embassy across the water.",
+"okey": "a6706e19579e6765",
 "upto": 46
 },
 "r:Miekarova/Perumaki": {
@@ -876,9 +876,9 @@
 "upto": 41
 },
 "r:Mitwold/Golden Downs": {
-"h": "Golden Downs is held by the Marches. For decades it stood ready against Jotun raids from the occupied Mournwold, until the Senate approved Forte Fidelis in 377YE Winter. The Golden Fields sinecure was later raised at Hay, followed by the Kennels of Hay in 387YE Autumn. In 388YE Spring the Imperial armies gathered there and the region stayed in Imperial hands, though raids by Red Walder's heirs brought Banditry. Mitwold was retaken by the Marches in 388YE Autumn after the Jotun withdrew.",
-"o": "Golden Downs is a region of rich farmland in Mitwold, home to the prosperous village of Hay and several smaller farming villages. Its fields are watched over by the Silent Giant, the largest of several old standing stones, which is in turn tended by the Keeper of the Golden Fields. The region hosts the fortification of Forte Fidelis, and many of its people descend from Green March folk who fled north from the Mournwold.",
-"okey": "6e21f782b2321ded",
+"h": "Golden Downs is held by the Marches. For decades it endured Jotun raids from the occupied Mournwold, until the Imperial Master of Works, Richard Tunstall, approved Forte Fidelis in 377YE Winter; it was completed in 378YE. The Golden Fields sinecure and the Kennels of Hay were later built at Hay. In 388YE Spring the Imperial armies gathered there and it stayed in Imperial hands, though Red Walder's heirs brought banditry to the region.",
+"o": "Golden Downs is a region of rich farmland in Mitwold, home to the prosperous village of Hay and several smaller farming villages. Its fields are watched over by the Silent Giant, the largest of several standing stones, which is in turn tended by the Keeper of the Golden Fields. The region is defended by Forte Fidelis, and many of its people descend from Green March refugees who settled there.",
+"okey": "a6f61baa47a0ae68",
 "upto": 47
 },
 "r:Mitwold/Maiden Downs": {
@@ -1008,9 +1008,9 @@
 "upto": 45
 },
 "r:Necropolis/Coursmouth": {
-"h": "Coursmouth remains part of Highguard's territory of Necropolis, with no changes of control recorded. In 382YE Autumn the Senate passed a motion to fortify the region, raising Reumah's Rest, a white granite fortress guarding the coast. A 383YE Autumn motion to upgrade it failed. The Garden of the Imperial Auxiliaries was commissioned here in 384YE Summer. Captured Grendel papers in 385YE Autumn indicated they would need to occupy Coursmouth to reach the tombs, and in 388YE Winter Reumah's Rest received Ramparts of Ashlar from the Concordium of Pallas.",
-"o": "Coursmouth is the region of Necropolis where the river Couros empties into the Bay of Catazar along a largely inhospitable coast. The Necropolis, or Black City, stands atop the cliffs in the ruins of the first Highborn city, with the tomb of Atuman the Navigator set apart high above. Beyond lies open parkland and scattered chapter farms, and the region is thought to hold more ghosts than almost anywhere in the Empire.",
-"okey": "14801d594d0c0595",
+"h": "No change of control is recorded, and Coursmouth remains part of Highguard's Necropolis. In 382YE Autumn the Senate passed a motion to fortify the region, and the white granite fortress of Reumah's Rest was built, with Autumn magic from the Concordium of Pallas speeding the work. A Grendel spy ring's papers, recovered in 385YE Autumn, showed that raiding the Necropolis would require them to hold Sanctuary Sands or Naris. In 384YE Summer the Garden of the Imperial Auxiliaries was commissioned here.",
+"o": "Coursmouth is a city region of Necropolis where the river Couros empties into the Bay of Catazar along a largely inhospitable coast. The Necropolis, or Black City, stands atop the cliffs in the ruins of the first Highborn city, with the tomb of Atuman the Navigator nearby. Beyond it lie parkland and scattered farms, many ghosts and several Winter regio, while the fortress of Reumah's Rest guards the approach.",
+"okey": "2f699fc48e5e51eb",
 "upto": 48
 },
 "r:Necropolis/Fishguard": {
@@ -1092,9 +1092,9 @@
 "upto": 44
 },
 "r:Otkodov/Sküld": {
-"h": "Sküld has long been held by the Thule. Under the Thule peace treaty in 380YE the Senate and Conclave chose it as the target for the diverted Stalker, and the red star struck there, creating a star metal deposit the Thule shared with Varushka. New trods later linked the Stathas vallorn to the Imperial network. The Thule have kept the vallornheart of Emrys quiescent with their Winter magic and warded stone rings, and in 388YE Autumn the Conclave entered The Arc of Sküld into Imperial lore.",
-"o": "Sküld is the eastern territory of Otkodov, a cold barbarian nation dominated by the Thule. Roughly half is ancient coniferous forest and a great fresh-water lake covers a further quarter; with Verthandi it holds much of the Thule civilian population. A vallorn in Stathas is believed to surround the lost Terunael city of Emrys, and a draughty former watchpost in the mountains of Kógur serves as the Imperial Embassy to the Thule.",
-"okey": "d47fb1f8485eb34d",
+"h": "Sküld has long been held by the Thule. As part of the Thule peace, the Senate and Conclave chose it as the target for the diverted Stalker, and in 380YE Winter the red star struck the territory, creating a star metal deposit the Thule shared with Varushka. The Thule keep the vallornheart of Emrys quiescent with their own version of Wither the Seed, and from 387YE Winter began rings of white granite stones to prepare for its rise. In 388YE Autumn the Conclave entered \"The Arc of Sküld\" into Imperial lore.",
+"o": "Sküld is the eastern territory of Otkodov, a cold barbarian nation dominated by the Thule. Roughly half is ancient coniferous forest and a vast fresh-water lake covers another quarter. With Verthandi, it holds much of the Thule civilian population. Hahlerm, Kógur and Stathas are forested, while Luhguren, Kerpavogur, Feyothur and Keyursal are cold plains. A vallorn in Stathas is believed to surround the lost Terunael city of Emrys, and a draughty outpost in Kógur serves as the Imperial Embassy.",
+"okey": "1b33766f8f965bff",
 "upto": 47
 },
 "r:Otkodov/Urdur": {
@@ -1110,15 +1110,15 @@
 "upto": 48
 },
 "r:Redoubt/Naris": {
-"h": "In 380YE Winter invading orcs seized Rebekah's Leap and about a third of Naris, until the Freeborn Storm navy removed the Grendel in 381YE Summer. The Senate commissioned the restoration of the Great Harbour of Elos in 384YE Spring. In 387YE Autumn a Grendel armada took Elos and then the whole region, and the Tower of Light and Shadow was ruined. Imperial forces reclaimed Naris in 388YE Spring. Elos was retaken stripped of wealth, and the Synod consecrated Elos Harbour, where the Fist of the Mountains met its end.",
-"o": "Naris is a coastal region of Redoubt where the foothills slope smoothly down to the Bay of Catazar, giving the nation some of its most accessible coastline. Some spires farm the fertile grassland along the Couros, but houses of healing are more common, especially around the headland of Rebekah's Leap. The region also holds Elos, home of the restored Great Harbour of Elos.",
-"okey": "a4bedd1ca3ddd1c5",
+"h": "Naris has been held by Urizen since 388YE Spring. In 380YE Winter invading orcs seized Rebekah's Leap and about a third of the region, and the Freeborn Storm removed the Grendel in 381YE Summer. The Senate commissioned the Great Harbour of Elos in 384YE Spring. In 387YE Autumn a Grendel armada took Elos and then the whole region, and the Tower of Light and Shadow was ruined. Imperial forces reclaimed Naris in 388YE Spring, but Elos had been stripped of wealth and some of its scholars and craftsfolk kidnapped.",
+"o": "Naris is a coastal region of Redoubt where the foothills slope smoothly down to the Bay of Catazar, giving some of the most accessible coastline in Urizen. Some spires farm the fertile grassland along the Couros. Houses of healing are more common, many tending sickness of the mind or spirit around the headland of Rebekah's Leap. The region is also home to Elos, whose restored Great Harbour is once again a bustling port.",
+"okey": "abc305c81c3707fc",
 "upto": 47
 },
 "r:Redoubt/Optarion": {
-"h": "Optarion lies in Urizen's Redoubt; in 388YE Spring the territory was recorded as entirely under Imperial control again, taken from the Grendel. A Winter curse cracked the Court of the White Fountain in 380YE before ending, and by Summer 384YE the fortress had been made unbreakable with adamant. Urizeni heroes realigned the Ribbon of Salt to Night in 381YE, and in 385YE the Senate commissioned a mithril statue in its peaks. Wreckers of the Children of Wrecks headed into Optarion after the Battle of Visten Head.",
-"o": "Optarion is a region of the Urizen territory of Redoubt, where unsettled hills give way to a broad band of scrubby, cliff-lined coast. It holds some of the best-defended spires in modern Urizen, including the Court of the Fountain guarding the approach from Spiral, and the port of Visten, a three-towered trading spire with many briars and the regio known as the Ribbon of Salt offshore.",
-"okey": "42cc94e077488d98",
+"h": "Optarion has remained in Urizen hands as part of Redoubt. In 381YE Urizeni heroes realigned the Ribbon of Salt to Night, and by Summer 384YE the Court of the White Fountain had been made unbreakable with adamant. In 385YE the Senate commissioned a mithril statue in its peaks, creating the Oblivion Sentinel title. In 386YE Winter, wreckers who had sacked the Littilian Fast headed into Optarion, and the Battle of Visten Head was fought to stop them reaching the coast.",
+"o": "Optarion is a region of Redoubt where unsettled hills give way to a broad band of scrubby, cliff-lined coast, guarded by some of the best-defended spires in Urizen. The Court of the Fountain watches the approach from Spiral, and fortified citadels dot the peaks. Its chief port, Visten, has many briars and refugees from Spiral, and lies near the turbulent regio known as the Ribbon of Salt.",
+"okey": "80409f88217832da",
 "upto": 45
 },
 "r:Redoubt/Siluri": {
@@ -1188,15 +1188,15 @@
 "upto": 47
 },
 "r:Reinos/Bastasor": {
-"h": "Bastasor was Lasambrian until 379YE Autumn, when the Jotun routed the Lasambrians and took more than half of Reinos. In 387YE Spring Imperial armies conquered four-fifths of Bastasor, including access to the Crown of Bastasor, but Grismont Township and the Arena of Virtue held out. Imperial strikes on the township that season and the next failed to dislodge its Jotun garrison. Imperial forces also recovered the Overflowing Platter in 385YE Autumn and the Lasambrian banner in 388YE Summer, both from Beatriz's Field.",
-"o": "Bastasor is a hill region of Reinos, in the Lasambrian Hills, and has by far the largest population in the territory. It holds Grismont Township, the nearest thing the Lasambrians have to a city, and its hills make excellent grazing for sheep and goats. Notable sites include the Crown of Bastasor, a fish-rich lake fed by mountain snowmelt that feeds the Scorrero, and the Arena of Virtue, where matters of faith and virtue are debated.",
-"okey": "b416f7dfc0c307bb",
+"h": "The Jotun routed the Lasambrians in 379YE Autumn and took more than half of Reinos, and by 387YE Bastasor was held by the Lasambrian Jotun. In 387YE Spring Imperial armies took four-fifths of the region, including access to the Crown of Bastasor, but Grismont Township and the Arena of Virtue held out. Imperial strikes on the township failed that spring and again in 387YE Summer. In 388YE Summer the Lasambrian banner was recovered from Beatriz's Field.",
+"o": "Bastasor is a hill region of Reinos and has by far the largest population in the territory. It is home to Grismont Township, the nearest thing the Lasambrians have to a city, and its hills make excellent grazing for sheep and goats. High in the hills lies the Crown of Bastasor, a fish-rich lake that feeds the Scorrero, and the Arena of Virtue, where matters of faith and virtue are debated.",
+"okey": "1baca610dd35f8b6",
 "upto": 46
 },
 "r:Reinos/Chaveiro": {
-"h": "Reinos was home to Lasambrian orcs until 379YE Autumn, when the Jotun routed them and took more than half of the territory; which regions held out, Chaveiro among them, is not reported. Reinos remained Jotun-controlled as of 387YE Spring. That season Faraden named the capture of Chaveiro as one of three conquests that would best secure a land trade route between the two nations. In 388YE Spring its plains were speculated to be the first target of a Suranni invasion, though only on the lie of the land.",
-"o": "Chaveiro is a region of Reinos, one of the Lasambrian Hills, and by far the flattest part of the territory. Cenotes, sudden openings in the earth revealing deep freshwater pools, are scattered across it and treated with great respect by the Lasambrians; their water lets the southern farms thrive. Families live in small farming communities, each of which keeps a patch of madder for the distinctive Lasambrian orange.",
-"okey": "f0ff0a7b815eb4dd",
+"h": "In 379YE Autumn the Jotun routed the Lasambrians and took more than half of Reinos, which has since been counted as Jotun territory, though the report names no regions and does not say whether Chaveiro held out. In 387YE Spring the Faraden named the capture of Chaveiro as one of three conquests that would best secure a safe land trade route. In 388YE Spring its plains were speculated to be the first target of a Suranni invasion, though only on the lie of the land.",
+"o": "Chaveiro is a region of Reinos, one of the Lasambrian Hills, and by far the flattest part of the territory. Cenotes, sudden openings in the earth revealing deep underground freshwater pools, are scattered across it and treated with great respect by the Lasambrians; their potable water lets the southern farms thrive. Families live in small farming communities, each with a patch of madder grown for the distinctive Lasambrian orange.",
+"okey": "3ccf7e1ef5c04107",
 "upto": 45
 },
 "r:Reinos/Cimeira": {
@@ -1224,9 +1224,9 @@
 "upto": 44
 },
 "r:Reinos/Ribeira": {
-"h": "Ribeira has been held by the Jotun since they routed the Lasambrians and took Reinos in 379YE Autumn. In 387YE Spring five Imperial armies conquered the region and plundered its oils, wines, jewellery and icons, but by the start of the 387YE Summer Solstice it was again Jotun. That season the General of the Summer Storm's band killed Carmo Stoneblade at Carmo's Sheepfold. As of 388YE Autumn, the Sparrows Reckoning named Ribeira as a goal of its conquest.",
-"o": "Ribeira is a hilly region in the east of Reinos, part of the Lasambrian Hills, lying across the border from Gambit. Its settlements are scarce, aside from those that tend groves of olives and fig trees. The northmost source of the Scorrero rises in the hills that extend into the region from Kahraman.",
-"okey": "fc306bcd29ea008c",
+"h": "Ribeira was held by the Jotun when five Imperial armies conquered it in 387YE Spring and plundered its oils, wines, jewellery and icons. Carmo Stoneblade gathered a fyrd to retake it, and by the Summer Solstice the Imperial hold had ended and the region was again Jotun. That summer the General of the Summer Storm's band killed Carmo at Carmo's Sheepfold. As of 388YE Autumn it remains Jotun-held, and the Sparrows Reckoning has named it a goal of conquest.",
+"o": "Ribeira is a hill region of Reinos, part of the Lasambrian Hills, lying across the border from Gambit. Settlements are scarce apart from those that tend its groves of olives and fig trees. The northmost source of the Scorrero rises in the hills that extend into the region from Kahraman.",
+"okey": "54355124a28c9dcb",
 "upto": 47
 },
 "r:Salt Flats of Sanath/Beladrarsh": {
@@ -1254,9 +1254,9 @@
 "upto": 47
 },
 "r:Salt Flats of Sanath/Lower Saarnath": {
-"h": "Lower Saarnath was held by the Druj until 388YE. That Spring the Northern Eagle spent three months tearing down bridges and blocking roads to isolate its Druj garrisons. This allowed an Imperial beachhead to be claimed with little resistance once the Quiet Step and the Citadel Guard moved in. By 388YE Autumn the Empire had captured the region in its entirety, with no nation named as holder. The Vileshrikes then threatened to make it terror-stricken unless the Shackle of Sorrow was destroyed.",
-"o": "Lower Saarnath is a forested region of the Salt Flats of Sanath, a valley leading up to the plateau of Upper Saarnath and lying across the border from Turan Flats and Kroll in Sarangrave. Deep in the woods of the north-east, well off the path, stands the Dripping Tor. It is linked to Graknuz Acidtouch, a callous and fearsome ghulai, who is served by the wholly devoted Druj clan of the Vileshrikes.",
-"okey": "dcf5956867063b2d",
+"h": "Lower Saarnath was held by the Druj until 388YE. In Spring 388YE the Northern Eagle cut bridges, roads and passes to isolate its Druj garrisons. That Summer the Gryphon's Pride, Quiet Step, Black Thorns, Lions of Adelmar and Citadel Guard fought through the Druj defences and captured the entire region, at a cost of a thousand Imperial lives. It is held by the Empire with no nation named as holder. As of 388YE Autumn, the Vileshrikes threatened to make it terror-stricken unless the Shackle of Sorrow was destroyed.",
+"o": "Lower Saarnath is a forested region of the Salt Flats of Sanath, a sodden Druj territory in the Mallum. It is the valley leading up to the plateau of Upper Saarnath, across the border from Turan Flats and Kroll in Sarangrave. Deep in its north-eastern woods stands the Dripping Tor, linked to the fearsome ghulai Graknuz Acidtouch, who is served by the devoted Druj clan known as the Vileshrikes.",
+"okey": "31ab08cba59b1f75",
 "upto": 47
 },
 "r:Salt Flats of Sanath/Sydathian Fens": {
@@ -1302,9 +1302,9 @@
 "upto": 48
 },
 "r:Sarangrave/Nesustak Forest": {
-"h": "The forest was held by the Druj, and in 386YE Summer seven Druj armies poured out of it to invade Eastring. In 387YE Autumn rebel former slaves and septs, including the Bloodwater Spears and the Water Walkers and backed by Irra Harah, overthrew the Druj and claimed it. In 388YE Summer Imperial armies and the rebels drove back a vallorn surge. The Senate declared the forest never Imperial, and in 388YE Autumn it ratified a treaty with the rebels, who still held the region as of 388YE Winter.",
-"o": "Nesustak Forest is a dank and unpleasant forest region of Sarangrave, bordering the vallorn-infested Bendol. Under the Druj it was dominated by the Banded Snake clan from nearby Turan, though most of its people are orc septs. Where the river leaves Bendol lies the town of the Grynbor, a largely human sept who log the forest, raft lumber downriver and send expeditions into the vallorn.",
-"okey": "6e5059cdb3e1eab2",
+"h": "Long dominated by the Banded Snake Druj, the forest was the starting point for seven Druj armies that invaded Eastring in 386YE. In Autumn 387YE, rebel former slaves and free septs backed by the eternal Irra Harah overthrew the Druj, and the Senate later declared the region never Imperial. In Summer 388YE the vallorn surged across the river and was driven back, but almost all the Grynbor were lost. The rebels, bound to the Empire by treaty since Autumn 388YE, hold it as of 388YE Winter.",
+"o": "Nesustak Forest is a dank and unpleasant forested region of Sarangrave, bordering the vallorn-infested region of Bendol, with a river running through it from the Feverwater. Most of its people belong to orc septs, and it was once home to the Grynbor, a human sept who ventured into the vallorn. Like all lands bordering Bendol, it bears the warping marks of vallorn power.",
+"okey": "f4d6898b882904e0",
 "upto": 48
 },
 "r:Sarangrave/Thornfen": {
@@ -1320,9 +1320,9 @@
 "upto": 47
 },
 "r:Sarangrave/Whisperwood": {
-"h": "Whisperwood was held by the Druj until Imperial forces pursued them there in 387YE. Under Field Marshal Eisa Ironlungs the miasma pillars were destroyed and the region was claimed from the Druj at the 387YE Winter Solstice. It is now Imperial, within the Urizen territory of Sarangrave, though Outlaw Druj remain a problem. In 388YE exiles driven out of Thornfen were sent here, causing a severe refugee crisis. The Spark of Ignition was then announced as a memorial to those who fell defending Sarangrave.",
-"o": "Whisperwood is a forested region in the south of Sarangrave, its southern borders rising steeply into a great plateau next to the Mountains of the Moon and Tsark. The Thornwasp clan of the Druj long dominated these woods. The weirwood grove called the Fingers of the Devourer lies in the west, while the east holds farms worked beneath the trees. At its centre stands Uklead, whose Thornwasp palace has unusually tall towers.",
-"okey": "00deb5701dfc1fc6",
+"h": "Whisperwood was held by the Druj until Imperial forces pushed toward Uklead in 387YE, after rebel orcs had failed to take it. At the 387YE Winter Solstice, under Field Marshal Eisa Ironlungs, the miasma pillars were destroyed and the region was claimed from the Druj; it is now held by Urizen, though Outlaw Druj remain. As of 388YE Autumn, exiles expelled from Thornfen faced a severe refugee crisis in Uklead, and the Spark of Ignition was built here as a memorial.",
+"o": "Whisperwood is a forested region in the south of Sarangrave, whose southern borders rise steeply into a great plateau bordering the Mountains of the Moon, the isolated nation of Tsark. Long the domain of the Thornwasp clan of the Druj, it contains the weirwood grove called The Fingers of the Devourer, eastern farmland cultivated beneath the trees, and the large settlement of Uklead, where the towered Thornwasp palace stands.",
+"okey": "da0fe6220a114cff",
 "upto": 47
 },
 "r:Sarvos/Bocche": {
@@ -1392,9 +1392,9 @@
 "upto": 43
 },
 "r:Segura/Yellow Chase": {
-"h": "Yellow Chase served the Lasambrian barbarians as a centre of power, and beaten Lasambrian armies fell back here in 378YE Summer before withdrawing west by agreement in 378YE Autumn, leaving it to the Brass Coast. In 381YE Winter Jotun warriors reoccupied the old Lasambrian camp and raised a palisade, while Zemress refugees settled in the region suffered raids. By 384YE Spring all of Segura was in Freeborn hands again.",
-"o": "Yellow Chase is a region of Segura, the Freeborn grasslands, whose western parts are rocky and uneven with very poor soil. Its people have a reputation for banditry and theft, and in Segura a \"Yellow Chase farmer\" is slang for a liar. The fast-flowing Ambergris, a tributary of the Scorrero, sometimes carries shards of ilium down from the Lasambrian hills.",
-"okey": "a6a1d40f52b0544f",
+"h": "The region was a centre of power for the Lasambrian barbarians, who kept a great armed camp here; beaten Lasambrian armies fell back to it in 378YE Summer before withdrawing west by agreement in Autumn 378YE, after which the Brass Coast took it. In 381YE Winter Jotun warriors reoccupied the old camp and raised a palisade, and Zemress refugees settled in Yellow Chase suffered Corazón raids in 382YE Winter. By 384YE Spring the whole of Segura was in Freeborn hands again.",
+"o": "Yellow Chase is a region of Segura whose western parts are rocky and uneven, with very poor soil that supports little more than sheep and goats. Its people had a reputation for banditry and theft, and in Segura a \"Yellow Chase farmer\" is slang for a liar. The fast-flowing Ambergris, a tributary of the Scorrero, occasionally carries shards of ilium down from the Lasambrian hills.",
+"okey": "325e29cf68ab7f79",
 "upto": 37
 },
 "r:Semmerholm/Axmure": {
@@ -1458,9 +1458,9 @@
 "upto": 45
 },
 "r:Sermersuaq/Stark": {
-"h": "Stark fell quickly to the Jotun in 382YE Spring; they used Rest as their base and built the Fortress of Kalant there. In 384YE Autumn the fortress fell on the fourth day of a siege, ending Jotun control, and Wintermark has held Stark since. Imperial armies later mustered at the Fortress of Kalant before invading Jotun lands. Coral husks gathering in the region were cleared from Scop's Lookout in 388YE Spring.",
-"o": "Stark is a region in the far west of Sermersuaq, the Suaq homeland of forests, tundra and frigid lakes. On its southern border stands Rest, sometimes called the \"Last Lantern\", a hall at the meeting of two trods that welcomes far-travelling Navarr and houses a small garrison of Suaq scouts. Nearby, the partially ruined Sentinel's Rest is a pilgrimage site for Vigilance and a beacon to warn of Jotun invasion.",
-"okey": "a99b33c32cb579f3",
+"h": "Jotun reavers raided Stark in 379YE but were driven off. After the Winter Solstice 381YE the Jotun invaded. Stark fell quickly in 382YE Spring, and the Jotun made Rest their base and built the Fortress of Kalant. In 384YE Autumn the fortress fell on the fourth day of a siege, the Jotun were expelled, and Wintermark has held Stark since. Imperial armies have since mustered at Kalant before campaigns into Jotun lands, and coral husks seen in the region were cleared from Scop's Lookout in 388YE Spring.",
+"o": "Stark is a far western region of Sermersuaq, the frozen ancestral home of the Suaq. On its southern border lies Rest, a hall at the meeting of two trods that welcomes far-travelling Navarr and houses a small garrison of Suaq scouts, sometimes called the \"Last Lantern\". Nearby stands The Sentinel's Rest, a ruined tower that draws pilgrims of Vigilance and carries a beacon to warn of Jotun invasion.",
+"okey": "0110718f13a14a08",
 "upto": 45
 },
 "r:Sermersuaq/Suaq Fount": {
@@ -1530,9 +1530,9 @@
 "upto": 42
 },
 "r:Skarsind/Estermark": {
-"h": "Gulhule was taken by the barbarians in 372YE, and Krysse became a Thule bastion during the occupation, until the Summer Storm drove the last Thule forces out of Skarsind in 377YE. Wintermark gave up its claim in 379YE, and Skarsind became the homeland of the Imperial Orcs, who hold it as of 388YE Winter. Estermark has since become home to the Great Eastern Herd and the Skarsind School of Warcasting, and in 385YE the Will's garrison drove back Heralds who had fortified a hidden Day regio near Wulfric's Fall.",
-"o": "Estermark is a region of forested hills in Skarsind, home to the settlements of Krysse and Gulhule. Krysse, long tied by trade to nearby Mormyk in Miekarova, hosts the Weavers' Market, built on the ruins of the Four-Seasons Market. Gulhule is a valley settlement known for its runesmiths and fine weaponry. Today Imperial Orc lumberjacks and forest owners live alongside a sizeable population of human miners.",
-"okey": "80a2bbbf8c3a51e1",
+"h": "Gulhule fell to the barbarians in 372YE and Krysse became a Thule bastion until the Summer Storm drove the Thule from Skarsind in 377YE Winter. The territory was held for Wintermark, then reassigned in 379YE Autumn as the Imperial Orcs' homeland, who hold it as of 388YE Winter. Since then, Estermark has become home to the Great Eastern Herd and the Skarsind School of Warcasting, and Gulhule was reported booming once more in 383YE.",
+"o": "Estermark is a region of forested hills in Skarsind, home to the settlements of Krysse and Gulhule. Krysse hosts the Weavers' Market, where reavers selling crystal mana trade alongside weavers of fine clothing, while Gulhule is a valley settlement known for its runesmiths and well-crafted weaponry. Imperial Orc lumberjacks and forest owners live here, alongside a large population of human miners working the ore beneath the hills.",
+"okey": "24998f885993b8e3",
 "upto": 43
 },
 "r:Skarsind/Gildermark": {
@@ -1542,9 +1542,9 @@
 "upto": 47
 },
 "r:Skarsind/Pakaanan's Pass": {
-"h": "Skarsind was retaken from the Thule for Wintermark in 377YE and passed to the Imperial Orcs in 379YE. In 380YE it became the site of the Ritual School of the White Shaman, and the Krampus settled in its Krampushall. After the Winter of 383YE, Eisa Winterborn's Jotun collapsed the western end of the pass, destroying the Clattering Gulley and the Krampushall. In 386YE Winter the Conclave accepted the House of Fire and Flame's offer to clear it, and by 387YE Spring it was open to armies, though without a road.",
-"o": "Pakaanan's Pass is a hilly region of Skarsind holding the easiest routes into northern Hahnmark and south-eastern Sermersuaq, now seeing merchants again as Skarsind rebuilds. The hills have a reputation for oddness, with scattered settlements built close to the roads. Pakaanan's enigmatic tower of mammoth bone once stood here; it vanished after the liberation, leaving a circular garden of dark purple heather.",
-"okey": "87224c973e10a128",
+"h": "Liberated from the Thule in 377YE Winter and first held for Wintermark, the pass passed to the Imperial Orcs with the rest of Skarsind in 379YE Autumn. It became home to the Ritual School of the White Shaman and to the Krampushall. In 384YE Spring Eisa Winterborn's Jotun sealed its western end, destroying the Clattering Gulley and the Krampushall. The House of Fire and Flame was then engaged to clear it, and by 387YE Spring it was open to armies again, though still without a road.",
+"o": "Pakaanan's Pass is a hilly region of Skarsind, the homeland of the Imperial Orcs, offering the easiest routes into northern Hahnmark and south-eastern Sermersuaq. Settlements are scattered and cling to the roads, and the hills have a long reputation for oddness. Travellers are advised not to stray far into the wilderness. Where the enigmatic mammoth-bone tower of the volhov Pakaanan once stood, a circle of dark purple heather now flourishes.",
+"okey": "1cc94f09f264743a",
 "upto": 42
 },
 "r:Skarsind/Skogei Glens": {
@@ -1626,9 +1626,9 @@
 "upto": 46
 },
 "r:Tassato/Tassato Mestra": {
-"h": "No change of control is recorded for Mestra. After the Rezia Redoubt was completed, the Whittle folk fleeing the Mourn settled here in 380YE, forming the Little Mournwold enclave, until Tassato militia seized it in 384YE Spring and executed alder Margaret Steward. In 386YE Winter a Jotun warband was defeated in Felladonni Woods and the hills' ilium protected. Since then the Five Cities Military Academy, the Grand Guildhouse of the Printers' Guild and the Clattering Curtain Theatre have been commissioned here.",
-"o": "Tassato Mestra is the western half of the Twin City of Tassato, a cramped city built at the foot of steep hills, where tall buildings rise four or five storeys along the Vassa. It is known for its boatyards, the brazen Street of Pleasures and its quick-tongued cicisbeos. It also hosts the Tassato Mana Exchange, the Apothecary Clearing House, the Redotta Rezia and old mines in the hills above.",
-"okey": "543610e08bb26511",
+"h": "No change of control is recorded; Mestra has remained part of Tassato. The Rezia Redoubt was completed after 378YE Autumn. Whittle folk who fled the Mourn settled in Little Mournwold from 380YE until Tassato militia seized the enclave in 384YE Spring and executed alder Margaret Steward. In 386YE Winter a Jotun warband was defeated in Felladonni Woods and the hills' ilium protected. Edifices including the Five Cities Military Academy and the Grand Guildhouse of the Printers' Guild have since been built here.",
+"o": "Tassato Mestra is the western ward of the Twin City of Tassato, built on the Vassa at the foot of steep hills, where cramped, tall buildings rise four or five storeys. It is known for its boatyards, the riverboats that trade from Sarvos into Dawn, and the brazen Street of Pleasures. It also hosts the Redotta Rezia, the Tassato Mana Exchange, the Apothecary Clearing House and old hill mines.",
+"okey": "80de81b0e1867895",
 "upto": 47
 },
 "r:Tassato/Tassato Regario": {
@@ -1644,9 +1644,9 @@
 "upto": 47
 },
 "r:Temeschwar/Locul": {
-"h": "Locul has remained part of Temeschwar, with no recorded changes of control. In 383YE Autumn a Sentinel Gate conjunction led citizens into an unexplored cavern beneath the Mellfort, and the Synod upheld judgements that its grief-easing aura made it a place of pilgrimage for those burdened by sorrow. In 385YE Summer blue-sashed attackers emerged in its foothills. A commission for the Silver Fox Mines great work lapsed by Summer 388YE without being completed.",
-"o": "Locul is the only hilly region of Temeschwar, a League territory, where the foothills rise steeply to Mellfort Peak, once called Suyan. The ruined hill fort on its upper slopes was repurposed as the Reaper's Repose, a retreat for merchant-princes. Locul is known for prosperous green iron and weltsilver mines, among them Descent, a mining village built around a great sinkhole.",
-"okey": "4e0dd334de5b26d2",
+"h": "Locul has remained part of Imperial Temeschwar, with no recorded change of hands. In 383YE Autumn citizens explored a cavern beneath the Mellfort, and the Synod upheld judgements that its sorrow-easing aura made it a place of pilgrimage; in 384YE Autumn the Senate instead commissioned the Reapers' Repose there. Blue-sashed attackers emerged in its foothills in 385YE Summer before threatening Miaren. A planned great work, the Silver Fox Mines, lapsed by Summer 388YE without being completed.",
+"o": "Locul is the hill region of Temeschwar, where the foothills rise steeply to Mellfort Peak, once called Suyan and named for the hill fort on its upper slopes, whose ruins became the Reaper's Repose, a retreat for exhausted merchant-princes. Its peaks and foothills hold many prosperous green iron and weltsilver mines, including Descent, a mining village built around a great sinkhole whose spiralling stairs lead down to extensive caverns.",
+"okey": "44679849964c4c50",
 "upto": 42
 },
 "r:Temeschwar/Metri": {
@@ -1668,15 +1668,15 @@
 "upto": -1
 },
 "r:The Barrens/Bitter Strand": {
-"h": "Long held by the Druj, Bitter Strand fell to the Empire in 385YE Spring after a bloody battle and an uprising of the Fangs' slaves, the Rahvin, who kept the mithril mine. A treaty ceding it to them was vetoed in 386YE Spring. In 386YE Winter the Gryphon's Pride stormed the Rahvin village and took the Fangs, but the Senate then ceded the region and mine to the Rahvin sept, who have held it since and mustered an army armed with Fangs mithril.",
-"o": "Bitter Strand is a coastal region of the Barrens on the shores of the Barren Sea, a great lake whose mineral-tainted waters are undrinkable and home to ox-sized predatory fish with armoured heads. Its northern coast is smooth, while the southern coast is scattered with many inhabited islands. Where the sea narrows into the Saltmarsh rise the Fangs, a dozen or so massive rocky columns mined for mithril.",
-"okey": "00b1b01dac2afefc",
+"h": "Held by the Druj, Bitter Strand fell to the Empire in 385YE Spring after a bloody battle and an uprising of the Fangs' slaves, the Rahvin, who kept the mithril mine. A treaty ceding it was vetoed in 386YE Spring, and in 386YE Winter the Gryphon's Pride stormed the Rahvin village and took the mine, but the Senate then ceded the region, including the Fangs, to the Rahvin sept. The Rahvin have since forged Fangs mithril into weapons and, as of 388YE Summer, were still raising an army.",
+"o": "Bitter Strand is a coastal region of the Barrens on the shores of the Barren Sea, a great lake whose mineral-tainted waters are undrinkable and home to ox-sized predatory fish with armoured heads. Its northern coast is relatively smooth, while the southern coast is scattered with islands, many of them inhabited. It is best known for the Fangs, a dozen or so massive rocky columns rising from the water that are mined for mithril.",
+"okey": "0fb88c0d5d8763af",
 "upto": 47
 },
 "r:The Barrens/Dawnguard": {
-"h": "Dawnguard was held by Dawn through orc sieges of the Towers of the Dawn in 379YE, but fell to the Druj in Summer 381YE, leaving the Barrens wholly conquered. An Imperial invasion in 383YE was driven back, though the Drycastle children and many slaves were freed. In Summer 385YE the Druj under Serra Grubfeast were routed and the Dawnish rebels succeeded, returning the region to Dawn. Exiles reclaimed their estates, and Drycastle was rebuilt in 386YE, creating the Knight of Dawnguard and Reeve of Drycastle.",
-"o": "Dawnguard is a region on the western edge of the Barrens, long the Dawnish bulwark guarding Semmerholm and northern Brocéliande against the orcs. Its chief settlement is Drycastle, and the Towers of the Dawn once watched over its borders. Many of its \"Barrens houses\" trace their roots to pre-Imperial Dawn or to exiles, giving them a martial, independent streak, and it is a popular base for questing knights and knights-errant.",
-"okey": "78b328c8a27b064f",
+"h": "Long held by Dawn, Dawnguard withstood Barrens orc attacks on the Towers of the Dawn in 379YE but fell to the Druj in Summer 381YE, completing their conquest of the Barrens. An Imperial attempt to liberate it was driven back in Summer 383YE, though the Drycastle children and many slaves were freed. In Summer 385YE Serra Grubfeast's Druj were routed and Dawn retook the region. The Senate commissioned the rebuilding of Drycastle in 386YE; it was completed in 387YE, creating the Knight of Dawnguard and the Reeve of Drycastle.",
+"o": "Dawnguard is a region on the western edge of the Barrens, long home to Dawnish settlements guarding Semmerholm and northern Brocéliande against the orcs. Its most prominent settlement is Drycastle, and the Towers of the Dawn once watched over the western border. Many of its \"Barrens houses\" trace their origins to pre-Imperial Dawn or to exiles. They are martial and independent-minded, and the region is a favoured base for questing knights and knights-errant.",
+"okey": "575c891b89c85721",
 "upto": 47
 },
 "r:The Barrens/Farweald": {
@@ -1842,9 +1842,9 @@
 "upto": 45
 },
 "r:Upwold/Birchland": {
-"h": "No change of control is recorded for Birchland, which remains part of Upwold. In Spring 381YE parts of its north-east were swallowed by the collapse that created the sinkhole known as Lorenzo's Deep Pockets, and by 384YE its people were among those paying Marcher units who helped seal it. Feni warbands raided its households in 381YE and 382YE. In 387YE the Senate passed a motion to decommission Eastern Guard, but abrogated it that Winter.",
-"o": "Birchland is a forest region of Upwold, whose thick birch woods yield valuable timber and whose stands of beggarwood produce excellent Beggar's Lye, supporting a thriving tanning and leatherworking industry. The fortress of Eastern Guard still watches the forest of Miaren for Dawnish invasion. Old pre-Imperial battlegrounds, avoided by locals as haunted, are scattered through the woods, and the wayhouse of Good Leaf Gardens distributes herbs donated by passing Navarr traders.",
-"okey": "a459aedcc9a8de6b",
+"h": "No change of control is recorded, and Birchland remains part of Upwold. In Spring 381YE parts of north-eastern Birchland were swallowed by the collapse that created Lorenzo's Deep Pockets, leaving it bordering the sinkhole's trogoni-infested tunnels. Feni warbands raided its households in 381YE and 382YE. In 386YE the boggarts at James' Orchard were rescued. The Senate voted to decommission Eastern Guard in Summer 387YE, but abrogated that motion at the Winter Solstice.",
+"o": "Birchland is a forested region of Upwold whose thick birch woods yield valuable timber, while extensive stands of beggarwood produce fine Beggar's Lye for a thriving tanning and leatherworking trade. The fortress of Eastern Guard still watches the forest of Miaren for Dawnish invasion. The Good Leaf Gardens wayhouse shares herbs gifted by Navarr traders, and locals avoid old haunted battlegrounds from pre-Imperial wars.",
+"okey": "e6469f4cb638f80e",
 "upto": 44
 },
 "r:Upwold/Stock March": {
@@ -1908,9 +1908,9 @@
 "upto": -1
 },
 "r:Volodmartz/Brez": {
-"h": "No changes of control are recorded; Brez remains part of Varushkan Volodmartz. In 380YE a Thule delegation came down through its mountains to the cabalists of Void, where the Gift of the Dwindling Star's offices were established. In 385YE Autumn the Senate built the Deep Place to aid and watch over Void, and its Deep Chamber was completed beneath the mountains. The Synod urged Brez's people to flee the Shepherds of Ash, but those scions vanished in 386YE Spring before they did so.",
-"o": "Brez is a hilly region of Volodmartz whose high peaks stay shrouded in snow even in summer, concealing rich seams of copper, iron, silver and tempest jade along with the Granites of Veltsgorsk. Its strong Winter regio draw somewhat isolationist cabalists, best known at the vale of Void. In the south lies Ruin, once Vikram's Haven, watched over by Warden-bands and the nearby Vale of Gorazima.",
-"okey": "bb4d2f4889c7ee87",
+"h": "No change of control is recorded for Brez, which remains a region of Volodmartz. In 380YE a Thule delegation came through its mountains to Void, where the Gift of the Dwindling Star's offices were established. In 385YE the Senate commissioned the Deep Place, and the Deep Chamber beneath the mountains was complete by Winter. That season the Synod urged Brez's citizens to flee the Shepherds of Ash, but the Shepherds vanished in the Star Caves in 386YE Spring before reaching Brez.",
+"o": "Brez is a hills region of Volodmartz whose high peaks stay shrouded in snow even in summer, concealing rich seams of copper, iron, silver and tempest jade. The eastern peaks hold the Granites of Veltsgorsk, while strong Winter regio have long drawn isolationist cabalists, best known at the vale of Void. In the south lies Ruin, once Vikram's Haven, watched by Warden-bands and the nearby Vale of Gorazima.",
+"okey": "3c81fa382f492e62",
 "upto": 42
 },
 "r:Volodmartz/Livardz": {
@@ -1926,9 +1926,9 @@
 "upto": 46
 },
 "r:Volodmartz/Opascari": {
-"h": "No change of control is recorded for Opascari, which remains a Varushkan region. In 382YE Summer the Senate claimed Sungold Pass on the Traveller as part of Opascari, leading to a standoff with the Thule, but the pass was ceded to them in Summer 383YE. In 385YE Winter a black granite fortress raised on its hilltops shielded Volodmartz from the Shepherds of Ash, and its hills sheltered most of Murupa's refugees.",
-"o": "Opascari is a hilly region of Volodmartz whose mountains are rich in gold, orichalcum and precious stones, notably sapphires and emeralds of unusual size and lustre. Its many mana sites often need guarding against packs of trogoni. At the foot of the southern peaks lies the weirwood forest called The Hunt of Alderei the Fair, and Zoria's Cave sits beneath the Black Hill.",
-"okey": "a13755f8df21b7be",
+"h": "Opascari remains Imperial. Its foothills saw the penultimate battle of the Imperial campaign against Alderei the tyrant-boyar. In 382YE the Senate claimed Sungold Pass as part of Opascari, leading to a standoff with the Thule, but the pass was ceded to them in Summer 383YE. During 385YE Winter a black granite fortress raised on its hilltops helped shield Volodmartz from the Shepherds of Ash, and most of Murupa's people fled to Opascari's hills.",
+"o": "Opascari is a hills region of Volodmartz in Varushka, whose mountains are rich in gold, orichalcum and precious stones, notably sapphires and emeralds of uncommon size and lustre. Its many mana sites are often guarded against hungry trogoni. At the feet of its southern peaks lies the weirwood forest known as The Hunt of Alderei the Fair, and Zoria's Cave lies at the foot of the Black Hill.",
+"okey": "0466fd78c5a33800",
 "upto": 43
 },
 "r:Volodmartz/Suvretz": {
@@ -2004,9 +2004,9 @@
 "upto": 47
 },
 "t:Ayereed": {
-"h": "Ayereed has remained in Grendel hands. Imperial captains mapped its coast in 382YE and raided it in 383YE, including an attack on Gainmeachdubh. In 386YE Autumn three Imperial armies invaded and came almost halfway to conquering the Petrified Forest, but the probing strike fell back and in 387YE Spring Grendel troops wiped out the remaining foothold. An Imperial smugglers cove built there was overrun and later decommissioned, and in 387YE the Grendel launched their land invasion of Mareave from Ayereed.",
-"o": "Ayereed is a warm, dry territory of the Broken Shore ruled by the Grendel, with a coastline of natural harbours and fishing villages and a mountain range along its eastern edge crossed by two army-capable passes. Its largest settlement, Gainmeachdubh, is a rough port city with a shipyard, where orcs vastly outnumber the Grendel. Notable sites include the Petrified Forest, the Whispers granite quarry, the Giant Heads and the Ironhold.",
-"okey": "3346ffcf8a977a4f",
+"h": "Ayereed has remained in Grendel hands. Imperial captains mapped its coast in 382YE and raided it, including Gainmeachdubh, in 383YE. In 386YE Autumn three Imperial armies invaded and came almost halfway to conquering the Petrified Forest, but they fell back, and Grendel troops wiped out the remaining foothold in 387YE Spring. Two Imperial smugglers coves came to nothing. Later in 387YE the Grendel marched through the Petrified Forest to invade Mareave.",
+"o": "Ayereed is a Grendel territory on the Broken Shore, ruled by Salt Lord Azshura. It is warm and dry, with a coast of natural harbours and fishing villages and a great mountain range to the east. Its city, Gainmeachdubh, is the largest coastal settlement of the Broken Shore. Notable sites include the stone-tree Petrified Forest, the granite quarry called the Whispers, the Giant Heads and the Ironhold.",
+"okey": "e4c44baf9d0a2cb5",
 "upto": 47
 },
 "t:Bastion": {
@@ -2034,9 +2034,9 @@
 "upto": 32
 },
 "t:Casinea": {
-"h": "Casinea remains a Highborn territory. It was settled slowly against fierce orc resistance, and the first battles of the Highborn civil war were fought here. Reikos refugees sheltered here from 367YE until its liberation in 380YE, and a vallorn infestation in the Greatwood was destroyed in 378YE. The Blood Red Roads crossed it from 381YE, tolled from Winter 386YE. The Greenwatch ministry was built in 385YE but stood empty by 387YE, when a fourth Highborn army was raised here.",
-"o": "Casinea is an old and wealthy territory in Highguard's northwest and home to Anvil, the political heart of the Empire and seat of the Senate. Once entirely forested, only Greatwood and Woodwych remain wooded, while the hills of Syrwatch and Mareholm yield marble, gold, silver, weltsilver and tempest jade. It is also known for the formidable Silent Sentinel castle and the magical Pool of Syrene.",
-"okey": "815a1c84b121659e",
+"h": "Casinea has remained a territory of Highguard, with no recorded changes of control. The Highborn settled it over several decades against orc resistance, and the first battles of the Highborn civil war were fought here. In recent times it sheltered refugees from Reikos after 367YE. An attempted vallorn spawning in the Greatwood was uncovered and destroyed by the Seventh Wave. The Blood Red Roads were built through it, and the Senate levied tolls on them from Winter 386YE. In Spring 387YE the Senate raised a fourth Highborn army in Casinea.",
+"o": "Casinea is an old and wealthy territory in Highguard's northwest and the site of Anvil, the political heart of the Empire. Once wholly forested, only Greatwood and Woodwych remain wooded, while the hills of Syrwatch and Mareholm yield marble, gold, silver, weltsilver, tempest jade and precious stones. It is home to the Silent Sentinel fortress and to Syrene with its magical Pool.",
+"okey": "8ac20c645d85eddd",
 "upto": 48
 },
 "t:Feroz": {
@@ -2112,9 +2112,9 @@
 "upto": 47
 },
 "t:Liathaven": {
-"h": "Once Navarr land, Liathaven fell to the Jotun by early 349YE. In 383YE Imperial armies cleared the vallorn from the Westwood, and displaced Feni settled the territory. After the Autumn Equinox 384YE a Jotun host conquered everything save the vallornheart, and in 386YE the Jotun renamed it Ashvale. Imperial armies took Liaven's Glen, Liath's Ring and Schogsfestnir in Summer 387YE, but eight Jotun armies drove them out that Autumn. As of 388YE Autumn it remains Jotun-held, with a Marcher claim to reconquer it.",
-"o": "Liathaven is an ancient western forest lying between the Freeborn mountains of Kahraman and Bregasland in the Marches, a spur of a far larger wood. It is known for immense, millennia-old trees, large wildlife such as forest lions and dire beasts, and heavy storms. Terunael ruins and the Navarr pilgrimage site of Liaven's Dance lie within it, while the vallorn still infests Liath's Heart.",
-"okey": "c6553a2c84899542",
+"h": "The Jotun invaded Navarr-held Liathaven in 346YE, and the Empire lost control in early 349YE. After years of fighting the orcs began an orderly retreat in 381YE, and in Summer 383YE Imperial armies cleared the vallorn from the Westwood. After the Autumn Equinox 384YE a Jotun host conquered everything but Liath's Heart, later renaming it Ashvale. An Imperial campaign took Liaven's Glen and Liath's Ring in 387YE, but eight Jotun armies drove them out; as of 388YE Autumn the Jotun still hold it.",
+"o": "Liathaven is an ancient western forest between the Freeborn mountains of Kahraman and Bregasland in the Marches, a spur of a far larger wood. It has immense trees believed to be thousands of years old, large wildlife such as forest lions and dire beasts, and heavy storms. Once settled by the Navarr, it holds Terunael ruins, the Great Dance earthen trails of Liaven's Dance, and a vallorn at Liath's Heart.",
+"okey": "f76ecdb7df3a7ab6",
 "upto": 47
 },
 "t:Madruga": {
@@ -2172,9 +2172,9 @@
 "upto": 48
 },
 "t:Ossium": {
-"h": "In Autumn 382YE, Dawnish armies crossed the Golden Causeway to invade Druj-held Ossium, supported by Varushka's Golden Axe and the Thule. The Senate assigned the territory to Varushka that Winter, and the conquest was completed by Spring 383YE, with the Thule taking the Bonewood. The Webwood was ceded to the Thule in Winter 383YE. In 384YE the Druj briefly seized the Echofell and destroyed the Tower of the Scorpion, before the region was recovered. In Autumn 388YE, the Senate ceded the Palace of Orieb to Azoth for one year.",
-"o": "Ossium is the north-western territory of the Mallum, bordering Karsk, Holberg and the Forest of Ulnak across the Semmerlak. It is a land of dense, twisted forest and dripping marsh, home mostly to orcs once dominated by the Druj and to scattered humans such as the Ketsov. Its forests are rich in timber, but it is very poor in metals. Notable sites include Lomaa above the Sunless Depths, the port of Kostjyas Respite and the Palace of Orieb.",
-"okey": "98b8dabb37dbbb29",
+"h": "In Autumn 382YE Dawnish armies crossed the Golden Causeway to invade the Druj-held territory, supported by Varushka's Golden Axe and Thule forces. The Senate assigned Ossium to Varushka that Winter, and the whole territory was conquered by Spring 383YE, with the Thule holding the Bonewood. A treaty ceded the Webwood to the Thule in Winter 383YE. In Summer 384YE the Druj took the Echofell and destroyed the Tower of the Scorpion, but withdrew that Autumn. In Autumn 388YE the Senate ceded the Palace of Orieb to Azoth for one year.",
+"o": "Ossium is the north-western territory of the Mallum, bordering Karsk, Holberg and the Forest of Ulnak, across the Semmerlak from Weirwater and Semmerholm. Its dense, twisted forests and dripping marshes are rich in timber, ambergelt and beggarwood but very poor in metals. Most inhabitants are orcs once ruled by the Druj, alongside human enclaves such as the Ketsov. Notable sites include Lomaa above the Vale of the Sunless Depths, the port of Kostjyas Respite and the Palace of Orieb.",
+"okey": "f69361d9793a4909",
 "upto": 48
 },
 "t:Otkodov": {
@@ -2190,9 +2190,9 @@
 "upto": 43
 },
 "t:Redoubt": {
-"h": "Redoubt is held by Urizen. Grendel forces established themselves in Naris in 380YE Winter until the Freeborn Storm removed them in 381YE Summer. In 387YE Autumn a Grendel armada captured Elos and all of Naris, where the Fist of the Mountains' sacrifice saved the town from destruction, and Siluri fell that Winter. Imperial armies drove them out, and by 388YE Spring the territory was entirely reclaimed, though its spires were plundered and the Tower of Light and Shadow ruined.",
-"o": "Redoubt is the least populated and wildest of the Urizen territories, with lower peaks, many mines rich in green iron and tempest jade, and mysterious ancient star-shaped tunnels. Its coast is mostly white cliffs, with ports such as Cargo, home to several foreign embassies, and Elos. It has many citadels, a strong martial tradition and many natural philosophers, and is guarded by the Court of the White Fountain.",
-"okey": "9632bae38b699579",
+"h": "Redoubt is held by Urizen. A Grendel presence in Naris after a naval assault in Winter 380YE was removed by the Freeborn Storm in Summer 381YE. In Autumn 387YE a Grendel armada captured Elos and Naris, and only the sacrifice of the Fist of the Mountains prevented the town's destruction. The Grendel then took Siluri. After Imperial assaults that Winter they withdrew, and by Spring 388YE the territory was reclaimed, though its spires had been plundered and the Tower of Light and Shadow ruined.",
+"o": "Redoubt is the least populated and wildest of the Urizen territories, with lower peaks, many mines rich in green iron and tempest jade, white stone cliffs along most of its coast, and mysterious ancient star-shaped tunnels. It has many citadels and a strong martial tradition, and it produces many natural philosophers. Notable sites include the river port of Cargo with its foreign embassies, the harbour of Elos, Delving and the Court of the White Fountain.",
+"okey": "520aa362f92b2c7d",
 "upto": 48
 },
 "t:Reikos": {
@@ -2214,9 +2214,9 @@
 "upto": 48
 },
 "t:Sarangrave": {
-"h": "Long dominated by the Druj, Sarangrave was invaded by the Empire, which took Bloodwater Marsh and Turan Flats in 387YE Summer before the Senate assigned the territory to Urizen that Autumn. Former-slave rebels overthrew the Druj in Nesustak Forest, and Thornfen and the Tower of the Skink fell in 388YE Spring before being conceded to the Axou. As of 388YE Autumn, Urizen holds the territory, apart from Axou Thornfen, rebel-held Nesustak Forest and the vallornheart of Bendol.",
-"o": "Sarangrave is the south-western territory of the Mallum, a wide, fertile land of marshes, forests and farmland bounded to the south by the Mountains of the Moon and the peaks of Axos. At its heart lies Bendol, a contained vallorn heart thought to hold the Terunael ruins of Béantal Dol. Other notable sites include the Tower of the Skink above Sephals, the Path of the Eye into Axos, the Fingers of the Devourer weirwood grove and the Palace of the Sleepers.",
-"okey": "c1b8f7fffc412bb5",
+"h": "Long held by the Druj, Sarangrave was invaded by the Empire from 387YE: Bloodwater Marsh and Turan Flats fell that Summer, the Senate assigned the territory to Urizen that Autumn, and Thornfen and the Tower of the Skink were captured in Spring 388YE. Thornfen was then conceded to Axos. Former-slave rebels overthrew the Druj in Nesustak Forest and hold it under treaty. The vallorn of Bendol was roused in Summer 388YE but driven back. As of 388YE Autumn, Urizen holds the territory.",
+"o": "Sarangrave is the south-western territory of the Mallum, a wide, fertile land of marshes, forests and rich farmland bounded to the south by the Mountains of the Moon and the peaks of Axos. At its heart lies Bendol, a contained vallornheart thought to hold the Terunael ruins of Béantal Dol. Its notable sites include the Tower of the Skink above Sephals, the Fingers of the Devourer weirwood grove, and the Path of the Eye pass into Axos.",
+"okey": "932b46f3c57c9886",
 "upto": 48
 },
 "t:Sarvos": {

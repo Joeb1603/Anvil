@@ -2,9 +2,9 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): place_history 46, place_overview 46, town 15
+Out of date (sources changed since written; the next summary run rewrites them): town 15
 
-## names (674)
+## names (675)
 
 - event:377YE Autumn Equinox Synod judgements: "Irada" isn't in its sources
 - event:377YE Autumn Equinox Synod judgements: "Catchie" isn't in its sources
@@ -675,6 +675,7 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - place_history:r:Tromsa/Nemfjord: "Jarls" isn't in its sources
 - place_overview:r:Tsirku/Warriors' Gate: "Blood" isn't in its sources
 - place_history:r:Tsirku/Warriors' Gate: "Banner" isn't in its sources
+- place_overview:r:Volodmartz/Brez: "Warden" isn't in its sources
 - place_overview:r:Volodmartz/Murupa: "Tyrant" isn't in its sources
 - place_overview:r:Volodmartz/Murupa: "Boyar" isn't in its sources
 - recap:382YE Winter: "Fisher" isn't in its sources
@@ -689,7 +690,7 @@ Out of date (sources changed since written; the next summary run rewrites them):
 ## motions (0)
 
 
-## corrections (87)
+## corrections (67)
 
 - event:382YE Autumn Equinox Synod judgements: doesn't say "with the support of" (Gilah, Daughter of the Chantry, raised a Prosperity assembly statement of principle (not a mandate), upheld 152-0, to travel to Calvos Sound, perform insight on the Kraken's Bane and consecrate it with true liao if it had no true consecration.)
 - event:384YE Spring Equinox Senate sessions: doesn't say "no legally binding" (In 384YE Spring the Senate passed Sarvos's motion empowering the Ambassador to Axos to offer a proposed treaty, but the Constitutional Court found it was not a legally valid treaty, since Axos had not agreed it, so the motion had no legally binding effect.)
@@ -719,49 +720,29 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - fight:c|386YE Winter|Tassato: doesn't say "Summer 385YE" (The Jotun orcs and yegarra who attacked the Sapphire Stair near Cascatas did so in Eisa Winterborn's raid of Summer 385YE, not during the Winter 386YE defence of Tassato; some of their dead were later raised as ghouls by Quickening Cold Meat.)
 - fight:c|387YE Autumn|Zenith: doesn't say "out of the Bloodwater Marshes" (The six Druj armies had already been forced out of the Bloodwater Marshes and could not retreat into Lustri without catastrophic losses at the hands of the two Imperial armies there.)
 - fight:c|387YE Spring|Tassato: doesn't say "Wintermark army" (The Fist of the Mountains was an Imperial (Wintermark) army billeted in Tassato, not an enemy facing the Burning Falcon and Red Wind Corsairs; the Tassatan dead rose to join it through the Empire's own Quickening Cold Meat enchantment, and it then marched into Kahraman with the Bloodcloaks to campaign against the Lasambrian Jotun.)
-- place_history:n:Iron Confederacy: doesn't say "Free Landing" (The Iron Confederacy claimed the islands of the Cazar Straits (a region of Feroz) in 387YE Winter and the islands of Free Landing (a region of Madruga) in 388YE Summer; Feroz and Madruga themselves are Brass Coast territories, not islands.)
 - place_history:n:Navarr: doesn't say "349YE" (The Jotun had held most of Liathaven since the Empire lost control of it in 349YE; in Winter 379YE a Jotun invasion overran the last Navarr-held settlements in the south of the territory.)
 - place_history:n:The League: doesn't say "five of its seven regions" (When the Senate assigned Holberg to the League in Spring 379YE the Empire held five of its seven regions; the Druj still held the forests of Utterlund and Misericorde until they were driven out in Summer 379YE.)
-- place_history:n:The Marches: doesn't say "The Jotun invaded Mitwold" (The Jotun, not the Marchers, invaded Mitwold in 387YE Winter and captured and sacked Meade; Imperial armies drove them out and liberated Mitwold in 388YE Summer.)
-- place_history:n:Varushka: doesn't say "Nitrost" (A Thule counter-offensive in Autumn 378YE took Nitrost and with it Imperial control of Karsk; Varushkan, Navarr and Urizen forces drove the Thule out of Nitrost again by the Winter Solstice 378YE.)
 - place_history:r:Bastion/Sybella Cross: doesn't say "Lord Rain" (The famine-wind gyre left round the White Tower by the Winnowers' destruction was a threat only until the Spring Equinox 386YE, when heroes aided by Lord Rain blunted the Winnowers' dying curse; the tower is not still wrapped in it.)
 - place_history:r:Forest of Ulnak/The Bonewall: doesn't say "the Thule claimed" (The Bonewall did not stay Druj: after taking about three-quarters of it in 388YE Spring, the Thule claimed the whole Bonewall and the Great Pit from the Druj, as reported at the Autumn Equinox 388YE.)
-- place_history:r:Hahnmark/Bruckland: doesn't say "collaps" (In 386YE Summer the Granite Pillar, the Summer Storm and the Autumn Hammers stormed the Tower of the Eagle: the Silence Arc, the last army of scions in the Empire, was destroyed and the ruined tower collapsed in a column of blue-green flame. The scions' camp there is over.)
 - place_history:r:Holberg/Misericorde: doesn't say "stopped before reaching" (In 383YE Autumn an elite Druj war band set out to slaughter the practically defenceless Sand Fishers in Misericorde and was stopped before it reached them; the Sand Fishers did not withstand it themselves.)
-- place_history:r:Kallavesa/Rundhal Marsh: doesn't say "385YE Winter" (A major Cold Sun army was reported in Rundhal Marsh at the 385YE Autumn Equinox; its destruction of the Swanmere, its attempt to purge the Sovevann, the slaying of its grand archon and its defeat are reported in 385YE Winter.)
 - place_history:r:Karov/Duzekani: doesn't say "commissioned in Spring" (The Delev Grand Market and the Golden Bee Assayer's Office were commissioned in Spring 388YE but were not built then; the market's materials were still being donated through Autumn 388YE.)
-- place_history:r:Karsk/Moresvah: doesn't say "380YE" (The Malinov, Sloev and Pravin miners of Moresvah helped provide materials and soldiers for the new Iron Helms, but the army was not raised in 379YE: the Senate authorised it in 379YE and it was completed shortly before the Winter Solstice 380YE.)
-- place_history:r:Madruga/Calvos Sound: doesn't say "commissioned the Municipal Docks" (The Senate commissioned the Municipal Docks at Calvos in 387YE Winter; the twelve-month work was completed in 388YE (by the Autumn Equinox), when they began protecting Calvos Sound as a fortification.)
 - place_history:r:Madruga/Calvos Sound: doesn't say "commissioned the Red Wind Wharfs" (In 388YE Summer the Senate passed a commission to add the Red Wind Wharfs to the Municipal Docks; the wiki does not record them as completed.)
 - place_history:r:Mareave/Icarion: doesn't say "under-developed" (The Icarion Qanat and the Apstrus Dam made Icarion an oasis; Curstag's Way, a road in Spiral, only removed the region's under-developed quality.)
 - place_history:r:Mareave/Icarion: doesn't say "quays" (As of 388YE Autumn the Grendel were building quays beneath the cliffs of the Syagrian Haven so their forces could land and move inland through the tunnels already riddling the headland; they were not digging the tunnels.)
-- place_history:r:Miekarova/Mieriada: doesn't say "end of the Summer Solstice" (The treaty the Senate ratified in Spring 387YE ceded Mieriada to Otkodov only from the end of the Summer Solstice 387YE, so the region stayed Varushkan until then.)
-- place_history:r:Mitwold/Golden Downs: doesn't say "Master of Works" (Forte Fidelis was approved in 377YE Winter by the Imperial Master of Works, Richard Tunstall, not by the Senate, and was completed shortly before the Winter Solstice 378YE; it significantly reduced, but did not end, Golden Downs' need for war-readiness against Jotun raids.)
-- place_history:r:Necropolis/Coursmouth: doesn't say "Sanctuary Sands or Naris" (Grendel documents recovered from a spy ring in Necropolis in 385YE Autumn showed that to raid the Necropolis in Coursmouth they would need to take and hold Sanctuary Sands or Naris, and that a counterattack might trap their army in Coursmouth (the 'captured' wording itself is fair).)
-- place_history:r:Otkodov/Sküld: doesn't say "Wither the Seed" (The Thule keep the vallornheart of Emrys quiescent with their own version of the Winter curse Wither the Seed; the rings of white granite stones begun in 387YE Winter are to prepare for the vallorn's rise and were to be warded only once completed.)
 - place_history:r:Redoubt/Naris: doesn't say "387YE Winter" (The Grendel seized Elos and the Tower of Light and Shadow in 387YE Autumn; the tower was ruined by Grendel Day magic afterwards, as reported in 387YE Winter.)
-- place_history:r:Redoubt/Optarion: doesn't say "Littilian Fast" (In 386YE Winter, wreckers who had sacked the Littilian Fast headed into Optarion before the Battle of Visten Head, which was the chance to stop them reaching the coast.)
-- place_history:r:Reinos/Bastasor: doesn't say "Lasambrian Jotun" (The wiki does not say when Bastasor itself fell: in 379YE Autumn the Jotun routed the Lasambrians and took more than half of Reinos, and by 387YE every region of Reinos, Bastasor included, was held by the Lasambrian Jotun.)
 - place_history:r:Reinos/Ribeira: doesn't say "more than half" (In 379YE Autumn the Jotun routed the Lasambrians and took more than half of Reinos, not all of it; the wiki does not say when Ribeira itself fell, only that it was Jotun-held when five Imperial armies conquered it in 387YE Spring.)
-- place_history:r:Salt Flats of Sanath/Lower Saarnath: doesn't say "thousand Imperial lives" (In Summer 388YE the Gryphon's Pride, Quiet Step, Black Thorns, Lions of Adelmar and Citadel Guard fought through the Druj defences to capture all of Lower Saarnath, losing a thousand Imperial lives.)
-- place_history:r:Segura/Yellow Chase: doesn't say "382YE Winter" (The Zemress refugees settled in Yellow Chase suffered Corazón raids in 382YE Winter, a year after the Jotun reoccupied the old Lasambrian camp in 381YE Winter.)
 - place_history:r:Sermersuaq/Stark: doesn't say "in Stark" (The Jotun turned Rest into their base of operations, and Igya Olgafsdottir built the Fortress of Kalant for the Jarl of Kierheim in Stark; the wiki does not place the fortress at Rest.)
 - place_history:r:Skarsind/Pakaanan's Pass: doesn't say "381YE Spring" (The Senate approved the Krampushall at the 380YE Winter Solstice, and the Krampus had settled into it by the 381YE Spring Equinox.)
 - place_history:r:Tassato/Tassato Mestra: doesn't say "385YE" (The Five Cities Military Academy was commissioned in Autumn 385YE and completed, before the 386YE Winter fight in Felladonni Woods; only the Grand Guildhouse of the Printers' Guild (Spring 388YE) and the Clattering Curtain Theatre (Summer 388YE) were commissioned after it.)
 - place_history:r:Temeschwar/Locul: doesn't say "should be a place" (The upheld Synod judgement only said the Mellfort should be a place of pilgrimage for those burdened by sorrow; in 384YE Autumn the Senate instead commissioned the Reapers' Repose there, a retreat for merchant-princes.)
-- place_history:r:The Barrens/Bitter Strand: doesn't say "raising an army" (The Rahvin were forging Fangs mithril into weapons for an army from 387YE Summer, and as of 388YE Summer were still rumoured to be raising it.)
-- place_history:r:The Barrens/Dawnguard: doesn't say "387YE" (The Senate commissioned the rebuilding of Drycastle in Summer 386YE; the work was completed after the Spring Equinox 387YE, and the Knight of Dawnguard and Reeve of Drycastle were first appointed at the Summer Solstice 387YE.)
 - place_history:r:Volodmartz/Brez: doesn't say "Winter Solstice 385YE" (The Senate commissioned the Deep Place at the Autumn Equinox 385YE, and the work, including the Deep Chamber beneath the Mountains of Brez, was complete by the Winter Solstice 385YE.)
-- place_history:r:Volodmartz/Brez: doesn't say "before reaching Brez" (The Shepherds of Ash vanished in the Star Caves in 386YE Spring before ever reaching Brez; the wiki does not say whether Brez's people fled.)
 - place_history:r:Volodmartz/Opascari: doesn't say "386YE Spring" (Most of Murupa's people fled to the hills of Opascari after the Winter Solstice 385YE, when the Shepherds of Ash moved into Murupa (reported in 386YE Spring); in 385YE Winter the Varushkan assembly had only called on Opascari's vales to take in the refugees.)
 - place_history:t:Ayereed: doesn't say "abandoned" (Work on the first Imperial smugglers cove in Ayereed was abandoned, unfinished, when Maistir Varden's mercenaries overran the area after the 386YE Winter Solstice; a second cove, commissioned in 387YE Spring, was decommissioned in 387YE Autumn.)
 - place_history:t:Redoubt: doesn't say "Grendel withdrew" (When the Imperial armies pushed into Siluri and Naris after the 387YE Winter Solstice the Grendel were already in full retreat, and after few engagements they sailed away, leaving Redoubt reclaimed.)
 - place_overview:r:Holberg/Rebeshof: doesn't say "Adelaarskade" (Rebeshof is still marsh as of Autumn 388YE, but the Adelaarskade dykes, completed shortly before the Spring Equinox 388YE, are slowly draining it and it is due to lose its marsh quality by the Spring Equinox 389YE.)
-- place_overview:r:Liathaven/Liath's Ring: doesn't say "was known" (The wiki describes Liath's Ring in the past tense, as it was before the Jotun took it; the Jotun hold the region as of Autumn 387YE and no significant Navarr presence remains in Liathaven.)
 - place_overview:r:Miekarova/Mieriada: doesn't say "ceded to the Thule" (The Empire ceded Mieriada to the Thule of Otkodov by the treaty ratified in Spring 387YE, and the Thule have held it since Autumn 387YE.)
 - place_overview:r:Sarangrave/Nesustak Forest: doesn't say "Summer 388YE" (The Grynbor no longer log or ship lumber: in Summer 388YE, as the vallorn of Béantal Dol rose, almost all of them crossed the river into Bendol and became vallornspawn husks, and only a handful of children were saved.)
 - place_overview:t:Liathaven: doesn't say "once a Navarr" (Liaven's Dance was a Navarr place of pilgrimage in its heyday, but it was lost to the Jotun and has never been conclusively recovered; the Jotun hold Liathaven outside Liath's Heart.)
-- place_overview:t:Ossium: doesn't say "Weirwater and Semmerholm" (Ossium borders Karsk, Holberg and the Forest of Ulnak, and it is Weirwater and Semmerholm, not the Forest of Ulnak, that lie across the Semmerlak from it.)
 - place_overview:t:Sarangrave: doesn't say "quiescent" (The warding stones that kept the vallorn in Bendol contained were lost when the Tainted Basilisk roused it in Summer 388YE; Imperial forces drove it back and it is quiescent as of Autumn 388YE.)
 - recap:386YE Autumn: doesn't say "bounty on any ships" (Asavea's threat was over Imperial missionaries; once a veto of the Senate's ban on preaching the Way in Asavea was sought, the Asaveans carried it out and put a bounty on any ships travelling to or from Imperial ports.)
 - recap:386YE Autumn: doesn't say "Eleven of the twenty-nine" (Eleven of the Empire's twenty-nine armies went to the Mournwold (nine to attack the Jotun, with the Tusks and Granite Pillar defending): the largest single deployment, but not most of the Empire's armies.)
