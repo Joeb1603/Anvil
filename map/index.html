@@ -1484,16 +1484,15 @@ function init(D) {
   const apply = () => { transformMap(); paintSoon(); };
   const toMap = ev => { const b = svgRect || (svgRect = svg.getBoundingClientRect()), m = Math.min(b.width / vw, b.height / vh);
     return [(ev.clientX - b.left - (b.width - vw * m) / 2) / m + vx, (ev.clientY - b.top - (b.height - vh * m) / 2) / m + vy]; };
-  function zoomAt(px, py, f, dx = 0, dy = 0) {
+  function zoomAt(px, py, f) {
     cancelAnimationFrame(anim);
     const k = Math.max(1, Math.min(14, st.k * f));
     f = k / st.k;
-    st.x = px - (px - st.x) * f + dx;
-    st.y = py - (py - st.y) * f + dy;
+    st.x = px - (px - st.x) * f;
+    st.y = py - (py - st.y) * f;
     st.k = k;
     clamp();
-    if (ptrs.size) transformMap();
-    else apply();
+    apply();
   }
   // Keep the map on screen. While a card or the phone's sheet covers part of it, the map may slide that far
   // further, so anything can be brought into the middle of the part you can see.
@@ -1514,6 +1513,10 @@ function init(D) {
     return { clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2,
       span: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) };
   };
+  const startPinch = () => {
+    const mid = pinchAt(), [px, py] = toMap(mid);
+    return { px, py, span: Math.max(1, mid.span), k: st.k, x: st.x, y: st.y };
+  };
   svg.addEventListener("pointerdown", ev => {
     if (ev.button !== 0) return;
     cancelAnimationFrame(anim);
@@ -1522,7 +1525,7 @@ function init(D) {
     if (ptrs.size > 1) {
       moved = true;
       lastTap = null;
-      pinch = ptrs.size === 2 ? pinchAt() : null;
+      pinch = ptrs.size === 2 ? startPinch() : null;
       for (const p of ptrs.values()) grab(p);
     }
   });
@@ -1548,18 +1551,20 @@ function init(D) {
       clamp();
       transformMap();
     } else if (ptrs.size === 2) {
-      const next = pinchAt();
-      if (pinch.span >= 1 && next.span >= 1) {
-        const [ax, ay] = toMap(pinch), [bx, by] = toMap(next);
-        zoomAt(ax, ay, next.span / pinch.span, bx - ax, by - ay);
-      }
-      pinch = next;
+      const mid = pinchAt(), [x, y] = toMap(mid);
+      // Use the start of the pinch so clamping at the zoom limits can't accumulate drift.
+      st.k = Math.max(1, Math.min(14, pinch.k * mid.span / pinch.span));
+      const f = st.k / pinch.k;
+      st.x = x - (pinch.px - pinch.x) * f;
+      st.y = y - (pinch.py - pinch.y) * f;
+      clamp();
+      transformMap();
     }
   });
   // Listen outside the map too, in case the pointer left before we captured it.
   const finishPointer = ev => {
     if (!ptrs.delete(ev.pointerId)) return;
-    pinch = ptrs.size === 2 ? pinchAt() : null;
+    pinch = ptrs.size === 2 ? startPinch() : null;
     if (ptrs.size) return;
     svg.classList.remove("drag");
     document.body.classList.remove("dragging");
