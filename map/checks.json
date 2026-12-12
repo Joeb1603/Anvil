@@ -1,12 +1,6 @@
 {
  "failures": [],
- "warnings": [
-  {
-   "check": "summary-missing",
-   "key": "count",
-   "msg": "71 of 2040 events have no written summary yet (e.g. 376YE Winter Solstice Senate sessions, 377YE Spring Equinox Senate sessions, 377YE Summer Solstice Senate sessions); run the 'Summarise events' workflow."
-  }
- ],
+ "warnings": [],
  "accepted": [
   {
    "check": "previous-holder",

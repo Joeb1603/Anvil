@@ -2,12 +2,14 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): event 53, fight 101, place_history 392, place_overview 392, recap 49, town 635
+Out of date (sources changed since written; the next summary run rewrites them): fight 1, place_history 392, place_overview 392, recap 49, town 635
 
-## names (556)
+## names (640)
 
 - event:377YE Autumn Equinox Synod judgements: "Irada" isn't in its sources
 - event:377YE Autumn Equinox Synod judgements: "Catchie" isn't in its sources
+- event:377YE Winter Solstice Synod judgements: "Valeria" isn't in its sources
+- event:378YE Autumn Equinox Senate sessions: "Works" isn't in its sources
 - event:379YE Autumn Equinox Imperial elections: "Valeria" isn't in its sources
 - event:379YE Autumn Equinox Imperial elections: "Zulgan" isn't in its sources
 - event:379YE Autumn Equinox Imperial elections: "Tash" isn't in its sources
@@ -20,34 +22,62 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:380YE Winter Solstice Imperial elections: "Vigil" isn't in its sources
 - event:380YE Winter Solstice winds of fortune: "Animal" isn't in its sources
 - event:380YE Winter Solstice winds of war: "Retaken" isn't in its sources
+- event:381YE Autumn Equinox Senate sessions: "Fortification" isn't in its sources
+- event:381YE Autumn Equinox Synod judgements: "Magister" isn't in its sources
 - event:381YE Autumn Equinox winds of war: "Cloaked" isn't in its sources
 - event:381YE Spring Equinox Imperial elections: "Sol" isn't in its sources
 - event:381YE Spring Equinox Imperial elections: "Devorador" isn't in its sources
+- event:381YE Spring Equinox Synod judgements: "Steel" isn't in its sources
+- event:381YE Spring Equinox Synod judgements: "Cardinalcies" isn't in its sources
+- event:381YE Summer Solstice Senate sessions: "Business" isn't in its sources
 - event:381YE Winter Solstice Imperial elections: "Del" isn't in its sources
 - event:381YE Winter Solstice Imperial elections: "Tero" isn't in its sources
+- event:381YE Winter Solstice Synod judgements: "Copperhill" isn't in its sources
 - event:381YE Winter Solstice winds of war: "Axou" isn't in its sources
+- event:382YE Autumn Equinox Senate sessions: "Woods" isn't in its sources
 - event:382YE Autumn Equinox winds of fortune: "Copperhill" isn't in its sources
 - event:382YE Autumn Equinox winds of war: "Fisher" isn't in its sources
+- event:382YE Summer Solstice Synod judgements: "Wood" isn't in its sources
+- event:382YE Summer Solstice Synod judgements: "Copperhill" isn't in its sources
 - event:382YE Winter Solstice winds of fortune: "Eater" isn't in its sources
 - event:383YE Autumn Equinox winds of fortune: "Hate" isn't in its sources
 - event:383YE Autumn Equinox winds of fortune: "Locals" isn't in its sources
 - event:383YE Autumn Equinox winds of war: "Swims" isn't in its sources
 - event:383YE Autumn Equinox winds of war: "Thinly" isn't in its sources
 - event:383YE Autumn Equinox winds of war: "Residents" isn't in its sources
+- event:383YE Spring Equinox Synod judgements: "Walker" isn't in its sources
 - event:383YE Spring Equinox winds of fortune: "Newly" isn't in its sources
+- event:383YE Winter Solstice Conclave sessions: "Double" isn't in its sources
+- event:383YE Winter Solstice Synod judgements: "Shield" isn't in its sources
 - event:383YE Winter Solstice winds of war: "Spore" isn't in its sources
 - event:384YE Autumn Equinox winds of fortune: "Oath" isn't in its sources
+- event:384YE Spring Equinox Senate sessions: "Sharing" isn't in its sources
 - event:384YE Spring Equinox winds of fortune: "Backed" isn't in its sources
 - event:384YE Summer Solstice Imperial elections: "Arrow" isn't in its sources
 - event:384YE Summer Solstice Imperial elections: "Tongue" isn't in its sources
 - event:384YE Summer Solstice winds of fortune: "Bregas" isn't in its sources
 - event:384YE Summer Solstice winds of war: "Oath" isn't in its sources
 - event:384YE Winter Solstice winds of fortune: "Rerouted" isn't in its sources
+- event:385YE Autumn Equinox Senate sessions: "Threads" isn't in its sources
+- event:385YE Autumn Equinox Senate sessions: "Bright" isn't in its sources
+- event:385YE Autumn Equinox Senate sessions: "Mediator" isn't in its sources
+- event:385YE Autumn Equinox Senate sessions: "Alder" isn't in its sources
+- event:385YE Autumn Equinox Senate sessions: "Maestro" isn't in its sources
+- event:385YE Autumn Equinox Synod judgements: "Arrow" isn't in its sources
+- event:385YE Autumn Equinox Synod judgements: "Smith" isn't in its sources
 - event:385YE Autumn Equinox winds of war: "Knight" isn't in its sources
+- event:385YE Spring Equinox Senate sessions: "Vanek" isn't in its sources
+- event:385YE Spring Equinox Senate sessions: "Hand" isn't in its sources
+- event:385YE Spring Equinox Senate sessions: "Banner" isn't in its sources
+- event:385YE Spring Equinox Synod judgements: "Cascade" isn't in its sources
 - event:385YE Spring Equinox interlude: "Wolf" isn't in its sources
 - event:385YE Summer Solstice Imperial elections: "Knight" isn't in its sources
 - event:385YE Summer Solstice Imperial elections: "Arrow" isn't in its sources
 - event:385YE Summer Solstice Imperial elections: "Tongue" isn't in its sources
+- event:385YE Summer Solstice Senate sessions: "Office" isn't in its sources
+- event:385YE Summer Solstice Senate sessions: "Owning" isn't in its sources
+- event:385YE Winter Solstice Conclave sessions: "Zulgan" isn't in its sources
+- event:385YE Winter Solstice Conclave sessions: "Tash" isn't in its sources
 - event:385YE Winter Solstice Imperial elections: "Vanek" isn't in its sources
 - event:385YE Winter Solstice Imperial elections: "Vessely" isn't in its sources
 - event:385YE Winter Solstice Imperial elections: "Rune" isn't in its sources
@@ -55,6 +85,10 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:385YE Winter Solstice winds of war: "Oath" isn't in its sources
 - event:385YE Winter Solstice winds of war: "Expecting" isn't in its sources
 - event:385YE Winter Solstice winds of war: "Surviving" isn't in its sources
+- event:386YE Autumn Equinox Conclave sessions: "Umbar" isn't in its sources
+- event:386YE Autumn Equinox Conclave sessions: "Speaks" isn't in its sources
+- event:386YE Autumn Equinox Conclave sessions: "Dragons" isn't in its sources
+- event:386YE Autumn Equinox Conclave sessions: "Undivided" isn't in its sources
 - event:386YE Autumn Equinox Imperial elections: "Vanek" isn't in its sources
 - event:386YE Autumn Equinox Imperial elections: "Vessely" isn't in its sources
 - event:386YE Autumn Equinox winds of fortune: "Shard" isn't in its sources
@@ -63,15 +97,27 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:386YE Autumn Equinox winds of fortune: "Sol" isn't in its sources
 - event:386YE Autumn Equinox winds of fortune: "Devorador" isn't in its sources
 - event:386YE Autumn Equinox winds of war: "Knight" isn't in its sources
+- event:386YE Spring Equinox Conclave sessions: "Citing" isn't in its sources
+- event:386YE Spring Equinox Conclave sessions: "Troll" isn't in its sources
+- event:386YE Spring Equinox Senate sessions: "Wise" isn't in its sources
 - event:386YE Spring Equinox winds of fortune: "Oath" isn't in its sources
 - event:386YE Spring Equinox winds of fortune: "Fearless" isn't in its sources
 - event:386YE Spring Equinox winds of war: "Yoorn" isn't in its sources
 - event:386YE Spring Equinox winds of war: "Naeve" isn't in its sources
 - event:386YE Spring Equinox winds of war: "Smith" isn't in its sources
+- event:386YE Summer Solstice Senate sessions: "Reed" isn't in its sources
+- event:386YE Summer Solstice Senate sessions: "Bailiff" isn't in its sources
+- event:386YE Summer Solstice Synod judgements: "Sage" isn't in its sources
+- event:386YE Summer Solstice Synod judgements: "Fletcher" isn't in its sources
 - event:386YE Summer Solstice winds of fortune: "Husk" isn't in its sources
 - event:386YE Summer Solstice winds of fortune: "Newly" isn't in its sources
 - event:386YE Summer Solstice winds of fortune: "Naeve" isn't in its sources
 - event:386YE Summer Solstice winds of fortune: "Yoorn" isn't in its sources
+- event:386YE Winter Solstice Conclave sessions: "Bake" isn't in its sources
+- event:387YE Autumn Equinox Conclave sessions: "Bells" isn't in its sources
+- event:387YE Autumn Equinox Senate sessions: "Kennelmaster" isn't in its sources
+- event:387YE Autumn Equinox Synod judgements: "Wych" isn't in its sources
+- event:387YE Autumn Equinox Synod judgements: "Elm" isn't in its sources
 - event:387YE Autumn Equinox winds of war: "Voices" isn't in its sources
 - event:387YE Autumn Equinox winds of war: "Eels" isn't in its sources
 - event:387YE Autumn Equinox winds of war: "Exile" isn't in its sources
@@ -84,14 +130,23 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:387YE Summer Solstice Imperial elections: "Tongue" isn't in its sources
 - event:387YE Summer Solstice Imperial elections: "B" isn't in its sources
 - event:387YE Summer Solstice Imperial elections: "Baker" isn't in its sources
+- event:387YE Summer Solstice Senate sessions: "Arrow" isn't in its sources
+- event:387YE Summer Solstice Senate sessions: "Tongue" isn't in its sources
+- event:387YE Summer Solstice Senate sessions: "Truth" isn't in its sources
+- event:387YE Summer Solstice Senate sessions: "Walker" isn't in its sources
 - event:387YE Summer Solstice winds of fortune: "Sal" isn't in its sources
 - event:387YE Summer Solstice winds of fortune: "Ott" isn't in its sources
 - event:387YE Summer Solstice winds of war: "Contested" isn't in its sources
 - event:387YE Summer Solstice winds of war: "Banner" isn't in its sources
+- event:387YE Winter Solstice Conclave sessions: "White" isn't in its sources
+- event:387YE Winter Solstice Conclave sessions: "Winged" isn't in its sources
 - event:387YE Winter Solstice Military Council orders: "Orcish" isn't in its sources
+- event:387YE Winter Solstice Synod judgements: "Buruk" isn't in its sources
+- event:387YE Winter Solstice Synod judgements: "Tepel" isn't in its sources
 - event:387YE Winter Solstice winds of fortune: "Voices" isn't in its sources
 - event:388YE Autumn Commonwealth ambassador briefing: "Through" isn't in its sources
 - event:388YE Autumn Equinox Imperial elections: "Mestra" isn't in its sources
+- event:388YE Autumn Equinox Senate sessions: "Patron" isn't in its sources
 - event:388YE Autumn Equinox event schedule: "Knight" isn't in its sources
 - event:388YE Autumn Equinox winds of fortune: "Foe" isn't in its sources
 - event:388YE Autumn Equinox winds of fortune: "Slayer" isn't in its sources
@@ -103,11 +158,16 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:388YE Autumn Jarmish ambassador briefing: "Magister" isn't in its sources
 - event:388YE Autumn Thule ambassador briefing: "Speaks" isn't in its sources
 - event:388YE Autumn Thule ambassador briefing: "Undivided" isn't in its sources
+- event:388YE Spring Equinox Conclave sessions: "Al" isn't in its sources
+- event:388YE Spring Equinox Conclave sessions: "Pulpi" isn't in its sources
+- event:388YE Spring Equinox Senate sessions: "Banner" isn't in its sources
+- event:388YE Spring Equinox Synod judgements: "Eye" isn't in its sources
 - event:388YE Spring Equinox winds of fortune: "Eye" isn't in its sources
 - event:388YE Spring Equinox winds of fortune: "Tooth" isn't in its sources
 - event:388YE Spring Equinox winds of war: "Talon" isn't in its sources
 - event:388YE Spring Equinox winds of war: "Mark" isn't in its sources
 - event:388YE Summer Solstice Military Council orders: "Snow" isn't in its sources
+- event:388YE Summer Solstice Synod judgements: "Citing" isn't in its sources
 - event:388YE Summer Solstice event schedule: "Knight" isn't in its sources
 - event:388YE Summer Solstice interlude: "Blood" isn't in its sources
 - event:388YE Summer Solstice interlude: "Thanks" isn't in its sources
@@ -399,6 +459,7 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:The bird and the child: "Splitter" isn't in its sources
 - event:The cry of gulls: "Wraith" isn't in its sources
 - event:The day writes the words: "Bishop" isn't in its sources
+- event:The dose makes the poison: "Holdout" isn't in its sources
 - event:The final countdown: "Recalled" isn't in its sources
 - event:The illusion of majesty: "Singer" isn't in its sources
 - event:The keys of blood: "Ceding" isn't in its sources
@@ -461,8 +522,12 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:You could be happy: "Still" isn't in its sources
 - fight:b|381YE Autumn|thecrowroad: "Axou" isn't in its sources
 - fight:b|383YE Autumn|defenceofbillsabbey: "Swims" isn't in its sources
+- fight:b|383YE Summer|rojotaroad: "Swims" isn't in its sources
+- fight:b|384YE Autumn|lions-and-song-28battle29: "Speaks" isn't in its sources
+- fight:b|384YE Autumn|lions-and-song-28battle29: "Undivided" isn't in its sources
 - fight:b|384YE Winter|a-vile-het-28battle29: "Res" isn't in its sources
 - fight:b|384YE Winter|a-vile-het-28battle29: "Shorlac" isn't in its sources
+- fight:b|384YE Winter|the-towering-pines-28battle29: "Thrice" isn't in its sources
 - fight:b|385YE Autumn|hunger-28barrens-battle-opportunity29: "Thrice" isn't in its sources
 - fight:b|385YE Spring|braydon27s-jasse-28battle29: "King" isn't in its sources
 - fight:b|386YE Autumn|breakthegatheringstorm: "Isidore" isn't in its sources
@@ -477,17 +542,36 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - fight:b|388YE Summer|battle-salt-and-stone: "Saim" isn't in its sources
 - fight:c|380YE Winter|Kahraman: "Sol" isn't in its sources
 - fight:c|380YE Winter|Kahraman: "Devorador" isn't in its sources
+- fight:c|381YE Spring|Liathaven: "Sol" isn't in its sources
+- fight:c|381YE Spring|Liathaven: "Devorador" isn't in its sources
+- fight:c|381YE Winter|Mournwold: "Jarls" isn't in its sources
+- fight:c|381YE Winter|Spiral: "Axou" isn't in its sources
+- fight:c|382YE Winter|Mournwold: "Fell" isn't in its sources
+- fight:c|383YE Autumn|Bregasland: "Swims" isn't in its sources
 - fight:c|383YE Autumn|Feroz: "Sol" isn't in its sources
 - fight:c|383YE Autumn|Feroz: "Devorador" isn't in its sources
+- fight:c|383YE Winter|Bregasland: "Swims" isn't in its sources
 - fight:c|384YE Autumn|Kahraman: "Sol" isn't in its sources
 - fight:c|384YE Autumn|Kahraman: "Devorador" isn't in its sources
+- fight:c|384YE Spring|Segura: "Sol" isn't in its sources
+- fight:c|384YE Spring|Segura: "Devorador" isn't in its sources
+- fight:c|384YE Winter|Kahraman: "Sol" isn't in its sources
+- fight:c|384YE Winter|Kahraman: "Devorador" isn't in its sources
 - fight:c|385YE Spring|Bregasland: "Sure" isn't in its sources
 - fight:c|385YE Spring|Bregasland: "Footed" isn't in its sources
+- fight:c|385YE Spring|Kahraman: "Sol" isn't in its sources
+- fight:c|385YE Spring|Kahraman: "Devorador" isn't in its sources
 - fight:c|385YE Winter|The Barrens: "Weapon" isn't in its sources
 - fight:c|385YE Winter|The Barrens: "Wise" isn't in its sources
+- fight:c|386YE Autumn|Feroz: "Sol" isn't in its sources
+- fight:c|386YE Autumn|Feroz: "Devorador" isn't in its sources
+- fight:c|386YE Spring|Bastion: "Knight" isn't in its sources
+- fight:c|386YE Spring|Kahraman: "Sol" isn't in its sources
+- fight:c|386YE Spring|Kahraman: "Devorador" isn't in its sources
 - fight:c|387YE Spring|Bregasland: "Sal" isn't in its sources
 - fight:c|387YE Spring|Bregasland: "Ott" isn't in its sources
 - fight:c|387YE Summer|Liathaven: "Sings" isn't in its sources
+- fight:c|387YE Summer|Tassato: "Liath" isn't in its sources
 - fight:k|384YE Autumn|aurelius-victorious-28conjunction29: "Hope" isn't in its sources
 - fight:k|384YE Autumn|lions-and-song-28battle29: "Speaks" isn't in its sources
 - fight:k|384YE Autumn|lions-and-song-28battle29: "Undivided" isn't in its sources

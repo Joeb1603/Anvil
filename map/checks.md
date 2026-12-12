@@ -2,13 +2,7 @@
 
 Written by every build (`python3 -m mapbuilder.run`). Failures mean the map probably shows something wrong; warnings mean something may be missing. Explained exceptions go in `checks_accepted.json`.
 
-**0 failures, 1 warnings, 11 accepted.**
-
-## Warnings
-
-### summary-missing (1)
-
-- 71 of 2040 events have no written summary yet (e.g. 376YE Winter Solstice Senate sessions, 377YE Spring Equinox Senate sessions, 377YE Summer Solstice Senate sessions); run the 'Summarise events' workflow.
+**0 failures, 0 warnings, 11 accepted.**
 
 ## Accepted
 
