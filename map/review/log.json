@@ -1,0 +1,2035 @@
+{
+ "event:388YE Summer Solstice winds of war": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "A conjunction to destroy a Druj miasma pillar in Therunin's Lower Tarn Valley would protect a region Navarr shares with the Druj",
+     "fix": "A conjunction to destroy a Druj miasma pillar in the Druj-held Lower Tarn Valley would keep the way open for a future liberation of the region.",
+     "problem": "scope",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/388YE_Summer_Solstice_winds_of_war.md : \"If the pillar remains in place in Lower Tarn Valley, then the area will come under the pall of the miasma, stymying any advance Imperial forces wish to make in a future liberation of the region.\"",
+     "wiki_says": "Lower Tarn Valley is Druj-held; the pillar would hinder a future Imperial liberation of it. It is the territory (Therunin), not the region, that is split between Navarr and Druj."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "Marcher armies cannot Give Ground but gain extra strength in their home territories",
+     "fix": "Marcher armies cannot Give Ground; the Strong Reeds, Tusks, Drakes and Bounders each gain 1000 strength in Bregasland, Mournwold, Mitwold and Upwold respectively.",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/388YE_Summer_Solstice_winds_of_war.md : \"The Strong Reeds receive an additional 1000 strength when fighting in Bregasland.\"",
+     "wiki_says": "Four named Marcher armies each gain 1000 strength in one named territory (Strong Reeds in Bregasland, then Jotun-held; Tusks Mournwold; Drakes Mitwold; Bounders Upwold). It is not a general bonus for Marcher armies at home."
+    }
+   ],
+   "hash": "6092d2b898fb70c0",
+   "sources": [
+    "wiki/in-character/winds-of-war/388YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/nations/navarr/Therunin.md",
+    "wiki/in-character/eternals/The_Thrice-cursed_Court.md",
+    "wiki/mixed/titles/Knight-protector.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "event:A lasting commitment": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "In Summer 388YE the Ambition Assembly declared completing the Grand Inspiration of the Way in Bastion within a single year to be its highest calling",
+     "fix": "At the Spring Equinox 388YE the Ambition Assembly declared completing the Grand Inspiration of the Way within a single year to be its highest calling...",
+     "problem": "date",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/A_lasting_commitment.md : \"Rafael Barossa, Ambition Assembly, Spring 388YE, Vote: Upheld with a **Greater Majority** 392-82\"",
+     "wiki_says": "Rafael Barossa's statement was upheld at the Spring Equinox 388YE; the Wind of Fortune reporting it belongs to Summer 388YE."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "If it is completed by the start of 389YE, all eyes will be on the construction and Bastion could become the heart of the Way",
+     "fix": "If the Ambition Assembly's mandate is enacted, all eyes will be on the construction in Bastion; completing it by the start of 389YE would inspire the faithful.",
+     "problem": "wrong",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/A_lasting_commitment.md : \"If this mandate is enacted ... All eyes will be on the construction in Bastion\" / \"if the Grand Inspiration is completed by the start of 389YE, then it will spread a powerful confidence through the faithful\"",
+     "wiki_says": "All eyes turn to Bastion if the Ambition Assembly's mandate is enacted. Finishing by the start of 389YE is what would inspire the faithful. The 'heart of the Way' line comes from Barossa's statement, not a stated outcome."
+    }
+   ],
+   "hash": "d6dc01ac0c2339e2",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/A_lasting_commitment.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "event:A mountain of vipers": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "Issyk's former alliance with the orcs of the Broken Shore is recalled",
+     "fix": "Mentioned in passing: Issyk's previous Grand Ilarch, who sought an alliance with the orcs of the Broken Shore, was overthrown, and his successor is critical of Issyk's dealings with the Grendel.",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/A_mountain_of_vipers.md : \"Until very recently, the Grand Ilarch of the Chambers of Issyk sought alliance with the orcs of the Broken Shore.\"",
+     "wiki_says": "The page says only that the old Grand Ilarch sought an alliance with the orcs of the Broken Shore before being overthrown, not that an alliance existed."
+    },
+    {
+     "cause": "input_gap",
+     "claim": "[region Necropolis/Longbeach] Mentioned in passing: the Litharge of Necropolis is named as a likely destination for Axou students; no specific location within the territory is given.",
+     "fix": "Mentioned in passing: Issyk sent ships to Crown's Quay, Longbeach's port, announcing that its quayside was open to Imperial trade.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/A_mountain_of_vipers.md : \"have begun sending out ships to the Empire - to Sarvos, Crown's Quay, and Cargo\"; wiki/in-character/nations/highguard/Necropolis.md : \"Longbeach ... is perhaps best known for the port-town of Crown's Quay\"",
+     "wiki_says": "The page's one Longbeach fact is that Issyk sent ships to Crown's Quay, Longbeach's port town, announcing its quayside was open to Imperial trade. The Litharge is in the city of Necropolis, not in Longbeach, so the line pins an unrelated fact to the region and leaves out the real one."
+    }
+   ],
+   "hash": "ab47a457d33d9bdf",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/A_mountain_of_vipers.md",
+    "wiki/in-character/nations/highguard/Necropolis.md",
+    "wiki/mixed/titles/Eastern_Broker.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "event:An unexpected alignment": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "the Thule rebuffed their envoys' attempts to extend their own peace",
+     "fix": "Their truce over Sealtoq was nearly at an end, and although Jotun envoys sought to renew the Thule peace, the Thule hoped for a better offer from the Empire.",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/An_unexpected_alignment.md : \"while their old rivals have sent envoys looking to extend the agreement, the Dragons believe that the Empire are in a position to make them a better offer\"",
+     "wiki_says": "The Jotun had sent envoys to extend the expired peace, but the Thule had not rebuffed them. The Dragons only judged that the Empire could make a better offer, and asked to be told quickly if no deal was possible so they could 'make other plans'."
+    }
+   ],
+   "hash": "9afee6a6567ebd1f",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/An_unexpected_alignment.md",
+    "wiki/in-character/senate-motions/Ratify_treaty_with_Thule_Winter_383YE.md",
+    "wiki/in-character/nations/varushka/Ossium.md",
+    "wiki/in-character/nations/varushka/Miekarova.md",
+    "wiki/in-character/nations/wintermark/Sermersuaq.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "event:Birds": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b7015aec79e2fd29",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/Birds.md",
+    "wiki/in-character/senate-motions/Construct_Zoria-s_Maze.md",
+    "wiki/mixed/titles/Guardian_of_the_Maze_of_Zoria.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "event:Faded from the winter": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "37cb53a03fb7f85a",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/Faded_from_the_winter.md",
+    "wiki/in-character/senate-sessions/386YE_Summer_Solstice_Senate_sessions.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "event:Hard times come again no more": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "294a486b3fe49aaf",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/Hard_times_come_again_no_more.md",
+    "wiki/in-character/nations/varushka/Ossium.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "event:It's all wrong, but it's all right": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0414e9b879e4f69a",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/It-s_all_wrong-_but_it-s_all_right.md",
+    "wiki/in-character/nations/the-brass-coast/Madruga.md",
+    "wiki/mixed/titles/Current_Imperial_titles.md",
+    "wiki/mixed/archive/Archive-All_Election_Results.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "event:Promising light": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "[territory Semmerholm] Mentioned in passing: Semmerholm is not named ... [region Semmerholm/Ferrond] Mentioned in passing: Ferrond is not named, though it lies within Dawn",
+     "fix": "[Ferrond] A new fair was arranged at Auvanne to celebrate the coronation. [Semmerholm] A new fair was arranged at Auvanne in Ferrond as part of Dawn's celebrations.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/Promising_light.md : \"New fairs are arranged in Dawnguard, Coombe, Culwich and Auvanne.\"; wiki/in-character/nations/dawn/Semmerholm.md : \"The windswept heaths of Ferrond are scattered with villages and small towns. The most famous is probably **Auvanne**.\"",
+     "wiki_says": "One of the four new Dawnish fairs was held at Auvanne, the best-known town of Ferrond in Semmerholm, so Ferrond and Semmerholm had a specific event, not just a passing mention."
+    },
+    {
+     "cause": "input_gap",
+     "claim": "[territory Weirwater] Mentioned in passing: Weirwater is not named, though it shared in Dawn's wider celebrations of the new Throne.",
+     "fix": "A new fair was arranged at Culwich as part of Dawn's celebrations of the new Throne.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/Promising_light.md : \"New fairs are arranged in Dawnguard, Coombe, Culwich and Auvanne.\"; wiki/in-character/nations/dawn/Weirwater.md : \"### Culwich ... A large town with a few outlying villages.\"",
+     "wiki_says": "A new fair was arranged at Culwich, a town in Weirwater."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "revived support for the Holy City at Bastion",
+     "fix": "renewed attention on the Holy City at Bastion, opening a mandate for nations not yet supporting it.",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/Promising_light.md : \"Inevitably this call to the Way reminds the virtuous of the grand plan to transform the White City of Bastion to create a new Holy City\"",
+     "wiki_says": "The address reminded people of the Holy City plan and opened a mandate any non-supporting nation could enact; no nation is reported as newly supporting it."
+    }
+   ],
+   "hash": "69b7ab6602afec37",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/Promising_light.md",
+    "wiki/in-character/nations/dawn/Semmerholm.md",
+    "wiki/in-character/nations/dawn/Weirwater.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "event:Rebuild the roads of Karsk": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4f070b054684745f",
+   "sources": [
+    "wiki/in-character/senate-motions/Rebuild_the_roads_of_Karsk.md",
+    "wiki/in-character/senate-motions/Raise_Varushkan_army.md",
+    "wiki/in-character/nations/varushka/Karsk.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|377YE Autumn|Reikos": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1167f0b15ddd3df3",
+   "sources": [
+    "wiki/in-character/nations/highguard/Reikos.md",
+    "wiki/in-character/winds-of-war/377YE_Winter_Solstice_winds_of_war.md",
+    "wiki/in-character/nations/highguard/Casinea.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|377YE Spring|Skarsind": [
+  {
+   "by": "manual, issues #16-27",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "code",
+     "claim": "Title: The liberation of Skogei Glens / Result: Imperial victory (filed as the 377YE Spring campaign in Skarsind)",
+     "fix": "Don't make a season campaign card or fighting marker from a year-only change. build.py files it under '377YE Spring' with np=1 and 'Season within the year not stated', but fights.py still builds a campaign from data['contested'] and sets reported=True, so the input falsely says 'Reported in that season's Winds of War: yes'. Keep it only as an undated 377YE history note.",
+     "problem": "date",
+     "severity": "minor",
+     "source": "wiki/in-character/nations/imperial-orcs/Skarsind.md : \"Recaptured by the Empire relatively early during the big push of 377YE\"; wiki/in-character/senate-motions/Fortify_Skogei.md : \"To provide funds to reinforce the foothold established in Skarsind\"; wiki/in-character/winds-of-war/377YE_Winter_Solstice_winds_of_war.md : \"the last fires of Thule oppression are extinguished beneath the boots of the Summer Storm\"",
+     "wiki_says": "The only dated source gives the year, not the season. No Winds of War exist for any 377YE season before Winter, and the 377YE Winter report covers only the final Thule expulsion from Skarsind. Spring isn't contradicted, though: the Fortify Skogei motion funds a 'foothold established in Skarsind', and the 377YE Spring Senate sessions page lists it as passed (the motion page says Summer 377YE). So Skogei was probably Imperial by the first summit, but the wiki can't confirm a Spring campaign."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "Fighting in Skarsind in which Wintermark recaptured the region of Skogei Glens",
+     "fix": "Fighting in Skarsind in which Imperial forces recaptured Skogei Glens, then Wintermark land, from the Thule",
+     "problem": "unsupported",
+     "severity": "minor",
+     "source": "wiki/in-character/nations/imperial-orcs/Skarsind.md : \"Imperial forces were able to push into Skarsind and drive the Thule forces out of the territory\"",
+     "wiki_says": "The wiki credits the Empire or Imperial forces and names no army. Skarsind was a Wintermark territory then, which only makes Wintermark the holder, not the recapturer."
+    }
+   ],
+   "hash": "28e121d42337c478",
+   "issue": {
+    "agrees": true,
+    "note": "Supported. The wiki dates the recapture only to early in 377YE, and no Spring 377YE Winds of War exist, so the season card is unsupported. The proposed fix (keep year-only changes out of season cards and markers) is right. Caveat: Spring isn't contradicted, because the Fortify Skogei motion shows a foothold by the first or second summit of 377YE. Missed by the issue: (1) the input told the model the campaign was 'Reported in that season's Winds of War: yes', because fights.py treats a year-only np change in data['contested'] as reported; (2) a minor point: the Overview says Wintermark recaptured it, where the wiki says the Empire did.",
+    "number": 16
+   },
+   "sources": [
+    "wiki/in-character/nations/imperial-orcs/Skarsind.md",
+    "wiki/in-character/senate-motions/Fortify_Skogei.md",
+    "wiki/in-character/senate-sessions/377YE_Spring_Equinox_Senate_sessions.md",
+    "wiki/in-character/senate-sessions/377YE_Autumn_Equinox_Senate_sessions.md",
+    "wiki/in-character/winds-of-war/377YE_Winter_Solstice_winds_of_war.md",
+    "wiki/mixed/government/military/Skarsind_spoils_of_war.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "fight:c|379YE Autumn|Reinos": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "code",
+     "claim": "Aftermath: The Jotun took control of Reinos from the Lasambrian orcs",
+     "fix": "The Jotun took control of most of Reinos from the Lasambrian orcs",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/379YE_Autumn_Equinox_winds_of_war.md : \"the Jotun have decisively routed the Lasambrians and taken control of more than half the territory.\"",
+     "wiki_says": "By the Autumn Equinox the Jotun held more than half the territory; the record's own Overview says so, but the Aftermath states the whole of Reinos (from the map's change-of-control line)."
+    },
+    {
+     "cause": "input_gap",
+     "claim": "The Hierro fell back desperately, their army unlikely to survive another season",
+     "fix": "Add to Aftermath: Days before the Autumn Equinox the remnant of the Hierro army crossed into Segura's Anduzjasse as refugees and sent envoys to ask for the Empire's support.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/The_dead_tree_gives_no_shelter.md : \"The force is actually the remnant of the Hierro army, the Lasambrian defenders, recently allied with the Empire.\"",
+     "wiki_says": "The same season the remnant of the Hierro army, several thousand orcs, fled across the border into Segura and asked the Empire for support."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "their reported attempt to negotiate an end to the invasion was rebuffed",
+     "fix": "and they were suspected of trying, and failing, to negotiate an end to the invasion",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/379YE_Autumn_Equinox_winds_of_war.md : \"there are suspicions that the Hierro have attempted to contact the Jotun generals to negotiate an end to the invasion ... and been categorically rebuffed.\"",
+     "wiki_says": "It was only suspected, not reported."
+    }
+   ],
+   "hash": "8567ac30abe6863a",
+   "sources": [
+    "wiki/in-character/winds-of-war/379YE_Autumn_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/379YE_Winter_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-fortune/The_dead_tree_gives_no_shelter.md",
+    "wiki/in-character/barbarians/Reinos.md",
+    "wiki/in-character/senate-motions/Accept_Lasambrian_treaty.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "fight:c|380YE Summer|Mournwold": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "the armies fell back to defend the Greensward ... while the garrison of Overton held the town",
+     "fix": "...and by the Solstice the Jotun held half the Greensward as well, though Orchard's Watch and the Singing Caves held; eight thousand soldiers fell.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/380YE_Summer_Solstice_winds_of_war.md : \"the Jotun have retaken all the territory the Empire had liberated, and conquered half of the Greensward for good measure. Orchard's Watch still stands, and the Singing Caves have been held.\" / \"Eight thousand soldiers have fallen in the Mournwold this season alone.\"",
+     "wiki_says": "The report goes on (past where the input was cut off) to say the Jotun also took half of the Greensward, that Orchard's Watch and the Singing Caves held, and that 8,000 soldiers fell that season."
+    },
+    {
+     "cause": "input_gap",
+     "claim": "but the following season the Jotun overran Orchard's Watch and Overton and took the whole of the Mournwold.",
+     "fix": "...the following season the Jotun overran Orchard's Watch and Overton and briefly held the whole Mournwold, until heroes retook both at the Autumn Equinox.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/nations/the-marches/Mournwold.md : \"Their victory was short-lived - Imperial heroes managed to recapture Orchard's Watch and Overton during the Autumn Equinox, but at great cost.\"",
+     "wiki_says": "That Jotun victory was short-lived: Imperial heroes retook Orchard's Watch and Overton at the Autumn Equinox 380YE."
+    }
+   ],
+   "hash": "871b660eae602991",
+   "sources": [
+    "wiki/in-character/winds-of-war/380YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/380YE_Autumn_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/380YE_Winter_Solstice_winds_of_war.md",
+    "wiki/in-character/nations/the-marches/Mournwold.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "fight:c|384YE Summer|Bregasland": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4ef3a50038978acb",
+   "sources": [
+    "wiki/in-character/winds-of-war/384YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/Deep_when_the_river-s_high.md",
+    "wiki/in-character/winds-of-war/False_kings.md",
+    "wiki/in-character/winds-of-war/383YE_Winter_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/Summer_tree.md",
+    "wiki/in-character/nations/the-marches/Bregasland.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|384YE Summer|Sermersuaq": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "cafd131df198ed86",
+   "sources": [
+    "wiki/in-character/winds-of-war/384YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/In_good_company.md",
+    "wiki/in-character/winds-of-war/A_wandering_fire.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:k|385YE Spring|burn-me-with-the-sun-28conjunction29": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "34987b10332690c0",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/Time_and_time_again.md",
+    "wiki/in-character/winds-of-war/385YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-fortune/385YE_Summer_Solstice_winds_of_fortune.md",
+    "wiki/in-character/winds-of-fortune/Drinking_song_for_the_socially_anxious.md",
+    "wiki/in-character/winds-of-fortune/Dream_to_me.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:k|385YE Summer|an-empty-road-28conjunction29": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "What happened there remains unclear, though Sally Thresher is believed to know more. ... How: The outcome of the fighting on the Long Road is uncertain; Sally Thresher is assumed to know more about what happened.",
+     "fix": "Result: Imperial defeat. How: The heralds fell on the heroes and quickly overwhelmed them; offered death for all of them or leave for the heralds to hunt in Mitwold, Sally Thresher gave her permission so that her party could live.",
+     "problem": "stale",
+     "severity": "major",
+     "source": "wiki/mixed/government/senate/Court_Reports.md : \"they were attacked and swiftly dropped despite not agreeing to a fight. Sally was given the choice to either have herself and all those with her devoured by the heralds or give her permission for them to hunt citizens in Mitwold. She gave her permission so that she and those that went with her could live.\"",
+     "wiki_says": "The wiki records what happened. The heralds attacked and quickly overwhelmed the party even though it had not agreed to fight. Given the choice of being devoured or letting the heralds hunt in Mitwold, Sally Thresher gave her permission to save her group. She was later tried for treason, found guilty and given no punishment."
+    },
+    {
+     "cause": "input_gap",
+     "claim": "Aftermath: At the Summer Solstice the Marcher Assembly unanimously raised the hue and cry...",
+     "fix": "Add: the heralds went on to attack across Mitwold, where the Drakes held them off at the cost of some thirty soldiers and the Wayford Wanderers team; Sally Thresher was later found guilty of treason but not punished.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/When_Spring_comes.md : \"The Drakes have taken 30 casualties and cannot resupply\" / \"the Wayford Wanderers are no more\"",
+     "wiki_says": "The next season Siakha's shark-headed heralds attacked across Mitwold. They wiped out the Wayford Wanderers foot-the-ball team, and the billeted Drakes lost about thirty soldiers holding them off. The Maelstrom then offered the Drakes a boon that would be illegal to use. Sally Thresher was convicted of treason."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "Result: Inconclusive",
+     "fix": "Imperial defeat (with the court report), or at least 'No result recorded'.",
+     "problem": "wrong",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/385YE_Autumn_Equinox_winds_of_fortune.md : \"Unknown but **Sally Thresher** is assumed to know more\"",
+     "wiki_says": "Even on its own inputs (outcome 'Unknown'), the prompt's category for an unknown outcome is 'No result recorded'. 'Inconclusive' wrongly suggests a fight that ended undecided."
+    }
+   ],
+   "hash": "9c2e0ca76c2d73b0",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/Four_and_four.md",
+    "wiki/in-character/winds-of-war/385YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-fortune/385YE_Autumn_Equinox_winds_of_fortune.md",
+    "wiki/in-character/winds-of-fortune/When_Spring_comes.md",
+    "wiki/mixed/government/senate/Court_Reports.md",
+    "wiki/in-character/winds-of-fortune/Forwards_and_Rewards.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "fight:k|386YE Autumn|between-the-lines-mournwold": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "with innocent Marchers likely present",
+     "fix": "with innocent people possibly present",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/As_it_is_when_it_was.md : \"There may be innocent people present on this conjunction; magistrates advise caution must be taken to avoid innocent casualties\"",
+     "wiki_says": "Innocents may be present; the wiki does not say they are likely."
+    }
+   ],
+   "hash": "2fa0149ac3513132",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/As_it_is_when_it_was.md",
+    "wiki/in-character/winds-of-war/386YE_Autumn_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-fortune/386YE_Winter_Solstice_winds_of_fortune.md",
+    "wiki/in-character/winds-of-war/The_wild_wind_rises.md",
+    "wiki/mixed/titles/Keeper_of_the_Happiston_Fields.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "fight:k|387YE Spring|the-empty-cellar-conjunction": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "9fdb1f0dbd57c1e2",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/Our_eyes_in_Spiral.md",
+    "wiki/in-character/winds-of-fortune/Nightfall_in_Apulian.md",
+    "wiki/in-character/winds-of-fortune/A_dark_and_stormy_night.md",
+    "wiki/in-character/winds-of-fortune/387YE_Autumn_Equinox_winds_of_fortune.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:k|388YE Summer|stronger-than-blood": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "A permanent ward now stands at the eastern end of Bloodwater Marsh against vallorn miasma, one of the two anchor points needed for Sorin's offer of a Basalt Citadel.",
+     "fix": "A permanent ward now stands at the eastern end of Bloodwater Marsh; with the western ward also cast successfully, both anchors Sorin needs for a Basalt Citadel are in place.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/388YE_Autumn_Equinox_winds_of_fortune.md : \"| 27 | Sarangrave, Bloodwater Marsh, Western Ward | [Spear of the Seven] ... | Ward successfully performed |\"",
+     "wiki_says": "The companion western ward, the Spear of the Seven's, was also performed successfully, so both anchors exist and Sorin's conditional offer (both wards needed) is met. The aftermath leaves this open, as if only one anchor stood."
+    }
+   ],
+   "hash": "54f33b97a23c138f",
+   "sources": [
+    "wiki/in-character/winds-of-fortune/Urizeni_Experiment.md",
+    "wiki/in-character/winds-of-war/388YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-fortune/388YE_Autumn_Equinox_winds_of_fortune.md",
+    "wiki/in-character/nations/urizen/Sarangrave.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:n:Highguard": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "chained",
+     "claim": "In 388YE the Highborn Assembly made completing the Grand Inspiration of the Way in Bastion its highest calling.",
+     "fix": "At the Winter Solstice 387YE the Highborn Assembly made completing the Grand Inspiration of the Way in Bastion its highest calling.",
+     "problem": "date",
+     "severity": "minor",
+     "source": "wiki/in-character/synod-judgements/387YE_Winter_Solstice_Synod_judgements.md : \"The completion of the Grand Inspiration of the Way is the highest calling of the nation of Highguard... Upheld with a Greater Majority (750-0)\"",
+     "wiki_says": "The Highborn Assembly upheld Eli of the Cenotaph's judgement at the Winter Solstice 387YE. The 388YE Spring winds of fortune reports it as done at the 'last summit'."
+    }
+   ],
+   "hash": "ac74501392d468db",
+   "sources": [
+    "wiki/in-character/nations/highguard/Reikos.md",
+    "wiki/in-character/nations/highguard/Bastion.md",
+    "wiki/in-character/nations/highguard/Casinea.md",
+    "wiki/in-character/nations/highguard/Necropolis.md",
+    "wiki/in-character/winds-of-fortune/388YE_Spring_Equinox_winds_of_fortune.md",
+    "wiki/in-character/synod-judgements/387YE_Winter_Solstice_Synod_judgements.md",
+    "wiki/in-character/winds-of-war/A_bright_cerulean_flame.md",
+    "wiki/in-character/winds-of-war/To_the_last_syllable.md",
+    "wiki/in-character/senate-sessions/388YE_Autumn_Equinox_Senate_sessions.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Bregasland/North Fens": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "112a69283f3b96a3",
+   "sources": [
+    "wiki/in-character/nations/the-marches/Bregasland.md",
+    "wiki/in-character/winds-of-war/383YE_Autumn_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/Laid_low.md",
+    "wiki/in-character/winds-of-fortune/Despise_treachery.md",
+    "wiki/in-character/senate-sessions/386YE_Summer_Solstice_Senate_sessions.md",
+    "wiki/in-character/winds-of-war/If_one_be_gone_we_carry_on.md",
+    "wiki/in-character/winds-of-war/Mud-_blood-_and_manacles.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hahnmark/Bruckland": [
+  {
+   "by": "manual, issues #16-27",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "nearly three thousand scions now camp around it",
+     "fix": "In Spring 386YE the Silence Arc of Cold Sun bypassed Kronehal and seized the ruined Tower of the Eagle, which marks a Day-aligned regio. In Summer 386YE Imperial armies stormed it: the tower collapsed and the Silence Arc was destroyed, leaving a deadly Sungate between two broken pillars.",
+     "problem": "stale",
+     "severity": "major",
+     "source": "wiki/in-character/winds-of-war/Last_rays_of_the_sun.md : \"the tired remnants of the Tower of the Eagle collapse\" ... \"not a single *scion* seems to have survived the battle at the Tower of the Eagle\"",
+     "wiki_says": "Before the Summer Solstice 386YE the Granite Pillar, Summer Storm and Autumn Hammers stormed the Tower of the Eagle. The tower collapsed, the Silence Arc was destroyed and the Cold Sun incursion ended. All that remains are two crystal pillars around a deadly Sungate regio. The present tense comes from the Spring 386YE report."
+    },
+    {
+     "cause": "input_gap",
+     "claim": "In Spring 386YE the Silence Arc of the Eclipse bypassed Kronehal to seize the ruined Tower of the Eagle",
+     "fix": "Keep the Spring report's location, but add that the gazetteer and the rules place the tower, now the Sungate, in Kronemark.",
+     "problem": "scope",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/Eclipse.md : \"racing north and east around the Kronevann into Bruckland\"; wiki/in-character/nations/wintermark/Hahnmark.md : \"Kronemark was once the location of the Tower of the Eagle\"; wiki/in-character/winds-of-war/Last_rays_of_the_sun.md : \"The region of Kronemark has gained the *Sungate* quality\"",
+     "wiki_says": "The wiki disagrees with itself on where the tower is. Eclipse sends the scions 'into Bruckland', to a watchtower between the two lakes. The Hahnmark gazetteer and the Summer rules text put the tower and its Sungate quality in Kronemark."
+    }
+   ],
+   "hash": "0178dba1cceb38f3",
+   "issue": {
+    "agrees": true,
+    "note": "Supported. Last rays of the sun (386YE Summer) records the storming, the tower's collapse and the end of the Silence Arc. The Hahnmark page and the Summer rules text put the tower and the Sungate in Kronemark, while Eclipse places the camp in Bruckland, so the issue is right to keep the two locations distinct. The cause is an input gap: the Summer report names northern Hahnmark and Kronemark, never Bruckland, so the story builder didn't attach it to Bruckland. The present tense 'now camp' was copied from the Spring event line.",
+    "number": 17
+   },
+   "sources": [
+    "wiki/in-character/nations/wintermark/Hahnmark.md",
+    "wiki/in-character/winds-of-war/Eclipse.md",
+    "wiki/in-character/winds-of-war/Last_rays_of_the_sun.md",
+    "wiki/in-character/winds-of-war/382YE_Autumn_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/384YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-fortune/Out_of_the_realm.md",
+    "wiki/in-character/winds-of-war/To_the_last_syllable.md",
+    "wiki/in-character/winds-of-fortune/Sunrise_over_Livardz.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "place_history:r:Hahnmark/Kalpamark": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2e7da778ef77f097",
+   "sources": [
+    "wiki/in-character/nations/wintermark/Hahnmark.md",
+    "wiki/in-character/winds-of-fortune/Make_good_use.md",
+    "wiki/in-character/winds-of-fortune/Power-_corruption-_and_lies.md",
+    "wiki/in-character/winds-of-fortune/With_a_flower-_with_a_flame.md",
+    "wiki/in-character/winds-of-war/Eclipse.md",
+    "wiki/in-character/senate-motions/Construct_Proud_Quill_Parcel.md",
+    "wiki/in-character/senate-motions/Construct_Runesmith-s_Caution.md",
+    "wiki/in-character/senate-motions/Construct_Garden_of_Peaceful_Quietitude.md",
+    "wiki/in-character/senate-motions/Construct_Kalpaheim_Tradehall.md",
+    "wiki/in-character/winds-of-fortune/Those_memories_of_you.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Karov/Duzekani": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "chained",
+     "claim": "a Cold Sun army under the Blade of Skies razed Bulgakov",
+     "fix": "the Cold Sun army known as the Blade of Skies razed Bulgakov",
+     "problem": "name",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/Eclipse.md : \"With that dolorous blow, the Blade of Skies falls apart. The grand archon is no more\"",
+     "wiki_says": "The Blade of Skies is the Cold Sun army itself, led by a grand archon. It is not a leader or banner the army marched under."
+    }
+   ],
+   "hash": "ce3963aa12b81887",
+   "sources": [
+    "wiki/in-character/nations/varushka/Karov.md",
+    "wiki/in-character/winds-of-war/Things_that_burn.md",
+    "wiki/in-character/winds-of-war/Eclipse.md",
+    "wiki/in-character/senate-motions/Construct_Delev_Grand_Market.md",
+    "wiki/in-character/senate-motions/Construct_Golden_Bee_Assayer-s_Office.md",
+    "wiki/in-character/winds-of-fortune/Saint_of_Bees.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Mareave/Nadir": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "9c8ae6090065c287",
+   "sources": [
+    "wiki/in-character/nations/imperial-orcs/Mareave.md",
+    "wiki/in-character/winds-of-war/Between_stone_and_salt.md",
+    "wiki/in-character/senate-sessions/386YE_Spring_Equinox_Senate_sessions.md",
+    "wiki/in-character/winds-of-war/Salt_lions.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mitwold/Golden Downs": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2c741adbe2bbe76d",
+   "sources": [
+    "wiki/in-character/nations/the-marches/Mitwold.md",
+    "wiki/in-character/winds-of-war/Where_the_slow_river_flows.md",
+    "wiki/in-character/winds-of-war/Rose_grow_the_rushes_o.md",
+    "wiki/in-character/winds-of-fortune/Pride_in_the_Marches.md",
+    "wiki/in-character/winds-of-fortune/388YE_Autumn_Equinox_winds_of_fortune.md",
+    "wiki/in-character/senate-motions/Construct_the_Golden_Fields.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Segura/Lucksprings": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "Segura fell to the Lasambrian orcs, though Cerevado kept prospering under occupation.",
+     "fix": "When the Lasambrian orcs overran much of Segura, Lucksprings stayed a refuge and Cerevado kept prospering.",
+     "problem": "wrong",
+     "severity": "minor",
+     "source": "wiki/in-character/nations/the-brass-coast/Segura.md : \"the orcs made only minimal efforts to slaughter those Freeborn who had not fled to the safety of Sobral Grasses or Lucksprings.\"",
+     "wiki_says": "Lucksprings (with the Sobral Grasses) was where Freeborn fled to be safe; Cerevado prospered during the occupation of the rest of Segura, with refugees passing through. Nothing says Cerevado itself was occupied."
+    },
+    {
+     "cause": "input_gap",
+     "claim": "The Brass Coast reclaimed the territory from 378YE, and all of it was back in Freeborn hands by Spring 384YE.",
+     "fix": "The Brass Coast reclaimed Segura in 378YE; the Lasambrian Jotun invaded its west again in 382YE but withdrew by Spring 384YE.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/384YE_Spring_Equinox_winds_of_war.md : \"In the south-west, the Lasambrian Jotun withdraw entirely from Segura, allowing Imperial armies to liberate the town of Anduz\"; wiki/in-character/winds-of-war/383YE_Autumn_Equinox_winds_of_war.md : \"In Segura, the Lasambrian Jotun remain in control of Anduzjasse\"",
+     "wiki_says": "Segura was freed in 378YE when the Lasambrians withdrew by treaty. From late 382YE the Lasambrian Jotun re-invaded and held Anduzjasse and part of Anozeseri (a motion to concede Segura to them failed in Spring 383YE), and they withdrew entirely in Spring 384YE. The record reads as one slow six-year reconquest."
+    },
+    {
+     "cause": "chained",
+     "claim": "all eight Imperial armies mustered there before marching into Feroz",
+     "fix": "eight Imperial armies mustered there before marching into Feroz",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/Glass_and_flame.md : \"Eight entire armies, mustering in Cerevado as the skies darken and Spring magic infused rain starts to fall.\"",
+     "wiki_says": "Eight armies mustered at Cerevado, not all of the Empire's armies."
+    },
+    {
+     "cause": "input_gap",
+     "claim": "In Autumn 386YE a flood flattened Cerevado's waterfront, wrecked the Nets",
+     "fix": "Add: The Nets were repaired after Spring 387YE and now yield six rings of ilium a season.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/senate-motions/Repair_Cerevado_Nets.md : \"Now completed, the Cerevado Nets will provide six rings of ilium each season.\"",
+     "wiki_says": "The Senate commissioned repairs in Spring 387YE; they were completed and the Nets now yield six rings of ilium a season. The history ends with the Nets wrecked."
+    }
+   ],
+   "hash": "9d5e163474712c40",
+   "sources": [
+    "wiki/in-character/nations/the-brass-coast/Segura.md",
+    "wiki/in-character/winds-of-war/Glass_and_flame.md",
+    "wiki/in-character/winds-of-fortune/Where_the_river_rises.md",
+    "wiki/in-character/winds-of-fortune/Made_anew.md",
+    "wiki/in-character/senate-motions/Repair_Cerevado_Nets.md",
+    "wiki/in-character/senate-motions/Concede_territory_of_Segura_to_Lasambrian_Jotun.md",
+    "wiki/in-character/senate-motions/Assignment_of_Segura.md",
+    "wiki/in-character/winds-of-war/382YE_Winter_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/383YE_Autumn_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/384YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-fortune/385YE_Winter_Solstice_winds_of_fortune.md",
+    "wiki/in-character/winds-of-fortune/386YE_Summer_Solstice_winds_of_fortune.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Spiral/Cinion": [
+  {
+   "by": "manual, issues #16-27",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "chained",
+     "claim": "after a wildfire killed nearly a thousand",
+     "fix": "after a wildfire killed or maimed nearly a thousand",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/380YE_Spring_Equinox_winds_of_war.md : \"nearly a thousand humans and orcs are slain or permanently maimed in the eldritch flames\"",
+     "wiki_says": "Nearly a thousand were killed or permanently maimed, counted together."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "the Senate built the Block there in 382YE",
+     "fix": "the Senate commissioned the Block there in Winter 382YE, and it was complete by Spring 383YE",
+     "problem": "date",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md : \"both of which have effectively been completed. The Block is in Cinion of course\"",
+     "wiki_says": "The Senate commissioned the Block in Winter 382YE; it was effectively complete by Spring 383YE."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "it was seized by rebel Urizen spires after Spiral joined the League. It is now held by Caela's Silver Flame, recognised by the Senate as foreigners.",
+     "fix": "it was seized by rebel Urizen spires, the Silver Flame under Caela, whom the Senate recognised as foreigners by treaty in Spring 386YE and who still hold it",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/senate-sessions/386YE_Spring_Equinox_Senate_sessions.md : \"This treaty is between the Casinean Empire and the Non-Imperial Urizen led by Caela of the Silver Flame\" ... \"The Urizen of the Silver Flame are now considered foreigners\"",
+     "wiki_says": "The rebels and the Silver Flame are the same people: the non-Imperial Urizen led by Caela, whom the Senate recognised as foreigners by treaty in Spring 386YE. As worded, it reads like a second change of hands."
+    }
+   ],
+   "hash": "0a8a07855b5caaf9",
+   "issue": {
+    "agrees": true,
+    "note": "Supported on both points. Both are minor. The wildfire error was already in the 380YE Spring story line the model was given (chained). The input had both the Winter 382YE commission and the Spring 383YE 'effectively complete' line, so the Block date is a model slip. Missed by the issue (minor): the text reads as if Cinion passed from the rebels to the Silver Flame, when they are the same group, recognised by the Spring 386YE treaty.",
+    "number": 20
+   },
+   "sources": [
+    "wiki/in-character/nations/the-league/Spiral.md",
+    "wiki/in-character/winds-of-war/380YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/senate-motions/Construct_Mithril_Block.md",
+    "wiki/in-character/senate-sessions/386YE_Spring_Equinox_Senate_sessions.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Tassato/Cascatas": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "destroying the centuries-old Sapphire Stair locks and defacing the Red Rock",
+     "fix": "Add: In Summer 386YE the Senate ordered the Sapphire Stair repaired, and the locks were working again shortly before the Autumn Equinox 386YE; the Red Rock has since been repainted.",
+     "problem": "omitted",
+     "severity": "major",
+     "source": "wiki/in-character/nations/the-league/Tassato.md : \"The motion was passed and work completed shortly before the Autumn Equinox 386YE.\"; wiki/in-character/senate-motions/Repair_the_Sapphire_Stair.md : \"Now complete, the Keeper of the Sapphire Stair has started to once again receive their previous income.\"",
+     "wiki_says": "The history leaves out a major later change. The Senate passed Repair the Sapphire Stair in Summer 386YE, the locks were rebuilt shortly before the Autumn Equinox 386YE and the Keeper's income came back. The defaced Red Rock was also repainted with a new mural. As written, a reader thinks the locks still lie ruined."
+    },
+    {
+     "cause": "chained",
+     "claim": "the bodies of Jotun orcs and yegarra who died attacking the Sapphire Stair were raised as ghouls to join the Fist of the Mountains",
+     "fix": "In Spring 387YE Quickening Cold Meat raised Tassato's dead, among them some orcs who fell in the attack on the Sapphire Stair, as ghouls for the Fist of the Mountains.",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/Follow_me_my_friend.md : \"Almost all are humans, though some have hijacked the remains of orc slaves who died in Tassato long before ... or fell in the recent attack on the Sapphire Stair.\"",
+     "wiki_says": "Almost all of the risen dead were humans from Tassato's tombs. Only some were orcs, either old orc slaves or those who fell in the attack on the Stair. The page never mentions yegarra."
+    }
+   ],
+   "hash": "7ca2258474177c9d",
+   "sources": [
+    "wiki/in-character/nations/the-league/Tassato.md",
+    "wiki/in-character/winds-of-war/Shallows_and_miseries.md",
+    "wiki/in-character/senate-motions/Construct_Oathwright_Press.md",
+    "wiki/in-character/senate-motions/Repair_the_Sapphire_Stair.md",
+    "wiki/mixed/titles/Keeper_of_the_Sapphire_Stair.md",
+    "wiki/in-character/winds-of-war/Follow_me_my_friend.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "place_history:r:Weirwater/Weirmoor": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "chained",
+     "claim": "until it was defeated at Roland's Stand that summer",
+     "fix": "until Imperial heroes defeated it at Roland's Stand at the Spring Equinox.",
+     "problem": "date",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/386YE_Spring_Equinox_winds_of_war.md : \"| 19:00 | 70 | 20 mins | Highly Likely | Weirwater, Weirmoor, Roland's Stand | Castellan of Spiral Castle | Defeat the Broken Errant |\"; wiki/in-character/winds-of-fortune/386YE_Summer_Solstice_winds_of_fortune.md : \"The Broken Errant was defeated and the other husks slain\"",
+     "wiki_says": "The Roland's Stand conjunction ran at the Spring Equinox 386YE; the Summer Solstice Winds of Fortune only reported its result."
+    }
+   ],
+   "hash": "40d2b0fa6c9cd0c0",
+   "sources": [
+    "wiki/in-character/nations/dawn/Weirwater.md",
+    "wiki/in-character/winds-of-war/380YE_Autumn_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/380YE_Winter_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/381YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-fortune/Momento_mori.md",
+    "wiki/in-character/winds-of-war/386YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-fortune/386YE_Summer_Solstice_winds_of_fortune.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Kahraman": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "The Lasambrian Jotun took Gambit and the Jade Range in 384YE, and in 385YE the Jotun captured Braydon's Jasse, with Fort Braydon destroyed in the fighting.",
+     "fix": "The Lasambrian Jotun took Gambit and the Jade Range in 384YE but were driven out by the year's end; in 385YE the Jotun briefly captured Braydon's Jasse, and Fort Braydon was destroyed in the Imperial counter-attack.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/nations/the-brass-coast/Kahraman.md : \"by the end of the year they were once again driven out ... The Imperial counter-attack was quick to push them back out, but the short but fierce fighting saw the walls of that ancient bulwark finally collapse.\"",
+     "wiki_says": "Both incursions were reversed quickly: the Jade Range was retaken in Autumn 384YE and Gambit by the year's end, and the Imperial counter-attack drove the Jotun out of Braydon's Jasse by Summer 385YE. The text never says so, and its next line, 'A further Lasambrian invasion was repelled in 386YE', suggests these regions stayed in Jotun hands until then."
+    }
+   ],
+   "hash": "91df3bcf6609803e",
+   "sources": [
+    "wiki/in-character/nations/the-brass-coast/Kahraman.md",
+    "wiki/in-character/winds-of-war/380YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/380YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/380YE_Autumn_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/380YE_Winter_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/382YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/383YE_Autumn_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/384YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/385YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/Below_the_red_rock.md",
+    "wiki/in-character/winds-of-war/387YE_Autumn_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/388YE_Autumn_Equinox_winds_of_war.md",
+    "wiki/mixed/titles/Spider-s_Tollkeep.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:The Barrens": [
+  {
+   "by": "manual, issues #16-27",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "By Winter 385YE the Barrens was Imperial and part of Dawn, although Heart of Peytaht went to the Great Forest Orcs and Bitter Strand, with the Fangs, was ceded to the Rahvin in 386YE.",
+     "fix": "...was ceded to the Rahvin in 386YE. In Autumn 388YE the Senate ceded the Bleaks, and separately the Last Battle Wayhouse, to the Karass. Root cause: the input had no 388YE Autumn Senate line and no control change for the Bleaks, only a Synod line about the failed veto, which the model dropped.",
+     "problem": "omitted",
+     "severity": "major",
+     "source": "wiki/in-character/senate-sessions/388YE_Autumn_Equinox_Senate_sessions.md : \"Ratify Treaty with the Karass\" ... \"Passed\" ... \"Cede the Bleaks to the Karass sept.\" and \"Cede the Last Battle Wayhouse to the Karass\" ... \"Passed\"; wiki/in-character/nations/dawn/The_Barrens.md : \"Quality:** Forest, Foreigners (Karass)\"",
+     "wiki_says": "At the Autumn Equinox 388YE the Senate ratified a treaty ceding the Bleaks to the Karass and passed a separate motion ceding the Last Battle Wayhouse to them. The gazetteer now gives the Bleaks the quality 'Foreigners (Karass)'. A reader would think the Bleaks is still Dawnish."
+    }
+   ],
+   "hash": "e54ef4855c27ffab",
+   "issue": {
+    "agrees": true,
+    "note": "Supported: 'Ratify Treaty with the Karass' passed at 388YE Autumn with 'Cede the Bleaks to the Karass sept', and the Barrens page now marks the Bleaks 'Foreigners (Karass)'. The wayhouse cession should be added too. Cause: input gap, since no control change or Senate line reached the input. A pipeline warning the issue doesn't cover: the working tree's fix (map/control_raw/corrections.json) adds Bleaks to Karass at 388YE Autumn, but reconcile() in mapbuilder/build.py then adds a 388YE Winter change back to Dawn, noted 'Holder today according to the territory page'. The territory reader still reads the Bleaks as Dawn, so the map, and the next history rerun, would undo the cession. The rest of the history (Dawnguard fell in Summer 381YE, the Hounds took the Spires of Dusk in Spring 385YE, later Houndsgate, Imperial by Winter 385YE, Heart of Peytaht and Bitter Strand) checks out.",
+    "number": 26
+   },
+   "sources": [
+    "wiki/in-character/nations/dawn/The_Barrens.md",
+    "wiki/in-character/senate-sessions/388YE_Autumn_Equinox_Senate_sessions.md",
+    "wiki/in-character/senate-sessions/386YE_Winter_Solstice_Senate_sessions.md",
+    "wiki/in-character/winds-of-war/Ripples_and_shadows.md",
+    "wiki/in-character/winds-of-war/381YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/nations/navarr/Keeper_of_the_Last_Battle.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "place_overview:r:Hordalant/Kalmar": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7fdebda6c2b0b4bb",
+   "sources": [
+    "wiki/in-character/barbarians/Hordalant.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Liathaven/West Ranging": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d4bcb1a7278ea8ee",
+   "sources": [
+    "wiki/in-character/nations/navarr/Liathaven.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Miaren/Holtford": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b68ff9e7039d6a0a",
+   "sources": [
+    "wiki/in-character/nations/navarr/Miaren.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Skarsind/Solvihill": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "32bd9fd34b4292fd",
+   "sources": [
+    "wiki/in-character/nations/imperial-orcs/Skarsind.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Spiral/Ossuary": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "17d86701ef09a9f7",
+   "sources": [
+    "wiki/in-character/nations/the-league/Spiral.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:r:Verthandi/Hengill": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "46eb566422ec89e1",
+   "sources": [
+    "wiki/in-character/barbarians/Verthandi.md",
+    "wiki/in-character/winds-of-fortune/About_today.md",
+    "wiki/in-character/winds-of-fortune/Talk_softly.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:t:Casinea": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "374fa01e99688b2c",
+   "sources": [
+    "wiki/in-character/nations/highguard/Casinea.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:t:Kahraman": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "304bf647647ffa12",
+   "sources": [
+    "wiki/in-character/nations/the-brass-coast/Kahraman.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:t:Madruga": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d7a5ee29117feb2e",
+   "sources": [
+    "wiki/in-character/nations/the-brass-coast/Madruga.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_overview:t:Sarvos": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "while its fertile mainland is watered by four rivers",
+     "fix": "while its fertile mainland, watered by the Gancio and the Vassa, shares in the four rivers that feed the lands around the Bay and run through the city's art and folklore.",
+     "problem": "scope",
+     "severity": "minor",
+     "source": "wiki/in-character/nations/the-league/Sarvos.md : \"The land around the Bay of Catazar is lush and fertile ... fed by the waters of four rivers: the lazy Couros that flows along the border of Highguard and Urizen; the flighty Scorrero ... on its course through the Brass Coast\"",
+     "wiki_says": "The four rivers water the land around the Bay of Catazar, not just Sarvos. Two of them run elsewhere: the Couros along the Highguard/Urizen border and the Scorrero through the Brass Coast. Only the Gancio and the Vassa are placed in Sarvos's regions."
+    }
+   ],
+   "hash": "f27a7bf48cac6311",
+   "sources": [
+    "wiki/in-character/nations/the-league/Sarvos.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:377YE Spring": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "This was the first summit on record",
+     "fix": "This was the second summit, after the Winter Solstice 376YE, and no Winds of War or Winds of Fortune were published before it.",
+     "problem": "wrong",
+     "severity": "major",
+     "source": "wiki/in-character/senate-motions/Fortify_multiple_towns.md : \"Passed Spring 377YE (Event Two 2013).\"; wiki/in-character/senate-sessions/376YE_Winter_Solstice_Senate_sessions.md (exists)",
+     "wiki_says": "Spring 377YE was the second summit. The motions say 'Event Two 2013', and the archive holds a full 376YE Winter Solstice summit with Senate sessions, Synod judgements, Conclave declarations and a titles archive."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "The Empire's senators, generals, cardinals, archmagi and other title holders took up their positions as the year's business began.",
+     "fix": "Drop the sentence, or say: An archive records who held the Empire's titles at this summit.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "source": "wiki/mixed/titles/Archive-377YE_Spring_Equinox_Imperial_titles.md : \"# Archive:377YE Spring Equinox Imperial titles\" (a list of holders, with no appointment dates)",
+     "wiki_says": "The archive only lists who held each title at the Spring Equinox 377YE. It does not say they took office then, and many had been appointed at the earlier Winter 376YE summit. It is also an at-event record, not news from before the summit."
+    }
+   ],
+   "hash": "58a9fb4b4df529eb",
+   "sources": [
+    "wiki/in-character/senate-motions/Fortify_multiple_towns.md",
+    "wiki/in-character/senate-motions/Fund_the_Academy.md",
+    "wiki/in-character/senate-motions/Repair_Holberg_defences.md",
+    "wiki/in-character/senate-motions/Repair_the_Spider-s_Dream.md",
+    "wiki/in-character/senate-motions/Support_medical_school_and_Anvil_hospital.md",
+    "wiki/mixed/titles/Archive-377YE_Spring_Equinox_Imperial_titles.md",
+    "wiki/in-character/nations/imperial-orcs/Skarsind.md",
+    "wiki/in-character/senate-motions/Fortify_Skogei.md",
+    "wiki/in-character/senate-sessions/376YE_Winter_Solstice_Senate_sessions.md",
+    "data/pages.json"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "recap:377YE Winter": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "code",
+     "claim": "while the Brass Coast took Segura's Sobral Grasses from the Lasambrian orcs",
+     "fix": "while in Segura the Red Wind Corsairs were slowly pushed back by the Lasambrian orcs (and move the Sobral Grasses change of control to 378YE Spring)",
+     "problem": "date",
+     "severity": "major",
+     "source": "wiki/in-character/winds-of-war/377YE_Winter_Solstice_winds_of_war.md : \"While the Red Wind Corsairs are slowly pushed back in Segura ... The Freeborn army barely holds against two armies\"; wiki/in-character/winds-of-war/378YE_Spring_Equinox_winds_of_war.md : \"Their camps in the Sobral Grasses are burnt; the sweep of the campaign drives them from Anozeseri\"",
+     "wiki_says": "Before the Winter Solstice 377YE the Freeborn were losing ground in Segura. The offensive that drove the Lasambrians from the Sobral Grasses came after the summit and is reported in the 378YE Spring Equinox winds of war. The map's control change is a season early, and the recap contradicts that season's own report."
+    },
+    {
+     "cause": "code",
+     "claim": "Wintermark freed Skarsind, driving the last Thule forces back to Otkodov",
+     "fix": "Imperial forces, with the Imperial Orcs' Summer Storm finishing the job, freed Wintermark's Skarsind, driving the last Thule forces back to Otkodov",
+     "problem": "wrong",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/377YE_Winter_Solstice_winds_of_war.md : \"In Skarsind, the last fires of Thule oppression are extinguished beneath the boots of the Summer Storm\"",
+     "wiki_says": "The season's report credits the Imperial Orcs' army the Summer Storm with driving out the last Thule. The Skarsind page says 'Imperial forces'. Wintermark held the territory but is not named as freeing it."
+    }
+   ],
+   "hash": "04ed14cd6ab00489",
+   "sources": [
+    "wiki/in-character/winds-of-war/377YE_Winter_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/378YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/nations/the-brass-coast/Segura.md",
+    "wiki/in-character/nations/imperial-orcs/Skarsind.md",
+    "wiki/mixed/government/military/Summer_Storm.md",
+    "wiki/in-character/winds-of-fortune/377YE_Winter_Solstice_winds_of_fortune.md",
+    "wiki/in-character/conclave-sessions/377YE_Winter_Solstice_Conclave_sessions.md",
+    "wiki/in-character/senate-motions/Construct_Asavean_Embassy.md",
+    "wiki/in-character/senate-motions/Construct_Jarmish_Embassy.md",
+    "wiki/in-character/senate-motions/Disburse_funds_for_mithril_research.md",
+    "wiki/in-character/senate-motions/Fortify_Ateri_in_Spiral.md",
+    "wiki/in-character/senate-motions/Fortify_Golden_Downs_in_Mitwold.md",
+    "wiki/in-character/senate-motions/Repair_the_docks_at_Caricomare.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "recap:378YE Summer": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "At Anvil: The Senate assigned the newly conquered territory of Segura to the Brass Coast. ...",
+     "fix": "Add: It also placed civil service observers on every Imperial fleet to stop piracy, and granted safe passage to a Lasambrian delegation to discuss peace.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/senate-motions/Employ_Civil_Service_to_observe_Fleets.md : \"The Senate has instructed the civil service to put observers on every Imperial fleet to ensure compliance with the law\"; wiki/in-character/senate-motions/Safe_passage_for_Lasambrian_delegation.md : \"Passed Summer 378YE\"",
+     "wiki_says": "Several other motions passed that summit and are left out. The civil service was told to put observers on every Imperial fleet to end piracy, at 50 Thrones a season. A Lasambrian delegation was granted safe passage to discuss a treaty (the peace followed in Autumn). The first Ambassador to the Asavean Archipelago was appointed."
+    }
+   ],
+   "hash": "26ff48547b5fd865",
+   "sources": [
+    "wiki/in-character/winds-of-war/378YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/senate-motions/Assignment_of_Segura.md",
+    "wiki/in-character/senate-motions/Construct_fortified_garrison_in_Overton.md",
+    "wiki/in-character/senate-motions/Construct_museum.md",
+    "wiki/in-character/senate-motions/Construct_conservatory_for_the_Anvil_Hospital.md",
+    "wiki/in-character/senate-motions/Construct_memorial_at_Anvil.md",
+    "wiki/in-character/senate-motions/Establish_contact_with_Barrens_orcs.md",
+    "wiki/in-character/senate-motions/Disburse_funds_to_Bregasland.md",
+    "wiki/in-character/senate-motions/Employ_Civil_Service_to_observe_Fleets.md",
+    "wiki/in-character/senate-motions/Safe_passage_for_Lasambrian_delegation.md",
+    "wiki/in-character/senate-motions/Appoint_ambassador_to_Asavean_Archipelago.md",
+    "data/pages.json (378YE Summer listing)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:379YE Spring": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "code",
+     "claim": "The League stormed Rebeshof, Ennerlund and the Morass",
+     "fix": "Imperial armies from six nations stormed Rebeshof, Ennerlund and the Morass",
+     "problem": "wrong",
+     "severity": "major",
+     "source": "wiki/in-character/winds-of-war/379YE_Spring_Equinox_winds_of_war.md : \"A minor breach caused by League catapults is capitalised on by Urizen sentinels who hold the opening long enough for the Summer Storm and the Bounders to force their way through\"; \"Then on to Ennerlund, with the Imperial orcs setting the pace for a relentless assault.\"",
+     "wiki_says": "A combined Imperial force took Holberg: the League's Wolves of War with three Marcher armies, the Citadel Guard, Seventh Wave, Golden Sun and the Imperial Orc Summer Storm. Urizen sentinels, the Summer Storm and the Bounders forced the breach at Rebeshof, and the Imperial Orcs led the assault on Ennerlund. The map's change-of-control lines name the League (the later holder) as the taker, and the recap turned that into the attacker."
+    },
+    {
+     "cause": "code",
+     "claim": "and Highguard freed Riverwatch in Reikos",
+     "fix": "and Imperial armies led by Highguard freed Riverwatch in Reikos",
+     "problem": "scope",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/379YE_Spring_Equinox_winds_of_war.md : \"The Granite Pillar leads the offensive, with the Quiet Step and the Valiant Pegasus spreading out\"",
+     "wiki_says": "Highguard's Granite Pillar and Valiant Pegasus led, but Navarr's Quiet Step also took part."
+    },
+    {
+     "cause": "chained",
+     "claim": "and funded repairs to the Great Pits of Ennerlund",
+     "fix": "and commissioned repairs to the Great Pits of Ennerlund",
+     "problem": "wrong",
+     "severity": "minor",
+     "source": "wiki/in-character/senate-motions/Repair_Great_Pits_of_Ennerlund.md : \"Passed at 0 thrones.\" ... \"250 thrones provided by Bridget Eastville of The Marches after Spring Equinox 379YE.\"",
+     "wiki_says": "The Senate passed the repair at 0 thrones. A private citizen paid the 250 thrones."
+    }
+   ],
+   "hash": "ea1c37a32e7dccd1",
+   "sources": [
+    "wiki/in-character/winds-of-war/379YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-fortune/379YE_Spring_Equinox_winds_of_fortune.md",
+    "wiki/in-character/senate-motions/Assignment_of_Holberg.md",
+    "wiki/in-character/senate-motions/Allocate_the_Vigilant_Swan.md",
+    "wiki/in-character/senate-motions/Relinquish_Skarsind.md",
+    "wiki/in-character/senate-motions/Repair_Great_Pits_of_Ennerlund.md",
+    "wiki/in-character/senate-motions/Declare_peace_with_Barrens_orcs.md",
+    "wiki/in-character/senate-motions/Raise_Dawnish_army_II.md",
+    "wiki/in-character/senate-motions/Construct_House_of_Barbs.md",
+    "wiki/in-character/senate-motions/Construct_Iron_Confederacy_embassy.md",
+    "wiki/in-character/senate-motions/Construct_Sumaah_embassy_II.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "recap:379YE Winter": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "chained",
+     "claim": "a hakima council on the Brass Coast",
+     "fix": "a call for the Freeborn hakima to hold council at Anvil",
+     "problem": "wrong",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/Whispering_wind.md : \"send a message to the hakima of the Brass Coast, calling them to a council at Anvil\"",
+     "wiki_says": "The magical wind blew across the Brass Coast, but it summoned the Freeborn hakima to a council at Anvil, at dusk on the first full day of the summit, not on the Brass Coast."
+    }
+   ],
+   "hash": "405082f95d474bbd",
+   "sources": [
+    "wiki/in-character/winds-of-war/379YE_Winter_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-fortune/Whispering_wind.md",
+    "wiki/in-character/winds-of-fortune/A_fine_and_private_place.md",
+    "wiki/in-character/winds-of-fortune/Price_of_prosperity.md",
+    "wiki/in-character/winds-of-fortune/Land_fit_for_heroes.md",
+    "wiki/in-character/senate-sessions/379YE_Winter_Solstice_Senate_sessions.md",
+    "wiki/in-character/senate-motions/Abrogate_Asavean_trade_ban.md",
+    "wiki/in-character/senate-motions/Declare_war_on_the_Barrens_orcs.md",
+    "wiki/in-character/senate-motions/Assignment_of_Reikos.md",
+    "wiki/in-character/senate-motions/Clarification_on_the_Brilliant_Shore.md",
+    "wiki/in-character/senate-motions/Construct_Mines_of_Gulhule.md",
+    "wiki/in-character/senate-motions/Construct_Torfast_Trading_Post.md",
+    "wiki/in-character/senate-motions/Construct_Glen_of_Shadows_Trading_Office.md",
+    "wiki/in-character/senate-motions/Construct_College_of_the_Liberated.md",
+    "wiki/in-character/senate-motions/Fortify_the_Ore_Hills.md",
+    "wiki/in-character/senate-motions/Construct_mithril_mine.md",
+    "wiki/in-character/senate-motions/Construct_shrine_to_Britta.md",
+    "wiki/in-character/senate-motions/Construct_Pilgrim-s_Trail.md",
+    "wiki/in-character/elections/379YE_Winter_Solstice_Imperial_elections.md",
+    "wiki/mixed/titles/Archive-379YE_Winter_Solstice_Imperial_titles.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:381YE Autumn": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "chained",
+     "claim": "Irra Harah, the Lictors and Sadogua sought parleys.",
+     "fix": "Sadogua asked for a parley, and Irra Harah and the Lictors agreed to parleys in answer to the archmages' messages.",
+     "problem": "wrong",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/Rabbits_and_snares.md : \"Irra Harah, the Lictors, and Zakalwe have publicly responded to plenipotentiary messages.\"; wiki/in-character/winds-of-fortune/Birds_and_bats.md : \"it is rare, but not unknown, for an eternal to request a parley without responding to a plenipotentiary message\"",
+     "wiki_says": "Only Sadogua asked for a parley unprompted. Irra Harah and the Lictors were answering plenipotentiary messages the archmages had sent, and agreed to parleys."
+    }
+   ],
+   "hash": "ae65f4d124062981",
+   "sources": [
+    "wiki/in-character/winds-of-war/381YE_Autumn_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-fortune/An_apple_that_falls.md",
+    "wiki/in-character/winds-of-fortune/Rabbits_and_snares.md",
+    "wiki/in-character/winds-of-fortune/Birds_and_bats.md",
+    "wiki/in-character/senate-motions/Assignment_of_Mournwold.md",
+    "wiki/in-character/senate-motions/Create_title_of_Keeper_of_the_Breadbasket.md",
+    "wiki/in-character/senate-motions/Amend_the_use_of_the_Imperial_breadbasket_II.md",
+    "wiki/in-character/senate-motions/Fortify_Freemoor.md",
+    "wiki/in-character/senate-motions/Fortify_Greensward.md",
+    "wiki/in-character/senate-motions/Construct_Honour-s_Rest.md",
+    "wiki/in-character/senate-motions/Permit_Great_Forest_Orcs_to_work_the_Thimble.md",
+    "wiki/in-character/senate-motions/Fortify_Lower_Tarn_Valley.md",
+    "wiki/in-character/senate-motions/Amend_the_use_of_the_Gardens_of_High_Chalcis.md",
+    "wiki/in-character/senate-motions/Construct_Lorenzo-s_Legacy_of_Ambition.md",
+    "wiki/in-character/senate-motions/Construct_Lorenzo-s_Legacy_of_Courage.md",
+    "wiki/in-character/senate-motions/Construct_Lorenzo-s_Legacy_of_Loyalty.md",
+    "wiki/in-character/senate-motions/Construct_Lorenzo-s_Legacy_of_Pride.md",
+    "wiki/in-character/conclave-sessions/381YE_Autumn_Equinox_Conclave_sessions.md",
+    "wiki/in-character/elections/381YE_Autumn_Equinox_Imperial_elections.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:382YE Summer": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "chained",
+     "claim": "Headline: Jotun seize Sermersuaq ... / a huge Jotun host seized Sermersuaq and ended its Imperial status",
+     "fix": "Headline: Jotun take Atalaq and end Sermersuaq's Imperial status as the Senate ratifies a five-year Thule peace treaty. Pre-Anvil: ...a huge Jotun host took Sealtoq and Atalaq, leaving Sermersuaq no longer an Imperial territory...",
+     "problem": "scope",
+     "severity": "major",
+     "source": "wiki/in-character/winds-of-war/382YE_Summer_Solstice_winds_of_war.md : \"they control three of the seven regions ... leaving the Empire with only three regions - East Floes, Suaq Fount, and the Suaq Wastes. Sermersuaq is no longer an Imperial territory - it is now considered neutral, under nobody's control.\"",
+     "wiki_says": "The Jotun took Sealtoq and Atalaq and held 3 of Sermersuaq's 7 regions. The Empire still held three regions and the Thule one. The territory stopped being Imperial and became neutral, under nobody's control, not Jotun."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "The Senate ratified a five-year peace treaty with the Thule of Otkodov",
+     "fix": "The Senate ratified a five-year peace treaty with the Thule of Otkodov, ceding Crow's Ridge in Skarsind to them.",
+     "problem": "omitted",
+     "severity": "major",
+     "source": "wiki/in-character/senate-motions/Ratify_Thule_peace_treaty.md : \"The Empire will cede the region of Crow's Ridge in Skarsind to the Thule.\"",
+     "wiki_says": "The treaty's price was an Imperial region: Crow's Ridge in Skarsind was ceded to the Thule. The inputs' changes of control listed this, but the recap leaves it out."
+    }
+   ],
+   "hash": "7f6f51c4b8c65a95",
+   "sources": [
+    "wiki/in-character/winds-of-war/382YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/senate-motions/Ratify_Thule_peace_treaty.md",
+    "wiki/in-character/senate-motions/Claim_Sungold_Pass.md",
+    "wiki/in-character/senate-motions/Declare_Feni_group_to_be_foreigners.md",
+    "wiki/in-character/senate-motions/Authorise_Ambassador_to_Axos.md",
+    "wiki/in-character/senate-motions/Construct_the_Salt_Guard.md",
+    "wiki/in-character/senate-motions/Construct_Bleak_Tower.md",
+    "wiki/in-character/senate-motions/Construct_Cinderpath_Exchange.md",
+    "wiki/in-character/senate-motions/Appoint_Dean_of_the_Academy_Summer_382YE.md",
+    "wiki/in-character/winds-of-fortune/Talk_softly.md",
+    "wiki/in-character/nations/the-league/Spiral.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "recap:382YE Winter": [
+  {
+   "by": "manual, issues #16-27",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "code",
+     "claim": "Varushka completed the conquest of Ossium",
+     "fix": "Dawnish and Varushkan armies, with the Thule taking Bonewood as allies, won four regions and control of Ossium. The input's changes of control said 'Ossium: taken by Varushka from Druj' and 'Ossium/Echofell (and Webwood): taken by Varushka': the map writes the later assignee in as the conqueror.",
+     "problem": "wrong",
+     "severity": "major",
+     "source": "wiki/in-character/winds-of-war/382YE_Winter_Solstice_winds_of_war.md : \"the Eastern Sky, Golden Sun, Gryphon's Pride, and Hounds of Glory number some eighteen thousand Dawnish nobles and yeofolk\" and \"the five thousand Varushkan soldiers with the Golden Axe\"",
+     "wiki_says": "Four Dawnish armies (about 18,000 troops) did most of the conquering, with Varushka's Golden Axe (5,000), Eleonaris's knights and Thule allies. Ossium became Varushkan only when the Senate assigned it at this summit."
+    },
+    {
+     "cause": "chained",
+     "claim": "completed the conquest of Ossium",
+     "fix": "won control of Ossium, though two regions stayed Druj until Spring 383YE (the input's 'Crafted from torment' line already said 'With the conquest of Ossium complete')",
+     "problem": "overstated",
+     "severity": "major",
+     "source": "wiki/in-character/winds-of-war/382YE_Winter_Solstice_winds_of_war.md : \"Ossium has been conquered, but two regions are still in Druj hands\"; wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md : \"All of Ossium is now in allied hands\"",
+     "wiki_says": "The Empire won a majority (four regions) and Thule allies took Bonewood, but two regions stayed Druj. They were taken in the next campaign, Spring 383YE."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "The Empire hosted a slavery summit at Anvil",
+     "fix": "Move the summit to At Anvil, where the Liberty Pact sentence already covers it.",
+     "problem": "date",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/Rope_and_iron.md : \"The Senate was able to ratify the Liberty Pact prepared as a result of the summit as its last act on Sunday.\"",
+     "wiki_says": "The summit was held during the Winter Solstice event itself, so it belongs in At Anvil rather than Pre-Anvil. It ended with the Liberty Pact."
+    }
+   ],
+   "hash": "9ed0fcb3bc9ad3f1",
+   "issue": {
+    "agrees": true,
+    "note": "Supported: the Winter 382YE report has four Imperial regions, Bonewood to the Thule and two regions still Druj, and Spring 383YE finishes the job. Missed, and more serious: the recap credits Varushka with the conquest, when it was mostly four Dawnish armies plus the Golden Axe, and Ossium became Varushkan only by Senate assignment at this event. That error comes from code: the changes-of-control records give 'Varushka' as the holder for regions conquered before the assignment. Also minor: the slavery summit is placed in Pre-Anvil but was held at the event. The proposed fix is good; it should also name the armies correctly.",
+    "number": 21
+   },
+   "sources": [
+    "wiki/in-character/winds-of-war/382YE_Winter_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/senate-sessions/382YE_Winter_Solstice_Senate_sessions.md",
+    "wiki/in-character/winds-of-fortune/Rope_and_iron.md",
+    "wiki/in-character/winds-of-fortune/The_divide_between.md",
+    "wiki/in-character/winds-of-fortune/A_hero-s_welcome.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "recap:383YE Spring": [
+  {
+   "by": "manual, issues #16-27",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "as Druj seize Spiral",
+     "fix": "Headline: Empire burns Beoraidh and claims Ossium as Druj seize Ossuary and Screed; Synod pauses recognitions",
+     "problem": "scope",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md : \"The Druj now control Ossuary and Screed ... They are halfway towards claiming that final region.\"",
+     "wiki_says": "The Druj took two regions, Ossuary and Screed, and were halfway to Apulus. The Empire still held Cinion and Ankra. The Pre-Anvil text gets this right; the headline overstates it."
+    }
+   ],
+   "hash": "43e309d3a395b225",
+   "issue": {
+    "agrees": true,
+    "note": "Supported. I rate it minor because the body names the two regions. I found nothing else wrong: Beoraidh, Caeli and Peregro, Ossium, Oranseri and the Cazar Straits, West Ranging, Misericorde, the 92 thrones 4 crowns, Hyljehal, the Basilica, the failed Segura motion and Synod Judgement 5 (upheld 1149-300) all check out.",
+    "number": 22
+   },
+   "sources": [
+    "wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/synod-judgements/383YE_Spring_Equinox_Synod_judgements.md",
+    "wiki/in-character/senate-motions/Cede_region_of_Misericorde_to_Sand_Fishers.md",
+    "wiki/in-character/senate-motions/Concede_territory_of_Segura_to_Lasambrian_Jotun.md",
+    "wiki/in-character/senate-motions/Construct_Hyljehal.md",
+    "wiki/in-character/senate-motions/Alter_the_works_of_Almodin_Oktístis.md",
+    "wiki/in-character/senate-motions/Construct_Basilica_of_the_Seven_Doors.md",
+    "wiki/in-character/senate-motions/Construct_spy_network_in_Ossium.md",
+    "wiki/in-character/senate-motions/Construct_Ketsov_Trade_Exchange.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:383YE Winter": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "47266c3b4af4b7e5",
+   "sources": [
+    "wiki/in-character/winds-of-war/383YE_Winter_Solstice_winds_of_war.md",
+    "wiki/in-character/senate-motions/Ratify_treaty_with_the_Grendel_Autumn_383YE.md",
+    "wiki/in-character/winds-of-fortune/From_the_sieve_of_your_hands.md",
+    "wiki/in-character/senate-sessions/383YE_Winter_Solstice_Senate_sessions.md",
+    "wiki/in-character/senate-motions/Construct_Runic_Hearth_of_Adamant.md",
+    "wiki/in-character/senate-motions/Construct_Healing_House_of_Wittal_Grove.md",
+    "wiki/in-character/senate-motions/Construct_Parador_of_Dust.md",
+    "wiki/in-character/senate-motions/Construct_Kauppahall.md",
+    "wiki/in-character/senate-motions/Construct_Sweetwater_Springs.md",
+    "wiki/in-character/synod-judgements/383YE_Winter_Solstice_Synod_judgements.md",
+    "wiki/in-character/nations/varushka/Ossium.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:385YE Winter": [
+  {
+   "by": "manual, issues #16-27",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "chained",
+     "claim": "The Senate recognised Thule dominion over several territories",
+     "fix": "recognised Thule dominion over five border regions (Krevsaty, Miechernya, Crow's Ridge, Silver Peak and the Webwood). The input's Senate-sessions line already said 'several territories'.",
+     "problem": "scope",
+     "severity": "major",
+     "source": "wiki/in-character/senate-sessions/385YE_Winter_Solstice_Senate_sessions.md : \"This Senate recognises that the Thule have Dominion over Krevsaty, Miechernya, Crow's Ridge, Silver Peak, and the Webwood\"",
+     "wiki_says": "The motion names five regions: Krevsaty (Karsk), Miechernya (Miekarova), Crow's Ridge (Skarsind), Silver Peak (Sermersuaq) and the Webwood (Ossium). No whole territory was recognised."
+    }
+   ],
+   "hash": "101c42b106ec4dfe",
+   "issue": {
+    "agrees": true,
+    "note": "Supported: the passed motion names five regions. I rate it major because 'territories' suggests whole territories were conceded. It is chained: the input's 385YE Winter Senate-sessions line already said 'several territories'. Everything else I checked holds: the Throne appointment, 11 senators, Siroc/Lightsea/Free Landing, Madruga lost (Freeborn kept only Calvos Sound and Torres), Icarion and Nadir, Tromsa retaken, the Arcane Inquisitor, the Wintermark and Dawn army funds, and 227 judgements.",
+    "number": 23
+   },
+   "sources": [
+    "wiki/in-character/senate-sessions/385YE_Winter_Solstice_Senate_sessions.md",
+    "wiki/in-character/elections/385YE_Winter_Solstice_Imperial_elections.md",
+    "wiki/in-character/winds-of-war/A_beacon_of_smoke.md",
+    "wiki/in-character/winds-of-war/Between_stone_and_salt.md",
+    "wiki/in-character/winds-of-war/Against_the_Jotun.md",
+    "wiki/in-character/winds-of-war/Ripples_and_shadows.md",
+    "wiki/in-character/synod-judgements/385YE_Winter_Solstice_Synod_judgements.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "recap:386YE Autumn": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "The Senate assigned Feroz to the Brass Coast, banned turtle hunting in the Bay of Catazar and created the Watcher of the Semmerlak, alongside commissions including Curstag's Way",
+     "fix": "... alongside commissions including the Landskeeper's Study and the Last Battle Wayhouse, while the Master of Rings announced Curstag's Way.",
+     "problem": "wrong",
+     "severity": "minor",
+     "source": "wiki/in-character/senate-sessions/386YE_Autumn_Equinox_Senate_sessions.md : \"## Commissions (Announcements) ... ### Construct Curstag's Way ... Announced by Laughlan Vi Temeschwar, Master of Rings\"",
+     "wiki_says": "Curstag's Way was not a Senate motion: the Master of Rings, Laughlan Vi Temeschwar, announced it under his title's powers. The Landskeeper's Study and the Last Battle Wayhouse were passed by the Senate."
+    }
+   ],
+   "hash": "e30595f89e992edf",
+   "sources": [
+    "wiki/in-character/winds-of-war/The_wild_wind_rises.md",
+    "wiki/in-character/winds-of-war/Glass_and_flame.md",
+    "wiki/in-character/winds-of-war/Blood_and_mire.md",
+    "wiki/in-character/military-council-orders/386YE_Autumn_Equinox_Military_Council_orders.md",
+    "wiki/in-character/senate-sessions/386YE_Autumn_Equinox_Senate_sessions.md",
+    "wiki/in-character/senate-motions/Construct_Curstag-s_Way.md",
+    "wiki/in-character/synod-judgements/386YE_Autumn_Equinox_Synod_judgements.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:386YE Summer": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1430f6cb72847c14",
+   "sources": [
+    "wiki/in-character/senate-sessions/386YE_Summer_Solstice_Senate_sessions.md",
+    "wiki/in-character/synod-judgements/386YE_Summer_Solstice_Synod_judgements.md",
+    "wiki/in-character/conclave-sessions/386YE_Summer_Solstice_Conclave_sessions.md",
+    "wiki/in-character/winds-of-war/Ashes.md",
+    "wiki/in-character/winds-of-war/386YE_Summer_Solstice_winds_of_war.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:386YE Winter": [
+  {
+   "by": "manual, issues #16-27",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "Imperial armies drove the Jotun from the Mournwold, though Jarl Haakon still held Farstrider's Watch",
+     "fix": "Imperial armies took Southmoor and regained control of the Mournwold as the main Jotun armies withdrew, but Chalkdowns, Ore Hills and Greensward, with Jarl Haakon's Farstrider's Watch, stayed in Jotun hands. The input's change line said 'three regions remain Jotun'.",
+     "problem": "overstated",
+     "severity": "major",
+     "source": "wiki/in-character/winds-of-war/Over_western_hills.md : \"Chalkdowns, Ore Hills, and Greensward remain under Jotun control, as does Farstrider's Watch.\"",
+     "wiki_says": "The Empire conquered Southmoor and with it control of the territory, and the Jotun armies withdrew to Liathaven. But three of the regions, Chalkdowns, Ore Hills and Greensward, stayed Jotun, as did Farstrider's Watch. Two armies were then ordered to conquer there."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "assigns the liberated Mournwold to the Marches",
+     "fix": "Headline: Senate cedes Bitter Strand to the Rahvin and assigns the Mournwold to the Marches",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/senate-sessions/386YE_Winter_Solstice_Senate_sessions.md : \"Assigned to the Marches\"",
+     "wiki_says": "The territory was assigned while three of its regions were still Jotun-held."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "voted to raise third League and Varushkan armies, funded partly by tolls on the Blood Red and White Roads",
+     "fix": "voted to raise third League and Varushkan armies, and levied tolls on the Blood Red and White Roads to raise money for the war",
+     "problem": "unsupported",
+     "severity": "minor",
+     "source": "wiki/in-character/senate-sessions/386YE_Winter_Solstice_Senate_sessions.md : \"the Senate will receive an additional one hundred thrones each season in tolls\"; wiki/in-character/senate-motions/Raise_Third_League_Army.md : \"3 wains of mithril provided by Vesna Borkovna Prochnost after Winter Solstice 386YE\"",
+     "wiki_says": "The tolls were separate motions that add 100 thrones a season to the treasury, proposed as a way to pay for the war generally. The third League army was funded by individual donations."
+    }
+   ],
+   "hash": "129a830fa1036a01",
+   "issue": {
+    "agrees": true,
+    "note": "Supported: Over western hills keeps Chalkdowns, Ore Hills and Greensward under the Jotun, and the Military Council still sent two armies to conquer in the Mournwold. It's a model slip, because the input's changes-of-control line said 'three regions remain Jotun'. Missed by the issue: the headline's 'liberated Mournwold' repeats the overstatement, and 'funded partly by tolls' links the toll motions to the new armies with no support in the wiki (minor).",
+    "number": 24
+   },
+   "sources": [
+    "wiki/in-character/winds-of-war/Over_western_hills.md",
+    "wiki/in-character/senate-sessions/386YE_Winter_Solstice_Senate_sessions.md",
+    "wiki/in-character/senate-motions/Raise_Third_League_Army.md",
+    "wiki/in-character/winds-of-fortune/The_war_of_thorns_and_flowers.md",
+    "wiki/in-character/military-council-orders/386YE_Winter_Solstice_Military_Council_orders.md",
+    "wiki/in-character/synod-judgements/386YE_Winter_Solstice_Synod_judgements.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "recap:387YE Winter": [
+  {
+   "by": "manual, issues #16-27",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "Eight Jotun armies conquered Oddmire, Meade March and Meade in Mitwold",
+     "fix": "conquered Oddmire and Meade March, including the city of Meade",
+     "problem": "scope",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/Rose_grow_the_rushes_o.md : \"The Jotun have conquered Oddmire and Meade March, and are halfway towards claiming the Meadows\" and \"The city of Meade is in Jotun hands.\"",
+     "wiki_says": "Meade is the city in Meade March, not a third region. The Jotun took two regions plus the city and were halfway to the Meadows."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "Jotun overrun Mitwold",
+     "fix": "Headline: Jotun seize Meade while Grendel take Siluri and Imperial armies storm Skallahn",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/Rose_grow_the_rushes_o.md : \"The Jotun have conquered Oddmire and Meade March, and are halfway towards claiming the Meadows\"",
+     "wiki_says": "The Jotun took two of Mitwold's five regions (Oddmire, Meade March) and the city of Meade. Golden Downs, Maiden Downs and most of the Meadows stayed Imperial."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "The Conclave sent orders to oppose the Cold Sun",
+     "fix": "The Conclave sent orders to help the Commonwealth and Jarm against the Cold Sun in Lantir",
+     "problem": "scope",
+     "severity": "minor",
+     "source": "wiki/in-character/conclave-sessions/387YE_Winter_Solstice_Conclave_sessions.md : \"We lead the charge to Lantir, to the aid of the Commonwealth. The Cold Sun must be stopped\"",
+     "wiki_says": "The orders went abroad, to aid the Commonwealth and Jarm against Cold Sun in Lantir. The incursion inside the Empire had ended in 386YE, so the bare wording suggests a return the wiki doesn't record."
+    },
+    {
+     "cause": "code",
+     "claim": "Sarangrave was assigned to Urizen",
+     "fix": "Emperor Vesna celebrated the Sarangrave's assignment to Urizen at the Autumn Equinox (or drop it from this season's Pre-Anvil)",
+     "problem": "date",
+     "severity": "minor",
+     "source": "wiki/in-character/senate-sessions/387YE_Autumn_Equinox_Senate_sessions.md : \"The territory of Sarangrave has been assigned to Urizen.\"",
+     "wiki_says": "The Senate assigned the Sarangrave at the Autumn Equinox 387YE, at the previous summit, not between events. The map records the assignment one season late (387YE Winter), which put it in this Pre-Anvil."
+    }
+   ],
+   "hash": "40654e747fe43a1f",
+   "issue": {
+    "agrees": true,
+    "note": "Supported and minor: Rose grow the rushes o' names two regions and puts the city of Meade in Meade March. The input said 'the city of Meade', so the model dropped it. Missed by the issue: the headline 'Jotun overrun Mitwold' overstates two regions out of five; the Conclave's Cold Sun orders were for Lantir abroad; and the Sarangrave assignment was an Autumn Equinox act, which the map files one season late.",
+    "number": 27
+   },
+   "sources": [
+    "wiki/in-character/winds-of-war/Rose_grow_the_rushes_o.md",
+    "wiki/in-character/nations/the-marches/Mitwold.md",
+    "wiki/in-character/winds-of-war/Rubies_in_the_snow.md",
+    "wiki/in-character/conclave-sessions/387YE_Winter_Solstice_Conclave_sessions.md",
+    "wiki/in-character/senate-sessions/387YE_Winter_Solstice_Senate_sessions.md",
+    "wiki/in-character/senate-sessions/387YE_Autumn_Equinox_Senate_sessions.md",
+    "wiki/in-character/military-council-orders/387YE_Winter_Solstice_Military_Council_orders.md",
+    "wiki/in-character/synod-judgements/387YE_Winter_Solstice_Synod_judgements.md",
+    "wiki/in-character/elections/387YE_Winter_Solstice_Imperial_elections.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:388YE Spring": [
+  {
+   "by": "manual, issues #16-27",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "chained",
+     "claim": "Imperial armies drove the Grendel from Redoubt",
+     "fix": "Imperial armies reclaimed Siluri and Naris as the Grendel withdrew from Redoubt",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-war/Deep_blue_sea.md : \"They find the barbarians of the Broken Shore in full retreat.\" ... \"There are few engagements\"; wiki/in-character/winds-of-fortune/Flames_and_the_dark.md : \"the invaders have been driven from Redoubt\"",
+     "wiki_says": "The war report says the Grendel were already in full retreat, with few engagements, and the Empire reclaimed Siluri and Naris. A Wind of Fortune does say they were 'driven from Redoubt', so the wiki is split, but the campaign report itself describes a withdrawal."
+    },
+    {
+     "cause": "input_gap",
+     "claim": "took Thornfen and stormed the Tower of the Skink to end Druj dominion over the Sarangrave",
+     "fix": "Add to At Anvil: the Senate acknowledged the Axou claim to Thornfen and the Tower of the Skink.",
+     "problem": "omitted",
+     "severity": "minor",
+     "source": "wiki/in-character/senate-sessions/388YE_Spring_Equinox_Senate_sessions.md : \"Acknowledge Axou claim to Thornfen\" ... \"Outcome: Passed\"; wiki/in-character/winds-of-war/Other_monstrous_geographies.md : \"the intent to not contest Axou claim to Thornfen, including the Tower of the Skink, and the settlement Sephals\"",
+     "wiki_says": "At this summit the Senate passed an administrative motion acknowledging the Axou claim to Thornfen, the Tower of the Skink and Sephals, under the treaty that brought Axos into the war. At Anvil doesn't mention it."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "challenged a manticore for the Dawnish crown",
+     "fix": "answered a manticore's challenge for the Dawnish crown with a claim of her own",
+     "problem": "wrong",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/The_matter_will_be_done.md : \"I issue a challenge in the name of the Sun for the crown of Dawn!\" and \"Emperor Vesna has laid down her gauntlet to make a claim for the crown\"",
+     "wiki_says": "The manticore, calling itself Earl of the Groves, challenged for the empty crown of Dawn. Vesna answered with a claim of her own. The manticore never held the crown."
+    }
+   ],
+   "hash": "913028c0f9452fea",
+   "issue": {
+    "agrees": true,
+    "note": "Partly supported, and minor. Deep blue sea says the Grendel were 'in full retreat' with 'few engagements', so 'reclaimed as the Grendel withdrew' is the better reading. But Flames and the dark (388YE Spring) says 'the invaders have been driven from Redoubt', so the recap's verb has wiki support, and the error is chained from that input line. Missed by the issue: At Anvil leaves out the passed motion acknowledging the Axou claim to Thornfen and the Tower of the Skink, which qualifies the headline 'Sarangrave freed'. Also, 'challenged a manticore for the Dawnish crown' gets the direction wrong: the manticore challenged and Vesna answered.",
+    "number": 25
+   },
+   "sources": [
+    "wiki/in-character/winds-of-war/Deep_blue_sea.md",
+    "wiki/in-character/winds-of-fortune/Flames_and_the_dark.md",
+    "wiki/in-character/winds-of-war/Other_monstrous_geographies.md",
+    "wiki/in-character/senate-sessions/388YE_Spring_Equinox_Senate_sessions.md",
+    "wiki/in-character/winds-of-fortune/The_matter_will_be_done.md",
+    "wiki/in-character/military-council-orders/388YE_Spring_Equinox_Military_Council_orders.md",
+    "wiki/in-character/elections/388YE_Spring_Equinox_Imperial_elections.md",
+    "wiki/in-character/synod-judgements/388YE_Spring_Equinox_Synod_judgements.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Bastion/Sybella Cross/White Tower": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "The ruins have since been somewhat restored as part of ongoing fortification, though the present watchtower and palisade are a poor shadow of the original walls.",
+     "fix": "Add: In Autumn 385YE the scions of Cold Sun overran the watchtower and raised a strange keep on the ruins; when the Black Thorns and the Gryphon's Pride destroyed them in early 386YE, the tower vanished inside a howling gyre of famine-wind.",
+     "problem": "stale",
+     "severity": "major",
+     "source": "wiki/in-character/winds-of-war/Things_that_burn.md : \"the scions assault the ruins and quickly overwhelm the lone watchtower there\" / \"A new fortification rises, a keep whose harsh angles and strange proportions grate on mortal eyes, topped by a dome of blue-white metal\"; wiki/in-character/winds-of-war/Eclipse.md : \"The White Tower is almost immediately rendered invisible by a wall of spinning, tumbling dust and debris.\"; wiki/in-character/winds-of-fortune/385YE_Winter_Solstice_winds_of_fortune.md : \"Scions claimed the ruins of the White Tower and constructed a fortification\"",
+     "wiki_says": "The Bastion page has not been updated, but the Winds of War have. In Autumn 385YE Cold Sun's Winnowers overwhelmed the lone watchtower and built a strange new keep with a glowing blue-white dome. In early 386YE the Black Thorns and Gryphon's Pride destroyed the Winnowers there. The tower then vanished inside a gyre of famine-wind. Heroes countered the gyre at the Spring Equinox 386YE with Regrow the Land's Heart."
+    }
+   ],
+   "hash": "ab1ab86304fc917b",
+   "sources": [
+    "wiki/in-character/nations/highguard/Bastion.md",
+    "wiki/in-character/winds-of-war/To_the_last_syllable.md",
+    "wiki/in-character/winds-of-fortune/385YE_Winter_Solstice_winds_of_fortune.md",
+    "wiki/in-character/winds-of-war/Things_that_burn.md",
+    "wiki/in-character/winds-of-war/Eclipse.md",
+    "wiki/in-character/winds-of-fortune/386YE_Summer_Solstice_winds_of_fortune.md",
+    "wiki/mixed/titles/Champion_of_Loyalty.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "town:Forest of Ulnak/Deathsgate/Cassad Ûln": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e65a268be35cd961",
+   "sources": [
+    "wiki/in-character/barbarians/Forest_of_Ulnak.md",
+    "wiki/in-character/winds-of-war/A_greater_darkness.md",
+    "wiki/in-character/winds-of-fortune/All_I_ask_of_you.md",
+    "wiki/in-character/winds-of-fortune/Has_reared_himself_a_throne.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Hercynia/Deer's Folly/Bont Goch": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ed35f566f9a684a7",
+   "sources": [
+    "wiki/in-character/nations/navarr/Hercynia.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Hordalant/Kalmar/Foss": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7a219d9c0d60d8a0",
+   "sources": [
+    "wiki/in-character/barbarians/Hordalant.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Liathaven/West Ranging/Silent Stand": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "the pre-Imperial gate in West Ranging that marks one end of the path still stands",
+     "fix": "Silent Stand was a steading in West Ranging, on the far side of Liathaven, linked to Hidden Walk by the Paths of Lan Thuven, a hidden path through the vallorn along an old Terunael road. The Jotun seized and destroyed it; the Empire won the Paths back in 380YE, but they faded away when the vallorn was cleared from the Westwood in 383YE.",
+     "problem": "stale",
+     "severity": "major",
+     "source": "wiki/in-character/nations/navarr/Liathaven.md : \"The Empire recaptured the Paths in Summer 380YE, but as of Summer 383YE they are no more. When the Empire purged the vallorn from the Westwood the Night magic that empowered the Paths faded and unravelled.\"",
+     "wiki_says": "The Paths of Lan Thuven are gone: the Empire recaptured them in Summer 380YE, and when the vallorn was purged from the Westwood in Summer 383YE their Night magic unravelled. The page heading now reads 'Paths of Lan Thuven (Gone)'. Silent Stand itself changed hands several times and is described as ruins. The card's present-tense line implies the hidden path still exists."
+    }
+   ],
+   "hash": "0220af16b39fafa0",
+   "sources": [
+    "wiki/in-character/nations/navarr/Liathaven.md",
+    "wiki/in-character/winds-of-fortune/A_banner_of_Thorns.md",
+    "wiki/in-character/winds-of-war/381YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/381YE_Summer_Solstice_winds_of_war.md",
+    "wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md",
+    "wiki/in-character/winds-of-war/383YE_Summer_Solstice_winds_of_war.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "town:Madruga/Torres/The Spider's Dream": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "74b780bdefae2407",
+   "sources": [
+    "wiki/in-character/nations/the-brass-coast/Madruga.md",
+    "wiki/mixed/titles/Spider-s_Tollkeep.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Miekarova/Perumaki/Razorwatch": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "where it keeps watch over the Razors who dwell in those mountains",
+     "fix": "Razorwatch is a vale at the foot of a mountain in Perumaki, a region of Miekarova. It keeps watch each morning over the Razors, seven spines of black obsidian on the summit; if they stand clear of cloud at sunrise, plaguewulfs are expected to attack along the road, and warnings go out to the vales.",
+     "problem": "wrong",
+     "severity": "major",
+     "source": "wiki/in-character/nations/varushka/Miekarova.md : \"These seven spines of black obsidian stand atop a mountain that shadows the road through Perumaki. An outpost at the foot of the mountain observes the razors each morning\"",
+     "wiki_says": "The Razors are not beings. They are seven spines of black obsidian on top of a mountain. The outpost at its foot watches them each morning: if they are 'unsheathed' (clearly visible at sunrise), plaguewulfs are likely to attack along the road, so warning bells are rung."
+    }
+   ],
+   "hash": "8509de854caaf3a8",
+   "sources": [
+    "wiki/in-character/nations/varushka/Miekarova.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "town:Necropolis/Longbeach/Crown's Quay": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "It houses the offices overseeing the Steel Fist Bourse seat, receives a seasonal ilium delivery from the Sarcophan Delves",
+     "fix": "It housed the offices of the Steel Fist Bourse seat, where the Sarcophan Delves delivered a seasonal parcel of ilium, until they moved to Torfast in Skarsind in 379YE, and it hosts the Kruidenkenner magazjin.",
+     "problem": "stale",
+     "severity": "minor",
+     "source": "wiki/in-character/winds-of-fortune/Land_fit_for_heroes.md : \"The offices of the Steel Fist have been relocated from Crown's Quay to Torfast in Southpine but the bourse seat is otherwise unaffected.\"",
+     "wiki_says": "A 379YE Winter wind of fortune says the Steel Fist offices moved from Crown's Quay to Torfast in Southpine, Skarsind, and that the Sarcophan ilium couriers must now trek across the Empire. No later page says they moved back. The wiki contradicts itself, though: the Necropolis gazetteer and the Steel Fist title page still put the offices at Crown's Quay."
+    }
+   ],
+   "hash": "2dc96987efee6807",
+   "sources": [
+    "wiki/in-character/nations/highguard/Necropolis.md",
+    "wiki/mixed/titles/Steel_Fist.md",
+    "wiki/in-character/winds-of-fortune/Land_fit_for_heroes.md",
+    "wiki/mixed/titles/Kruidenkenner_Trademaster.md"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Sarvos/Foracci/Rodez": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ac0b8062cba267f7",
+   "sources": [
+    "wiki/in-character/nations/the-league/Sarvos.md",
+    "wiki/mixed/titles/Keeper_of_Emilio-s_Herbarium.md",
+    "wiki/mixed/titles/Armarius_of_the_Anvil_Library.md",
+    "wiki/mixed/titles/Custodian_of_the_Pelican_Tower.md",
+    "wiki/in-character/winds-of-fortune/The_tune_without_the_words.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Segura/Sobral Grasses/Anozel": [
+  {
+   "by": "manual sample, seed 28",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "cd382be55d618073",
+   "sources": [
+    "wiki/in-character/nations/the-brass-coast/Segura.md",
+    "wiki/mixed/government/military/Segura_spoils_of_war.md",
+    "wiki/in-character/winds-of-war/Eclipse.md",
+    "wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:The Barrens/The Bleaks/Last Battle Wayhouse": [
+  {
+   "by": "manual, issues #16-27",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "input_gap",
+     "claim": "it serves as a base for reconnaissance and patrols into Druj lands and as a hub linking Navarr steadings and stridings. Its construction angered the local Karass orc sept, prompting extensive negotiation.",
+     "fix": "Built in 386YE in the eastern Bleaks, Last Battle was the first of the grand Navarr wayhouses and served the Navarr as a base for scouting into Druj lands, despite the Karass sept's anger. At the Autumn Equinox 388YE the Senate ceded the wayhouse, and by treaty the Bleaks, to the Karass, and abolished the Keeper of the Last Battle.",
+     "problem": "stale",
+     "severity": "major",
+     "source": "wiki/in-character/senate-sessions/388YE_Autumn_Equinox_Senate_sessions.md : \"Cede the Last Battle Wayhouse to the Karass\" ... \"Passed\" ... \"has been abrogated and will no longer be appointed\" and \"Cede the Bleaks to the Karass sept.\"; wiki/in-character/nations/navarr/Keeper_of_the_Last_Battle.md : \"This title was abrogated by the Senate during the Autumn Equinox 388YE when the wayhouse was ceded to the Karass.\"",
+     "wiki_says": "At the Autumn Equinox 388YE the Senate passed a motion ceding the wayhouse to the Karass and abolished the Keeper of the Last Battle title. The same summit ratified a treaty ceding the whole Bleaks region to the Karass. The negotiation ended in the Karass getting the wayhouse; it is no longer a current Navarr base. The Barrens page, edited 2026-12-04, still describes it in the present tense, and that page was the whole input."
+    }
+   ],
+   "hash": "b6f604305ad6a745",
+   "issue": {
+    "agrees": true,
+    "note": "Supported: 'Cede Last Battle Wayhouse' passed at the 388YE Autumn Senate, and the Keeper page says it describes the pre-cession state. Missed by the issue: the same summit ratified the Karass treaty ceding the whole Bleaks region (see #26), so the fix should mention both. The cause is an input gap: town inputs are only gazetteer passages, and this gazetteer hasn't been updated.",
+    "number": 19
+   },
+   "sources": [
+    "wiki/in-character/nations/dawn/The_Barrens.md",
+    "wiki/in-character/nations/navarr/Keeper_of_the_Last_Battle.md",
+    "wiki/in-character/senate-sessions/388YE_Autumn_Equinox_Senate_sessions.md",
+    "wiki/in-character/senate-sessions/386YE_Autumn_Equinox_Senate_sessions.md",
+    "wiki/in-character/winds-of-fortune/Fear_quickens_the_breath.md",
+    "wiki/in-character/winds-of-fortune/Bedight_in_veils.md",
+    "wiki/in-character/winds-of-war/Root_and_branch.md",
+    "wiki/in-character/winds-of-war/The_dose_makes_the_poison.md",
+    "wiki/in-character/winds-of-fortune/Dream_on.md"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "town:Upwold/Stock March/the Mummers": [
+  {
+   "by": "manual, issues #16-27",
+   "commit": "42b9580",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "model_slip",
+     "claim": "the seventh, called the Pipe",
+     "fix": "the seventh, called the Piper",
+     "problem": "name",
+     "severity": "major",
+     "source": "wiki/in-character/nations/the-marches/Upwold.md : \"The seventh stone stands a short distance outside the ring proper, and is called *the Piper*\"",
+     "wiki_says": "The seventh stone is called the Piper."
+    },
+    {
+     "cause": "model_slip",
+     "claim": "whose patron eternal may be Janon or Sadogua",
+     "fix": "whose patronage passes between Janon and Sadogua, with the Piper's nature changing to match",
+     "problem": "overstated",
+     "severity": "minor",
+     "source": "wiki/in-character/nations/the-marches/Upwold.md : \"the nature of the Piper is said to be tied to whichever eternal serves as the patron of the regio at any given time - Janon or Sadogua\"",
+     "wiki_says": "The patron isn't uncertain: it shifts between Janon and Sadogua over time, and the Piper's nature follows whichever one is patron."
+    }
+   ],
+   "hash": "8f4bb91c257d0880",
+   "issue": {
+    "agrees": true,
+    "note": "Supported: the wiki and the input both say 'the Piper', so the model dropped a letter. Also minor: 'may be Janon or Sadogua' loses that the patronage changes over time.",
+    "number": 18
+   },
+   "sources": [
+    "wiki/in-character/nations/the-marches/Upwold.md"
+   ],
+   "status": "correction_needed"
+  }
+ ]
+}

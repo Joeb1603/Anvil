@@ -1,0 +1,184 @@
+"""Free checks that the AI-written texts say what their sources say (no AI, no cost).
+
+    python3 tests/summary_checks.py            # writes map/summary_checks.md and prints the counts
+    python3 tests/summary_checks.py --strict   # also exits non-zero if any check finds a problem
+
+Layout tests can't see a summary that reads wrongly, so this catches the kinds of mistake the accuracy review found
+(GitHub issues #15-28):
+- names: a name in a summary that its sources never use ("the Pipe" for "the Piper"). Every text is compared with the
+  request its summariser sends today, so a record written from older sources can show up here until it's rewritten;
+- scope: a season recap's headline that takes or loses a whole territory when that season's changes of control cover
+  only some of its regions ("Druj seize Spiral" for two regions);
+- motions: a passed Senate motion ceding or assigning a place with no matching change in the control history (the
+  Bleaks, ceded to the Karass in 388YE Autumn);
+- corrections: a fact pinned in map/summary_corrections.json (with an "expect" phrase) that its record doesn't say;
+- out of date: records whose sources have changed since they were written (listed by type, not as problems: the
+  next summary run rewrites them).
+A problem in a summary needs it written again, or a pinned correction; both cost money, so ask first.
+"""
+import collections
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+MAP = ROOT / "map"
+
+# words that are capitalised but aren't names to look for in the sources
+COMMON = set("""
+A An And As At But By For From If In Into It Its Of On Or So The Their Then There These They This Those To With Within
+While When Where Who Whose Which What After Before During Over Under Each Every Both Some Most Much Many Several Few
+All Any No Not Only Also Although Though Since Until Despite Because Following Once Later Earlier Meanwhile However
+Instead Elsewhere Here Its Her His Him He She We Our You Your I One Two Three Four Five Six Seven Eight Nine Ten
+Spring Summer Autumn Winter Equinox Solstice Anvil Pre-Anvil Empire Imperial Empress Emperor Senate Synod Conclave
+Military Council Senator Senators General Generals Assembly Assemblies Throne Bourse Winds War Fortune Wind Mentioned
+Passing YE Highborn Dawnish Varushkan Varushkans Navarr Marcher Marchers League Leaguer Leaguers Urizen Urizeni Wintermark
+Wintermarker Wintermarkers Freeborn Highguard Orc Orcs Imperial Jotun Druj Grendel Thule Brass Coast Marches Dawn
+Varushka Steinr Suaq Kallavesa Kallavesi Varushkans Navarri Grendel Barbarian Barbarians Council Civil Service
+Way Virtue Virtues Paragon Paragons Exemplar Exemplars Eternal Eternals Realm Realms Herald Heralds Ritual Rituals
+Magic Magician Magicians Archmage Archmages Spring Summer Night Day Autumn Winter Grand Master Masters Order Orders
+Captain Captains Admiral Admirals Army Armies Navy Fleet Fleets Field Marshal Marshals Battle Battles Skirmish Campaign
+North South East West Northern Southern Eastern Western Lord Lady Sir Saint Guard Guards Senate's Imperial's Empire's
+""".split())
+NAME = re.compile(r"(?<![\w'’-])([^\W\d_][\w'’-]*(?:[- ][^\W\d_][\w'’-]*)*)")  # a run of words (any alphabet)
+TAKE = re.compile(r"\b(seize|seizes|seized|take|takes|took|capture|captures|captured|conquer|conquers|conquered|overrun|"
+                  r"overruns|overran|liberate|liberates|liberated|reclaim|reclaims|reclaimed|win|wins|won|fall|falls|"
+                  r"fell|lose|loses|lost)\b", re.I)
+PARTIAL = re.compile(r"\b(part|parts|much|most|half|regions?|corner|foothold|edge|border|south|north|east|west|"
+                     r"two|three|four|five|six|seven)\b", re.I)
+CEDE = re.compile(r"(?i)\b(cede|cedes|ceding|hand over|hands over|give|gives)\b")
+
+
+def records():
+    from mapbuilder.review import records as recs
+    return recs()
+
+
+def current_inputs(kinds):
+    """{record id: (request text with its instructions, current key, stored key)}."""
+    from mapbuilder.review import requests
+    return {i: (r["user"] + "\n" + r["system"], r["key"], r["stored"]) for i, r in requests(kinds).items()}
+
+
+NUMBERS = set("""Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty Thirty Forty Fifty Sixty Seventy
+Eighty Ninety Hundred Thousand Hundreds Thousands Dozens First Second Third Fourth Fifth Sixth Seventh""".split())
+
+
+def names_check(recs, inputs):
+    """Words of names in a text that its sources never use ("the Pipe" when they say "the Piper"). Only texts written
+    from today's sources are checked; a word counts if the sources use it in any case, or (for a longer word) its stem."""
+    problems = []
+    for r in recs:
+        got = inputs.get(r["id"])
+        if not got or got[1] != got[2]:
+            continue  # no request today, or written from older sources: see "out of date"
+        low = got[0].lower().replace("’", "'")
+        missing = []
+        for sent in re.split(r"(?<=[.!?:;—–])\s+|\n|, ", r["text"].replace("’", "'")):
+            for m in NAME.finditer(sent):
+                for i, w in enumerate(re.split(r"'s\b ?| |-", m.group(1))):
+                    w = w.strip("'")
+                    if not w or not w[:1].isupper() or w in COMMON or w in NUMBERS or (m.start() == 0 and i == 0):
+                        continue  # not a name, or a sentence's (or clause's) first word
+                    lw = w.lower()
+                    if re.search(r"(?<![\w'-])" + re.escape(lw) + r"(?![\w-])", low):
+                        continue
+                    if len(w) >= 7 and re.search(r"(?<![\w'-])" + re.escape(lw[:max(5, len(w) - 3)]), low):
+                        continue  # another form of a word the sources use (Holbergers, Sarvosan)
+                    if w not in missing:
+                        missing.append(w)
+        problems += [f"{r['id']}: \"{w}\" isn't in its sources" for w in missing]
+    return problems
+
+
+def scope_check():
+    """Recap headlines that take or lose a whole territory when only some of its regions changed hands."""
+    data = json.loads((MAP / "data.json").read_text())
+    S = data["seasons"]
+    regions = {t["name"]: [x["name"] if isinstance(x, dict) else x for x in t["regions"]] for t in data["territories"]}
+    by_season = collections.defaultdict(lambda: collections.defaultdict(set))
+    for c in data["control"]["changes"]:
+        if c.get("np") or c["kind"] == "status":
+            continue
+        by_season[c["s"]][c["t"]] |= set(regions.get(c["t"], [])) if not c.get("r") else {c["r"]}
+    recaps = json.loads((MAP / "season_summaries.json").read_text())
+    problems = []
+    for season, x in recaps.items():
+        h = x.get("h") or ""
+        if season not in S or not TAKE.search(h) or PARTIAL.search(h):
+            continue
+        i = S.index(season)
+        for t, rs in regions.items():
+            if not re.search(r"(?<![\w'’-])" + re.escape(t) + r"(?![\w'’-])", h) or not rs:
+                continue
+            moved = by_season[i].get(t, set())
+            if moved and len(moved) < len(rs):
+                problems.append(f"recap:{season}: headline \"{h}\" takes all of {t}, but that season's changes of "
+                                f"control cover {len(moved)} of its {len(rs)} regions ({', '.join(sorted(moved))})")
+    return problems
+
+
+def motions_check():
+    """Passed decisions that cede or hand a place to someone, with no change of control for it within a season."""
+    from mapbuilder.sources import decisions_naming
+    data = json.loads((MAP / "data.json").read_text())
+    S = data["seasons"]
+    idx = {s: i for i, s in enumerate(S)}
+    regions = {t["name"]: [x["name"] if isinstance(x, dict) else x for x in t["regions"]] for t in data["territories"]}
+    changes = collections.defaultdict(list)
+    for c in data["control"]["changes"]:
+        changes[c["t"]].append(c)
+    problems = []
+    for t, rs in regions.items():
+        for d in decisions_naming(t):
+            if d["status"] not in ("Passed",) or not CEDE.search(d["head"]) or d["e"] not in idx:
+                continue
+            # the land itself ceded ("cede the Bleaks to the Karass"), not a building or landmark in it
+            named = [r for r in rs if re.search(r"(?i)\b(?:cede|cedes|ceding|hand over|give)\s+(?:all of\s+|the region of\s+)?"
+                                                + re.escape(r) + r"(?![\w'’-])", d["head"] + "\n" + d["text"])]
+            if not named:
+                continue  # a town or landmark in it, not the land itself
+            i = idx[d["e"]]
+            ok = all(any(abs(c["s"] - i) <= 1 and c.get("r") in (r, None) for c in changes[t]) for r in named)
+            if not ok:
+                problems.append(f"{d['e']} {d['title']}: \"{d['head']}\" passed, naming {', '.join(named)} ({t}), "
+                                "but the control history has no change there that season")
+    return problems
+
+
+def corrections_check(recs):
+    p = MAP / "summary_corrections.json"
+    pinned = json.loads(p.read_text()) if p.exists() else {}
+    text = {r["id"]: r["text"] for r in recs}
+    problems = []
+    for rid, facts in pinned.items():
+        for f in facts:
+            if rid not in text:
+                problems.append(f"{rid}: pinned correction for a record that doesn't exist")
+            elif f.get("expect") and f["expect"].lower() not in text[rid].lower():
+                problems.append(f"{rid}: doesn't say \"{f['expect']}\" ({f['fact']})")
+    return problems
+
+
+def main(argv):
+    strict = "--strict" in argv
+    recs = records()
+    inputs = current_inputs({"event", "fight", "town", "place", "recap"})
+    stale = collections.Counter(r["id"].split(":", 1)[0] for r in recs
+                                if r["id"] in inputs and inputs[r["id"]][1] != inputs[r["id"]][2])
+    found = {"names": names_check(recs, inputs), "scope": scope_check(), "motions": motions_check(),
+             "corrections": corrections_check(recs)}
+    lines = ["# Summary checks", "", "Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.", "",
+             "Out of date (sources changed since written; the next summary run rewrites them): "
+             + (", ".join(f"{k} {v}" for k, v in sorted(stale.items())) or "none"), ""]
+    for k, ps in found.items():
+        lines += [f"## {k} ({len(ps)})", ""] + [f"- {p}" for p in ps] + [""]
+    (MAP / "summary_checks.md").write_text("\n".join(lines), encoding="utf-8")
+    print(" | ".join(f"{k}: {len(v)}" for k, v in found.items()) + " | out of date: " + (dict(stale) and str(dict(stale)) or "none"))
+    return 1 if strict and any(found.values()) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

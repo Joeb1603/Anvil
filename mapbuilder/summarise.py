@@ -26,6 +26,7 @@ import time
 from scraper.common import DATA, ROOT, read_json
 
 from .geometry import MAP_DIR
+from .sources import corrections_block
 
 MODEL = "claude-opus-5-5"
 EFFORT = os.environ.get("SUMMARY_EFFORT", "high")
@@ -49,6 +50,11 @@ Write:
 Rules:
 - Use only what the page says. Never invent outcomes, numbers or names. If the page is a proposal or an opportunity, say so rather than presenting it as having happened.
 - Write in British English, in the setting's own terms (Imperial nations, territories, regions, the Senate, the Synod, Winds of War and Fortune). Out-of-character notes may be used for facts but say nothing about the game's mechanics unless they are the point of the page.
+- Keep the page's scope and numbers exact: a region is not a territory, "much of", "more than half" or "two regions of" is not all of it, and five regions are five regions, not "several territories". A raid or a camp is not a conquest.
+- Keep the page's own verbs and certainty: troops that withdrew or abandoned a place were not "driven out"; "may" or "could" is not "likely" or "will"; a report written in the present tense is what was true that season.
+- For Senate, Synod and Conclave decisions, only a motion marked passed (or a judgement upheld) happened; say plainly when one failed, was vetoed or was withdrawn. Who proposed or voted for something is a passing mention.
+- Nothing is "the first" or "the last" unless the page says so.
+- Copy every name exactly as the page spells it.
 - Return every listed nation, territory and region exactly once, using the names exactly as given."""
 
 SCHEMA = {
@@ -108,10 +114,11 @@ def jobs() -> list[dict]:
             places.append({"territory": t, "regions": rs, "held_by": [names.get(h, h) for h in hs if h != "unknown"]})
             nations |= {h for h in hs if h in IMPERIAL or h in BARBARIAN}
         nations |= {n for n in IMPERIAL + BARBARIAN if re.search(r"(?<![\w'-])" + re.escape(n) + r"(?![\w'-])", text)}
-        key = hashlib.sha1(json.dumps([info.get("revision"), places, sorted(nations), PROMPT_VERSION],
-                                      sort_keys=True).encode()).hexdigest()[:16]
+        fixed = corrections_block("event:" + e["ti"])
+        key = hashlib.sha1(json.dumps([info.get("revision"), places, sorted(nations), PROMPT_VERSION]
+                                      + ([fixed] if fixed else []), sort_keys=True).encode()).hexdigest()[:16]
         out.append({"title": e["ti"], "season": S[e["s"]], "type": e["ty"], "text": text, "places": places,
-                    "nations": sorted(nations), "key": key})
+                    "nations": sorted(nations), "key": key, "fixed": fixed})
     return out
 
 
@@ -122,7 +129,7 @@ def request(job: dict) -> dict:
             "Territories to cover (with who held them that season):\n" +
             ("\n".join(f"- {p['territory']} (held by {', '.join(p['held_by']) or 'unknown'})" for p in job["places"]) or "none") +
             "\nRegions to cover (Territory/Region):\n" + ("\n".join(f"- {r}" for r in regions) or "none") +
-            "\n\n<page>\n" + job["text"] + "\n</page>")
+            "\n\n<page>\n" + job["text"] + "\n</page>" + job.get("fixed", ""))
     return {
         "model": MODEL,
         "max_tokens": 32000,

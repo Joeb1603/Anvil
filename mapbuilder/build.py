@@ -26,7 +26,7 @@ BARBARIAN_OTHER = {"Lasambrian orcs", "Barrens orcs", "Great Forest Orcs"}  # ba
 def control_files():
     """Campaign-report readings in map/control_raw/, oldest first. territories.json (territory pages)
     and meta.json are handled separately; later files are named after the season they start at."""
-    files = [f for f in (MAP_DIR / "control_raw").glob("*.json") if f.stem not in ("territories", "meta")]
+    files = [f for f in (MAP_DIR / "control_raw").glob("*.json") if f.stem not in ("territories", "meta", "not_fighting")]
     return sorted(files, key=lambda f: (len(f.stem) > 1, f.stem))
 
 
@@ -245,7 +245,7 @@ def load_control(terr, regions, seasons, pages):
                     history.append({"y": int(y.group(1)), "t": name, "u": entry["u"],
                                     "tx": f"{where} passes to {entry['h']}. {entry['note']}".strip()})
                 elif y and f"{y.group(1)}YE Spring" in idx:  # year known, season not: listed, not painted
-                    changes.append({**entry, "s": idx[f"{y.group(1)}YE Spring"], "np": 1, "conf": "low",
+                    changes.append({**entry, "s": idx[f"{y.group(1)}YE Spring"], "np": 1, "yo": 1, "conf": "low",
                                     "note": (entry["note"] + " Season within the year not stated.").strip()})
     for f in control_files():
         era = f.stem
@@ -269,7 +269,8 @@ def load_control(terr, regions, seasons, pages):
             changes.append({"t": name, "r": region, "h": holder, "ph": prev_holder, "s": idx[c["event"]],
                             "kind": c.get("kind") or "other", "note": c.get("note") or "",
                             "conf": c.get("confidence") or "medium", "src": src,
-                            "u": pages.get(src, {}).get("source"), "from": "winds of war"})
+                            "u": pages.get(src, {}).get("source"), "from": "winds of war",
+                            **({"hand": 1} if era == "corrections" else {})})
     for c in changes:
         note = c["note"].lower()
         if c["kind"] == "status" and c["h"] == "Unknown":  # "controller unclear" adds nothing: keep the last known
@@ -754,10 +755,15 @@ def contested(state, seasons, events, changes, orders, regions):
     out = {}
     add = lambda t, r, i, why: out.setdefault(t, {}).setdefault(r, {}).setdefault(i, []).append(why) if why not in out.get(t, {}).get(r, {}).get(i, []) else None
     for c in changes:
-        if c.get("kind") in FIGHT_KINDS and not c.get("nf") and c["t"] in regions:
+        # a change dated only to its year ("early in 377YE") is history, not fighting in a particular season
+        if c.get("kind") in FIGHT_KINDS and not c.get("nf") and not c.get("yo") and c["t"] in regions:
             for r in ([c["r"]] if c.get("r") else regions[c["t"]]):
                 if r in regions[c["t"]]:
                     add(c["t"], r, c["s"], c.get("src") or "Changes of control")
+    first_orders = min(orders) if orders else len(seasons)
+    armies = known_armies() if first_orders else []
+    # report sections the rule above reads as fighting, checked by hand and found not to be (map/control_raw/not_fighting.json)
+    not_fighting = {(x["event"], x["territory"]) for x in read_json(ROOT / "map/control_raw/not_fighting.json")}
     for e in war_reports(events):
         i = idx[e["event"]]
         for t, rs in e["places"].items():
@@ -765,6 +771,56 @@ def contested(state, seasons, events, changes, orders, regions):
                 for r in (rs or regions[t]):
                     if r in regions[t]:
                         add(t, r, i, e["title"])
+        # Before the archived orders pages begin there's no record of where armies were sent, so a report section about
+        # Imperial armies fighting in a territory counts by itself (Hahnmark 386YE Summer: the Tower of the Eagle, with no
+        # change of hands); see report_fighting for the test.
+        if i < first_orders - 1 and armies:
+            for t, r in report_fighting(e, regions, armies):
+                if (seasons[i], t) not in not_fighting:
+                    add(t, r, i, e["title"])
+    return out
+
+
+def known_armies() -> list:
+    """Imperial army names, from the archived Military Council orders pages (each army is a "### " heading)."""
+    import re
+    names = set()
+    for f in (ROOT / "wiki").glob("**/*Military_Council_orders.md"):
+        names |= {h.strip() for h in re.findall(r"(?m)^### (.+)$", f.read_text(encoding="utf-8"))}
+    return sorted(n for n in names if len(n) > 3)
+
+
+def report_fighting(e, regions, armies):
+    """[(territory, region)] a Wind of War page reports Imperial armies fighting in, section by section."""
+    import re
+    from scraper.common import DATA, read_json
+    from .events import name_rx
+    from .regions import page_body
+    pages = report_fighting.pages = getattr(report_fighting, "pages", None) or read_json(DATA / "pages.json")
+    info = pages.get(e["title"])
+    if not info:
+        return []
+    army_rx = re.compile(r"(?<![\w'’-])(?:the )?(" + "|".join(re.escape(a) for a in armies) + r")(?![\w'’-])")
+    fight_rx = re.compile(r"(?i)\b(battle|attack|assault|fight|fought|clash|siege|besieg|invad|slaughter|casualt|killed|"
+                          r"offensive|skirmish|raid)")
+    out = []
+    for sec in re.split(r"(?m)^## ", page_body(info))[1:]:
+        head = sec.split("\n", 1)[0]
+        if re.match(r"(?i)(game information|participation|further reading|conjunctions|battles?\b|skirmish|overview|"
+                    r"interlude)", head):
+            continue  # rules, tables, lists and stories, not the report itself
+        if not army_rx.search(sec) or len(fight_rx.findall(sec)) < 4:
+            continue  # no Imperial army there, or no fighting
+        # the territory the section is about: named in its heading, or named (with its regions) most often and at least
+        # six times; a passing mention (where an army was raised, a neighbour) doesn't count
+        count = {t: len(name_rx(t).findall(sec)) + sum(len(name_rx(r).findall(sec)) for r in regions[t])
+                 for t in e["places"] if t in regions}
+        top = max(count.values(), default=0)
+        for t, n in count.items():
+            in_head = name_rx(t).search(head) or any(name_rx(r).search(head) for r in regions[t])
+            if in_head or (n == top and n >= 6):
+                named = [r for r in regions[t] if name_rx(r).search(sec)]
+                out += [(t, r) for r in (named or regions[t])]
     return out
 
 
@@ -822,12 +878,23 @@ def armies_sent(seasons, events, orders):
 
 def reconcile(ctl, regions, seasons, pages):
     """Where a territory page states today's holder and no dated change explains it, record the
-    change at the final season, marked as undated."""
+    change at the final season, marked as undated.
+
+    A hand-checked correction (control_raw/corrections.json) dated from a decision or report outranks a territory
+    page that hasn't caught up with it: the Senate ceded the Bleaks to the Karass in 388YE Autumn, and The Barrens page
+    still says Dawn."""
     added = []
     state = ctl["state"]
+    last = {}
+    for c in ctl["changes"]:
+        if c.get("r") and not c.get("np"):
+            last[(c["t"], c["r"])] = c
     for t, now in ctl["now"].items():
         for r in [x for x in state[t] if x] or [""]:
             want = now.get(r, now.get(""))
+            fixed = last.get((t, r))
+            if fixed and fixed.get("hand") and fixed.get("conf") == "high":
+                continue
             if want and want != state[t][r][-1]:
                 added.append({"t": t, "r": r or None, "h": want, "s": len(seasons) - 1, "kind": "other", "conf": "low",
                               "note": "Holder today according to the territory page. When it changed is not recorded.",

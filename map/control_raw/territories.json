@@ -1722,31 +1722,22 @@
     "note": "Falls almost unnoticed outside the Brass Coast."
    },
    {
-    "when": "377YE Winter",
+    "when": "378YE Spring",
     "region": "Sobral Grasses",
     "holder": "The Brass Coast",
     "previous_holder": "Lasambrian orcs",
     "kind": "liberated",
     "confidence": "high",
-    "note": "Offensive by the Red Wind Corsairs and Hounds of Glory."
+    "note": "Offensive by the Red Wind Corsairs and Hounds of Glory. The page says 'the Winter of 377YE', the campaign after the Winter Solstice, reported at the Spring Equinox 378YE."
    },
    {
-    "when": "377YE Winter",
+    "when": "378YE Spring",
     "region": "Anozeseri",
     "holder": "The Brass Coast",
     "previous_holder": "Lasambrian orcs",
     "kind": "liberated",
     "confidence": "high",
-    "note": "Farms freed in the same offensive."
-   },
-   {
-    "when": "377YE Winter",
-    "region": "Iron Plains",
-    "holder": "The Brass Coast",
-    "previous_holder": "Lasambrian orcs",
-    "kind": "liberated",
-    "confidence": "medium",
-    "note": "Invaders forced to retreat across the plains."
+    "note": "Farms freed in the same offensive (the Winter 377YE campaign, reported at the Spring Equinox 378YE)."
    },
    {
     "when": "378YE Summer",

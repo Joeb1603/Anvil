@@ -1,13 +1,13 @@
 {
  "failures": [],
- "warnings": [],
- "accepted": [
+ "warnings": [
   {
-   "check": "previous-holder",
-   "key": "Bregasland/Grey Fens@384YE Summer",
-   "msg": "Grey Fens, Bregasland: 384YE Summer Solstice winds of war says The Marches held it before 384YE Summer, but the map has Jotun.",
-   "reason": "The 384YE Summer overview restates the Jotun conquest the spring report had already recorded (383YE Autumn)."
-  },
+   "check": "summary-missing",
+   "key": "count",
+   "msg": "71 of 2040 events have no written summary yet (e.g. 376YE Winter Solstice Senate sessions, 377YE Spring Equinox Senate sessions, 377YE Summer Solstice Senate sessions); run the 'Summarise events' workflow."
+  }
+ ],
+ "accepted": [
   {
    "check": "previous-holder",
    "key": "Kahraman/Serra Briante@380YE Autumn",

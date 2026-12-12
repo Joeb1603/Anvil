@@ -19,22 +19,27 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 
 from .geometry import MAP_DIR
+from .sources import corrections_block
+from .sources import decision_status, decisions_of
 from .summarise import used, BATCH_DISCOUNT, BUDGET, COST, EFFORT, MODEL, PRICE, cost_of, load, save
 
-PROMPT_VERSION = 3
+MAX_MOTION = 320  # characters of each Senate decision given to a recap
+
+PROMPT_VERSION = 4
 OUT = MAP_DIR / "season_summaries.json"
 PENDING = MAP_DIR / "season_summaries_batch.json"
 
 SYSTEM = """You write the summary of one season for an interactive map of the Empire LARP setting. Each season runs from the end of one event to the end of the next, and its summary has two parts: Pre-Anvil, what happened since the last event and what players needed to know going in; and At Anvil, what was decided at the event itself.
 
-You are given, as one-line overviews:
-- before_the_event: the pages published before the event (Winds of War on the campaigns fought since the last event, Winds of Fortune on how the last event's decisions turned out and on new news, threats and opportunities, and the interlude);
-- changes_of_control: who took which territory or region in the campaigns since the last event;
-- at_the_event: what was decided at the event (Senate motions, Synod judgements, Conclave sessions, Military Council orders, elections and so on);
+You are given:
+- before_the_event: a short description of each page published before the event (Winds of War on the campaigns fought since the last event, Winds of Fortune on how the last event's decisions turned out and on new news, threats and opportunities, and the interlude);
+- changes_of_control: who took which territory or region since the last event, and how (conquered, liberated, ceded, assigned...);
+- at_the_event: what was decided at the event: the Senate's motions in their own words, each marked Passed or Failed, and a short description of each other page (Synod judgements, Conclave sessions, Military Council orders, elections and so on);
 - armies_sent (only while this season's Winds of War are not out yet): where the Military Council sent the armies at the last event, with each army's order. That fighting is under way during this season, but its results are not reported yet.
 
 Write:
@@ -42,7 +47,14 @@ Write:
 - going_in: two to four sentences, about 50 to 90 words: what happened since the last event and the situation as this one began. When armies_sent is given, say briefly where the armies were sent at the last event (the main campaigns, with how many armies) and that their results are not yet reported; never guess how they are going. Campaigns and territory won or lost first, then the most important results of the last event's decisions, then the main threats and the major opportunities on offer (a Sentinel Gate opening, an eternal's offer, a commission, an expedition).
 - what_happened: three to five sentences, about 70 to 120 words: the most significant decisions made at the event itself (where the armies were ordered, the Senate's motions, Synod judgements, Conclave declarations, elections), and nothing that happened afterwards: their results belong to the next season. Never guess how anything turned out. If nothing decided at the event is recorded, return an empty string.
 
-Pick what matters; never try to list everything. Use only what you are given. Never invent names, numbers or outcomes; if something was proposed or threatened, say so rather than presenting it as done. Plain, neutral British English, in the setting's own terms. No headings, lists or markdown."""
+Pick what matters; never try to list everything. Use only what you are given. Never invent names, numbers or outcomes; if something was proposed or threatened, say so rather than presenting it as done. Plain, neutral British English, in the setting's own terms. No headings, lists or markdown.
+
+Precision matters more than brevity:
+- Keep scope exact. A region is not a territory: if only some regions of a territory changed hands, name them or say "part of" (never "seize Spiral" when two of its regions fell). Keep "much of", "most of" and "parts of" as given, in the headline too.
+- Keep the source's verbs: withdrew, abandoned, ceded or handed over are not "drove out", "conquered" or "liberated".
+- A territory returning to Imperial control while some regions stay in enemy hands must say so.
+- A Senate motion is a decision only if it Passed; mention a failed one only if it matters, and say it failed. A motion's numbers and places are as worded (five named regions are "five regions", not "several territories").
+- Say nothing is the first, last or only one of its kind unless the text says so."""
 
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["headline", "going_in", "what_happened"],
           "properties": {"headline": {"type": "string"}, "going_in": {"type": "string"},
@@ -57,18 +69,32 @@ def jobs() -> list[dict]:
     names = {h["id"]: h["name"] for h in data["holders"]}
     real = data.get("real") or []
     def line(e):
-        o = (summ.get(e["ti"]) or {}).get("o") or e.get("ex") or ""
+        # each page's fuller description (about 110 words), not its one-line overview: every step of summarising
+        # loses precision ("much of Spiral" became "seize Spiral")
+        x = summ.get(e["ti"]) or {}
+        o = x.get("d") or x.get("o") or e.get("ex") or ""
         return f"- [{e['ty']}] {e['ti']}: {o}".strip()
+
+    def at_lines(e):
+        """The Senate's decisions in their own words, each with whether it passed; other pages as one line each."""
+        if re.search(r"(?i)senate sessions", e["ti"]) and decisions_of(e["ti"]):
+            out = [f"- [Senate sessions] {e['ti']}:"]
+            for head, text in decisions_of(e["ti"]):
+                motion = re.sub(r"\s+", " ", text)
+                motion = motion if len(motion) <= MAX_MOTION else motion[:MAX_MOTION].rsplit(" ", 1)[0] + " …"
+                out.append(f"  - {head} ({decision_status(text) or 'outcome not recorded'}): {motion}")
+            return out
+        return [line(e)]
     by = [[] for _ in S]
     for e in data["events"]:
         by[e["s"]].append(e)
     out = []
     for i, season in enumerate(S):
         before = [line(e) for e in by[i] if e["ty"] in BEFORE]
-        at = [line(e) for e in by[i] if e["ty"] not in BEFORE]
+        at = [x for e in by[i] if e["ty"] not in BEFORE for x in at_lines(e)]
         ch = []
         for c in data["control"]["changes"]:
-            if c["s"] != i or c["kind"] == "status":
+            if c["s"] != i or c["kind"] == "status" or c.get("yo"):  # a change known only to its year isn't this season's
                 continue
             where = c["t"] + (f"/{c['r']}" if c.get("r") else "")
             was = f" from {names.get(c['ph'], c['ph'])}" if c.get("ph") else ""
@@ -78,12 +104,14 @@ def jobs() -> list[dict]:
         war = any(e["ty"] == "Wind of War" for e in by[i])  # only while none of the season's war reports is out
         for t, armies in sorted(((data.get("sent") or {}).get(str(i)) or {}).items() if not war else [], key=lambda x: -len(x[1])):
             sent.append(f"- {t}: {len(armies)} arm{'y' if len(armies) == 1 else 'ies'} (" + ", ".join(f"{x['a']}: {x['x']}" for x in armies) + ")")
-        job = {"season": season, "i": i, "real": re_["n"] if re_ else "", "before": before, "at": at,
+        job = {"season": season, "i": i, "first": S[0], "real": re_["n"] if re_ else "", "before": before, "at": at,
                "changes": ch, "due": "", "sent": sent}
         if re_ and re_.get("d") and not at:  # the event is still to come
             a, z = (datetime.date.fromisoformat(x) for x in re_["d"])
             job["due"] = (f"{a.day}–{z.day} {z:%B %Y}" if a.month == z.month else f"{a.day} {a:%B} – {z.day} {z:%B %Y}")
-        job["key"] = hashlib.sha1(json.dumps([before, at, ch, PROMPT_VERSION] + ([job["due"]] if job["due"] else []) + ([sent] if sent else [])).encode()).hexdigest()[:16]
+        job["fixed"] = corrections_block("recap:" + S[i])
+        job["key"] = hashlib.sha1(json.dumps([before, at, ch, PROMPT_VERSION] + ([job["due"]] if job["due"] else []) + ([sent] if sent else [])
+                                             + ([job["fixed"]] if job["fixed"] else [])).encode()).hexdigest()[:16]
         if before or at or ch:
             out.append(job)
     return out
@@ -94,11 +122,12 @@ def request(job: dict) -> dict:
         return f"<{tag}>\n" + ("\n".join(lines) or none) + f"\n</{tag}>"
     user = "\n\n".join([
         f"Season: {job['season']}" + (f" (the {job['real']} event)" if job["real"] else "")
+        + f" (the archive's seasons run from {job['first']}; this is season {job['i'] + 1} of them)"
         + (f"\n\nThis event is due on {job['due']} and had not been held when these pages were collected. Write "
            "Pre-Anvil as the season so far (more pages usually appear in the weeks before an event), say when the "
            "event is due, and return what_happened empty." if job["due"] else ""),
         part("before_the_event", job["before"]), part("changes_of_control", job["changes"]),
-        part("at_the_event", job["at"])] + ([part("armies_sent", job["sent"])] if job.get("sent") else []))
+        part("at_the_event", job["at"])] + ([part("armies_sent", job["sent"])] if job.get("sent") else [])) + job.get("fixed", "")
     return {"model": MODEL, "max_tokens": 16000,
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": user}],

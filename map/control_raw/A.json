@@ -8,7 +8,7 @@
   "kind": "liberated",
   "source": "377YE Winter Solstice winds of war",
   "confidence": "medium",
-  "note": "Last Thule forces flee to Otkodov; Winterfolk return. Regions not named."
+  "note": "The Summer Storm, the Imperial Orc army, drives the last Thule forces out to Otkodov; Winterfolk return. Held for Wintermark, to which the Senate had assigned the reclaimed territory at the Autumn Equinox 377YE (Assignment of Skarsind). Regions not named."
  },
  {
   "event": "377YE Winter",
@@ -163,6 +163,17 @@
   "source": "378YE Spring Equinox winds of war",
   "confidence": "medium",
   "note": "Relief force drives Lasambrians out and reclaims farms."
+ },
+ {
+  "event": "378YE Spring",
+  "territory": "Segura",
+  "region": "Sobral Grasses",
+  "holder": "The Brass Coast",
+  "previous_holder": "Lasambrian orcs",
+  "kind": "liberated",
+  "source": "378YE Spring Equinox winds of war",
+  "confidence": "medium",
+  "note": "The Hounds of Glory and the Red Wind Corsairs drive the Lasambrians from the walls of Anozel and burn their camps in the Sobral Grasses. The Segura page dates this offensive 'the Winter of 377YE', the campaign after the Winter Solstice; the Freeborn had held Sobral and Anozel throughout."
  },
  {
   "event": "378YE Spring",
@@ -789,7 +800,7 @@
   "kind": "conquered",
   "source": "379YE Spring Equinox winds of war",
   "confidence": "high",
-  "note": "Fortress stormed and destroyed; plains swept clear."
+  "note": "Taken for the Empire: League catapults and Urizen sentinels open a breach for the Summer Storm and the Bounders, the fortress is destroyed, and the Wolves of War and the Seventh Wave sweep the plains. The League holds it from the Senate's assignment at this summit."
  },
  {
   "event": "379YE Spring",
@@ -800,7 +811,7 @@
   "kind": "conquered",
   "source": "379YE Spring Equinox winds of war",
   "confidence": "high",
-  "note": "Taken with its ruined mine pits."
+  "note": "Taken for the Empire with its ruined mine pits, the Summer Storm leading the assault and the Golden Sun securing the ground. The League holds it from the Senate's assignment at this summit."
  },
  {
   "event": "379YE Spring",
@@ -811,7 +822,7 @@
   "kind": "conquered",
   "source": "379YE Spring Equinox winds of war",
   "confidence": "high",
-  "note": "Druj making a stand in the marsh are slaughtered."
+  "note": "Taken for the Empire: Druj making a stand in the marsh are slaughtered. The League holds it from the Senate's assignment at this summit."
  },
  {
   "event": "379YE Spring",
@@ -822,7 +833,7 @@
   "kind": "liberated",
   "source": "379YE Spring Equinox winds of war",
   "confidence": "high",
-  "note": "Five of seven regions Imperial; territory regained, awaiting Senate assignment."
+  "note": "Five of seven regions Imperial and the territory regained, by the League's Wolves of War with three Marcher armies, the Summer Storm, the Citadel Guard and Seventh Wave, and the Golden Sun; the report awaits the Senate, which assigns Holberg to the League at this summit."
  },
  {
   "event": "379YE Spring",
@@ -1064,7 +1075,7 @@
   "kind": "conquered",
   "source": "379YE Autumn Equinox winds of war",
   "confidence": "medium",
-  "note": "Jotun rout Lasambrians and control over half the territory; regions not named."
+  "note": "The Jotun rout the Lasambrians and take more than half of Reinos, so it becomes Jotun territory. The report names no regions, so the whole territory is shown Jotun from here; which regions held out, and for how long, is not reported. The Hierro remnant flees into Segura this season (The dead tree gives no shelter)."
  },
  {
   "event": "380YE Winter",

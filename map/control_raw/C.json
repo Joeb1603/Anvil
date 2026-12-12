@@ -1,14 +1,14 @@
 [
  {
-  "event": "386YE Winter",
+  "event": "386YE Autumn",
   "territory": "Feroz",
   "region": null,
   "holder": "The Brass Coast",
   "previous_holder": null,
   "kind": "assigned",
-  "source": "Over western hills",
-  "confidence": "low",
-  "note": "Passing mention of a recent Senate assignment; receiving nation inferred, not stated."
+  "source": "386YE Autumn Equinox Senate sessions",
+  "confidence": "high",
+  "note": "The Senate assigns Feroz to the Brass Coast at the Autumn Equinox 386YE (Assign Feroz, a procedural motion), after Imperial armies retook three of its five regions. Over western hills (Winter 386YE) calls it the recent assignment of Feroz."
  },
  {
   "event": "386YE Winter",
@@ -651,15 +651,15 @@
   "note": "Bulk of remaining Druj forces concentrated here."
  },
  {
-  "event": "387YE Winter",
+  "event": "387YE Autumn",
   "territory": "Sarangrave",
   "region": null,
   "holder": "Urizen",
   "previous_holder": null,
   "kind": "assigned",
-  "source": "Fire and the flood",
+  "source": "387YE Autumn Equinox Senate sessions",
   "confidence": "high",
-  "note": "Senate has granted the territory to Urizen; fighting continues."
+  "note": "The Senate assigns the Sarangrave to Urizen at the Autumn Equinox 387YE (Assign Sarangrave); the senator is elected at the Winter Solstice. Fire and the flood (Winter 387YE) reports the fighting continuing."
  },
  {
   "event": "387YE Winter",
@@ -1275,7 +1275,7 @@
   "kind": "conquered",
   "source": "Even darkness must pass",
   "confidence": "high",
-  "note": "Claimed by Imperial armies; territory not yet assigned."
+  "note": "Claimed by Imperial armies before the summit, while the territory was not yet assigned; the Senate assigns the Sarangrave to Urizen at this Autumn Equinox."
  },
  {
   "event": "387YE Autumn",

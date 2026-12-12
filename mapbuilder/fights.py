@@ -168,10 +168,13 @@ def territory_sections(ar: Archive, pages, terr: str, tpath: str, regions=()):
                 continue
             if lv != 2 and not (lv == 3 and rx[terr].search(hd)):
                 continue
-            score = 100 if any(rx[n].search(hd) for n in names) else 0
-            if tname:
-                score += 10 * len(re.findall(r"\]\([^)]*" + re.escape(tname) + r"(#[^)]*)?\)", body))
-            score += 3 * len(rx[terr].findall(body)) + sum(len(rx[n].findall(body)) for n in names[1:])
+            heading = any(rx[n].search(hd) for n in names)
+            links = len(re.findall(r"\]\([^)]*" + re.escape(tname) + r"(#[^)]*)?\)", body)) if tname else 0
+            said = len(rx[terr].findall(body)) + sum(len(rx[n].findall(body)) for n in names[1:])
+            # a passing mention ("the deep woods of Casinea" in a report on Liathaven) doesn't make a section about it
+            if not (heading or links or said >= 2):
+                continue
+            score = 100 * heading + 10 * links + 3 * len(rx[terr].findall(body)) + sum(len(rx[n].findall(body)) for n in names[1:])
             if score:
                 out.append((-score, len(out), p, hd, clean(body)))
     return [x[2:] for x in sorted(out)]
@@ -279,6 +282,9 @@ def build(data=None) -> list[dict]:
             for q, hd, body in territory_sections(ar, pages, t, terr_path.get(t, ""), regs)[:6]:
                 result.append(f"[The report of this season's fighting: the Wind of War \"{q['title']}\", the section \"{hd}\"]\n"
                               + words(body, 1000))
+            if t in fought and not result:
+                result.append(f"No section of this season's Winds of War is about {t}: the map records fighting there from "
+                              + (", ".join(srcs) or "its changes of control") + ", but no report of how it went.")
             if t not in fought:
                 setup.append("No Wind of War reporting this fighting has been published yet." if i == len(S) - 1 else
                              f"This season's Winds of War have been published and report no fighting in {t}: the armies "
@@ -292,14 +298,14 @@ def build(data=None) -> list[dict]:
                         break
             ctl = []
             for c in data["control"]["changes"]:
-                if c["t"] == t and c["s"] == i and c.get("kind") != "status":
+                if c["t"] == t and c["s"] == i and c.get("kind") != "status" and not c.get("yo"):
                     where = c["t"] + (f"/{c['r']}" if c.get("r") else "")
                     was = f" from {names.get(c['ph'], c['ph'])}" if c.get("ph") else ""
                     ctl.append(f"- {where}: {c.get('kind', 'changed hands')}, now held by {names.get(c['h'], c['h'])}{was}"
                                + (f" ({c['note']})" if c.get("note") else ""))
             if ctl:
                 result.append("Changes of control this season (the map's record):\n" + "\n".join(ctl))
-            nxt = [c for c in data["control"]["changes"] if c["t"] == t and c["s"] == i + 1 and c.get("kind") != "status"]
+            nxt = [c for c in data["control"]["changes"] if c["t"] == t and c["s"] == i + 1 and c.get("kind") != "status" and not c.get("yo")]
             # the next season's report on this territory: how it turned out, or what the armies found
             for q, hd, body in territory_sections(ar, wars(i + 1), t, terr_path.get(t, ""), regs)[:2]:
                 later.append(f"[From the next season's Wind of War \"{q['title']}\", the section \"{hd}\"]\n" + words(body, 900))
