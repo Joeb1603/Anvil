@@ -1819,6 +1819,326 @@
      "expect": ""
     }
    ]
+  },
+  {
+   "id": "town:Sarangrave/Thornfen/Sephals",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"by far the most significant settlement ... population on par with Meade\" - largest is a fair reading",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    },
+    {
+     "n": 1,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "the Axou \"tearing apart the wrecked city of Sephals\" (388YE Autumn)",
+     "page": "wiki/in-character/winds-of-war",
+     "fact": "Sephals was the Marshlizard Clan's almost-city until the Druj lost the Sarangrave; by Autumn 388YE it was a wrecked city being torn apart by the Axou, so describe its Druj life in the past tense.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Sarangrave",
+     "expect": "was the"
+    },
+    {
+     "n": 2,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"apparently involved in tearing apart the wrecked city of Sephals\"",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Semmerholm/Lacuve/The Golden Causeway",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "\"completed shortly before the Autumn Equinox 384YE, the statue was ceded to the Lady of the Pennants\"",
+     "page": "wiki/nations/dawn/Semmerholm.md",
+     "fact": "The statue honouring Eleonaris and the Knights of Glory, completed shortly before the Autumn Equinox 384YE, was ceded to the Lady of the Pennants.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Semmerholm",
+     "expect": "Lady of the Pennants"
+    }
+   ]
+  },
+  {
+   "id": "town:Semmerholm/Ulvenholm/The Pits of Brychel",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"No sign of the raiders or the scholars remained\"",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Sermersuaq/Suaq Fount/Face of Ikka",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "the raid followed the 383YE Autumn opportunity; reported in Winter 384YE",
+     "page": "wiki/in-character/winds-of-war/Harvest_of_infamy.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Sermersuaq/Suaq Wastes/The Hall of the Hunters",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"fairly desolate\"",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Skarsind/Southpine/Ossuary",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "major",
+     "wiki_quote": "Construct Ossuary Temple: event 384YE Winter",
+     "page": "wiki/in-character/senate-motions/Construct_Ossuary_Temple.md",
+     "fact": "The Senate commissioned the Ossuary Temple at the Winter Solstice 384YE, not 385YE.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Construct_Ossuary_Temple",
+     "expect": "384YE"
+    }
+   ]
+  },
+  {
+   "id": "town:Spiral/Apulus/Apulian",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "Kaliact \"spent white granite like water to restore Apulian\"",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Spiral/Cinion/Ossen's Spire",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "the ruins were torn apart in Winter 380YE; tense is a fair slip",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:The Barrens/Bitter Strand/The Fangs",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"constant threat of flooding\"",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:The Barrens/Hope's Rest/Dourfell Keep",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"appeared to surround a strong Spring regio\"",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Tromsa/Majastind/Kirkja of Ulvenwar",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "the kirkja is Ulvenwar's; whether he is the eldest is not stated - small",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Tromsa/Nemfjord/Skaldi's Watch",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "22 wains of white granite; stone mentioned separately",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Upwold/Birchland/Good Leaf Gardens",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "motion passed Autumn 382YE",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Upwold/Stock March/Mumford",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"crowned with a wreath of daisies before being dumped ... into a vat of beer. Traditionally, the Earl of Mumford...\"",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Upwold/The Heath/Sutton Stone Quarries",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"probably the Sutton Stone Quarries, although ... Redston\"",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Verthandi/Yurah/Virt Sasuihk Ussa",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "\"Verthandi is a territory in Otkodov ... in the south of the Thule nation\"",
+     "page": "wiki/foreign-nations/Verthandi.md",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Volodmartz/Murupa/Alderei's Run",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "\"a brisk trade in items scoured from the old battlefields ... Alderei's Run is the largest of these\"",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Zenith/Iteri/Crucible of Fate",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "real",
+     "severity": "minor",
+     "wiki_quote": "388YE Summer: Construct the Northern Way - enables the Crucible to boost the Legacy",
+     "page": "wiki/in-character/senate-sessions",
+     "fact": "In Summer 388YE the Senate considered constructing the Northern Way, which would let the Crucible of Fate boost the Legacy's output; it is not recorded as built.",
+     "source": "https://www.profounddecisions.co.uk/empire-wiki/Zenith",
+     "expect": "Northern Way"
+    }
+   ]
+  },
+  {
+   "id": "town:Zenith/Iteri/Utique",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "false_alarm",
+     "severity": "minor",
+     "wiki_quote": "Iteri was Druj-held from 382YE Spring to 384YE Autumn (changes of control, from the war reports)",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
+  },
+  {
+   "id": "town:Zenith/Occursion/Tower of the Fall",
+   "problems": [
+    {
+     "n": 0,
+     "verdict": "trivial",
+     "severity": "minor",
+     "wiki_quote": "tower in a region of spires",
+     "page": "",
+     "fact": "",
+     "source": "",
+     "expect": ""
+    }
+   ]
   }
  ]
 }

@@ -1155,6 +1155,20 @@
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Sarangrave"
   }
  ],
+ "town:Sarangrave/Thornfen/Sephals": [
+  {
+   "expect": "was the",
+   "fact": "Sephals was the Marshlizard Clan's almost-city until the Druj lost the Sarangrave; by Autumn 388YE it was a wrecked city being torn apart by the Axou, so describe its Druj life in the past tense.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Sarangrave"
+  }
+ ],
+ "town:Semmerholm/Lacuve/The Golden Causeway": [
+  {
+   "expect": "Lady of the Pennants",
+   "fact": "The statue honouring Eleonaris and the Knights of Glory, completed shortly before the Autumn Equinox 384YE, was ceded to the Lady of the Pennants.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Semmerholm"
+  }
+ ],
  "town:Sermersuaq/Stark/Fortress of Kalant": [
   {
    "expect": "Skallahn",
@@ -1166,6 +1180,20 @@
   {
    "fact": "The dolorous aura belongs to the Sorrowful Tunnels themselves; the wiki does not say it comes from the ancient troll said to have lived there.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Skarsind"
+  }
+ ],
+ "town:Skarsind/Southpine/Ossuary": [
+  {
+   "expect": "384YE",
+   "fact": "The Senate commissioned the Ossuary Temple at the Winter Solstice 384YE, not 385YE.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Construct_Ossuary_Temple"
+  }
+ ],
+ "town:Zenith/Iteri/Crucible of Fate": [
+  {
+   "expect": "Northern Way",
+   "fact": "In Summer 388YE the Senate considered constructing the Northern Way, which would let the Crucible of Fate boost the Legacy's output; it is not recorded as built.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Zenith"
   }
  ]
 }
