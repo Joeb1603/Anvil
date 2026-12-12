@@ -1,0 +1,1845 @@
+{
+ "event:388YE Summer Solstice winds of war": {
+  "claims": 96,
+  "date": "2026-12-12",
+  "hash": "6092d2b898fb70c0",
+  "problems": [
+   {
+    "claim": "A conjunction to destroy a Druj miasma pillar in Therunin's Lower Tarn Valley would protect a region Navarr shares with the Druj",
+    "kind": "unsupported",
+    "material": "Therunin is listed as \"held by Druj, Navarr\" at territory level. Of Lower Tarn Valley the page speaks of \"a future liberation of the region\", which implies the Druj hold that region; nothing says Navarr shares it.",
+    "severity": "minor",
+    "should_say": "A conjunction sought to destroy a Druj miasma pillar in Lower Tarn Valley, in Therunin, a territory Navarr shares with the Druj."
+   },
+   {
+    "claim": "Marcher armies cannot Give Ground but gain extra strength in their home territories",
+    "kind": "overstated",
+    "material": "\"The Strong Reeds receive an additional 1000 strength when fighting in Bregasland... The Tusks... in Mournwold... The Drakes... in Mitwold... The Bounders... in Upwold.\"",
+    "severity": "minor",
+    "should_say": "Marcher armies cannot Give Ground, and four named Marcher armies each gain 1000 strength in a particular territory (the Strong Reeds in Bregasland, the Tusks in Mournwold, the Drakes in Mitwold and the Bounders in Upwold)."
+   }
+  ],
+  "src": "2aca7db496d80c8b",
+  "verdict": "minor"
+ },
+ "event:A lasting commitment": {
+  "claims": 20,
+  "date": "2026-12-12",
+  "hash": "d6dc01ac0c2339e2",
+  "problems": [
+   {
+    "claim": "In Summer 388YE the Ambition Assembly declared completing the Grand Inspiration of the Way in Bastion within a single year to be its highest calling",
+    "kind": "contradicted",
+    "material": "Rafael Barossa, Ambition Assembly, Spring 388YE, Vote: Upheld with a Greater Majority 392-82",
+    "severity": "minor",
+    "should_say": "In Spring 388YE the Ambition Assembly declared completing the Grand Inspiration within a single year to be its highest calling."
+   },
+   {
+    "claim": "The Highborn Assembly proposed seven gardens for the Voices of Virtue",
+    "kind": "overstated",
+    "material": "\"the Wayfarers of Highguard insist that there should be some place for the Voices of Virtue... A set of seven beautiful gardens is proposed\"; Rinnah's statement only invited the Voices to take up offices and \"failed to achieve a greater majority\"",
+    "severity": "minor",
+    "should_say": "The Highborn Assembly invited the Voices of Virtue to take up offices in the edifice, and seven gardens for them were proposed as a possible amendment."
+   },
+   {
+    "claim": "The Highborn Assembly's highest calling now sets the shape of the Grand Inspiration",
+    "kind": "overstated",
+    "material": "\"the Highborn Assembly have begun the hard work of deciding how the Grand Inspiration will be laid out\"",
+    "severity": "minor",
+    "should_say": "The Highborn Assembly has begun deciding how the Grand Inspiration should be laid out."
+   },
+   {
+    "claim": "If it is completed by the start of 389YE, all eyes will be on the construction and Bastion could become the heart of the Way",
+    "kind": "unsupported",
+    "material": "\"If this mandate is enacted... All eyes will be on the construction in Bastion\"; \"establishing Bastion as the heart of the Way\" appears only in Rafael Barossa's statement",
+    "severity": "minor",
+    "should_say": "If the Ambition Assembly's mandate is enacted, all eyes will be on the construction in Bastion; the Assembly's statement claims completion would establish Bastion as the heart of the Way."
+   }
+  ],
+  "src": "a132f7e0f2c1de10",
+  "verdict": "minor"
+ },
+ "event:A mountain of vipers": {
+  "claims": 42,
+  "date": "2026-12-12",
+  "hash": "ab47a457d33d9bdf",
+  "problems": [
+   {
+    "claim": "All offers would lapse after Winter Solstice 383YE.",
+    "kind": "misleading_omission",
+    "material": "\"The Grand Ilarch has made this opportunity open to the Empire until the start of the Spring Equinox 384YE\" (Issyk docks), though the page also says \"Each of the opportunities detailed here are available until the end of the Winter Solstice 383YE.\"",
+    "severity": "minor",
+    "should_say": "The offers were available until the end of the Winter Solstice 383YE, though the Issyk docks offer was stated to run until the start of the Spring Equinox 384YE."
+   },
+   {
+    "claim": "the Navarr title would gain a third stream",
+    "kind": "unsupported",
+    "material": "\"the traders of Issyk would be equally interested in dealing with the Navarr in that easternmost territory. As such, the Eastern Broker would receive a third stream\". The page never calls the Eastern Broker a Navarr title.",
+    "severity": "minor",
+    "should_say": "The Eastern Broker would gain a third stream to buy cerulean mazzarine, ambergelt and green iron from Issyk, with Issyk's traders dealing with the Navarr."
+   },
+   {
+    "claim": "Urizen's places of learning would also welcome Axou students if the Senate opened its universities to them.",
+    "kind": "overstated",
+    "material": "\"enthusiastic Axou students would begin looking to enrol at ... the many places of learning scattered across Urizen\"",
+    "severity": "minor",
+    "should_say": "Axou students would seek to enrol at Urizen's places of learning if the motion passed."
+   },
+   {
+    "claim": "and would create a Quaymaster of the Elosian Docks title",
+    "kind": "overstated",
+    "material": "\"it would create an Imperial title - Quaymaster of the Elosian Docks perhaps\"",
+    "severity": "minor",
+    "should_say": "It would create an Imperial title, perhaps called Quaymaster of the Elosian Docks."
+   },
+   {
+    "claim": "prompted by merchants such as Mariana di Tassato",
+    "kind": "unsupported",
+    "material": "Mariana di Tassato is described as \"Merchant-Prince of the Jade Promise Carta\". The page does not link her to the Tassato Chamber of Commerce's delegation.",
+    "severity": "minor",
+    "should_say": "The Tassato Chamber of Commerce helped bring the liao question to the Synod. The page does not tie this to Mariana di Tassato."
+   }
+  ],
+  "src": "bfee4d808c2266eb",
+  "verdict": "minor"
+ },
+ "event:An unexpected alignment": {
+  "claims": 32,
+  "date": "2026-12-12",
+  "hash": "9afee6a6567ebd1f",
+  "problems": [
+   {
+    "claim": "Sealtoq was the Empire's last foothold in Sermersuaq",
+    "kind": "unsupported",
+    "material": "\"Now the Empire clings on to a foothold in Sealtoq\" (the page never calls it the last)",
+    "severity": "minor",
+    "should_say": "Sealtoq was the Empire's foothold in Sermersuaq"
+   },
+   {
+    "claim": "the Thule rebuffed their envoys' attempts to extend their own peace",
+    "kind": "overstated",
+    "material": "\"while their old rivals have sent envoys looking to extend the agreement, the Dragons believe that the Empire are in a position to make them a better offer\"",
+    "severity": "minor",
+    "should_say": "Jotun envoys sought to extend their peace with the Thule, but the Thule looked to the Empire for a better offer"
+   },
+   {
+    "claim": "An envoy would negotiate at Anvil.",
+    "kind": "overstated",
+    "material": "\"Either Hoosfa or their representative will attend Anvil to negotiate the terms\"",
+    "severity": "minor",
+    "should_say": "Hoosfa Mek or their envoy would negotiate at Anvil."
+   }
+  ],
+  "src": "884a30bf5fe34c2d",
+  "verdict": "minor"
+ },
+ "event:Birds": {
+  "claims": 22,
+  "date": "2026-12-12",
+  "hash": "b7015aec79e2fd29",
+  "problems": [],
+  "src": "8d75813711264d27",
+  "verdict": "ok"
+ },
+ "event:Faded from the winter": {
+  "claims": 42,
+  "date": "2026-12-12",
+  "hash": "37cb53a03fb7f85a",
+  "problems": [
+   {
+    "claim": "Two further strikes targeted Heirs: the Fellorich Striding at Needlestead, holding a stolen heirloom, and the Greenstride Steading at Tower's Edge Holt, holding captive Winter vates.",
+    "kind": "overstated",
+    "material": "\"An opportunity has been identified to strike against the Fellorich Striding\" … \"identified an opportunity to rescue the vates and strike against the steading\"",
+    "severity": "minor",
+    "should_say": "Two further opportunities arose to strike at Heirs: the Fellorich Striding at Needlestead and the Greenstride Steading at Tower's Edge Holt."
+   },
+   {
+    "claim": "and both became targets for Imperial strikes.",
+    "kind": "overstated",
+    "material": "\"there is an opportunity to directly confront the Greenfountain Spire\"; \"identified an opportunity to rescue the vates and strike against the steading\"",
+    "severity": "minor",
+    "should_say": "and the Empire was offered opportunities to strike at both."
+   },
+   {
+    "claim": "vates, stridings and steadings were offered chances to free captive vates and recover the Promise of Home",
+    "kind": "unsupported",
+    "material": "The opportunities are offered to \"the heroes of the Empire\" through Sentinel Gate conjunctions. The page does not say they were offered to Navarr vates, stridings or steadings.",
+    "severity": "minor",
+    "should_say": "The Empire was offered chances to free captive Navarr vates and recover the Marshstalkers' Promise of Home."
+   },
+   {
+    "claim": "The Greenfountain Spire, hidden in Morrow's Peregro",
+    "kind": "overstated",
+    "material": "\"The Greenfountain Spire is allegedly hidden somewhere in the tall pine forests that cover the mountain sides in Peregro.\"",
+    "severity": "minor",
+    "should_say": "The Greenfountain Spire, said to be hidden in Morrow's Peregro"
+   },
+   {
+    "claim": "battered by both the war with the Empire and the vallorn",
+    "kind": "unsupported",
+    "material": "\"The dreadful conflict that has raged between the Empire and the Jotun ... their own presence here has suffered almost as badly as the Navarr.\" The page does not say the vallorn battered the Jotun.",
+    "severity": "minor",
+    "should_say": "battered by the conflict with the Empire, in a territory where only the vallorn is really in control"
+   }
+  ],
+  "src": "f2bbf3c4ef9f7e50",
+  "verdict": "minor"
+ },
+ "event:Hard times come again no more": {
+  "claims": 40,
+  "date": "2026-12-12",
+  "hash": "294a486b3fe49aaf",
+  "problems": [
+   {
+    "claim": "the Imperial Orcs welcomed them and many joined the nation / the spirit of Grud the Unshackled persuaded many to join the nation along the way",
+    "kind": "overstated",
+    "material": "\"A number of the Ossean refugees have already become Imperial Orcs by the time they reach Skarsind... A great many of them are still uncertain... but they represent a strong start.\"",
+    "severity": "minor",
+    "should_say": "A number of the refugees had already become Imperial Orcs by the time they reached Skarsind, after Grud travelled with them, though a great many remained uncertain."
+   }
+  ],
+  "src": "b6fc8495c057e789",
+  "verdict": "minor"
+ },
+ "event:It's all wrong, but it's all right": {
+  "claims": 42,
+  "date": "2026-12-12",
+  "hash": "0414e9b879e4f69a",
+  "problems": [
+   {
+    "claim": "Freeborn ambassadors handled both nations",
+    "kind": "unsupported",
+    "material": "The page gives \"Ambassador: Mina i Yashum i Riqueza of the Brass Coast\" for Faraden. For the Iron Confederacy it gives only \"Ambassador: Tethros i Zuhri i Erigo\", with no nation stated.",
+    "severity": "minor",
+    "should_say": "The Ambassador to Faraden, Mina i Yashum i Riqueza, was of the Brass Coast."
+   },
+   {
+    "claim": "Suranni holdings on two former Freeborn island chains were to be discussed with the Suranni delegation.",
+    "kind": "overstated",
+    "material": "\"discussions are likely to involve the Suranni holdings in the Brass Coast\"",
+    "severity": "minor",
+    "should_say": "The Suranni holdings were likely to be discussed with the Suranni delegation."
+   }
+  ],
+  "src": "5184daf54b713d17",
+  "verdict": "minor"
+ },
+ "event:Promising light": {
+  "claims": 38,
+  "date": "2026-12-12",
+  "hash": "69b7ab6602afec37",
+  "problems": [
+   {
+    "claim": "revived support for the Holy City at Bastion",
+    "kind": "overstated",
+    "material": "\"Inevitably this call to the Way reminds the virtuous of the grand plan to transform the White City of Bastion...\" and \"any nation in the Empire that is not currently committing their support to the Holy City can enact the following mandate.\"",
+    "severity": "minor",
+    "should_say": "The address renewed attention on the Holy City at Bastion and opened a new chance for nations not yet supporting it to back the project."
+   }
+  ],
+  "src": "93c3d4f60984cf30",
+  "verdict": "minor"
+ },
+ "event:Rebuild the roads of Karsk": {
+  "claims": 14,
+  "date": "2026-12-12",
+  "hash": "4f070b054684745f",
+  "problems": [],
+  "src": "728bf646a9c3c202",
+  "verdict": "ok"
+ },
+ "fight:c|377YE Autumn|Reikos": {
+  "claims": 9,
+  "date": "2026-12-12",
+  "hash": "1167f0b15ddd3df3",
+  "problems": [
+   {
+    "claim": "the Druj meant to complete their seizure of the territory",
+    "kind": "unsupported",
+    "material": "The material gives no Druj motive; it records only \"Major offensive takes the last Highborn-held regions.\"",
+    "severity": "minor",
+    "should_say": "Riverwatch and Haros Water were the last parts of Reikos still in Highborn hands."
+   }
+  ],
+  "src": "8e9ea2a485237817",
+  "verdict": "minor"
+ },
+ "fight:c|379YE Autumn|Reinos": {
+  "claims": 16,
+  "date": "2026-12-12",
+  "hash": "8567ac30abe6863a",
+  "problems": [
+   {
+    "claim": "By the Winter Solstice Jotun forces were marching north out of the hills of Reinos to join a massive invasion of southern Liathaven.",
+    "kind": "unsupported",
+    "material": "Absent: there is no later material, and the season's report says nothing of Jotun forces leaving Reinos or of any invasion of Liathaven.",
+    "severity": "major",
+    "should_say": "Drop this sentence. The aftermath should only say that the Jotun took Reinos and that the Naguerro broke the three-clan alliance."
+   },
+   {
+    "claim": "their reported attempt to negotiate an end to the invasion was rebuffed",
+    "kind": "overstated",
+    "material": "\"there are suspicions that the Hierro have attempted to contact the Jotun generals to negotiate an end to the invasion ... and been categorically rebuffed.\"",
+    "severity": "minor",
+    "should_say": "The Hierro are suspected of having tried to negotiate an end to the invasion and of being rebuffed."
+   }
+  ],
+  "src": "6b3ec170e3df071f",
+  "verdict": "major"
+ },
+ "fight:c|380YE Summer|Mournwold": {
+  "claims": 22,
+  "date": "2026-12-12",
+  "hash": "871b660eae602991",
+  "problems": [],
+  "src": "464012aedbbda451",
+  "verdict": "ok"
+ },
+ "fight:c|384YE Summer|Bregasland": {
+  "claims": 24,
+  "date": "2026-12-12",
+  "hash": "4ef3a50038978acb",
+  "problems": [],
+  "src": "61a7bf5e00939ef5",
+  "verdict": "ok"
+ },
+ "fight:c|384YE Summer|Sermersuaq": {
+  "claims": 22,
+  "date": "2026-12-12",
+  "hash": "cafd131df198ed86",
+  "problems": [],
+  "src": "32c71556d5368e1b",
+  "verdict": "ok"
+ },
+ "fight:k|385YE Spring|burn-me-with-the-sun-28conjunction29": {
+  "claims": 16,
+  "date": "2026-12-12",
+  "hash": "34987b10332690c0",
+  "problems": [],
+  "src": "3de982a447ebcaed",
+  "verdict": "ok"
+ },
+ "fight:k|385YE Summer|an-empty-road-28conjunction29": {
+  "claims": 14,
+  "date": "2026-12-12",
+  "hash": "9c2e0ca76c2d73b0",
+  "problems": [
+   {
+    "claim": "Result: Inconclusive",
+    "kind": "unsupported",
+    "material": "Outcome: \"Unknown but Sally Thresher is assumed to know more\"; the later Synod judgement only \"Appears to refer to the outcome of recent events in Mitwold\" and does not say how the fight went.",
+    "severity": "major",
+    "should_say": "Result: No result recorded"
+   },
+   {
+    "claim": "Imperial heroes ... faced more than half a dozen heralds of Siakha",
+    "kind": "overstated",
+    "material": "The outcome is \"Unknown\"; nothing confirms that heroes went through the Gate or fought the heralds.",
+    "severity": "minor",
+    "should_say": "Heroes taking this would face more than half a dozen heralds of Siakha, with Sally Thresher of House Talbot responsible for resolving the matter."
+   },
+   {
+    "claim": "The outcome of the fighting on the Long Road is uncertain",
+    "kind": "overstated",
+    "material": "\"Unknown but Sally Thresher is assumed to know more\"; there is no report that fighting took place.",
+    "severity": "minor",
+    "should_say": "What happened on the Long Road is unknown; Sally Thresher is assumed to know more."
+   }
+  ],
+  "src": "5aa70e09b70943a1",
+  "verdict": "major"
+ },
+ "fight:k|386YE Autumn|between-the-lines-mournwold": {
+  "claims": 14,
+  "date": "2026-12-12",
+  "hash": "2fa0149ac3513132",
+  "problems": [
+   {
+    "claim": "with innocent Marchers likely present",
+    "kind": "overstated",
+    "material": "\"There may be innocent people present on this conjunction; magistrates advise caution must be taken to avoid innocent casualties\"",
+    "severity": "minor",
+    "should_say": "with innocent people possibly present"
+   }
+  ],
+  "src": "e0b2fe576fd5c4bc",
+  "verdict": "minor"
+ },
+ "fight:k|387YE Spring|the-empty-cellar-conjunction": {
+  "claims": 16,
+  "date": "2026-12-12",
+  "hash": "9fdb1f0dbd57c1e2",
+  "problems": [],
+  "src": "1d2fa2a093c52284",
+  "verdict": "ok"
+ },
+ "fight:k|388YE Summer|stronger-than-blood": {
+  "claims": 14,
+  "date": "2026-12-12",
+  "hash": "54f33b97a23c138f",
+  "problems": [
+   {
+    "claim": "Theodora and her companions drove back vallornspawn and ettercaps to cast a permanent Wardens of the Black Waste",
+    "kind": "unsupported",
+    "material": "The only outcome given is \"Ward successfully performed\". The setup says only that the creatures \"will interfere with the casting if not driven back\"; nothing reports how the fighting went.",
+    "severity": "minor",
+    "should_say": "Theodora and her companions cast a permanent Wardens of the Black Waste on the warding stones despite the vallornspawn and ettercaps around them; the ward was successfully performed."
+   }
+  ],
+  "src": "6a191240be611830",
+  "verdict": "minor"
+ },
+ "place_history:n:Highguard": {
+  "claims": 6,
+  "date": "2026-12-12",
+  "hash": "ac74501392d468db",
+  "problems": [],
+  "src": "86245a330dd00223",
+  "verdict": "ok"
+ },
+ "place_history:r:Bregasland/North Fens": {
+  "claims": 7,
+  "date": "2026-12-12",
+  "hash": "112a69283f3b96a3",
+  "problems": [],
+  "src": "a413935f7397c841",
+  "verdict": "ok"
+ },
+ "place_history:r:Hahnmark/Bruckland": {
+  "claims": 6,
+  "date": "2026-12-12",
+  "hash": "0178dba1cceb38f3",
+  "problems": [
+   {
+    "claim": "nearly three thousand scions now camp around it.",
+    "kind": "unsupported",
+    "material": "\"386YE Spring: ... nearly three thousand scions now camp around it.\" The material runs to 388YE Winter, and nothing after 386YE Spring says whether the camp remains.",
+    "severity": "minor",
+    "should_say": "State that in Spring 386YE nearly three thousand scions camped around it, or date the camp as reported in 386YE Spring, rather than presenting it as current."
+   }
+  ],
+  "src": "9f34ef6813b8a79d",
+  "verdict": "minor"
+ },
+ "place_history:r:Hahnmark/Kalpamark": {
+  "claims": 5,
+  "date": "2026-12-12",
+  "hash": "2e7da778ef77f097",
+  "problems": [],
+  "src": "44413b692e5e088e",
+  "verdict": "ok"
+ },
+ "place_history:r:Karov/Duzekani": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "ce3963aa12b81887",
+  "problems": [],
+  "src": "783103cc6bb321de",
+  "verdict": "ok"
+ },
+ "place_history:r:Mareave/Nadir": {
+  "claims": 5,
+  "date": "2026-12-12",
+  "hash": "9c8ae6090065c287",
+  "problems": [],
+  "src": "f23b98bfd4361e4a",
+  "verdict": "ok"
+ },
+ "place_history:r:Mitwold/Golden Downs": {
+  "claims": 7,
+  "date": "2026-12-12",
+  "hash": "2c741adbe2bbe76d",
+  "problems": [],
+  "src": "af1ef820a0005f57",
+  "verdict": "ok"
+ },
+ "place_history:r:Segura/Lucksprings": {
+  "claims": 10,
+  "date": "2026-12-12",
+  "hash": "9d5e163474712c40",
+  "problems": [
+   {
+    "claim": "In Autumn 386YE a flood flattened Cerevado's waterfront, wrecked the Nets and swept away the Cerevado Bridge",
+    "kind": "misleading_omission",
+    "material": "387YE Spring Equinox Senate sessions: Repair Cerevado Nets (Passed) … Judgement 136 (Upheld): \"Cerevado Nets restored\"",
+    "severity": "minor",
+    "should_say": "It should add that the Cerevado Nets were repaired after the Senate passed a motion in Spring 387YE, so the reader does not take the wrecked Nets as their current state."
+   }
+  ],
+  "src": "e0cc9a5e6ce6ef10",
+  "verdict": "minor"
+ },
+ "place_history:r:Spiral/Cinion": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "0a8a07855b5caaf9",
+  "problems": [
+   {
+    "claim": "Spring magic later healed the land but consumed its ruined spires.",
+    "kind": "overstated",
+    "material": "\"almost all the ruined spires are now gone. Those that survived the supernatural fires that raged across the mountains in Spring 380YE were consumed by trees and vegetation invoked with powerful Spring magic\"",
+    "severity": "minor",
+    "should_say": "Spring magic later healed the land, and its overgrowth consumed most of the ruined spires that had survived the fires."
+   },
+   {
+    "claim": "the Senate built the Block there in 382YE",
+    "kind": "overstated",
+    "material": "\"382YE Winter: Construct Mithril Block: Cinion was chosen as the site of the Block, a mithril ward with three months of construction to follow the commission.\" and \"383YE Spring: The Block here is effectively complete\"",
+    "severity": "minor",
+    "should_say": "the Senate commissioned the Block there in Winter 382YE, and it was effectively complete by Spring 383YE."
+   }
+  ],
+  "src": "6f9cc01b1cad5001",
+  "verdict": "minor"
+ },
+ "place_history:r:Tassato/Cascatas": {
+  "claims": 5,
+  "date": "2026-12-12",
+  "hash": "7ca2258474177c9d",
+  "problems": [],
+  "src": "9d8830410b67d864",
+  "verdict": "ok"
+ },
+ "place_history:r:Weirwater/Weirmoor": {
+  "claims": 7,
+  "date": "2026-12-12",
+  "hash": "40d2b0fa6c9cd0c0",
+  "problems": [],
+  "src": "de9d5136e5aa3bdb",
+  "verdict": "ok"
+ },
+ "place_history:t:Kahraman": {
+  "claims": 7,
+  "date": "2026-12-12",
+  "hash": "91df3bcf6609803e",
+  "problems": [],
+  "src": "38d7bb8390d468a7",
+  "verdict": "ok"
+ },
+ "place_history:t:The Barrens": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "e54ef4855c27ffab",
+  "problems": [
+   {
+    "claim": "By Winter 385YE the Barrens was Imperial and part of Dawn, although Heart of Peytaht went to the Great Forest Orcs and Bitter Strand, with the Fangs, was ceded to the Rahvin in 386YE.",
+    "kind": "misleading_omission",
+    "material": "388YE Autumn: The Barrens/The Bleaks: taken by Karass (from Dawn) - The Senate ratified the treaty with the Karass, which cedes the Bleaks to the Karass sept; Ratify Treaty with the Karass (Passed): Cede the Bleaks to the Karass sept.",
+    "severity": "minor",
+    "should_say": "The text should add that the Bleaks was also ceded to the Karass in Autumn 388YE, so Dawn no longer holds it."
+   }
+  ],
+  "src": "5318b0d7ed911afa",
+  "verdict": "minor"
+ },
+ "place_overview:r:Hordalant/Kalmar": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "7fdebda6c2b0b4bb",
+  "problems": [
+   {
+    "claim": "Human thralls in Bjark and Foss fish the coast and deeper waters",
+    "kind": "overstated",
+    "material": "the coastal settlements of **Bjark** and **Foss** where predominantly human thralls engage in extensive fishing",
+    "severity": "minor",
+    "should_say": "Predominantly human thralls in Bjark and Foss fish the coast and deeper waters"
+   }
+  ],
+  "src": "5267d67d2f9d9f6a",
+  "verdict": "minor"
+ },
+ "place_overview:r:Liathaven/West Ranging": {
+  "claims": 6,
+  "date": "2026-12-12",
+  "hash": "d4bcb1a7278ea8ee",
+  "problems": [
+   {
+    "claim": "Navarr scouts who slipped across the border to spy on and raid the Jotun of Hordalant",
+    "kind": "overstated",
+    "material": "\"Navarr scouts who would regularly slip out of the Empire to spy on - and occasionally raid - the Jotun territory of Hordalant\"",
+    "severity": "minor",
+    "should_say": "Navarr scouts who slipped across the border to spy on, and occasionally raid, the Jotun of Hordalant"
+   }
+  ],
+  "src": "9deb3fed9fbdb2e2",
+  "verdict": "minor"
+ },
+ "place_overview:r:Miaren/Holtford": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "b68ff9e7039d6a0a",
+  "problems": [],
+  "src": "812bf9c657b0f586",
+  "verdict": "ok"
+ },
+ "place_overview:r:Skarsind/Solvihill": {
+  "claims": 9,
+  "date": "2026-12-12",
+  "hash": "32bd9fd34b4292fd",
+  "problems": [],
+  "src": "6095edec03acaa1a",
+  "verdict": "ok"
+ },
+ "place_overview:r:Spiral/Ossuary": {
+  "claims": 6,
+  "date": "2026-12-12",
+  "hash": "17d86701ef09a9f7",
+  "problems": [],
+  "src": "db640020555f6c1f",
+  "verdict": "ok"
+ },
+ "place_overview:r:Verthandi/Hengill": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "46eb566422ec89e1",
+  "problems": [
+   {
+    "claim": "These wild woods, rare in Otkodov outside Sküld, bear what appear to be orcish faces carved into their trunks.",
+    "kind": "overstated",
+    "material": "\"several report what look to be orcish faces carved into their trunks\"",
+    "severity": "minor",
+    "should_say": "Several scouts report what look to be orcish faces carved into the trunks of these woods."
+   },
+   {
+    "claim": "the Wheel of Sighs, an enigmatic place of punishment",
+    "kind": "overstated",
+    "material": "\"an enigmatic locale that appears to serve as a place of punishment\"",
+    "severity": "minor",
+    "should_say": "the Wheel of Sighs, an enigmatic site that appears to serve as a place of punishment"
+   }
+  ],
+  "src": "f70ca6c6fb916436",
+  "verdict": "minor"
+ },
+ "place_overview:t:Casinea": {
+  "claims": 7,
+  "date": "2026-12-12",
+  "hash": "374fa01e99688b2c",
+  "problems": [],
+  "src": "63048b6966b28fcd",
+  "verdict": "ok"
+ },
+ "place_overview:t:Kahraman": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "304bf647647ffa12",
+  "problems": [],
+  "src": "38d7bb8390d468a7",
+  "verdict": "ok"
+ },
+ "place_overview:t:Madruga": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "d7a5ee29117feb2e",
+  "problems": [],
+  "src": "e6c9bcd1a226929c",
+  "verdict": "ok"
+ },
+ "place_overview:t:Sarvos": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "f27a7bf48cac6311",
+  "problems": [],
+  "src": "ce5c99219ae5036d",
+  "verdict": "ok"
+ },
+ "recap:377YE Spring": {
+  "claims": 16,
+  "date": "2026-12-12",
+  "hash": "58a9fb4b4df529eb",
+  "problems": [
+   {
+    "claim": "This was the first summit on record",
+    "kind": "contradicted",
+    "material": "\"the archive's seasons run from 376YE Winter; this is season 2 of them\"; \"Imperial Bourse seats gained at Winter 376YE\"",
+    "severity": "major",
+    "should_say": "Drop the claim; an earlier season (376YE Winter) is on record."
+   },
+   {
+    "claim": "no Winds of War or Winds of Fortune were published before it",
+    "kind": "overstated",
+    "material": "before_the_event: \"(none recorded)\"",
+    "severity": "minor",
+    "should_say": "No Winds of War or Winds of Fortune are recorded before it."
+   },
+   {
+    "claim": "Wintermark recaptured the Skogei Glens in Skarsind from the Thule early in the big push of 377YE, though exactly when in the year is not recorded",
+    "kind": "unsupported",
+    "material": "changes_of_control: \"(none recorded)\"; the only Skogei mention is a passed motion \"Fortify Skogei\"",
+    "severity": "major",
+    "should_say": "Omit; no change of control is recorded."
+   },
+   {
+    "claim": "to fortify three towns or regions of the Empire over Spring and Summer",
+    "kind": "unsupported",
+    "material": "No timeframe given; \"White granite was put towards fortifying regions in Miaren, Karov and Semmerholm\"",
+    "severity": "minor",
+    "should_say": "to fortify three regions, at a cost of 60 Thrones"
+   },
+   {
+    "claim": "with the senator for Upwold choosing the sites",
+    "kind": "unsupported",
+    "material": "Only \"the money went to Upwold\"",
+    "severity": "minor",
+    "should_say": "with the money going to Upwold"
+   },
+   {
+    "claim": "the emergency repair of the gates and walls of Holberg",
+    "kind": "unsupported",
+    "material": "\"Repair Holberg defences ... followed plans that the engineer Rhiner Van Hesselman had presented to the League\"",
+    "severity": "minor",
+    "should_say": "the repair of Holberg's defences"
+   },
+   {
+    "claim": "even though the territory was not then under Imperial control",
+    "kind": "unsupported",
+    "material": "Absent from the material",
+    "severity": "major",
+    "should_say": "Omit."
+   },
+   {
+    "claim": "the decaying bridge linking Sarvos and Madruga",
+    "kind": "unsupported",
+    "material": "\"the Spider's Dream bridge, which had fallen into a sorry state\"; no endpoints given",
+    "severity": "minor",
+    "should_say": "the Spider's Dream bridge, which had fallen into a sorry state"
+   },
+   {
+    "claim": "funded, founded and recognised an Imperial school of medicine and a hospital in Anvil",
+    "kind": "overstated",
+    "material": "\"The motion called for funds to be disbursed for the benefit of a medical school and an Anvil hospital, and for both to be formally recognised as Imperial institutions\"",
+    "severity": "minor",
+    "should_say": "funded a medical school and an Anvil hospital and recognised both as Imperial institutions"
+   },
+   {
+    "claim": "Headline: ... and an Anvil medical school",
+    "kind": "unsupported",
+    "material": "\"a medical school and an Anvil hospital\"",
+    "severity": "minor",
+    "should_say": "a medical school and an Anvil hospital"
+   }
+  ],
+  "src": "83a84f6ae970b051",
+  "verdict": "major"
+ },
+ "recap:377YE Winter": {
+  "claims": 21,
+  "date": "2026-12-12",
+  "hash": "04ed14cd6ab00489",
+  "problems": [
+   {
+    "claim": "the Brass Coast took Segura's Sobral Grasses from the Lasambrian orcs",
+    "kind": "unsupported",
+    "material": "\"In Segura the Red Wind Corsairs were slowly pushed back while the Lasambrians rose.\" No change of control in Segura is listed, and Sobral Grasses is not mentioned.",
+    "severity": "major",
+    "should_say": "In Segura the Red Wind Corsairs were slowly pushed back while the Lasambrians rose."
+   },
+   {
+    "claim": "drove the Druj back in Holberg",
+    "kind": "unsupported",
+    "material": "\"Imperial forces made progress in Holberg and Karsk, where the retreating Thule salted the earth.\" Neither the Druj nor driving them back is mentioned for Holberg.",
+    "severity": "minor",
+    "should_say": "Imperial forces made progress in Holberg and Karsk."
+   },
+   {
+    "claim": "the return of the Iron Raptors to Anvil",
+    "kind": "unsupported",
+    "material": "\"The mercenary Iron Raptors, under Master Aryton Scalmere, offered dangerous contracts.\" Nothing is said about a return to Anvil.",
+    "severity": "minor",
+    "should_say": "the mercenary Iron Raptors offering dangerous contracts"
+   },
+   {
+    "claim": "embassies to the Asavean Archipelago in Sarvos",
+    "kind": "unsupported",
+    "material": "The material does not give the Asavean embassy's location; it says only that Mirislav, Senator for Sarvos, supplied the materials.",
+    "severity": "minor",
+    "should_say": "an embassy to the Asavean Archipelago"
+   },
+   {
+    "claim": "to the Principalities of Jarm in Cargo, Redoubt",
+    "kind": "unsupported",
+    "material": "\"the embassy was built in Cargo\". The material never names a territory for Cargo, and it uses \"Jarmish\" and \"House of Princes\", not \"Principalities of Jarm\".",
+    "severity": "minor",
+    "should_say": "a Jarmish embassy in Cargo"
+   }
+  ],
+  "src": "9b7e746bced7e449",
+  "verdict": "major"
+ },
+ "recap:378YE Summer": {
+  "claims": 16,
+  "date": "2026-12-12",
+  "hash": "26ff48547b5fd865",
+  "problems": [
+   {
+    "claim": "and drove the Druj out of Therunin",
+    "kind": "overstated",
+    "material": "\"In Therunin Imperial magic and the Granite Pillar helped push the Druj back into Reikos.\"",
+    "severity": "minor",
+    "should_say": "Imperial magic and the Granite Pillar helped push the Druj in Therunin back into Reikos"
+   },
+   {
+    "claim": "The Thule were fought to a standstill in Karsk",
+    "kind": "unsupported",
+    "material": "\"In Karsk the Thule held their regions with potent sorcery.\"",
+    "severity": "minor",
+    "should_say": "In Karsk the Thule held their regions with potent sorcery"
+   },
+   {
+    "claim": "It passed a motion costing 15 Thrones to build a fortified garrison at Overton in the Mournwold, along with a new Imperial museum in Bastion ... and a conservatory in Zenith",
+    "kind": "contradicted",
+    "material": "These were three separate motions: the garrison \"passed at 15 Thrones\", the museum \"passed at a cost of 8 Thrones and 10 wains of white granite\", and the conservatory \"passed at a cost of 15 thrones\".",
+    "severity": "minor",
+    "should_say": "It passed separate motions to build a fortified garrison at Overton (15 Thrones), a museum in Bastion (8 Thrones) and a conservatory for the Anvil Hospital (15 Thrones)"
+   },
+   {
+    "claim": "Overton in the Mournwold",
+    "kind": "unsupported",
+    "material": "The material says only \"a blockhouse in the Mourn\" and \"Overton\"; \"Mournwold\" is absent.",
+    "severity": "minor",
+    "should_say": "Overton in the Mourn"
+   },
+   {
+    "claim": "a conservatory in Zenith",
+    "kind": "unsupported",
+    "material": "The conservatory motion does not name Zenith; it says only \"Proposed by Segura and seconded by Tassato\" and \"Construct conservatory for the Anvil Hospital\".",
+    "severity": "minor",
+    "should_say": "a conservatory to benefit the Anvil Hospital"
+   },
+   {
+    "claim": "to replace the one destroyed at Tabernacle in Reikos",
+    "kind": "overstated",
+    "material": "\"to be rebuilt in Bastion after the loss of the Tabernacle museum in Reikos\"",
+    "severity": "minor",
+    "should_say": "to replace the museum lost at Tabernacle in Reikos"
+   }
+  ],
+  "src": "6ebd6e4283b59d19",
+  "verdict": "minor"
+ },
+ "recap:379YE Spring": {
+  "claims": 21,
+  "date": "2026-12-12",
+  "hash": "ea1c37a32e7dccd1",
+  "problems": [
+   {
+    "claim": "Holberg reclaimed from the Druj after thirty years",
+    "kind": "unsupported",
+    "material": "No duration is given anywhere; the material says only that Holberg 'was once more an Imperial territory'.",
+    "severity": "minor",
+    "should_say": "Holberg reclaimed from the Druj and assigned to the League"
+   },
+   {
+    "claim": "A crushing victory returned Holberg to the Empire after thirty years.",
+    "kind": "misleading_omission",
+    "material": "'Five of seven regions Imperial and the territory regained'; no duration is given anywhere.",
+    "severity": "minor",
+    "should_say": "A victory returned Holberg to the Empire, though two of its seven regions remained outside Imperial control."
+   },
+   {
+    "claim": "The League stormed Rebeshof, Ennerlund and the Morass",
+    "kind": "contradicted",
+    "material": "'around 36,000 Imperial troops broke the siege of Rebeshof'; 'Imperial armies from six nations retook five of its seven regions', with the Summer Storm, Bounders, Golden Sun and others taking part. The League only 'holds it from the Senate's assignment'.",
+    "severity": "minor",
+    "should_say": "Imperial armies from six nations stormed Rebeshof, Ennerlund and the Morass."
+   },
+   {
+    "claim": "Highguard freed Riverwatch in Reikos",
+    "kind": "overstated",
+    "material": "'Riverwatch, Haros Water and the Vigilant Swan were freed'; the material credits Highguard only with 'Likely Highguard.'",
+    "severity": "minor",
+    "should_say": "Imperial forces freed Riverwatch in Reikos."
+   },
+   {
+    "claim": "pushed back by the Thule in Sermersuaq's Silver Peaks",
+    "kind": "unsupported",
+    "material": "The material says only 'In Sermersuaq, Thule sorcery and eternal knights gained ground slowly'; 'Silver Peaks' is absent.",
+    "severity": "minor",
+    "should_say": "were slowly pushed back by the Thule in Sermersuaq"
+   },
+   {
+    "claim": "It unanimously renounced Wintermark's claim to Skarsind",
+    "kind": "overstated",
+    "material": "'given its senators' unanimous support', which refers to Wintermark's senators, not the whole Senate.",
+    "severity": "minor",
+    "should_say": "With the unanimous support of Wintermark's senators, it voted to relinquish Skarsind."
+   },
+   {
+    "claim": "so that it could become the Imperial Orcs' first home",
+    "kind": "unsupported",
+    "material": "The material says nothing of a 'first home'; it says only that the relinquishment was an act of loyalty to the Imperial Orcs.",
+    "severity": "minor",
+    "should_say": "so that it could pass to the Imperial Orcs"
+   },
+   {
+    "claim": "declared the three Barrens orc tribes foreigners rather than barbarians",
+    "kind": "unsupported",
+    "material": "'granted the orcs of the Barrens all the legal protections and responsibilities of foreigners'; 'barbarians' is absent.",
+    "severity": "minor",
+    "should_say": "granted the three Barrens orc tribes the legal status of foreigners"
+   }
+  ],
+  "src": "c162583eba14e880",
+  "verdict": "minor"
+ },
+ "recap:379YE Winter": {
+  "claims": 20,
+  "date": "2026-12-12",
+  "hash": "405082f95d474bbd",
+  "problems": [
+   {
+    "claim": "Imperial armies recaptured Reikos from the Druj",
+    "kind": "misleading_omission",
+    "material": "\"making Reikos Imperial again, though orcs linger in Tamarbode and Grey Charge\"; changes_of_control: \"Two regions still orc-held.\"",
+    "severity": "minor",
+    "should_say": "Imperial armies recaptured most of Reikos from the Druj, though orcs still held Tamarbode and Grey Charge"
+   },
+   {
+    "claim": "Sumaah declared war",
+    "kind": "unsupported",
+    "material": "\"Representative Puala of the House of the People exiled the Regario agents from Zemeh... Sumaah now treats Imperial ships in its waters as pirates, though the Empire has not declared war in return.\" No declaration of war by Sumaah is recorded.",
+    "severity": "major",
+    "should_say": "Sumaah exiled the Empire's agents and began treating Imperial ships in its waters as pirates"
+   },
+   {
+    "claim": "Winter curses struck the Marcher harvest and Bastion",
+    "kind": "unsupported",
+    "material": "The Marcher harvest page says only \"Curses blighted the Marcher harvest\". It names no realm. Only the Bastion curse is identified as \"Winter magic of the twentieth magnitude\".",
+    "severity": "minor",
+    "should_say": "Curses struck the Marcher harvest, and a Winter curse struck Bastion"
+   },
+   {
+    "claim": "a mithril mine at the Face of Ikka",
+    "kind": "unsupported",
+    "material": "The name is absent. The source gives the site as \"near where the glacier meets the sea\", with funds disbursed to the Senator for Sermersuaq.",
+    "severity": "minor",
+    "should_say": "a mithril mine where the glacier meets the sea"
+   },
+   {
+    "claim": "the College of the Liberated in Sarvos",
+    "kind": "unsupported",
+    "material": "\"The College was built in the town of Trivento and, once complete, enhances the earnings of Sarvos businesses\". The source does not say Trivento is in Sarvos.",
+    "severity": "minor",
+    "should_say": "the College of the Liberated in Trivento"
+   },
+   {
+    "claim": "work to complete the Jotun's abandoned fortification in the Ore Hills",
+    "kind": "unsupported",
+    "material": "\"the Empire had captured the partially built Jotun fort\"; \"retook the Ore Hills with an unfinished Jotun fortress\". Nothing says the fort was abandoned.",
+    "severity": "minor",
+    "should_say": "work to complete the captured, unfinished Jotun fortification in the Ore Hills"
+   }
+  ],
+  "src": "25466a11c6738d34",
+  "verdict": "major"
+ },
+ "recap:381YE Autumn": {
+  "claims": 21,
+  "date": "2026-12-12",
+  "hash": "ae65f4d124062981",
+  "problems": [
+   {
+    "claim": "The Conclave appointed Pavel as Imperial Magus and Marcus Endsmeet as Archmage of Autumn.",
+    "kind": "unsupported",
+    "material": "Conclave sessions: \"Gregor was re-appointed Grandmaster of the Shuttered Lantern and Raewynn Farkas became Grandmaster of the Silver Chalice… Helios's candidacy for Autumn Archmage was defeated.\" Neither Pavel nor Marcus Endsmeet is mentioned.",
+    "severity": "major",
+    "should_say": "The Conclave re-appointed Gregor as Grandmaster of the Shuttered Lantern, made Raewynn Farkas Grandmaster of the Silver Chalice and defeated Helios's candidacy for Autumn Archmage."
+   },
+   {
+    "claim": "leaving the Mournwold all but cleared of the Jotun",
+    "kind": "overstated",
+    "material": "\"Five of seven regions held; territory Imperial again\"",
+    "severity": "minor",
+    "should_say": "returning the Mournwold to Imperial control, though two of its seven regions remained in Jotun hands"
+   },
+   {
+    "claim": "Headline: Mournwold returned to the Marches",
+    "kind": "misleading_omission",
+    "material": "\"Five of seven regions held; territory Imperial again, Senate assignment pending.\"",
+    "severity": "minor",
+    "should_say": "Much of the Mournwold returned to the Marches (five of seven regions)"
+   },
+   {
+    "claim": "Grendel raids struck the Bay of Catazar",
+    "kind": "contradicted",
+    "material": "\"Broken Shore orcs raided the Bay of Catazar and Imperial fleets struck back.\" The Grendel pirates blockaded Zemress and withdrew.",
+    "severity": "minor",
+    "should_say": "Broken Shore orcs raided the Bay of Catazar, and Imperial fleets broke the Grendel blockade of Zemress."
+   },
+   {
+    "claim": "The Mournwold teetered on sedition over the Empire's ritual slaughter",
+    "kind": "unsupported",
+    "material": "\"Warmage Heilyn Bronwen's Rest undid much of it by backing his predecessor's curse and refusing to rule out repeating it, sparking riots.\" No sedition or ritual slaughter is mentioned.",
+    "severity": "minor",
+    "should_say": "The Warmage's backing of his predecessor's curse sparked riots in the Mournwold."
+   },
+   {
+    "claim": "a motion to add the Mournwold permanently to the Imperial Breadbasket failed",
+    "kind": "misleading_omission",
+    "material": "\"Had it passed, the benefits of the breadbasket would have spread to the Mournwold… The cost would have been the permanent loss of the breadbasket's ability to support additional Imperial armies.\"",
+    "severity": "minor",
+    "should_say": "a motion to extend the Imperial Breadbasket's benefits to the Mournwold, at the permanent cost of its support for Imperial armies, failed"
+   },
+   {
+    "claim": "Honour's Rest in Overton, a Wintermark gift acknowledging the Empire's mistakes",
+    "kind": "unsupported",
+    "material": "\"Wintermark was to fund the work itself as a gift\"; nothing about acknowledging the Empire's mistakes.",
+    "severity": "minor",
+    "should_say": "Honour's Rest in Overton, to be funded by Wintermark as a gift"
+   }
+  ],
+  "src": "cab6fb4a1375e8c5",
+  "verdict": "major"
+ },
+ "recap:382YE Summer": {
+  "claims": 20,
+  "date": "2026-12-12",
+  "hash": "7f6f51c4b8c65a95",
+  "problems": [
+   {
+    "claim": "Headline: Jotun seize Sermersuaq",
+    "kind": "overstated",
+    "material": "Changes of control: \"Sermersuaq: taken by Uncontrolled from Wintermark (Territory control only: no longer Imperial; nobody controls it.)\"; the Jotun took the regions Sealtoq and Tanikipari.",
+    "severity": "major",
+    "should_say": "Jotun take Sealtoq and Tanikipari as Sermersuaq is lost to the Empire"
+   },
+   {
+    "claim": "a huge Jotun host seized Sermersuaq and ended its Imperial status",
+    "kind": "overstated",
+    "material": "\"some sixty thousand Jotun defeated the Imperial armies at the Ford of Berusen, the shores of the Akonartoq and Atalaq\"; the territory is \"no longer Imperial; nobody controls it\", and only Sealtoq and Tanikipari are Jotun-held.",
+    "severity": "major",
+    "should_say": "Some sixty thousand Jotun defeated the Imperial armies in Sermersuaq and took Sealtoq and Tanikipari, and the territory is no longer Imperial."
+   },
+   {
+    "claim": "The Drakes drove the last Grendel from Madruga",
+    "kind": "unsupported",
+    "material": "\"Madruga: taken by The Brass Coast from Grendel (Entire territory back in Imperial control.)\"; \"Fifty surrendered Grendel, including their commander Innevia, were penned on Mariposa.\" No \"Drakes\" are named.",
+    "severity": "minor",
+    "should_say": "Madruga was wholly retaken by the Brass Coast and the last Grendel there surrendered."
+   },
+   {
+    "claim": "Imperial armies took most of Spiral, including the fort at Apulian",
+    "kind": "unsupported",
+    "material": "\"In Spiral the Empire held Apstrus, Ateri and three-fifths of Apulus\"; \"The Grendel rejected peace but ceded Spiral.\" No fort is mentioned and the name is \"Apulus\".",
+    "severity": "minor",
+    "should_say": "The Empire held Apstrus, Ateri and three-fifths of Apulus in Spiral."
+   },
+   {
+    "claim": "while another invaded Kahraman",
+    "kind": "contradicted",
+    "material": "\"Over fifteen thousand Jotun and Lasambrian orcs took most of Serra Damata, held back only by Fort Braydon, while the Corazón raided Kahraman's Bourse seats.\"",
+    "severity": "major",
+    "should_say": "Jotun and Lasambrian orcs took most of Serra Damata, while the Corazón raided Kahraman's Bourse seats."
+   },
+   {
+    "claim": "peace treaty with the Thule of Otkodov",
+    "kind": "unsupported",
+    "material": "The treaty is with \"the Thule\"; Otkodov is mentioned only as the land neighbouring the Sungold Pass.",
+    "severity": "minor",
+    "should_say": "a five-year peace treaty with the Thule"
+   },
+   {
+    "claim": "declared the Sungold Pass and the Traveller part of Opascari",
+    "kind": "unsupported",
+    "material": "\"reasserted the Empire's claim that the Sungold Pass belongs to Opascari in Volodmartz\"; \"the Traveller\" is absent.",
+    "severity": "minor",
+    "should_say": "reasserted the claim that the Sungold Pass belongs to Opascari"
+   },
+   {
+    "claim": "the Salt Guard fortification in Siroc",
+    "kind": "unsupported",
+    "material": "The Salt Guard \"would resist conventional invaders anywhere in Madruga\", with greater strength against Shore Offensives aimed at the Siroc Plains; its site in Siroc is not stated.",
+    "severity": "minor",
+    "should_say": "the Salt Guard fortification in Madruga"
+   }
+  ],
+  "src": "9a54ab13908cebee",
+  "verdict": "major"
+ },
+ "recap:382YE Winter": {
+  "claims": 24,
+  "date": "2026-12-12",
+  "hash": "9ed0fcb3bc9ad3f1",
+  "problems": [
+   {
+    "claim": "Varushka completed the conquest of Ossium",
+    "kind": "contradicted",
+    "material": "\"Four Dawnish armies and Varushka's Golden Axe had conquered four of its regions for the Empire\"; \"the Empire holds four of seven regions, so Ossium becomes Imperial\"",
+    "severity": "major",
+    "should_say": "Dawnish and Varushkan armies conquered Echofell and Webwood for the Empire, so the Empire held four of Ossium's seven regions and Ossium became Imperial."
+   },
+   {
+    "claim": "the Druj were turned back in Morrow",
+    "kind": "unsupported",
+    "material": "\"At a crystal-transformed Canterspire, six Imperial armies drove the Druj from Operus.\" The material does not place Operus or Canterspire in Morrow, and says \"five Druj armies attacked Morrow\".",
+    "severity": "minor",
+    "should_say": "Six Imperial armies drove the Druj from Operus at Canterspire."
+   },
+   {
+    "claim": "A blight curse struck Urizen",
+    "kind": "unsupported",
+    "material": "\"A curse of Naeve's Twisting Blight rotted harvests and spread sickness across Morrow, Redoubt and Spiral.\"",
+    "severity": "minor",
+    "should_say": "A blight curse struck Morrow, Redoubt and Spiral."
+   },
+   {
+    "claim": "Queen Rhianos urged a raid on Beoraidh",
+    "kind": "unsupported",
+    "material": "\"The eternal Rhianos ... eased Golden Voyage for captains sworn to attack Beoraidh.\" The title \"Queen\" is absent.",
+    "severity": "minor",
+    "should_say": "The eternal Rhianos encouraged a raid on Beoraidh."
+   },
+   {
+    "claim": "The slavery summit ended with the Senate ratifying the Liberty Pact (and headline: the Empire ratifies the Liberty Pact)",
+    "kind": "unsupported",
+    "material": "\"The Liberty Pact was signed by the Empire, Sumaah, the Commonwealth and Axos.\" No Senate ratification of the Liberty Pact is recorded.",
+    "severity": "minor",
+    "should_say": "The Liberty Pact was signed by the Empire, Sumaah, the Commonwealth and Axos."
+   },
+   {
+    "claim": "The Quartermaster General promised a share of the Imperial Guerdon to those joining the Beoraidh raid",
+    "kind": "unsupported",
+    "material": "Absent. The material says only that \"The outcome was left to the Spring Equinox.\"",
+    "severity": "major",
+    "should_say": "Omit this claim; the material records no such promise."
+   },
+   {
+    "claim": "the Synod upheld mandates settling the freed orcs in Skarsind",
+    "kind": "contradicted",
+    "material": "\"The General Assembly upheld Skywise Tulva's mandate for Skarsind.\"",
+    "severity": "minor",
+    "should_say": "The General Assembly upheld a mandate urging that the freed orcs be settled in Skarsind."
+   }
+  ],
+  "src": "ffe5ab504ac5450a",
+  "verdict": "major"
+ },
+ "recap:383YE Spring": {
+  "claims": 26,
+  "date": "2026-12-12",
+  "hash": "43e309d3a395b225",
+  "problems": [
+   {
+    "claim": "Empire burns Beoraidh",
+    "kind": "unsupported",
+    "material": "Beoraidh is not mentioned anywhere in the material.",
+    "severity": "major",
+    "should_say": "Drop it; lead with real events, such as Morrow retaken or Nearweald and Drownbark Forest taken in Ossium."
+   },
+   {
+    "claim": "Druj seize Spiral",
+    "kind": "overstated",
+    "material": "\"Spiral/Ossuary: taken by Druj\"; \"Spiral/Screed: taken by Druj\" (two regions only)",
+    "severity": "major",
+    "should_say": "Druj seize Ossuary and Screed in Spiral"
+   },
+   {
+    "claim": "the Empire raided Beoraidh, freeing about 2,500 orc slaves",
+    "kind": "unsupported",
+    "material": "Absent. The material says only \"Freed slaves left for Skarsind\" and gives no raid on Beoraidh and no figure of 2,500.",
+    "severity": "major",
+    "should_say": "Freed slaves left for Skarsind."
+   },
+   {
+    "claim": "liberated Caeli and Peregro",
+    "kind": "overstated",
+    "material": "\"Recaptured without casualties after the Druj withdrew.\"",
+    "severity": "minor",
+    "should_say": "retook Caeli and Peregro in Morrow without casualties after the Druj withdrew"
+   },
+   {
+    "claim": "completed the conquest of Ossium with the Thule",
+    "kind": "overstated",
+    "material": "\"Dawn, Varushka and five Thule armies took Nearweald and the Drownbark Forest\"; \"Claimed with Thule support; Druj armies expelled from Ossium.\"",
+    "severity": "minor",
+    "should_say": "took Nearweald and the Drownbark Forest in Ossium with Thule support, expelling the Druj armies"
+   },
+   {
+    "claim": "the Jotun swept into West Ranging",
+    "kind": "unsupported",
+    "material": "Absent. The material says \"Imperial armies took the Ford of Berusen and reached four-tenths of Stark, where the Jotun finished the Tusks of the Lion.\"",
+    "severity": "major",
+    "should_say": "Imperial armies took the Ford of Berusen and pushed into Stark."
+   },
+   {
+    "claim": "It voted 92 thrones and 4 crowns to remove the heretical elements from Almodin Oktístis's works",
+    "kind": "unsupported",
+    "material": "\"Its text gave a cost of six Senate commissions and either 92 thrones 4 crowns or 185 thrones, depending on Synod decisions. Giuseppe Sanguineo von Temeschwar provided the 92 thrones and 4 crowns after the Spring Equinox.\"",
+    "severity": "minor",
+    "should_say": "It passed a motion to alter Almodin Oktístis's works to remove their heretical elements."
+   },
+   {
+    "claim": "The Synod raised 126 judgements",
+    "kind": "unsupported",
+    "material": "No number of judgements is given.",
+    "severity": "minor",
+    "should_say": "Omit the number."
+   },
+   {
+    "claim": "removing Almodin's idols",
+    "kind": "contradicted",
+    "material": "\"Enacted mandates sent citizens to repurpose the idols of Almodin Oktístis\"",
+    "severity": "minor",
+    "should_say": "repurposing Almodin's idols"
+   }
+  ],
+  "src": "6a334e4cf6201280",
+  "verdict": "major"
+ },
+ "recap:383YE Winter": {
+  "claims": 24,
+  "date": "2026-12-12",
+  "hash": "47266c3b4af4b7e5",
+  "problems": [
+   {
+    "claim": "the Grendel took Ankra, Ateri and Cinion in Spiral and all of Feroz",
+    "kind": "overstated",
+    "material": "Changes of control list only Feroz/Afarjasse and Feroz/Morajasse; the Winds of War say \"the Grendel took Afarjasse, Morajasse and Moras Rock under the peace treaty.\"",
+    "severity": "minor",
+    "should_say": "the Grendel took Afarjasse and Morajasse (and Moras Rock) in Feroz"
+   },
+   {
+    "claim": "the Heirs of Terunael ... overran Liathaven",
+    "kind": "overstated",
+    "material": "\"Liathaven suffered badly\"; Liathaven was \"taken by Uncontrolled from Navarr (heirs of Terunael rouse vallornspawn across the territory; Imperial gains lost.)\"",
+    "severity": "minor",
+    "should_say": "Liathaven fell to the vallorn after the Heirs roused vallornspawn across it, and Imperial gains there were lost"
+   },
+   {
+    "claim": "sudden ageing struck the Empire",
+    "kind": "overstated",
+    "material": "\"children under sixteen experienced month-long Summer-driven growth spurts that aged them mentally and physically\"",
+    "severity": "minor",
+    "should_say": "sudden Summer-driven growth spurts aged children under sixteen"
+   },
+   {
+    "claim": "A Thule general offered three armies",
+    "kind": "unsupported",
+    "material": "\"the Thule ... offered the Talons of the Wind, the Banner of the Rime Hound and the Earthquake Drummers\"; no general is named as making the offer.",
+    "severity": "minor",
+    "should_say": "The Thule offered three armies"
+   },
+   {
+    "claim": "The Synod ... called for a crusade against the Druj",
+    "kind": "unsupported",
+    "material": "The Synod judgements list no crusade against the Druj. The Imperial Orc options against the Druj in \"Seize the moments\" were not reported as enacted.",
+    "severity": "major",
+    "should_say": "Omit; the Synod made no such call"
+   },
+   {
+    "claim": "The Synod ... called for ... a contest to claim the Barrens",
+    "kind": "unsupported",
+    "material": "\"Tobias Field's Dawnish challenge was upheld, granting bonuses to armies campaigning in the Barrens for the next year.\"",
+    "severity": "minor",
+    "should_say": "upheld a Dawnish open challenge granting bonuses to armies campaigning in the Barrens"
+   },
+   {
+    "claim": "condemned the Whittlefolk for following Hatred",
+    "kind": "contradicted",
+    "material": "\"Many Whittlefolk were condemned for blasphemy\"; \"The Synod condemned twelve, including Margaret Whittle of Little Mournwold.\"",
+    "severity": "minor",
+    "should_say": "condemned many Whittlefolk leaders for blasphemy"
+   }
+  ],
+  "src": "e9478dfd3004af6c",
+  "verdict": "major"
+ },
+ "recap:385YE Winter": {
+  "claims": 20,
+  "date": "2026-12-12",
+  "hash": "101c42b106ec4dfe",
+  "problems": [
+   {
+    "claim": "Cold Sun ravages the Empire",
+    "kind": "overstated",
+    "material": "\"Cold Sun's scions struck sites across the Empire, with mixed results.\"",
+    "severity": "minor",
+    "should_say": "Cold Sun's scions strike across the Empire"
+   },
+   {
+    "claim": "Scions of Cold Sun ravaged six nations",
+    "kind": "unsupported",
+    "material": "No number of nations is given; only \"Cold Sun's scions struck sites across the Empire, with mixed results.\"",
+    "severity": "minor",
+    "should_say": "Cold Sun's scions struck sites across the Empire, with mixed results"
+   },
+   {
+    "claim": "a Grendel armada backed by Asavean warships burned Siroc",
+    "kind": "contradicted",
+    "material": "\"The Grendel looted Siroc, then the Asaveans burned it\"; \"Siroc was taken, then burned by their Asavean allies\". Asavean warships are not mentioned.",
+    "severity": "minor",
+    "should_say": "the Grendel armada took and looted Siroc, which their Asavean allies then burned"
+   },
+   {
+    "claim": "the blight consumed the Great Grasses",
+    "kind": "unsupported",
+    "material": "\"Madruga/Quiet Grasses: ... Blight puts it outside Imperial control. Later renamed Quiet Grasses.\" No \"Great Grasses\" appears.",
+    "severity": "minor",
+    "should_say": "the blight put another region (later called Quiet Grasses) outside Imperial control"
+   },
+   {
+    "claim": "Four armies took Icarion and Nadir in Mareave",
+    "kind": "unsupported",
+    "material": "\"More than twenty-five thousand Imperial soldiers, joined by fey warriors of the Queen of the Pennants, invaded Mareave.\" The four armies are in the Barrens: \"four armies pursued separate courses in the Barrens\".",
+    "severity": "minor",
+    "should_say": "More than twenty-five thousand Imperial soldiers took Icarion and Nadir in Mareave"
+   },
+   {
+    "claim": "many Synod, Bourse, military and Conclave posts",
+    "kind": "overstated",
+    "material": "For the Conclave only: \"Archmage candidacies were declared for Night and Summer.\"",
+    "severity": "minor",
+    "should_say": "many Synod, Bourse and military posts, with archmage candidacies declared"
+   },
+   {
+    "claim": "The Senate recognised Thule dominion over several territories",
+    "kind": "overstated",
+    "material": "\"recognises that the Thule have Dominion over Krevsaty, Miechernya, Crow's Ridge, Silver Peak, and the Webwood\"",
+    "severity": "minor",
+    "should_say": "recognised Thule dominion over five named places (Krevsaty, Miechernya, Crow's Ridge, Silver Peak and the Webwood)"
+   },
+   {
+    "claim": "The Synod raised 227 judgements",
+    "kind": "unsupported",
+    "material": "The material gives no number of judgements.",
+    "severity": "minor",
+    "should_say": "Leave out the number."
+   },
+   {
+    "claim": "dominated by the Cold Sun scions, the Madruga blight, the Grendel war, the Barrens aftermath and the Doctrine of Enlightenment",
+    "kind": "unsupported",
+    "material": "The Synod entry lists missionaries to Asavea, the sword scholars, the Bone Pilgrimage, corsairs escorting shipping, the Grand Inspiration of the Way, orders against Cold Sun, condemnation of cruelty in the Barrens and help for Brass Coast refugees. Nothing on the Madruga blight, and nothing says these dominated.",
+    "severity": "minor",
+    "should_say": "Enacted mandates included new Highborn and Varushkan orders against Cold Sun and corsairs escorting Bay shipping; statements condemned cruelty in the Barrens and urged help for Brass Coast refugees"
+   }
+  ],
+  "src": "4a22b4877246a186",
+  "verdict": "minor"
+ },
+ "recap:386YE Autumn": {
+  "claims": 21,
+  "date": "2026-12-12",
+  "hash": "e30595f89e992edf",
+  "problems": [
+   {
+    "claim": "Eight Imperial armies conquered Feroz from the Grendel",
+    "kind": "overstated",
+    "material": "\"after Imperial armies retook three of its five regions\"; \"Gallum Fiersach still holds Mora's Rock. The pirates have seized the Cazar Straits.\"",
+    "severity": "minor",
+    "should_say": "Eight Imperial armies took three of Feroz's five regions from the Grendel, while pirates seized the Cazar Straits."
+   },
+   {
+    "claim": "over sixty thousand Jotun and Summer allies overwhelmed four armies",
+    "kind": "contradicted",
+    "material": "\"Some twenty-two thousand Imperial fighters and six thousand Summer heralds faced eleven Jotun armies.\" No figure of sixty thousand and no count of four armies appears.",
+    "severity": "major",
+    "should_say": "Eleven Jotun armies overcame some twenty-two thousand Imperial fighters and six thousand Summer heralds."
+   },
+   {
+    "claim": "the Druj were driven from the Lower Tarn Valley at terrible cost",
+    "kind": "overstated",
+    "material": "\"The Druj were cleared from the Lower Tarn Valley, which is now poisoned... Nearly two thousand Imperial soldiers died in Eastring\"",
+    "severity": "minor",
+    "should_say": "The Druj were cleared from the Lower Tarn Valley, now poisoned, and nearly driven from Eastring, where nearly two thousand Imperial soldiers died."
+   },
+   {
+    "claim": "The Navarr began their final war against the vallorn",
+    "kind": "contradicted",
+    "material": "\"The war itself begins only once the trod network links all six remaining vallorn hearts... By the end of the Autumn Equinox no armies had been mustered\"",
+    "severity": "minor",
+    "should_say": "The Navarr committed themselves and mobilised for war against the vallorn."
+   },
+   {
+    "claim": "The Deadwood Knight's army of the dead threatened Weirwater or Karov",
+    "kind": "contradicted",
+    "material": "\"a Deadwood Knight threatened Dawn from Weirwater and Karov\"",
+    "severity": "minor",
+    "should_say": "The Deadwood Knight threatened Dawn from Weirwater and Karov."
+   },
+   {
+    "claim": "Sentinel Gate conjunctions offered a chance against the Braying Lord",
+    "kind": "contradicted",
+    "material": "The Sentinel Gate conjunction concerns the Deadwood Knight: \"via an as-yet-unfound Sentinel Gate conjunction\". For the Braying Lord: \"The Delver of the Depths is to use Alexi Isembrioch's skull... to lure out and kill the Braying Lord in Vardstein Vale.\"",
+    "severity": "major",
+    "should_say": "The Delver of the Depths was to use Alexi Isembrioch's skull to lure out and kill the Braying Lord in Vardstein Vale."
+   },
+   {
+    "claim": "The generals sent a dozen armies against the Jotun in the Mournwold",
+    "kind": "unsupported",
+    "material": "\"The Marcher Tusks and Highguard's Granite Pillar stood in defence while Highborn, Marcher, Orc, Dawnish, League and Wintermark armies attacked.\" No number of armies is given.",
+    "severity": "minor",
+    "should_say": "The generals sent Highborn, Marcher, Orc, Dawnish, League and Wintermark armies against the Jotun in the Mournwold, with the Tusks and Granite Pillar in defence."
+   },
+   {
+    "claim": "four against the Druj in Therunin",
+    "kind": "unsupported",
+    "material": "\"In Therunin, Navarr, Varushkan and Dawnish armies struck at the Druj\". No number of armies is given.",
+    "severity": "minor",
+    "should_say": "Navarr, Varushkan and Dawnish armies against the Druj in Therunin."
+   },
+   {
+    "claim": "ordered the Gryphon's Pride to attack the Rahvin of the Barrens despite the Senate's protection of those orcs",
+    "kind": "unsupported",
+    "material": "\"General Archavion Wolfborne ordered the Gryphon's Pride to seize the Fangs mine from the Rahvin.\" There is no Senate protection of the Rahvin; it was the Dawnish Assembly that \"called for Dawn to defend its foreigners\".",
+    "severity": "major",
+    "should_say": "General Archavion Wolfborne ordered the Gryphon's Pride to seize the Fangs mine from the Rahvin."
+   },
+   {
+    "claim": "stripped Vardas of his recognition as a paragon of Vigilance",
+    "kind": "unsupported",
+    "material": "\"The General Assembly revoked Vardas' recognition\". Virtue is not specified.",
+    "severity": "minor",
+    "should_say": "The General Assembly revoked Vardas' recognition."
+   }
+  ],
+  "src": "3fab6efdd3d8c8b2",
+  "verdict": "major"
+ },
+ "recap:386YE Summer": {
+  "claims": 24,
+  "date": "2026-12-12",
+  "hash": "1430f6cb72847c14",
+  "problems": [
+   {
+    "claim": "Kahraman is liberated / Four Imperial armies liberated Kahraman",
+    "kind": "unsupported",
+    "material": "\"Isaella's Dance, the Fist of the Mountains, the Tusks and the Valiant Pegasus fought in Kahraman... were pushed back from Rojota... The western Jotun withdrew into Reinos\"; changes_of_control records no change for Kahraman",
+    "severity": "major",
+    "should_say": "Four Imperial armies fought in Kahraman and pushed the Jotun back from Rojota, and the western Jotun withdrew into Reinos; nothing says Kahraman was liberated"
+   },
+   {
+    "claim": "three-fifths of Southmoor",
+    "kind": "unsupported",
+    "material": "\"marched from Liath's Ring into Gravenmarch and Southmoor, where they besieged Sarcombe\"; Sarcombe was overwhelmed. No fraction of Southmoor is given",
+    "severity": "major",
+    "should_say": "Jotun took Gravenmarch and overwhelmed Sarcombe in Southmoor"
+   },
+   {
+    "claim": "a seven-army Druj host",
+    "kind": "unsupported",
+    "material": "\"At least thirty-five thousand Druj poured from the Nesustak Forest into Therunin\"",
+    "severity": "minor",
+    "should_say": "a Druj host of at least thirty-five thousand"
+   },
+   {
+    "claim": "the Empire gained ground in Madruga's Siroc Plains amid a Siakha-fuelled storm",
+    "kind": "unsupported",
+    "material": "\"In Madruga, Empire, Grendel and children of wrecks fought amid a century-worst hurricane raised by Siakha's followers\"; no gain of ground or Siroc Plains is mentioned",
+    "severity": "major",
+    "should_say": "Imperial armies fought the Grendel and Asavean mercenaries in Madruga amid a Siakha-raised hurricane"
+   },
+   {
+    "claim": "Asavea set a bounty on ships trading with the Empire",
+    "kind": "unsupported",
+    "material": "\"The Asavean bounty cut Imperial taxation by 62 thrones a season\"; what the bounty targets is not stated",
+    "severity": "minor",
+    "should_say": "An Asavean bounty cut Imperial taxation by 62 thrones a season"
+   },
+   {
+    "claim": "a Sentinel Gate conjunction offered a strike at the Blight's heart",
+    "kind": "unsupported",
+    "material": "\"A five-person conjunction to the villa was identified and assigned to the Hakima of Salt and Sand\"; no Sentinel Gate is mentioned",
+    "severity": "minor",
+    "should_say": "a five-person conjunction to the di Tutamen villa offered a strike at the Blight's power"
+   },
+   {
+    "claim": "Journeymage Towers against Dho'uala on the Semmerlak",
+    "kind": "unsupported",
+    "material": "\"the Journeymage Towers for volhov, guisers and mountebanks\"; on completion \"the threat to Semmerlak ships was resolved\"",
+    "severity": "minor",
+    "should_say": "Journeymage Towers on the Semmerlak"
+   },
+   {
+    "claim": "The Conclave endorsed a Freeborn ritual to wash the blight from Madruga",
+    "kind": "unsupported",
+    "material": "\"the casting of Raise the Rivers against the Madruga blight was endorsed\"",
+    "severity": "minor",
+    "should_say": "The Conclave endorsed casting Raise the Rivers against the Madruga blight"
+   }
+  ],
+  "src": "9d332b5a160db395",
+  "verdict": "major"
+ },
+ "recap:386YE Winter": {
+  "claims": 22,
+  "date": "2026-12-12",
+  "hash": "129a830fa1036a01",
+  "problems": [
+   {
+    "claim": "assigns the liberated Mournwold to the Marches",
+    "kind": "overstated",
+    "material": "\"Imperial control regained, unassigned; three regions remain Jotun.\" / \"Chalkdowns, Ore Hills and Greensward remain Jotun-held\"",
+    "severity": "minor",
+    "should_say": "Assigns the Mournwold, partly retaken from the Jotun, to the Marches"
+   },
+   {
+    "claim": "Imperial armies drove the Jotun from the Mournwold",
+    "kind": "contradicted",
+    "material": "\"Threatened with losing their supply lines, the Jotun withdrew into Liathaven... Chalkdowns, Ore Hills and Greensward remain Jotun-held\"",
+    "severity": "major",
+    "should_say": "The Jotun withdrew from much of the Mournwold, though Chalkdowns, Ore Hills and Greensward remained Jotun-held"
+   },
+   {
+    "claim": "though Jarl Haakon still held Farstrider's Watch",
+    "kind": "unsupported",
+    "material": "Farstrider's Watch is not mentioned; the material only says \"A battle opportunity was offered to kill Haakon\"",
+    "severity": "major",
+    "should_say": "A battle opportunity was offered to kill Jarl Haakon"
+   },
+   {
+    "claim": "repulsed Grendel and Children of Wrecks assaults on Elos at steep cost",
+    "kind": "unsupported",
+    "material": "\"made a full assault on Elos, which was driven back... it too was repulsed\"; no steep cost is stated (only the Lighthouse at Nikephoros was collapsed)",
+    "severity": "minor",
+    "should_say": "repulsed Grendel and Children of Wrecks assaults on Elos"
+   },
+   {
+    "claim": "funded partly by tolls on the Blood Red and White Roads",
+    "kind": "unsupported",
+    "material": "The tolls passed as separate motions and \"raised 100 thrones a season\"; nothing links them to funding the armies",
+    "severity": "minor",
+    "should_say": "and separately levied tolls on the Blood Red and White Roads"
+   },
+   {
+    "claim": "The Synod raised 212 judgements",
+    "kind": "unsupported",
+    "material": "No number of judgements is given",
+    "severity": "minor",
+    "should_say": "Omit the number"
+   },
+   {
+    "claim": "dominated by the Druj conquest of Therunin, the Fangs attack and cardinals carrying a hallow of the false virtue of Peace",
+    "kind": "unsupported",
+    "material": "Synod summary mentions Archavion's excommunication, the Fangs veto, and refuge for those \"fleeing Therunin\"; \"Therunin stays uncontrolled\" with Druj holding Eastring and East Ashes; the Peace matter was \"Four Synod cardinals faced heresy trial over an aura of Peace\"",
+    "severity": "minor",
+    "should_say": "Judgements excommunicated Archavion, addressed the Fangs, and offered refuge to those fleeing Therunin; four cardinals faced heresy trial over an aura of Peace"
+   },
+   {
+    "claim": "five armies into Jotun-held Reinos and four into the Druj-held Sarangrave",
+    "kind": "unsupported",
+    "material": "\"crossed into Reinos\" / \"struck the Sarangrave\"; who holds them is not stated",
+    "severity": "minor",
+    "should_say": "five armies into Reinos and four into the Sarangrave"
+   }
+  ],
+  "src": "5a5dad4e3de362f3",
+  "verdict": "major"
+ },
+ "recap:387YE Winter": {
+  "claims": 30,
+  "date": "2026-12-12",
+  "hash": "40654e747fe43a1f",
+  "problems": [
+   {
+    "claim": "Jotun overrun Mitwold",
+    "kind": "overstated",
+    "material": "\"took Oddmire and Meade, and were halfway through the Meadows when winter snows halted them\"; changes_of_control list only Mitwold/Oddmire and Mitwold/Meade March",
+    "severity": "major",
+    "should_say": "Jotun take Oddmire and Meade March in Mitwold"
+   },
+   {
+    "claim": "Imperial armies storm Skallahn",
+    "kind": "overstated",
+    "material": "\"Greenwall fell almost unopposed. At Kierheim... a counter-charge led by Queen Yrsa... threw the Empire back\"; only Skallahn/Greenwall changed hands",
+    "severity": "minor",
+    "should_say": "Imperial armies seize Greenwall in Skallahn"
+   },
+   {
+    "claim": "Eight Jotun armies conquered Oddmire, Meade March and Meade",
+    "kind": "unsupported",
+    "material": "\"Nearly fifty thousand Jotun with Knights of Glory crossed the Otterway\"; no number of armies given",
+    "severity": "minor",
+    "should_say": "Nearly fifty thousand Jotun took Oddmire and Meade March, including the city of Meade"
+   },
+   {
+    "claim": "The Red Wind Corsairs and Imperial ships destroyed the Wreckers' navy",
+    "kind": "overstated",
+    "material": "\"The Gathered Storm set a trap for the Red Wind Corsairs... General Joaquim i Erigo's Corsairs pursued them into Madruga and destroyed them\"; \"The Children of Wrecks still hold Free Landing\"",
+    "severity": "minor",
+    "should_say": "The Red Wind Corsairs and Imperial captains destroyed the Wreckers' Gathered Storm fleet"
+   },
+   {
+    "claim": "Sarangrave was assigned to Urizen",
+    "kind": "unsupported",
+    "material": "Absent: no assignment of Sarangrave appears in changes_of_control or elsewhere",
+    "severity": "major",
+    "should_say": "Omit; at most, Imperial and Druj armies were still fighting over the Sarangrave"
+   },
+   {
+    "claim": "The Imperial regio lost its power",
+    "kind": "overstated",
+    "material": "\"the regio no longer gave an extra rank of lore. It still speeds rituals, stays a strong regio linked to every territory\"",
+    "severity": "minor",
+    "should_say": "The Imperial regio stopped granting an extra rank of lore"
+   },
+   {
+    "claim": "the Druj threatened Béantal Dol's vallorn",
+    "kind": "unsupported",
+    "material": "Béantal Dol is absent; material says \"Druj ghulai sought to rile the vallorn\" in Eastring and the Druj \"had woken the vallorn of Tharunind\"",
+    "severity": "major",
+    "should_say": "Druj malice had woken the vallorn of Tharunind in Therunin"
+   },
+   {
+    "claim": "The generals ordered thirty armies",
+    "kind": "unsupported",
+    "material": "No total given; orders list seven, six, five, three and two armies plus others",
+    "severity": "minor",
+    "should_say": "Omit the total or give the stated numbers (seven to Sarangrave, six to Bregasland, five holding Mitwold)"
+   },
+   {
+    "claim": "the Beacons of Sermersuaq in Sealtoq",
+    "kind": "unsupported",
+    "material": "\"We shall construct the final set within Sermersuaq\"; no region named",
+    "severity": "minor",
+    "should_say": "the last of the Beacons of Wintermark in Sermersuaq"
+   },
+   {
+    "claim": "The Synod raised 160 judgements",
+    "kind": "unsupported",
+    "material": "No number of judgements is given",
+    "severity": "minor",
+    "should_say": "Omit the number"
+   },
+   {
+    "claim": "a wave of proscriptions against false virtues and idolatry",
+    "kind": "contradicted",
+    "material": "\"proscribed the false virtues..., the Excessionist and Yaelian heresies, and unauthorised excommunication. It rejected bans on statues of eternals\"",
+    "severity": "minor",
+    "should_say": "proscriptions against false virtues, the Excessionist and Yaelian heresies and unauthorised excommunication"
+   },
+   {
+    "claim": "The Conclave sent orders to oppose the Cold Sun",
+    "kind": "unsupported",
+    "material": "\"The Rod and Shield and Golden Pyramid were sent to the Commonwealth... The Conclave asked the Senate for an Advisor on the Cold Sun\"",
+    "severity": "minor",
+    "should_say": "The Conclave sent orders to the Commonwealth, Lantir and Jarm and asked for an Advisor on the Cold Sun"
+   },
+   {
+    "claim": "condemned sharing Imperial lore with the Silver Flame",
+    "kind": "overstated",
+    "material": "\"It declined the Apex Hyperion's offers for the Silver Flame\"",
+    "severity": "minor",
+    "should_say": "declined the Apex Hyperion's offers for the Silver Flame"
+   }
+  ],
+  "src": "223f843107968294",
+  "verdict": "major"
+ },
+ "recap:388YE Spring": {
+  "claims": 20,
+  "date": "2026-12-12",
+  "hash": "913028c0f9452fea",
+  "problems": [
+   {
+    "claim": "Imperial armies drove the Grendel from Redoubt",
+    "kind": "overstated",
+    "material": "\"The Grendel withdrew from southern Redoubt with few engagements, sailing from Elos after looting spires\"",
+    "severity": "minor",
+    "should_say": "The Grendel withdrew from Redoubt, which returned to Imperial control"
+   },
+   {
+    "claim": "In retaliation the Druj unleashed the vallorn of Béantal Dol",
+    "kind": "unsupported",
+    "material": "\"The Boyar's Hasta only partly thwarted the Tainted Basilisk, who loosed Béantal Dol on Nesustak and Bloodwater Marsh.\" Nothing presents it as retaliation.",
+    "severity": "minor",
+    "should_say": "The Druj Tainted Basilisk loosed the vallorn of Béantal Dol on Nesustak and Bloodwater Marsh"
+   },
+   {
+    "claim": "Emperor Vesna urged a final push against the Druj",
+    "kind": "unsupported",
+    "material": "The Push for victory wind says only that \"Vesna praised Navarr for privately funding its third army and commended several heroes\". No final push against the Druj is mentioned.",
+    "severity": "minor",
+    "should_say": "Emperor Vesna praised Navarr for funding its third army (drop the final push against the Druj)"
+   },
+   {
+    "claim": "a Sentinel Gate meeting with the Nesustak rebels",
+    "kind": "unsupported",
+    "material": "\"she found a conjunction at 14:00 on Sunday leading five citizens to the rebels' armed camp\". No Sentinel Gate is mentioned.",
+    "severity": "minor",
+    "should_say": "a conjunction to meet the Nesustak rebels"
+   },
+   {
+    "claim": "she was crowned Monarch of Dawn",
+    "kind": "unsupported",
+    "material": "\"Her forces won an overwhelming victory. The page notes such a victory ends the matter but gives no surge of national Pride.\" No coronation is recorded.",
+    "severity": "minor",
+    "should_say": "Vesna's forces won an overwhelming victory, ending the matter of the Rose Throne"
+   },
+   {
+    "claim": "The Military Council ordered thirty armies",
+    "kind": "unsupported",
+    "material": "No total is given; the orders list six armies to Mitwold, five to Sarangrave, four in Mareave and others elsewhere.",
+    "severity": "minor",
+    "should_say": "The Military Council sent six armies to Mitwold, five to Sarangrave and four to Mareave"
+   },
+   {
+    "claim": "The Synod raised 179 judgements",
+    "kind": "unsupported",
+    "material": "No number of judgements is given in the Synod summary.",
+    "severity": "minor",
+    "should_say": "The Synod updated the Doctrine of Seven and added new proscriptions"
+   }
+  ],
+  "src": "e2f3215128514e32",
+  "verdict": "minor"
+ },
+ "town:Bastion/Sybella Cross/White Tower": {
+  "claims": 7,
+  "date": "2026-12-12",
+  "hash": "ab1ab86304fc917b",
+  "problems": [
+   {
+    "claim": "The ruins have since been somewhat restored as part of ongoing fortification, though the present watchtower and palisade are a poor shadow of the original walls.",
+    "kind": "misleading_omission",
+    "material": "386YE Spring: \"the Winnowers refuse to abandon their defensive position at the transformed White Tower and defend all approaches expertly\"; 385YE Autumn: \"A force of Cold Sun heralds are moving to secure the White Tower\"; 386YE Summer: \"Stories of what happened at Duzekani, at the White Tower, are known to everyone here.\"",
+    "severity": "major",
+    "should_say": "The gazetteer describes partly restored ruins with a watchtower and palisade, but in Autumn 385YE Cold Sun heralds moved to secure the White Tower, and by Spring 386YE the Winnowers held the transformed White Tower against Imperial assaults."
+   }
+  ],
+  "src": "e11a504224da25fe",
+  "verdict": "major"
+ },
+ "town:Forest of Ulnak/Deathsgate/Cassad Ûln": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "e65a268be35cd961",
+  "problems": [],
+  "src": "5d4d1c08a3d3e619",
+  "verdict": "ok"
+ },
+ "town:Hercynia/Deer's Folly/Bont Goch": {
+  "claims": 7,
+  "date": "2026-12-12",
+  "hash": "ed35f566f9a684a7",
+  "problems": [],
+  "src": "37d87907e730f0b8",
+  "verdict": "ok"
+ },
+ "town:Hordalant/Kalmar/Foss": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "7a219d9c0d60d8a0",
+  "problems": [
+   {
+    "claim": "The salt is exported as a luxury and is a significant source of the jarl's wealth.",
+    "kind": "overstated",
+    "material": "\"The salt seems to be considered a luxury item\" and the White Shore is \"believed to be a significant part of the wealth of the Jarl of Álftanes.\"",
+    "severity": "minor",
+    "should_say": "The salt is exported and seems to be considered a luxury, and is believed to be a significant source of the jarl's wealth."
+   }
+  ],
+  "src": "f0d4128d3d2db786",
+  "verdict": "minor"
+ },
+ "town:Liathaven/West Ranging/Silent Stand": {
+  "claims": 6,
+  "date": "2026-12-12",
+  "hash": "0220af16b39fafa0",
+  "problems": [
+   {
+    "claim": "The Jotun seized and destroyed the steading, but the pre-Imperial gate in West Ranging that marks one end of the path still stands.",
+    "kind": "misleading_omission",
+    "material": "383YE Spring: \"these orcs march under the banner of Bear Who Swims - and that they have conquered almost the entire West Ranging in a single season... they have reportedly already set up several armed camps across the region. One of those camps is in the ruins of the old steading of Silent Stand which watches over the northern gateway\"",
+    "severity": "major",
+    "should_say": "Add that by Spring 383YE, orcs under the banner of Bear Who Swims had reportedly set up an armed camp in the ruins of Silent Stand, so the reader does not take the Jotun conquest as the latest state of the place."
+   }
+  ],
+  "src": "2fa1856a53656321",
+  "verdict": "major"
+ },
+ "town:Madruga/Torres/The Spider's Dream": {
+  "claims": 7,
+  "date": "2026-12-12",
+  "hash": "74b780bdefae2407",
+  "problems": [],
+  "src": "86b86430e057f8cd",
+  "verdict": "ok"
+ },
+ "town:Miekarova/Perumaki/Razorwatch": {
+  "claims": 6,
+  "date": "2026-12-12",
+  "hash": "8509de854caaf3a8",
+  "problems": [
+   {
+    "claim": "it keeps watch over the Razors who dwell in those mountains",
+    "kind": "unsupported",
+    "material": "\"In the mountains of Perumaki are the Razors, and at the foot of their mountain lies the vale of Razorwatch which keeps an eye on them.\" The material never says what the Razors are, so nothing shows they are a people or creatures that 'dwell' there.",
+    "severity": "minor",
+    "should_say": "it keeps an eye on the Razors, which lie in the mountains of Perumaki"
+   }
+  ],
+  "src": "30b1b22fea92ff67",
+  "verdict": "minor"
+ },
+ "town:Necropolis/Longbeach/Crown's Quay": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "2dc96987efee6807",
+  "problems": [
+   {
+    "claim": "though its archaic docks have never made it prosperous",
+    "kind": "overstated",
+    "material": "\"it has never been especially prosperous as a trade port - although several attempts have been made to built lighthouses and to upgrade the quayside they have rarely amounted to significant change\"; \"archaic docks\" appears only in the Hedra passage, about vessels bypassing them.",
+    "severity": "minor",
+    "should_say": "though it has never been especially prosperous as a trade port, and ships often bypass its archaic docks"
+   }
+  ],
+  "src": "39446db0eecfa1a1",
+  "verdict": "minor"
+ },
+ "town:Sarvos/Foracci/Rodez": {
+  "claims": 9,
+  "date": "2026-12-12",
+  "hash": "ac0b8062cba267f7",
+  "problems": [],
+  "src": "293124099292274b",
+  "verdict": "ok"
+ },
+ "town:Segura/Sobral Grasses/Anozel": {
+  "claims": 9,
+  "date": "2026-12-12",
+  "hash": "cd382be55d618073",
+  "problems": [],
+  "src": "54c381a29bcee846",
+  "verdict": "ok"
+ },
+ "town:The Barrens/The Bleaks/Last Battle Wayhouse": {
+  "claims": 7,
+  "date": "2026-12-12",
+  "hash": "b6f604305ad6a745",
+  "problems": [
+   {
+    "claim": "it serves as a base for reconnaissance and patrols into Druj lands and as a hub linking Navarr steadings and stridings.",
+    "kind": "misleading_omission",
+    "material": "388YE Autumn Senate: \"Cede the Last Battle Wayhouse to the Karass - Passed - Outcome: The Keeper of the Last Battle has been abrogated and will no longer be appointed.\" The Synod veto attempt was \"Not upheld (0-112)\".",
+    "severity": "major",
+    "should_say": "Add that in Autumn 388YE the Senate passed a motion to cede the Last Battle Wayhouse to the Karass, and the Keeper of the Last Battle was abrogated. Do not present its Imperial role as current without that qualification."
+   },
+   {
+    "claim": "Its construction angered the local Karass orc sept",
+    "kind": "overstated",
+    "material": "\"The orcs were apparently furious that the wayhouse was built without consulting them\"",
+    "severity": "minor",
+    "should_say": "The Karass were apparently furious that it was built without consulting them."
+   }
+  ],
+  "src": "fa9a43dd0dca9012",
+  "verdict": "major"
+ },
+ "town:Upwold/Stock March/the Mummers": {
+  "claims": 8,
+  "date": "2026-12-12",
+  "hash": "8f4bb91c257d0880",
+  "problems": [
+   {
+    "claim": "the seventh, called the Pipe",
+    "kind": "misspelt",
+    "material": "\"The seventh stone stands a short distance outside the ring proper, and is called *the Piper*\"",
+    "severity": "minor",
+    "should_say": "the seventh, called the Piper"
+   }
+  ],
+  "src": "a989db98f16fc270",
+  "verdict": "minor"
+ }
+}
