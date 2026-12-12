@@ -1027,6 +1027,102 @@
    "status": "minor_only"
   }
  ],
+ "place_history:n:Axos": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2165446cf1299b0f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:n:Children of Wrecks": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f1bce119e2e12bd5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:n:Dawn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "bf99f35f1193be51",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:n:Druj": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Imperial armies drove them from the Sarangrave by 388YE Spring",
+     "fix": "By 388YE Spring the Druj had lost their last hold on the Sarangrave, though scattered Druj and guerrillas remained there.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Druj lost Sephals, the Tower of the Skink and their last hold on the Sarangrave\"; \"The Druj have lost all hold on the Sarangrave\"; but in 388YE Autumn \"The Druj are scattered through Sarangrave alongside rampaging husks\" and \"Trakaa and Sul Maggotgnaw still raise banners and gather guerrillas\""
+    }
+   ],
+   "hash": "ef330c535d39675b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:n:Great Forest Orcs": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Enslaved by the Druj for over a century",
+     "fix": "Most were enslaved by the Druj for about a century, after the Druj conquered the Barrens; some fled into Brocéliande.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Their freedom came to a decisive end a little over a century ago when the Druj pushed into the Barrens... Most were enslaved, but some of the orcs fled west into Brocéliande\"; the enslavement ended in Winter 377YE."
+    }
+   ],
+   "hash": "732b157e7d059424",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:n:Grendel": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f4aa88bf4aa3331e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
  "place_history:n:Highguard": [
   {
    "by": "manual sample, seed 28",
@@ -1067,6 +1163,562 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "6ad64ab971437a96",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:n:Imperial Orcs": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ca24b01b03ab079a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:n:Iron Confederacy": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "claiming both islands",
+     "fix": "claiming the islands of both groups (Feroz in the Cazar Straits and Madruga), each made up of more than one island",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "Feroz/Cazar Straits: \"Suranni forces scoured the pirate stronghold and claimed the islands.\" Madruga/Free Landing: \"Suranni broke the pirate cult and now control the islands.\""
+    }
+   ],
+   "hash": "d0d3efc8b8d7f773",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:n:Jotun": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "As of 388YE Winter, Imperial armies were aiding the Suranni against the Lasambrian Jotun in Reinos.",
+     "fix": "In 388YE Autumn Imperial armies attacked Reinos in aid of the Suranni conquest of the Lasambrian Jotun, and in 388YE Winter Imperial units were invited to support the Suranni further.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "388YE Winter: \"Imperial units were invited to support the Suranni Black Eagle Banner in a wider effort to conquer Jotun-held Reinos.\" The armies attacking appear only in 388YE Autumn: \"Seven Imperial armies attacked Reinos\" and \"The Iron Confederacy treaty committed five Imperial armies to aiding the Suranni's conquest at Reinos.\""
+    }
+   ],
+   "hash": "d074f2868decb081",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:n:Llofir": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f14a566168fcb931",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:n:Navarr": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Liathaven was overrun by the Jotun from 379YE.",
+     "fix": "In 379YE a huge Jotun invasion force overran the south of Liathaven.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "379YE Winter: Liathaven/Western Scout: taken by Jotun (from Navarr) - Huge Jotun invasion force overruns the south.\" Earlier, 378YE Autumn says only the \"Southern settlements\" were still Imperial; later, Navarr still held West Ranging and Westwood until 384YE Winter."
+    }
+   ],
+   "hash": "274dc82afd8d6287",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:n:The Brass Coast": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "repeatedly invaded Kahraman, but each time were driven out",
+     "fix": "The Lasambrian Jotun repeatedly invaded Kahraman, but each time the territory was reclaimed or the Jotun retreated or were pushed back.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "The control changes give different endings for these invasions. In 384YE Kahraman was \"Reclaimed from the Lasambrian Jotun\". In 385YE it was \"Entirely Imperial again after Jotun retreat\". In 386YE the \"Jotun invaders pushed back into Reinos and Liathaven; no region lost.\" Not every invasion ended with the Jotun being driven out."
+    }
+   ],
+   "hash": "de13dca07151626c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:n:The League": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Senate assigned Holberg to the League after Imperial armies drove out the Druj",
+     "fix": "In 379YE Spring the Senate assigned Holberg to the League after Imperial armies retook five of its seven regions from the Druj, with the remaining two taken that summer.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Senate assigns Holberg to the League by 19 votes to 11 ... after Imperial armies from six nations retook five of its seven regions\"; Utterlund and Misericorde were only taken in 379YE Summer, when the \"Druj [were] driven across the river into the Mallum.\""
+    }
+   ],
+   "hash": "c63991e470ecdaac",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:n:The Marches": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "They invaded Mitwold in 387YE Winter and sacked Meade",
+     "fix": "The Jotun invaded Mitwold in 387YE Winter and took Meade, which the Marches retook in 388YE Summer.",
+     "problem": "contradicted",
+     "severity": "major",
+     "wiki_says": "\"Mitwold/Meade March: taken by Jotun (from The Marches) - Taken by the Jotun, including the city of Meade\"; \"The Marches suffered the Jotun invasion of Mitwold and the sack of Meade\". In the text, \"They\" follows \"Marcher armies\", so it reads as though the Marchers invaded and sacked it."
+    }
+   ],
+   "hash": "0d5092562b4613c5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "place_history:n:Thule": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "41580362cc608c27",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:n:Tsark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "only four lightly garrisoned fortifications",
+     "fix": "only four fortifications, whose garrisons appeared lightly armed",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"There are however four fortifications in the territory\"; the garrisons \"seem to have a few bows\" and \"largely leave them in their armouries\", but nothing is said about how many people garrison them."
+    }
+   ],
+   "hash": "4ed2be5ded3d6a89",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:n:Urizen": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "485986d31a63c10c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:n:Vallorn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "It has been pushed back twice",
+     "fix": "It has been pushed back in the recorded period: the Black Thorns cleared Elerael in 379YE Autumn, and Imperial armies cleared Westwood in 383YE Summer.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "The control changes record two clearings (Elerael 379YE Autumn, Westwood 383YE Summer), but the page also mentions \"the reconquest of Miaren\" and does not say these were the only times the vallorn was pushed back."
+    }
+   ],
+   "hash": "d0a30c029b24c73b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:n:Varushka": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "It drove the Thule from Karsk in 378YE",
+     "fix": "In 378YE Varushka drove the Thule east from several regions of Karsk, though the Thule still held parts of it.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "378YE Spring: Kopevnost, Moresvah and Nitrost \"taken by Varushka (from Thule) - Thule driven east\"; 378YE Summer: \"Called newly liberated and again part of Varushka; Thule still hold parts.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "held off a counter-offensive",
+     "fix": "A Thule counter-offensive took Nitrost and control of Karsk in 378YE Autumn, before Varushka repelled them and retook Nitrost that Winter.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "378YE Autumn: \"Thule counter-offensive takes Nitrost and with it control of Karsk.\" 378YE Winter: \"Thule push on Nitrost repelled; Karsk Imperial again.\""
+    }
+   ],
+   "hash": "21527c59a2f95cfd",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:n:Wintermark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5f7893511b2f93d4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Astolat/Coombe": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "db666d1fed5222b2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Astolat/Grovesyard": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4ff64b45201144f5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Astolat/The Chase": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "dfcc214021eb3074",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Astolat/Winterbourne": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5767bd466ec96e0e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Astolat/Withy": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "but a further attempt in 388YE Autumn had an unclear result.",
+     "fix": "In 388YE Autumn the attempt to stop Igraine's Regio shifting back to Spring was reported to have had an unclear result.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "388YE Autumn: \"The attempt to stop Igraine's Regio shifting back to Spring had an unclear result.\" Nothing says this was a separate, further attempt after the summer fix."
+    }
+   ],
+   "hash": "b62b4274f8a7e150",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Ayereed/Cornaghan": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "916e5236a888df61",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Ayereed/Dorghcoul": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "785bc3b078fe5140",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Ayereed/Gainmeachdubh": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "bc9eddb02f041826",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Ayereed/Lainteen Strait": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f04c24767eceae19",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Ayereed/Montbeghal": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0294008f55cca08d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Ayereed/Petrified Forest": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Grendel sent Maistir Varden to hire mercenaries against the Imperial foothold and its new smugglers' cove.",
+     "fix": "Maistir Varden was sent to hire mercenaries against the Imperial foothold and its newly begun smugglers' cove.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"The Empire's foothold and newly begun smugglers' cove here are the target of the mercenaries Maistir Varden has been sent to hire.\" The material does not say who sent him."
+    }
+   ],
+   "hash": "9f503201b4103a5d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Ayereed/Skillahg Hills": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "efddb559e8afc4af",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Bastion/Bastion Rounds": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0ce3e08d0514e85d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Bastion/Stoneside": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "177fa06e637192fc",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Bastion/Sybella Cross": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "leaving the tower wrapped in a gyre of famine-wind",
+     "fix": "Date the gyre and note it was expected to rupture: as of the 386YE Spring eclipse, the tower was wrapped in a strengthening gyre of famine-wind expected to rupture after the Spring Equinox.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "\"The Winnowers were destroyed at the White Tower, which is now wrapped in a strengthening gyre of famine-wind expected to rupture after the Spring Equinox.\" (386YE Spring; latest season is 388YE Winter)"
+    }
+   ],
+   "hash": "af548c0e391c7a2e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Bastion/The Elms": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b3c4a8f4d3605437",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Bastion/Woodbury": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ea4a89b9ee22f0bc",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Bregasland/Gravenmarch": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "664745da64146867",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Bregasland/Grey Fens": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "dae60e519776d793",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "place_history:r:Bregasland/North Fens": [
@@ -1097,6 +1749,409 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "cef0852e756ae210",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Bregasland/Ottermire": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "271e8826500466bd",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Bregasland/The Rushes": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Rushes stayed Imperial when the rest of Bregasland fell in 384YE Summer",
+     "fix": "The Rushes was one of two regions that stayed Imperial when Bregasland as a territory passed to the Jotun in 384YE Summer.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "384YE Summer: Bregasland: taken by Jotun (from The Marches) - Territory control only: now Jotun territory; two regions stay Imperial."
+    }
+   ],
+   "hash": "245bf295f0f2cacf",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Brocéliande/Black Boughs": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c41e4ae4ce5639ca",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Brocéliande/Boar's Dell": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "53b22d9811703c77",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Brocéliande/Dark Ranging": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5ebaf9f37cd55da5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Brocéliande/Elerael": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1b4bc05c59b9a034",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Brocéliande/Greenweald": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d039770e3ef25675",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Brocéliande/Terunael": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "League military units were mandated to join the exploration",
+     "fix": "A League mandate allowed League military units to take part in exploring the ruins of Terunael.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"A League mandate let League military units take part in the venture to explore the ruins of Terunael.\" / \"Enacted: League military units will be able to take part in the quest against the vallorn and the exploration of the ruins of Terunael\""
+    }
+   ],
+   "hash": "ec5a1cf9d0e438b1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Brocéliande/Vale's Lament": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "41cafcff48ed2c4f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Casinea/Casfall": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e077c1b835c7792c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Casinea/Greatwood": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "52799c8a87d8c966",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Casinea/Mareholm": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4aa6bf0b8c2c2cba",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Casinea/Syrwatch": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d1c0966c4d53ecaa",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Casinea/Woodwych": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f99b70152c70e37a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Feroz/Afarjasse": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d69d5a5d54a8281c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Feroz/Cazar Straits": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "as of 388YE Autumn the Iron Confederacy holds the Straits by right of conquest",
+     "fix": "As of 388YE Autumn the Iron Confederacy holds the Straits, which it claims by right of conquest.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Iron Confederacy now claims the islands by right of conquest while inviting trapped Freeborn to leave.\""
+    }
+   ],
+   "hash": "771d8d87a2332007",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Feroz/Fontargenta": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "17ccfbbcaa1bbbb0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Feroz/Morajasse": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0eccb5825ceee6f9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Feroz/Oranseri": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "26b05956017768bc",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Forest of Ulnak/Deathsgate": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "3ed6f344d1800e87",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Forest of Ulnak/Ghul'thak Forest": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 386YE Summer, Black Wind bands led their fleeing people north through it.",
+     "fix": "In 386YE Summer, Black Wind bands led their fleeing people north into the forest on their way to the Mallum.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Black Wind bands led their fleeing people north into the Ghul'thak Forest on their way to the Mallum.\" The material says they went into the forest, not that they passed through it."
+    }
+   ],
+   "hash": "5abeffc452b893ad",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Forest of Ulnak/Gloomsea": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7cf7e0aeaacae3bf",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Forest of Ulnak/Grimfen Mire": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "a 387YE Spring attack at the Crimson Boscage cost Imperial lives",
+     "fix": "a 387YE Spring attack on the Druj at the Crimson Boscage brought Imperial casualties, and the Druj survived",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"An attack on the Druj at the Crimson Boscage brought Imperial casualties, and the Druj survived.\""
+    }
+   ],
+   "hash": "6dc7e85ae12ede8b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Forest of Ulnak/Oerwealt": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "32a2bcef92659040",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Forest of Ulnak/Shifting Basin": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "a980cd5e3ea4e38e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Forest of Ulnak/The Bonewall": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "As of 388YE Summer the Bonewall remained in Druj hands.",
+     "fix": "Leave out the claim. At most, say that in 388YE Summer the Bonewall was a valid target for Dawnish triumphant charges while it remained in Druj hands.",
+     "problem": "unsupported",
+     "severity": "major",
+     "wiki_says": "\"The Bonewall was a valid target for Dawnish triumphant charges while it remained in Druj hands.\" This is a condition on the target, not a report that the region was still Druj-held. The Spring line says \"The Thule took about three-quarters of the Bonewall\"."
+    }
+   ],
+   "hash": "ebec1bf2153fceef",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "correction_needed"
   }
  ],
  "place_history:r:Hahnmark/Bruckland": [
@@ -1161,6 +2216,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "47c6016fff6a2a11",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "place_history:r:Hahnmark/Kalpamark": [
@@ -1190,6 +2256,547 @@
    "date": "2026-12-12",
    "findings": [],
    "hash": "2e7da778ef77f097",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c28bead8fae4e507",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hahnmark/Kronemark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the defeated Silence Arc, scions of Cold Sun, were driven into Kronemark, burning halls on the southern downs",
+     "fix": "In 385YE Winter halls on the southern downs burned and the defeated Silence Arc were driven into Kronemark, forcing people to flee north.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Halls on the southern downs of Kronemark burned, and the defeated Silence Arc has now been driven into Kronemark, forcing people to flee north.\" The material does not say who burned the halls."
+    }
+   ],
+   "hash": "f06a37a9adc8af29",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Hahnmark/Northspires": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "745988ed6bf87ef7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hahnmark/Southridge": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c5bb2e063a937184",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hahnmark/Valasmark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "05700745f6c2d3ee",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hahnmark/Wood Heath": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ce5bda53de12cbff",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hercynia/Deer's Folly": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "729c1b5a4b667449",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hercynia/Northpines": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 385YE a Cold Sun army and the Still Walkers threatened the region until the Wooden Fastness drove the Still Walkers to vanish from it",
+     "fix": "In 385YE Autumn a Cold Sun army was present in the region, and that Winter the Still Walkers burned the pines until the Wooden Fastness drove them to vanish from it. Nothing should suggest the Cold Sun threat ended at the same time.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "385YE Autumn: \"A Cold Sun army is present\"; 385YE Winter: \"The Still Walkers emerged from the eternal flame's cavern and burned the pines until the Wooden Fastness drove them to vanish from the region.\" Nothing says how the Cold Sun army's presence ended."
+    }
+   ],
+   "hash": "298e3def64e0d10b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Hercynia/Old Ranging": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b23f5a0adef81d48",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hercynia/Summersend": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f8b4455416528232",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hercynia/The Glen of Shadows": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Treji, which has since become the focus of further Navarr building projects",
+     "fix": "Treji has since gained the Treji Armoury, and further building works there have been proposed.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Most of the later items are proposals or options: the wayhouse \"could be upgraded\", the brokerage \"would host the proposed Starsrest or Goodfellow Brokerage... which can only be built if the Senate approves the Guild\", and the plaza \"would be built\". The only completed work is the Treji Armoury, which \"Paulk Thornweaver created and funded\". Nothing in the material calls all of these Navarr projects."
+    }
+   ],
+   "hash": "638d00c66b525941",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Holberg/Ennerlund": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f869a1db0a82f108",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Holberg/Holfried": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "149541de703fbeef",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Holberg/Holmauer": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "8ad4b7b2a5a559df",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Holberg/Misericorde": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "who settled it and withstood a Druj threat",
+     "fix": "who settled it and were targeted by a Druj army before it was stopped.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Sand Fishers' new home in the forests of Misericorde was the Druj army's target before it was stopped\"; earlier \"now hid from the Druj\" and \"A Sentinel Gate conjunction could put heroes in their way.\" The material does not say the Sand Fishers themselves withstood the threat."
+    }
+   ],
+   "hash": "8a52c85808ce4111",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Holberg/Rebeshof": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "6d8844613932412e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Holberg/The Morass": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2ddad372319911fb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Holberg/Utterlund": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "56ae0c9fd0a65bc7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hordalant/Alsterbo": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "8df037f3569b463b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hordalant/Angfors": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "33faa7b755bbf9b1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hordalant/Ashahon": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7a50b18ce3bb9624",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hordalant/Blutgahn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ec252dbcb50a5b6a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hordalant/Kalmar": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1428e9ace3e84e82",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hordalant/Sigla": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2b9f65f21ab761ac",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Hordalant/Vallorberg": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5a898e83cd55fd9a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Kahraman/Braydon's Jasse": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1905d0d869ec8a52",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Kahraman/Gambit": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "20ef0071cd5d45a3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Kahraman/Jade Range": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "643a78ddd0158cb7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Kahraman/Serra Briante": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "collapsed roads have regularly cost the Great Mine its mithril caravans",
+     "fix": "Jotun and Corazón raiders have repeatedly cost the Great Mine its mithril caravans, while collapsed roads and bridges threatened access to the mine and forced longer routes.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Collapsed roads and bridges cut Serra Briante off from Braydon's Jasse and Serra Damata, threatening access to the Great Mine of Briante\"; \"Caravans from the Great Mine of Briante now took longer routes\". The material does not say the collapsed roads themselves cost the mine its caravans; the losses came from raiders."
+    }
+   ],
+   "hash": "2d69e488cd3b9a22",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Kahraman/Serra Damata": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c18297ca791ecf38",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Kallavesa/Kallavesa Marsh": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "raised the Pilgrim's Rest in 380YE",
+     "fix": "The Pilgrim's Rest was commissioned in 380YE, to be raised after the Winter Solstice.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "380YE Autumn: Construct the Pilgrim's Rest: \"The Pilgrim's Rest is to be raised in Kallavesa Marsh from white granite supplied by Kitsana after the Winter Solstice 380YE.\" No completion is recorded, and the material does not say the Senate did it."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "and Hufi's Garden in 384YE",
+     "fix": "Hufi's Garden was commissioned in 384YE.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "384YE Spring: \"Hufi's Garden is to be constructed in Kallavesa Marsh outside Masi, taking three months to complete.\" No completion is recorded, and the material does not say the Senate did it."
+    }
+   ],
+   "hash": "fa88f5d1264fd2fa",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Kallavesa/Rundhal Marsh": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "A major Cold Sun army, the Exigent Span, was present in 385YE Autumn",
+     "fix": "A major Cold Sun army was present in Rundhal Marsh in 385YE Autumn; by 385YE Winter the Exigent Span had destroyed the Swanmere and tried to purge the Sovevann.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "385YE Autumn: \"A major Cold Sun army is now present in Rundhal Marsh.\" 385YE Winter: \"The Exigent Span destroyed the Swanmere...\" The material never says the Cold Sun army is the Exigent Span."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "was present in 385YE Autumn, where it destroyed the Swanmere and tried to purge the Sovevann",
+     "fix": "Date the destruction of the Swanmere and the attempt on the Sovevann to the 385YE Winter report, not to 385YE Autumn.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The destruction of the Swanmere is reported under \"385YE Winter: Things that burn\", not 385YE Autumn."
+    }
+   ],
+   "hash": "5de039da9a4b24f0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Kallavesa/Skymark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Iron Grove herb garden and the Hylje Dolmen were later built here.",
+     "fix": "The Iron Grove herb garden was completed in 386YE Spring, and the Hylje Dolmen was built in 387YE Spring.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"386YE Spring: Construct Iron Grove: Skymark became the site of the completed Iron Grove\" (the same season as the Eclipse line); the Hylje Dolmen was constructed in 387YE Spring."
+    }
+   ],
+   "hash": "e5f055f5e564547e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Kallavesa/West Marsh": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "92c78b3f02c46a68",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Kallavesa/Wittal Grove": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f3b186745b8eff84",
    "sources": [
     "(its request)"
    ],
@@ -1233,6 +2840,539 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "driving off its bees, which as of 388YE Spring had still not returned",
+     "fix": "driving off its bees; as of 388YE Spring the region still reported fewer bees.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "388YE Spring: \"Duzekani, where the scions did the greatest damage, reported fewer bees\"; the \"still not returned\" wording is from 387YE Spring."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "In 388YE Spring the Delev Grand Market ... were built.",
+     "fix": "In 388YE Spring the Delev Grand Market was commissioned, and by Autumn 388YE its materials had been supplied.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The grand market was to be built at Delev in Duzekani, and by Autumn 388YE donors had supplied the full 50 wains of white granite it required.\""
+    }
+   ],
+   "hash": "ee41f45eed671851",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Karov/Kamienczka": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "17a97c213f84d3de",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Karov/Malimorzi": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e23d3704879ec6d3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Karov/Skoremujac": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "an upheld Synod judgement sent Ada of Balthazar's Vineyard with liao to help restore the bees",
+     "fix": "An upheld Synod judgement sent Ada of Balthazar's Vineyard with liao to spread auras of Prosperity and help quell the fear afflicting the bees of Karov.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Judgement 26 (Upheld): \"The prosperity of our Varushkan kin is threatened by the harm done to the bees of Karov. With hard work, we can help them quell the fear that has overtaken their bees ... We send Ada of Balthazar's Vineyard with 50 doses of liao to spread auras of Prosperity\""
+    }
+   ],
+   "hash": "6db7f340ee0b0e83",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Karov/Wieliczka": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2f685773a9ee0dff",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Karsk/Branoc": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e9a360b631c9723a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Karsk/Crowslook": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ddcd92af7674210c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Karsk/Kopevnost": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c051cf3c183d6817",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Karsk/Krevsaty": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "54540c1371462a79",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Karsk/Lestasny": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "30bab27b122c3074",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Karsk/Moresvah": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "were key to raising the Iron Helm in 379YE",
+     "fix": "In 379YE the miners were bound by oath to help restore the Iron Helm and offered aid, though as of 379YE Winter no progress had been made on mustering it.",
+     "problem": "overstated",
+     "severity": "major",
+     "wiki_says": "379YE Autumn: \"the Moresvah miners were key to restoring that army\"; but 379YE Winter: \"The miners of Moresvah offered aid towards restoring the Iron Helm, but no progress had been made on mustering it.\""
+    }
+   ],
+   "hash": "5ec74633eec7a0fe",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "place_history:r:Karsk/Nitrost": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 385YE heralds threatened the vale of Veresk, but they were stopped at Gulgisaz",
+     "fix": "In 385YE three bands of heralds threatened the vale of Veresk; one was intercepted at Gulgisaz, where scions were stopped, and the vale still stands.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The vale of Veresk faces three bands of heralds, and a Sentinel Gate opens to Gulgisaz to intercept one of them.\" / \"At Gulgisaz, scions were stopped and the vale of Veresk still stands.\""
+    }
+   ],
+   "hash": "195c681bc600c1d6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Liathaven/Beacon Point": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Jotun swept the territory after Autumn 384YE",
+     "fix": "After Autumn 384YE a Jotun host swept all of Liathaven except the vallorn heart of Liath's Heart, retaking Beacon Point.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"After the Autumn Equinox 384YE a Jotun host sweeps the whole territory except the vallorn heart (Liath's Heart).\""
+    }
+   ],
+   "hash": "b27daddc6159ebac",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Liathaven/Liath's Heart": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "in 384YE Spring a Sentinel Gate conjunction to the Cwllwch Stone here carried a party to parley with Yaw'nagrah's agents",
+     "fix": "in 384YE Spring a Sentinel Gate conjunction to the Cwllwch Stone here opened, allowing up to 26 people to travel to a parley with Yaw'nagrah's agents",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"A Sentinel Gate conjunction to the Cwllwch Stone in Liath's Heart opens for half an hour on the Friday evening, allowing no more than 26 people to travel to the parley with Yaw'nagrah's agents.\" The material says the conjunction opened and allowed travel; it does not say a party went."
+    }
+   ],
+   "hash": "dfad061a7b0b65f0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Liathaven/Liath's Ring": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "After a Jotun withdrawal in 381YE, the Feni settled the area, until a Jotun host captured the Ring from them in 384YE Winter.",
+     "fix": "After a Jotun retreat in 381YE the Jotun were again recorded holding the Ring by 383YE. The Feni, who had settled in the east of the territory, held the Ring until a Jotun host captured it from them in 384YE Winter.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"383YE Summer: Liathaven/Liath's Ring: held by Jotun - Source says Jotun hold four regions\"; the Feni settling is recorded only in 384YE Summer: \"feni settling the east had founded Hotter's Mire; region not named.\""
+    }
+   ],
+   "hash": "56787906c2de788a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Liathaven/Liaven's Glen": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "6598efc7c8092312",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Liathaven/West Ranging": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the region became an Imperial beachhead",
+     "fix": "the Empire gained a partial beachhead in the region",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "382YE Spring: \"The vallorn was prevented from seizing West Ranging, but the Empire holds only a partial beachhead\"; \"the Empire does not control the whole region.\""
+    }
+   ],
+   "hash": "95ba5bdd1de75564",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Liathaven/Western Scout": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Jotun still held the territory as of 387YE Summer",
+     "fix": "the Jotun still held Western Scout and the rest of Liathaven except Liath's Heart as of 387YE Summer",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "387YE Summer: Liathaven: held by Jotun - Territory-level only: Jotun keep control; they hold the rest bar the vallorn heart."
+    }
+   ],
+   "hash": "9cf6419e46049768",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Liathaven/Westwood": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "387067c9586327e4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Madruga/Calvos Sound": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Senate built the Municipal Docks there in 387YE Winter, fortifying the region",
+     "fix": "The Senate commissioned the Municipal Docks in 387YE Winter; they were completed in 388YE, fortifying the region.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "387YE Winter decision: \"Raise a commission to build the Municipal Docks\" (Passed); but 388YE Spring: \"showing interest in the municipal docks under construction\"; 388YE Summer: \"the Municipal Docks in Calvos Sound were expected to be completed by the start of the Autumn Equinox 388YE\"; \"The docks were eventually commissioned and completed in 388YE.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "and added the Red Wind Wharfs in 388YE Summer",
+     "fix": "In 388YE Summer the Senate passed a motion to add the Red Wind Wharfs to the docks.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "388YE Summer: \"The Red Wind Wharfs are to be added to the Municipal Docks at Calvos\"; \"The Red Wind Wharfs were to be built onto the Municipal Docks\""
+    }
+   ],
+   "hash": "4e0ae76969e7846f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Madruga/Crucible": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d7ed72e37fdc40a0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Madruga/Free Landing": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4a54d386019d47f8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Madruga/Lightsea": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "67b3bc263bdfd813",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Madruga/Quiet Grasses": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "9fd8db616074b270",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Madruga/Siroc Bayou": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b30fc2dc9a719571",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Madruga/Torres": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "A Jotun force roaming the region was stopped at Fondre's Rest in 385YE Autumn",
+     "fix": "Jotun at Fondre's Rest were stopped and killed in 385YE Autumn, without tying them to the force that roamed Torres (or leave this out).",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "385YE Summer: \"A Jotun force still roams Torres towards Trajadoz, which the Marracossa Sendito must stop.\" 385YE Autumn: \"The Jotun at Fondre's Rest were stopped and all killed.\" The material never says Fondre's Rest is in Torres or that these Jotun were the force roaming Torres."
+    }
+   ],
+   "hash": "60020635e922688b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Mareave/Beoraidh": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5a8ccf8d48335d3b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mareave/Clisearn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5dffe206bfed87b9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mareave/Eoradal": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0aeeda2b92f15a01",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mareave/Fleisardh": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ecbd2b830470ea59",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mareave/Icarion": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Curstag's Way, the Icarion Qanat and the Apstrus Dam made the region an oasis.",
+     "fix": "Curstag's Way removed the region's under-developed state, and the Icarion Qanat and the Apstrus Dam made it an oasis.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"The completion of Curstag's Way removed the under-developed quality from Icarion.\" The oasis came from the qanat and dam: \"With both, it would become an oasis\"; \"Water redirected from Apstrus transformed Icarion into an oasis.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "As of 388YE Autumn, Grendel were digging tunnels inland from Syagrian Haven.",
+     "fix": "As of 388YE Autumn, Grendel fleets were building quays at the Syagrian Haven to reach inland tunnels into Icarion.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Grendel fleets were found building quays beneath the cliffs at the Syagrian Haven to reach inland tunnels. Unless the four active tunnels are collapsed...\""
+    }
+   ],
+   "hash": "fd20fa24b861adb0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "place_history:r:Mareave/Nadir": [
@@ -1256,6 +3396,178 @@
    "date": "2026-12-12",
    "findings": [],
    "hash": "9c8ae6090065c287",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "40b52aa36556ce50",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mareave/Sinfoyard": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7e0f7e8377f99460",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Miaren/Goldglades": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "3a889c515992f0e6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Miaren/Greenfalls": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "957fc419ce29a7de",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Miaren/Holtford": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "265dcf872cfe91de",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Miaren/Oakways": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7e4980217aef7ca5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Miaren/Serenael": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e87604b25a9f3cfc",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Miekarova/Dupadealuri": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "eda0a3a10c18586f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Miekarova/Miechernya": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4ab35af7ceeb4327",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Miekarova/Mieriada": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Mieriada was a Varushkan region until the Senate ratified a treaty in Spring 387YE ceding it to Otkodov",
+     "fix": "In Spring 387YE a treaty was ratified under which Mieriada was to be ceded to Otkodov at the end of the Summer Solstice 387YE; it remained Varushkan until then.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Ratify Thule Treaty Spring 387YE: Mieriada was to be ceded to Otkodov at the end of the Summer Solstice 387YE\""
+    }
+   ],
+   "hash": "ed3b5fc90208f813",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Miekarova/Perumaki": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "From 387YE Summer the Grimhold was being upgraded to rank 2 through the Master of the Koboldi, after the Senate's own upgrade motion was abrogated.",
+     "fix": "In 387YE Summer the Senate's motion to upgrade the Grimhold was abrogated, and Dima, Master of the Koboldi, announced an upgrade, with the Grimhold being raised to rank 2 between Summer 387YE and Spring 388YE.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material lists three items from the 387YE Summer Solstice Senate sessions: the passed \"Upgrade the Grimhold\" motion, the passed \"Abrogate Upgrade of Grimhold\" motion, and the announcement \"To upgrade the Grimhold fortification - Announced by: Dima, Master of the Koboldi\". It gives no order between the announcement and the abrogation and draws no link between them."
+    }
+   ],
+   "hash": "67317900725c27b7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Miekarova/Srodkoja": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2ea07bc62249f742",
    "sources": [
     "(its request)"
    ],
@@ -1289,6 +3601,1391 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "For decades it stood ready against Jotun raids from the occupied Mournwold, until the Senate approved Forte Fidelis in 377YE Winter.",
+     "fix": "The need for war-readiness was significantly reduced once Forte Fidelis was approved in 377YE Winter; it did not end.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The need for such special forces was reduced significantly in 377YE when the Imperial Master of Works approved the creation of Forte Fidelis in Golden Downs.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "The Golden Fields sinecure was later raised at Hay",
+     "fix": "In 380YE Autumn the Golden Fields sinecure was to be built at Hay. Its completion is not stated.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"380YE Autumn: Construct the Golden Fields: The Golden Fields sinecure is to be built at Hay in Golden Downs\""
+    }
+   ],
+   "hash": "68fe29af088d21e5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Mitwold/Maiden Downs": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5057ed79a2ee61bf",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mitwold/Meade March": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 387YE Winter the Jotun overwhelmed Meade's walls and conquered the region, and the city was thoroughly looted by the Corazón.",
+     "fix": "The Jotun conquered the region in 387YE Winter, and by 388YE Spring the city had been thoroughly looted by the Corazón while it remained in Jotun hands.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The looting is reported in 388YE Spring: \"Meade March, including the city of Meade, stayed in Jotun hands and was thoroughly looted by the Corazón.\" The 387YE Winter line mentions only the conquest."
+    }
+   ],
+   "hash": "132e4f072ce86b3f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Mitwold/Oddmire": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d6f5d3bde758500e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mitwold/The Meadows": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7a274dd9cb38f174",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Morrow/Altis": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "355d14a837bdff64",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Morrow/Caeli": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "82791d184d003dc9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Morrow/Operus": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "9d3c2f7718975047",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Morrow/Peregro": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d4c67f70c5dbac27",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Morrow/Ravion": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0f8afb6e00f4dda0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mountains of the Moon/Borenj": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4e692b0c1ed69866",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mountains of the Moon/Naucini": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "beee4b4b8650fa62",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mountains of the Moon/Obrotnik": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "8f85de02faeabaa6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mountains of the Moon/Temna": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ec66942f90320232",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mountains of the Moon/Visoko": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "435df548efc9c5f4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mournwold/Alderly": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "474200754c82432b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mournwold/Chalkdowns": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "369a2528e375609d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mournwold/Freemoor": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "a Jotun reconquest in 380YE Summer that sent Whittle's people fleeing to Tassato",
+     "fix": "a Jotun reconquest in 380YE Summer, after which Whittle lost its thirty-year truce with the Jotun and its people fled to Tassato in 380YE Winter",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "380YE Summer: \"The Jotun drove the Empire out village by village... and retook all of Freemoor.\" 380YE Winter: \"The Marcher village of Whittle in Freemoor lost its thirty-year truce with the Jotun, and its people fled south along the old road to Tassato.\""
+    }
+   ],
+   "hash": "4d745823854fac52",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Mournwold/Green March": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "when the last warbands withdrew and the Marches took it, leaving many former thralls farming the land",
+     "fix": "The last Jotun warbands withdrew, leaving behind only a few stubborn human and orc thralls; separately, the region holds a large population of former thralls working its farms.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "381YE Winter: \"Green March was freed as the last Jotun warbands withdrew, leaving behind only a few stubborn human and orc thralls.\" (Separately, the same season: \"Green March holds a particularly large thrall population working its farms\")"
+    }
+   ],
+   "hash": "f64337e88962d2d6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Mournwold/Greensward": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "63399e05b3a02d0a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mournwold/Ore Hills": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0621b4564baf2d35",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Mournwold/Southmoor": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "53a7bd9c0e700ddb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Necropolis/Coursmouth": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Captured Grendel papers in 385YE Autumn indicated they would need to occupy Coursmouth to reach the tombs",
+     "fix": "Grendel papers in 385YE Autumn showed they would need to occupy Coursmouth to break into the tombs.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Grendel papers show they would need to occupy Coursmouth to break into the tombs of the Thrones and heroes\" — the material does not say how the papers were obtained, or that they were captured."
+    }
+   ],
+   "hash": "9ef70299e4e1b6e3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Necropolis/Fishguard": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "3aaec365483e0bda",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Necropolis/Hedrossan": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c7c723204b9e3e98",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Necropolis/Highrod": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b8a8110328649e6c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Necropolis/Longbeach": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1ae98750113bbc7c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Necropolis/Sanctuary Sand": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1ab12116b4421a3b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Ossium/Bittershore": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "bcf76f37b4e8099c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Ossium/Bonewood": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "recently troubled by Spring magic, heralds and creatures menacing Ossium's northern borders",
+     "fix": "Creatures coming down from the Webwood and the Bonewood were said to menace Ossium's northern borders.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "387YE Spring: \"Creatures coming down from the Webwood and the Bonewood were warned to menace Ossium's northern borders.\" The creatures come from the Bonewood; the material does not say they troubled it."
+    }
+   ],
+   "hash": "27be0525e343e00a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Ossium/Drownbark Forest": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "522261eaeb9a2d83",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Ossium/Echofell": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e13373e3d6fe5a31",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Ossium/Galath Fields": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2525b2b9331b7b98",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Ossium/Nearweald": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d25d0fbc07cbf16c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Ossium/Webwood": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "a5e5d2ab4c2a5c17",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Otkodov/Nithoggir": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 386YE Autumn ... an Imperial conjunction investigated.",
+     "fix": "In 386YE Autumn a small conjunction to Shaft #3 was offered, and the situation was investigated in 386YE Winter.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "386YE Autumn: \"A small conjunction to Shaft #3 at Skarlans was offered to investigate the situation.\" 386YE Winter: \"The situation at Skarlans Shaft #3 was investigated, with the outcome known to Ambassador Kindra Surefoot.\""
+    }
+   ],
+   "hash": "ae43154e8f21c8c6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Otkodov/Sküld": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Thule have kept the vallornheart of Emrys quiescent with their Winter magic and warded stone rings",
+     "fix": "The Thule keep the vallornheart of Emrys quiescent with their own version of Wither the Seed, and have been building rings of warded white granite stones around the vallorn.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"keep the vallornheart of Emrys quiescent with their own version of Wither the Seed\"; separately, \"The Thule were building rings of warded white granite stones around the vallorn at Emrys\". Nothing says the rings are what keeps it quiescent."
+    }
+   ],
+   "hash": "93bc0495bb2c95fb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Otkodov/Urdur": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1731fc5c064adac1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Redoubt/Limus": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Cargo gained an Axos embassy in 380YE",
+     "fix": "Construction of an Axos embassy began in Cargo in 380YE Summer.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "380YE Summer: \"Construction of the Axos embassy began in Cargo, Limus, near the existing Jarmish embassy, after Tanwyn Ankarien supplied the materials and labour.\""
+    }
+   ],
+   "hash": "1fe8b6a4025cdb6f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Redoubt/Naris": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 387YE Autumn a Grendel armada took Elos and then the whole region, and the Tower of Light and Shadow was ruined.",
+     "fix": "In 387YE Autumn a Grendel armada took Elos and then the whole region, and by 387YE Winter the Tower of Light and Shadow had been ruined.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "387YE Autumn says only that Naris \"fell entirely to the Grendel, with Elos, its harbour and the Tower of Light and Shadow\". The ruin is reported in 387YE Winter: \"the Tower of Light and Shadow has been ruined and looted\" and \"the Tower of Light and Shadow was destroyed\"."
+    }
+   ],
+   "hash": "a3aab0c421c3cfe3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Redoubt/Optarion": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Wreckers of the Children of Wrecks headed into Optarion after the Battle of Visten Head.",
+     "fix": "In 386YE Winter, wreckers who had sacked the Littilian Fast headed into Optarion.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "386YE Winter: \"Later, wreckers who had sacked the Littilian Fast headed into Optarion.\" The material does not say these wreckers were the Children of Wrecks, and it does not place their move after the Battle of Visten Head."
+    }
+   ],
+   "hash": "6819ed4cc3bc2c15",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Redoubt/Siluri": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "6ed1e6b0a3c38854",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Redoubt/Tomari": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "took much of its mithril",
+     "fix": "took a large amount of mithril",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"scions entered the Brilliant Star, took a large amount of mithril and permanently altered the mines\""
+    }
+   ],
+   "hash": "ac78bb1a9fa6721d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Redoubt/Ventosi": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "91f015a50cf80750",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Redoubt/Willstone": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Willstone figures also gave The Guardian Gate ... to Urizen lore.",
+     "fix": "Lutia of Willstone was chosen to present The Guardian Gate to Urizen lore, while the Shield of Thought coven of Willstone Citadel contributed Bells of Silver and Brass.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Lutia of Willstone, descendant of the battle mage Atallanna of Willstone who wrote The Guardian Gate, was chosen to present the book freely to Urizen Lore.\" The material does not say the presentation took place."
+    }
+   ],
+   "hash": "3a6e00ec232aae7f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Reikos/Broken Ride": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "when Navarr forces freed slaves",
+     "fix": "when Navarr forces took the camps below the Great Forest, where many slaves fought their way free",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Navarr forces took the camps below the Great Forest, where many slaves fought their way free\"; separately, \"The Black Thorns destroyed the fleeing Druj and freed around a hundred and fifty slaves\" (the Black Thorns are not identified as Navarr in the material)"
+    }
+   ],
+   "hash": "36839a7c354cded6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Reikos/Chalcis Mount": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Gardens of High Chalcis were rebuilt in 380YE as the ruins gave way to new greenery.",
+     "fix": "The Gardens of High Chalcis were rebuilt in 380YE, and Spring magic replaced the ruins of Chalcis Mount with new greenery.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material reports the two separately: \"The Gardens of High Chalcis were rebuilt in Chalcis Mount, with work finished shortly before the Winter Solstice 380YE\" and \"The ruins of Chalcis Mount are gone, replaced by flourishing untouched greenery as the transforming magic fades\" (after \"The Spring magic finally swirled across the ruined walls\"). It does not connect the rebuilding to the greenery."
+    }
+   ],
+   "hash": "3ada3baac1433b9b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Reikos/Grey Charge": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "91069c81f693d1de",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Reikos/Haros Water": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The last Druj enclaves were rooted out in 379YE Autumn",
+     "fix": "The last major Druj enclaves were rooted out in 379YE Autumn",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "379YE Autumn Equinox winds of war: \"The last major Druj enclaves were rooted out of Haros Water\""
+    }
+   ],
+   "hash": "53495d9ed9bcf978",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Reikos/Longshire": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "cc7abe5769bddf1c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Reikos/Riverwatch": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e7dd3e817e56c2c3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Reikos/Tamarbode": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "3e651bbba200c15b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Reinos/Bastasor": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Bastasor was Lasambrian until 379YE Autumn, when the Jotun routed the Lasambrians and took more than half of Reinos.",
+     "fix": "In 379YE Autumn the Jotun routed the Lasambrians and took more than half of Reinos; the material does not say when Bastasor itself changed hands.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"The report names no regions, so the whole territory is shown Jotun from here; which regions held out, and for how long, is not reported.\" The 387YE Spring line also speaks of \"Lasambrian control of Bastasor\"."
+    }
+   ],
+   "hash": "fe0c4f7eaac1b366",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Reinos/Chaveiro": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "which regions held out, Chaveiro among them, is not reported",
+     "fix": "which regions held out, and whether Chaveiro was one of them, is not reported",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"The report names no regions, so the whole territory is shown Jotun from here; which regions held out, and for how long, is not reported.\" Chaveiro is not named among any regions that held out."
+    }
+   ],
+   "hash": "7bf33f8c9a255544",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Reinos/Cimeira": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Faraden named the capture of Cimeira as one of three conquests that would best secure a safe land trade route with the Empire.",
+     "fix": "Faraden named the capture of Cimeira as one of three conquests that would best secure a safe land trade route between the two nations.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"would best secure a safe land trade route between the two nations\" (the material does not name the two nations)"
+    }
+   ],
+   "hash": "d7c83ad1058fb942",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Reinos/Corghosa": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the wiki describes Corghosa as held for the Jotun by Jarl Vigdis and the Tiding",
+     "fix": "The wiki describes Corghosa as granted to Jarl Vigdis and home to the Tiding, a group of yegarra who appear to operate with surprising autonomy.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Corghosa is home to the Tiding; a group of yegarra who appear to operate with a surprising amount of autonomy. By all accounts the region was granted to Gudmundur Arason to Jarl Vigdis for their exemplary service during the campaign in Menendram.\""
+    }
+   ],
+   "hash": "852d9f44c4cca72d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Reinos/Flareizo": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Faraden named the capture of Flareizo as one of three conquests that would best secure a land trade route with the Empire",
+     "fix": "the Faraden named the capture of Flareizo as one of three conquests that would best secure a safe land trade route between the two nations",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Faraden named the capture of Flareizo as one of three conquests that would best secure a safe land trade route between the two nations.\" The Empire is not named."
+    }
+   ],
+   "hash": "b4879071a88dd7aa",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Reinos/Pedreira": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "302344775a0c7c51",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Reinos/Ribeira": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Ribeira has been held by the Jotun since they routed the Lasambrians and took Reinos in 379YE Autumn.",
+     "fix": "The Jotun took more than half of Reinos from the Lasambrians in 379YE Autumn. The material does not say whether Ribeira itself fell then.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Jotun rout the Lasambrians and take more than half of Reinos... The report names no regions... which regions held out, and for how long, is not reported.\""
+    }
+   ],
+   "hash": "56cad5e6afd6b8a7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Salt Flats of Sanath/Beladrarsh": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "75442709c6de51ef",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Salt Flats of Sanath/Ilthackous": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "989bd8f6dc9bcb0c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Salt Flats of Sanath/Leen Iskrid": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0a94220c289bb1e5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Salt Flats of Sanath/Leen Rarckan": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "61718a95ada89f31",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Salt Flats of Sanath/Lower Saarnath": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "This allowed an Imperial beachhead to be claimed with little resistance once the Quiet Step and the Citadel Guard moved in.",
+     "fix": "The isolation was meant to let an Imperial beachhead be claimed with little resistance; the Quiet Step and the Citadel Guard then made for Lower Saarnath. The material does not say the beachhead was claimed by those armies or with little resistance.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Northern Eagle had spent three months isolating Lower Saarnath from the Druj garrisons, so that an Imperial beachhead could be claimed with little resistance.\" and \"The Quiet Step and the Citadel Guard made for Lower Saarnath, with the Citadel Guard aiming to soften Leen and ruin the Beacon of Iskrid.\""
+    }
+   ],
+   "hash": "af46d59f04ba97d7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Salt Flats of Sanath/Sydathian Fens": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b216695e8a02be26",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Salt Flats of Sanath/Trisaquan Shore": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f9767181f30090d0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Salt Flats of Sanath/Upper Saarnath": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "428537a4332fdffb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Salt Flats of Sanath/Ûrinth": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b85aff282d3e8b94",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Sarangrave/Bendol": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d5419398f24fe2b4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Sarangrave/Bloodwater Marsh": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "an amended treaty promised to cede the marsh to the Nesustak Forest rebels once Bendol is claimed",
+     "fix": "An amended treaty promised to cede the marsh to the Nesustak Forest rebels once Bendol is claimed, provided this does not impede dominion.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"At that point where the region is claimed provided it will not impede dominion, the Empire will cede Bloodwater Marsh to the rebels of Nesustak Forest.\""
+    }
+   ],
+   "hash": "033c8211aeaa13be",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Sarangrave/Kroll": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "As of 388YE Winter the beast was regenerating",
+     "fix": "As of 388YE Autumn the beast was regenerating in its lair.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "388YE Autumn: Metamorphosis: \"Kroll was regenerating in its lair and could rampage if the region were attacked or reached by husks\"; the 388YE Winter line says only that its lair could be secured and sealed."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Urizen sought to seal its lair with seven rings of ilium",
+     "fix": "Urizen had the option to seal the creature with seven rings of ilium, if its units secured the lair with 7,500 strength.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "388YE Winter: \"Urizen units needed 7,500 strength to secure Kroll's lair so that seven rings of ilium could seal the creature until Urizen magicians called it to defend the region.\""
+    }
+   ],
+   "hash": "fa0ebb41e1218131",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Sarangrave/Nesustak Forest": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "who still held the region as of 388YE Winter",
+     "fix": "who still held the region as of 388YE Autumn",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The latest control record is \"388YE Autumn: Sarangrave/Nesustak Forest: held by Sarangrave rebels\". The only 388YE Winter line is the casting of Forge the Wooden Fastness, which does not mention who holds the region."
+    }
+   ],
+   "hash": "edcef3e9a1048f87",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Sarangrave/Thornfen": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "306378e1ea311cde",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Sarangrave/Turan Flats": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Red Lizard tried to retake Turan, burning part of the town before being pushed back",
+     "fix": "In Winter 387YE the Red Lizard tried to retake Turan; days of fighting burned part of the town before the Empire pushed the Druj back.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"The Red Lizard tried to retake Turan at Het Traaka's urging. Days of fighting burned part of the town before the Empire pushed the Druj back.\""
+    }
+   ],
+   "hash": "5a27948ce43c16a1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Sarangrave/Whisperwood": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "03857638e24b5d4f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Sarvos/Bocche": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1af42ce17dfb39fd",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Sarvos/Cigno": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d44f4b1bf6651d61",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Sarvos/Foracci": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "in response the Senate passed a motion to fortify the region with Our Lady of Pride",
+     "fix": "In 380YE Autumn the Senate passed a motion to fortify Foracci, and the fortification Our Lady of Pride was built there (stated separately, with no causal link to the cranes).",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"380YE Autumn Equinox Senate sessions: The Senate passed a motion to fortify Foracci.\" The material gives no reason for the fortification and does not link it to the cranes or the sack."
+    }
+   ],
+   "hash": "18eaa23378b5355e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Sarvos/Riposi": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "049f8847bc7c5f1d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Sarvos/Uccelini": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Since then Grendel and wreckers have repeatedly landed in the isles and been defeated, including … at Antonio's Glebe in 388YE Spring.",
+     "fix": "Since then Grendel and wreckers have repeatedly come to Uccelini and been defeated, including on the Isle of Quiet in 386YE and at Antonio's Glebe in 388YE Spring.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Wreckers were defeated at Antonio's Glebe.\" The material does not say Antonio's Glebe is one of the isles or that the wreckers landed there. The landing it does record is elsewhere: \"Some wrecker ships slipped through the eastern isles of Uccelini and landed near Glass Point.\""
+    }
+   ],
+   "hash": "338dac1795ca98f8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Segura/Anduzjasse": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "41ded3e9289635d8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Segura/Anozeseri": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "988d5648e6e19ea5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Segura/Burnish": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 385YE a Cold Sun army spread across Burnish",
+     "fix": "In 385YE Autumn a Cold Sun army was slowly spreading across Burnish.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "385YE Autumn: To the last syllable: \"A Cold Sun army is slowly spreading across Burnish.\""
+    }
+   ],
+   "hash": "2f9e404a829ca079",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Segura/Iron Plains": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The region has remained in Freeborn hands since",
+     "fix": "Lasambrian forces were finally driven off the plains in 378YE Winter, and the region has been held by the Brass Coast since.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "378YE Winter: \"The Red Wind Corsairs were credited with driving the Lasambrians off the Iron Plains\". This suggests Lasambrians were still on the plains after the Summer reclamation."
+    }
+   ],
+   "hash": "b692b94efbc0dd35",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "place_history:r:Segura/Lucksprings": [
@@ -1371,6 +5068,599 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "517a3195f8b51a9a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Segura/Sobral Grasses": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Iron Qanat was built in 383YE Summer",
+     "fix": "The Iron Qanat was commissioned in 383YE Summer and had been raised by 383YE Autumn.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Senate commissioned it this season\" (383YE Summer); \"The Iron Qanat was raised in the Sobral Grasses\" (383YE Autumn)"
+    }
+   ],
+   "hash": "cc0e9db4764ad87a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Segura/Yellow Chase": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Jotun warriors reoccupied the old Lasambrian camp and raised a palisade",
+     "fix": "Jotun warriors reoccupied the old Lasambrian camp and began raising a palisade.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "381YE Winter: \"Jotun warriors under a flame-bird banner reoccupied the old Lasambrian camp and are raising a palisade.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "while Zemress refugees settled in the region suffered raids",
+     "fix": "In 382YE Winter, Zemress refugees settled in the region suffered Corazón raids (not at the same time as the 381YE Winter reoccupation).",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "382YE Winter: \"The Zemress refugees settled in Yellow Chase suffered Corazón raids.\""
+    }
+   ],
+   "hash": "5ac54f9aacf6321a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Semmerholm/Axmure": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Since then the Grove of the Thousand has hosted Barien's Victor's Challenge",
+     "fix": "In 386YE Autumn Barien's heralds set the year-long Victor's Challenge at the Grove of the Thousand (not something hosted ever since 382YE).",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "386YE Autumn: \"At the Grove of the Thousand in Axmure, Barien's heralds set the year-long Victor's Challenge for the invited victors of Dawn and Wintermark.\""
+    }
+   ],
+   "hash": "e4c84b148869847f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Semmerholm/Causse": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the eternal Barien",
+     "fix": "Barien held a grand audience at the Semmerstones...",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material only says \"A grand audience with Barien at the Semmerstones\"; it never calls Barien an eternal."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "which has been Imperial since 52YE",
+     "fix": "which became part of the Empire in 52YE",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Semmerholm became part of the Empire in 52YE\" and \"382YE Spring: Semmerholm: taken by Dawn (from Druj)\". Semmerholm was held by the Druj before 382YE, so it has not been Imperial continuously since 52YE."
+    }
+   ],
+   "hash": "91abcc10c960bd05",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Semmerholm/Elvette": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Dawn, which drove the Druj from Semmerholm in 382YE Spring",
+     "fix": "Dawn took Semmerholm in 382YE Spring when the Druj fled, falling back to Axmure.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"382YE Spring: Semmerholm: taken by Dawn (from Druj) - Druj fled; whole territory Dawnish again. They had fallen back to Axmure.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "A Senate commission in 384YE Summer",
+     "fix": "A commission in 384YE Summer saw Greenwood Manor built...",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material says only \"384YE Summer: Construct Greenwood Manor: Elvette is the site of the commission\". It does not say the commission was a Senate one, and no Senate decision for it is listed."
+    }
+   ],
+   "hash": "8a75dddac84b528d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Semmerholm/Estmure": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Druj took the Gate after a month-long siege",
+     "fix": "the Druj took the Gate by poison and assault after it had held for over a month",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "The Gate held for over a month before falling to poison and assault"
+    }
+   ],
+   "hash": "602b1ff43907fe2d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Semmerholm/Ferrond": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "a511be54cc69d117",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Semmerholm/Lacuve": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "88fee98734c46ad0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Semmerholm/Ulvenholm": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "3bd27326a8f1c5a0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Sermersuaq/East Floes": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 382YE Imperial armies fell back to a base at Wreck",
+     "fix": "In 382YE Summer Imperial armies were driven back into the East Floes and set up a base at Wreck",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "382YE Summer Solstice winds of war: \"The Imperial armies were driven back into East Floes and set up a base at Wreck.\""
+    }
+   ],
+   "hash": "caa15d4f91fbc53d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Sermersuaq/Sealtoq": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "862cf2582d4459c4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Sermersuaq/Silver Peaks": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "abe2138253037e83",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Sermersuaq/Stark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "they used Rest as their base and built the Fortress of Kalant there",
+     "fix": "They used Rest as their base and built the Fortress of Kalant in Stark.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material calls it the \"Jotun-built Fortress of Kalant\" and places it \"in Stark\", but never says it was built at Rest."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Imperial armies later mustered at the Fortress of Kalant before invading Jotun lands",
+     "fix": "Imperial armies later mustered at the Fortress of Kalant before crossing the Lansipari into Tromsa.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"mustered at the Fortress of Kalant in Stark before crossing the Lansipari into Tromsa\"; \"gathered here ... around the Fortress of Kalant ... before the invasion began\". The material does not say whose lands were invaded."
+    }
+   ],
+   "hash": "34e21baadd336efe",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Sermersuaq/Suaq Fount": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4cb0259342091319",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Sermersuaq/Suaq Wastes": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Hall of the Hunters, built in 385YE, has since based heroes who killed several of Agramant's guardians",
+     "fix": "The Hall of the Hunters, built in 385YE, serves as a base for heroes hunting the monsters of the Wastes; separately, Agramant's guardians the Ceaseless Hunter and the Feasting Lord were killed in 388YE Spring.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The kills come from separate conjunctions: \"Two conjunctions offer the chance to kill Agramant's last great guardians in the Wastes, the Ceaseless Hunter and the Feasting Lord\" and \"The Ceaseless Hunter was killed at Verdant Lea and the Feasting Lord at Taiva's Pen.\" The material never says the heroes who killed them were based at the Hall of the Hunters."
+    }
+   ],
+   "hash": "b18520d6f64695fe",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Sermersuaq/Tanikipari": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "9f22890c65373dd5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Skallahn/Bjarkey": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "with Kierheim the seat of the Jarl of Kierheim and the anchor of the northern end of the Kongegőr",
+     "fix": "Bjarkey, guarded by the walls of Kierheim, seat of the Jarl of Kierheim, anchors the northern end of the Kongegőr.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Bjarkey anchors the northern end of the Kongegőr and is guarded by the level two walls of Kierheim, seat of the Jarl of Kierheim.\""
+    }
+   ],
+   "hash": "5fba463e1be92a3d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Skallahn/Eyrarfell": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "fc3a016aacafe83f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Skallahn/Fareskov": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 387YE Summer and Autumn, expeditions on behalf of the Toad King entered the dark woods",
+     "fix": "In 387YE Summer a small group was to enter the dark woods on behalf of the Toad King, and in 387YE Autumn Eerikki Korpi entered them for the Toad King, with the outcome unclear.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "387YE Summer: \"A small group was to enter the dark woods of Fareskov on behalf of the Toad King.\" Only the 387YE Autumn line says \"Eerikki Korpi entered the Dark Woods for the Toad King\"."
+    }
+   ],
+   "hash": "c4011367e22832cb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Skallahn/Greenwall": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "fd6b031fdbe4ca76",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Skallahn/Iron Stand": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5aaa3003aee95c2b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Skallahn/Mindrkyst": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b1e071ebb833db43",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Skallahn/Ulfrsmoor": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f170375db2425cc8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Skarsind/Crow’s Ridge": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d044cabb26674181",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Skarsind/Estermark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "8cb0853d53c5b84e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Skarsind/Gildermark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "a675d2f0e539a31e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Skarsind/Pakaanan's Pass": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 380YE it became the site of the Ritual School of the White Shaman, and the Krampus settled in its Krampushall.",
+     "fix": "In 380YE it became the site of the Ritual School of the White Shaman, and in 381YE Spring the Krampus settled in its Krampushall.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "381YE Spring: \"The Krampus settled into its new Krampushall overlooking the Clattering Gulley and declared itself pleased\" (in 380YE Autumn it only \"lurked at Pakaanan's Pass\" in a camp above the Clattering Gulley)"
+    }
+   ],
+   "hash": "c711b4842eb99470",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Skarsind/Skogei Glens": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "632950b7ee48dcf1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Skarsind/Solvihill": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "71897283469b673a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Skarsind/Southpine": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b7fbac380593af94",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Spiral/Ankra": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "97bf90f949f71cf2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Spiral/Apstrus": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f629d97b8f5aa000",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Spiral/Apulus": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ea2b47853b4a3b9d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Spiral/Ateri": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d75518df713eac4a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "place_history:r:Spiral/Cinion": [
@@ -1449,6 +5739,43 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "a2c2bab0d20b20a7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Spiral/Ossuary": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "765e00421258e2fd",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Spiral/Screed": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "3265f249dbb64b59",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "place_history:r:Tassato/Cascatas": [
@@ -1497,6 +5824,953 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b12e70853e6f6488",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tassato/Enterio": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "da2cc347589c6b0d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tassato/Madeiras": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "cd47a5daebf3cdba",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tassato/Tassato Mestra": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Since then the Five Cities Military Academy, the Grand Guildhouse of the Printers' Guild and the Clattering Curtain Theatre have been commissioned here.",
+     "fix": "The Five Cities Military Academy was built here in 385YE; since the 386YE Winter battle, the Grand Guildhouse of the Printers' Guild and the Clattering Curtain Theatre have been commissioned here.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"385YE Autumn: Construct the Five Cities Military Academy: The Five Cities Military Academy was built in Tassato Mestra, taking six months to complete.\" This was before the 386YE Winter defeat of the warband."
+    }
+   ],
+   "hash": "1aed36ff79fc1eb5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Tassato/Tassato Regario": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "as a rival to Mestra",
+     "fix": "as a rival stadium and team to one across the river in Mestra",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Bishop Luis Calazan di Regario drew up plans for a rival stadium and team in Regario, on the other side of the river."
+    }
+   ],
+   "hash": "ea08b5257dbbdeaf",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Temeschwar/Hanuri": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4c5a46e7a4ffce61",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Temeschwar/Locul": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Synod upheld judgements that its grief-easing aura made it a place of pilgrimage for those burdened by sorrow",
+     "fix": "the Synod upheld judgements that it should be a place of pilgrimage for those burdened by sorrow",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Judgement 63 (Upheld): \"The Mellfort should be a place of pilgrimage for those who are burdened by sorrow\"; 383YE Winter: \"It could become either a shrine with a Synod title or the Emerald Magpie Guild's Palace of Rest, but not both\""
+    }
+   ],
+   "hash": "a178205f1ed2015d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Temeschwar/Metri": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7da489fb6541af88",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Temeschwar/Vardstein Vale": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "part of the Vale had fallen into the sinkhole, which drew mana-hungry trogoni",
+     "fix": "Part of the Vale had fallen into the sinkhole, and the wilderness faced mana-hungry trogoni drawn to nearby mana sites.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Part of the Vardstein Vale had fallen into the sinkhole, and the wilderness now faced mana-hungry trogoni drawn to nearby mana sites.\""
+    }
+   ],
+   "hash": "7d90d8d527b94ad6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Temeschwar/Vargat": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "83e1eefe20809c1c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:The Barrens/Bitter Strand": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "who have held it since and mustered an army armed with Fangs mithril",
+     "fix": "who have held it since and have been raising an army armed with Fangs mithril (still being raised as of 388YE Spring)",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "387YE Winter: \"the Rahvin made significant progress mustering and arming an army with Fangs mithril\"; 388YE Spring: \"The Rahvin army was still being raised in Bitter Strand\""
+    }
+   ],
+   "hash": "3db3d6675137d394",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:The Barrens/Dawnguard": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Drycastle was rebuilt in 386YE",
+     "fix": "The rebuilding of Drycastle was commissioned in 386YE and completed by 387YE, creating the Knight of Dawnguard and Reeve of Drycastle.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "386YE Summer: \"We commission the rebuilding of Drycastle in Dawnguard\"; 386YE Winter: \"Senator Aramis Du Froste successfully commissioned the rebuilding of Drycastle\"; 387YE Summer: \"Completing the restoration of once-ruined Drycastle was a mighty trial\" and \"the building of Drycastle has been a success\""
+    }
+   ],
+   "hash": "aa75bb31309c27cf",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:The Barrens/Farweald": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "3ef447ffee7fd224",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:The Barrens/Heart of Peytaht": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Senate passed a motion reassuring the Great Forest Orcs that it would concede the region to them once the Barrens were secured",
+     "fix": "The Senate passed a motion reassuring the Great Forest Orcs of its intention to concede the region to them once the Barrens were secured.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Empire wishes to reassure the Great Forest Orcs of our intention to concede the Heart of Peytaht to them when the Barrens are secured\"; \"such reassurances bind no future Senate\""
+    }
+   ],
+   "hash": "c16ce92aed8e460c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:The Barrens/Hope's Rest": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Northern Eagle killed the Montanian defenders gathered at Dourfell Keep",
+     "fix": "the Northern Eagle killed the Montanian defenders gathered at the ruins of Dourfell Keep",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "\"The Northern Eagle killed every defender of the Montanian council at the ruins of Dourfell Keep\"; \"Some time before the Spring Equinox 381YE, however, Dourfell Keep was destroyed.\""
+    }
+   ],
+   "hash": "8c2ae2e6f494409d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:The Barrens/Murderdale": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "It stayed in Druj hands through the Empire's campaigns of 385YE",
+     "fix": "It remained largely under Druj control through 385YE, though by summer only half of it was still held by the Druj.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "385YE Summer: \"Half of Murderdale was still held by the Druj, who continued to strike at the Empire from what remained to them.\" 385YE Spring: \"The Druj ... counter-attacked the Dawnish rebels in Murderdale\""
+    }
+   ],
+   "hash": "d6d29d978d15f113",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:The Barrens/Saltmarsh": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "that winter the Karass slaughtered the Vendarri",
+     "fix": "that winter the Karass slaughtered hundreds of Vendarri, effectively ending the sept as a force in the Barrens",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "385YE Winter: \"The Karass made a surprise attack and slaughtered hundreds of Vendarri, destroying their settlements and effectively ending the sept as a force in the Barrens.\""
+    }
+   ],
+   "hash": "7fb4203c04d2dc46",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:The Barrens/The Bleaks": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "it passed to Dawn as the Empire took the Barrens",
+     "fix": "it passed to Dawn as the Empire took most of the Barrens",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Control changes for 385YE Summer: \"taken by Dawn (from Druj) - Inferred by elimination: only Murderdale and Heart of Peytaht stay outside.\" 385YE Winter: \"All regions except Heart of Peytaht are Imperial.\""
+    }
+   ],
+   "hash": "4558b918d8fb6831",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:The Barrens/The Carmine Fields": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "a6cb0487888aa85e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:The Barrens/The Plains of Teeth": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f25487463ad7bd7a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:The Barrens/The Untrod Groves": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "after which the Synod called on Dawnish knights to quest into the Groves",
+     "fix": "In the same season the Dawnish Assembly called on knights to quest into the Groves once the manticore was destroyed.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "\"The Dawnish Assembly called on knights to quest into the Untrod Groves after the Manticore is destroyed\"; Judgement 53: \"When the matter of the monarch of Dawn is settled and the Manticore has been destroyed, let the brave knights of Dawn seek glory in the Untrod Groves\""
+    }
+   ],
+   "hash": "ea9658743e51a0e9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Therunin/East Ashes": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "East Ashes saw the Feverwater Docks restored and Mudlark's Haven built after the Senate passed its construction in 384YE Summer.",
+     "fix": "The Feverwater Docks were restored in 377YE, and Mudlark's Haven was built after the Senate passed its construction in 384YE Summer.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"The docks were restored in 377YE and are overseen by the Dredgemaster of Feverwater. These were supplemented by the construction of Mudlark's Haven\"; Construct Mudlark's Haven (Passed) was in 384YE Summer."
+    }
+   ],
+   "hash": "bb0094cc33a35659",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Therunin/Eastring": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b54b7409c33efb24",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Therunin/Greenheart": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "when the Druj conquered the rest of Therunin in 387YE Spring",
+     "fix": "when the Druj conquered all of Therunin except its two vallorn regions in 387YE Spring",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Druj conquered all but the two vallorn regions.\""
+    }
+   ],
+   "hash": "b87c6e829f004301",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Therunin/Lower Tarn Valley": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "06b2a4dcab90f0c7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Therunin/Peakedge Song": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "04e084d719ff9445",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Therunin/Sweetglades": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f68e094a727cb22f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Therunin/Upper Tarn Valley": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "288daadddcba10a9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tromsa/Icewood": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "77da0baa4674a74c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tromsa/Majastind": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c12ed5f16948f777",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tromsa/Mjosa": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "a29e92143c655e4c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tromsa/Nemfjord": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e0d68c2b088f4640",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tromsa/Rikskog": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "21097678c5f8a763",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tromsa/Skyfall Waste": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "91416ec663e78105",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tromsa/Tromsdalen": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e67029fafb9eef49",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tsirku/Unexplored north": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "068119345c8aacc7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tsirku/Unnamed region": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "58dd7ad45e3d655a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Tsirku/Warriors' Gate": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "04269740d1b20dc3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Upwold/Ashbrook": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "3e92ff033dcb96ca",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Upwold/Birchland": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "by 384YE its people were among those paying Marcher units who helped seal it",
+     "fix": "In 384YE its people were expected to be foremost among those paying the Marcher units that helped seal it.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "384YE Spring: \"its people would be foremost among those paying Marcher units who helped seal it.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Feni warbands raided its households in 381YE and 382YE.",
+     "fix": "Feni warbands ambushed Birchland households in 381YE, and the warband there was still present and growing in 382YE.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "381YE Winter: \"Feni warbands were ambushing Birchland households for loot\"; 382YE Spring says only that \"The Feni warband here survived a failed Solstice strike and swelled\", with no raids on households mentioned."
+    }
+   ],
+   "hash": "c213f3596f14fd82",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Upwold/Stock March": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c04d637d8a4b2959",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Upwold/The Heath": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f09ece780c24bfdc",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Upwold/Tower March": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "902fb7efbcb68fc9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Verthandi/Askja": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f94f35fd06588e4e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Verthandi/Erskjuvaten": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "46dbb3714346ea83",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Verthandi/Hengill": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "04fe87c6d57617ad",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Verthandi/Ierkul": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "99516780d6efdb0b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Verthandi/Skaftafell": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f59b5922008c9020",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Verthandi/Tinfjalla": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "be20caa5057269ee",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Verthandi/Yurah": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "87b4f6ef79c1bae0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Volodmartz/Brez": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 385YE Autumn the Senate built the Deep Place ... and its Deep Chamber was completed beneath the mountains.",
+     "fix": "The Deep Place was built in 385YE Autumn, and the Deep Chamber was completed beneath the Mountains of Brez in 385YE Winter.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"385YE Winter: Out of the abyss: The Deep Chamber was completed in the darkness beneath the Mountains of Brez\"; the Synod notes link the chamber to \"the construction of an underground chamber in the Mountains of Brez by the cabalists of Void\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "those scions vanished in 386YE Spring before they did so",
+     "fix": "The Shepherds of Ash, who could have reached Brez from Murupa, vanished in 386YE Spring before doing so. The material does not say whether Brez's people had fled.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"urged Brez's people to flee, as the Shepherds of Ash could have reached it from Murupa, but the scions vanished before doing so\""
+    }
+   ],
+   "hash": "3291a8134c0a94cc",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Volodmartz/Livardz": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c76947e5ab92a375",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Volodmartz/Murupa": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Murupa was left unwarded as bait",
+     "fix": "The sovereign required that Murupa be left unwarded as bait.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The sovereign wants to trap the scions in the Star Caverns in northern Murupa and then claim the caverns. Murupa must be left unwarded as bait\""
+    }
+   ],
+   "hash": "844ad5d6201f6aa4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:r:Volodmartz/Opascari": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 385YE Winter a black granite fortress raised on its hilltops shielded Volodmartz from the Shepherds of Ash",
+     "fix": "In 385YE Winter a black granite fortress raised on its hilltops helped shield the rest of Volodmartz from the Shepherds of Ash.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "385YE Winter: Things that burn: A black granite fortress raised on Opascari's hilltops helped shield the rest of Volodmartz from the Shepherds of Ash."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "[In 385YE Winter] its hills sheltered most of Murupa's refugees",
+     "fix": "By 386YE Spring its hills had sheltered most of Murupa's refugees.",
+     "problem": "contradicted",
+     "severity": "major",
+     "wiki_says": "386YE Spring: Eclipse: A forest ward kept the scions away, and Opascari's hills sheltered most of Murupa's refugees. (In 385YE Winter the Synod only called the vales of Opascari to offer hospitality to the refugees.)"
+    }
+   ],
+   "hash": "12ff9ecb00a1db22",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "place_history:r:Volodmartz/Suvretz": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0ccdde8ccb361be0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Weirwater/Garthmoor": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "a52f46b054581ad1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Weirwater/Hawksmoor": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "3174c916350db5f7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Weirwater/Sandling": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "in 387YE Winter his inspirational tomb and the Story Garden sinecure were built there",
+     "fix": "In 387YE Winter his inspirational tomb was built in Sandling, and the Story Garden sinecure was built at Belletain.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "Only the Story Garden is placed at Belletain (\"Sandling became home to the Story Garden at Belletain\"). The tomb is placed only in the region: \"Commission the inspirational tomb of the exemplar of Pride Ozren Orzel in Sandling, Weirwater\"; nothing places it at Belletain."
+    }
+   ],
+   "hash": "afaa3073c1d24751",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "place_history:r:Weirwater/Weirmoor": [
@@ -1533,6 +6807,304 @@
    "date": "2026-12-12",
    "findings": [],
    "hash": "40d2b0fa6c9cd0c0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b7059297b1334cf4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Weirwater/Wickmoor": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1731482f80c27905",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Zenith/Clypion": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e6114df38d34ee0e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Zenith/Iteri": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "34fe67a81cc9c282",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Zenith/Lustri": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "8a07566d9c5f911b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Zenith/Occursion": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "47d0dd9b2ac28280",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:r:Zenith/Proceris": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Imperial forces retook Proceris in Winter 384YE after a costly assault on a Druj night fortress, leaving it nightwoven.",
+     "fix": "Proceris became permanently nightwoven in Summer 384YE when a Druj labyrinth rose around the ruined Golden Cascade. Imperial forces retook it in Winter 384YE after a costly assault on a Druj night fortress.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "384YE Summer: \"A Druj labyrinth of rotting wood and mist rose around the ruined Golden Cascade, and Proceris permanently gained the Nightwoven quality.\" Nothing links the nightwoven quality to the Winter 384YE assault."
+    }
+   ],
+   "hash": "cf35277195040e76",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Astolat": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "3f5042fdebf7b399",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Ayereed": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "An Imperial smugglers cove built there was overrun and later decommissioned",
+     "fix": "Work on an Imperial smugglers cove was abandoned when Maistir Varden's mercenaries overran the area; a second cove, commissioned in 387YE Spring, was decommissioned in 387YE Autumn.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"The Empire tried to build a smugglers cove in Ayereed, but work was abandoned after the Winter Solstice 386YE when Maistir Varden's mercenaries overran the area. A second attempt was announced in Spring 387YE.\" Later: \"The Imperial Spymaster decommissioned the smugglers cove in Ayereed\" (387YE Autumn)."
+    }
+   ],
+   "hash": "9d3724fa1bae2cbf",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Bastion": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f677c4f5daa20f6e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Bregasland": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e53782dc1ffadd9c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Brocéliande": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0d5796115ee5f919",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Bryadvik": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "cb24bd3bfb6ad79e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Casinea": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "a vallorn infestation in the Greatwood was destroyed in 378YE",
+     "fix": "an attempt to spawn a vallorn in the Greatwood in Summer 378YE was uncovered, contained and ultimately destroyed",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"In Summer 378YE, unknown forces attempted to spawn a vallorn in the Greatwood... the threat was contained and ultimately destroyed.\" The material dates the attempt to Summer 378YE but does not say when the infestation was destroyed."
+    }
+   ],
+   "hash": "65fd30572b972e7e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Feroz": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4705b56b68be2b66",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Fjorknae": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b9c7c8cc30faeecf",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Forest of Ulnak": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7a6c7022a53831ea",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Hahnmark": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "569c428ffb355952",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Hercynia": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ef8c96eb175285e7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Holberg": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "277cfa3763250ea8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Hordalant": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b5ec5f7c1c7a1d88",
    "sources": [
     "(its request)"
    ],
@@ -1579,6 +7151,548 @@
    "date": "2026-12-12",
    "findings": [],
    "hash": "91df3bcf6609803e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "26fffa2de040bef3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Kalino": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "340161cb64fd4714",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Kallavesa": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "94756c8845f5add8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Karov": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "was long the nation's most peaceful territory",
+     "fix": "was perhaps the most peaceful of the Varushkan territories",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Karov is perhaps the most peaceful of the Varushkan territories.\""
+    }
+   ],
+   "hash": "3b874b8a6c341064",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Karsk": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "13603b15a9555938",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Liathaven": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "displaced Feni settled the territory",
+     "fix": "From 382YE, displaced Feni settled in the east of the territory (Liath's Ring and Liaven's Glen).",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"In Autumn 382YE, the Imperial Senate ratified a treaty with a faction of displaced Feni... Since then, they have extensively settled in Liath's Ring and Liaven's Glen\"; \"the Feni settling in eastern Liathaven\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "with a Marcher claim to reconquer it",
+     "fix": "An upheld Synod judgement gives the Marches an opportunity to focus on conquering it once Bregasland is secure, with a Marcher expectation of first claim.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"An enacted Marcher mandate creates an opportunity for the Marches to focus on conquering Liathaven from the Jotun once Bregasland is secure, and raised a Marcher expectation of first claim on it.\""
+    }
+   ],
+   "hash": "8fbf83ef3b77871f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Madruga": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7a0db90b1d53bb54",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Mareave": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "609c7be693164bb5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Miaren": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "30ff9ea48772c022",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Miekarova": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In 388YE the Painted Caves in Mieriada were hidden by a permanent Night enchantment, drawing a Thule protest.",
+     "fix": "In Spring 388YE an Imperial Night shroud hid the Painted Caves in Mieriada, drawing a firm Thule protest; in the Summer it was made permanent.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "388YE Spring: \"An Imperial shroud over the Painted Caves drew a firm Thule protest.\" 388YE Summer: \"The enchanted mists around the Painted Caves were bound with ilium and became permanent.\""
+    }
+   ],
+   "hash": "ad16365664efe40a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Mitwold": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "after the Battle of Wayford in Spring 388YE the Jotun were driven out",
+     "fix": "After the Battle of Wayford in Spring 388YE, the Jotun abandoned the territory, withdrawing from Meade March and Oddmire without a further fight.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "The page says the Empire went on \"to drive the Jotun out of the Marcher territory entirely\". But the later Summer 388YE line says \"The Jotun abandoned the territory after looting Meade\", and the control change says \"Jotun withdrew the previous season, surrendering their gains unfought.\""
+    }
+   ],
+   "hash": "99682e0a5141ffb1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Morrow": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "645c1ab4f6394dac",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Mountains of the Moon": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2d0da167c21860a2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Mournwold": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "703e92b65c5c010f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Necropolis": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "33b35249d8520014",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Ossium": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Autumn 388YE, the Senate ceded the Palace of Orieb to Azoth for one year.",
+     "fix": "In Autumn 388YE, the Senate ceded the Palace of Orieb to Azoth, who has sworn to return it after a year.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Cede the Palace of Orieb to the Night eternal Azoth. Azoth has sworn to return it once one year has passed.\""
+    }
+   ],
+   "hash": "3f4c1cd9d6f62404",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Otkodov": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "After freeing their slaves they suffered a famine",
+     "fix": "After the slaves were freed, Otkodov suffered a famine that killed thousands",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"The Thule homeland faces food shortages after the slaves were freed.\" The material never says who freed the slaves."
+    }
+   ],
+   "hash": "9f420fbb94886238",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Raineach": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "9eab5c45a06b5dea",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Redoubt": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Imperial armies drove them out",
+     "fix": "Imperial armies attacked and the Grendel withdrew, and by 388YE Spring the territory was entirely reclaimed.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The territory was reclaimed in full as the Grendel withdrew\"; \"After the Grendel fled\" (the Winter orders say the armies \"launched overwhelming assaults to drive the Grendel out\", but the result is given as a withdrawal)"
+    }
+   ],
+   "hash": "14b9d6edeb779ad8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Reikos": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2ec5a4b8e6b071b4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Reinos": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f34d4980faec1072",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Salt Flats of Sanath": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0ad5d8028e7ca0b8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Sarangrave": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "1bbcc9a74c1c0778",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Sarvos": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "later became part of the League",
+     "fix": "Sarvos seceded during the civil war and is a founding city of the League, which holds it today.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The page says only that it \"seceded from that nation during the civil war and has remained independent ever since\". The story calls it \"the founding city of the nation through Aldones di Sarvos\". Nothing says it later joined the League."
+    }
+   ],
+   "hash": "f53e1fbe68fecf6b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Segura": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "47e2fe6d30d8fcd2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Semmerholm": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "195c17891cce0903",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Sermersuaq": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Falconer cult and Hayaak's monsters troubled the land afterwards, but by 387YE Winter it was largely freed of them",
+     "fix": "By 387YE Winter it was largely freed of the Falconer cult and the Winter monsters, though remnants still troubled remote halls.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"The territory has been largely freed from the Falconer cult and the Winter monsters, though cultist remnants and more aggressive beasts still trouble remote halls\". Hayaak's monsters are described as Summer creatures, and the 387YE Winter line does not say the land was freed of them."
+    }
+   ],
+   "hash": "dd50a18dd359bf70",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Shavronne": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "57e7d6a95ff1f52b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Shayeel": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2460c09db4a33d1c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Skallahn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e5773d034eccaa3c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Skarsind": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "390ce2cd4bdd00d1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Spiral": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "bcf8696996f0939d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Tassato": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e62b9b99c44a9e6c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Tathar": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "86e3c83ba50d4e1c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Temeschwar": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5a1fe083a92e36cd",
    "sources": [
     "(its request)"
    ],
@@ -1636,6 +7750,143 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "87d6b0474d6e0a70",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Therunin": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "024c31d9572d3996",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Tromsa": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "9d70fdc77994e94d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Tsirku": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "60442b97ef41a108",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Upwold": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Western Upwold saw the bloodiest fighting of the Marcher civil war at Hepton Bridge",
+     "fix": "Western Upwold saw some of the worst fighting of the Marcher civil war, including the battle at Hepton Bridge, widely regarded as its bloodiest.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Some of the worst fighting of the short-lived Marcher civil war took place in western Upwold... Hepton Bridge. Widely regarded as the bloodiest conflict of the civil war\""
+    }
+   ],
+   "hash": "e4fdf20e00381060",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "place_history:t:Veroigne": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "ebec79d1f7ad043d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Verthandi": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "69fcec1f5874c40e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Volodmartz": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e4c360c073b68e94",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Weirwater": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f93f696cb022f513",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "place_history:t:Zenith": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "868616947228ba0b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "place_overview:r:Hordalant/Kalmar": [
@@ -1925,6 +8176,49 @@
    "status": "verified"
   }
  ],
+ "recap:376YE Winter": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4c0d63d595de8400",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:377YE Autumn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In the north, Skarsind had been newly conquered and the Brilliant Shore reclaimed from the Thule",
+     "fix": "Skarsind had been newly conquered and the Brilliant Shore reclaimed from the Thule",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material calls Skarsind \"the newly conquered territory\" and says the Brilliant Shore \"was reclaimed from the Thule\", but it gives no location for either; \"in the north\" is absent."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "leaving both awaiting assignment amid what the records call the Imperial crisis",
+     "fix": "leaving both awaiting assignment (and Bourse seats were extended to Winter 377 amid the Imperial crisis)",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Bourse seats were extended to Winter 377 amid the Imperial crisis.\" The material ties the crisis only to the Bourse seat extension, not to the territories awaiting assignment."
+    }
+   ],
+   "hash": "1f720a156d399bf1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
  "recap:377YE Spring": [
   {
    "by": "manual sample, seed 28",
@@ -2056,6 +8350,30 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "485874886b40757c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:377YE Summer": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f8a8225e3e5bd571",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:377YE Winter": [
@@ -2152,6 +8470,52 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b8461aaa78de6d43",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:378YE Autumn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "build the Sylvihrafn Crystal Henge in Skarsind",
+     "fix": "build the Sylvihrafn Crystal Henge, proposed by Skarsind's senator",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Proposed by the senator for Skarsind and seconded by Kallavesa, the motion created a mana-producing sinecure\". The material names Skarsind's senator as proposer but never says where the henge is built."
+    }
+   ],
+   "hash": "e800e6f0da06a38f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:378YE Spring": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c69cd2fa622ac6bf",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:378YE Summer": [
@@ -2246,6 +8610,52 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "206cf6a980d253ae",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:378YE Winter": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "It raised a Freeborn navy at 500 thrones and reduced weirwood cost",
+     "fix": "It raised a Freeborn navy at 500 thrones, which needed only 200 wains of weirwood thanks to the victories in Segura and the Assembly of Pride's judgement (not a separate Senate decision to reduce weirwood costs).",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Thanks to recent victories in Segura and a judgement of the Assembly of Pride, it needed only 200 wains of weirwood instead of the standard costs.\""
+    }
+   ],
+   "hash": "bf15e6177777b2d7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:379YE Autumn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f6f171e96bea02f5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:379YE Spring": [
@@ -2373,6 +8783,30 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "242b244b916f42da",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:379YE Summer": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "26290f66c88275c9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:379YE Winter": [
@@ -2475,6 +8909,87 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Dawnish and Navarr armies freed Longshire, Broken Ride and Chalcis Mount",
+     "fix": "Dawnish and Navarr armies freed Longshire and Broken Ride, and Chalcis Mount was also retaken",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "Winds of War: \"Dawnish and Navarr armies swept Longshire and Broken Ride\"; Chalcis Mount appears only in changes_of_control (\"Druj citadel torn down; Highborn banners raised again\") and is not credited to Dawnish and Navarr armies."
+    }
+   ],
+   "hash": "8979f137373fed3c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:380YE Autumn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "db7c096d6358cac6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:380YE Spring": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "f36ffe8fbe46dd8a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:380YE Summer": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "while a spy network in Reinos failed",
+     "fix": "while a motion to build a spy network in the Lasambrian Hills of Reinos failed",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "\"Construct Reinos Spy Network: ... sought Senate approval to build a spy network in the Lasambrian Hills of Reinos ... The motion failed, so no spy network was commissioned there\""
+    }
+   ],
+   "hash": "e8b63e1d000a0dcd",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:380YE Winter": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "5a1b4f91b1be9421",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:381YE Autumn": [
@@ -2584,6 +9099,117 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "mandates for ruthless slaughter failed",
+     "fix": "Most mandates for ruthless slaughter failed, and Urizen's lapsed when Zeno declined it",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Mandates urging soldiers to slaughter with 'ruthless abandon' failed under Imperatrix Lisabetta's Custodian of Virtue power, except Urizen's, which lapsed when Zeno declined it."
+    }
+   ],
+   "hash": "5e489aa25c063f24",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:381YE Spring": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Five nations had rejected Yael, which halved military support between nations.",
+     "fix": "The five nations that rejected Yael had their military support to and from Dawn, Highguard, the Marches and the Brass Coast halved.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Their military support to and from Dawn, Highguard, the Marches and the Brass Coast was halved.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "It also commissioned several Pride great works, a runeforge in Redoubt and the fortification of Lestasny in Karsk, both to use the Asavean architect Almodin Oktístis.",
+     "fix": "The Senate amended the motions for a runeforge in Redoubt and the fortification of Lestasny in Karsk so that both would use the Asavean architect Almodin Oktístis.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"the motion amended the previously agreed plan to construct a fortification in the Lestasny region of Karsk. The amendment directed that the services of the Asavean architect be used\"; \"an amendment to the existing motion to construct a runeforge\""
+    }
+   ],
+   "hash": "06e8e0f4302655e9",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:381YE Summer": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "d1da9a5e405a9ea4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:381YE Winter": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Headline: ...the Grendel take Free Landing and burn Atalaya",
+     "fix": "Jotun abandon the Mournwold as the Grendel take Free Landing and burn the Atalaya shipyard",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Grendel armada burned the Atalaya shipyard and the Freeborn Storm, and took Free Landing and eastern Lightsea.\""
+    }
+   ],
+   "hash": "45b98924d35ef599",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:382YE Autumn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "7e8d45c4ac05080c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:382YE Spring": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4f57a26355d00bb6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:382YE Summer": [
@@ -2702,6 +9328,26 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "some sixty thousand Jotun crushed the armies in Sermersuaq",
+     "fix": "some sixty thousand Jotun defeated the Imperial armies in Sermersuaq",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "In Sermersuaq some sixty thousand Jotun defeated the Imperial armies at the Ford of Berusen, the shores of the Akonartoq and Atalaq."
+    }
+   ],
+   "hash": "654b339624cb256e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "recap:382YE Winter": [
@@ -2821,6 +9467,39 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Dawnish and Varushkan armies conquered Echofell and Webwood while the Thule took Bonewood, making Ossium Imperial",
+     "fix": "Ossium became Imperial with four of its seven regions held, the rest remaining in Druj hands.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "changes_of_control: \"the Empire holds four of seven regions, so Ossium becomes Imperial\""
+    }
+   ],
+   "hash": "144456d501af42ec",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:383YE Autumn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "81c3cf03c4c1ba04",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:383YE Spring": [
@@ -2941,6 +9620,30 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b45f9a32b2bf624d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:383YE Summer": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "0a6c4bd5748e55db",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:383YE Winter": [
@@ -3032,6 +9735,135 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "69dfe039f16e289f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:384YE Autumn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "while the Jotun were driven from Sermersuaq, Jade Range and the Echofell",
+     "fix": "The Jotun were driven from Sermersuaq and Jade Range, while the Echofell was recovered after the Druj withdrew into the Forest of Ulnak.",
+     "problem": "contradicted",
+     "severity": "major",
+     "wiki_says": "\"Ossium/Echofell: taken by Varushka from Druj (Druj withdrew into Ulnak; region quickly recovered.)\" and \"The Druj had already gone. The Imperial forces ... mopped up the remaining raiders\""
+    }
+   ],
+   "hash": "70e9901ddde9f9fd",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "recap:384YE Spring": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Freeborn were trapped in a closed Feroz",
+     "fix": "Feroz's borders closed, leaving many Freeborn trapped unless rescued",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Feroz's borders closed after the treaty's six months, leaving many Freeborn trapped unless rescued by sea\"; many from Afarjasse and Morajasse had already fled into Madruga and Segura."
+    }
+   ],
+   "hash": "e3e75747a6d51c8c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:384YE Summer": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "2506020cdf54b404",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:384YE Winter": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "30db96295246d9d2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:385YE Autumn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Cold Sun heralds killed around two thousand citizens and destroyed three great works",
+     "fix": "Cold Sun heralds killed around two thousand citizens and destroyed Freya's Garden, the Grand Conservatory of Music and the Hall of Lost Chapters",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"around two thousand citizens were slain. Freya's Garden, the Grand Conservatory of Music and the Hall of Lost Chapters were destroyed\" – the material never calls these three places great works."
+    }
+   ],
+   "hash": "cfd8d7b94fa6fd8a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:385YE Spring": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "fcbd7bb3d9f5ee78",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:385YE Summer": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "40c0532c478ef029",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:385YE Winter": [
@@ -3150,6 +9982,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "8e0d90a566c82674",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:386YE Autumn": [
@@ -3271,6 +10114,47 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Asavea threatened over a Senate law banning preaching the Way there",
+     "fix": "Rane warned that Asavea would respond to the Senate law banning preaching the Way there, which the Synod could veto",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material records no threat from Asavea itself. It says Rane \"warned that Asavea would respond\", that \"A successful veto would stoke Asavean fury\", and that \"The Plenum sees the Way as an existential threat and has increased aid to the Grendel.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Most Imperial armies attacked the Jotun in the Mournwold",
+     "fix": "Highborn, Marcher, Orc, Dawnish, League and Wintermark armies attacked the Jotun in the Mournwold, while the Tusks and Granite Pillar defended",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"The Marcher Tusks and Highguard's Granite Pillar stood in defence while Highborn, Marcher, Orc, Dawnish, League and Wintermark armies attacked.\" The material gives no count showing these were most of the Empire's armies."
+    }
+   ],
+   "hash": "6f74122c05177e55",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:386YE Spring": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "bb76cac23197ded2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:386YE Summer": [
@@ -3364,6 +10248,50 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Druj overrun Therunin",
+     "fix": "Druj seize two regions of Therunin, leaving it contested",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Therunin: taken by Uncontrolled from Navarr (Territory-level only: Navarr lose political control; contested, Druj hold only two regions.)\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Imperial armies destroyed the last two Cold Sun armies in Miaren and Hahnmark",
+     "fix": "Imperial armies struck the last two Cold Sun armies in Miaren and Hahnmark, killing their Grand Archons, though remnant scions still threaten parts of the Empire",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Empire moved to destroy the last two Cold Sun armies, in Miaren and Hahnmark\"; the Grand Archons were killed and the scions at the gate annihilated, but \"Remnant scions now threaten Wood Heath, the Tower of Light and Shadow and the Icy Crag.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "The Thule demanded the Empire renounce six territories before any talks",
+     "fix": "The Thule refused to talk until the Senate declared six named lands part of Otkodov forever",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"a motion declaring Silver Peaks, Miechernya, Krevsaty, Crow's Ridge, Bonewood and Webwood part of Otkodov forever\" (the material calls these lands, not territories)"
+    },
+    {
+     "cause": "unchecked",
+     "claim": "The Senate passed the Thule's demanded motion word for word",
+     "fix": "The Senate passed a motion recognising these lands as part of Otkodov and renouncing any claim to them",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The Thule demanded a motion passed \"word for word\", but the record of the passed motion (\"The Casinean Empire recognises that ... are part of Otkodov now and forever\") does not say it matched the demanded wording."
+    }
+   ],
+   "hash": "89133686cb5f12c7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "recap:386YE Winter": [
@@ -3491,6 +10419,83 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "3fc0f08761391d42",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:387YE Autumn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "in the Sarangrave Imperial armies retook Lustri and claimed Kroll",
+     "fix": "Imperial armies retook Lustri in Zenith and claimed Kroll in the Sarangrave",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "changes_of_control: \"Zenith/Lustri: taken by Urizen from Druj (Urizen and League armies broke the Druj ward and retook it.)\""
+    }
+   ],
+   "hash": "59e0356356dfdd62",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:387YE Spring": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "leaving only Peakedge Stead under Ossegrahn's failing bramble wall",
+     "fix": "leaving only Peakedge Stead, saved for now by Ossegrahn's bramble wall, which will fail without action by the Conclave and Senate",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Ossegrahn's bramble wall saved Peakedge Stead and the Houses of Healing for now, but it will fail without action by the Conclave and Senate.\""
+    }
+   ],
+   "hash": "514a134521009056",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "recap:387YE Summer": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Wintermark armies breached Schogsfestnir and took Liath's Ring and Liaven's Glen in Liathaven",
+     "fix": "Imperial armies, led by Wintermark's Autumn Hammers, breached Schogsfestnir, and Liath's Ring and Liaven's Glen in Liathaven were taken from the Jotun (recorded as taken by Navarr).",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"Three Wintermark armies, the Autumn Hammers, the Drakes, the Bounders and the Seventh Wave mustered in Green March. Using siege engines leased from Estavus, the Hammers breached Schogsfestnir\"; changes of control: \"Liathaven/Liath's Ring: taken by Navarr from Jotun\" and \"Liathaven/Liaven's Glen: taken by Navarr from Jotun (Captured from the Jotun; no nation named as holder.)\""
+    }
+   ],
+   "hash": "c29e1fea3969d26b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "recap:387YE Winter": [
@@ -3670,6 +10675,39 @@
     "(its request)"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "9888017a0678ba06",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:388YE Autumn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Imperial armies took the Rushes and Ottermire, returning Bregasland to Imperial control",
+     "fix": "Imperial armies took the Rushes and Ottermire, returning Bregasland to Imperial control, though North Fens was not yet claimed.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "\"Ottermire fell, and the Empire got seven-tenths of the way to claiming North Fens\"; changes_of_control: \"Imperial again with three regions\""
+    }
+   ],
+   "hash": "4aa8646b3f6be76b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "recap:388YE Spring": [
@@ -3791,6 +10829,43 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "e5b8243e008caeb3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:388YE Summer": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "6b02942f6462d178",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "recap:388YE Winter": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "69d92430eb462a4b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "town:Bastion/Sybella Cross/White Tower": [
