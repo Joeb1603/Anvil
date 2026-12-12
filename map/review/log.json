@@ -12757,6 +12757,28 @@
    "status": "verified"
   }
  ],
+ "fight:c|386YE Spring|Kallavesa": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "as Wintermark armies marched to meet them",
+     "fix": "as Imperial armies marched to meet them",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material names the Bloodcloaks (\"Kallavesa awaits\") and the Green Shield army as marching. It never says which nation these armies belong to."
+    }
+   ],
+   "hash": "9c9b1b6674b40ca1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
  "fight:c|386YE Spring|Karov": [
   {
    "by": "AI check",
@@ -29996,6 +30018,172 @@
    "status": "minor_only"
   }
  ],
+ "town:Astolat/Grovesyard/Aurelie's Garden": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "in Autumn 384YE the Keeper was Claudia Varkulova of House Remys",
+     "fix": "Drop the named holder, or say only that the Keeper of Aurelie's Garden was among those addressed in the Autumn 384YE winds of fortune.",
+     "problem": "unsupported",
+     "severity": "major",
+     "wiki_says": "The 384YE Autumn winds of fortune list only addressees: \"Voice of the Twin Roses, Lady of the Proffered Hand, Keeper of Aurelie's Garden, Claudia Varkulova of House Remys\". These read as separate entries, and nothing states that Claudia Varkulova held the Keeper's title."
+    }
+   ],
+   "hash": "abdf49d7ca779313",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "town:Astolat/Grovesyard/Aurelie's Rest": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "496f5368ab854779",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Astolat/Grovesyard/Brightway": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "62aefe187d8ab211",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Astolat/Grovesyard/Flame of the Phoenix": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "352b953a6519096d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Astolat/The Chase/Kethry's Glade": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c1cc9872004f432f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Astolat/The Chase/Laroc": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "whose heralds now help questing and raiding knights there",
+     "fix": "Attribute the heralds to the King of the Nine Tides, as the material does, e.g. \"and heralds of the King of the Nine Tides now help knights there prepare for quests and raids\".",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material says \"the *King of the Nine Tides* began sending his heralds through to help those daring knights and knights-errant who travel to the tourney grounds to ready themselves before embarking on a quest or raid\", and that the request came from \"the *Auspicious Mariner*\". The Senate outcome says the grounds \"have been claimed by Rhianos\". Nothing in the material states that the King of the Nine Tides (or the Auspicious Mariner) is Rhianos."
+    }
+   ],
+   "hash": "d29e5b7982daf8cd",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Astolat/The Chase/Rosered Woods": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "opening the regio and the chamber beyond",
+     "fix": "Janon announced the intention to open the regio at its heart, and the chamber beyond, to any who wished to attend; the material does not say it was actually opened.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Janon intends to open the regio at its heart, and the chamber beyond, to any who wish to attend.\""
+    }
+   ],
+   "hash": "3c89bd3fdacdd312",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Astolat/Winterbourne/Boar's Hollow": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "97c33980493921b8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Astolat/Winterbourne/Weaving": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "c71de1a609d4483e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Astolat/Withy/Castle of Thorns": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "engulfed in roses",
+     "fix": "almost completely engulfed in rose bushes",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"almost completely engulfed in rose bushes\""
+    }
+   ],
+   "hash": "a1ff3ccae389b2d3",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
  "town:Astolat/Withy/Oldheart": [
   {
    "by": "AI check",
@@ -30040,6 +30228,28 @@
    "status": "verified"
   }
  ],
+ "town:Astolat/Withy/River of Sighs": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Silver Lake, near Weaving, lies close to the river.",
+     "fix": "Silver Lake, just outside Weaving, lies near the River of Sighs.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Prospero would like the Tower to be built just outside Weaving, next to Silver Lake. This large, shallow lake near the River of Sighs...\""
+    }
+   ],
+   "hash": "1b239cfe9e1161dd",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
  "town:Ayereed/Cornaghan/Amphitheatre of Salt and Sand": [
   {
    "by": "AI check",
@@ -30047,6 +30257,54 @@
    "date": "2026-12-12",
    "findings": [],
    "hash": "cb779d5407b93338",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Ayereed/Dorghcoul/Coulport": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "4f93dc527903f393",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Ayereed/Gainmeachdubh/Beynagahoyne": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "in the Grendel territory of Ayereed",
+     "fix": "in the territory of Ayereed",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material calls Ayereed only a territory and never says whose it is. The region section says 'the orcs of the Broken Shore vastly outnumber the Grendel'."
+    }
+   ],
+   "hash": "68782d6e8e9a39b6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Ayereed/Gainmeachdubh/Gainmeachdubh": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-12",
+   "findings": [],
+   "hash": "b8ecae4af0c831f7",
    "sources": [
     "(its request)"
    ],

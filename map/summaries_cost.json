@@ -7,7 +7,7 @@
 "from": "start"
 }
 ],
-"dollars": 155.0429,
+"dollars": 155.379,
 "runs": [
 {
 "direct": true,
@@ -211,6 +211,18 @@
 "checked": 257,
 "dollars": 3.1758,
 "failed": 0,
+"what": "verify"
+},
+{
+"direct": true,
+"dollars": 0.0405,
+"fights": 1,
+"what": "fights"
+},
+{
+"checked": 15,
+"direct": true,
+"dollars": 0.2956,
 "what": "verify"
 }
 ]
