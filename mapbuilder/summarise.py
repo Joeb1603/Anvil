@@ -218,6 +218,9 @@ def main(argv=None):
     ap.add_argument("--collect", action="store_true")
     ap.add_argument("--wait", action="store_true", help="with --batch/--collect: wait for the batch to finish")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--batch-id", help="with --collect and no pending file: the batch to collect. Its requests are "
+                    "matched to today's outstanding events in order, and nothing is stored unless every result's "
+                    "places match its event")
     ap.add_argument("--tidy", action="store_true", help="re-file stored lines under the requested names (no API calls)")
     ap.add_argument("--only", nargs="*", help="page titles to (re)summarise")
     ap.add_argument("--changed", action="store_true",
@@ -271,6 +274,9 @@ def main(argv=None):
 
     if a.collect or (a.batch and PENDING.exists()):
         pend = load(PENDING, None)
+        if not pend and a.batch_id:  # the pending file was lost (a run that failed while collecting)
+            pend = {"id": a.batch_id, "rebuilt": True,
+                    "jobs": [{"id": f"e{i}", "title": j["title"], "key": j["key"]} for i, j in enumerate(outstanding(summaries))]}
         if not pend:
             print("No batch pending.")
             return 0
@@ -283,10 +289,35 @@ def main(argv=None):
         if b.processing_status != "ended":
             print(f"Batch {pend['id']} still {b.processing_status}.")
             return 0
-        byid = {j["id"]: j for j in pend["jobs"]}
+        full = {j["title"]: j for j in jobs()}  # each event's places and nations, which store() files the lines by
+        byid = {j["id"]: dict(full.get(j["title"], {}), **j) for j in pend["jobs"]}
+        results = list(client.messages.batches.results(pend["id"]))
+        if pend.get("rebuilt"):
+            # requests matched to events by order: each result's territories and nations must be exactly its event's
+            # (a handful may differ where the model strayed; results in the wrong order differ almost everywhere)
+            wrong = []
+            for res in results:
+                job = byid.get(res.custom_id)
+                if res.result.type != "succeeded":
+                    continue
+                text = next((c.text for c in res.result.message.content if c.type == "text"), "")
+                try:
+                    r = json.loads(text)
+                except ValueError:
+                    continue
+                got = ({_norm(x["name"]) for x in r.get("territories", [])}, {_norm(x["name"]) for x in r.get("nations", [])})
+                want = ({_norm(p["territory"]) for p in (job or {}).get("places", [])},
+                        {_norm(n) for n in (job or {}).get("nations", [])})
+                if not job or got != want:
+                    wrong.append(res.custom_id)
+            if len(wrong) > max(2, len(results) // 20):
+                print(f"Refused: {len(wrong)} of {len(results)} results don't match their events by order "
+                      f"(e.g. {wrong[:5]}); nothing stored.")
+                return 1
+            print(f"matched {len(results) - len(wrong)} of {len(results)} results to their events exactly")
         ok = bad = 0
         run_cost = 0.0
-        for res in client.messages.batches.results(pend["id"]):
+        for res in results:
             job = byid.get(res.custom_id)
             if res.result.type == "succeeded":
                 msg = res.result.message
@@ -298,7 +329,8 @@ def main(argv=None):
             bad += 1
         spent["dollars"] = round(spent["dollars"] + run_cost, 4)
         spent["runs"].append({"batch": pend["id"], "events": ok, "failed": bad, "dollars": round(run_cost, 4)})
-        save(OUT, summaries); save(COST, spent); PENDING.unlink()
+        save(OUT, summaries); save(COST, spent)
+        PENDING.unlink(missing_ok=True)
         print(f"collected {ok} summaries, {bad} failed | this batch ${run_cost:.2f} | total ${spent['dollars']:.2f}")
         return 0
 
@@ -313,7 +345,7 @@ def main(argv=None):
         for i, j in enumerate(todo):
             cid = f"e{i}"
             reqs.append(Request(custom_id=cid, params=MessageCreateParamsNonStreaming(**request(j))))
-            meta.append({"id": cid, "title": j["title"], "key": j["key"]})
+            meta.append({"id": cid, "title": j["title"], "key": j["key"]})  # places and nations come from jobs() on collecting
         b = client.messages.batches.create(requests=reqs)
         save(PENDING, {"id": b.id, "jobs": [dict(m, **{k: v for k, v in jj.items() if k in ("title", "key")})
                                             for m, jj in zip(meta, todo)]})

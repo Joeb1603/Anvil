@@ -18,13 +18,13 @@ on:
         description: "Most events to summarise (0 = all outstanding)"
         default: "20"
       mode:
-        description: "direct (one request at a time) or batch (half price, slower)"
+        description: "direct (one request at a time), batch (half price, slower) or collect (events: collect a finished batch whose run failed, named in scope)"
         default: "direct"
       effort:
         description: "Effort: low, medium or high"
         default: "high"
       scope:
-        description: "verify only: sample (the hand-reviewed records), or types and a share, e.g. recap,fight or event:0.25"
+        description: "verify: sample (the hand-reviewed records), or types and a share, e.g. recap,fight or event:0.25. collect: the batch id"
         default: "sample"
 
 permissions:
@@ -72,7 +72,9 @@ jobs:
           if [ "$WHAT" = "town-summaries" ]; then mod=mapbuilder.summarise_towns; fi
           if [ "$WHAT" = "early-battles" ]; then mod=mapbuilder.early_battles; fi
           if [ "$WHAT" = "fights" ]; then mod=mapbuilder.summarise_fights; fi
-          if [ "$MODE" = "batch" ]; then
+          if [ "$MODE" = "collect" ]; then
+            python3 -m $mod --collect --wait --batch-id "$SCOPE"
+          elif [ "$MODE" = "batch" ]; then
             python3 -m $mod --limit "$LIMIT" --batch --wait
           else
             python3 -m $mod --limit "$LIMIT"
