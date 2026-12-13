@@ -382,7 +382,7 @@
   "kind": "conquered",
   "source": "382YE Winter Solstice winds of war",
   "confidence": "high",
-  "note": "Source spells it Echo Fell; Tower of the Scorpion captured."
+  "note": "Conquered for the Empire, with the Tower of the Scorpion, by four Dawnish armies (the Eastern Sky, Golden Sun, Gryphon's Pride and Hounds of Glory) and Varushka's Golden Axe. Varushka holds it from the Senate's assignment at this summit. The source spells it Echo Fell."
  },
  {
   "event": "382YE Winter",
@@ -393,7 +393,7 @@
   "kind": "conquered",
   "source": "382YE Winter Solstice winds of war",
   "confidence": "high",
-  "note": "Conquest completed a fortnight before the solstice."
+  "note": "Conquered for the Empire by the four Dawnish armies and Varushka's Golden Axe a fortnight before the solstice. Varushka holds it from the Senate's assignment at this summit."
  },
  {
   "event": "382YE Winter",
@@ -459,7 +459,7 @@
   "kind": "other",
   "source": "382YE Winter Solstice winds of war",
   "confidence": "high",
-  "note": "Territory control only: Empire holds majority; Senate may now assign it."
+  "note": "Territory control only: the Empire holds four of seven regions, so Ossium becomes Imperial; the Senate assigns it to Varushka at this summit."
  },
  {
   "event": "383YE Spring",
@@ -1071,11 +1071,11 @@
   "territory": "Bregasland",
   "region": "Grey Fens",
   "holder": "Jotun",
-  "previous_holder": "The Marches",
-  "kind": "conquered",
-  "source": "384YE Summer Solstice winds of war",
-  "confidence": "medium",
-  "note": "Overview says ceded this season, though spring report already had it Jotun."
+  "previous_holder": null,
+  "kind": "status",
+  "source": "Deep when the river's high",
+  "confidence": "high",
+  "note": "Still Jotun: the Marcher and Imperial Orc push into Grey Fens, which the Jotun have held since the Autumn 383YE invasion, is thrown back into Ottermire. The overview's 'cede first Grey Fens' means the ground gained there, not the region."
  },
  {
   "event": "384YE Summer",

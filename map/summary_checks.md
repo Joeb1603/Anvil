@@ -1,0 +1,755 @@
+# Summary checks
+
+Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
+
+Out of date (sources changed since written; the next summary run rewrites them): none
+
+## names (675)
+
+- event:377YE Autumn Equinox Synod judgements: "Irada" isn't in its sources
+- event:377YE Autumn Equinox Synod judgements: "Catchie" isn't in its sources
+- event:377YE Winter Solstice Synod judgements: "Valeria" isn't in its sources
+- event:379YE Autumn Equinox Imperial elections: "Valeria" isn't in its sources
+- event:379YE Autumn Equinox Imperial elections: "Zulgan" isn't in its sources
+- event:379YE Autumn Equinox Imperial elections: "Tash" isn't in its sources
+- event:379YE Autumn Equinox Synod judgements: "Ana" isn't in its sources
+- event:379YE Autumn Equinox Synod judgements: "Marina" isn't in its sources
+- event:379YE Autumn Equinox Synod judgements: "Valeria" isn't in its sources
+- event:379YE Autumn Equinox winds of fortune: "Ahead" isn't in its sources
+- event:379YE Spring Equinox winds of fortune: "Husk" isn't in its sources
+- event:379YE Summer Solstice winds of fortune: "Hate" isn't in its sources
+- event:380YE Autumn Equinox winds of war: "Spore" isn't in its sources
+- event:380YE Spring Equinox Imperial elections: "Bloodcrow" isn't in its sources
+- event:380YE Winter Solstice Imperial elections: "Farkus" isn't in its sources
+- event:380YE Winter Solstice Imperial elections: "Vigil" isn't in its sources
+- event:380YE Winter Solstice winds of fortune: "Animal" isn't in its sources
+- event:380YE Winter Solstice winds of war: "Retaken" isn't in its sources
+- event:381YE Autumn Equinox Senate sessions: "Fortification" isn't in its sources
+- event:381YE Autumn Equinox Synod judgements: "Magister" isn't in its sources
+- event:381YE Autumn Equinox winds of war: "Cloaked" isn't in its sources
+- event:381YE Spring Equinox Imperial elections: "Sol" isn't in its sources
+- event:381YE Spring Equinox Imperial elections: "Devorador" isn't in its sources
+- event:381YE Spring Equinox Synod judgements: "Steel" isn't in its sources
+- event:381YE Spring Equinox Synod judgements: "Keen" isn't in its sources
+- event:381YE Spring Equinox Synod judgements: "Eye" isn't in its sources
+- event:381YE Spring Equinox Synod judgements: "Cardinalcies" isn't in its sources
+- event:381YE Winter Solstice Imperial elections: "Del" isn't in its sources
+- event:381YE Winter Solstice Imperial elections: "Tero" isn't in its sources
+- event:381YE Winter Solstice Synod judgements: "Copperhill" isn't in its sources
+- event:381YE Winter Solstice winds of war: "Axou" isn't in its sources
+- event:382YE Autumn Equinox Senate sessions: "Woods" isn't in its sources
+- event:382YE Autumn Equinox winds of fortune: "Copperhill" isn't in its sources
+- event:382YE Autumn Equinox winds of war: "Fisher" isn't in its sources
+- event:382YE Summer Solstice Synod judgements: "Wood" isn't in its sources
+- event:382YE Summer Solstice Synod judgements: "Copperhill" isn't in its sources
+- event:382YE Winter Solstice winds of fortune: "Eater" isn't in its sources
+- event:383YE Autumn Equinox winds of fortune: "Hate" isn't in its sources
+- event:383YE Autumn Equinox winds of fortune: "Locals" isn't in its sources
+- event:383YE Autumn Equinox winds of war: "Swims" isn't in its sources
+- event:383YE Autumn Equinox winds of war: "Thinly" isn't in its sources
+- event:383YE Autumn Equinox winds of war: "Residents" isn't in its sources
+- event:383YE Spring Equinox Senate sessions: "Linked" isn't in its sources
+- event:383YE Spring Equinox Synod judgements: "Walker" isn't in its sources
+- event:383YE Spring Equinox winds of fortune: "Newly" isn't in its sources
+- event:383YE Winter Solstice Conclave sessions: "Double" isn't in its sources
+- event:383YE Winter Solstice Synod judgements: "Copperhill" isn't in its sources
+- event:383YE Winter Solstice Synod judgements: "Shield" isn't in its sources
+- event:383YE Winter Solstice winds of war: "Spore" isn't in its sources
+- event:384YE Autumn Equinox winds of fortune: "Oath" isn't in its sources
+- event:384YE Spring Equinox Senate sessions: "Sharing" isn't in its sources
+- event:384YE Spring Equinox winds of fortune: "Backed" isn't in its sources
+- event:384YE Summer Solstice Imperial elections: "Arrow" isn't in its sources
+- event:384YE Summer Solstice Imperial elections: "Tongue" isn't in its sources
+- event:384YE Summer Solstice winds of fortune: "Bregas" isn't in its sources
+- event:384YE Summer Solstice winds of war: "Oath" isn't in its sources
+- event:384YE Winter Solstice winds of fortune: "Rerouted" isn't in its sources
+- event:385YE Autumn Equinox Senate sessions: "Threads" isn't in its sources
+- event:385YE Autumn Equinox Senate sessions: "Bright" isn't in its sources
+- event:385YE Autumn Equinox Senate sessions: "Mediator" isn't in its sources
+- event:385YE Autumn Equinox Senate sessions: "Alder" isn't in its sources
+- event:385YE Autumn Equinox Senate sessions: "Maestro" isn't in its sources
+- event:385YE Autumn Equinox Synod judgements: "Arrow" isn't in its sources
+- event:385YE Autumn Equinox Synod judgements: "Smith" isn't in its sources
+- event:385YE Autumn Equinox winds of war: "Knight" isn't in its sources
+- event:385YE Spring Equinox Senate sessions: "Vanek" isn't in its sources
+- event:385YE Spring Equinox Senate sessions: "Hand" isn't in its sources
+- event:385YE Spring Equinox Senate sessions: "Banner" isn't in its sources
+- event:385YE Spring Equinox Synod judgements: "Cascade" isn't in its sources
+- event:385YE Spring Equinox interlude: "Wolf" isn't in its sources
+- event:385YE Summer Solstice Imperial elections: "Knight" isn't in its sources
+- event:385YE Summer Solstice Imperial elections: "Arrow" isn't in its sources
+- event:385YE Summer Solstice Imperial elections: "Tongue" isn't in its sources
+- event:385YE Summer Solstice Senate sessions: "Office" isn't in its sources
+- event:385YE Summer Solstice Senate sessions: "Owning" isn't in its sources
+- event:385YE Winter Solstice Conclave sessions: "Zulgan" isn't in its sources
+- event:385YE Winter Solstice Conclave sessions: "Tash" isn't in its sources
+- event:385YE Winter Solstice Imperial elections: "Vanek" isn't in its sources
+- event:385YE Winter Solstice Imperial elections: "Vessely" isn't in its sources
+- event:385YE Winter Solstice Imperial elections: "Rune" isn't in its sources
+- event:385YE Winter Solstice Imperial elections: "Bound" isn't in its sources
+- event:385YE Winter Solstice winds of war: "Oath" isn't in its sources
+- event:385YE Winter Solstice winds of war: "Expecting" isn't in its sources
+- event:385YE Winter Solstice winds of war: "Surviving" isn't in its sources
+- event:386YE Autumn Equinox Conclave sessions: "Umbar" isn't in its sources
+- event:386YE Autumn Equinox Conclave sessions: "Speaks" isn't in its sources
+- event:386YE Autumn Equinox Conclave sessions: "Dragons" isn't in its sources
+- event:386YE Autumn Equinox Conclave sessions: "Undivided" isn't in its sources
+- event:386YE Autumn Equinox Imperial elections: "Vanek" isn't in its sources
+- event:386YE Autumn Equinox Imperial elections: "Vessely" isn't in its sources
+- event:386YE Autumn Equinox winds of fortune: "Shard" isn't in its sources
+- event:386YE Autumn Equinox winds of fortune: "Bearer" isn't in its sources
+- event:386YE Autumn Equinox winds of fortune: "Blood" isn't in its sources
+- event:386YE Autumn Equinox winds of fortune: "Sol" isn't in its sources
+- event:386YE Autumn Equinox winds of fortune: "Devorador" isn't in its sources
+- event:386YE Autumn Equinox winds of war: "Knight" isn't in its sources
+- event:386YE Spring Equinox Conclave sessions: "Troll" isn't in its sources
+- event:386YE Spring Equinox Senate sessions: "Wise" isn't in its sources
+- event:386YE Spring Equinox winds of fortune: "Oath" isn't in its sources
+- event:386YE Spring Equinox winds of fortune: "Fearless" isn't in its sources
+- event:386YE Spring Equinox winds of war: "Yoorn" isn't in its sources
+- event:386YE Spring Equinox winds of war: "Naeve" isn't in its sources
+- event:386YE Spring Equinox winds of war: "Smith" isn't in its sources
+- event:386YE Summer Solstice Senate sessions: "Reed" isn't in its sources
+- event:386YE Summer Solstice Senate sessions: "Bailiff" isn't in its sources
+- event:386YE Summer Solstice Synod judgements: "Sage" isn't in its sources
+- event:386YE Summer Solstice Synod judgements: "Fletcher" isn't in its sources
+- event:386YE Summer Solstice winds of fortune: "Husk" isn't in its sources
+- event:386YE Summer Solstice winds of fortune: "Newly" isn't in its sources
+- event:386YE Summer Solstice winds of fortune: "Naeve" isn't in its sources
+- event:386YE Summer Solstice winds of fortune: "Yoorn" isn't in its sources
+- event:386YE Winter Solstice Conclave sessions: "Bake" isn't in its sources
+- event:387YE Autumn Equinox Conclave sessions: "Bells" isn't in its sources
+- event:387YE Autumn Equinox Senate sessions: "Kennelmaster" isn't in its sources
+- event:387YE Autumn Equinox Synod judgements: "Wych" isn't in its sources
+- event:387YE Autumn Equinox Synod judgements: "Elm" isn't in its sources
+- event:387YE Autumn Equinox winds of war: "Voices" isn't in its sources
+- event:387YE Autumn Equinox winds of war: "Eels" isn't in its sources
+- event:387YE Autumn Equinox winds of war: "Exile" isn't in its sources
+- event:387YE Spring Equinox Military Council orders: "Sal" isn't in its sources
+- event:387YE Spring Equinox Military Council orders: "Ott" isn't in its sources
+- event:387YE Spring Equinox winds of war: "Sal" isn't in its sources
+- event:387YE Spring Equinox winds of war: "Ott" isn't in its sources
+- event:387YE Spring Equinox winds of war: "Eyed" isn't in its sources
+- event:387YE Summer Solstice Imperial elections: "Arrow" isn't in its sources
+- event:387YE Summer Solstice Imperial elections: "Tongue" isn't in its sources
+- event:387YE Summer Solstice Imperial elections: "B" isn't in its sources
+- event:387YE Summer Solstice Imperial elections: "Baker" isn't in its sources
+- event:387YE Summer Solstice Senate sessions: "Arrow" isn't in its sources
+- event:387YE Summer Solstice Senate sessions: "Tongue" isn't in its sources
+- event:387YE Summer Solstice Senate sessions: "Truth" isn't in its sources
+- event:387YE Summer Solstice Senate sessions: "Walker" isn't in its sources
+- event:387YE Summer Solstice winds of fortune: "Sal" isn't in its sources
+- event:387YE Summer Solstice winds of fortune: "Ott" isn't in its sources
+- event:387YE Summer Solstice winds of war: "Contested" isn't in its sources
+- event:387YE Summer Solstice winds of war: "Banner" isn't in its sources
+- event:387YE Winter Solstice Conclave sessions: "White" isn't in its sources
+- event:387YE Winter Solstice Conclave sessions: "Winged" isn't in its sources
+- event:387YE Winter Solstice Military Council orders: "Orcish" isn't in its sources
+- event:387YE Winter Solstice Synod judgements: "Buruk" isn't in its sources
+- event:387YE Winter Solstice Synod judgements: "Tepel" isn't in its sources
+- event:387YE Winter Solstice winds of fortune: "Voices" isn't in its sources
+- event:388YE Autumn Commonwealth ambassador briefing: "Through" isn't in its sources
+- event:388YE Autumn Equinox Imperial elections: "Mestra" isn't in its sources
+- event:388YE Autumn Equinox Senate sessions: "Patron" isn't in its sources
+- event:388YE Autumn Equinox event schedule: "Knight" isn't in its sources
+- event:388YE Autumn Equinox winds of fortune: "Foe" isn't in its sources
+- event:388YE Autumn Equinox winds of fortune: "Slayer" isn't in its sources
+- event:388YE Autumn Equinox winds of fortune: "Acting" isn't in its sources
+- event:388YE Autumn Equinox winds of fortune: "Wards" isn't in its sources
+- event:388YE Autumn Grendel ambassador briefing: "Mestra" isn't in its sources
+- event:388YE Autumn Grendel ambassador briefing: "Saim" isn't in its sources
+- event:388YE Autumn Iron Confederacy ambassador briefing: "Known" isn't in its sources
+- event:388YE Autumn Jarmish ambassador briefing: "Magister" isn't in its sources
+- event:388YE Autumn Thule ambassador briefing: "Speaks" isn't in its sources
+- event:388YE Autumn Thule ambassador briefing: "Undivided" isn't in its sources
+- event:388YE Spring Equinox Conclave sessions: "Al" isn't in its sources
+- event:388YE Spring Equinox Conclave sessions: "Pulpi" isn't in its sources
+- event:388YE Spring Equinox Senate sessions: "Banner" isn't in its sources
+- event:388YE Spring Equinox Synod judgements: "Eye" isn't in its sources
+- event:388YE Spring Equinox winds of fortune: "Eye" isn't in its sources
+- event:388YE Spring Equinox winds of fortune: "Tooth" isn't in its sources
+- event:388YE Spring Equinox winds of war: "Talon" isn't in its sources
+- event:388YE Spring Equinox winds of war: "Mark" isn't in its sources
+- event:388YE Summer Solstice Military Council orders: "Snow" isn't in its sources
+- event:388YE Summer Solstice event schedule: "Knight" isn't in its sources
+- event:388YE Summer Solstice interlude: "Blood" isn't in its sources
+- event:388YE Summer Solstice interlude: "Thanks" isn't in its sources
+- event:388YE Summer Solstice winds of fortune: "Talon" isn't in its sources
+- event:388YE Summer Solstice winds of fortune: "Scutt" isn't in its sources
+- event:388YE Summer Solstice winds of fortune: "Tadgh" isn't in its sources
+- event:388YE Winter Solstice interlude: "Zulgan" isn't in its sources
+- event:388YE Winter Solstice interlude: "Tash" isn't in its sources
+- event:A beacon of smoke: "Azul" isn't in its sources
+- event:A beacon of smoke: "Mar" isn't in its sources
+- event:A bit of peace: "Speaks" isn't in its sources
+- event:A bit of peace: "United" isn't in its sources
+- event:A bit of peace: "Winterfolk" isn't in its sources
+- event:A broken frame: "Disappearances" isn't in its sources
+- event:A business like any other: "Huisbaas" isn't in its sources
+- event:A fork in the path: "White" isn't in its sources
+- event:A pleasing and deceptive face: "Walker" isn't in its sources
+- event:A star is born: "Vanek" isn't in its sources
+- event:A strange land: "Moving" isn't in its sources
+- event:A thousand steps: "Helms" isn't in its sources
+- event:A thousand years of longing: "Home" isn't in its sources
+- event:A thousand years of longing: "Site" isn't in its sources
+- event:A walk in shadow: "Knight" isn't in its sources
+- event:A yellow star hung: "Working" isn't in its sources
+- event:About today: "Fly" isn't in its sources
+- event:All my magic friends: "Alders" isn't in its sources
+- event:All my magic friends: "Baart" isn't in its sources
+- event:All my magic friends: "Scarred" isn't in its sources
+- event:All the way to Anvil: "Thrice" isn't in its sources
+- event:All the way to Anvil: "Cursed" isn't in its sources
+- event:All the way to Anvil: "Prince" isn't in its sources
+- event:All too well: "Moved" isn't in its sources
+- event:Anyone but you: "White" isn't in its sources
+- event:Appoint Throne IV: "Arrow" isn't in its sources
+- event:Appoint Throne IV: "Tongue" isn't in its sources
+- event:Appoint Throne V: "Arrow" isn't in its sources
+- event:Appoint Throne V: "Tongue" isn't in its sources
+- event:Appraisal of Feni dispersion: "Woods" isn't in its sources
+- event:Appraisal of Feni dispersion: "Fell" isn't in its sources
+- event:Archive:376YE Winter Solstice Imperial titles: "Alongside" isn't in its sources
+- event:Archive:376YE Winter Solstice Imperial titles: "Meir" isn't in its sources
+- event:Archive:377YE Summer Solstice Imperial titles: "Meir" isn't in its sources
+- event:Archive:377YE Summer Solstice Imperial titles: "Cardinalates" isn't in its sources
+- event:Archive:377YE Winter Solstice Imperial titles: "Grandmasterships" isn't in its sources
+- event:Archive:378YE Spring Equinox Imperial titles: "Meir" isn't in its sources
+- event:Archive:378YE Summer Solstice Imperial titles: "Besides" isn't in its sources
+- event:Archive:378YE Summer Solstice Imperial titles: "Deanship" isn't in its sources
+- event:Archive:378YE Winter Solstice Imperial titles: "Del" isn't in its sources
+- event:Archive:378YE Winter Solstice Imperial titles: "Toro" isn't in its sources
+- event:Archive:379YE Autumn Equinox Imperial titles: "Toro" isn't in its sources
+- event:Archive:379YE Spring Equinox Imperial titles:: "Del" isn't in its sources
+- event:Archive:379YE Spring Equinox Imperial titles:: "Toro" isn't in its sources
+- event:Archive:379YE Summer Solstice Imperial titles: "Del" isn't in its sources
+- event:Archive:379YE Summer Solstice Imperial titles: "Toro" isn't in its sources
+- event:Archive:379YE Winter Solstice Imperial titles: "Toro" isn't in its sources
+- event:Archive:380YE Autumn Equinox Imperial titles: "Del" isn't in its sources
+- event:Archive:380YE Autumn Equinox Imperial titles: "Toro" isn't in its sources
+- event:Archive:380YE Spring Equinox Imperial titles: "Toro" isn't in its sources
+- event:Archive:380YE Summer Solstice Imperial titles: "Toro" isn't in its sources
+- event:Archive:380YE Winter Solstice Imperial titles: "Del" isn't in its sources
+- event:Archive:380YE Winter Solstice Imperial titles: "Toro" isn't in its sources
+- event:Archive:380YE Winter Solstice Imperial titles: "Farkus" isn't in its sources
+- event:Archive:380YE Winter Solstice Imperial titles: "Vigil" isn't in its sources
+- event:Archive:381YE Autumn Equinox Imperial titles: "Toro" isn't in its sources
+- event:Archive:381YE Spring Equinox Imperial titles: "Toro" isn't in its sources
+- event:Archive:381YE Spring Equinox Imperial titles: "Farkus" isn't in its sources
+- event:Archive:381YE Spring Equinox Imperial titles: "Vigil" isn't in its sources
+- event:Archive:381YE Summer Solstice Imperial titles: "Toro" isn't in its sources
+- event:Archive:381YE Summer Solstice Imperial titles: "Farkus" isn't in its sources
+- event:Archive:381YE Summer Solstice Imperial titles: "Vigil" isn't in its sources
+- event:Archive:381YE Winter Solstice Imperial titles: "Toro" isn't in its sources
+- event:Archive:382YE Spring Equinox Imperial titles: "Toro" isn't in its sources
+- event:Archive:382YE Summer Solstice Imperial titles: "Toro" isn't in its sources
+- event:Axe-bite and ploughshare: "Sings" isn't in its sources
+- event:Begins where it ends: "Zulgan" isn't in its sources
+- event:Begins where it ends: "Tash" isn't in its sources
+- event:Below the red rock: "Fisher" isn't in its sources
+- event:Below the thunders: "Éadrom" isn't in its sources
+- event:Beneath a moonless sky: "Home" isn't in its sources
+- event:Beneath a moonless sky: "Re" isn't in its sources
+- event:Beneath a moonless sky: "Holding" isn't in its sources
+- event:Beneath a moonless sky: "Seizing" isn't in its sources
+- event:Between the lines of ages: "Truth" isn't in its sources
+- event:Between the lines of ages: "Walker" isn't in its sources
+- event:Black and white: "Feni" isn't in its sources
+- event:Blood and mire: "Knight" isn't in its sources
+- event:Bright yellow blooms: "Blood" isn't in its sources
+- event:Bright yellow blooms: "Sweat" isn't in its sources
+- event:Brightness long ago: "Answering" isn't in its sources
+- event:Brightness long ago: "Numerous" isn't in its sources
+- event:Bury the hatchet: "Thrice" isn't in its sources
+- event:Can you hear me?: "Asavea" isn't in its sources
+- event:Chain around my leg: "Gardens" isn't in its sources
+- event:Chaos, and the stillness of it: "Fell" isn't in its sources
+- event:Children in bloom: "Excluded" isn't in its sources
+- event:Children of Wrecks: "Howl" isn't in its sources
+- event:Chime the sound: "Facing" isn't in its sources
+- event:Construct Ashen Tears Wayhouse: "Tear" isn't in its sources
+- event:Construct Bakers' Bowl: "Foot" isn't in its sources
+- event:Construct Bakers' Bowl: "Ball" isn't in its sources
+- event:Construct Churnspire: "Constitutional" isn't in its sources
+- event:Construct College of the Liberated: "Court" isn't in its sources
+- event:Construct Commonwealth embassy: "Arrow" isn't in its sources
+- event:Construct Commonwealth embassy: "Tongue" isn't in its sources
+- event:Construct Dima's Light of Ossium: "King" isn't in its sources
+- event:Construct Dima's Light of Ossium: "Mountain" isn't in its sources
+- event:Construct Hall of the Hunters: "Banner" isn't in its sources
+- event:Construct Jarmish Embassy: "Twice" isn't in its sources
+- event:Construct Jarmish Embassy: "Burned" isn't in its sources
+- event:Construct Jarmish Jewellers: "Prince" isn't in its sources
+- event:Construct Journeymage Towers: "Tower" isn't in its sources
+- event:Construct Kobarid Jewelers: "Prince" isn't in its sources
+- event:Construct Laroc Tournament Grounds: "Antenucci" isn't in its sources
+- event:Construct Mountains of the Moon spy network: "Axou" isn't in its sources
+- event:Construct Reeds Roost: "Reed" isn't in its sources
+- event:Construct Rhydian Sepulchre Memorial Hospital: "Smith" isn't in its sources
+- event:Construct Smokehouse of Atalaq: "Arrow" isn't in its sources
+- event:Construct Smokehouse of Atalaq: "Tongue" isn't in its sources
+- event:Construct The Legion's Rookery: "Arrow" isn't in its sources
+- event:Construct The Legion's Rookery: "Tongue" isn't in its sources
+- event:Construct Three Hands' Stand: "Red" isn't in its sources
+- event:Construct Three Hands' Stand: "Eyed" isn't in its sources
+- event:Construct Zoria's Maze: "Vor" isn't in its sources
+- event:Construct Zoria's Maze: "Azi" isn't in its sources
+- event:Construct expansion of Georgie's House: "Gaze" isn't in its sources
+- event:Construct mithril mine: "Arrow" isn't in its sources
+- event:Construct mithril mine: "Tongue" isn't in its sources
+- event:Construct the Triosk Metal Exchange: "Boyar" isn't in its sources
+- event:Construct the market town of New Dunhall: "Arrow" isn't in its sources
+- event:Construct the market town of New Dunhall: "Tongue" isn't in its sources
+- event:Conviction: "Freshly" isn't in its sources
+- event:Crowned in rose and heather: "Doubts" isn't in its sources
+- event:Define Jarmish embassy: "Twice" isn't in its sources
+- event:Define Jarmish embassy: "Burned" isn't in its sources
+- event:Desolation of Yoorn: "Thrice" isn't in its sources
+- event:Disburse funds to aid Liathaven citizens: "Broad" isn't in its sources
+- event:Disburse funds to aid Liathaven citizens: "Backed" isn't in its sources
+- event:Dispatch prospectors to the Pride of Ikka's Tears: "Winterfolk" isn't in its sources
+- event:Each age a lens: "Arrow" isn't in its sources
+- event:Each age a lens: "Tongue" isn't in its sources
+- event:Each age a lens: "Talon" isn't in its sources
+- event:Each age a lens: "Mark" isn't in its sources
+- event:Everything is trying to kill us: "Rebel" isn't in its sources
+- event:Expand Mana Ministries: "Regario" isn't in its sources
+- event:Fade out again: "Thrice" isn't in its sources
+- event:Fair play is turnabout: "Keepers" isn't in its sources
+- event:Famine and feast: "Snow" isn't in its sources
+- event:Farewell wanderlust: "Newly" isn't in its sources
+- event:Fight or flight: "Already" isn't in its sources
+- event:Fight with monsters: "Rune" isn't in its sources
+- event:Fight with monsters: "Arrow" isn't in its sources
+- event:Fight with monsters: "Tongue" isn't in its sources
+- event:Flames and the dark: "Al" isn't in its sources
+- event:Flames and the dark: "Pulpi" isn't in its sources
+- event:Flames and the dark: "Spine" isn't in its sources
+- event:Flames and the dark: "Cracker" isn't in its sources
+- event:Flames and the dark: "Freed" isn't in its sources
+- event:Glass and flame: "Ferozi" isn't in its sources
+- event:Goatfoot: "Drum" isn't in its sources
+- event:Golden light: "Prince" isn't in its sources
+- event:Good as gold: "Sentinel" isn't in its sources
+- event:Good old smooth red wine: "Quests" isn't in its sources
+- event:Gorgeous: "Alders" isn't in its sources
+- event:Gorgeous: "Baart" isn't in its sources
+- event:Half-time score: "Fisher" isn't in its sources
+- event:Hear your footsteps: "White" isn't in its sources
+- event:Hear your footsteps: "Facing" isn't in its sources
+- event:Hearth Tithe: "Weakened" isn't in its sources
+- event:Here you come again: "Takers" isn't in its sources
+- event:Here you come again: "Thief" isn't in its sources
+- event:Hidden inventory: "Foe" isn't in its sources
+- event:Hidden inventory: "Slayer" isn't in its sources
+- event:Hierarchs of sea and sky: "Oath" isn't in its sources
+- event:Hierarchs of sea and sky: "Heart" isn't in its sources
+- event:High hopes: "Banner" isn't in its sources
+- event:Hoist up the thing: "Amid" isn't in its sources
+- event:Hoist up the thing: "Heir" isn't in its sources
+- event:Honey and vinegar: "Grateful" isn't in its sources
+- event:Hopeless as a feather: "Zulgan" isn't in its sources
+- event:Hopeless as a feather: "Tash" isn't in its sources
+- event:Hyenas and herbs: "Krafts" isn't in its sources
+- event:I knew you were trouble: "Loom" isn't in its sources
+- event:I remember you: "Bawn" isn't in its sources
+- event:I remember you: "Tend" isn't in its sources
+- event:I remember you: "Fallen" isn't in its sources
+- event:If one be gone we carry on: "Sal" isn't in its sources
+- event:If one be gone we carry on: "Ott" isn't in its sources
+- event:If one be gone we carry on: "Refugees" isn't in its sources
+- event:If we never meet again: "Magister" isn't in its sources
+- event:Improve the vale of Orieb: "Boyar" isn't in its sources
+- event:In each line lies another line: "Knight" isn't in its sources
+- event:In good company: "Ominous" isn't in its sources
+- event:In the flat field: "Prince" isn't in its sources
+- event:Invited with asperity: "Tooth" isn't in its sources
+- event:Islands in the dream: "Without" isn't in its sources
+- event:It can't get much worse: "Thorns" isn't in its sources
+- event:It's my time: "Foe" isn't in its sources
+- event:It's only me: "Zulgan" isn't in its sources
+- event:It's only me: "Tash" isn't in its sources
+- event:Journeys end in lovers meeting: "Lantern" isn't in its sources
+- event:Knocking on every door: "Prince" isn't in its sources
+- event:Large but far away: "Around" isn't in its sources
+- event:Leaves and fruit: "Winterfolk" isn't in its sources
+- event:Let the day die: "Copperhill" isn't in its sources
+- event:Let the day die: "Hill" isn't in its sources
+- event:Living with war: "Shipwrecked" isn't in its sources
+- event:Long grass and stormclouds: "Liath" isn't in its sources
+- event:Long walk home: "Around" isn't in its sources
+- event:Louder than words: "Speaks" isn't in its sources
+- event:Louder than words: "Undivided" isn't in its sources
+- event:Louder than words: "Silver" isn't in its sources
+- event:Make it happen: "Driving" isn't in its sources
+- event:Metamorphosis: "Fire" isn't in its sources
+- event:Metamorphosis: "Eyes" isn't in its sources
+- event:Midnight rain: "Jarls" isn't in its sources
+- event:Mime each lonely word: "Speaks" isn't in its sources
+- event:Mime each lonely word: "Undivided" isn't in its sources
+- event:Monarchs and outcasts: "Alicia" isn't in its sources
+- event:Music of a distant drum: "Speaks" isn't in its sources
+- event:Music of a distant drum: "Undivided" isn't in its sources
+- event:Myth makers: "Arrow" isn't in its sources
+- event:Myth makers: "Tongue" isn't in its sources
+- event:New port, old wine: "Knife" isn't in its sources
+- event:Not to conquer: "Newly" isn't in its sources
+- event:Nowhere and everywhere: "Truth" isn't in its sources
+- event:Nowhere and everywhere: "Walker" isn't in its sources
+- event:O rose thou art sick: "Tests" isn't in its sources
+- event:Of tribute: "Jarmish" isn't in its sources
+- event:Of tribute: "Kings" isn't in its sources
+- event:Old ways: "Amid" isn't in its sources
+- event:On southern sands: "Wrapped" isn't in its sources
+- event:On the outside looking inside: "Angry" isn't in its sources
+- event:Other monstrous geographies: "Outlaw" isn't in its sources
+- event:Our eyes in Spiral: "Ceded" isn't in its sources
+- event:Ourselves and immortality: "Thrice" isn't in its sources
+- event:Ourselves and immortality: "Chains" isn't in its sources
+- event:Parched earth: "Phials" isn't in its sources
+- event:Parched earth: "Yoorn" isn't in its sources
+- event:Parts of speech: "Wayist" isn't in its sources
+- event:Parts of speech: "Angered" isn't in its sources
+- event:Peace song: "Earl" isn't in its sources
+- event:Peaks and planes: "Witch" isn't in its sources
+- event:Pitiless as the sun: "Hopes" isn't in its sources
+- event:Poets light but lamps: "Ferozi" isn't in its sources
+- event:Poor boy: "Prince" isn't in its sources
+- event:Possibility days: "Veil" isn't in its sources
+- event:Power, corruption, and lies: "Veils" isn't in its sources
+- event:Pride in the Marches: "Seized" isn't in its sources
+- event:Protect or punish: "Eater" isn't in its sources
+- event:Rain king: "Chosen" isn't in its sources
+- event:Ratify Axos Treaty Autumn 387YE: "Axou" isn't in its sources
+- event:Red skies: "Patroco" isn't in its sources
+- event:Rising in Runegrott: "Blood" isn't in its sources
+- event:Rising in Runegrott: "Sweat" isn't in its sources
+- event:Road out of nowhere: "Judged" isn't in its sources
+- event:Roses in the snow: "Eye" isn't in its sources
+- event:Round here: "Alders" isn't in its sources
+- event:Round here: "Baart" isn't in its sources
+- event:Second star: "Boxes" isn't in its sources
+- event:Series of dreams: "Echo" isn't in its sources
+- event:Set my lands in order: "Newly" isn't in its sources
+- event:Set my lands in order: "Kept" isn't in its sources
+- event:Shadow in the grass: "Banner" isn't in its sources
+- event:Shadowed boughs of twilight: "Lizard" isn't in its sources
+- event:Shining like fire: "Oculi" isn't in its sources
+- event:Shining like fire: "Legacy" isn't in its sources
+- event:Ship to wreck: "Dragon" isn't in its sources
+- event:Ship to wreck: "Undivided" isn't in its sources
+- event:Signal fire: "Shard" isn't in its sources
+- event:Signal fire: "Bearer" isn't in its sources
+- event:Skeleton key: "Fleeing" isn't in its sources
+- event:Snap rope and pass foil: "Alongside" isn't in its sources
+- event:So little I wanted, so little I got: "Ferozi" isn't in its sources
+- event:Sound the bells: "Forewarned" isn't in its sources
+- event:Sowing on the mountains: "Floods" isn't in its sources
+- event:Spreading the Way: "Wayist" isn't in its sources
+- event:Spreading the word: "Life" isn't in its sources
+- event:Starting at the end: "Uninterested" isn't in its sources
+- event:Struggle with the sea: "Fully" isn't in its sources
+- event:Survival: "Thrice" isn't in its sources
+- event:Take it further: "Overrunning" isn't in its sources
+- event:Tales of imagination: "Wolf" isn't in its sources
+- event:Talking sailor: "Mother" isn't in its sources
+- event:Talking sailor: "Wrecks" isn't in its sources
+- event:Ten travellers tales: "Bawn" isn't in its sources
+- event:The bird and the child: "Blood" isn't in its sources
+- event:The bird and the child: "Splitter" isn't in its sources
+- event:The cry of gulls: "Wraith" isn't in its sources
+- event:The day writes the words: "Bishop" isn't in its sources
+- event:The final countdown: "Recalled" isn't in its sources
+- event:The illusion of majesty: "Singer" isn't in its sources
+- event:The keys of blood: "Ceding" isn't in its sources
+- event:The last leg: "Numerous" isn't in its sources
+- event:The lights of Temeschwar: "Prince" isn't in its sources
+- event:The long bench: "Jarmish" isn't in its sources
+- event:The long bench: "Baart" isn't in its sources
+- event:The long bench: "Alders" isn't in its sources
+- event:The mystic, the willful: "Giant" isn't in its sources
+- event:The poisoned air: "Knight" isn't in its sources
+- event:The power behind our moves: "Former" isn't in its sources
+- event:The prettiest star: "Banner" isn't in its sources
+- event:The prettiest star: "Wyrm" isn't in its sources
+- event:The price is great: "Asavea" isn't in its sources
+- event:The same bed: "Freer" isn't in its sources
+- event:The war of thorns and flowers: "Talon" isn't in its sources
+- event:The whole world: "Prince" isn't in its sources
+- event:The wild wind rises: "Eleven" isn't in its sources
+- event:The wild wind rises: "Moon" isn't in its sources
+- event:The wild wind rises: "Sings" isn't in its sources
+- event:The wild wind rises: "Truth" isn't in its sources
+- event:The wild wind rises: "Walker" isn't in its sources
+- event:Things that burn: "Oath" isn't in its sources
+- event:Things that burn: "Knight" isn't in its sources
+- event:Three keys: "Blood" isn't in its sources
+- event:Three keys: "Home" isn't in its sources
+- event:Through my sails: "Unconfirmed" isn't in its sources
+- event:Tired of sleeping: "Ox" isn't in its sources
+- event:To fight aloud: "Thrice" isn't in its sources
+- event:To fight aloud: "Cursed" isn't in its sources
+- event:Touch the night: "Offenders" isn't in its sources
+- event:Tourney of two cities: "Home" isn't in its sources
+- event:Trade winds: "Asavea" isn't in its sources
+- event:Two for joy: "Magpie" isn't in its sources
+- event:Upgrade Palace of Apulian: "Work" isn't in its sources
+- event:Viridian nemesis: "Amid" isn't in its sources
+- event:Voice irresistable: "Speaks" isn't in its sources
+- event:Watching my mistakes: "Blood" isn't in its sources
+- event:Watching my mistakes: "Snow" isn't in its sources
+- event:Watching my mistakes: "Banner" isn't in its sources
+- event:Watching my mistakes: "Bearer" isn't in its sources
+- event:Watercolours in the rain: "Remodelling" isn't in its sources
+- event:Weaving tangled nets: "Magister" isn't in its sources
+- event:Weird Goodbye: "Banner" isn't in its sources
+- event:When I met you: "Tyrant" isn't in its sources
+- event:When I met you: "Boyar" isn't in its sources
+- event:When Spring comes: "Feuds" isn't in its sources
+- event:When peace was far away: "Magister" isn't in its sources
+- event:When something is lost: "Azul" isn't in its sources
+- event:When something is lost: "Mar" isn't in its sources
+- event:Where the slow river flows: "Jarls" isn't in its sources
+- event:Who counts the path untaken?: "Talon" isn't in its sources
+- event:Who counts the path untaken?: "Mark" isn't in its sources
+- event:Wide azure skies: "Scutt" isn't in its sources
+- event:Wild is the wind: "Named" isn't in its sources
+- event:Windfall: "Renaming" isn't in its sources
+- event:Wish you were here: "Ferozi" isn't in its sources
+- event:Write the lines: "Weakened" isn't in its sources
+- event:Write the lines: "Freshly" isn't in its sources
+- event:You could be happy: "Still" isn't in its sources
+- fight:b|381YE Autumn|thecrowroad: "Axou" isn't in its sources
+- fight:b|383YE Autumn|defenceofbillsabbey: "Swims" isn't in its sources
+- fight:b|383YE Summer|rojotaroad: "Swims" isn't in its sources
+- fight:b|384YE Autumn|lions-and-song-28battle29: "Speaks" isn't in its sources
+- fight:b|384YE Autumn|lions-and-song-28battle29: "Undivided" isn't in its sources
+- fight:b|384YE Winter|a-vile-het-28battle29: "Res" isn't in its sources
+- fight:b|384YE Winter|a-vile-het-28battle29: "Shorlac" isn't in its sources
+- fight:b|384YE Winter|the-towering-pines-28battle29: "Thrice" isn't in its sources
+- fight:b|385YE Autumn|hunger-28barrens-battle-opportunity29: "Thrice" isn't in its sources
+- fight:b|385YE Spring|braydon27s-jasse-28battle29: "King" isn't in its sources
+- fight:b|386YE Autumn|breakthegatheringstorm: "Isidore" isn't in its sources
+- fight:b|386YE Spring|siakhas-maw-battle: "Wraith" isn't in its sources
+- fight:b|386YE Summer|diamonds-are-forever-battle-opportunity: "Éadrom" isn't in its sources
+- fight:b|387YE Spring|glory-at-the-end-battle-opportunity: "Sal" isn't in its sources
+- fight:b|387YE Spring|glory-at-the-end-battle-opportunity: "Ott" isn't in its sources
+- fight:b|387YE Spring|tame-your-fears-battle-opportunity: "Gift" isn't in its sources
+- fight:b|387YE Spring|tame-your-fears-battle-opportunity: "Giver" isn't in its sources
+- fight:b|387YE Summer|tinkers-tribute-battle-opportunity: "Sings" isn't in its sources
+- fight:b|388YE Spring|battle-opportunity-wealth-of-water: "Scutt" isn't in its sources
+- fight:b|388YE Summer|battle-salt-and-stone: "Saim" isn't in its sources
+- fight:c|380YE Summer|Liathaven: "Ushkan" isn't in its sources
+- fight:c|380YE Winter|Kahraman: "Sol" isn't in its sources
+- fight:c|380YE Winter|Kahraman: "Devorador" isn't in its sources
+- fight:c|381YE Spring|Liathaven: "Sol" isn't in its sources
+- fight:c|381YE Spring|Liathaven: "Devorador" isn't in its sources
+- fight:c|381YE Winter|Mournwold: "Jarls" isn't in its sources
+- fight:c|381YE Winter|Spiral: "Axou" isn't in its sources
+- fight:c|382YE Winter|Mournwold: "Fell" isn't in its sources
+- fight:c|383YE Autumn|Bregasland: "Swims" isn't in its sources
+- fight:c|383YE Autumn|Feroz: "Sol" isn't in its sources
+- fight:c|383YE Autumn|Feroz: "Devorador" isn't in its sources
+- fight:c|383YE Winter|Bregasland: "Swims" isn't in its sources
+- fight:c|384YE Autumn|Kahraman: "Sol" isn't in its sources
+- fight:c|384YE Autumn|Kahraman: "Devorador" isn't in its sources
+- fight:c|384YE Spring|Segura: "Sol" isn't in its sources
+- fight:c|384YE Spring|Segura: "Devorador" isn't in its sources
+- fight:c|384YE Winter|Kahraman: "Sol" isn't in its sources
+- fight:c|384YE Winter|Kahraman: "Devorador" isn't in its sources
+- fight:c|385YE Spring|Bregasland: "Sure" isn't in its sources
+- fight:c|385YE Spring|Bregasland: "Footed" isn't in its sources
+- fight:c|385YE Spring|Kahraman: "Sol" isn't in its sources
+- fight:c|385YE Spring|Kahraman: "Devorador" isn't in its sources
+- fight:c|385YE Winter|Bastion: "Oath" isn't in its sources
+- fight:c|385YE Winter|Skallahn: "Sol" isn't in its sources
+- fight:c|385YE Winter|Skallahn: "Devorador" isn't in its sources
+- fight:c|385YE Winter|The Barrens: "Weapon" isn't in its sources
+- fight:c|385YE Winter|The Barrens: "Wise" isn't in its sources
+- fight:c|386YE Autumn|Feroz: "Sol" isn't in its sources
+- fight:c|386YE Autumn|Feroz: "Devorador" isn't in its sources
+- fight:c|386YE Spring|Bastion: "Knight" isn't in its sources
+- fight:c|386YE Spring|Kahraman: "Sol" isn't in its sources
+- fight:c|386YE Spring|Kahraman: "Devorador" isn't in its sources
+- fight:c|386YE Spring|Kallavesa: "Blood" isn't in its sources
+- fight:c|387YE Spring|Bregasland: "Sal" isn't in its sources
+- fight:c|387YE Spring|Bregasland: "Ott" isn't in its sources
+- fight:c|387YE Summer|Liathaven: "Sings" isn't in its sources
+- fight:c|387YE Summer|Tassato: "Liath" isn't in its sources
+- fight:k|384YE Autumn|aurelius-victorious-28conjunction29: "Hope" isn't in its sources
+- fight:k|384YE Autumn|lions-and-song-28battle29: "Speaks" isn't in its sources
+- fight:k|384YE Autumn|lions-and-song-28battle29: "Undivided" isn't in its sources
+- fight:k|384YE Winter|gift-of-the-forest-28conjunction29: "Knight" isn't in its sources
+- fight:k|384YE Winter|gift-of-the-forest-28conjunction29: "Protector" isn't in its sources
+- fight:k|384YE Winter|the-fortress-of-kalant-28conjunction29: "Arrow" isn't in its sources
+- fight:k|384YE Winter|the-fortress-of-kalant-28conjunction29: "Tongue" isn't in its sources
+- fight:k|385YE Autumn|despise-the-pretender-28conjunction29: "Keen" isn't in its sources
+- fight:k|385YE Autumn|despise-the-pretender-28conjunction29: "Eye" isn't in its sources
+- fight:k|385YE Autumn|i-can-help-28conjunction29: "Knight" isn't in its sources
+- fight:k|385YE Autumn|to-the-white-tower: "Oath" isn't in its sources
+- fight:k|385YE Spring|burn-me-with-the-sun-28conjunction29: "Knight" isn't in its sources
+- fight:k|385YE Spring|love-can27t-bind-your-heart-28conjunction29: "Knight" isn't in its sources
+- fight:k|385YE Summer|strangers-and-friends-28conjunction29: "Kings" isn't in its sources
+- fight:k|385YE Summer|the-long-chase-28conjunction29: "Knight" isn't in its sources
+- fight:k|385YE Winter|behind-a-lock-sarvos: "Salt" isn't in its sources
+- fight:k|385YE Winter|scouting-and-discoveries-bastion: "Oath" isn't in its sources
+- fight:k|385YE Winter|visitations-astolat: "Knight" isn't in its sources
+- fight:k|386YE Autumn|dreams-and-nightmares-the-barrens: "Knight" isn't in its sources
+- fight:k|386YE Autumn|lessons-and-teachers-bregasland: "Moon" isn't in its sources
+- fight:k|386YE Autumn|lessons-and-teachers-bregasland: "Sings" isn't in its sources
+- fight:k|386YE Autumn|lessons-and-teachers-bregasland: "Truth" isn't in its sources
+- fight:k|386YE Autumn|lessons-and-teachers-bregasland: "Walker" isn't in its sources
+- fight:k|386YE Spring|beyond-the-oak-brocéliande: "Smith" isn't in its sources
+- fight:k|386YE Spring|playing-with-fire-conjunction: "Azul" isn't in its sources
+- fight:k|386YE Spring|playing-with-fire-conjunction: "Mar" isn't in its sources
+- fight:k|386YE Spring|sobral-grasses: "Yoorn" isn't in its sources
+- fight:k|386YE Summer|after-the-storm-sarvos: "Speaks" isn't in its sources
+- fight:k|386YE Summer|fading-words-hahnmark: "Might" isn't in its sources
+- fight:k|386YE Summer|other-weapons-conjunction: "Asavea" isn't in its sources
+- fight:k|386YE Summer|out-of-the-storm-conjunctions: "Banner" isn't in its sources
+- fight:k|386YE Summer|out-of-the-storm-conjunctions~2: "Banner" isn't in its sources
+- fight:k|386YE Summer|to-teach-and-learn-ayereed: "Sol" isn't in its sources
+- fight:k|386YE Summer|to-teach-and-learn-ayereed: "Devorador" isn't in its sources
+- fight:k|386YE Winter|into-the-woods-brocéliande: "Commander" isn't in its sources
+- fight:k|386YE Winter|to-be-alone-miekarova: "Fly" isn't in its sources
+- fight:k|386YE Winter|unseen-eyes-forest-of-ulnak: "Boyar" isn't in its sources
+- fight:k|387YE Autumn|a-challenging-finale-barien: "Drum" isn't in its sources
+- fight:k|387YE Autumn|a-challenging-finale-barien: "Heart" isn't in its sources
+- fight:k|387YE Autumn|a-challenging-finale-barien: "Houses" isn't in its sources
+- fight:k|387YE Autumn|forging-of-a-hammer-kahraman: "Azul" isn't in its sources
+- fight:k|387YE Autumn|forging-of-a-hammer-kahraman: "Mar" isn't in its sources
+- fight:k|387YE Autumn|something-flickers: "Keen" isn't in its sources
+- fight:k|387YE Autumn|something-flickers: "Eye" isn't in its sources
+- fight:k|387YE Autumn|the-reconquest-cup-mitwold: "Eels" isn't in its sources
+- fight:k|387YE Autumn|the-reconquest-cup-mitwold: "Exile" isn't in its sources
+- fight:k|387YE Spring|fishers-of-folks-holberg: "Red" isn't in its sources
+- fight:k|387YE Spring|fishers-of-folks-holberg: "Eyed" isn't in its sources
+- fight:k|387YE Spring|the-little-bones-of-grandmother: "Protector" isn't in its sources
+- fight:k|387YE Summer|a-plan-succeeds-necropolis: "Keen" isn't in its sources
+- fight:k|387YE Summer|a-plan-succeeds-necropolis: "Eye" isn't in its sources
+- fight:k|387YE Summer|a-veil-hides: "Queen" isn't in its sources
+- fight:k|387YE Summer|a-walk-in-dark-woods-sadogua: "Wyrm" isn't in its sources
+- fight:k|387YE Summer|blades-in-the-mark-hahnmark: "Wolfish" isn't in its sources
+- fight:k|387YE Summer|hummingbirds-secret-the-barrens: "Knight" isn't in its sources
+- fight:k|387YE Summer|snow-eleonaris-conjunction: "Banner" isn't in its sources
+- fight:k|387YE Winter|a-cultural-exchange-redux: "Tooth" isn't in its sources
+- fight:k|387YE Winter|a-different-skill-morrow: "Salt" isn't in its sources
+- fight:k|387YE Winter|agramant-and-big-icebarn: "Banner" isn't in its sources
+- fight:k|387YE Winter|as-if-the-world-were-fog-madruga: "Patroco" isn't in its sources
+- fight:k|387YE Winter|burn-the-books-sarvos: "Cinder" isn't in its sources
+- fight:k|387YE Winter|sever-the-hand-madruga: "Cinder" isn't in its sources
+- fight:k|387YE Winter|silence-the-bell-upwold: "Cinder" isn't in its sources
+- fight:k|388YE Autumn|buried-alive-mitwold: "King" isn't in its sources
+- fight:k|388YE Autumn|buried-alive-mitwold: "Chains" isn't in its sources
+- fight:k|388YE Autumn|red-burn-the-rushes-o-bregasland: "Rushes" isn't in its sources
+- fight:k|388YE Autumn|red-burn-the-rushes-o-bregasland: "O" isn't in its sources
+- fight:k|388YE Spring|assassins-of-the-forest: "Knight" isn't in its sources
+- fight:k|388YE Spring|the-solution-to-the-problem: "Fire" isn't in its sources
+- fight:k|388YE Spring|the-solution-to-the-problem: "Eyes" isn't in its sources
+- fight:k|388YE Spring|to-the-meeting-place-conjunction: "Talon" isn't in its sources
+- fight:k|388YE Spring|to-the-meeting-place-conjunction: "Mark" isn't in its sources
+- fight:k|388YE Summer|a-call-to-stand-the-barrens: "Knight" isn't in its sources
+- fight:k|388YE Summer|a-call-to-stand-the-barrens: "Dread" isn't in its sources
+- town:Bregasland/Ottermire/Westmere: "Troll" isn't in its sources
+- town:Miekarova/Mieriada/Coldmere: "Speaks" isn't in its sources
+- town:Miekarova/Mieriada/Coldmere: "Dragon" isn't in its sources
+- town:Miekarova/Mieriada/Coldmere: "Undivided" isn't in its sources
+- town:Miekarova/Mieriada/Embassy to Otkodov: "Speaks" isn't in its sources
+- town:Miekarova/Mieriada/Embassy to Otkodov: "Dragon" isn't in its sources
+- town:Miekarova/Mieriada/Embassy to Otkodov: "Undivided" isn't in its sources
+- town:Mountains of the Moon/Temna/Fengari Gate: "Axou" isn't in its sources
+- town:Mournwold/Green March/High Courage: "Jarls" isn't in its sources
+- town:Necropolis/Coursmouth/Couros: "Jarm" isn't in its sources
+- town:Sermersuaq/Suaq Wastes/The Hall of the Hunters: "Blood" isn't in its sources
+- town:Sermersuaq/Suaq Wastes/The Hall of the Hunters: "Snow" isn't in its sources
+- town:Spiral/Cinion/The Block: "Thrice" isn't in its sources
+- town:Volodmartz/Brez/Ruin: "Warden" isn't in its sources
+- town:Volodmartz/Livardz/Triosk: "Boyar" isn't in its sources
+- town:Volodmartz/Murupa/The Star Caverns: "Terunael" isn't in its sources
+- place_history:r:Hahnmark/Southridge: "Woods" isn't in its sources
+- place_history:r:Semmerholm/Estmure: "Eater" isn't in its sources
+- place_history:r:Semmerholm/Estmure: "Hope" isn't in its sources
+- place_overview:r:Sermersuaq/Suaq Wastes: "Blood" isn't in its sources
+- place_overview:r:Spiral/Cinion: "Thrice" isn't in its sources
+- place_history:r:Tromsa/Nemfjord: "Jarls" isn't in its sources
+- place_overview:r:Tsirku/Warriors' Gate: "Blood" isn't in its sources
+- place_history:r:Tsirku/Warriors' Gate: "Banner" isn't in its sources
+- place_overview:r:Volodmartz/Brez: "Warden" isn't in its sources
+- place_overview:r:Volodmartz/Murupa: "Tyrant" isn't in its sources
+- place_overview:r:Volodmartz/Murupa: "Boyar" isn't in its sources
+- recap:382YE Winter: "Fisher" isn't in its sources
+- recap:387YE Summer: "Arrow" isn't in its sources
+- recap:387YE Summer: "Tongue" isn't in its sources
+
+## scope (2)
+
+- recap:383YE Autumn: headline "Feroz and Spiral fall, and the Senate cedes five regions to the Grendel for peace" takes all of Spiral, but that season's changes of control cover 1 of its 7 regions (Apstrus)
+- recap:385YE Winter: headline "Madruga falls to Grendel and Asavean invaders as Vesna takes the Throne" takes all of Madruga, but that season's changes of control cover 4 of its 7 regions (Free Landing, Lightsea, Quiet Grasses, Siroc Bayou)
+
+## motions (0)
+
+
+## corrections (61)
+
+- event:382YE Autumn Equinox Synod judgements: doesn't say "with the support of" (Gilah, Daughter of the Chantry, raised a Prosperity assembly statement of principle (not a mandate), upheld 152-0, to travel to Calvos Sound, perform insight on the Kraken's Bane and consecrate it with true liao if it had no true consecration.)
+- event:384YE Spring Equinox Senate sessions: doesn't say "no legally binding" (In 384YE Spring the Senate passed Sarvos's motion empowering the Ambassador to Axos to offer a proposed treaty, but the Constitutional Court found it was not a legally valid treaty, since Axos had not agreed it, so the motion had no legally binding effect.)
+- event:384YE Summer Solstice Synod judgements: doesn't say "not prosperous" (The Highborn assembly held that it is not prosperous to work the Syrene's Wisdom at any cost: if Imperial magic worsens conditions there, labourers should stop and wait until the Senate repairs it (it did not say the mine should never be worked).)
+- event:384YE Winter Solstice Synod judgements: doesn't say "statements of principle" (The pilgrims' trail of Imperatrix and Emperor tombs in Necropolis was backed by statements of principle from Highguard and several virtue assemblies, not by mandates.)
+- event:385YE Summer Solstice Synod judgements: doesn't say "called on priests" (At the 385YE Summer Solstice the Vigilance and League assemblies only passed statements calling on priests to go to Spiral among the Apulian Orcs; no priests were sent by mandate.)
+- event:385YE Summer Solstice Synod judgements: doesn't say "saying" (Wintermark's 385YE Summer statement called for Pakaanan's Pass to be rebuilt and claimed this would restore the home of the Krampus; the Krampushall had been utterly destroyed when the Jotun collapsed the pass.)
+- event:385YE Winter Solstice Conclave sessions: doesn't say "magicians of the Sarcophan Delves" (The Conclave sent the Shuttered Lantern to investigate the rebel spires of Spiral and the Unfettered Mind (with the Rod and Shield) to research the Dry Grasses; the Celestial Arch went to meet magicians of the Sarcophan Delves to learn how to remove the Dry Patricians' blight, not to investigate the Delves.)
+- event:388YE Summer Solstice winds of war: doesn't say "future liberation" (In Summer 388YE the Lower Tarn Valley was in Druj hands (the Druj nominally held Therunin); destroying the miasma pillar there would stop the miasma hampering a future Imperial liberation of the region, not protect a region Navarr shared.)
+- event:A lasting commitment: doesn't say "Spring 388YE" (The Ambition Assembly declared completing the Grand Inspiration within a single year its highest calling at the Spring Equinox 388YE (the page is the following Summer's wind of fortune).)
+- event:An unexpected alignment: doesn't say "better offer" (The Jotun had sent envoys to extend their expired peace with the Thule, but the Thule had not rebuffed them: the Dragons simply believed the Empire could make them a better offer.)
+- event:Faded from the winter: doesn't say "opportunities to strike" (The page offered two skirmish opportunities (conjunctions at Needlestead and Tower's Edge Holt) to strike at the Fellorich Striding and the Greenstride Steading; it does not record the strikes taking place or their outcome.)
+- event:Faded from the winter: doesn't say "the Empire was offered" (The Empire (not specifically Navarr vates, stridings and steadings) was offered skirmishes to free the captive Frozen Steps vates in Therunin and to recover the Marshstalker Steading's stolen Promise of Home in Hercynia.)
+- event:The dose makes the poison: doesn't say "core of his supporters" (Most of the Druj at Razorhill died in the fighting and Egrech's fire trap, but Egrech Skinrazor had already fled west with the tepel herbalists and the core of his supporters.)
+- fight:b|379YE Autumn|assaultonurithbarath: doesn't say "fell when the Bounders" (Much of the Urith Barath garrison fell when (because) the Bounders, Strong Reeds, Citadel Guard and Valiant Pegasus broke through the fortress walls, before the Sentinel Gate assault.)
+- fight:c|378YE Spring|Segura: doesn't say "not been driven back" (After the Battle of the Iron Plains in 378YE Summer the Lasambrians had not been driven back into their hills: three Lasambrian armies still held Anduzjasse, Yellow Chase and Burnish, facing three Imperial armies across the grasslands of Segura.)
+- fight:c|378YE Spring|Segura: doesn't say "three regions" (The Battle of the Iron Plains in 378YE Summer made Segura count as reclaimed, but the Lasambrians still held three of its regions until they ceded them under the peace accepted at the Autumn Equinox 378YE.)
+- fight:c|378YE Summer|Holberg: doesn't say "outer suburbs" (Holmauer was the ruined outer suburbs outside the walls of Holberg proper; its tattered walls were the outer defence, with the upper city behind the walls of Holfried. The wiki names no lower city.)
+- fight:c|379YE Winter|Spiral: doesn't say "despite being outnumbered" (In 379YE Winter the Grendel struck into Ateri the morning after Fort Mezudan fell despite being outnumbered; the wiki gives no Grendel expectation of facing only the Granite Pillar and the Quiet Step, only that they would have outnumbered those two armies two-to-one had they been alone.)
+- fight:c|381YE Autumn|Spiral: doesn't say "stolen mithril" (In 381YE Autumn the Wolves of War and the Red Wind Corsairs captured the Grendel mithril caravan bound for Apulian and carried off its mithril; the Grendel's attacks to recover the stolen mithril failed.)
+- fight:c|381YE Winter|Madruga: doesn't say "rich purple" (A fortnight before the Winter Solstice the Shining Pillar's light went out and re-ignited an hour later burning a rich purple instead of white; the wiki does not call purple a Grendel colour.)
+- fight:c|381YE Winter|Spiral: doesn't say "kept open" (The Crow Road was never closed: heroes stopped a Grendel warband collapsing it at the Autumn Equinox 381YE, so the pass stayed open for Imperial reinforcements into Spiral.)
+- fight:c|383YE Summer|The Barrens: doesn't say "driven back" (The invasion of the Barrens failed: the Druj drove the Imperial attack back and the armies that tried to liberate Dawnguard ended the season back in Semmerholm; only the separate Mission of Mercy succeeded, freeing many Imperial and orc slaves and securing 10 wains of weirwood.)
+- fight:c|383YE Winter|Liathaven: doesn't say "Imperial gains were lost" (The vallorn itself did not spread or take Liathaven in 383YE Winter: vallornspawn infested the territory's regions, whose woodlands were still dominated by the Jotun, and the Imperial gains there were lost.)
+- fight:c|385YE Summer|Spiral: doesn't say "mixed welcome" (The Wolves of War skirmished only with a few pockets of orcs still loyal to the Salt Lords (and the maddened wretches of Screed); the Urizeni they met in Ankra and Cinion gave them a mixed, resentful welcome but did not fight them.)
+- fight:c|385YE Winter|Skallahn: doesn't say "keen to test" (The Summer Storm were keen to test themselves against the walls of the Ulfrsborg but never reached them, since the path to Ulfrsmoor was blocked; they fought in the stalemate below Oversgaard instead.)
+- fight:c|386YE Winter|Tassato: doesn't say "Summer 385YE" (The Jotun orcs and yegarra who attacked the Sapphire Stair near Cascatas did so in Eisa Winterborn's raid of Summer 385YE, not during the Winter 386YE defence of Tassato; some of their dead were later raised as ghouls by Quickening Cold Meat.)
+- fight:c|387YE Autumn|Zenith: doesn't say "out of the Bloodwater Marshes" (The six Druj armies had already been forced out of the Bloodwater Marshes and could not retreat into Lustri without catastrophic losses at the hands of the two Imperial armies there.)
+- fight:c|387YE Spring|Tassato: doesn't say "Wintermark army" (The Fist of the Mountains was an Imperial (Wintermark) army billeted in Tassato, not an enemy facing the Burning Falcon and Red Wind Corsairs; the Tassatan dead rose to join it through the Empire's own Quickening Cold Meat enchantment, and it then marched into Kahraman with the Bloodcloaks to campaign against the Lasambrian Jotun.)
+- place_history:n:Navarr: doesn't say "349YE" (The Jotun had held most of Liathaven since the Empire lost control of it in 349YE; in Winter 379YE a Jotun invasion overran the last Navarr-held settlements in the south of the territory.)
+- place_history:n:The League: doesn't say "five of its seven regions" (When the Senate assigned Holberg to the League in Spring 379YE the Empire held five of its seven regions; the Druj still held the forests of Utterlund and Misericorde until they were driven out in Summer 379YE.)
+- place_history:r:Bastion/Sybella Cross: doesn't say "Lord Rain" (The famine-wind gyre left round the White Tower by the Winnowers' destruction was a threat only until the Spring Equinox 386YE, when heroes aided by Lord Rain blunted the Winnowers' dying curse; the tower is not still wrapped in it.)
+- place_history:r:Forest of Ulnak/The Bonewall: doesn't say "the Thule claimed" (The Bonewall did not stay Druj: after taking about three-quarters of it in 388YE Spring, the Thule claimed the whole Bonewall and the Great Pit from the Druj, as reported at the Autumn Equinox 388YE.)
+- place_history:r:Holberg/Misericorde: doesn't say "stopped before reaching" (In 383YE Autumn an elite Druj war band set out to slaughter the practically defenceless Sand Fishers in Misericorde and was stopped before it reached them; the Sand Fishers did not withstand it themselves.)
+- place_history:r:Karov/Duzekani: doesn't say "commissioned in Spring" (The Delev Grand Market and the Golden Bee Assayer's Office were commissioned in Spring 388YE but were not built then; the market's materials were still being donated through Autumn 388YE.)
+- place_history:r:Madruga/Calvos Sound: doesn't say "commissioned the Red Wind Wharfs" (In 388YE Summer the Senate passed a commission to add the Red Wind Wharfs to the Municipal Docks; the wiki does not record them as completed.)
+- place_history:r:Mareave/Icarion: doesn't say "under-developed" (The Icarion Qanat and the Apstrus Dam made Icarion an oasis; Curstag's Way, a road in Spiral, only removed the region's under-developed quality.)
+- place_history:r:Mareave/Icarion: doesn't say "quays" (As of 388YE Autumn the Grendel were building quays beneath the cliffs of the Syagrian Haven so their forces could land and move inland through the tunnels already riddling the headland; they were not digging the tunnels.)
+- place_history:r:Redoubt/Naris: doesn't say "387YE Winter" (The Grendel seized Elos and the Tower of Light and Shadow in 387YE Autumn; the tower was ruined by Grendel Day magic afterwards, as reported in 387YE Winter.)
+- place_history:r:Reinos/Ribeira: doesn't say "more than half" (In 379YE Autumn the Jotun routed the Lasambrians and took more than half of Reinos, not all of it; the wiki does not say when Ribeira itself fell, only that it was Jotun-held when five Imperial armies conquered it in 387YE Spring.)
+- place_history:r:Sermersuaq/Stark: doesn't say "in Stark" (The Jotun turned Rest into their base of operations, and Igya Olgafsdottir built the Fortress of Kalant for the Jarl of Kierheim in Stark; the wiki does not place the fortress at Rest.)
+- place_history:r:Skarsind/Pakaanan's Pass: doesn't say "381YE Spring" (The Senate approved the Krampushall at the 380YE Winter Solstice, and the Krampus had settled into it by the 381YE Spring Equinox.)
+- place_history:r:Tassato/Tassato Mestra: doesn't say "385YE" (The Five Cities Military Academy was commissioned in Autumn 385YE and completed, before the 386YE Winter fight in Felladonni Woods; only the Grand Guildhouse of the Printers' Guild (Spring 388YE) and the Clattering Curtain Theatre (Summer 388YE) were commissioned after it.)
+- place_history:r:Temeschwar/Locul: doesn't say "should be a place" (The upheld Synod judgement only said the Mellfort should be a place of pilgrimage for those burdened by sorrow; in 384YE Autumn the Senate instead commissioned the Reapers' Repose there, a retreat for merchant-princes.)
+- place_history:r:Volodmartz/Brez: doesn't say "Winter Solstice 385YE" (The Senate commissioned the Deep Place at the Autumn Equinox 385YE, and the work, including the Deep Chamber beneath the Mountains of Brez, was complete by the Winter Solstice 385YE.)
+- place_history:r:Volodmartz/Opascari: doesn't say "386YE Spring" (Most of Murupa's people fled to the hills of Opascari after the Winter Solstice 385YE, when the Shepherds of Ash moved into Murupa (reported in 386YE Spring); in 385YE Winter the Varushkan assembly had only called on Opascari's vales to take in the refugees.)
+- place_history:t:Ayereed: doesn't say "abandoned" (Work on the first Imperial smugglers cove in Ayereed was abandoned, unfinished, when Maistir Varden's mercenaries overran the area after the 386YE Winter Solstice; a second cove, commissioned in 387YE Spring, was decommissioned in 387YE Autumn.)
+- place_history:t:Redoubt: doesn't say "Grendel withdrew" (When the Imperial armies pushed into Siluri and Naris after the 387YE Winter Solstice the Grendel were already in full retreat, and after few engagements they sailed away, leaving Redoubt reclaimed.)
+- place_overview:r:Holberg/Rebeshof: doesn't say "Adelaarskade" (Rebeshof is still marsh as of Autumn 388YE, but the Adelaarskade dykes, completed shortly before the Spring Equinox 388YE, are slowly draining it and it is due to lose its marsh quality by the Spring Equinox 389YE.)
+- place_overview:r:Miekarova/Mieriada: doesn't say "ceded to the Thule" (The Empire ceded Mieriada to the Thule of Otkodov by the treaty ratified in Spring 387YE, and the Thule have held it since Autumn 387YE.)
+- place_overview:r:Sarangrave/Nesustak Forest: doesn't say "Summer 388YE" (The Grynbor no longer log or ship lumber: in Summer 388YE, as the vallorn of Béantal Dol rose, almost all of them crossed the river into Bendol and became vallornspawn husks, and only a handful of children were saved.)
+- place_overview:t:Liathaven: doesn't say "once a Navarr" (Liaven's Dance was a Navarr place of pilgrimage in its heyday, but it was lost to the Jotun and has never been conclusively recovered; the Jotun hold Liathaven outside Liath's Heart.)
+- place_overview:t:Sarangrave: doesn't say "quiescent" (The warding stones that kept the vallorn in Bendol contained were lost when the Tainted Basilisk roused it in Summer 388YE; Imperial forces drove it back and it is quiescent as of Autumn 388YE.)
+- recap:386YE Autumn: doesn't say "bounty on any ships" (Asavea's threat was over Imperial missionaries; once a veto of the Senate's ban on preaching the Way in Asavea was sought, the Asaveans carried it out and put a bounty on any ships travelling to or from Imperial ports.)
+- recap:386YE Autumn: doesn't say "Eleven of the twenty-nine" (Eleven of the Empire's twenty-nine armies went to the Mournwold (nine to attack the Jotun, with the Tusks and Granite Pillar defending): the largest single deployment, but not most of the Empire's armies.)
+- town:Astolat/Coombe/Caer Faucon: doesn't say "Winter 384YE" (The sepulchre of House de Gauvain in Caer Faucon was raided at the summit before the Spring Equinox 385YE, that is the Winter Solstice 384YE, and the Synod condemned the murder in Spring 385YE.)
+- town:Hahnmark/Valasmark/Valashal: doesn't say "Autumn Equinox" (The scions of the Cold Sun came through the Lantern Gate in Valasmark a fortnight before the Autumn Equinox 385YE; the invasion was reported in the Winter 385YE wind of war.)
+- town:Madruga/Lightsea/Quzar: doesn't say "commissioned in Winter 384YE" (The Parador of Salt and Sand was commissioned in Winter 384YE and completed later, once its materials were supplied after the Spring Equinox 385YE; it was not built in Winter 384YE.)
+- town:Mountains of the Moon/Temna/Bisir Meditative Gardens: doesn't say "exemplified" (The wiki calls the Bisir Meditative Gardens an example of Temna's devotion to contemplation, not its finest example.)
+- town:Mountains of the Moon/Temna/Bisir Meditative Gardens: doesn't say "orcs and humans of Temna" (The terraced gardens with settlements around them are found in a few places across Temna; the wiki does not say they surround the Bisir Meditative Gardens.)
+- town:Sarangrave/Bendol/Béantal Dol: doesn't say "reminiscent of Navarr" (The warding stones around Bendol bear carvings only somewhat reminiscent of Navarr patterns; the wiki credits the containment to the last act of the Terunael magicians, not to the Navarr.)
+- town:Sarangrave/Thornfen/Jarangir's Levy: doesn't say "Axou" (The Marshlizard Clan held only the Thornfen region, not the whole Sarangrave, and Thornfen is no longer Druj-held: the Senate acknowledged the Axou claim in Spring 388YE and Axos controls it from Summer 388YE.)

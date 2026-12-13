@@ -2,11 +2,10 @@
 
 Written by every build (`python3 -m mapbuilder.run`). Failures mean the map probably shows something wrong; warnings mean something may be missing. Explained exceptions go in `checks_accepted.json`.
 
-**0 failures, 0 warnings, 12 accepted.**
+**0 failures, 0 warnings, 11 accepted.**
 
 ## Accepted
 
-- Grey Fens, Bregasland: 384YE Summer Solstice winds of war says The Marches held it before 384YE Summer, but the map has Jotun. *Accepted: The 384YE Summer overview restates the Jotun conquest the spring report had already recorded (383YE Autumn).*
 - Serra Briante, Kahraman: 380YE Autumn Equinox winds of war says Jotun held it before 380YE Autumn, but the map has The Brass Coast. *Accepted: Seized by the Jotun after the Summer Solstice and retaken before the Autumn Equinox, so it was Brass Coast at both summits.*
 - Western Scout, Liathaven: 381YE Spring Equinox winds of war says Navarr held it before 381YE Spring, but the map has Jotun. *Accepted: The 'Navarr' held only a beachhead (the report: 'perhaps never fully Navarr-held'); Jotun held the region from 379YE Winter.*
 - Lightsea, Madruga: 382YE Spring Equinox winds of war says Grendel held it before 382YE Spring, but the map has The Brass Coast. *Accepted: The 381YE Winter report says the Grendel took the east coast but not the whole region, so Lightsea stayed Brass Coast.*

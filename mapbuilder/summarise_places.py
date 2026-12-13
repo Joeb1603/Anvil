@@ -1,8 +1,8 @@
 """Two short texts for every nation, territory and region on the map:
 
 - Overview: what the place is (land, people, character, notable sites), from its wiki page only.
-- Key history: who holds it and has held it, and the few most important events, from the event summaries
-  and the control history.
+- Key history: who holds it and has held it, and the few most important events, from the event summaries,
+  the control history and the Senate, Synod and Conclave decisions that name it (mapbuilder/sources.py).
 
 Both are the same whatever season the map shows.
 
@@ -31,17 +31,21 @@ import time
 from scraper.common import DATA, read_json
 
 from .geometry import MAP_DIR
+from .sources import corrections_block
+from .sources import decisions_naming
 from .summarise import (BUDGET, used, COST, EFFORT, MODEL, PRICE, BATCH_DISCOUNT, cost_of, load, page_text, save)
 
-PROMPT_VERSION = 2
+PROMPT_VERSION = 3
 OUT = MAP_DIR / "place_summaries.json"
 PENDING = MAP_DIR / "place_summaries_batch.json"
 MAX_PAGE = 14000       # characters of wiki text per page
 MAX_LINES = 60         # story lines per place
+MAX_DECISIONS = 30     # Senate, Synod and Conclave decisions per place, newest first
+DECISION_CHARS = 420   # characters of each
 
 SYSTEM = """You write short, accurate guide entries for places in the Empire LARP setting, for an interactive map.
 
-You are given a nation, territory or region: text from its wiki page(s), and its story in the game so far (dated lines from event summaries, newest first, and changes of who held it).
+You are given a nation, territory or region: text from its wiki page(s), and its story in the game so far: dated lines from event summaries (newest first), changes of who held it, and the Senate, Synod and Conclave decisions that name it, in their own words, with their outcomes. The material runs up to the latest season named in it.
 
 Write two separate texts, in plain, neutral British English, like a good guidebook:
 - overview: two or three sentences, about 40 to 70 words, saying what the place is. For a nation: its people, land, character and values. For a territory or region: its landscape, people, notable sites and what it is known for. Use the wiki text only. No events, wars or dates here.
@@ -49,6 +53,11 @@ Write two separate texts, in plain, neutral British English, like a good guidebo
 
 Rules for both:
 - Use only what you are given. Never invent names, numbers or events. If the material says little, write less.
+- Copy names exactly as the material spells them.
+- Who holds a place, and when it changed, comes from the changes of control and from passed decisions (a region ceded, a territory assigned). Only a decision marked Passed (or a judgement Upheld) happened; a failed, vetoed or withdrawn motion did not.
+- Keep the scope exact: a region is not the whole territory, "much of" or "more than half" is not all, and a raid or a camp is not a conquest. Keep the material's own verbs (withdrew, abandoned, were driven out).
+- Tense: the wiki page may describe things as they were when it was written. Something reported in one season (a camp, an occupation, a siege) is history once a later line resolves it; describe as current only what the latest material still supports, and date it ("as of 388YE Autumn") when it may have changed.
+- Nothing is "the first" or "the last" unless the material says so.
 - Stay neutral: no praise or criticism of any nation or player character.
 - Use the setting's own terms. No headings, lists or markdown. Do not start with "This page"."""
 
@@ -57,11 +66,12 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["overvie
 
 REVISE = """You keep the key-history entries of an interactive map of the Empire LARP setting up to date.
 
-You are given a place's current key history (two to four sentences of neutral British English) and what has happened to it since that was written (dated lines from event summaries, and changes of who held it).
+You are given a place's current key history (two to four sentences of neutral British English) and what has happened to it since that was written (dated lines from event summaries, changes of who held it, and Senate, Synod and Conclave decisions naming it, in their own words with their outcomes; only Passed or Upheld ones happened).
 
 Decide whether anything new is major enough to belong in the key history: a change of hands, a conquest or liberation, a great battle, or a lasting consequence. Most new events are not.
 - If nothing is, set changed to false and return the history exactly as given.
 - If something is, set changed to true and return the history rewritten to include it, still two to four sentences and at most about 90 words, dropping the least important older detail if needed to stay short.
+- Keep the scope exact (a region is not the whole territory), keep the material's own verbs, and make sure anything the history calls current still is.
 Use only what you are given. Never invent names, numbers or events. No headings, lists or markdown."""
 
 REVISE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["history", "changed"],
@@ -88,6 +98,7 @@ def jobs() -> list[dict]:
     pages = read_json(DATA / "pages.json")
     summ = load(MAP_DIR / "summaries.json", {})
     S = data["seasons"]
+    idx = {s: i for i, s in enumerate(S)}
     names = {h["id"]: h["name"] for h in data["holders"]}
     season_of = {e["ti"]: e["s"] for e in data["events"]}
     text_of = lambda title: _trim(page_text(pages[title])) if title in pages else ""
@@ -113,6 +124,18 @@ def jobs() -> list[dict]:
                            + (f" - {c['note']}" if c.get("note") else "")))
         return out[-40:]
 
+    def decisions(territory, region=None) -> list:
+        """The decisions naming the place, newest first: (season index, line)."""
+        rows = []
+        for d in decisions_naming(territory, region):
+            if d["e"] not in idx:
+                continue
+            text = re.sub(r"\s+", " ", d["text"])
+            text = text if len(text) <= DECISION_CHARS else text[:DECISION_CHARS].rsplit(" ", 1)[0] + " …"
+            rows.append((idx[d["e"]], f"{d['e']}: {d['title']}: {d['head']} ({d['status'] or 'outcome not stated'}): {text}"))
+        rows.sort(key=lambda r: -r[0])
+        return rows[:MAX_DECISIONS]
+
     out = []
     # nations and other powers that have a page of their own
     for h in data["holders"]:
@@ -131,7 +154,8 @@ def jobs() -> list[dict]:
         full = _trim(page_text(pages[t["name"]]), 10 ** 7) if t["name"] in pages else ""  # region sections can come late in a long page
         out.append({"id": "t:" + t["name"], "kind": "territory", "name": t["name"], "group": t.get("nation") or "",
                     "text": f"<page title=\"{t['name']}\">\n{tp}\n</page>" if tp else "",
-                    "story": story("t", t["name"]), "control": control(lambda c, n=t["name"]: c["t"] == n)})
+                    "story": story("t", t["name"]), "control": control(lambda c, n=t["name"]: c["t"] == n),
+                    "decisions": decisions(t["name"])})
         overview = re.split(r"(?m)^## (?!Overview)", tp)[0][:2500] if tp else ""
         for r in t["regions"]:
             sec = _section(full, r["name"]) if full else ""
@@ -139,10 +163,14 @@ def jobs() -> list[dict]:
                    f"<region_section>\n{sec or '(no section of its own on the territory page)'}\n</region_section>")
             out.append({"id": f"r:{t['name']}/{r['name']}", "kind": "region", "name": r["name"], "group": t["name"],
                         "text": txt, "story": story("r", f"{t['name']}/{r['name']}"),
-                        "control": control(lambda c, n=t["name"], rn=r["name"]: c["t"] == n and (c.get("r") in (None, "", rn)))})
+                        "control": control(lambda c, n=t["name"], rn=r["name"]: c["t"] == n and (c.get("r") in (None, "", rn))),
+                        "decisions": decisions(t["name"], r["name"])})
     for j in out:
-        j["okey"] = hashlib.sha1(json.dumps([j["text"], PROMPT_VERSION]).encode()).hexdigest()[:16]
-        j["top"] = max([r[0] for r in j["story"]] + [c[0] for c in j["control"]] + [-1])
+        j["fixed"] = corrections_block("place_overview:" + j["id"], "place_history:" + j["id"])
+        j["okey"] = hashlib.sha1(json.dumps([j["text"], PROMPT_VERSION] + ([j["fixed"]] if j["fixed"] else [])).encode()).hexdigest()[:16]
+        j.setdefault("decisions", [])
+        j["latest"] = S[-1]
+        j["top"] = max([r[0] for r in j["story"]] + [c[0] for c in j["control"]] + [d[0] for d in j["decisions"]] + [-1])
     # a place with nothing at all to say is skipped
     return [j for j in out if j["text"] or j["story"]]
 
@@ -160,12 +188,16 @@ def request(job: dict, current: dict | None = None) -> dict:
         system, schema = SYSTEM, SCHEMA
         user = (f"{what}: {job['name']}{ctx}\n\n{job['text'] or '(no wiki page)'}\n\n"
                 "<story newest_first=\"true\">\n" + (_lines(job["story"]) or "(no events recorded)") + "\n</story>\n"
-                "<control_changes>\n" + (_lines(job["control"]) or "(none recorded)") + "\n</control_changes>")
+                "<control_changes>\n" + (_lines(job["control"]) or "(none recorded)") + "\n</control_changes>\n"
+                "<decisions newest_first=\"true\">\n" + (_lines(job["decisions"]) or "(none name it)") + "\n</decisions>\n"
+                f"(The latest season is {job['latest']}.)" + job.get("fixed", ""))
     else:
         system, schema, since = REVISE, REVISE_SCHEMA, current.get("upto", -1)
         user = (f"{what}: {job['name']}{ctx}\n\n<current_history>\n{current['h']}\n</current_history>\n\n"
                 "<new_since newest_first=\"true\">\n" + (_lines(job["story"], since) or "(no new events)") + "\n"
-                + _lines(job["control"], since) + "\n</new_since>")
+                + _lines(job["control"], since) + "\n</new_since>\n"
+                "<decisions_since newest_first=\"true\">\n" + (_lines(job["decisions"], since) or "(none)") + "\n</decisions_since>\n"
+                f"(The latest season is {job['latest']}.)" + job.get("fixed", ""))
     return {"model": MODEL, "max_tokens": 16000,
             "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": user}],
@@ -173,7 +205,7 @@ def request(job: dict, current: dict | None = None) -> dict:
 
 
 def estimate(js: list[dict], batch: bool) -> float:
-    tin = sum((len(j["text"]) + sum(len(t) for _, t in j["story"]) + sum(len(t) for _, t in j["control"])) / 3.6 + 700 for j in js)
+    tin = sum((len(j["text"]) + sum(len(t) for _, t in j["story"] + j["control"] + j["decisions"])) / 3.6 + 900 for j in js)
     think = {"low": 300, "medium": 900, "high": 1800, "xhigh": 3000, "max": 5000}.get(EFFORT, 1800)
     tout = len(js) * (think + 160)
     return (tin * PRICE["in"] + tout * PRICE["out"]) / 1e6 * (BATCH_DISCOUNT if batch else 1)

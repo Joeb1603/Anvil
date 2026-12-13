@@ -12,17 +12,20 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: "events, places, seasons, towns (find them), town-summaries, early-battles (find them before 384YE) or fights"
+        description: "events, places, seasons, towns (find them), town-summaries, early-battles (find them before 384YE), fights or verify (the checking pass)"
         default: "events"
       limit:
         description: "Most events to summarise (0 = all outstanding)"
         default: "20"
       mode:
-        description: "direct (one request at a time) or batch (half price, slower)"
+        description: "direct (one request at a time), batch (half price, slower) or collect (events: collect a finished batch whose run failed, named in scope)"
         default: "direct"
       effort:
         description: "Effort: low, medium or high"
         default: "high"
+      scope:
+        description: "verify: sample (the hand-reviewed records), or types and a share, e.g. recap,fight or event:0.25. collect: the batch id"
+        default: "sample"
 
 permissions:
   contents: write
@@ -55,7 +58,13 @@ jobs:
           LIMIT: ${{ inputs.limit }}
           MODE: ${{ inputs.mode }}
           WHAT: ${{ inputs.what }}
+          SCOPE: ${{ inputs.scope }}
+          VERIFY_EFFORT: ${{ inputs.effort }}
         run: |
+          if [ "$WHAT" = "verify" ]; then
+            python3 -m mapbuilder.verify --scope "$SCOPE" --limit "$LIMIT" $([ "$MODE" = "batch" ] && echo "--batch --wait")
+            exit $?
+          fi
           mod=mapbuilder.summarise
           if [ "$WHAT" = "places" ]; then mod=mapbuilder.summarise_places; fi
           if [ "$WHAT" = "seasons" ]; then mod=mapbuilder.summarise_seasons; fi
@@ -63,13 +72,17 @@ jobs:
           if [ "$WHAT" = "town-summaries" ]; then mod=mapbuilder.summarise_towns; fi
           if [ "$WHAT" = "early-battles" ]; then mod=mapbuilder.early_battles; fi
           if [ "$WHAT" = "fights" ]; then mod=mapbuilder.summarise_fights; fi
-          if [ "$MODE" = "batch" ]; then
+          if [ "$MODE" = "collect" ]; then
+            python3 -m $mod --collect --wait --batch-id "$SCOPE"
+          elif [ "$MODE" = "batch" ]; then
             python3 -m $mod --limit "$LIMIT" --batch --wait
           else
             python3 -m $mod --limit "$LIMIT"
           fi
       - name: Rebuild the atlas
         run: python3 -m mapbuilder.build
+      - name: Check what the summaries say (free)
+        run: python3 tests/summary_checks.py
       - name: Commit and push
         id: commit
         run: |

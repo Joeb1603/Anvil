@@ -7,7 +7,7 @@
 "from": "start"
 }
 ],
-"dollars": 103.5889,
+"dollars": 162.6381,
 "runs": [
 {
 "direct": true,
@@ -153,6 +153,108 @@
 "dollars": 0.2997,
 "fights": 12,
 "what": "fights"
+},
+{
+"batch": "msgbatch_014fzP9BzLnYJqAmJreJ3W6p",
+"checked": 71,
+"dollars": 2.0589,
+"failed": 0,
+"what": "verify"
+},
+{
+"batch": "msgbatch_011XhZJToVpqC4m6NXcPqHDp",
+"dollars": 4.279,
+"failed": 0,
+"fights": 181,
+"what": "fights"
+},
+{
+"batch": "msgbatch_015x5A6i1RXhDc9vZVAqZXs4",
+"dollars": 10.3249,
+"events": 124,
+"failed": 0
+},
+{
+"batch": "msgbatch_01KgsGJ3DNYPmf28wU7uBk1H",
+"dollars": 2.1287,
+"failed": 0,
+"seasons": 49
+},
+{
+"batch": "msgbatch_01HobtPHRMXZQVS2FS2ZVk29",
+"dollars": 6.6156,
+"failed": 0,
+"places": 392
+},
+{
+"batch": "msgbatch_01A69DUAqisHq2PvqLEACoGe",
+"dollars": 3.539,
+"failed": 0,
+"towns": 635
+},
+{
+"batch": "msgbatch_01BMusX7iemu2FcvfXwfceQc",
+"checked": 441,
+"dollars": 8.6968,
+"failed": 0,
+"what": "verify"
+},
+{
+"batch": "msgbatch_01YSaeCuMDMo8VaCC48qqh6S",
+"checked": 304,
+"dollars": 10.6353,
+"failed": 0,
+"what": "verify"
+},
+{
+"batch": "msgbatch_015Cuab9jWPXBAec7t5o9fTD",
+"checked": 257,
+"dollars": 3.1758,
+"failed": 0,
+"what": "verify"
+},
+{
+"direct": true,
+"dollars": 0.0405,
+"fights": 1,
+"what": "fights"
+},
+{
+"checked": 15,
+"direct": true,
+"dollars": 0.2956,
+"what": "verify"
+},
+{
+"batch": "msgbatch_01H7RFdTuFMx5qiAQXCMG6Lh",
+"dollars": 1.0269,
+"failed": 0,
+"fights": 42,
+"what": "fights"
+},
+{
+"batch": "msgbatch_01VFoGD7cQLPywMYAVNMwfWT",
+"dollars": 3.8393,
+"events": 40,
+"failed": 0
+},
+{
+"batch": "msgbatch_01RrTAiuBDAb36yc26oT7NSN",
+"dollars": 1.3366,
+"failed": 0,
+"seasons": 25
+},
+{
+"batch": "msgbatch_01HMWB1XCNuHSGZiDKF1jdtY",
+"dollars": 0.949,
+"failed": 0,
+"places": 46
+},
+{
+"batch": "msgbatch_0186izQgDcVrX1Xhi4CA9CL4",
+"dollars": 0.1073,
+"failed": 0,
+"towns": 15
 }
 ]
 }

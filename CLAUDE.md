@@ -66,6 +66,10 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
   hops.
 - After any change to the fight prompt, or any fight summary run, run `python3 tests/fight_accounts.py`, and read a few
   cards of each result against the wiki: check what an account says, not just how it looks.
+- After any change to what a summariser is given or told, or any summary run, run `python3 tests/summary_checks.py` and
+  read what it lists; check each new kind of text against the wiki (see "Accuracy of the written summaries" in
+  `map/README.md`), log what you check in `map/review/log.json`, and fix a wrong fact at its source or with a pinned
+  correction (`map/summary_corrections.json`), never from another summary.
 - After any change to rivers or lakes, run `python3 tests/water_places.py`, and sweep the whole illustrated map in tiles
   (not just the blue: some water is drawn in black ink, or hidden under names and trees).
 - After any change to how the map pans or zooms, run `node tests/ui/gestures.js <dir>` (a slow phone).

@@ -171,13 +171,17 @@ fs.mkdirSync(OUT, { recursive: true });
       if (!sent) errors.push(`${name}: the latest season has armies sent at the last Anvil but none show on the map`);
       if (sent && !key) errors.push(`${name}: armies sent show on the map but the key doesn't explain them`);
       if (stepped) { await p.locator('button[aria-label="Previous season"]:visible').first().click(); await p.waitForTimeout(700); } }  // back to where the tour was
-    // every hatched region has a reason: a change of control through fighting, or a war report plus armies sent there
+    // every hatched region has a reason: a change of control through fighting, or a war report plus armies sent there.
+    // Before the first season with the Military Council's orders, the war report itself is the reason (build.py
+    // report_fighting: a section about the territory where Imperial armies fought), so it needs only to name the territory
     { const bad = await p.evaluate(() => { const A = window.__ATLAS__, out = [];
+        const firstOrders = Math.min(...Object.keys(A.ordered || {}).map(Number));
         for (const [t, rs] of Object.entries(A.contested || {})) for (const [r, v] of Object.entries(rs)) for (const i of Object.keys(v)) {
           const fought = A.control.changes.some(c => c.s == i && c.t === t && (!c.r || c.r === r) && ["conquered", "liberated", "lost"].includes(c.kind) && !c.nf);
           const reported = A.events.some(e => e.s == i && e.ty === "Wind of War" && e.pl[t] && (!e.pl[t].length || e.pl[t].includes(r)));
+          const reportedT = A.events.some(e => e.s == i && e.ty === "Wind of War" && e.pl[t]);
           const armies = ((A.ordered || {})[i] || []).includes(t);
-          if (!fought && !(reported && armies)) out.push(`${t}/${r} in ${A.seasons[i]}`); }
+          if (!fought && !(reported && armies) && !(+i < firstOrders && reportedT)) out.push(`${t}/${r} in ${A.seasons[i]}`); }
         return out; });
       if (bad.length) errors.push(`${name}: hatched with no change of control by fighting, nor a war report where armies were sent: ${bad.slice(0, 5).join(', ')}`); }
     // a territory no nation holds (Tsirku) keeps its own name in nation view, or it's a blank block

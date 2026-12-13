@@ -26,6 +26,7 @@ import time
 from scraper.common import DATA, ROOT, read_json
 
 from .geometry import MAP_DIR
+from .sources import corrections_block
 
 MODEL = "claude-opus-5-5"
 EFFORT = os.environ.get("SUMMARY_EFFORT", "high")
@@ -49,6 +50,11 @@ Write:
 Rules:
 - Use only what the page says. Never invent outcomes, numbers or names. If the page is a proposal or an opportunity, say so rather than presenting it as having happened.
 - Write in British English, in the setting's own terms (Imperial nations, territories, regions, the Senate, the Synod, Winds of War and Fortune). Out-of-character notes may be used for facts but say nothing about the game's mechanics unless they are the point of the page.
+- Keep the page's scope and numbers exact: a region is not a territory, "much of", "more than half" or "two regions of" is not all of it, and five regions are five regions, not "several territories". A raid or a camp is not a conquest.
+- Keep the page's own verbs and certainty: troops that withdrew or abandoned a place were not "driven out"; "may" or "could" is not "likely" or "will"; a report written in the present tense is what was true that season.
+- For Senate, Synod and Conclave decisions, only a motion marked passed (or a judgement upheld) happened; say plainly when one failed, was vetoed or was withdrawn. Who proposed or voted for something is a passing mention.
+- Nothing is "the first" or "the last" unless the page says so.
+- Copy every name exactly as the page spells it.
 - Return every listed nation, territory and region exactly once, using the names exactly as given."""
 
 SCHEMA = {
@@ -108,10 +114,11 @@ def jobs() -> list[dict]:
             places.append({"territory": t, "regions": rs, "held_by": [names.get(h, h) for h in hs if h != "unknown"]})
             nations |= {h for h in hs if h in IMPERIAL or h in BARBARIAN}
         nations |= {n for n in IMPERIAL + BARBARIAN if re.search(r"(?<![\w'-])" + re.escape(n) + r"(?![\w'-])", text)}
-        key = hashlib.sha1(json.dumps([info.get("revision"), places, sorted(nations), PROMPT_VERSION],
-                                      sort_keys=True).encode()).hexdigest()[:16]
+        fixed = corrections_block("event:" + e["ti"])
+        key = hashlib.sha1(json.dumps([info.get("revision"), places, sorted(nations), PROMPT_VERSION]
+                                      + ([fixed] if fixed else []), sort_keys=True).encode()).hexdigest()[:16]
         out.append({"title": e["ti"], "season": S[e["s"]], "type": e["ty"], "text": text, "places": places,
-                    "nations": sorted(nations), "key": key})
+                    "nations": sorted(nations), "key": key, "fixed": fixed})
     return out
 
 
@@ -122,7 +129,7 @@ def request(job: dict) -> dict:
             "Territories to cover (with who held them that season):\n" +
             ("\n".join(f"- {p['territory']} (held by {', '.join(p['held_by']) or 'unknown'})" for p in job["places"]) or "none") +
             "\nRegions to cover (Territory/Region):\n" + ("\n".join(f"- {r}" for r in regions) or "none") +
-            "\n\n<page>\n" + job["text"] + "\n</page>")
+            "\n\n<page>\n" + job["text"] + "\n</page>" + job.get("fixed", ""))
     return {
         "model": MODEL,
         "max_tokens": 32000,
@@ -211,6 +218,9 @@ def main(argv=None):
     ap.add_argument("--collect", action="store_true")
     ap.add_argument("--wait", action="store_true", help="with --batch/--collect: wait for the batch to finish")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--batch-id", help="with --collect and no pending file: the batch to collect. Its requests are "
+                    "matched to today's outstanding events in order, and nothing is stored unless every result's "
+                    "places match its event")
     ap.add_argument("--tidy", action="store_true", help="re-file stored lines under the requested names (no API calls)")
     ap.add_argument("--only", nargs="*", help="page titles to (re)summarise")
     ap.add_argument("--changed", action="store_true",
@@ -264,6 +274,9 @@ def main(argv=None):
 
     if a.collect or (a.batch and PENDING.exists()):
         pend = load(PENDING, None)
+        if not pend and a.batch_id:  # the pending file was lost (a run that failed while collecting)
+            pend = {"id": a.batch_id, "rebuilt": True,
+                    "jobs": [{"id": f"e{i}", "title": j["title"], "key": j["key"]} for i, j in enumerate(outstanding(summaries))]}
         if not pend:
             print("No batch pending.")
             return 0
@@ -276,10 +289,35 @@ def main(argv=None):
         if b.processing_status != "ended":
             print(f"Batch {pend['id']} still {b.processing_status}.")
             return 0
-        byid = {j["id"]: j for j in pend["jobs"]}
+        full = {j["title"]: j for j in jobs()}  # each event's places and nations, which store() files the lines by
+        byid = {j["id"]: dict(full.get(j["title"], {}), **j) for j in pend["jobs"]}
+        results = list(client.messages.batches.results(pend["id"]))
+        if pend.get("rebuilt"):
+            # requests matched to events by order: each result's territories and nations must be exactly its event's
+            # (a handful may differ where the model strayed; results in the wrong order differ almost everywhere)
+            wrong = []
+            for res in results:
+                job = byid.get(res.custom_id)
+                if res.result.type != "succeeded":
+                    continue
+                text = next((c.text for c in res.result.message.content if c.type == "text"), "")
+                try:
+                    r = json.loads(text)
+                except ValueError:
+                    continue
+                got = ({_norm(x["name"]) for x in r.get("territories", [])}, {_norm(x["name"]) for x in r.get("nations", [])})
+                want = ({_norm(p["territory"]) for p in (job or {}).get("places", [])},
+                        {_norm(n) for n in (job or {}).get("nations", [])})
+                if not job or got != want:
+                    wrong.append(res.custom_id)
+            if len(wrong) > max(2, len(results) // 20):
+                print(f"Refused: {len(wrong)} of {len(results)} results don't match their events by order "
+                      f"(e.g. {wrong[:5]}); nothing stored.")
+                return 1
+            print(f"matched {len(results) - len(wrong)} of {len(results)} results to their events exactly")
         ok = bad = 0
         run_cost = 0.0
-        for res in client.messages.batches.results(pend["id"]):
+        for res in results:
             job = byid.get(res.custom_id)
             if res.result.type == "succeeded":
                 msg = res.result.message
@@ -291,7 +329,8 @@ def main(argv=None):
             bad += 1
         spent["dollars"] = round(spent["dollars"] + run_cost, 4)
         spent["runs"].append({"batch": pend["id"], "events": ok, "failed": bad, "dollars": round(run_cost, 4)})
-        save(OUT, summaries); save(COST, spent); PENDING.unlink()
+        save(OUT, summaries); save(COST, spent)
+        PENDING.unlink(missing_ok=True)
         print(f"collected {ok} summaries, {bad} failed | this batch ${run_cost:.2f} | total ${spent['dollars']:.2f}")
         return 0
 
@@ -306,7 +345,7 @@ def main(argv=None):
         for i, j in enumerate(todo):
             cid = f"e{i}"
             reqs.append(Request(custom_id=cid, params=MessageCreateParamsNonStreaming(**request(j))))
-            meta.append({"id": cid, "title": j["title"], "key": j["key"]})
+            meta.append({"id": cid, "title": j["title"], "key": j["key"]})  # places and nations come from jobs() on collecting
         b = client.messages.batches.create(requests=reqs)
         save(PENDING, {"id": b.id, "jobs": [dict(m, **{k: v for k, v in jj.items() if k in ("title", "key")})
                                             for m, jj in zip(meta, todo)]})

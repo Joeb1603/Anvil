@@ -115,6 +115,71 @@ def name_rx(name: str):
     return re.compile(r"(?<![\w'’-])" + name_body(name) + r"(?![\w'’-])")
 
 
+# Pages that are lists of decisions, one "### heading" per motion, judgement or declaration. Their places come from
+# each decision's own text (who proposed, seconded or raised it, and signatures, don't count), so a motion ceding "the
+# Bleaks" or "the Last Battle Wayhouse" is tied to that place even though the page only links its senators' seats.
+SECTIONED = re.compile(r"(?i)senate sessions|synod judgements|conclave sessions")
+SPONSOR = re.compile(r"(?im)^\s*[-*]?\s*\**\s*(?:proposed by|seconded by|raised by|withdrawn by|assembly|signed)\b.*$|^\s*signed\b.*$")
+# single-word town names that are also ordinary words or adjectives: never matched on their own
+COMMON_WORDS = {"Afar", "Anvil", "Apulian", "Cargo", "Delving", "Descent", "Exile", "Hacynian", "Hawthorn", "Hay", "Holt",
+                "Moot", "Rest", "Return", "Ruin", "Sanctuary", "Tabernacle", "Unmade", "Void", "Weaving", "Whispers", "Wreck"}
+
+
+def decision_sections(body: str) -> list[tuple[str, str]]:
+    """[(heading, text)] for each "### " section of a page of decisions, sponsor lines removed."""
+    out = []
+    for m in re.finditer(r"(?ms)^### +(.+?)\s*\n(.*?)(?=^#{2,3} |\Z)", body):
+        out.append((m.group(1).strip(), SPONSOR.sub("", plain(m.group(2)))))
+    return out
+
+
+def decision_rx(name: str):
+    """A place name in a decision's text: a leading "The" may be lower case ("cede the Bleaks")."""
+    body = name_body(name)
+    if name.startswith("The "):
+        body = "[Tt]he " + name_body(name[4:])
+    return re.compile(r"(?<![\w'’-])" + body + r"(?![\w'’-])")
+
+
+def decision_index(regions: dict) -> list[tuple[re.Pattern, str, str | None]]:
+    """(pattern, territory, region or None) for every territory, region and distinctive town or landmark, longest
+    name first, so "Turan Flats" is found before the town of Turan could be."""
+    from .geometry import extra_territories
+    idx = [(t, t, None) for t in regions if not t.startswith("_")]
+    idx += [(r["name"], t, r["name"]) for t, rs in regions.items() for r in rs]
+    places = json.loads((MAP_DIR / "places.json").read_text()) if (MAP_DIR / "places.json").exists() else {}
+    seen = collections.Counter(p["n"] for v in places.values() for p in v["places"])
+    taken = {n for n, _, _ in idx}
+    for t, v in places.items():
+        for p in v["places"]:
+            n = p["n"]
+            if seen[n] > 1 or n in taken or n in COMMON_WORDS or t not in regions:
+                continue  # used for two places, or already a territory or region name, or an ordinary word
+            idx.append((n, t, p["r"] if any(r["name"] == p["r"] for r in regions[t]) else None))
+    for t in extra_territories():
+        if t not in regions:
+            idx.append((t, t, None))
+    idx.sort(key=lambda x: -len(x[0]))
+    return [(decision_rx(n), t, r) for n, t, r in idx]
+
+
+def decision_places(text: str, index) -> list[tuple[str, str | None]]:
+    """The places a decision's text names, each name counted once (a longer name hides the shorter ones inside it)."""
+    found = []
+    for rx, t, r in index:
+        hit = None
+        for m in rx.finditer(text):
+            before = text[max(0, m.start() - 24):m.start()]
+            if re.search(r"(?i)\bsenators?\s+(?:for\s+|of\s+)?(?:the\s+)?$", before):
+                continue  # "Senator for the Barrens" is who, not where
+            hit = m
+            break
+        if hit:
+            found.append((t, r))
+            text = rx.sub(" ", text)
+    return found
+
+
 def build_events() -> dict:
     pages = read_json(DATA / "pages.json")
     terr = territory_polygons()
@@ -161,11 +226,20 @@ def build_events() -> dict:
     print("ambiguous region names:", sorted(ambiguous))
     counts = collections.Counter()
     counts["ambiguous region names"] = len(ambiguous)
+    dindex = decision_index(regions)
     events = []
     for title, info in dated.items():
         body = page_body(info)
         here = os.path.dirname(info["path"])
         places: dict[str, set] = {}
+        sections: dict[str, set] = {}  # for pages of decisions: territory -> the decisions that name it
+        if SECTIONED.search(title):
+            for head, sec in decision_sections(body):
+                for t, r in decision_places(sec, dindex):
+                    places.setdefault(t, set())
+                    if r:
+                        places[t].add(r)
+                    sections.setdefault(t, set()).add(head)
         for target, frag in LINK.findall(body):
             t = path_to_terr.get(os.path.normpath(os.path.join(here, target)))
             if not t:
@@ -206,6 +280,7 @@ def build_events() -> dict:
         events.append({
             "title": title, "event": info["event"], "type": kind, "class": info["class"],
             "places": {t: sorted(rs) for t, rs in sorted(places.items())},
+            **({"sections": {t: sorted(hs) for t, hs in sorted(sections.items())}} if sections else {}),
             "roundup": len(places) > 10,
             "excerpt": first_sentence(body),
             "path": "../wiki/" + info["path"], "source": info["source"],

@@ -14,6 +14,7 @@ The page fetches that file the first time a fight is opened. Spending is shared 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -21,6 +22,7 @@ import time
 
 from .fights import build
 from .geometry import MAP_DIR
+from .sources import corrections_block
 from .summarise import BATCH_DISCOUNT, BUDGET, COST, EFFORT, MODEL, PRICE, cost_of, load, save, used
 
 PROMPT_VERSION = 2
@@ -90,7 +92,13 @@ def jobs() -> list[dict]:
         if prev.get("key") == f"{f['key']}{PROMPT_VERSION}r":
             return "r"
         return "r" if f.get("reported") and prev.get("r") in ("Not reported yet", "Under way") else ""
-    return [dict(f, key=f"{f['key']}{PROMPT_VERSION}{suffix(f)}") for f in build()]
+    out = []
+    for f in build():
+        f["fixed"] = corrections_block("fight:" + f["id"])
+        if f["fixed"]:  # a checked fact for this fight: part of its key, so adding one writes it again
+            f["key"] += hashlib.sha1(f["fixed"].encode()).hexdigest()[:6]
+        out.append(dict(f, key=f"{f['key']}{PROMPT_VERSION}{suffix(f)}"))
+    return out
 
 
 def request(job: dict) -> dict:
@@ -108,7 +116,7 @@ def request(job: dict) -> dict:
             lst.append(f"Responsibility of: {job['who']}")
         lst.append("Outcome: " + (job.get("out") or ("not reported" if job.get("after") or result_due(job["season"]) else "not reported yet")))
     user = "\n".join(lst) + "\n\n" + "\n\n".join(
-        f"<{k}>\n{job[k] or '(none)'}\n</{k}>" for k in ("setup", "result", "later"))
+        f"<{k}>\n{job[k] or '(none)'}\n</{k}>" for k in ("setup", "result", "later")) + job.get("fixed", "")
     return {"model": MODEL, "max_tokens": 16000,
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": user}],

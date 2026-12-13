@@ -31,9 +31,6 @@ def fetch(api: Api) -> list[dict]:
     print(f"timestamps: {len(stamps)}", flush=True)
     # the snapshot is the wiki's latest edit, not the time of this run, so an unchanged wiki changes nothing
     latest_edit = max((v["timestamp"] for v in stamps.values() if v.get("timestamp")), default=None)
-    if latest_edit and manifest.get("snapshot") != latest_edit:
-        manifest["snapshot"] = latest_edit
-        write_json(DATA / "manifest.json", manifest, indent=1)
 
     started = time.monotonic()
     done = 0
@@ -91,6 +88,14 @@ def fetch(api: Api) -> list[dict]:
             rate = done / (time.monotonic() - started)
             print(f"{n}/{len(pages)} fetched this run: {done} ({rate:.2f}/s)", flush=True)
             done += 0
+    # The snapshot moves on only once every page is at its latest revision. A page that failed keeps its older
+    # cached revision (the next run tries it again), so until then the archive isn't the wiki as of its latest edit,
+    # and the snapshot stays where it was.
+    if failures:
+        print(f"snapshot kept at {manifest.get('snapshot')}: {len(failures)} page(s) not downloaded", flush=True)
+    elif latest_edit and manifest.get("snapshot") != latest_edit:
+        manifest["snapshot"] = latest_edit
+        write_json(DATA / "manifest.json", manifest, indent=1)
     write_json(PAGE_CACHE.parent / "failures.json", failures, indent=1)
     write_json(PAGE_CACHE.parent / "changed.json", changed, indent=1)
     print(f"new or edited pages downloaded: {len(changed)}", flush=True)

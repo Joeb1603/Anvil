@@ -5,3 +5,6 @@ __pycache__/
 # Complete copies of pages that hold music or lyrics. The wiki's CC BY-SA licence
 # excludes music, so these stay off GitHub; wiki/ holds stubs for them instead.
 local-only/
+
+# Claude Code session worktrees
+.claude/worktrees/

@@ -23,18 +23,27 @@ from scraper.common import DATA, read_json
 
 from .extract_places import page_text
 from .geometry import MAP_DIR
+from .sources import corrections_block
 from .regions import page_body
 from .summarise import used, BATCH_DISCOUNT, BUDGET, COST, MODEL, PRICE, cost_of, load, save
 
-PROMPT_VERSION = 1
-EFFORT = "low"
+PROMPT_VERSION = 2
+EFFORT = "medium"
 OUT = MAP_DIR / "town_summaries.json"
 PENDING = MAP_DIR / "town_summaries_batch.json"
 LIMIT = 3500  # characters of passages per place
+REGION_LIMIT = 2000  # characters of its region's own section, for context
+MAX_REPORTS = 6  # later pages that mention it, newest first
+MAX_DECISIONS = 8
 
-SYSTEM = """You write the entry for one named place (a city, town, village or landmark) on an interactive map of the Empire LARP setting. You are given its name, kind, region and territory, and what the territory's wiki page says about it.
+SYSTEM = """You write the entry for one named place (a city, town, village or landmark) on an interactive map of the Empire LARP setting. You are given its name, kind, region and territory; what the territory's wiki page says about it (the gazetteer, which may describe things as they were some years ago); its region's own section of that page, for context; and, where there are any, the Senate, Synod and Conclave decisions that name it and passages from later reports that mention it, dated, newest first.
 
-Write a summary of two or three sentences, about 40 to 80 words, of plain, neutral British English: what the place is, where it lies, and what it is known for. Use only what you are given; never invent names, numbers or events. Use the setting's own terms. If the passages say little, keep it short. No headings, lists or markdown."""
+Write a summary of two or three sentences, about 40 to 80 words, of plain, neutral British English: what the place is, where it lies, and what it is known for, and, if the decisions or later reports change that (it was destroyed, rebuilt, ceded, abandoned, taken), what has happened to it since, with the season.
+- Use only what you are given; never invent names, numbers or events. Copy every name exactly as it is spelled in the material.
+- Read the passages carefully for what each thing is: a named feature may be a rock, a river or an institution, not a people.
+- Only decisions marked Passed (or judgements Upheld) happened.
+- Describe as current only what the latest material still supports.
+- Use the setting's own terms. If the passages say little, keep it short. No headings, lists or markdown."""
 
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["summary"],
           "properties": {"summary": {"type": "string"}}}
@@ -63,28 +72,61 @@ def passages(text: str, name: str, region: str, longer: list[str]) -> str:
     return joined if len(joined) <= LIMIT else joined[:LIMIT].rsplit(" ", 1)[0] + " …"
 
 
+def region_section(text: str, region: str) -> str:
+    m = re.search(rf"^#+ {re.escape(region)}\s*\n(.*?)(?=^#{{1,3}} |\Z)", text, re.M | re.S | re.I)
+    sec = m.group(1).strip() if m else ""
+    return sec if len(sec) <= REGION_LIMIT else sec[:REGION_LIMIT].rsplit(" ", 1)[0] + " …"
+
+
 def jobs() -> list[dict]:
+    from .events import COMMON_WORDS
+    from .sources import decisions_naming, mentions
     places = load(MAP_DIR / "places.json", {})
     pages = read_json(DATA / "pages.json")
+    ev = load(MAP_DIR / "events.json", {})
+    events, order = ev.get("events", []), {s: i for i, s in enumerate(ev.get("seasons", []))}
+    seen = {}
+    for v in places.values():
+        for p in v["places"]:
+            seen[p["n"]] = seen.get(p["n"], 0) + 1
     out = []
     for t, v in sorted(places.items()):
         if t not in pages:
             continue
         text = page_text(page_body(pages[t]))
+        # the pages placed in this territory, newest first, that a later passage could come from
+        later = [e for e in events if t in (e.get("places") or {}) and e["title"] != t]
+        later.sort(key=lambda e: -order.get(e["event"], -1))
         for p in v["places"]:
             longer = [q["n"] for q in v["places"] if q["n"] != p["n"] and p["n"].lower() in q["n"].lower()]
             ps = passages(text, p["n"], p["r"], longer)
             if not ps:
                 continue
-            job = {"id": f"{t}/{p['r']}/{p['n']}", "t": t, "r": p["r"], "n": p["n"], "k": p["k"], "text": ps}
-            job["key"] = hashlib.sha1(json.dumps([ps, p["k"], p["r"], PROMPT_VERSION]).encode()).hexdigest()[:16]
+            reports, decisions = [], []
+            if seen[p["n"]] == 1 and p["n"] not in COMMON_WORDS and len(p["n"]) > 3:
+                titles = [e["title"] for e in later if not re.search(r"(?i)senate sessions|synod judgements|conclave sessions",
+                                                                     e["title"])]
+                when = {e["title"]: e["event"] for e in later}
+                reports = [f"{when[ti]}: {ti}: {para}" for ti, para in mentions(p["n"], titles, 500)[:MAX_REPORTS]]
+                decisions = [f"{d['e']}: {d['title']}: {d['head']} ({d['status'] or 'outcome not stated'}): "
+                             + re.sub(r"\s+", " ", d["text"])[:500]
+                             for d in reversed(decisions_naming(t, town=p["n"]))][:MAX_DECISIONS]
+            job = {"id": f"{t}/{p['r']}/{p['n']}", "t": t, "r": p["r"], "n": p["n"], "k": p["k"], "text": ps,
+                   "region": region_section(text, p["r"]), "reports": reports, "decisions": decisions}
+            job["fixed"] = corrections_block("town:" + job["id"])
+            job["key"] = hashlib.sha1(json.dumps([ps, p["k"], p["r"], job["region"], reports, decisions, PROMPT_VERSION]
+                                                 + ([job["fixed"]] if job["fixed"] else [])).encode()).hexdigest()[:16]
             out.append(job)
     return out
 
 
 def request(job: dict) -> dict:
     user = (f"Place: {job['n']} ({job['k']}), in the region of {job['r']}, territory of {job['t']}\n\n"
-            f"<passages>\n{job['text']}\n</passages>")
+            f"<passages source=\"{job['t']} (territory page)\">\n{job['text']}\n</passages>\n\n"
+            f"<region_section>\n{job['region'] or '(none)'}\n</region_section>\n\n"
+            "<decisions newest_first=\"true\">\n" + ("\n".join(job["decisions"]) or "(none name it)") + "\n</decisions>\n\n"
+            "<later_reports newest_first=\"true\">\n" + ("\n\n".join(job["reports"]) or "(none mention it)")
+            + "\n</later_reports>" + job.get("fixed", ""))
     return {"model": MODEL, "max_tokens": 8000,
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": user}],
@@ -92,8 +134,9 @@ def request(job: dict) -> dict:
 
 
 def estimate(js: list[dict], batch: bool) -> float:
-    tin = sum(len(j["text"]) / 3.6 + 350 for j in js)
-    tout = len(js) * (300 + 110)  # a little thinking, then the summary
+    tin = sum((len(j["text"]) + len(j["region"]) + sum(map(len, j["reports"] + j["decisions"]))) / 3.6 + 550 for j in js)
+    think = {"low": 300, "medium": 900, "high": 1800}.get(EFFORT, 900)
+    tout = len(js) * (think + 110)  # thinking, then the summary
     return (tin * PRICE["in"] + tout * PRICE["out"]) / 1e6 * (BATCH_DISCOUNT if batch else 1)
 
 
