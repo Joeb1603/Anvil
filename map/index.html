@@ -1062,7 +1062,9 @@ function init(D) {
       t.curPolys = e === "before" ? alt : t.polys; t.outline.setAttribute("d", pathOf(t.curPolys)); if (t.sentEl) t.sentEl.setAttribute("d", pathOf(t.curPolys));
       for (const c of cells) if (c.t === t) c.whole = pathOf(t.curPolys); }
   }
+  let paintedZoom = null;
   function paint() {
+    paintedZoom = st.k;
     const pu = unit(), pmu = pu * (Math.min(layout().cw, layout().ch) < 520 ? 0.7 : 1); px1 = pu;  // read the layout once, before any writes (reading it between writes forces a relayout each time)
     applyEra();
     for (const c of cells) {
@@ -1479,8 +1481,24 @@ function init(D) {
   // While fingers are on the map, nothing is laid out again until they lift: on a slow phone one frame can take longer
   // than the tenth of a second, and laying out mid-pinch makes it stutter.
   let paintT = 0;
-  const paintSoon = () => { clearTimeout(paintT); paintT = setTimeout(() => { if (!ptrs.size) paint(); }, 90); };
-  const transformMap = () => vp.setAttribute("transform", `translate(${st.x} ${st.y}) scale(${st.k})`);
+  const paintSoon = () => {
+    clearTimeout(paintT);
+    paintT = setTimeout(() => {
+      if (ptrs.size) return;
+      // Names are placed across the whole map. A pure pan just moves the existing layer.
+      if (paintedZoom !== st.k) paint();
+      else { refreshTip(); toHash(); }
+    }, 90);
+  };
+  let moveFrame = 0;
+  const transformMap = () => {
+    const next = `translate(${st.x} ${st.y}) scale(${st.k})`;
+    if (vp.getAttribute("transform") !== next) vp.setAttribute("transform", next);
+  };
+  // Both fingers can move before the next frame. Draw only their combined position.
+  const moveSoon = () => {
+    if (!moveFrame) moveFrame = requestAnimationFrame(() => { moveFrame = 0; transformMap(); });
+  };
   const apply = () => { transformMap(); paintSoon(); };
   const toMap = ev => { const b = svgRect || (svgRect = svg.getBoundingClientRect()), m = Math.min(b.width / vw, b.height / vh);
     return [(ev.clientX - b.left - (b.width - vw * m) / 2) / m + vx, (ev.clientY - b.top - (b.height - vh * m) / 2) / m + vy]; };
@@ -1549,7 +1567,7 @@ function init(D) {
       st.x += bx - ax;
       st.y += by - ay;
       clamp();
-      transformMap();
+      moveSoon();
     } else if (ptrs.size === 2) {
       const mid = pinchAt(), [x, y] = toMap(mid);
       // Use the start of the pinch so clamping at the zoom limits can't accumulate drift.
@@ -1558,7 +1576,7 @@ function init(D) {
       st.x = x - (pinch.px - pinch.x) * f;
       st.y = y - (pinch.py - pinch.y) * f;
       clamp();
-      transformMap();
+      moveSoon();
     }
   });
   // Listen outside the map too, in case the pointer left before we captured it.
@@ -1566,6 +1584,7 @@ function init(D) {
     if (!ptrs.delete(ev.pointerId)) return;
     pinch = ptrs.size === 2 ? startPinch() : null;
     if (ptrs.size) return;
+    if (moveFrame) { cancelAnimationFrame(moveFrame); moveFrame = 0; transformMap(); }
     svg.classList.remove("drag");
     document.body.classList.remove("dragging");
     if (ev.type !== "pointerup") lastTap = null;

@@ -175,8 +175,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   goes darker in light mode as well as dark; the seas (the Bay of Catazar, the Sea of Snow) and the lands beyond
   darken with it. A town's card lights only its own region.
 - **Keys:** ← and → step the timeline (as do [ and ]); once you've clicked the map, the arrows pan it instead.
-- **Smooth panning:** the map moves at once while you pan or pinch, and names, counts and line widths are laid out
-  again a tenth of a second after it stops, and never while fingers are still on it (on a slow phone a single
+- **Smooth panning:** finger movements share one map update per frame. Panning reuses the existing labels and borders.
+  After zooming, names, counts and line widths are laid out again a tenth of a second after motion stops, and never while fingers are still on it (on a slow phone a single
   frame can outlast the tenth of a second). A pinch follows the midpoint of your fingers as well as their distance.
   Small movements add up to a drag, and releasing a drag or pinch leaves the selected place alone.
   Where the map sits on screen is measured once per gesture, and river ribbons are rebuilt only when the zoom

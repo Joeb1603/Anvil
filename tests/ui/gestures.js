@@ -4,7 +4,7 @@
 //   - one frame in ten takes longer than 70 ms (the map stutters), or any frame takes longer than 400 ms;
 // or if, after the fingers lift,
 //   - the map didn't zoom or move as the fingers did;
-//   - the names haven't been laid out again within a second (none showing, or none redrawn since the fingers lifted).
+//   - names disappear, fail to reflow after a zoom, or unnecessarily reflow after a pure pan.
 // Saves a screenshot after each gesture (OUTDIR/gesture_*.png) and OUTDIR/report.json.
 const { chromium, devices } = require('playwright');
 const fs = require('fs');
@@ -20,12 +20,12 @@ fs.mkdirSync(OUT, { recursive: true });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const box = await p.locator('#map').boundingBox(), cx = box.x + box.width / 2, cy = box.y + box.height / 2;
   await p.evaluate(() => { window.__f = []; window.__down = 0;
-    addEventListener('touchstart', () => { window.__down = 1; }, true); addEventListener('touchend', () => { window.__down = 0; window.__redrawn = 0; }, true);
-    new MutationObserver(l => { if (!window.__down) window.__redrawn += l.length; }).observe(document.querySelector('#map'), { attributes: true, subtree: true, attributeFilter: ['style', 'x', 'y', 'transform'] });
+    addEventListener('touchstart', () => { window.__down = 1; window.__labels = window.__atlas.labels(); }, true);
+    addEventListener('touchend', () => { window.__down = 0; }, true);
     let t = performance.now(); const f = n => { if (window.__down) window.__f.push(n - t); t = n; requestAnimationFrame(f); }; requestAnimationFrame(f); });
   const view = () => p.evaluate(() => { const g = document.querySelector('#map .natline').parentNode, m = g.getScreenCTM();
     const names = [...document.querySelectorAll('#map text')].filter(e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0);
-    return { k: m.a, x: m.e, y: m.f, names: names.length, redrawn: window.__redrawn }; });
+    return { k: m.a, x: m.e, y: m.f, names: names.length, redrawn: window.__labels !== window.__atlas.labels(), labelZoom: window.__atlas.labels().k, zoom: window.__atlas.st.k }; });
   const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
   const pinch = async (d0, d1) => { await touch('touchStart', [[cx - d0, cy], [cx + d0, cy]]);
     for (let i = 1; i <= 25; i++) { const d = d0 + (d1 - d0) * i / 25; await touch('touchMove', [[cx - d, cy], [cx + d, cy]]); }
@@ -43,7 +43,8 @@ fs.mkdirSync(OUT, { recursive: true });
     const a = await view(); await act(); await p.waitForTimeout(1000); const z = await view();
     const why = expect(a, z); if (why) problems.push(`${name}: ${why}`);
     if (!z.names) problems.push(`${name}: no names showing a second after the fingers lifted`);
-    if (!z.redrawn) problems.push(`${name}: the names weren't laid out again after the fingers lifted`);
+    if (z.labelZoom !== z.zoom) problems.push(`${name}: stale label zoom`);
+    if (a.zoom === z.zoom && z.redrawn) problems.push(`${name}: labels rebuilt during a pure pan`);
     const f = `${OUT}/gesture_${shots.length + 1}_${name}.png`; await p.screenshot({ path: f }); shots.push(f); };
   const zoomed = more => (a, z) => (more ? z.k > a.k * 1.5 : z.k < a.k / 1.5) ? '' : `zoom went from ${a.k.toFixed(2)} to ${z.k.toFixed(2)}`;
   const moved = (a, z) => Math.hypot(z.x - a.x, z.y - a.y) > 60 ? '' : 'the map didn\'t follow the finger';
