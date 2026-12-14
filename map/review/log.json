@@ -10315,6 +10315,34 @@
     "wiki/in-character/winds-of-war/382YE_Spring_Equinox_winds_of_war.md"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Tusks came because their Navarr neighbours and Bregasland needed them",
+     "fix": "the Tusks came because, in their general's words, their neighbours and Bregasland needed them",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Our neighbours need us. Bregasland needs us.\" The Tusks' general never says which neighbours are meant."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Husks withered before blades coated in Oil of Blackthorn and venom",
+     "fix": "Husks withered before weapons coated in Oil of Blackthorn and venom delivered by rod and shield",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"slathering their weapons in Oil of Blackthorn, or wielding rod and shield to deliver deadly venom\". The venom came through rod and shield, not coated blades."
+    }
+   ],
+   "hash": "f7a84ecf4ccd86e2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|382YE Spring|Semmerholm": [
@@ -10458,6 +10486,34 @@
    "hash": "4b089371fb410f51",
    "sources": [
     "wiki/in-character/winds-of-war/382YE_Summer_Solstice_winds_of_war.md"
+   ],
+   "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Tanikipari fell entirely to the Jotun within a week of the Spring Equinox",
+     "fix": "Tanikipari fell entirely to the Jotun within a week of the Solstice ending, after kirkja seized the Hot Springs of Taniki at the Spring Equinox.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"With little to stop them the Jotun had secured control of the entire region within a week of the Solstice ending.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Without the Imperial armies the territory would have fallen in short order.",
+     "fix": "Without the Imperial armies the Jotun would have crushed Sealtoq within a month, and most likely the rest of the territory soon after.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Jotun will crush Sealtoq in a month, and most likely the rest of the territory in short order.\""
+    }
+   ],
+   "hash": "1611507f5ffff783",
+   "sources": [
+    "(its request)"
    ],
    "status": "minor_only"
   }
@@ -10728,6 +10784,42 @@
     "wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "At the Solstice a Lasambrian party camped in the Sobral Stand, broke open an ancient burial mound and burned the woods as it left.",
+     "fix": "A Lasambrian party camped in the Sobral Stand and burned the woods as it withdrew; afterwards the Freeborn found a recently broken-open burial mound at the heart of the burned woods.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"What they did there is not certain, but after they had completed their work and as they withdrew... they fired the woods.\" The Freeborn later found \"a burial mound that had been broken open - recently by the look of it.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "where ghodi set drummers working and searched the ruins",
+     "fix": "where the orcs set a circle of drummers at the Longing Circle, and bands led by white-robed ghodi searched the ruins of Old Anduz.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"they have established a circle of drummers at the southern regio, and small bands of orcs led by white-robed ghodi are scouring the ruins of Old Anduz\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "the Lasambrians turned south to reclaim land",
+     "fix": "the Lasambrians moved on Segura to reclaim land",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material gives no direction of march from Kahraman; it says only that \"several thousand orcs march out of the west\" on Anduz."
+    }
+   ],
+   "hash": "550728f93d0e2d3d",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|382YE Winter|Sermersuaq": [
@@ -10914,6 +11006,34 @@
    "sources": [
     "wiki/in-character/winds-of-war/383YE_Autumn_Equinox_winds_of_war.md",
     "wiki/in-character/winds-of-war/383YE_Winter_Solstice_winds_of_war.md"
+   ],
+   "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "warbands from every nation, chiefly Navarr, Imperial Orcs and Wintermark",
+     "fix": "warbands from every nation, chiefly Navarr and Imperial Orcs",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"The majority are Navarr and Imperial Orcs, but there are also a great number of Dawnish folk here\". Wintermark is not named among the warbands; it appears only in the force-weight table."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "The vates foretold that this would be the last and worst season of the threat",
+     "fix": "The vates foretold that this would be the worst season, and the last at least for now.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"this will be the final season, at least for now, in which the vallorn's instinct to spread and encompass will be a direct threat\""
+    }
+   ],
+   "hash": "6643cd16cbea6b43",
+   "sources": [
+    "(its request)"
    ],
    "status": "minor_only"
   }
@@ -11185,6 +11305,26 @@
     "wiki/in-character/winds-of-war/383YE_Summer_Solstice_winds_of_war.md"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Result: Inconclusive ... The defenders held the line through a grinding struggle in which neither side won a decisive result.",
+     "fix": "The vallorn's push grew harder to contain, but the defenders endured. Do not describe the result as a struggle in which neither side won a decisive result.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The report says only \"Each season it becomes a little more difficult to hold it back; to keep the safe places safe. This season is no different.\" It gives no outcome. Later text says only \"The Empire has endured nine months already.\" Neither says the result was indecisive."
+    }
+   ],
+   "hash": "e8247b57a165d61a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|383YE Summer|Feroz": [
@@ -11227,6 +11367,42 @@
    "hash": "c2bd42e92e6ee0ee",
    "sources": [
     "wiki/in-character/winds-of-war/383YE_Summer_Solstice_winds_of_war.md"
+   ],
+   "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Grendel replaced the commanders who had favoured raiding",
+     "fix": "The Grendel commanders who had favoured raiding were likely replaced.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Perhaps their magicians recognised the whisper of subtle Autumn magic... more likely the commanders who set their forces to raiding instead of conquering... have been replaced.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "while the Quiet Step dispersed among the Marchers to poison water, burn supplies and strike at Grendel captains",
+     "fix": "Brennos Brackensong ordered the Quiet Step to disperse among the Marchers, poison water, burn supplies and hunt Grendel captains.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "This appears only as Brennos Brackensong's orders: \"Disperse amongst our Marcher allies, find the Grendel captains... Poison their water, burn their supplies.\" The report of the fighting itself is cut off before describing what the Quiet Step did."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "The Grendel sought to dominate the whole Freeborn coast",
+     "fix": "The Grendel sought to complete their dominance of Feroz's coastal regions by taking Fontargenta.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"moving to complete their dominance of the coastal regions by capturing Fontargenta\"; \"The orcs control most of the Freeborn coast\""
+    }
+   ],
+   "hash": "db943bd58e04ed00",
+   "sources": [
+    "(its request)"
    ],
    "status": "minor_only"
   }
@@ -11310,6 +11486,17 @@
     "wiki/in-character/winds-of-war/383YE_Summer_Solstice_winds_of_war.md"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [],
+   "hash": "a4097e1ad1ea61f5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Summer|Reikos": [
@@ -11411,6 +11598,17 @@
     "wiki/in-character/winds-of-war/383YE_Summer_Solstice_winds_of_war.md"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [],
+   "hash": "5b2721a251164f3e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Winter|Bregasland": [
@@ -11702,6 +11900,17 @@
     "wiki/in-character/winds-of-war/383YE_Winter_Solstice_winds_of_war.md"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [],
+   "hash": "2c4d1160c60bb715",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Winter|Skarsind": [
@@ -11813,6 +12022,26 @@
     "wiki/in-character/winds-of-war/383YE_Winter_Solstice_winds_of_war.md"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Therunin, like neighbouring Hercynia, had to be held against both threats.",
+     "fix": "Therunin, like Hercynia, had to be held against both threats.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material reports the Protect Hercynia and Protect Therunin actions side by side but never says the two territories border each other."
+    }
+   ],
+   "hash": "26db2344a0d48c61",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|383YE Winter|Zenith": [
@@ -11964,6 +12193,26 @@
     "wiki/mixed/government/military/Green_Shield.md"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "As they retreated, a Jotun force struck at the Thule encampment at Vankileiri, seeking to unleash the heralds of Hayaak upon the warlocks there.",
+     "fix": "As they retreated, a Jotun force made for the Thule encampment at Vankileiri, seeking to unleash the heralds of Hayaak upon the warlocks there.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"a veteran force of Jotun kirkja and hundreds of human yegarra are making swift progress towards the huge Thule encampment at Vankileiri... the Jotun are attempting to perform a ritual\""
+    }
+   ],
+   "hash": "570224ae2f9f9a7c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|384YE Spring|Bregasland": [
@@ -12352,6 +12601,34 @@
     "wiki/in-character/winds-of-war/In_each_line_lies_another_line.md"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Bushel Sykes stayed free, spreading loyalty to the Fishers with stolen liao",
+     "fix": "Bushel Sykes stayed free, using stolen liao to spread his hatred of the Empire from household to household.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"he's been going from household to household with stolen liao, sowing the seeds of Loyalty wherever he finds someone who shares his views about the Empire. By all accounts Bushel is no great friend of the Fishers or the Jotun, but while he may not like them he absolutely despises the Empire.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Imperial heroes were offered a chance to stop it at Sot's 'Ole, either by using rough music to rouse the ancient marshwalker Old Marjoram against the causeway or by capturing Bushel Sykes at the Oathstone.",
+     "fix": "Imperial heroes were offered a chance to stop it at Sot's 'Ole by using rough music to rouse the ancient marshwalker Old Marjoram against the causeway. They could instead capture the traitor Bushel Sykes at the Oathstone to send a message to would-be collaborators.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Rousing Old Marjoram: \"Success will prevent the Jotun moving armies along the causeway into Mitwold\". Arresting Bushel: \"Capture Bushel Sykes, and bring him back to Anvil to face justice... it will send a clear message to those considering siding with Mathilda Fisher\". Nothing says capturing him would stop the causeway."
+    }
+   ],
+   "hash": "54080e5045880676",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|385YE Autumn|Salt Flats of Sanath": [
@@ -12572,6 +12849,26 @@
     "wiki/in-character/winds-of-war/A_tide_in_the_affairs.md"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Against them stood scattered pockets of orcs loyal to the Salt Lords, Lamhaich family holdouts at the Legacy, and the maddened wretches of Screed.",
+     "fix": "Against them stood scattered pockets of orcs loyal to the Salt Lords and the maddened wretches of Screed. Kaliact's supporters had already put down Lamhaich family resistance at the Legacy before the Wolves arrived.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"it's clear there has been recent fighting here... some of the Lamhaich family were stubborn enough to try fighting. It didn't take long to introduce them to the reality of the new regime.\" The Lamhaich fighting had already ended, against Kaliact's orcs, before the Wolves reached the Legacy."
+    }
+   ],
+   "hash": "0dd13a7fff4ca790",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|385YE Winter|Bastion": [
@@ -12616,6 +12913,17 @@
     "wiki/in-character/winds-of-war/Things_that_burn.md"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [],
+   "hash": "130a3bf6d4a9af0e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|385YE Winter|Bregasland": [
@@ -12808,6 +13116,26 @@
    "hash": "a0fb4f8a51d1bb50",
    "sources": [
     "wiki/in-character/winds-of-war/Things_that_burn.md"
+   ],
+   "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-14",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "They faced the Fire Beacon, an army of Cold Sun scions led by archons who burn with a cold blue flame.",
+     "fix": "They faced the Fire Beacon, an army of Cold Sun scions whose archons burn with a cold blue flame.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Each archon of the Fire Beacon seems to bear an ember of oblivion at their heart... a cold blue aura burns around them.\" The material never says the archons lead the army."
+    }
+   ],
+   "hash": "1a83d925f5755955",
+   "sources": [
+    "(its request)"
    ],
    "status": "minor_only"
   }

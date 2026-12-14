@@ -13836,25 +13836,25 @@
 },
 "fight:c|382YE Spring|Liathaven": {
 "claims": 20,
-"date": "2026-12-12",
-"hash": "c22039f1e7df7eb3",
+"date": "2026-12-14",
+"hash": "f7a84ecf4ccd86e2",
 "problems": [
 {
-"claim": "Many soldiers were left infested with parasitic plants or blinded by spores.",
-"kind": "overstated",
-"material": "\"A few warriors get them in their eyes, and only the very fortunate are close enough to a physick that their sight can be saved.\"",
+"claim": "the Tusks came because their Navarr neighbours and Bregasland needed them",
+"kind": "unsupported",
+"material": "\"Our neighbours need us. Bregasland needs us.\" The Tusks' general never says which neighbours are meant.",
 "severity": "minor",
-"should_say": "Soldiers were left infested with parasitic plants, and a few were blinded by spores."
+"should_say": "the Tusks came because, in their general's words, their neighbours and Bregasland needed them"
 },
 {
-"claim": "declaring that their Navarr neighbours and Bregasland needed them",
-"kind": "unsupported",
-"material": "\"Our neighbours need us. Bregasland needs us.\" (the neighbours are not identified as Navarr)",
+"claim": "Husks withered before blades coated in Oil of Blackthorn and venom",
+"kind": "overstated",
+"material": "\"slathering their weapons in Oil of Blackthorn, or wielding rod and shield to deliver deadly venom\". The venom came through rod and shield, not coated blades.",
 "severity": "minor",
-"should_say": "declaring that their neighbours and Bregasland needed them"
+"should_say": "Husks withered before weapons coated in Oil of Blackthorn and venom delivered by rod and shield"
 }
 ],
-"src": "bd148fc3c083651a",
+"src": "032194984a9ddc10",
 "verdict": "minor"
 },
 "fight:c|382YE Spring|Madruga": {
@@ -13914,18 +13914,25 @@
 },
 "fight:c|382YE Summer|Sermersuaq": {
 "claims": 24,
-"date": "2026-12-12",
-"hash": "4b089371fb410f51",
+"date": "2026-12-14",
+"hash": "1611507f5ffff783",
 "problems": [
 {
-"claim": "Four Imperial armies and their Summer allies gathered at Atalaq to stop them but failed",
+"claim": "Tanikipari fell entirely to the Jotun within a week of the Spring Equinox",
 "kind": "contradicted",
-"material": "The material names five armies at Atalaq: \"The Bloodcloaks\", \"The Fist of the Mountain\", \"the flamboyant Fire of the South\" and \"the Tusks and the Bounders\". The text's own Who section also lists five.",
+"material": "\"With little to stop them the Jotun had secured control of the entire region within a week of the Solstice ending.\"",
 "severity": "minor",
-"should_say": "Five Imperial armies and their Summer allies gathered at Atalaq to stop them but failed"
+"should_say": "Tanikipari fell entirely to the Jotun within a week of the Solstice ending, after kirkja seized the Hot Springs of Taniki at the Spring Equinox."
+},
+{
+"claim": "Without the Imperial armies the territory would have fallen in short order.",
+"kind": "overstated",
+"material": "\"The Jotun will crush Sealtoq in a month, and most likely the rest of the territory in short order.\"",
+"severity": "minor",
+"should_say": "Without the Imperial armies the Jotun would have crushed Sealtoq within a month, and most likely the rest of the territory soon after."
 }
 ],
-"src": "d576394f311ea8cb",
+"src": "c6d84a0b5ab2c5a7",
 "verdict": "minor"
 },
 "fight:c|382YE Summer|Spiral": {
@@ -14003,33 +14010,33 @@
 "verdict": "minor"
 },
 "fight:c|382YE Winter|Segura": {
-"claims": 20,
-"date": "2026-12-12",
-"hash": "64561aa21c6f657a",
+"claims": 24,
+"date": "2026-12-14",
+"hash": "550728f93d0e2d3d",
 "problems": [
 {
-"claim": "having already silenced the Towers of Anduz",
-"kind": "unsupported",
-"material": "\"If some, a little wiser and more vigilant, wonder why they have not heard anything from the soldiers stations at the Towers of Anduz in the last week or so, their concerns are largely ignored.\"",
-"severity": "minor",
-"should_say": "Nothing had been heard from the soldiers at the Towers of Anduz for a week or so before the attack."
-},
-{
-"claim": "resistance fell to the citizens of Anduz, the soldiers at the Towers of Anduz, and the Zemress exiles",
-"kind": "unsupported",
-"material": "No resistance by the Towers' soldiers is described; the only mention is that nothing had been heard from them. The citizens closed their gates and the Zemress exiles came into conflict with the raiders.",
-"severity": "minor",
-"should_say": "Resistance came from the citizens of Anduz and from the Zemress exiles in Yellow Chase and the Sobral Grasses."
-},
-{
-"claim": "Around the solstice they broke open an ancient burial mound in the Sobral Stand and burned the woods",
+"claim": "At the Solstice a Lasambrian party camped in the Sobral Stand, broke open an ancient burial mound and burned the woods as it left.",
 "kind": "overstated",
-"material": "\"What they did there is not certain, but after they had completed their work and as they withdrew... they fired the woods.\" Afterwards the Freeborn \"found a burial mound hidden at the heart of the burned woods. A burial mound that had been broken open - recently by the look of it.\"",
+"material": "\"What they did there is not certain, but after they had completed their work and as they withdrew... they fired the woods.\" The Freeborn later found \"a burial mound that had been broken open - recently by the look of it.\"",
 "severity": "minor",
-"should_say": "Around the solstice they camped in the Sobral Stand and burned the woods as they left; a recently broken-open burial mound was afterwards found there."
+"should_say": "A Lasambrian party camped in the Sobral Stand and burned the woods as it withdrew; afterwards the Freeborn found a recently broken-open burial mound at the heart of the burned woods."
+},
+{
+"claim": "where ghodi set drummers working and searched the ruins",
+"kind": "unsupported",
+"material": "\"they have established a circle of drummers at the southern regio, and small bands of orcs led by white-robed ghodi are scouring the ruins of Old Anduz\"",
+"severity": "minor",
+"should_say": "where the orcs set a circle of drummers at the Longing Circle, and bands led by white-robed ghodi searched the ruins of Old Anduz."
+},
+{
+"claim": "the Lasambrians turned south to reclaim land",
+"kind": "unsupported",
+"material": "The material gives no direction of march from Kahraman; it says only that \"several thousand orcs march out of the west\" on Anduz.",
+"severity": "minor",
+"should_say": "the Lasambrians moved on Segura to reclaim land"
 }
 ],
-"src": "1e925f1f905f7c57",
+"src": "651951239dd6b6fe",
 "verdict": "minor"
 },
 "fight:c|382YE Winter|Sermersuaq": {
@@ -14079,26 +14086,26 @@
 "verdict": "minor"
 },
 "fight:c|383YE Autumn|Brocéliande": {
-"claims": 24,
-"date": "2026-12-12",
-"hash": "93f727576f17cd6b",
+"claims": 20,
+"date": "2026-12-14",
+"hash": "6643cd16cbea6b43",
 "problems": [
 {
-"claim": "many warbands from every nation, chiefly Wintermark, Navarr and Dawn, alongside Imperial Orcs",
+"claim": "warbands from every nation, chiefly Navarr, Imperial Orcs and Wintermark",
 "kind": "contradicted",
-"material": "\"The majority are Navarr and Imperial Orcs, but there are also a great number of Dawnish folk here\"",
+"material": "\"The majority are Navarr and Imperial Orcs, but there are also a great number of Dawnish folk here\". Wintermark is not named among the warbands; it appears only in the force-weight table.",
 "severity": "minor",
-"should_say": "many warbands from every nation, mostly Navarr and Imperial Orcs, with a great number of Dawnish knights"
+"should_say": "warbands from every nation, chiefly Navarr and Imperial Orcs"
 },
 {
-"claim": "marching via Therunin alongside the Valiant Pegasus to join the push into Zenith",
+"claim": "The vates foretold that this would be the last and worst season of the threat",
 "kind": "overstated",
-"material": "\"having broken their journey briefly in Therunin alongside the Valiant Pegasus\"; the Valiant Pegasus is not among the five armies listed entering Zenith",
+"material": "\"this will be the final season, at least for now, in which the vallorn's instinct to spread and encompass will be a direct threat\"",
 "severity": "minor",
-"should_say": "The Northern Eagle went on to Zenith, breaking its journey briefly in Therunin alongside the Valiant Pegasus."
+"should_say": "The vates foretold that this would be the worst season, and the last at least for now."
 }
 ],
-"src": "39e9615769b08ba4",
+"src": "1f7d687c2c0d4383",
 "verdict": "minor"
 },
 "fight:c|383YE Autumn|Feroz": {
@@ -14212,72 +14219,57 @@
 },
 "fight:c|383YE Summer|Brocéliande": {
 "claims": 16,
-"date": "2026-12-12",
-"hash": "4333f9757843d817",
+"date": "2026-12-14",
+"hash": "e8247b57a165d61a",
 "problems": [
 {
-"claim": "The Highguard army of the Citadel Guard",
+"claim": "Result: Inconclusive ... The defenders held the line through a grinding struggle in which neither side won a decisive result.",
 "kind": "unsupported",
-"material": "The material names only \"Nicassia Avicia of Phoenix Reach, General of the Citadel Guard\" and never says which nation the Citadel Guard belongs to.",
+"material": "The report says only \"Each season it becomes a little more difficult to hold it back; to keep the safe places safe. This season is no different.\" It gives no outcome. Later text says only \"The Empire has endured nine months already.\" Neither says the result was indecisive.",
 "severity": "minor",
-"should_say": "The Citadel Guard, under General Nicassia Avicia of Phoenix Reach, marched to defend the Broch and Elerael."
-},
-{
-"claim": "The Citadel Guard and the volunteer warbands kept the steadings of the free regions from being overrun",
-"kind": "unsupported",
-"material": "The report says only \"Each season it becomes a little more difficult to hold it back; to keep the safe places safe. This season is no different.\" The later page adds \"The Empire has endured nine months already.\" Nothing says the steadings were kept from being overrun.",
-"severity": "minor",
-"should_say": "The defenders continued to hold back the vallorn, and the Empire endured into the following season."
+"should_say": "The vallorn's push grew harder to contain, but the defenders endured. Do not describe the result as a struggle in which neither side won a decisive result."
 }
 ],
-"src": "b26ccdab533d0795",
+"src": "e90137cc136c59e6",
 "verdict": "minor"
 },
 "fight:c|383YE Summer|Feroz": {
 "claims": 22,
-"date": "2026-12-12",
-"hash": "c2bd42e92e6ee0ee",
+"date": "2026-12-14",
+"hash": "db943bd58e04ed00",
 "problems": [
 {
-"claim": "The Strong Reeds and the Quiet Step, under Brennos Brackensong, marched into Feroz",
-"kind": "unsupported",
-"material": "Brennos Brackensong is signed only as \"General of the Quiet Step\"; the Strong Reeds' general is \"Jack Flint, General of the Strong Reeds\". Nothing places the Strong Reeds under Brennos.",
+"claim": "The Grendel replaced the commanders who had favoured raiding",
+"kind": "overstated",
+"material": "\"Perhaps their magicians recognised the whisper of subtle Autumn magic... more likely the commanders who set their forces to raiding instead of conquering... have been replaced.\"",
 "severity": "minor",
-"should_say": "The Strong Reeds and the Quiet Step (the latter under Brennos Brackensong) marched into Feroz to defend the Freeborn."
+"should_say": "The Grendel commanders who had favoured raiding were likely replaced."
+},
+{
+"claim": "while the Quiet Step dispersed among the Marchers to poison water, burn supplies and strike at Grendel captains",
+"kind": "unsupported",
+"material": "This appears only as Brennos Brackensong's orders: \"Disperse amongst our Marcher allies, find the Grendel captains... Poison their water, burn their supplies.\" The report of the fighting itself is cut off before describing what the Quiet Step did.",
+"severity": "minor",
+"should_say": "Brennos Brackensong ordered the Quiet Step to disperse among the Marchers, poison water, burn supplies and hunt Grendel captains."
+},
+{
+"claim": "The Grendel sought to dominate the whole Freeborn coast",
+"kind": "overstated",
+"material": "\"moving to complete their dominance of the coastal regions by capturing Fontargenta\"; \"The orcs control most of the Freeborn coast\"",
+"severity": "minor",
+"should_say": "The Grendel sought to complete their dominance of Feroz's coastal regions by taking Fontargenta."
 }
 ],
-"src": "05f2c91c1d08777d",
+"src": "b8f6365e2ae9aa0c",
 "verdict": "minor"
 },
 "fight:c|383YE Summer|Liathaven": {
 "claims": 22,
-"date": "2026-12-12",
-"hash": "c670ce097cc29725",
-"problems": [
-{
-"claim": "the first such great victory over it in living memory",
-"kind": "unsupported",
-"material": "\"The Empire has not assailed the vallorn directly in living memory. The last great victory was the cleansing of Miaren... There have been smaller victories since - a region claimed here and there\"",
-"severity": "minor",
-"should_say": "The Empire's first direct assault on the vallorn in living memory."
-},
-{
-"claim": "one that brings Liathaven's vallorn closer to the brink",
-"kind": "overstated",
-"material": "\"if the Empire can win in Liathaven they will bring it close to the brink - as close as Hercynia in the far north\"",
-"severity": "minor",
-"should_say": "A victory in Liathaven could bring the vallorn close to the brink."
-},
-{
-"claim": "The rest of Liathaven beyond the Imperial-held regions remains in Jotun hands.",
-"kind": "overstated",
-"material": "\"the orcs controlled the rest of the territory - or at least as much of it as was not in the grip of the vallorn\"; \"territory itself remains Jotun\"",
-"severity": "minor",
-"should_say": "Liathaven as a territory remains in Jotun hands, though much of it is still in the vallorn's grip."
-}
-],
-"src": "55b811719886bff4",
-"verdict": "minor"
+"date": "2026-12-14",
+"hash": "a4097e1ad1ea61f5",
+"problems": [],
+"src": "882f1cf0af2ceec7",
+"verdict": "ok"
 },
 "fight:c|383YE Summer|Reikos": {
 "claims": 24,
@@ -14304,20 +14296,12 @@
 "verdict": "minor"
 },
 "fight:c|383YE Summer|The Barrens": {
-"claims": 16,
-"date": "2026-12-12",
-"hash": "ca701bb95b982b1c",
-"problems": [
-{
-"claim": "Result: Partial success",
-"kind": "unsupported",
-"material": "The material gives no outcome for the campaign. The Winds of War describe the invasion and the Mission of Mercy, but nothing shown says whether Dawnguard was taken or how successful the invasion was overall.",
-"severity": "minor",
-"should_say": "A result supported by the report, without labelling the campaign a partial success unless the material states its outcome."
-}
-],
-"src": "01bce20a3dfb63bd",
-"verdict": "minor"
+"claims": 22,
+"date": "2026-12-14",
+"hash": "5b2721a251164f3e",
+"problems": [],
+"src": "1253d9469aa62645",
+"verdict": "ok"
 },
 "fight:c|383YE Winter|Bregasland": {
 "claims": 24,
@@ -14388,48 +14372,12 @@
 "verdict": "minor"
 },
 "fight:c|383YE Winter|Liathaven": {
-"claims": 14,
-"date": "2026-12-12",
-"hash": "cfac6b2629c90b09",
-"problems": [
-{
-"claim": "On one side stood the Imperial defenders of Liathaven, the Navarr above all.",
-"kind": "unsupported",
-"material": "The map record says only \"Liathaven: lost, now held by Uncontrolled from Navarr\". The list of mostly Navarr defenders belongs to the Hercynia report, not Liathaven.",
-"severity": "minor",
-"should_say": "The Navarr lost Liathaven; name no defenders beyond that."
-},
-{
-"claim": "Against them were the vallornspawn and ettercaps of the vallorn, stirred up by the Heirs of Terunael, Navarr and foreign sympathisers who serve Yaw'nagrah.",
-"kind": "unsupported",
-"material": "For Liathaven the material gives only \"heirs of Terunael rouse vallornspawn across the territory\". The ettercaps, Varushkan cabalists and \"folk from even farther afield… Yaw'nagrah\" are all described in Hercynia.",
-"severity": "minor",
-"should_say": "Against them were vallornspawn roused by the Heirs of Terunael."
-},
-{
-"claim": "Their agents used betrayal, sabotage, assassination, deception and corrupt Spring magic to weaken the defenders and clear the way for the vallornspawn.",
-"kind": "unsupported",
-"material": "These methods are reported for Hercynia (\"They seek to use betrayal, sabotage, assassination, and deception to weaken the defenders\"; Rivers Run Red in Hercynia's waters). Nothing ties them to Liathaven.",
-"severity": "minor",
-"should_say": "Leave these methods out, or say they were seen in Hercynia that season."
-},
-{
-"claim": "The Heirs of Terunael set out to wake the slumbering vallorns.",
-"kind": "unsupported",
-"material": "The material says the Heirs \"roused\" the vallorn of Hercynia and roused vallornspawn across Liathaven. It does not describe an aim to wake vallorns in general.",
-"severity": "minor",
-"should_say": "The Heirs of Terunael roused vallornspawn across Liathaven."
-},
-{
-"claim": "control of Liathaven passed back to the vallorn / left uncontrolled and in the grip of the vallorn / gains lost to the vallorn",
-"kind": "unsupported",
-"material": "\"Liathaven: lost, now held by Uncontrolled from Navarr\"; \"Imperial gains lost.\" Nothing says the vallorn holds the territory or held it before.",
-"severity": "minor",
-"should_say": "The Imperial gains were lost and Liathaven is now uncontrolled."
-}
-],
-"src": "f80088a35eb2aa67",
-"verdict": "minor"
+"claims": 15,
+"date": "2026-12-14",
+"hash": "2c4d1160c60bb715",
+"problems": [],
+"src": "626cdb9e247dbf7c",
+"verdict": "ok"
 },
 "fight:c|383YE Winter|Skarsind": {
 "claims": 24,
@@ -14440,40 +14388,19 @@
 "verdict": "ok"
 },
 "fight:c|383YE Winter|Therunin": {
-"claims": 16,
-"date": "2026-12-12",
-"hash": "8a99299fdf430012",
+"claims": 15,
+"date": "2026-12-14",
+"hash": "26db2344a0d48c61",
 "problems": [
 {
-"claim": "Result: Inconclusive / The fighting cost the defenders dearly without a decisive outcome.",
+"claim": "Therunin, like neighbouring Hercynia, had to be held against both threats.",
 "kind": "unsupported",
-"material": "The report gives casualties and rewards (\"The Valiant Pegasus has suffered casualties\"; units suffer \"a reduction to their effective fighting strength\") but says nothing about whether the defence succeeded or was indecisive.",
+"material": "The material reports the Protect Hercynia and Protect Therunin actions side by side but never says the two territories border each other.",
 "severity": "minor",
-"should_say": "Describe the losses without calling the outcome indecisive or inconclusive."
-},
-{
-"claim": "Many who fought carried away lingering wounds from ettercaps, the influence of the vallorn, and curses laid by the Heirs of Terunael.",
-"kind": "overstated",
-"material": "\"Every character whose military unit participated ... may have suffered a lingering injury.\"",
-"severity": "minor",
-"should_say": "Those who fought may have suffered lingering wounds from ettercaps, vallorn influence and possibly curses of the Heirs of Terunael."
-},
-{
-"claim": "The Valiant Pegasus held Therunin",
-"kind": "unsupported",
-"material": "The material only says units supported the Valiant Pegasus in the Protect Therunin action and that it \"has suffered casualties\"; nothing says it held the territory.",
-"severity": "minor",
-"should_say": "The Valiant Pegasus fought to protect Therunin."
-},
-{
-"claim": "The so-called Heirs of Terunael had roused the vallorn to a vicious wakefulness, and its creatures were spilling out to strike at the people of the forest territories.",
-"kind": "unsupported",
-"material": "\"the vallorn of Hercynia last stirred ... the Heirs of Terunael have roused it\"; \"As abominations spill out of Deer's Folly\" — the report describes Hercynia, not forest territories generally or Therunin's vallorn.",
-"severity": "minor",
-"should_say": "The Heirs of Terunael had roused the vallorn of Hercynia, and vallornspawn threatened the region, with Imperial forces protecting Therunin."
+"should_say": "Therunin, like Hercynia, had to be held against both threats."
 }
 ],
-"src": "732baa3aaea79381",
+"src": "31ac7711a4fcc02f",
 "verdict": "minor"
 },
 "fight:c|383YE Winter|Zenith": {
@@ -14514,33 +14441,19 @@
 "verdict": "minor"
 },
 "fight:c|384YE Autumn|Sermersuaq": {
-"claims": 24,
-"date": "2026-12-12",
-"hash": "785d3270a62768f7",
+"claims": 22,
+"date": "2026-12-14",
+"hash": "570224ae2f9f9a7c",
 "problems": [
 {
-"claim": "The Wintermark Bloodcloaks (Lofyn Blood-cloak) and the Dawnish Drakes (Hal Talbot) and Green Shield (Iron Osric)",
-"kind": "unsupported",
-"material": "The material never gives the Green Shield's nation. Iron Osric speaks of the Winterfolk and of 'a Suaq refugee who gave her life for our home', which does not suggest Dawn.",
-"severity": "minor",
-"should_say": "Name the Green Shield (Iron Osric) without grouping it with the Dawnish Drakes, e.g. 'the Wintermark Bloodcloaks and the Green Shield, with the Dawnish Drakes'."
-},
-{
-"claim": "prompting a battle to save the Thule warlocks",
-"kind": "unsupported",
-"material": "The material only offers this: 'If the Empire wishes to prevent their new ally from being massacred... they will need to stop the ritual'. It gives no result for that battle.",
-"severity": "minor",
-"should_say": "Say that it offered Imperial heroes a chance to stop the ritual and save the Thule warlocks, not that a battle was fought."
-},
-{
-"claim": "guided the armies through hidden ways and helped the Suaq ambush Jotun champions",
+"claim": "As they retreated, a Jotun force struck at the Thule encampment at Vankileiri, seeking to unleash the heralds of Hayaak upon the warlocks there.",
 "kind": "overstated",
-"material": "'the hylje... offer their aid to the armies of the alliance... their scouts are keen eyed and know hidden ways to move through the lakes, and they possess subtle magic that hides their friends and makes it easier for their Suaq cousins to locate and ambush the champions of the Jotun'",
+"material": "\"a veteran force of Jotun kirkja and hundreds of human yegarra are making swift progress towards the huge Thule encampment at Vankileiri... the Jotun are attempting to perform a ritual\"",
 "severity": "minor",
-"should_say": "Say that the hylje offered their aid, with scouts who knew hidden ways through the lakes and magic that made it easier for the Suaq to locate and ambush Jotun champions."
+"should_say": "As they retreated, a Jotun force made for the Thule encampment at Vankileiri, seeking to unleash the heralds of Hayaak upon the warlocks there."
 }
 ],
-"src": "8b605f1c92b03fef",
+"src": "d724a1d69823b468",
 "verdict": "minor"
 },
 "fight:c|384YE Autumn|Zenith": {
@@ -14698,19 +14611,26 @@
 "verdict": "minor"
 },
 "fight:c|384YE Winter|Mitwold": {
-"claims": 16,
-"date": "2026-12-12",
-"hash": "a1390ce4b4c11650",
+"claims": 20,
+"date": "2026-12-14",
+"hash": "54080e5045880676",
 "problems": [
 {
-"claim": "Lil' Sykes offered to guide Imperial heroes against her treacherous relative.",
-"kind": "overstated",
-"material": "\"She has offered to lead her 'real Marcher family' to an area where marshlings are still known to inhabit\" — her offer was a plan to thwart the Jotun by rousing Old Marjoram, not to lead heroes against Bushel.",
+"claim": "Bushel Sykes stayed free, spreading loyalty to the Fishers with stolen liao",
+"kind": "contradicted",
+"material": "\"he's been going from household to household with stolen liao, sowing the seeds of Loyalty wherever he finds someone who shares his views about the Empire. By all accounts Bushel is no great friend of the Fishers or the Jotun, but while he may not like them he absolutely despises the Empire.\"",
 "severity": "minor",
-"should_say": "Lil' Sykes revealed her relative's treason and offered to guide Imperial heroes to Sot's 'Ole, where the marshlings still live."
+"should_say": "Bushel Sykes stayed free, using stolen liao to spread his hatred of the Empire from household to household."
+},
+{
+"claim": "Imperial heroes were offered a chance to stop it at Sot's 'Ole, either by using rough music to rouse the ancient marshwalker Old Marjoram against the causeway or by capturing Bushel Sykes at the Oathstone.",
+"kind": "overstated",
+"material": "Rousing Old Marjoram: \"Success will prevent the Jotun moving armies along the causeway into Mitwold\". Arresting Bushel: \"Capture Bushel Sykes, and bring him back to Anvil to face justice... it will send a clear message to those considering siding with Mathilda Fisher\". Nothing says capturing him would stop the causeway.",
+"severity": "minor",
+"should_say": "Imperial heroes were offered a chance to stop it at Sot's 'Ole by using rough music to rouse the ancient marshwalker Old Marjoram against the causeway. They could instead capture the traitor Bushel Sykes at the Oathstone to send a message to would-be collaborators."
 }
 ],
-"src": "e95dd490ce4a26f4",
+"src": "2f192e8afd3131d7",
 "verdict": "minor"
 },
 "fight:c|384YE Winter|Zenith": {
@@ -14811,18 +14731,18 @@
 },
 "fight:c|385YE Summer|Spiral": {
 "claims": 24,
-"date": "2026-12-12",
-"hash": "fb3298dd828a435f",
+"date": "2026-12-14",
+"hash": "0dd13a7fff4ca790",
 "problems": [
 {
-"claim": "advanced through Ossuary, Ankra, Cinion and Ateri against little resistance, with a few brief skirmishes against Salt Lord loyalists and some uneasy Urizeni",
-"kind": "overstated",
-"material": "\"Here, they meet the first Urizeni and their welcome is... mixed... Others maintain poise, but cannot completely conceal their anger, their frustration.\" The material gives no sign that the Urizeni resisted or fought the Wolves.",
+"claim": "Against them stood scattered pockets of orcs loyal to the Salt Lords, Lamhaich family holdouts at the Legacy, and the maddened wretches of Screed.",
+"kind": "unsupported",
+"material": "\"it's clear there has been recent fighting here... some of the Lamhaich family were stubborn enough to try fighting. It didn't take long to introduce them to the reality of the new regime.\" The Lamhaich fighting had already ended, against Kaliact's orcs, before the Wolves reached the Legacy.",
 "severity": "minor",
-"should_say": "The Wolves advanced against little resistance, with a few brief skirmishes against Salt Lord loyalists, and the Urizeni they met gave them a mixed welcome."
+"should_say": "Against them stood scattered pockets of orcs loyal to the Salt Lords and the maddened wretches of Screed. Kaliact's supporters had already put down Lamhaich family resistance at the Legacy before the Wolves arrived."
 }
 ],
-"src": "2cb8cd328aba1b83",
+"src": "5f8a20a1187cb56a",
 "verdict": "minor"
 },
 "fight:c|385YE Summer|The Barrens": {
@@ -14831,20 +14751,12 @@
 "verdict": "unchecked"
 },
 "fight:c|385YE Winter|Bastion": {
-"claims": 24,
-"date": "2026-12-12",
-"hash": "7bb165eb24da4f4c",
-"problems": [
-{
-"claim": "Title: The Winnowers take Sybella Cross",
-"kind": "overstated",
-"material": "\"the heralds of Day slaughtered their way to capturing the White Tower in Bastion\"; \"the defenders closest to the White Tower are soon overwhelmed\"; the scions spread \"in a widening ring with the new White Tower at its heart\". Nothing says the whole of Sybella Cross was taken.",
-"severity": "minor",
-"should_say": "The Winnowers take the White Tower"
-}
-],
-"src": "532d78a6bb41a87a",
-"verdict": "minor"
+"claims": 20,
+"date": "2026-12-14",
+"hash": "130a3bf6d4a9af0e",
+"problems": [],
+"src": "e457be09ea12e2e8",
+"verdict": "ok"
 },
 "fight:c|385YE Winter|Bregasland": {
 "claims": 16,
@@ -14907,19 +14819,19 @@
 "verdict": "minor"
 },
 "fight:c|385YE Winter|Segura": {
-"claims": 16,
-"date": "2026-12-12",
-"hash": "a0fb4f8a51d1bb50",
+"claims": 20,
+"date": "2026-12-14",
+"hash": "1a83d925f5755955",
 "problems": [
 {
-"claim": "Weeks after other Cold Sun heralds overwhelmed the Cerevado Nets and stole a bounty of ilium",
+"claim": "They faced the Fire Beacon, an army of Cold Sun scions led by archons who burn with a cold blue flame.",
 "kind": "unsupported",
-"material": "\"an army of scions emerged in Segura. The heralds struck fast... overwhelming the defenders of the barely established Cerevado Nets and stealing a bounty of ilium... what the presence of that ominously named army might mean.\" followed directly by \"The Fire Beacon is in Burnish.\" Nothing says it was a different army, or gives the timing between the raid and the march.",
+"material": "\"Each archon of the Fire Beacon seems to bear an ember of oblivion at their heart... a cold blue aura burns around them.\" The material never says the archons lead the army.",
 "severity": "minor",
-"should_say": "After an army of Cold Sun scions, apparently the Fire Beacon itself, overwhelmed the Cerevado Nets and stole a bounty of ilium, the Fire Beacon emerged…"
+"should_say": "They faced the Fire Beacon, an army of Cold Sun scions whose archons burn with a cold blue flame."
 }
 ],
-"src": "48877a8f2f7ddfe9",
+"src": "d2150f106886d55d",
 "verdict": "minor"
 },
 "fight:c|385YE Winter|Skallahn": {
