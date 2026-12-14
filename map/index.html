@@ -1569,7 +1569,7 @@ function init(D) {
   // `fresh`: the map hasn't changed, only where it sits, so the old picture stays usable until the new one is ready
   // It waits for a pause of a second and a half (gestures often follow each other more closely) and for the browser to be idle.
   const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 2000 }) : f => setTimeout(f, 0);
-  function bakeSoon(fresh) { if (!bakes) return; if (!fresh) { bake.ok = false; bake.gen++; } clearTimeout(bake.timer); bake.timer = setTimeout(() => idle(bakeNow), 1500); }
+  function bakeSoon(fresh) { if (!bakes) return; if (!fresh) { bake.ok = false; bake.gen++; if (bake.wrap) delete bake.wrap.dataset.ready; } clearTimeout(bake.timer); bake.timer = setTimeout(() => idle(bakeNow), 1500); }
   function bakeNow() {
     if (ptrs.size || layer || bake.busy || document.hidden) { bakeSoon(true); return; }
     const b = svg.getBoundingClientRect(); if (!b.width || !b.height) return;
@@ -1601,7 +1601,7 @@ function init(D) {
         if (!bake.wrap) { bake.wrap = document.createElement("div"); bake.wrap.className = "bake"; bake.wrap.hidden = true; svg.after(bake.wrap); }
         bake.wrap.replaceChildren(...canvases);
         Object.assign(bake.wrap.style, { left: svg.offsetLeft + "px", top: svg.offsetTop + "px", width: b.width + "px", height: b.height + "px", transformOrigin: `${ox}px ${oy}px` });
-        Object.assign(bake, { ok: true, view, m, w: b.width, h: b.height });
+        Object.assign(bake, { ok: true, view, m, w: b.width, h: b.height }); bake.wrap.dataset.ready = "1";  // for the tests
         return;
       }
       const shot = shots[canvases.length];
