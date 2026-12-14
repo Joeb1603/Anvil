@@ -68,8 +68,10 @@ a { color: var(--accent); }
   will-change: transform; overflow: visible; }  /* its own layer, slid as a picture while fingers move it; land just off
   screen is drawn too, so a drag shows it rather than an empty edge (the frame around the map still clips it) */
 #map.drag { cursor: grabbing; }
-.bake { position: absolute; pointer-events: none; will-change: transform; }  /* the baked picture moved while fingers move the map */
-.bake[hidden] { display: none; }
+/* the baked picture moved while fingers move the map. It stays on the page, see-through, between gestures, so the
+   phone already holds it on its graphics chip when a finger lands (showing it is then only a change of opacity). */
+.bake { position: absolute; pointer-events: none; will-change: transform, opacity; opacity: 0; }
+.bake.on { opacity: 1; }
 @media (pointer: coarse) { #map { overflow: hidden; } }  /* the picture already covers land past the edge */
 #map:focus { outline: none; }
 #map:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -1522,11 +1524,12 @@ function init(D) {
     layer = { rect: svgRect || (svgRect = svg.getBoundingClientRect()), k: st.k, x: st.x, y: st.y };
     const b = layer.rect; layer.m = Math.min(b.width / vw, b.height / vh);
     if (touchGesture && bake.ok && bake.w === b.width && bake.h === b.height) {
-      layer.baked = true; bake.wrap.hidden = false; svg.style.visibility = "hidden";
+      // the live map goes see-through rather than hidden, so it still receives the finger's movements
+      layer.baked = true; bake.wrap.classList.add("on"); svg.style.opacity = "0";
     } else svg.style.transformOrigin = `${(b.width - vw * layer.m) / 2}px ${(b.height - vh * layer.m) / 2}px`; };
   const endLayer = () => { if (!layer) return;
     const baked = layer.baked; layer = null;
-    if (baked) { bake.wrap.hidden = true; bake.wrap.style.transform = ""; svg.style.visibility = ""; }
+    if (baked) { bake.wrap.classList.remove("on"); bake.wrap.style.transform = ""; svg.style.opacity = ""; if (!bake.ok) bake.wrap.replaceChildren(); }
     svg.style.transform = ""; transformMap();
     if (baked && bake.view.k === st.k) {
       // a drag: the picture is still right, but make it again around the new view if little of it is left past the edge
@@ -1562,7 +1565,8 @@ function init(D) {
   // `fresh`: the map hasn't changed, only where it sits, so the old picture stays usable until the new one is ready
   // It waits for a pause of a second and a half (gestures often follow each other more closely) and for the browser to be idle.
   const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 2000 }) : f => setTimeout(f, 0);
-  function bakeSoon(fresh) { if (!bakes) return; if (!fresh) { bake.ok = false; bake.gen++; if (bake.wrap) delete bake.wrap.dataset.ready; } clearTimeout(bake.timer); bake.timer = setTimeout(() => idle(bakeNow), 1500); }
+  // An out-of-date picture is let go at once, to free its memory.
+  function bakeSoon(fresh) { if (!bakes) return; if (!fresh) { bake.ok = false; bake.gen++; if (bake.wrap) { delete bake.wrap.dataset.ready; if (!layer?.baked) bake.wrap.replaceChildren(); } } clearTimeout(bake.timer); bake.timer = setTimeout(() => idle(bakeNow), 1500); }
   function bakeNow() {
     if (ptrs.size || layer || bake.busy || document.hidden) { bakeSoon(true); return; }
     const b = svg.getBoundingClientRect(); if (!b.width || !b.height) return;
@@ -1591,7 +1595,7 @@ function init(D) {
       if (!still()) { bake.busy = false; bakeSoon(gen === bake.gen); return; }
       if (canvases.length === shots.length) {
         bake.busy = false;
-        if (!bake.wrap) { bake.wrap = document.createElement("div"); bake.wrap.className = "bake"; bake.wrap.hidden = true; svg.after(bake.wrap); }
+        if (!bake.wrap) { bake.wrap = document.createElement("div"); bake.wrap.className = "bake"; bake.wrap.setAttribute("aria-hidden", "true"); svg.after(bake.wrap); }
         bake.wrap.replaceChildren(...canvases);
         Object.assign(bake.wrap.style, { left: svg.offsetLeft + "px", top: svg.offsetTop + "px", width: b.width + "px", height: b.height + "px", transformOrigin: `${ox}px ${oy}px` });
         Object.assign(bake, { ok: true, view, m, w: b.width, h: b.height }); bake.wrap.dataset.ready = "1";  // for the tests
@@ -1617,7 +1621,7 @@ function init(D) {
   }
   if (bakes) {
     // any change to what the map shows, other than where it sits, makes the picture out of date
-    new MutationObserver(recs => { if (recs.some(r => !(r.target === vp && r.attributeName === "transform") && !(r.target === svg && r.attributeName === "style"))) bakeSoon(); })
+    new MutationObserver(recs => { if (recs.some(r => !(r.target === vp && r.attributeName === "transform") && !(r.target === svg && (r.attributeName === "style" || r.attributeName === "class")))) bakeSoon(); })
       .observe(svg, { subtree: true, attributes: true, childList: true, characterData: true });
     new MutationObserver(() => bakeSoon()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-cb"] });
     addEventListener("resize", () => bakeSoon());

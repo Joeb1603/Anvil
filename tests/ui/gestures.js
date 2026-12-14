@@ -81,8 +81,8 @@ fs.mkdirSync(OUT, { recursive: true });
     const during = () => p.evaluate(() => { const w = document.querySelector('.bake'), m = document.querySelector('#map').getBoundingClientRect();
       const cs = [...w.querySelectorAll('canvas')].map(c => c.getBoundingClientRect());
       const covers = cs.some(r => r.left <= m.left + 1 && r.top <= m.top + 1 && r.right >= m.right - 1 && r.bottom >= m.bottom - 1);
-      return { shown: !w.hidden, liveHidden: document.querySelector('#map').style.visibility === 'hidden', covers }; });
-    const after = () => p.evaluate(() => ({ shown: !document.querySelector('.bake').hidden, liveHidden: document.querySelector('#map').style.visibility === 'hidden' }));
+      return { shown: w.classList.contains('on'), liveHidden: document.querySelector('#map').style.opacity === '0', covers }; });
+    const after = () => p.evaluate(() => ({ shown: document.querySelector('.bake').classList.contains('on'), liveHidden: document.querySelector('#map').style.opacity === '0' }));
     await p.evaluate(() => { window.__f = []; });
     const bakedGesture = async (name, start, moves) => {
       await touch('touchStart', start); for (const m of moves.slice(0, -5)) await touch('touchMove', m);
@@ -95,6 +95,8 @@ fs.mkdirSync(OUT, { recursive: true });
       const g = `${OUT}/gesture_${shots.length + 1}_${name}_after.png`; await p.screenshot({ path: g }); shots.push(g);
     };
     await bakedGesture('baked_drag', [[cx, cy]], Array.from({ length: 25 }, (_, i) => [[cx - 6 * (i + 1), cy + 3 * (i + 1)]]));
+    // a drag only moves the map: the picture stays usable (it was once thrown away by the drag itself)
+    if (!(await baked())) problems.push('baked_drag: the picture was thrown away by a plain drag');
     for (let t = 0; t < 80 && !(await baked()); t++) await p.waitForTimeout(100);
     await p.waitForTimeout(2500);  // a picture for the new view
     await bakedGesture('baked_pinch_out', [[cx - 120, cy], [cx + 120, cy]], Array.from({ length: 25 }, (_, i) => [[cx - 120 + 3.6 * (i + 1), cy], [cx + 120 - 3.6 * (i + 1), cy]]));

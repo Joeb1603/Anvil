@@ -192,7 +192,10 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     shown and moved, which phones' graphics chips do without redrawing anything, so a drag never waits for land to
     be drawn. The live map comes back when the fingers lift. Mid-gesture the picture is a little soft and names
     stretch with it. Any change to what the map shows (season, selection, theme, a zoom) makes a new picture; until
-    it's ready, gestures slide the live map as above. If the picture can't be made, nothing changes.
+    it's ready, gestures slide the live map as above. If the picture can't be made, nothing changes. Between
+    gestures the picture stays on the page, see-through, so the phone already holds it when a finger lands, and the
+    live map goes see-through (not hidden) during a gesture so it keeps receiving the finger's movements. An
+    out-of-date picture is let go at once, to free its memory.
   After zooming, names, counts and line widths are laid out again a tenth of a second after motion stops, and never while fingers are still on it (on a slow phone a single
   frame can outlast the tenth of a second). A pinch follows the midpoint of your fingers as well as their distance.
   Small movements add up to a drag, and releasing a drag or pinch leaves the selected place alone.
