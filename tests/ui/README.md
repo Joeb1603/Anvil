@@ -7,9 +7,11 @@ misses. Serve the map first, then run a check:
     node tests/ui/card_links.js            # exits non-zero if anything fails
 
 - `card_links.js` opens the card for every territory and Imperial nation, on a desktop and a phone screen,
-  follows every place link in it (a town's link opens its region, and the card must say where the town is), and checks that the card shows the place clicked, that the place is
+  opens Events and checks the number of cards against the heading (up to the 40-event preview limit).
+  It expands Read more and Key history, scrolls each distinct place link into view and checks that
+  the card shows the place clicked, that a town names its region, that the place is
   outlined, sits inside the visible part of the map (not under the card or sheet), is roughly centred and big
-  enough to see, and that the card's Back button returns to the card before. About 2,800 checks, a few minutes.
+  enough to see, and that the card's Back button returns to the card before. It reports event links separately so a loss of coverage is visible.
 
 - `gestures.js <outdir>` pinches and drags the map on a phone with real touch events, on a CPU slowed four times
   (a mid-range phone). It fails if the map stutters while fingers are on it (one frame in ten over 70 ms, or any

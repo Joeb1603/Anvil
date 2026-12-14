@@ -31,40 +31,79 @@ function check(expect) {  // runs in the page: where the outlined target sits re
   return problems;
 }
 
+// Events are built on the first toggle. Wait for the advertised preview and for the first season
+// download to populate Read more. All the starting cards use the same season.
+async function openEvents(page) {
+  const summary = page.locator('#peek > details > summary').filter({ hasText: /^Events / });
+  const count = Math.min(40, Number(/\((\d+)\)$/.exec(await summary.innerText())[1]));
+  await summary.click();
+  await page.waitForFunction(n => {
+    const fold = [...document.querySelectorAll('#peek > details[open]')].find(d => d.querySelector('summary').textContent.startsWith('Events '));
+    return fold && fold.querySelectorAll('.ev').length === n && (n ? fold.querySelector('.ev .more') : fold.querySelector('.empty'));
+  }, count);
+}
+
+// Back rebuilds the card, so expand its supporting text again before looking up each link.
+// Chromium can give elements in closed details an offsetParent even though they are hidden.
+function cardLinks(text) {
+  const card = document.querySelector('#peek');
+  const more = card.querySelector('.psum p:not([hidden]) .moreov');
+  if (more?.textContent === 'More') more.click();
+  for (const s of card.querySelectorAll('details:not([open]) > summary')) s.click();
+  const links = [...card.querySelectorAll('.plink')].filter(x =>
+    !x.closest('[hidden], details:not([open])') && x.checkVisibility({ visibilityProperty: true }));
+  if (text === undefined) return {
+    names: [...new Set(links.map(x => x.textContent))],
+    events: links.filter(x => x.closest('.ev')).length
+  };
+  const link = links.find(x => x.textContent === text);
+  if (!link) return null;
+  link.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const r = link.getBoundingClientRect();
+  if (!link.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))) return null;
+  const town = /^.+, in (.+)$/.exec(link.title || '');
+  link.click();
+  return town ? town[1] : '';
+}
+
 (async () => {
   const b = await chromium.launch(); let failures = 0, checks = 0;
   for (const [name, opts] of SCREENS) {
     const p = await b.newPage({ ...opts, reducedMotion: 'reduce' }); const errs = [];
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle');
+    // With reduced motion the camera settles on its next frame, even on a busy runner.
+    const cameraFrame = () => p.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
     const starts = await p.evaluate(() => [
       ...window.__ATLAS__.territories.filter(t => !t.sea).map(t => ({ kind: 't', name: t.name, t: t.name })),
       ...window.__ATLAS__.holders.filter(h => h.group === 'Imperial nations' && h.id !== 'The Empire').map(h => ({ kind: 'n', name: h.id }))]);
-    const bad = [];
+    const bad = []; let eventLinks = 0;
     for (const start of starts) {
-      await p.evaluate(t => { window.__atlas.closePeek(); window.__atlas.view(1, 0, 0); window.__atlas.peek(t); }, start); await p.waitForTimeout(80);
+      await p.evaluate(t => { window.__atlas.closePeek(); window.__atlas.view(1, 0, 0); window.__atlas.peek(t); }, start); await cameraFrame();
       const label = start.name;
       let pr = await p.evaluate(check, label); checks++;
       if (pr.length) { await p.waitForTimeout(700); pr = await p.evaluate(check, label); }
       if (pr.length) bad.push(`${label} (opened directly): ${pr.join('; ')}`);
-      const links = await p.evaluate(() => [...new Set([...document.querySelectorAll('#peek .plink')].filter(x => x.offsetParent).map(x => x.textContent))]);
-      for (const text of links.filter(t => t !== label)) {
-        // a town's link opens the town's own card, which outlines its region and says where it is
-        const town = await p.evaluate(t => { const x = [...document.querySelectorAll('#peek .plink')].find(y => y.offsetParent && y.textContent === t); if (!x) return null;
-          const m = /^.+, in (.+)$/.exec(x.title || ''); x.click(); return m ? m[1] : ''; }, text);
-        if (town === null) continue; await p.waitForTimeout(80);
+      await openEvents(p);
+      const { names, events } = await p.evaluate(cardLinks);
+      eventLinks += events;
+      for (const text of names.filter(t => t !== label)) {
+        const town = await p.evaluate(cardLinks, text);
+        if (town === null) { bad.push(`${label} → ${text}: link missing or obscured`); continue; }
+        await cameraFrame();
         pr = await p.evaluate(check, text); checks++;
         if (pr.length) { await p.waitForTimeout(700); pr = await p.evaluate(check, text); }  // the map may still be moving: a real problem stays
         if (town) { checks++; const sub = await p.evaluate(() => (document.querySelector('#peek .sub') || {}).textContent || '');
           if (!sub.includes(' in ' + town)) pr.push(`town card doesn't say it's in ${town} ("${sub}")`); }
         if (pr.length) bad.push(`${label} → ${text}: ${pr.join('; ')}`);
-        const back = await p.evaluate(() => { const x = document.querySelector('#peek .pback'); if (x) x.click(); return !!x; }); await p.waitForTimeout(60);
+        const back = await p.evaluate(() => { const x = document.querySelector('#peek .pback'); if (x) x.click(); return !!x; }); await cameraFrame();
         const now = await p.evaluate(() => document.querySelector('#peek h3').textContent);
         checks++; if (!back || now.replace(/[’‘]/g, "'") !== label.replace(/[’‘]/g, "'")) bad.push(`${label} → ${text}: Back went to "${now}"`);
       }
     }
-    failures += bad.length;
-    console.log(`\n${name}: ${bad.length} problems` + (errs.length ? `, page errors: ${errs.slice(0, 3).join(' | ')}` : ''));
+    if (!eventLinks) bad.push('No links found in Events');
+    failures += bad.length + errs.length;
+    console.log(`\n${name}: ${eventLinks} event links, ${bad.length} problems` + (errs.length ? `, page errors: ${errs.slice(0, 3).join(' | ')}` : ''));
     const by = {}; for (const x of bad) { const k = x.replace(/^.*?: /, '').replace(/\d+/g, 'N'); (by[k] = by[k] || []).push(x); }
     for (const [k, v] of Object.entries(by).sort((a, c) => c[1].length - a[1].length)) console.log(`  ${v.length} × ${k}   e.g. ${v.slice(0, 3).join(' / ')}`);
     await p.close();

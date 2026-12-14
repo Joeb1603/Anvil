@@ -412,6 +412,8 @@ details.hist.part { margin-top: 10px; }
   #htitle { font-family: var(--display); font-weight: 700; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .tabs button { padding: 7px 4px; min-height: 44px; }
   .crumb button, button.linkish { padding-block: 10px; margin-block: -10px; }  /* a bigger tap area, same look */
+  /* More and Less wrap within prose. Keep their tap area clear of links on the line above. */
+  button.moreov { padding-block: 0; margin-block: 0; line-height: 24px; }
   .towns button.town { padding: 10px 4px; margin: -10px -4px; }  /* town names too (their own rule zeroes the padding) */
   .back { padding-block: 8px; margin-bottom: 12px; }  /* a real button: taller, and clear of the line under it */
   .pbody { overflow: auto; overscroll-behavior: contain; padding-bottom: 24px; }
@@ -1492,7 +1494,7 @@ function init(D) {
     clearTimeout(paintT);
     paintT = setTimeout(() => {
       if (ptrs.size) return;
-      // Names are placed across the whole map. A pure pan just moves the existing layer.
+      // A pure pan moves the existing layer. Names scroll with the land and keep their positions.
       if (paintedZoom !== st.k) paint();
       else { refreshTip(); toHash(); }
     }, 90);
