@@ -157,6 +157,11 @@ async function tapInPlace(p, ph, sel) {
   ph ? await l.tap() : await l.click();
   anchor = { sel, text, top, nth, openFolds }; return text;
 }
+async function uncoverMapControls(p, phone) {
+  if (phone && await p.locator('#panel[data-sheet="full"]').count() && await p.evaluate(() => innerHeight > innerWidth))
+    await p.tap('#handle');
+}
+
 const ACTIONS = {
   // a town picked from a region's list opens as a page in the panel; a card is only for names in running text
   'open a town from Towns and places': async (p, ph) => {
@@ -196,8 +201,8 @@ const ACTIONS = {
   'next season': async p => { await p.click('#next'); return ''; },
   'previous season': async p => { await p.click('#prev'); return ''; },
   'pick a season from the list (phone)': async (p, ph) => { if (!ph) return null; await p.tap('#now'); await p.waitForTimeout(150); const n = await p.locator('#spick button').count(); const i = Math.floor(rnd() * n); await p.locator('#spick button').nth(i).scrollIntoViewIfNeeded(); await p.locator('#spick button').nth(i).tap(); return `#${i}`; },
-  'zoom in': async p => { await p.click('#zin'); await p.click('#zin'); return ''; },
-  'zoom out': async p => { await p.click('#zout'); return ''; },
+  'zoom in': async (p, ph) => { await uncoverMapControls(p, ph); await p.click('#zin'); await p.click('#zin'); return ''; },
+  'zoom out': async (p, ph) => { await uncoverMapControls(p, ph); await p.click('#zout'); return ''; },
   'drag the map': async (p, ph) => { const r = await p.evaluate(() => { const b = document.getElementById('map').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; });
     const dx = (rnd() - 0.5) * 300, dy = (rnd() - 0.5) * 250; await p.mouse.move(r[0], r[1]); await p.mouse.down(); await p.mouse.move(r[0] + dx, r[1] + dy, { steps: 6 }); await p.mouse.up(); return `by ${Math.round(dx)},${Math.round(dy)}`; },
   'Nations tab': async (p, ph) => { if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) await p.tap('#handle'); await p.click('#tab-holders'); return ''; },
@@ -206,7 +211,7 @@ const ACTIONS = {
   'search for a place': async (p, ph) => { const q = pick(['hol', 'wint', 'mourn', 'the c', 'dawn', 'reik', 'sky', 'wood']); if (ph) await p.tap('#ph-search'); await p.fill('#q', q); await p.waitForTimeout(150); await p.keyboard.press('Enter'); return q; },
   'search for an event': async (p, ph) => { const q = pick(['grendel', 'senate', 'jotun', 'winds of war', 'synod']); if (ph) await p.tap('#ph-search'); await p.fill('#q', q); await p.waitForTimeout(150); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); return q; },
   'change the label mode': async (p, ph) => { const m = pick(['auto', 'nations', 'territories', 'regions', 'none']); if (ph) { await p.tap('#ph-opts'); await p.waitForTimeout(100); } await p.click('#lab-' + m); if (ph) await p.tap('#ph-opts'); return m; },
-  'open the key and pick a nation': async (p, ph) => { if (ph) { await p.tap('#ph-key'); await p.waitForTimeout(150); } const n = await p.locator('#nk button:visible').count(); if (!n) return null; await p.locator('#nk button:visible').nth(Math.floor(rnd() * n)).click(); return ''; },
+  'open the key and pick a nation': async (p, ph) => { if (ph) { await uncoverMapControls(p, ph); await p.tap('#ph-key'); await p.waitForTimeout(150); } const n = await p.locator('#nk button:visible').count(); if (!n) return null; await p.locator('#nk button:visible').nth(Math.floor(rnd() * n)).click(); return ''; },
   'Escape': async p => { await p.keyboard.press('Escape'); return ''; },
   'change the theme': async (p, ph) => { const t = pick(['auto', 'light', 'dark']); if (ph) { await p.tap('#ph-opts'); await p.waitForTimeout(100); } await p.click('#theme-' + t);
     const on = await p.evaluate(() => document.documentElement.dataset.theme || 'auto'); if (ph) await p.tap('#ph-opts');

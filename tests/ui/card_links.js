@@ -87,6 +87,7 @@ function cardLinks(text) {
       await openEvents(p);
       const { names, events } = await p.evaluate(cardLinks);
       eventLinks += events;
+      if (names.includes(label)) bad.push(`${label}: the card links to itself`);
       for (const text of names.filter(t => t !== label)) {
         const town = await p.evaluate(cardLinks, text);
         if (town === null) { bad.push(`${label} → ${text}: link missing or obscured`); continue; }

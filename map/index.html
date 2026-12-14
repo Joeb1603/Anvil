@@ -1765,11 +1765,14 @@ function init(D) {
     }, 50);
   }
   function fillOnOpen(details, fill, parent) {
+    const owner = cardSelf;  // A later toggle still belongs to the original card or panel.
     let filled = false;
     const populate = () => {
       if (filled || !details.open || (parent && !parent.open)) return;
       filled = true;
-      fill(details);
+      const previous = cardSelf;
+      cardSelf = owner;
+      try { fill(details); } finally { cardSelf = previous; }
     };
     details.addEventListener("toggle", populate);
     if (parent) parent.addEventListener("toggle", populate);
