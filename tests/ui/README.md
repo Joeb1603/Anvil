@@ -7,14 +7,18 @@ misses. Serve the map first, then run a check:
     node tests/ui/card_links.js            # exits non-zero if anything fails
 
 - `card_links.js` opens the card for every territory and Imperial nation, on a desktop and a phone screen,
-  follows every place link in it (a town's link opens its region, and the card must say where the town is), and checks that the card shows the place clicked, that the place is
+  opens Events and checks the number of cards against the heading (up to the 40-event preview limit).
+  It expands Read more and Key history, scrolls each distinct place link into view and checks that
+  the card shows the place clicked, that a town names its region, that the place is
   outlined, sits inside the visible part of the map (not under the card or sheet), is roughly centred and big
-  enough to see, and that the card's Back button returns to the card before. About 2,800 checks, a few minutes.
+  enough to see, and that the card's Back button returns to the card before. It reports event links separately so a loss of coverage is visible.
 
 - `gestures.js <outdir>` pinches and drags the map on a phone with real touch events, on a CPU slowed four times
   (a mid-range phone). It fails if the map stutters while fingers are on it (one frame in ten over 70 ms, or any
-  over 400 ms), if the map doesn't zoom or move with the fingers, or if the names aren't laid out again within a
-  second of the fingers lifting. Saves a screenshot after each gesture; read them. About a minute.
+  over 400 ms), if the map doesn't zoom or move with the fingers, or if names disappear, reflow on a pure pan or fail to update within a
+  second after zooming. It also checks that moving two fingers together pans at the same zoom, a slow
+  drag keeps the selected place, and Search focuses the input inside the tap handler. Saves a screenshot after
+  each gesture; read them. About a minute.
 
 - `tour.js <outdir>` is a fixed tour of every kind of screen, with real clicks, on a desktop, a phone and in dark
   mode: the season overview from the top and with each fold open, the latest season, a nation (Key history
@@ -27,7 +31,8 @@ misses. Serve the map first, then run a check:
   sat apart from the events it filters. Both were visible in earlier screenshots, but only as thumbnails, and
   only the new feature in each was looked at closely. Check it wrote `<outdir>/report.json`. It also opens a campaign from the season's Military action, a battle and a
   skirmish from the season's lists, and a place from the battle's card, and fails unless each opens its fight card and
-  Back returns from the place to the fight.
+  Back returns from the place to the fight. When opening a place from the nation history or an event on a
+  phone, the tour checks that More clears the fade at the bottom of the card.
 
 - `explore.js <outdir> [steps] [seed]` is a wandering session: real taps, clicks, drags, searches, season
   changes, rotations, cards, tabs and the key, in a random (seeded) order on a phone and a desktop, the way

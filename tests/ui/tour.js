@@ -17,6 +17,11 @@ fs.mkdirSync(OUT, { recursive: true });
                               ['desktop-dark', { viewport: { width: 1400, height: 900 }, colorScheme: 'dark' }]]) {
     const ctx = await b.newContext({ ...opts, reducedMotion: 'reduce' }); const p = await ctx.newPage();
     p.on('pageerror', e => errors.push(`${name}: ${e.message}`));
+    const summaryRequests = [];
+    p.on('request', r => {
+      const path = new URL(r.url()).pathname;
+      if (/\/summaries\/s\d+\.json$/.test(path)) summaryRequests.push(path);
+    });
     const phone = name === 'phone'; let n = 0;
     const shot = async (what, sel, area = '#panel') => {
       if (sel) { const l = p.locator(sel).first(); if (await l.count()) await l.scrollIntoViewIfNeeded(); }
@@ -35,6 +40,9 @@ fs.mkdirSync(OUT, { recursive: true });
     const fold = async (title) => { const s = p.locator(`#pbody details > summary:has-text("${title}")`).first(); if (!(await s.count())) return false; await s.scrollIntoViewIfNeeded(); await s.click(); await p.waitForTimeout(300); return true; };
 
     await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
+    if (await p.locator('#pbody .ev').count() || summaryRequests.length) {
+      errors.push(`${name}: the closed Events fold loaded event cards or season summaries`);
+    }
     // the season overview, from the top, then each fold opened in turn
     await p.locator('button[aria-label="Previous season"]:visible').first().click(); await p.waitForTimeout(600); await sheet();
     await shot('season_top', '#pbody h2');
@@ -55,7 +63,13 @@ fs.mkdirSync(OUT, { recursive: true });
         if (!(await p.locator('#peek .ffacts').count())) errors.push(`${name}: a campaign in Military action didn't open its fight card`);
         await shot('season_campaign_card', null, '#peek'); await p.locator('#peek .x').click(); await p.waitForTimeout(500); await sheet(); } }
     await shot('season_summary_end', '#pbody .ssum .src');
-    for (const f of ['Battles', 'Skirmishes', 'Changes of control', 'Events']) if (await fold(f)) { await shot('season_' + f.toLowerCase().replace(/ /g, '_'), `#pbody details[open] > summary:has-text("${f}")`); await fold(f); }
+    for (const f of ['Battles', 'Skirmishes', 'Changes of control', 'Events']) if (await fold(f)) {
+      if (f === 'Events' && (!(await p.locator('#pbody .ev:visible').count()) || !summaryRequests.length)) {
+        errors.push(`${name}: opening Events didn't load the season's event cards and summaries`);
+      }
+      await shot('season_' + f.toLowerCase().replace(/ /g, '_'), `#pbody details[open] > summary:has-text("${f}")`);
+      await fold(f);
+    }
     // a battle and a skirmish open their fight cards, and a place in the card opens its own card with Back to the fight
     for (const [f, cls] of [['Battles', 'batt'], ['Skirmishes', 'skirm']]) if (await fold(f)) {
       const fb = p.locator(`#pbody .${cls} .fbtn`).first();
@@ -139,7 +153,20 @@ fs.mkdirSync(OUT, { recursive: true });
     const lit = async (where) => { const r = await p.evaluate(() => { const pk = document.getElementById('peek'), sl = document.querySelector('.selline'), pl = document.querySelector('.peekline');
         if (!pk.hidden && pl.getAttribute('d') && sl.getAttribute('d') && sl.getAttribute('d') !== pl.getAttribute('d') && getComputedStyle(sl).display !== 'none') return (pk.querySelector('h3') || {}).textContent; return null; });
       if (r) errors.push(`${name}: ${where}: the card shows ${r} but another place is still outlined`); };
-    const hop = async (what) => { await p.waitForTimeout(700); await lit(what); const file = `${OUT}/${name}_${String(++n).padStart(2, '0')}_journey_${what}.png`; await p.screenshot({ path: file }); shots.push(file); };
+    const hop = async (what) => {
+      await p.waitForTimeout(700); await lit(what);
+      // On a newly opened phone card, More must clear the fade before the reader scrolls.
+      if (phone && /^(2|8)_card_/.test(what)) {
+        const overlap = await p.locator('#peek').evaluate(card => {
+          const more = card.querySelector('p:not([hidden]) button.moreov');
+          if (card.hidden || !more) return 0;
+          const fade = parseFloat(getComputedStyle(card, '::after').height) || 0;
+          const bottom = card.getBoundingClientRect().top + card.clientTop + card.clientHeight;
+          return more.getBoundingClientRect().bottom - (bottom - fade);
+        });
+        if (overlap > 0) errors.push(`${name}: ${what}: More extends ${Math.ceil(overlap)}px into the card fade`);
+      }
+      const file = `${OUT}/${name}_${String(++n).padStart(2, '0')}_journey_${what}.png`; await p.screenshot({ path: file }); shots.push(file); };
     const tapLink = async (scope) => { const l = p.locator(`${scope} button.plink:visible`); const k = await l.count(); if (!k) return null;
       const b = l.nth(Math.min(k - 1, 2)); const t = (await b.textContent()).trim(); await b.scrollIntoViewIfNeeded();
       lastTop = await p.locator(scope.split(' ')[0]).evaluate(e => e.scrollTop); phone ? await b.tap() : await b.click(); return t; };

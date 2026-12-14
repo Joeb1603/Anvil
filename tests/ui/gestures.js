@@ -4,7 +4,7 @@
 //   - one frame in ten takes longer than 70 ms (the map stutters), or any frame takes longer than 400 ms;
 // or if, after the fingers lift,
 //   - the map didn't zoom or move as the fingers did;
-//   - the names haven't been laid out again within a second (none showing, or none redrawn since the fingers lifted).
+//   - names disappear, fail to reflow after a zoom, or unnecessarily reflow after a pure pan.
 // Saves a screenshot after each gesture (OUTDIR/gesture_*.png) and OUTDIR/report.json.
 const { chromium, devices } = require('playwright');
 const fs = require('fs');
@@ -20,16 +20,22 @@ fs.mkdirSync(OUT, { recursive: true });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const box = await p.locator('#map').boundingBox(), cx = box.x + box.width / 2, cy = box.y + box.height / 2;
   await p.evaluate(() => { window.__f = []; window.__down = 0;
-    addEventListener('touchstart', () => { window.__down = 1; }, true); addEventListener('touchend', () => { window.__down = 0; window.__redrawn = 0; }, true);
-    new MutationObserver(l => { if (!window.__down) window.__redrawn += l.length; }).observe(document.querySelector('#map'), { attributes: true, subtree: true, attributeFilter: ['style', 'x', 'y', 'transform'] });
+    addEventListener('touchstart', () => { window.__down = 1; window.__labels = window.__atlas.labels(); }, true);
+    addEventListener('touchend', () => { window.__down = 0; }, true);
     let t = performance.now(); const f = n => { if (window.__down) window.__f.push(n - t); t = n; requestAnimationFrame(f); }; requestAnimationFrame(f); });
   const view = () => p.evaluate(() => { const g = document.querySelector('#map .natline').parentNode, m = g.getScreenCTM();
     const names = [...document.querySelectorAll('#map text')].filter(e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0);
-    return { k: m.a, x: m.e, y: m.f, names: names.length, redrawn: window.__redrawn }; });
+    return { k: m.a, x: m.e, y: m.f, names: names.length, redrawn: window.__labels !== window.__atlas.labels(), labelZoom: window.__atlas.labels().k, zoom: window.__atlas.st.k }; });
   const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
   const pinch = async (d0, d1) => { await touch('touchStart', [[cx - d0, cy], [cx + d0, cy]]);
     for (let i = 1; i <= 25; i++) { const d = d0 + (d1 - d0) * i / 25; await touch('touchMove', [[cx - d, cy], [cx + d, cy]]); }
     await touch('touchEnd', []); };
+  const twoFingerPan = async () => {
+    const points = x => [[x - 30, cy], [x + 30, cy]];
+    await touch('touchStart', points(cx));
+    for (let i = 1; i <= 25; i++) await touch('touchMove', points(cx + 3 * i));
+    await touch('touchEnd', []);
+  };
   const drag = async (dx, dy) => { await touch('touchStart', [[cx, cy]]);
     for (let i = 1; i <= 25; i++) await touch('touchMove', [[cx + dx * i / 25, cy + dy * i / 25]]); await touch('touchEnd', []); };
   const problems = [], shots = [];
@@ -37,7 +43,8 @@ fs.mkdirSync(OUT, { recursive: true });
     const a = await view(); await act(); await p.waitForTimeout(1000); const z = await view();
     const why = expect(a, z); if (why) problems.push(`${name}: ${why}`);
     if (!z.names) problems.push(`${name}: no names showing a second after the fingers lifted`);
-    if (!z.redrawn) problems.push(`${name}: the names weren't laid out again after the fingers lifted`);
+    if (z.labelZoom !== z.zoom) problems.push(`${name}: stale label zoom`);
+    if (a.zoom === z.zoom && z.redrawn) problems.push(`${name}: labels rebuilt during a pure pan`);
     const f = `${OUT}/gesture_${shots.length + 1}_${name}.png`; await p.screenshot({ path: f }); shots.push(f); };
   const zoomed = more => (a, z) => (more ? z.k > a.k * 1.5 : z.k < a.k / 1.5) ? '' : `zoom went from ${a.k.toFixed(2)} to ${z.k.toFixed(2)}`;
   const moved = (a, z) => Math.hypot(z.x - a.x, z.y - a.y) > 60 ? '' : 'the map didn\'t follow the finger';
@@ -45,12 +52,40 @@ fs.mkdirSync(OUT, { recursive: true });
   await step('pinch_in_again', () => pinch(30, 150), zoomed(true));
   await step('drag', () => drag(150, 75), moved);
   await step('drag_back', () => drag(-150, -75), moved);
+  await step('two_finger_pan', twoFingerPan, (a, z) =>
+    z.x - a.x < 60 || Math.abs(z.k / a.k - 1) > .01 ? "the map didn't follow the midpoint at the same zoom" : '');
   await step('pinch_out', () => pinch(150, 30), zoomed(false));
   await step('pinch_out_again', () => pinch(150, 30), zoomed(false));
   const fr = (await p.evaluate(() => window.__f)).slice(1).sort((a, c) => a - c), q = x => fr[Math.floor(x * (fr.length - 1))];
   const stats = { frames: fr.length, median: q(0.5), p90: q(0.9), worst: q(1) };
   if (stats.p90 > 70) problems.push(`stutters while fingers are on the map: one frame in ten takes ${stats.p90.toFixed(0)} ms`);
   if (stats.worst > 400) problems.push(`a frame took ${stats.worst.toFixed(0)} ms while fingers were on the map`);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  // A long drag made of small movements should keep the selected place, just like a fast drag.
+  await p.locator('#zin').tap();
+  const land = await p.evaluate(() => {
+    const box = document.querySelector('#map').getBoundingClientRect();
+    for (let y = box.top + 120; y < box.bottom - 110; y += 10) {
+      for (let x = box.left + 60; x < box.right - 90; x += 10) {
+        if (document.elementFromPoint(x, y)?.matches('.cell') &&
+            document.elementFromPoint(x + 30, y) === document.elementFromPoint(x, y)) return { x, y };
+      }
+    }
+    throw new Error('No visible land for slow drag');
+  });
+  const seasonTitle = await p.locator('#htitle').textContent();
+  await p.mouse.click(land.x, land.y);
+  const title = await p.locator('#htitle').textContent();
+  if (title === seasonTitle) problems.push('could not select a place for the slow drag');
+  await p.mouse.move(land.x, land.y);
+  await p.mouse.down();
+  await p.mouse.move(land.x + 30, land.y, { steps: 30 });
+  await p.mouse.up();
+  if (await p.locator('#htitle').textContent() !== title) problems.push('slow drag changed the selected place');
+  // iOS requires focus in the tap's click handler to open its keyboard.
+  await p.evaluate(() => window.addEventListener('click', () => { window.searchFocused = document.activeElement.id === 'q'; }, { once: true }));
+  await p.locator('#ph-search').tap();
+  if (!await p.evaluate(() => window.searchFocused)) problems.push('search did not focus in the tap');
   if (errors.length) problems.push(`page errors: ${errors.slice(0, 3).join(' | ')}`);
   fs.writeFileSync(`${OUT}/report.json`, JSON.stringify({ stats, problems, shots }, null, 1));
   console.log(`frames while touching: ${stats.frames}, median ${stats.median.toFixed(0)} ms, p90 ${stats.p90.toFixed(0)} ms, worst ${stats.worst.toFixed(0)} ms`);
