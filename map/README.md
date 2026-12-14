@@ -187,12 +187,13 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   names and lines stretch with the picture until the fingers lift. Finger movements share one update per frame.
   Panning reuses the existing labels and borders.
   - **Phones bake the map into a picture.** On a touch screen, once the map has been still for a second and a half,
-    the page quietly draws it into an ordinary image: the view plus as much again on every side, and, when zoomed
+    the page quietly draws it into an ordinary image: the view plus half as much again on every side, and, when zoomed
     in, a softer copy of the whole map underneath for pinching out. While a finger is down only that image is
     shown and moved, which phones' graphics chips do without redrawing anything, so a drag never waits for land to
     be drawn. The live map comes back when the fingers lift. Mid-gesture the picture is a little soft and names
-    stretch with it. Any change to what the map shows (season, selection, theme, a zoom) makes a new picture; until
-    it's ready, gestures slide the live map as above. If the picture can't be made, nothing changes. Between
+    stretch with it. Any change to what the map shows (season, selection, theme) makes a new picture; until it's ready,
+    a phone redraws the map as it moves (Safari only partly draws a moved live map). After a zoom the old
+    picture, stretched, is moved until the new one is ready. If the picture can't be made, nothing changes. Between
     gestures the picture stays on the page, see-through, so the phone already holds it when a finger lands, and the
     live map goes see-through (not hidden) during a gesture so it keeps receiving the finger's movements. An
     out-of-date picture is let go at once, to free its memory.

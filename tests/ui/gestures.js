@@ -90,7 +90,7 @@ fs.mkdirSync(OUT, { recursive: true });
       for (const m of moves.slice(-5)) await touch('touchMove', m);
       await touch('touchEnd', []); await p.waitForTimeout(800); const z = await after();
       if (!d.shown || !d.liveHidden) problems.push(`${name}: the picture of the map wasn't what moved under the fingers`);
-      else if (!d.covers) problems.push(`${name}: the picture didn't cover the whole map mid-gesture (an empty edge)`);
+      else if (!d.covers && !/pinch_out/.test(name)) /* pinching out shrinks the picture with the map */ problems.push(`${name}: the picture didn't cover the whole map mid-gesture (an empty edge)`);
       if (z.shown || z.liveHidden) problems.push(`${name}: the live map didn't come back when the fingers lifted`);
       const g = `${OUT}/gesture_${shots.length + 1}_${name}_after.png`; await p.screenshot({ path: g }); shots.push(g);
     };
@@ -104,6 +104,12 @@ fs.mkdirSync(OUT, { recursive: true });
     stats.baked = { frames: bf.length, median: bq(0.5), p90: bq(0.9), worst: bq(1) };
     if (stats.baked.p90 > 50) problems.push(`stutters while moving the picture of the map: one frame in ten takes ${stats.baked.p90.toFixed(0)} ms`);
   }
+  // Right after the map changes there's no picture yet: the phone must redraw the map as it moves, not slide the live
+  // map (Safari draws only part of a moved live map, and the rest stays blank until the finger lifts).
+  await p.locator('#prev').tap(); await p.waitForTimeout(300);
+  await touch('touchStart', [[cx, cy]]); for (let i = 1; i <= 10; i++) await touch('touchMove', [[cx - 8 * i, cy + 4 * i]]);
+  if (await p.evaluate(() => document.querySelector('#map').style.transform)) problems.push('with no picture ready, the phone slid the live map instead of redrawing it');
+  await touch('touchEnd', []); await p.locator('#next').tap(); await p.waitForTimeout(300);
   await p.locator('#zreset').tap(); await p.waitForTimeout(800);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   // A long drag made of small movements should keep the selected place, just like a fast drag.

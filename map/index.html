@@ -1511,7 +1511,7 @@ function init(D) {
     paintT = setTimeout(() => {
       if (ptrs.size) return;
       // A pure pan moves the existing layer. Names scroll with the land and keep their positions.
-      if (paintedZoom !== st.k) paint();
+      if (paintedZoom !== st.k) { zoomRelayout = true; paint(); }
       else { refreshTip(); toHash(); }
     }, 90);
   };
@@ -1519,18 +1519,21 @@ function init(D) {
   // While fingers move the map, the browser slides and stretches the map it has already drawn, as a picture, and
   // nothing is drawn again until they lift: redrawing thousands of shapes, patterns and shadows every frame is what
   // makes a phone stutter. `layer` is the view the gesture started from and where the map sat on screen then.
-  let layer = null, touchGesture = false;
+  let layer = null, touchGesture = false, zoomRelayout = false;
   // On a touch screen even that can make the browser draw the map again mid-gesture (when the fingers reach land it
   // hasn't drawn yet, or as a pinch changes the picture's size). So there, once the map settles, it is baked once
-  // into a plain picture of the view and as much again on every side, and while fingers move the map that picture
+  // into a plain picture of the view and half as much again on every side, and while fingers move the map that picture
   // moves instead of the map. The map itself comes back, sharp, when they lift. The picture is made again whenever
   // the map changes (a season, a selection, the theme, names laid out after a zoom) or has been dragged far off it.
   const bake = { ok: false, busy: false, gen: 0, timer: 0, view: null, m: 0, w: 0, h: 0, wrap: null };
   const bakes = matchMedia("(pointer: coarse)").matches;
   const startLayer = () => { if (layer) return;
-    layer = { rect: svgRect || (svgRect = svg.getBoundingClientRect()), k: st.k, x: st.x, y: st.y };
+    const rect = svgRect || (svgRect = svg.getBoundingClientRect()), ready = bake.ok && bake.w === rect.width && bake.h === rect.height;
+    // On a phone with no picture ready, the map is redrawn as it moves: Safari only partly draws a moved live map.
+    if (touchGesture && bakes && !ready) return;
+    layer = { rect, k: st.k, x: st.x, y: st.y };
     const b = layer.rect; layer.m = Math.min(b.width / vw, b.height / vh);
-    if (touchGesture && bake.ok && bake.w === b.width && bake.h === b.height) {
+    if (touchGesture && ready) {
       // the live map goes see-through rather than hidden, so it still receives the finger's movements
       layer.baked = true; bake.wrap.classList.add("on"); svg.style.opacity = "0";
     } else svg.style.transformOrigin = `${(b.width - vw * layer.m) / 2}px ${(b.height - vh * layer.m) / 2}px`; };
@@ -1578,9 +1581,9 @@ function init(D) {
     if (ptrs.size || layer || bake.busy || document.hidden) { bakeSoon(true); return; }
     const b = svg.getBoundingClientRect(); if (!b.width || !b.height) return;
     const m = Math.min(b.width / vw, b.height / vh), ox = (b.width - vw * m) / 2, oy = (b.height - vh * m) / 2;
-    // the part of the map on screen, in the map's own units, and as much again on every side
-    const sw = b.width / m, sh = b.height / m, rx = vx - ox / m - sw, ry = vy - oy / m - sh;
-    const cw = b.width * 3, ch = b.height * 3, k = Math.min(devicePixelRatio || 1, 1.5, 4096 / cw, 4096 / ch, Math.sqrt(12e6 / (cw * ch)));
+    // the part of the map on screen, in the map's own units, and half as much again on every side
+    const sw = b.width / m, sh = b.height / m, rx = vx - ox / m - sw / 2, ry = vy - oy / m - sh / 2;
+    const cw = b.width * 2, ch = b.height * 2, k = Math.min(devicePixelRatio || 1, 1.5, 4096 / cw, 4096 / ch, Math.sqrt(12e6 / (cw * ch)));
     const W = Math.round(cw * k), H = Math.round(ch * k);
     const copy = svg.cloneNode(true);
     copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
@@ -1588,9 +1591,9 @@ function init(D) {
     copy.setAttribute("style", `${varsNow()};width:${W}px;height:${H}px;display:block;overflow:hidden`);
     const css = document.createElementNS("http://www.w3.org/2000/svg", "style"); css.textContent = fontCss + cssOf(); copy.prepend(css);
     const gen = bake.gen, view = { k: st.k, x: st.x, y: st.y };
-    // pictures to make: the view and as much again on every side, sharp; when zoomed in, also the whole map, softer,
+    // pictures to make: the view and half as much again on every side, sharp; when zoomed in, also the whole map, softer,
     // under it, so pinching out shows the rest of the map rather than an empty frame
-    const shots = [{ box: [rx, ry, sw * 3, sh * 3], W, H, css: [-b.width, -b.height, cw, ch] }];
+    const shots = [{ box: [rx, ry, sw * 2, sh * 2], W, H, css: [-b.width / 2, -b.height / 2, cw, ch] }];
     if (st.k > 1.6) {
       const k2 = Math.min(1, 2048 / (st.k * b.width * k), 2048 / (st.k * b.height * k)) * k;
       shots.unshift({ box: [st.k * (vx - ox / m) + st.x, st.k * (vy - oy / m) + st.y, st.k * sw, st.k * sh], W: Math.round(st.k * b.width * k2), H: Math.round(st.k * b.height * k2),
@@ -1628,7 +1631,10 @@ function init(D) {
   }
   if (bakes) {
     // any change to what the map shows, other than where it sits, makes the picture out of date
-    new MutationObserver(recs => { if (recs.some(r => !(r.target === vp && r.attributeName === "transform") && !(r.target === svg && (r.attributeName === "style" || r.attributeName === "class")))) bakeSoon(); })
+    new MutationObserver(recs => {
+      // names and lines laid out again after a zoom: the old picture, stretched, is still close enough to move until a new one is made
+      const relayout = zoomRelayout; zoomRelayout = false;
+      if (recs.some(r => !(r.target === vp && r.attributeName === "transform") && !(r.target === svg && (r.attributeName === "style" || r.attributeName === "class")))) bakeSoon(relayout); })
       .observe(svg, { subtree: true, attributes: true, childList: true, characterData: true });
     new MutationObserver(() => bakeSoon()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-cb"] });
     addEventListener("resize", () => bakeSoon());
