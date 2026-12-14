@@ -180,12 +180,18 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   goes darker in light mode as well as dark; the seas (the Bay of Catazar, the Sea of Snow) and the lands beyond
   darken with it. A town's card lights only its own region.
 - **Keys:** ← and → step the timeline (as do [ and ]); once you've clicked the map, the arrows pan it instead.
-- **Smooth panning:** finger movements share one map update per frame. Panning reuses the existing labels and borders.
+- **Smooth panning:** while fingers (or the mouse) move the map, the browser slides and stretches the map it has
+  already drawn, as a picture on its own layer, and draws it properly only when they lift. Nothing is redrawn
+  mid-gesture: on a slow phone, redrawing thousands of shapes, patterns and shadows every frame was what made
+  dragging stutter. Land just off screen is drawn too, so a drag shows it rather than an empty edge. Mid-pinch,
+  names and lines stretch with the picture until the fingers lift. Finger movements share one update per frame.
+  Panning reuses the existing labels and borders.
   After zooming, names, counts and line widths are laid out again a tenth of a second after motion stops, and never while fingers are still on it (on a slow phone a single
   frame can outlast the tenth of a second). A pinch follows the midpoint of your fingers as well as their distance.
   Small movements add up to a drag, and releasing a drag or pinch leaves the selected place alone.
   Where the map sits on screen is measured once per gesture, and river ribbons are rebuilt only when the zoom
-  has changed their width by a tenth. `tests/ui/gestures.js` checks it.
+  has changed their width by a tenth. `tests/ui/gestures.js` checks it, including that the map is drawn only a few
+  times per gesture.
 - **Event loading:** event lists and their season summaries load when their fold opens. Incoming summaries
   update the open info panel in one batch and wait until you lift your fingers off the map.
   Open Events before using the browser’s Find on Page to search its text. Until the first opening,

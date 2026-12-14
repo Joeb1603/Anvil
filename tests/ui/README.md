@@ -15,7 +15,8 @@ misses. Serve the map first, then run a check:
 
 - `gestures.js <outdir>` pinches and drags the map on a phone with real touch events, on a CPU slowed four times
   (a mid-range phone). It fails if the map stutters while fingers are on it (one frame in ten over 70 ms, or any
-  over 400 ms), if the map doesn't zoom or move with the fingers, or if names disappear, reflow on a pure pan or fail to update within a
+  over 400 ms), if the browser redraws the map while fingers move it (more than 15 paints a gesture, against about 6 now and 48 before the map moved as a picture: it
+  should slide as a picture and be drawn once when they lift), if the map doesn't zoom or move with the fingers, or if names disappear, reflow on a pure pan or fail to update within a
   second after zooming. It also checks that moving two fingers together pans at the same zoom, a slow
   drag keeps the selected place, and Search focuses the input inside the tap handler. Saves a screenshot after
   each gesture; read them. About a minute.

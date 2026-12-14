@@ -2,6 +2,7 @@
 //   cd map && python3 -m http.server 8767 &      then      node tests/ui/gestures.js OUTDIR [port]
 // Fails if, while fingers are on the map,
 //   - one frame in ten takes longer than 70 ms (the map stutters), or any frame takes longer than 400 ms;
+//   - the browser redraws the map on every frame instead of sliding it as a picture (more than 15 paints a gesture; it was about 48 before, 6 now);
 // or if, after the fingers lift,
 //   - the map didn't zoom or move as the fingers did;
 //   - names disappear, fail to reflow after a zoom, or unnecessarily reflow after a pure pan.
@@ -48,6 +49,10 @@ fs.mkdirSync(OUT, { recursive: true });
     const f = `${OUT}/gesture_${shots.length + 1}_${name}.png`; await p.screenshot({ path: f }); shots.push(f); };
   const zoomed = more => (a, z) => (more ? z.k > a.k * 1.5 : z.k < a.k / 1.5) ? '' : `zoom went from ${a.k.toFixed(2)} to ${z.k.toFixed(2)}`;
   const moved = (a, z) => Math.hypot(z.x - a.x, z.y - a.y) > 60 ? '' : 'the map didn\'t follow the finger';
+  // Count the browser's paints of the page while gestures run: the map should slide as a picture while fingers are
+  // on it and be drawn once when they lift, not on every frame (that redrawing is what stutters on a real phone).
+  const traced = []; cdp.on('Tracing.dataCollected', d => traced.push(...d.value));
+  await cdp.send('Tracing.start', { categories: 'devtools.timeline', transferMode: 'ReportEvents' });
   await step('pinch_in', () => pinch(30, 150), zoomed(true));
   await step('pinch_in_again', () => pinch(30, 150), zoomed(true));
   await step('drag', () => drag(150, 75), moved);
@@ -56,8 +61,11 @@ fs.mkdirSync(OUT, { recursive: true });
     z.x - a.x < 60 || Math.abs(z.k / a.k - 1) > .01 ? "the map didn't follow the midpoint at the same zoom" : '');
   await step('pinch_out', () => pinch(150, 30), zoomed(false));
   await step('pinch_out_again', () => pinch(150, 30), zoomed(false));
+  const traceDone = new Promise(r => cdp.once('Tracing.tracingComplete', r)); await cdp.send('Tracing.end'); await traceDone;
+  const paints = traced.filter(e => e.name === 'Paint' && e.ph === 'X').length, GESTURES = 7;
+  if (paints > GESTURES * 15) problems.push(`the map was redrawn ${paints} times in ${GESTURES} gestures: it should slide as a picture while fingers move it`);
   const fr = (await p.evaluate(() => window.__f)).slice(1).sort((a, c) => a - c), q = x => fr[Math.floor(x * (fr.length - 1))];
-  const stats = { frames: fr.length, median: q(0.5), p90: q(0.9), worst: q(1) };
+  const stats = { frames: fr.length, median: q(0.5), p90: q(0.9), worst: q(1), paints };
   if (stats.p90 > 70) problems.push(`stutters while fingers are on the map: one frame in ten takes ${stats.p90.toFixed(0)} ms`);
   if (stats.worst > 400) problems.push(`a frame took ${stats.worst.toFixed(0)} ms while fingers were on the map`);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
@@ -88,7 +96,7 @@ fs.mkdirSync(OUT, { recursive: true });
   if (!await p.evaluate(() => window.searchFocused)) problems.push('search did not focus in the tap');
   if (errors.length) problems.push(`page errors: ${errors.slice(0, 3).join(' | ')}`);
   fs.writeFileSync(`${OUT}/report.json`, JSON.stringify({ stats, problems, shots }, null, 1));
-  console.log(`frames while touching: ${stats.frames}, median ${stats.median.toFixed(0)} ms, p90 ${stats.p90.toFixed(0)} ms, worst ${stats.worst.toFixed(0)} ms`);
+  console.log(`frames while touching: ${stats.frames}, median ${stats.median.toFixed(0)} ms, p90 ${stats.p90.toFixed(0)} ms, worst ${stats.worst.toFixed(0)} ms; ${stats.paints} paints in 7 gestures`);
   console.log(problems.length ? problems.map(x => '  ' + x).join('\n') : '0 problems');
   console.log(`${shots.length} screenshots in ${OUT}. Now read every one.`);
   await b.close(); process.exit(problems.length ? 1 : 0);
