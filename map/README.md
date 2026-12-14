@@ -199,7 +199,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   where a nation lists its lands; then Earlier history.
 - **Phones:** long lists fold, closed until tapped (the season's Territories table, a territory's Regions, a
   nation's Lands, under its region count), and a card's overview (and a town card's summary) shows its first sentence (or first words, ending on a
-  whole word) with "More" at the end of the line; the full text ends with "Less". The armies-sent and
+  whole word) with "More" at the end of the line. Short or narrow screens show fewer words to keep "More"
+  above the fade. The full text ends with "Less". The armies-sent and
   fighting dashes stay at full strength whatever is selected.
 - **Earlier history tab:** dated entries from before play began; each place name opens its card.
 - **Season summaries:** the season overview (Info tab, nothing selected) opens with a headline and two short

@@ -399,7 +399,9 @@ details.hist.part { margin-top: 10px; }
   .mapwrap { height: 100%; min-height: 0; border-radius: 10px; }
   #map { flex: 1; aspect-ratio: auto; min-height: 0; }
   .note, .tip { display: none !important; }
-  .peek { top: 52px; left: 8px; right: 8px; width: auto; max-height: 38%; }
+  /* The Key hides when a card opens. Use its row for the summary without covering more map below. */
+  .peek { top: 8px; left: 8px; right: 8px; width: auto; max-height: max(230px, calc(38% + 44px)); }
+  .peek.below::after { height: 18px; margin-top: -18px; }
   .mapwrap.peeking .zoom { right: 8px; top: auto; bottom: 102px; flex-direction: row; }  /* above the closed info sheet */
   .mapwrap.peeking .keybtn { display: none; }
   .zoom { top: 8px; right: 8px; }
@@ -1926,7 +1928,9 @@ function init(D) {
   // whole word); null when the summary is that short already
   function leadOf(o) {
     const m = /^.+?[.!?](?=\s+[A-Z“"‘(])/.exec(o); let t = m ? m[0] : o;
-    if (t.length > 125) { t = t.slice(0, 110); t = t.slice(0, t.lastIndexOf(" ")).replace(/[,;:—–-]+$/, "") + "…"; }  // the phone card is short
+    // Leave space for More above the scroll fade on shorter phone screens.
+    const limit = matchMedia("(orientation: portrait) and (max-height: 650px), (max-width: 380px)").matches ? 55 : 125;
+    if (t.length > limit) { t = t.slice(0, limit - 15); t = t.slice(0, t.lastIndexOf(" ")).replace(/[,;:—–-]+$/, "") + "…"; }  // the phone card is short
     return t.length < o.length - 5 ? t : null; }
   // show only the lead, with "More" at the end of its last line (a button on a line of its own fell under the card's fade)
   function foldLead(full, lead) {

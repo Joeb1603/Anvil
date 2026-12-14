@@ -31,7 +31,8 @@ misses. Serve the map first, then run a check:
   sat apart from the events it filters. Both were visible in earlier screenshots, but only as thumbnails, and
   only the new feature in each was looked at closely. Check it wrote `<outdir>/report.json`. It also opens a campaign from the season's Military action, a battle and a
   skirmish from the season's lists, and a place from the battle's card, and fails unless each opens its fight card and
-  Back returns from the place to the fight.
+  Back returns from the place to the fight. When opening a place from the nation history or an event on a
+  phone, the tour checks that More clears the fade at the bottom of the card.
 
 - `explore.js <outdir> [steps] [seed]` is a wandering session: real taps, clicks, drags, searches, season
   changes, rotations, cards, tabs and the key, in a random (seeded) order on a phone and a desktop, the way

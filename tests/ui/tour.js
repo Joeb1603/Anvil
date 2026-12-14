@@ -153,7 +153,20 @@ fs.mkdirSync(OUT, { recursive: true });
     const lit = async (where) => { const r = await p.evaluate(() => { const pk = document.getElementById('peek'), sl = document.querySelector('.selline'), pl = document.querySelector('.peekline');
         if (!pk.hidden && pl.getAttribute('d') && sl.getAttribute('d') && sl.getAttribute('d') !== pl.getAttribute('d') && getComputedStyle(sl).display !== 'none') return (pk.querySelector('h3') || {}).textContent; return null; });
       if (r) errors.push(`${name}: ${where}: the card shows ${r} but another place is still outlined`); };
-    const hop = async (what) => { await p.waitForTimeout(700); await lit(what); const file = `${OUT}/${name}_${String(++n).padStart(2, '0')}_journey_${what}.png`; await p.screenshot({ path: file }); shots.push(file); };
+    const hop = async (what) => {
+      await p.waitForTimeout(700); await lit(what);
+      // On a newly opened phone card, More must clear the fade before the reader scrolls.
+      if (phone && /^(2|8)_card_/.test(what)) {
+        const overlap = await p.locator('#peek').evaluate(card => {
+          const more = card.querySelector('p:not([hidden]) button.moreov');
+          if (card.hidden || !more) return 0;
+          const fade = parseFloat(getComputedStyle(card, '::after').height) || 0;
+          const bottom = card.getBoundingClientRect().top + card.clientTop + card.clientHeight;
+          return more.getBoundingClientRect().bottom - (bottom - fade);
+        });
+        if (overlap > 0) errors.push(`${name}: ${what}: More extends ${Math.ceil(overlap)}px into the card fade`);
+      }
+      const file = `${OUT}/${name}_${String(++n).padStart(2, '0')}_journey_${what}.png`; await p.screenshot({ path: file }); shots.push(file); };
     const tapLink = async (scope) => { const l = p.locator(`${scope} button.plink:visible`); const k = await l.count(); if (!k) return null;
       const b = l.nth(Math.min(k - 1, 2)); const t = (await b.textContent()).trim(); await b.scrollIntoViewIfNeeded();
       lastTop = await p.locator(scope.split(' ')[0]).evaluate(e => e.scrollTop); phone ? await b.tap() : await b.click(); return t; };
