@@ -15,8 +15,9 @@ misses. Serve the map first, then run a check:
 
 - `gestures.js <outdir>` pinches and drags the map on a phone with real touch events, on a CPU slowed four times
   (a mid-range phone). It fails if the map stutters while fingers are on it (one frame in ten over 70 ms, or any
-  over 400 ms), if the map doesn't zoom or move with the fingers, or if names disappear, reflow on a pure pan or fail to update within a
-  second after zooming. It also checks that moving two fingers together pans at the same zoom, a slow
+  over 400 ms), if the browser redraws the map while fingers move it (more than 15 paints a gesture, against about 6 now and 48 before the map moved as a picture: it
+  should slide as a picture and be drawn once when they lift), if the map doesn't zoom or move with the fingers, or if names disappear, reflow on a pure pan or fail to update within a
+  second after zooming. Then, zoomed in, it waits for the phone's baked picture of the map and drags and pinches it: it fails if the picture isn't made, isn't what moves under the fingers, leaves an empty edge mid-gesture, or the live map doesn't come back when they lift, or if moving it stutters (one frame in ten over 50 ms). It also checks that moving two fingers together pans at the same zoom, a slow
   drag keeps the selected place, and Search focuses the input inside the tap handler. Saves a screenshot after
   each gesture; read them. About a minute.
 
@@ -34,7 +35,8 @@ misses. Serve the map first, then run a check:
   Back returns from the place to the fight. When opening a place from the nation history or an event on a
   phone, the tour checks that More clears the fade at the bottom of the card.
 
-- `explore.js <outdir> [steps] [seed]` is a wandering session: real taps, clicks, drags, searches, season
+- `explore.js <outdir> [steps] [seed]` is a wandering session (on the phone, drags are real finger drags, started on
+  a part of the map no card or panel covers, so they move the baked picture): real taps, clicks, drags, searches, season
   changes, rotations, cards, tabs and the key, in a random (seeded) order on a phone and a desktop, the way
   someone uses the atlas for a while. After every step it saves a screenshot and flags what a user would notice:
   page errors, sideways scrolling, text cut off, controls overlapping or too small to tap, the panel naming
