@@ -68,6 +68,9 @@ a { color: var(--accent); }
   will-change: transform; overflow: visible; }  /* its own layer, slid as a picture while fingers move it; land just off
   screen is drawn too, so a drag shows it rather than an empty edge (the frame around the map still clips it) */
 #map.drag { cursor: grabbing; }
+.bake { position: absolute; pointer-events: none; will-change: transform; }  /* the baked picture moved while fingers move the map */
+.bake[hidden] { display: none; }
+@media (pointer: coarse) { #map { overflow: hidden; } }  /* the picture already covers land past the edge */
 #map:focus { outline: none; }
 #map:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1507,22 +1510,118 @@ function init(D) {
   // While fingers move the map, the browser slides and stretches the map it has already drawn, as a picture, and
   // nothing is drawn again until they lift: redrawing thousands of shapes, patterns and shadows every frame is what
   // makes a phone stutter. `layer` is the view the gesture started from and where the map sat on screen then.
-  let layer = null;
+  let layer = null, touchGesture = false;
+  // On a touch screen even that can make the browser draw the map again mid-gesture (when the fingers reach land it
+  // hasn't drawn yet, or as a pinch changes the picture's size). So there, once the map settles, it is baked once
+  // into a plain picture of the view and as much again on every side, and while fingers move the map that picture
+  // moves instead of the map. The map itself comes back, sharp, when they lift. The picture is made again whenever
+  // the map changes (a season, a selection, the theme, names laid out after a zoom) or has been dragged far off it.
+  const bake = { ok: false, busy: false, gen: 0, timer: 0, view: null, m: 0, w: 0, h: 0, wrap: null };
+  const bakes = matchMedia("(pointer: coarse)").matches;
   const startLayer = () => { if (layer) return;
     layer = { rect: svgRect || (svgRect = svg.getBoundingClientRect()), k: st.k, x: st.x, y: st.y };
     const b = layer.rect; layer.m = Math.min(b.width / vw, b.height / vh);
-    svg.style.transformOrigin = `${(b.width - vw * layer.m) / 2}px ${(b.height - vh * layer.m) / 2}px`; };
-  const endLayer = () => { if (!layer) return; layer = null; svg.style.transform = ""; transformMap(); };
+    if (touchGesture && bake.ok && bake.w === b.width && bake.h === b.height) {
+      layer.baked = true; bake.wrap.hidden = false; svg.style.visibility = "hidden";
+    } else svg.style.transformOrigin = `${(b.width - vw * layer.m) / 2}px ${(b.height - vh * layer.m) / 2}px`; };
+  const endLayer = () => { if (!layer) return;
+    const baked = layer.baked; layer = null;
+    if (baked) { bake.wrap.hidden = true; bake.wrap.style.transform = ""; svg.style.visibility = ""; }
+    svg.style.transform = ""; transformMap();
+    if (baked && bake.view.k === st.k) {
+      // a drag: the picture is still right, but make it again around the new view if little of it is left past the edge
+      const m = bake.m, far = Math.max(Math.abs(m * (st.x - bake.view.x)) / bake.w, Math.abs(m * (st.y - bake.view.y)) / bake.h);
+      if (far > 0.45) bakeSoon(true);
+    } };
   const transformMap = () => {
     if (layer) {
       // the same move as the map's own transform below, expressed in screen pixels from where the gesture began
-      const m = layer.m, s = st.k / layer.k;
-      svg.style.transform = `translate(${m * (s * (vx - layer.x) + st.x - vx)}px, ${m * (s * (vy - layer.y) + st.y - vy)}px) scale(${s})`;
+      // (or from where the baked picture was made)
+      const from = layer.baked ? bake.view : layer, m = layer.m, s = st.k / from.k;
+      (layer.baked ? bake.wrap : svg).style.transform = `translate(${m * (s * (vx - from.x) + st.x - vx)}px, ${m * (s * (vy - from.y) + st.y - vy)}px) scale(${s})`;
       return;
     }
     const next = `translate(${st.x} ${st.y}) scale(${st.k})`;
     if (vp.getAttribute("transform") !== next) vp.setAttribute("transform", next);
   };
+  // the page's styles and the current value of each of its colour variables, for the picture (which can't see the page)
+  let pageCss = null, varNames = null;
+  const cssOf = () => pageCss ?? (pageCss = [...document.styleSheets].map(sh => { try { return [...sh.cssRules].map(r => r.cssText).join("\n"); } catch (e) { return ""; } }).join("\n"));
+  const varsNow = () => { varNames ??= [...new Set(cssOf().match(/--[\w-]+(?=\s*:)/g) || [])];
+    const cs = getComputedStyle(svg); return varNames.map(n => [n, cs.getPropertyValue(n).trim()]).filter(([, v]) => v).map(([n, v]) => `${n}:${v}`).join(";"); };
+  // the page's fonts, built into the picture so names look the same in it (fetched once; without them it falls back)
+  let fontCss = "";
+  const fontLink = document.querySelector('link[href*="fonts.googleapis.com"]');
+  if (bakes && fontLink && window.fetch) fetch(fontLink.href).then(r => r.text()).then(async css => {
+    const blocks = css.split("/*").filter(x => /^\s*latin \*\//.test(x)).map(x => x.replace(/^[^/]*\*\//, ""));
+    const data = async u => { const b = await (await fetch(u)).blob(); return await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }); };
+    const out = [];
+    for (const blk of blocks) { const u = /url\((https:[^)]+)\)/.exec(blk); if (u) out.push(blk.replace(u[1], await data(u[1]))); }
+    fontCss = out.join("\n"); bakeSoon();
+  }).catch(() => {});
+  // `fresh`: the map hasn't changed, only where it sits, so the old picture stays usable until the new one is ready
+  // It waits for a pause of a second and a half (gestures often follow each other more closely) and for the browser to be idle.
+  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 2000 }) : f => setTimeout(f, 0);
+  function bakeSoon(fresh) { if (!bakes) return; if (!fresh) { bake.ok = false; bake.gen++; } clearTimeout(bake.timer); bake.timer = setTimeout(() => idle(bakeNow), 1500); }
+  function bakeNow() {
+    if (ptrs.size || layer || bake.busy || document.hidden) { bakeSoon(true); return; }
+    const b = svg.getBoundingClientRect(); if (!b.width || !b.height) return;
+    const m = Math.min(b.width / vw, b.height / vh), ox = (b.width - vw * m) / 2, oy = (b.height - vh * m) / 2;
+    // the part of the map on screen, in the map's own units, and as much again on every side
+    const sw = b.width / m, sh = b.height / m, rx = vx - ox / m - sw, ry = vy - oy / m - sh;
+    const cw = b.width * 3, ch = b.height * 3, k = Math.min(devicePixelRatio || 1, 1.5, 4096 / cw, 4096 / ch, Math.sqrt(12e6 / (cw * ch)));
+    const W = Math.round(cw * k), H = Math.round(ch * k);
+    const copy = svg.cloneNode(true);
+    copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    for (const a of ["data-theme", "data-cb"]) { const v = document.documentElement.getAttribute(a); copy.removeAttribute(a); if (v !== null) copy.setAttribute(a, v); }
+    copy.setAttribute("style", `${varsNow()};width:${W}px;height:${H}px;display:block;overflow:hidden`);
+    const css = document.createElementNS("http://www.w3.org/2000/svg", "style"); css.textContent = fontCss + cssOf(); copy.prepend(css);
+    const gen = bake.gen, view = { k: st.k, x: st.x, y: st.y };
+    // pictures to make: the view and as much again on every side, sharp; when zoomed in, also the whole map, softer,
+    // under it, so pinching out shows the rest of the map rather than an empty frame
+    const shots = [{ box: [rx, ry, sw * 3, sh * 3], W, H, css: [-b.width, -b.height, cw, ch] }];
+    if (st.k > 1.6) {
+      const k2 = Math.min(1, 2048 / (st.k * b.width * k), 2048 / (st.k * b.height * k)) * k;
+      shots.unshift({ box: [st.k * (vx - ox / m) + st.x, st.k * (vy - oy / m) + st.y, st.k * sw, st.k * sh], W: Math.round(st.k * b.width * k2), H: Math.round(st.k * b.height * k2),
+        css: [ox + m * (st.k * (vx - ox / m) + st.x - vx), oy + m * (st.k * (vy - oy / m) + st.y - vy), st.k * b.width, st.k * b.height] });
+    }
+    const still = () => gen === bake.gen && !ptrs.size && !layer && view.k === st.k && view.x === st.x && view.y === st.y;
+    const canvases = []; bake.busy = true;
+    const next = () => {
+      if (!still()) { bake.busy = false; bakeSoon(gen === bake.gen); return; }
+      if (canvases.length === shots.length) {
+        bake.busy = false;
+        if (!bake.wrap) { bake.wrap = document.createElement("div"); bake.wrap.className = "bake"; bake.wrap.hidden = true; svg.after(bake.wrap); }
+        bake.wrap.replaceChildren(...canvases);
+        Object.assign(bake.wrap.style, { left: svg.offsetLeft + "px", top: svg.offsetTop + "px", width: b.width + "px", height: b.height + "px", transformOrigin: `${ox}px ${oy}px` });
+        Object.assign(bake, { ok: true, view, m, w: b.width, h: b.height });
+        return;
+      }
+      const shot = shots[canvases.length];
+      copy.setAttribute("viewBox", shot.box.join(" ")); copy.setAttribute("width", shot.W); copy.setAttribute("height", shot.H);
+      copy.style.width = shot.W + "px"; copy.style.height = shot.H + "px";
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: "image/svg+xml" }));
+      const img = new Image();
+      img.onerror = () => { URL.revokeObjectURL(url); bake.busy = false; };
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        if (!still()) { bake.busy = false; bakeSoon(gen === bake.gen); return; }
+        const c = document.createElement("canvas"); c.width = shot.W; c.height = shot.H;
+        try { c.getContext("2d").drawImage(img, 0, 0, shot.W, shot.H); } catch (e) { bake.busy = false; return; }
+        const [l, t, w, h] = shot.css; c.style.cssText = `position:absolute;left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
+        canvases.push(c); setTimeout(next, 0);
+      };
+      img.src = url;
+    };
+    next();
+  }
+  if (bakes) {
+    // any change to what the map shows, other than where it sits, makes the picture out of date
+    new MutationObserver(recs => { if (recs.some(r => !(r.target === vp && r.attributeName === "transform") && !(r.target === svg && r.attributeName === "style"))) bakeSoon(); })
+      .observe(svg, { subtree: true, attributes: true, childList: true, characterData: true });
+    new MutationObserver(() => bakeSoon()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-cb"] });
+    addEventListener("resize", () => bakeSoon());
+  }
   // Both fingers can move before the next frame. Draw only their combined position.
   const moveSoon = () => {
     if (!moveFrame) moveFrame = requestAnimationFrame(() => { moveFrame = 0; transformMap(); });
@@ -1566,7 +1665,7 @@ function init(D) {
   svg.addEventListener("pointerdown", ev => {
     if (ev.button !== 0) return;
     cancelAnimationFrame(anim);
-    if (!ptrs.size) { forgetRect(); moved = false; dragStart = ev; }
+    if (!ptrs.size) { forgetRect(); moved = false; dragStart = ev; touchGesture = ev.pointerType === "touch"; }
     ptrs.set(ev.pointerId, ev);
     if (ptrs.size > 1) {
       moved = true;
