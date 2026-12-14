@@ -35,7 +35,8 @@ misses. Serve the map first, then run a check:
   Back returns from the place to the fight. When opening a place from the nation history or an event on a
   phone, the tour checks that More clears the fade at the bottom of the card.
 
-- `explore.js <outdir> [steps] [seed]` is a wandering session: real taps, clicks, drags, searches, season
+- `explore.js <outdir> [steps] [seed]` is a wandering session (on the phone, drags are real finger drags, started on
+  a part of the map no card or panel covers, so they move the baked picture): real taps, clicks, drags, searches, season
   changes, rotations, cards, tabs and the key, in a random (seeded) order on a phone and a desktop, the way
   someone uses the atlas for a while. After every step it saves a screenshot and flags what a user would notice:
   page errors, sideways scrolling, text cut off, controls overlapping or too small to tap, the panel naming
