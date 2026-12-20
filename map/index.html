@@ -1593,10 +1593,10 @@ function init(D) {
     for (const c of document.getElementById("mapwrap").classList) copy.classList.add(c);
     const css = document.createElementNS("http://www.w3.org/2000/svg", "style"); css.textContent = fontCss + cssOf().replace(/\.mapwrap\./g, "#map."); copy.prepend(css);
     const gen = bake.gen, view = { k: st.k, x: st.x, y: st.y };
-    // pictures to make: the view and half as much again on every side, sharp; when zoomed in, also the whole map, softer,
-    // under it, so pinching out shows the rest of the map rather than an empty frame
+    // pictures to make: the view and half as much again on every side, sharp; whenever the map can move at all, also
+    // the whole map, softer, under it, so neither a long drag nor pinching out reaches an empty edge
     const shots = [{ box: [rx, ry, sw * 2, sh * 2], W, H, css: [-b.width / 2, -b.height / 2, cw, ch] }];
-    if (st.k > 1.6) {
+    if (st.k > 1) {
       const k2 = Math.min(1, 2048 / (st.k * b.width * k), 2048 / (st.k * b.height * k)) * k;
       shots.unshift({ box: [st.k * (vx - ox / m) + st.x, st.k * (vy - oy / m) + st.y, st.k * sw, st.k * sh], W: Math.round(st.k * b.width * k2), H: Math.round(st.k * b.height * k2),
         css: [ox + m * (st.k * (vx - ox / m) + st.x - vx), oy + m * (st.k * (vy - oy / m) + st.y - vy), st.k * b.width, st.k * b.height] });

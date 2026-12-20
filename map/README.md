@@ -188,7 +188,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   Panning reuses the existing labels and borders.
   - **Phones bake the map into a picture.** On a touch screen, once the map has been still for a second and a half,
     the page quietly draws it into an ordinary image: the view plus half as much again on every side, and, when zoomed
-    in, a softer copy of the whole map underneath for pinching out. While a finger is down only that image is
+    in, a softer copy of the whole map underneath for long drags and pinching out. While a finger is down only that image is
     shown and moved, which phones' graphics chips do without redrawing anything, so a drag never waits for land to
     be drawn. The live map comes back when the fingers lift. Mid-gesture the picture is a little soft and names
     stretch with it. Any change to what the map shows (season, selection, theme) makes a new picture; until it's ready,

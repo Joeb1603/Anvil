@@ -95,6 +95,10 @@ fs.mkdirSync(OUT, { recursive: true });
       const g = `${OUT}/gesture_${shots.length + 1}_${name}_after.png`; await p.screenshot({ path: g }); shots.push(g);
     };
     await bakedGesture('baked_drag', [[cx, cy]], Array.from({ length: 25 }, (_, i) => [[cx - 6 * (i + 1), cy + 3 * (i + 1)]]));
+    // from one edge of the map to the other: the picture made at one edge must still cover the screen at the other
+    await drag(400, 0); for (let t = 0; t < 30; t++) await p.waitForTimeout(100);
+    for (let t = 0; t < 80 && !(await baked()); t++) await p.waitForTimeout(100); await p.waitForTimeout(2500);
+    await bakedGesture('baked_long_drag', [[cx + 150, cy]], Array.from({ length: 25 }, (_, i) => [[cx + 150 - 24 * (i + 1), cy]]));
     // a drag only moves the map: the picture stays usable (it was once thrown away by the drag itself)
     if (!(await baked())) problems.push('baked_drag: the picture was thrown away by a plain drag');
     for (let t = 0; t < 80 && !(await baked()); t++) await p.waitForTimeout(100);
