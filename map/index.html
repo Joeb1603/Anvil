@@ -1537,7 +1537,7 @@ function init(D) {
       // the live map goes see-through rather than hidden, so it still receives the finger's movements
       layer.baked = true; bake.wrap.classList.add("on"); svg.style.opacity = "0";
     } else svg.style.transformOrigin = `${(b.width - vw * layer.m) / 2}px ${(b.height - vh * layer.m) / 2}px`; };
-  const endLayer = () => { if (!layer) return;
+  const endLayer = () => { if (!layer) { transformMap(); return; }  // a phone redrawing as it moved: draw where the finger left it
     const baked = layer.baked; layer = null;
     if (baked) { bake.wrap.classList.remove("on"); bake.wrap.style.transform = ""; svg.style.opacity = ""; if (!bake.ok) bake.wrap.replaceChildren(); }
     svg.style.transform = ""; transformMap();
@@ -1589,7 +1589,9 @@ function init(D) {
     copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
     for (const a of ["data-theme", "data-cb"]) { const v = document.documentElement.getAttribute(a); copy.removeAttribute(a); if (v !== null) copy.setAttribute(a, v); }
     copy.setAttribute("style", `${varsNow()};width:${W}px;height:${H}px;display:block;overflow:hidden`);
-    const css = document.createElementNS("http://www.w3.org/2000/svg", "style"); css.textContent = fontCss + cssOf(); copy.prepend(css);
+    // styles that depend on the map's frame (such as a card on another place hiding the selection) move onto the map itself
+    for (const c of document.getElementById("mapwrap").classList) copy.classList.add(c);
+    const css = document.createElementNS("http://www.w3.org/2000/svg", "style"); css.textContent = fontCss + cssOf().replace(/\.mapwrap\./g, "#map."); copy.prepend(css);
     const gen = bake.gen, view = { k: st.k, x: st.x, y: st.y };
     // pictures to make: the view and half as much again on every side, sharp; when zoomed in, also the whole map, softer,
     // under it, so pinching out shows the rest of the map rather than an empty frame
@@ -1637,6 +1639,10 @@ function init(D) {
       if (recs.some(r => !(r.target === vp && r.attributeName === "transform") && !(r.target === svg && (r.attributeName === "style" || r.attributeName === "class")))) bakeSoon(relayout); })
       .observe(svg, { subtree: true, attributes: true, childList: true, characterData: true });
     new MutationObserver(() => bakeSoon()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-cb"] });
+    // (only peek-other changes how the map looks; the frame's other classes move buttons)
+    const otherPeek = () => document.getElementById("mapwrap").classList.contains("peek-other");
+    let frame = otherPeek();
+    new MutationObserver(() => { if (otherPeek() !== frame) { frame = otherPeek(); bakeSoon(); } }).observe(document.getElementById("mapwrap"), { attributes: true, attributeFilter: ["class"] });
     addEventListener("resize", () => bakeSoon());
   }
   // Both fingers can move before the next frame. Draw only their combined position.

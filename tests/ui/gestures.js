@@ -109,7 +109,12 @@ fs.mkdirSync(OUT, { recursive: true });
   await p.locator('#prev').tap(); await p.waitForTimeout(300);
   await touch('touchStart', [[cx, cy]]); for (let i = 1; i <= 10; i++) await touch('touchMove', [[cx - 8 * i, cy + 4 * i]]);
   if (await p.evaluate(() => document.querySelector('#map').style.transform)) problems.push('with no picture ready, the phone slid the live map instead of redrawing it');
-  await touch('touchEnd', []); await p.locator('#next').tap(); await p.waitForTimeout(300);
+  await touch('touchEnd', []);
+  // and a quick flick, lifted before the next frame, must still leave the map where the finger did
+  await touch('touchStart', [[cx, cy]]); await touch('touchMove', [[cx + 40, cy + 30]]); await touch('touchEnd', []); await p.waitForTimeout(300);
+  if (await p.evaluate(() => { const st = window.__atlas.st; return document.querySelector('#map .natline').parentNode.getAttribute('transform') !== `translate(${st.x} ${st.y}) scale(${st.k})`; }))
+    problems.push('a quick drag with no picture ready left the map short of where the finger stopped');
+  await p.locator('#next').tap(); await p.waitForTimeout(300);
   await p.locator('#zreset').tap(); await p.waitForTimeout(800);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   // A long drag made of small movements should keep the selected place, just like a fast drag.
