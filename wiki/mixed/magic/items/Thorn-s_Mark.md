@@ -7,15 +7,15 @@ categories:
 - Magic Items
 - One-handed Spears
 - Runesmith's Law
-last_edited: '2023-08-09T18:25:01Z'
-revision: 104632
+last_edited: '2026-12-15T15:40:46Z'
+revision: 146513
 ---
 
 # Thorn's Mark
 
 ## Description
 
-The Thorn's Mark is potentially deadly in the hands of both [Kallavesi](../../../in-character/nations/wintermark/Kallavesi.md) and [Steinr](../../../in-character/nations/wintermark/Steinr.md) warriors. The [schema](../../../out-of-character/rules/Magic_items.md#schema) was purchased from the eternal [Estavus](../../../in-character/eternals/Estavus.md) as part of [her offer](../../../in-character/winds-of-fortune/Inkpot_gods.md#the-mediators-bargain) to the mediators of Wintermark. Originally known as the *Eagles Talon* the spear was renamed by the [Steinr](../../../in-character/nations/wintermark/Steinr.md) runesmith Derowen Voice of the Forge when she passed the schema to [Sulkavaris](../../../in-character/nations/wintermark/Wintermark_Egregore.md#sulkavaris) to be added to Runesmith's Law.
+The Thorn's Mark is potentially deadly in the hands of both [Kallavesi](../../../in-character/nations/wintermark/Kallavesi.md) and [Steinr](../../../in-character/nations/wintermark/Steinr.md) warriors. The [schema](../../../out-of-character/rules/Magic_items.md#schema) was purchased from the eternal [Estavus](../../../in-character/eternals/Estavus.md) as part of [her offer](../../../in-character/winds-of-fortune/Inkpot_gods.md#the-mediators-bargain) to the mediators of Wintermark. Originally known as the *Eagle's Talon* the spear was renamed by the [Steinr](../../../in-character/nations/wintermark/Steinr.md) runesmith Derowen Voice of the Forge when she passed the schema to [Sulkavaris](../../../in-character/nations/wintermark/Wintermark_Egregore.md#sulkavaris) to be added to Runesmith's Law.
 
 ## Rules
 

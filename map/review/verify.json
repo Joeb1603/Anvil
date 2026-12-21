@@ -14519,10 +14519,10 @@
 },
 "fight:c|384YE Summer|Bregasland": {
 "claims": 22,
-"date": "2026-12-12",
-"hash": "366a4f179bc47d55",
+"date": "2026-12-21",
+"hash": "e0fda2e4668d3a21",
 "problems": [],
-"src": "61a7bf5e00939ef5",
+"src": "6fe89633f3dbd291",
 "verdict": "ok"
 },
 "fight:c|384YE Summer|Kahraman": {
@@ -14835,27 +14835,12 @@
 "verdict": "minor"
 },
 "fight:c|385YE Winter|Skallahn": {
-"claims": 22,
-"date": "2026-12-12",
-"hash": "cbf0fa1649a14be1",
-"problems": [
-{
-"claim": "sweeping across the Iron Stand to besiege the Ulfrsborg",
-"kind": "overstated",
-"material": "\"The strategy laid out by the Imperial generals is surely an ambitious one; to trick the Jotun into fighting where they are not, then sweep across the Iron Stand and lay siege to the squat stone keep of the Ulfrsborg.\" The report describes this as the plan; it never says a siege was laid.",
-"severity": "minor",
-"should_say": "The armies crossed into the Iron Stand, aiming to sweep across it and besiege the Ulfrsborg."
-},
-{
-"claim": "the Summer Storm threw themselves at the walls of the Ulfrsborg",
-"kind": "overstated",
-"material": "\"the orcs of the Summer Storm are keen to test themselves against the walls of Ulfrsborg, but also against each other\"",
-"severity": "minor",
-"should_say": "The Summer Storm were keen to test themselves against the walls of the Ulfrsborg."
-}
-],
-"src": "74667a66939701c2",
-"verdict": "minor"
+"claims": 24,
+"date": "2026-12-21",
+"hash": "2f9c79583a43afb1",
+"problems": [],
+"src": "8c53e8aa2b50fca7",
+"verdict": "ok"
 },
 "fight:c|385YE Winter|Spiral": {
 "claims": 18,
@@ -15010,18 +14995,18 @@
 },
 "fight:c|386YE Summer|Hahnmark": {
 "claims": 24,
-"date": "2026-12-12",
-"hash": "39db10c0acb77fc2",
+"date": "2026-12-21",
+"hash": "db20d881abc42d8f",
 "problems": [
 {
-"claim": "Result: Partial success",
+"claim": "A smaller scion force was meanwhile found threatening Wood Heath",
 "kind": "unsupported",
-"material": "The report says only that \"When the gate constructed by the Silence Arc was disrupted, the energies unleashed hammered everyone nearby\". It does not say whether the Silence Arc was destroyed, so the overall outcome is never given.",
+"material": "\"A force of scions are threatening Wood Heath\" – nothing gives its size or compares it with the Silence Arc.",
 "severity": "minor",
-"should_say": "Give a result that does not judge partial or full success beyond what the report shows: the gate was disrupted, and the fate of the Silence Arc is unknown."
+"should_say": "A force of scions was found threatening Wood Heath"
 }
 ],
-"src": "6284eaea2f863bbe",
+"src": "3908a9019cf2e5aa",
 "verdict": "minor"
 },
 "fight:c|386YE Summer|Kahraman": {
@@ -15063,19 +15048,11 @@
 },
 "fight:c|386YE Summer|Miaren": {
 "claims": 22,
-"date": "2026-12-12",
-"hash": "358839c9a4b8e27f",
-"problems": [
-{
-"claim": "though the steadings and scholarly works of Rhonwen's Fall lay ruined",
-"kind": "unsupported",
-"material": "\"The beautiful murals are spattered with blood, tapestries and paintings centuries old are ruined or burned by withering fire.\" The scholars' work is described only as studying carved designs; their works are never said to be ruined.",
-"severity": "minor",
-"should_say": "though the settlement of Rhonwen's Fall lay ruined, its murals, tapestries and paintings spoiled or burned."
-}
-],
-"src": "6c72a04314b77801",
-"verdict": "minor"
+"date": "2026-12-21",
+"hash": "d8db47426511bce2",
+"problems": [],
+"src": "2e217f6ecfe99307",
+"verdict": "ok"
 },
 "fight:c|386YE Summer|Therunin": {
 "date": "2026-12-12",
@@ -15119,26 +15096,19 @@
 "verdict": "unchecked"
 },
 "fight:c|386YE Winter|Tassato": {
-"claims": 14,
-"date": "2026-12-12",
-"hash": "615230c74cb82bd2",
+"claims": 12,
+"date": "2026-12-21",
+"hash": "c4e7d7a1d00bda73",
 "problems": [
 {
-"claim": "The Red Wind Corsairs held Tassato through the Winter of 386YE with orders for a solid defence.",
+"claim": "The Red Wind Corsairs held Tassato on a solid defence through the winter of 386YE.",
 "kind": "overstated",
-"material": "\"Red Wind Corsairs: Solid Defence\" are the orders they were sent with; the result says there is \"no report of how it went.\"",
+"material": "Armies sent: \"Red Wind Corsairs: Solid Defence\"; result: \"the map records fighting there ... but no report of how it went.\"",
 "severity": "minor",
-"should_say": "The Red Wind Corsairs were sent to Tassato for the Winter of 386YE with orders for a solid defence."
-},
-{
-"claim": "Jotun orcs and yegarra died attacking the Sapphire Stair around Cascatas.",
-"kind": "unsupported",
-"material": "Only the later report mentions \"some of the dead Jotun orcs and yegarra who attacked the Sapphire Stair\" around Cascatas. It does not say this happened during this season's campaign.",
-"severity": "minor",
-"should_say": "Leave it out of how the campaign went, or say only that later reports mention dead Jotun orcs and yegarra who had attacked the Sapphire Stair near Cascatas."
+"should_say": "The Red Wind Corsairs were sent to Tassato under orders for a solid defence through the winter of 386YE. No report says whether they held it."
 }
 ],
-"src": "0befcc740c38db1f",
+"src": "22344b14cb8309eb",
 "verdict": "minor"
 },
 "fight:c|386YE Winter|The Barrens": {
@@ -15206,33 +15176,26 @@
 "verdict": "minor"
 },
 "fight:c|387YE Autumn|Sermersuaq": {
-"claims": 12,
-"date": "2026-12-12",
-"hash": "cad19fe48b2ac3ef",
+"claims": 16,
+"date": "2026-12-21",
+"hash": "3bba00a9770be7b4",
 "problems": [
 {
-"claim": "the Wintermark army the Narwhal's Spear",
+"claim": "The Wintermark army the Narwhal's Spear held Sermersuaq for the Empire",
 "kind": "unsupported",
-"material": "The material never says which nation the Narwhal's Spear belongs to; it names only its general, Determination of Ice Kaisa.",
+"material": "The material never says which nation the Narwhal's Spear belongs to; it gives only 'Narwhal's Spear: Guard the Gates' and its general, Determination of Ice Kaisa.",
 "severity": "minor",
-"should_say": "the Imperial army the Narwhal's Spear"
+"should_say": "The Imperial army the Narwhal's Spear held Sermersuaq"
 },
 {
-"claim": "keeping watch over the territory while the Jotun threatened the west of the Empire",
+"claim": "The Military Council sent the Narwhal's Spear to guard Sermersuaq while the Jotun threatened the west",
 "kind": "unsupported",
-"material": "The order is given only as \"Narwhal's Spear: Guard the Gates\". The line \"The Jotun threaten the west\" comes from the next season's message by the Burning Falcon's general and is not given as the reason for the order.",
+"material": "The Jotun threat appears only in a general's speech the following season ('The Jotun threaten the west'). The setup gives only the order 'Guard the Gates', with no reason.",
 "severity": "minor",
-"should_say": "The Military Council ordered the Narwhal's Spear to guard the gates of Sermersuaq."
-},
-{
-"claim": "The season's reports tell of no fighting there",
-"kind": "misleading_omission",
-"material": "\"Regions where the map records fighting: East Floes, Sealtoq, Silver Peaks, Stark, Suaq Fount, Suaq Wastes, Tanikipari\". The Winds of War section is about the Fist of the Mountains in Redoubt.",
-"severity": "minor",
-"should_say": "The season's Winds of War describe no fighting involving the Narwhal's Spear in Sermersuaq."
+"should_say": "The Military Council ordered the Narwhal's Spear to guard Sermersuaq, where cultist obelisks stood within the territory."
 }
 ],
-"src": "57ed8360e2f5dd6c",
+"src": "19ae4312d7d3b46b",
 "verdict": "minor"
 },
 "fight:c|387YE Autumn|Therunin": {
@@ -15247,18 +15210,18 @@
 },
 "fight:c|387YE Autumn|Zenith": {
 "claims": 22,
-"date": "2026-12-12",
-"hash": "6f2e8cd8f9cccf35",
+"date": "2026-12-21",
+"hash": "4c53721e1d8e43b1",
 "problems": [
 {
-"claim": "leaving the six Druj armies in the Bloodwater Marshes unable to retreat into Zenith without catastrophic losses",
-"kind": "contradicted",
-"material": "\"they have been forced out of the Bloodwater Marshes but they cannot retreat into Lustri without facing catastrophic losses at the hands of the two armies there\"",
+"claim": "Retaking Lustri would free the region and cut off their retreat.",
+"kind": "unsupported",
+"material": "The report never gives cutting off the Druj retreat as a reason for the attack. It only says afterwards that the six armies \"cannot retreat into Lustri without facing catastrophic losses at the hands of the two armies there\".",
 "severity": "minor",
-"should_say": "leaving the six Druj armies, already forced out of the Bloodwater Marshes, unable to retreat into Lustri without catastrophic losses"
+"should_say": "Retaking Lustri would free the region from the Druj; that it trapped the six armies is a result, not a stated aim."
 }
 ],
-"src": "d3d61bd8fafa0bfd",
+"src": "192527c31e94a102",
 "verdict": "minor"
 },
 "fight:c|387YE Spring|Astolat": {
@@ -15306,27 +15269,12 @@
 "verdict": "unchecked"
 },
 "fight:c|387YE Spring|Tassato": {
-"claims": 22,
-"date": "2026-12-12",
-"hash": "61b7eae2017ca8ee",
-"problems": [
-{
-"claim": "Opposite them was the Fist of the Mountains, billeted in the Twin City since the previous Autumn, swelled by ghouls raised from Tassato's dead",
-"kind": "unsupported",
-"material": "Nothing names the Fist of the Mountains as an enemy. The material says the dead \"flock to the banners of the Fist of the Mountains, billeted in the Twin City\", and that \"They are expected; the magicians of the Empire have quickened cold meat\". This means the enchantment that raised them was Imperial.",
-"severity": "major",
-"should_say": "The Fist of the Mountains, billeted in the Twin City and swelled by ghouls raised by the Empire's Quickening Cold Meat enchantment, was also in Tassato. It should not be set against the Imperial armies."
-},
-{
-"claim": "The Fist of the Mountains had occupied the Twin City since the Autumn Equinox of 386YE",
-"kind": "overstated",
-"material": "\"billeted in the Twin City since the Autumn Equinox last year\"",
-"severity": "minor",
-"should_say": "The Fist of the Mountains had been billeted in the Twin City since the Autumn Equinox of 386YE."
-}
-],
-"src": "a8fc6580d4fe4bd4",
-"verdict": "major"
+"claims": 16,
+"date": "2026-12-21",
+"hash": "1ec7859eedb20658",
+"problems": [],
+"src": "1d7e5cdbc48e68ba",
+"verdict": "ok"
 },
 "fight:c|387YE Spring|Therunin": {
 "date": "2026-12-12",
@@ -15530,19 +15478,19 @@
 "verdict": "unchecked"
 },
 "fight:c|388YE Autumn|Zenith": {
-"claims": 10,
-"date": "2026-12-12",
-"hash": "73e7fe84d81f527c",
+"claims": 9,
+"date": "2026-12-21",
+"hash": "978276440f5cf638",
 "problems": [
 {
-"claim": "three of them ordered to a solid defence while the Pilgrim's Defiance gave ground.",
+"claim": "In Autumn 388YE four Imperial armies held Zenith",
 "kind": "overstated",
-"material": "The setup lists only orders: \"Pilgrim's Defiance: Give Ground\". The report says nothing of how the army actually fared in Zenith.",
+"material": "The setup lists only orders: \"Pilgrim's Defiance: Give Ground; Summer Storm: Solid Defence; Towerjacks: Solid Defence; Argent Sword: Solid Defence\". The checked facts say \"no report says how it, or Zenith's other defenders, fared.\"",
 "severity": "minor",
-"should_say": "Three of them were ordered to a solid defence and the Pilgrim's Defiance was ordered to give ground."
+"should_say": "In Autumn 388YE four Imperial armies were sent to defend Zenith."
 }
 ],
-"src": "e3db130f02d75a62",
+"src": "48d4b1cbb20fbb29",
 "verdict": "minor"
 },
 "fight:c|388YE Spring|Astolat": {
@@ -15552,40 +15500,11 @@
 },
 "fight:c|388YE Spring|Bregasland": {
 "claims": 22,
-"date": "2026-12-12",
-"hash": "1e000c59c9d27638",
-"problems": [
-{
-"claim": "fought alongside the Wintermark Narwhal's Spear, led by Determination of Ice Kaisa",
-"kind": "unsupported",
-"material": "The material names only \"Narwhal's Spear: Seek the Foe\" and \"Determination of Ice Kaisa, General of the Narwhal's Spear\"; it never says which nation the army belongs to.",
-"severity": "minor",
-"should_say": "fought alongside the Narwhal's Spear, led by Determination of Ice Kaisa (no nation given)"
-},
-{
-"claim": "Marcher and Wintermark armies pressed the Jotun in Bregasland's Gravenmarch",
-"kind": "unsupported",
-"material": "The army's nation is absent; the report speaks only of \"The Empire continues to fight in Gravenmarch\" and \"the Marcher soldiers\" (the Bounders and the Strong Reeds).",
-"severity": "minor",
-"should_say": "Imperial armies pressed the Jotun in Bregasland's Gravenmarch"
-},
-{
-"claim": "the generals of the Autumn Hammers, the Burning Falcon and the Fire of the South declared they would march to Bregasland's aid",
-"kind": "overstated",
-"material": "The Fire of the South's general says only \"We will turn our tempest south. In Loyalty to the March\"; only the Autumn Hammers' general explicitly names Bregasland (\"We return to Bregasland\").",
-"severity": "minor",
-"should_say": "the generals of the Autumn Hammers and the Burning Falcon declared they would come to Bregasland's aid, and the Fire of the South pledged to march in loyalty to the Marches"
-},
-{
-"claim": "Five Jotun armies remained to defend the rest of the territory",
-"kind": "unsupported",
-"material": "\"The Howling Night, the Iron Host, the Shield of the Mountain, and the Southern Bear remain behind to defend Bregasland ... joined by a fifth\". Nothing says they were left holding only the rest of the territory after Gravenmarch fell.",
-"severity": "minor",
-"should_say": "Five Jotun armies were in place to defend Bregasland"
-}
-],
-"src": "5018aa1761506e6e",
-"verdict": "minor"
+"date": "2026-12-21",
+"hash": "33a6c33e67fbfa7b",
+"problems": [],
+"src": "600c7b7be978587e",
+"verdict": "ok"
 },
 "fight:c|388YE Spring|Forest of Ulnak": {
 "claims": 12,
@@ -15654,27 +15573,27 @@
 "verdict": "unchecked"
 },
 "fight:c|388YE Summer|Kallavesa": {
-"claims": 9,
-"date": "2026-12-12",
-"hash": "12d2172a0c1be6ff",
+"claims": 12,
+"date": "2026-12-21",
+"hash": "becb949f858ece78",
 "problems": [
 {
-"claim": "That season the Jotun were pressing hard in Bregasland and had thrown a great host into Mitwold.",
-"kind": "contradicted",
-"material": "The background is from the last Wind of War on Kallavesa, \"Rose grow the rushes o'\" (387YE Winter): \"a massive force of Jotun has gathered in Ottermire... and is sweeping east across the Otterway into Mitwold.\" Nothing describes the Jotun in Bregasland or Mitwold in Summer 388YE.",
-"severity": "major",
-"should_say": "In Winter 387YE a great Jotun host had swept into Mitwold while the Empire fought to seize a foothold in Bregasland."
+"claim": "while the war with the Jotun raged further south",
+"kind": "unsupported",
+"material": "Nothing in the material places Kallavesa relative to Mitwold or Bregasland. The checked facts also say that in Summer 388YE \"the Jotun were not pressing forward\".",
+"severity": "minor",
+"should_say": "Drop the direction and the word \"raged\", e.g. \"while the Jotun held their gains in Bregasland\"."
 },
 {
-"claim": "The two armies were sent to secure Kallavesa while the Empire's war with the Jotun raged elsewhere.",
-"kind": "unsupported",
-"material": "The material lists only the armies and their orders (\"Tusks: Solid Defence\", \"Narwhal's Spear: Guard the Gates\"). It gives no reason for sending them and does not link them to the war elsewhere.",
+"claim": "No enemy force came against them.",
+"kind": "overstated",
+"material": "\"the armies met no opposition worth reporting there\"",
 "severity": "minor",
-"should_say": "The Military Council sent the Tusks and the Narwhal's Spear to Kallavesa on defensive orders."
+"should_say": "They met no opposition worth reporting."
 }
 ],
-"src": "c27c5dd745ed6ab7",
-"verdict": "major"
+"src": "837dceab897f2003",
+"verdict": "minor"
 },
 "fight:c|388YE Summer|Madruga": {
 "claims": 24,
@@ -15726,26 +15645,19 @@
 "verdict": "minor"
 },
 "fight:c|388YE Summer|Ossium": {
-"claims": 12,
-"date": "2026-12-12",
-"hash": "3ba2af0e728be7c6",
+"claims": 11,
+"date": "2026-12-21",
+"hash": "86be769b711c50d3",
 "problems": [
 {
-"claim": "By the following season the Gryphon's Pride, along with the Quiet Step, had marched out of Ossium",
-"kind": "unsupported",
-"material": "\"they are quickly joined by the Gryphon's Pride, the Lions of Adelmar and the Quiet Step from Ossium, and Semmerholm, and Zenith\": the three armies are listed against three places, which pairs the Quiet Step with Zenith, not Ossium; the setup sends only the Gryphon's Pride to Ossium.",
-"severity": "minor",
-"should_say": "By the following season the Gryphon's Pride had marched out of Ossium to join the invasion of Sanath."
-},
-{
-"claim": "There they led the spear-strike to seize Lower Saarnath from the Druj.",
+"claim": "The Gryphon's Pride held Ossium through Summer 388YE under orders for a solid defence.",
 "kind": "overstated",
-"material": "\"It is for the Gryphon's Pride to step into the breach... They lead the way, a solid spear-strike deep into enemy territory. They are closely supported by the cunning of the Quiet Step\"",
+"material": "The orders were \"Gryphon's Pride: Solid Defence\", but the result says there was \"no report of how it went\". Nothing says the army held the territory.",
 "severity": "minor",
-"should_say": "There the Gryphon's Pride led the spear-strike to seize Lower Saarnath from the Druj, closely supported by the Quiet Step."
+"should_say": "The Gryphon's Pride was sent to defend Ossium in Summer 388YE under orders for a solid defence."
 }
 ],
-"src": "66eb1b77dd82723c",
+"src": "eca673f0e49f08b7",
 "verdict": "minor"
 },
 "fight:c|388YE Summer|Salt Flats of Sanath": {
@@ -16359,33 +16271,26 @@
 },
 "fight:k|385YE Summer|an-empty-road-28conjunction29": {
 "claims": 14,
-"date": "2026-12-12",
-"hash": "9c2e0ca76c2d73b0",
+"date": "2026-12-21",
+"hash": "27ae29185abda56f",
 "problems": [
 {
-"claim": "Result: Inconclusive",
+"claim": "The heralds had to be given the fight they craved and driven off",
 "kind": "unsupported",
-"material": "Outcome: \"Unknown but Sally Thresher is assumed to know more\"; the later Synod judgement only \"Appears to refer to the outcome of recent events in Mitwold\" and does not say how the fight went.",
-"severity": "major",
-"should_say": "Result: No result recorded"
+"material": "\"someone is going to have to deal with the heralds, by providing them with the fight they are clearly desperate for... they can't be left to harass the people of Mitwold\" — nothing says they were to be driven off.",
+"severity": "minor",
+"should_say": "The heralds had to be dealt with by giving them the fight they craved, so they could not go on harassing the people of Mitwold."
 },
 {
-"claim": "Imperial heroes ... faced more than half a dozen heralds of Siakha",
+"claim": "Against them stood more than half a dozen heralds of Siakha, the Mother of Wrecks.",
 "kind": "overstated",
-"material": "The outcome is \"Unknown\"; nothing confirms that heroes went through the Gate or fought the heralds.",
+"material": "Outcome: \"Unknown but Sally Thresher is assumed to know more\"; the setup only says \"there's more than half a dozen of them here\". Nothing records that the heralds were actually faced.",
 "severity": "minor",
-"should_say": "Heroes taking this would face more than half a dozen heralds of Siakha, with Sally Thresher of House Talbot responsible for resolving the matter."
-},
-{
-"claim": "The outcome of the fighting on the Long Road is uncertain",
-"kind": "overstated",
-"material": "\"Unknown but Sally Thresher is assumed to know more\"; there is no report that fighting took place.",
-"severity": "minor",
-"should_say": "What happened on the Long Road is unknown; Sally Thresher is assumed to know more."
+"should_say": "Heroes taking this would face more than half a dozen heralds of Siakha, the Mother of Wrecks."
 }
 ],
-"src": "5aa70e09b70943a1",
-"verdict": "major"
+"src": "b0df5b873f261cb4",
+"verdict": "minor"
 },
 "fight:k|385YE Summer|benson27s-orchard": {
 "date": "2026-12-12",
@@ -25664,20 +25569,12 @@
 "verdict": "ok"
 },
 "town:Astolat/Coombe/Caer Faucon": {
-"claims": 9,
-"date": "2026-12-12",
-"hash": "c4337d68f4837e54",
-"problems": [
-{
-"claim": "Its sepulchre was raided in 385YE",
-"kind": "unsupported",
-"material": "The Spring 385YE Synod judgement says \"Last Summit the sepulchre of House de Gauvain in Caer Faucon was raided and ransacked\". The raid therefore came at the summit before Spring 385YE, and no year for it is given.",
-"severity": "minor",
-"should_say": "The sepulchre of House de Gauvain was raided before the Spring 385YE summit, a murder condemned by the Synod in Spring 385YE."
-}
-],
-"src": "68465804acc1a9fd",
-"verdict": "minor"
+"claims": 7,
+"date": "2026-12-21",
+"hash": "e92ce2a595eca865",
+"problems": [],
+"src": "733e5c0a997fc067",
+"verdict": "ok"
 },
 "town:Astolat/Grovesyard/Aurelie's Garden": {
 "claims": 7,
@@ -25874,9 +25771,12 @@
 "verdict": "unchecked"
 },
 "town:Ayereed/Skillahg Hills/Stormlord's Path": {
-"date": "2026-12-12",
-"hash": "d84b330d4f800f62",
-"verdict": "unchecked"
+"claims": 7,
+"date": "2026-12-21",
+"hash": "f536e6d7b7e05449",
+"problems": [],
+"src": "88209f09a8ea7e08",
+"verdict": "ok"
 },
 "town:Ayereed/Skillahg Hills/Stormlord's Rise": {
 "date": "2026-12-12",

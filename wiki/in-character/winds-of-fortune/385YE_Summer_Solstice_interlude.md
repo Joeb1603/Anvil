@@ -8,8 +8,8 @@ categories:
 - 385YE Summer
 - Recent History
 event: 385YE Summer
-last_edited: '2026-03-16T16:59:03Z'
-revision: 135512
+last_edited: '2026-12-15T15:39:40Z'
+revision: 146512
 ---
 
 # 385YE Summer Solstice interlude
@@ -204,7 +204,7 @@ No new rituals were added to Urizen lore during the Spring Equinox.
 
 ## Runesmiths' Law
 
-The schema for [Redwall's Wrath](../../mixed/magic/items/Redwall-s_Wrath.md) was added to the collection at Runegrott, becoming part of Runesmiths' Law. the [Icewalker's Anvil](../../mixed/magic/items/Icewalker-s_Anvil.md), Eagle's Talon, and [Kingfisher's Promise](../../mixed/magic/items/Kingfisher-s_Promise.md).
+The schema for [Redwall's Wrath](../../mixed/magic/items/Redwall-s_Wrath.md) was added to the collection at Runegrott, becoming part of Runesmiths' Law. the [Icewalker's Anvil](../../mixed/magic/items/Icewalker-s_Anvil.md), [Eagle's Talon](../../mixed/magic/items/Thorn-s_Mark.md), and [Kingfisher's Promise](../../mixed/magic/items/Kingfisher-s_Promise.md).
 
 ---
 

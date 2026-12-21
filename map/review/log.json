@@ -12380,6 +12380,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [],
+   "hash": "e0fda2e4668d3a21",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|384YE Summer|Sermersuaq": [
@@ -13200,6 +13211,17 @@
     "wiki/in-character/winds-of-war/Against_the_Jotun.md"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [],
+   "hash": "2f9c79583a43afb1",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|385YE Winter|Spiral": [
@@ -13513,6 +13535,26 @@
     "wiki/in-character/winds-of-war/Last_rays_of_the_sun.md"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "A smaller scion force was meanwhile found threatening Wood Heath",
+     "fix": "A force of scions was found threatening Wood Heath",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"A force of scions are threatening Wood Heath\" – nothing gives its size or compares it with the Silence Arc."
+    }
+   ],
+   "hash": "db20d881abc42d8f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|386YE Summer|Kahraman": [
@@ -13645,6 +13687,17 @@
     "wiki/in-character/winds-of-war/Last_rays_of_the_sun.md"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [],
+   "hash": "d8db47426511bce2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|386YE Winter|Miaren": [
@@ -13750,6 +13803,26 @@
    "sources": [
     "wiki/in-character/winds-of-war/386YE_Winter_Solstice_winds_of_war.md",
     "wiki/in-character/winds-of-war/Shallows_and_miseries.md"
+   ],
+   "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Red Wind Corsairs held Tassato on a solid defence through the winter of 386YE.",
+     "fix": "The Red Wind Corsairs were sent to Tassato under orders for a solid defence through the winter of 386YE. No report says whether they held it.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Armies sent: \"Red Wind Corsairs: Solid Defence\"; result: \"the map records fighting there ... but no report of how it went.\""
+    }
+   ],
+   "hash": "c4e7d7a1d00bda73",
+   "sources": [
+    "(its request)"
    ],
    "status": "minor_only"
   }
@@ -13891,6 +13964,34 @@
     "wiki/mixed/government/military/Narwhal-s_Spear.md"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Wintermark army the Narwhal's Spear held Sermersuaq for the Empire",
+     "fix": "The Imperial army the Narwhal's Spear held Sermersuaq",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material never says which nation the Narwhal's Spear belongs to; it gives only 'Narwhal's Spear: Guard the Gates' and its general, Determination of Ice Kaisa."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "The Military Council sent the Narwhal's Spear to guard Sermersuaq while the Jotun threatened the west",
+     "fix": "The Military Council ordered the Narwhal's Spear to guard Sermersuaq, where cultist obelisks stood within the territory.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The Jotun threat appears only in a general's speech the following season ('The Jotun threaten the west'). The setup gives only the order 'Guard the Gates', with no reason."
+    }
+   ],
+   "hash": "3bba00a9770be7b4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|387YE Autumn|Zenith": [
@@ -13933,6 +14034,26 @@
    "hash": "6f2e8cd8f9cccf35",
    "sources": [
     "wiki/in-character/winds-of-war/Even_darkness_must_pass.md"
+   ],
+   "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Retaking Lustri would free the region and cut off their retreat.",
+     "fix": "Retaking Lustri would free the region from the Druj; that it trapped the six armies is a result, not a stated aim.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The report never gives cutting off the Druj retreat as a reason for the attack. It only says afterwards that the six armies \"cannot retreat into Lustri without facing catastrophic losses at the hands of the two armies there\"."
+    }
+   ],
+   "hash": "4c53721e1d8e43b1",
+   "sources": [
+    "(its request)"
    ],
    "status": "minor_only"
   }
@@ -14054,6 +14175,17 @@
     "wiki/in-character/winds-of-war/Follow_me_my_friend.md"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [],
+   "hash": "1ec7859eedb20658",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|387YE Summer|Astolat": [
@@ -14357,6 +14489,26 @@
     "wiki/in-character/winds-of-war/Forward_into_depthless_dark.md"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Autumn 388YE four Imperial armies held Zenith",
+     "fix": "In Autumn 388YE four Imperial armies were sent to defend Zenith.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "The setup lists only orders: \"Pilgrim's Defiance: Give Ground; Summer Storm: Solid Defence; Towerjacks: Solid Defence; Argent Sword: Solid Defence\". The checked facts say \"no report says how it, or Zenith's other defenders, fared.\""
+    }
+   ],
+   "hash": "978276440f5cf638",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|388YE Spring|Bregasland": [
@@ -14456,6 +14608,17 @@
     "wiki/mixed/government/military/Narwhal-s_Spear.md"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [],
+   "hash": "33a6c33e67fbfa7b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|388YE Spring|Forest of Ulnak": [
@@ -14594,6 +14757,34 @@
     "wiki/in-character/winds-of-fortune/Pride_in_the_Marches.md"
    ],
    "status": "correction_needed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "while the war with the Jotun raged further south",
+     "fix": "Drop the direction and the word \"raged\", e.g. \"while the Jotun held their gains in Bregasland\".",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "Nothing in the material places Kallavesa relative to Mitwold or Bregasland. The checked facts also say that in Summer 388YE \"the Jotun were not pressing forward\"."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "No enemy force came against them.",
+     "fix": "They met no opposition worth reporting.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"the armies met no opposition worth reporting there\""
+    }
+   ],
+   "hash": "becb949f858ece78",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|388YE Summer|Madruga": [
@@ -14762,6 +14953,26 @@
    "sources": [
     "wiki/in-character/military-council-orders/388YE_Spring_Equinox_Military_Council_orders.md",
     "wiki/in-character/winds-of-war/Forward_into_depthless_dark.md"
+   ],
+   "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Gryphon's Pride held Ossium through Summer 388YE under orders for a solid defence.",
+     "fix": "The Gryphon's Pride was sent to defend Ossium in Summer 388YE under orders for a solid defence.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "The orders were \"Gryphon's Pride: Solid Defence\", but the result says there was \"no report of how it went\". Nothing says the army held the territory."
+    }
+   ],
+   "hash": "86be769b711c50d3",
+   "sources": [
+    "(its request)"
    ],
    "status": "minor_only"
   }
@@ -15040,6 +15251,34 @@
    "hash": "9c2e0ca76c2d73b0",
    "sources": [
     "wiki/in-character/winds-of-fortune/385YE_Autumn_Equinox_winds_of_fortune.md"
+   ],
+   "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The heralds had to be given the fight they craved and driven off",
+     "fix": "The heralds had to be dealt with by giving them the fight they craved, so they could not go on harassing the people of Mitwold.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"someone is going to have to deal with the heralds, by providing them with the fight they are clearly desperate for... they can't be left to harass the people of Mitwold\" — nothing says they were to be driven off."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Against them stood more than half a dozen heralds of Siakha, the Mother of Wrecks.",
+     "fix": "Heroes taking this would face more than half a dozen heralds of Siakha, the Mother of Wrecks.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Outcome: \"Unknown but Sally Thresher is assumed to know more\"; the setup only says \"there's more than half a dozen of them here\". Nothing records that the heralds were actually faced."
+    }
+   ],
+   "hash": "27ae29185abda56f",
+   "sources": [
+    "(its request)"
    ],
    "status": "minor_only"
   }
@@ -30980,6 +31219,17 @@
     "wiki/in-character/synod-judgements/385YE_Spring_Equinox_Synod_judgements.md"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [],
+   "hash": "e92ce2a595eca865",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "town:Astolat/Grovesyard/Aurelie's Garden": [
@@ -31269,6 +31519,19 @@
    "date": "2026-12-12",
    "findings": [],
    "hash": "b8ecae4af0c831f7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Ayereed/Skillahg Hills/Stormlord's Path": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-21",
+   "findings": [],
+   "hash": "f536e6d7b7e05449",
    "sources": [
     "(its request)"
    ],

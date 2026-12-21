@@ -6,8 +6,8 @@ topic: groups
 categories:
 - Urizen
 - Groups
-last_edited: '2026-09-07T01:40:03Z'
-revision: 145026
+last_edited: '2026-12-17T14:23:52Z'
+revision: 146517
 ---
 
 # Urizen groups
@@ -50,6 +50,21 @@ A sect of sword scholars often seen as decadent and libertine to those outside o
 They believe that it is important to be knowledgeable about the myriad ways in which humanity can exist and how human experiences affect the nature of Wisdom. The Red Scroll Bearers walk this path of varied outlook, and through means of magic, anointing and alchemy they strive to gain a thorough understanding of the world through direct experience. Simply learning about something is not enough, you must test what you learn.
 
 Above all, the Red Scroll Bearers revere Sulemaine and her teachings, and strive to hone their martial and mental arête through duels and debates. They despise untruths and conjecture and believe that all things must be questioned. This of course leads to heated discussions, varied outlooks and fierce rivalries within the temple itself.
+
+### The Silvered Host
+
+- **Purpose:** Citadel
+- **Region:** Caeli
+- **Apothegm:** *The Light We Reflect*
+- **Arbiter:** Enareon, Eleventh Arbiter of the Silvered Host
+
+Built into the mountainside of Caeli, the citadel of the Silvered Host is distinguished by its elegant grey stone architecture and silver ornamentation. Near-perpetual mist conceals the citadel amongst the mountains, providing a natural defence.
+
+The Host was founded upon the belief that the protection of Urizen is a duty that transcends any single lifetime. Loyalty and self-sacrifice remain central to its philosophy, placing the preservation of Urizen above personal ambition and glory.
+
+Through a lineage of Arbiters, this responsibility has passed from one generation to the next. Each Arbiter contributes a relic to the Host's enduring legacy, with Enareon currently serving as the eleventh.
+
+At Anvil, the Host strives to embody these principles through discipline, loyalty and service to Urizen.
 
 ### Skylark Spire
 
