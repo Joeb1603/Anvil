@@ -13,7 +13,7 @@ import numpy as np
 from scraper.common import DATA, ROOT, read_json
 
 from . import coverage, frontiers, water
-from .events import BREAK_BEFORE
+from .events import BREAK_BEFORE, SPELT  # SPELT: another spelling the wiki uses for a region
 from .geometry import MAP_DIR, extra_territories, map_features, territory_polygons
 
 SEAS = {"Bay of Catazar", "Sea of Snow", "The Semmerlak"}
@@ -26,7 +26,7 @@ BARBARIAN_OTHER = {"Lasambrian orcs", "Barrens orcs", "Great Forest Orcs"}  # ba
 def control_files():
     """Campaign-report readings in map/control_raw/, oldest first. territories.json (territory pages)
     and meta.json are handled separately; later files are named after the season they start at."""
-    files = [f for f in (MAP_DIR / "control_raw").glob("*.json") if f.stem not in ("territories", "meta", "not_fighting")]
+    files = [f for f in (MAP_DIR / "control_raw").glob("*.json") if f.stem not in ("territories", "meta", "not_fighting", "fought_elsewhere")]
     return sorted(files, key=lambda f: (len(f.stem) > 1, f.stem))
 
 
@@ -356,7 +356,6 @@ NO_LINK = {"Anvil"}  # named everywhere as the place the events are held, not as
 # Towns and a river whose names are also people's: "Gancio di Catazar", "Marcus Endsmeet", "Seren Embercast".
 SHARED = {"Gancio", "Kosti", "Emrys", "Holt", "Trivento", "Seren", "Endsmeet", "Stormspire", "Cevia", "Ashill", "Stockland"}
 OF_PEOPLE = {"Ashill", "Endsmeet", "Stormspire"}  # and used after "of": Friar Duncan of Ashill
-SPELT = {"Graven March": "Gravenmarch"}           # another spelling the wiki uses for a region
 
 
 def unnamed(events_src, summaries):
@@ -829,7 +828,8 @@ def contested(state, seasons, events, changes, orders, regions):
     """
     idx = {s: i for i, s in enumerate(seasons)}
     out = {}
-    unfought_seasons = {(x["event"], x["territory"]) for x in not_fighting_list()}  # land claimed with no one left to fight for it
+    unfought_seasons = {(x["event"], x["territory"]) for x in not_fighting_list() if not x.get("regions")}  # land claimed with no one left to fight for it
+    unfought_regions = {(x["event"], x["territory"], r) for x in not_fighting_list() for r in x.get("regions", [])}
     add = lambda t, r, i, why: out.setdefault(t, {}).setdefault(r, {}).setdefault(i, []).append(why) if why not in out.get(t, {}).get(r, {}).get(i, []) else None
     for c in changes:
         # a change dated only to its year ("early in 377YE") is history, not fighting in a particular season
@@ -855,7 +855,7 @@ def contested(state, seasons, events, changes, orders, regions):
         # change of hands); see report_fighting for the test.
         if i < first_orders - 1 and armies:
             for t, r in report_fighting(e, regions, armies):
-                if (seasons[i], t) not in unfought_seasons:
+                if (seasons[i], t) not in unfought_seasons and (seasons[i], t, r) not in unfought_regions:
                     add(t, r, i, e["title"])
     # A report that only mentions the territory in passing ("unlike the swamps of Sarangrave") isn't where the fighting
     # was reported, when another report is.
@@ -975,7 +975,8 @@ def army_orders(seasons, names, regions):
 def not_fighting_list():
     """Seasons in a territory that the rules in `contested` read as fighting, checked by hand against the reports and
     found not to be (map/control_raw/not_fighting.json). `listed`: from before the archived orders, where armies or
-    lands moved without a fight; the season's Military action still lists it, with its account."""
+    lands moved without a fight; the season's Military action still lists it, with its account. `regions`: only these
+    (a report that names a region without fighting in it), not the whole territory."""
     return read_json(ROOT / "map/control_raw/not_fighting.json")
 
 
@@ -983,7 +984,7 @@ def armies_sent(seasons, events, orders):
     """The armies sent into each territory that no Wind of War of the season names yet: the map's "armies sent"
     marks, which clear territory by territory as the reports come out. In a past season anything left is a gap, or a
     report that names the territory without any fighting there (`not_fighting_list`)."""
-    unfought_seasons = {(x["event"], x["territory"]) for x in not_fighting_list()}
+    unfought_seasons = {(x["event"], x["territory"]) for x in not_fighting_list() if not x.get("regions")} - {(x["event"], x["territory"]) for x in fought_elsewhere()}
     named = {}
     for e in war_reports(events):
         named.setdefault(e["event"], set()).update(e["places"])

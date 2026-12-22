@@ -38,7 +38,11 @@ function check(expect) {  // runs in the page: where the outlined target sits re
 // download to populate Read more. All the starting cards use the same season.
 async function openEvents(page) {
   const summary = page.locator('#peek > details > summary').filter({ hasText: /^Events / });
-  const count = Math.min(40, Number(/\((\d+)\)$/.exec(await summary.innerText())[1]));
+  if (!(await summary.count())) {  // a card with no events says so in a line instead of a fold
+    if (!(await page.locator('#peek > .empty').filter({ hasText: /^No events / }).count())) throw new Error('the card neither lists events nor says there are none');
+    return;
+  }
+  const count = Math.min(40, Number(/(\d+)( on its lands, (\d+) elsewhere)?\)$/.exec(await summary.innerText()).slice(1).filter(x => /^\d+$/.test(x)).reduce((a, x) => a + +x, 0)));
   await summary.click();
   await page.waitForFunction(n => {
     const fold = [...document.querySelectorAll('#peek > details[open]')].find(d => d.querySelector('summary').textContent.startsWith('Events '));

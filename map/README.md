@@ -325,7 +325,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   names open a card on the map, beside the panel (across the top of the map on phones, with the info sheet folded down until you close it), with who holds
   it, any fighting and that season's events there; the map moves to it, outlines it with a dashed
   line and fades everything else. A name that starts "The" links in the middle of a sentence too ("the Barrens"), and
-  another spelling on the wiki ("Graven March") links to the place. The panel is untouched. Close the card (×, Esc or empty map) and the view goes back to where
+  another spelling on the wiki ("Graven March", "Glade of Shadows": `SPELT` in `mapbuilder/events.py` and in the page) links to the place, and puts the event there. The panel is untouched. Close the card (×, Esc or empty map) and the view goes back to where
   it was; "Open in Info" selects it instead (from an event's page, the panel then offers "← Back to" the event).
   A card doesn't link its own name, and a card with more below fades at its foot. Following a place name inside the card opens that place in the card,
   with "← Back to …" at the top to step back through the places you opened, each scrolled to where you left it
@@ -349,7 +349,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     by itself when it names an Imperial army, is about fighting (at least four words such as battle, attack or siege),
     and is about the territory: named in its heading, or named (with its regions) more than any other territory and
     at least six times (`report_fighting`; Hahnmark 386YE Spring and Summer, with no change of hands). Sections read
-    by hand and found not to be fighting are listed in `control_raw/not_fighting.json`, one season and place each, and a
+    by hand and found not to be fighting are listed in `control_raw/not_fighting.json`, one season and place each (with `"regions"`, only those regions), and a
     result told in another kind of page (a Wind of Fortune) is pointed to by `control_raw/fought_elsewhere.json`. An
     entry with `"listed": true` is from before the archived orders: armies were there, so the place stays in the
     "Military action" list as "On the move, no fighting reported" (`quiet` in data.json), without a mark on the map. A change a territory page
@@ -379,7 +379,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   the map frames them all and fades the rest, and picking one opens its card.
 - **On phones** the map fills the screen. The season bar is one slim row, ◀ season ▶: tap the season's name for
   a list of every season to jump to (Play and the slider are left to bigger screens). ⌕ opens search and ☰ the map options (with the credits);
-  the Key button shows the keys. Tapping a place or nation selects and outlines it and names it in the
+  the Key button shows the keys, ending above the info sheet (sideways, side by side); by touch their rows are at least
+  24px tall. Tapping a place or nation selects and outlines it and names it in the
   info sheet's title, without opening the sheet; tap the handle for its information (half height, so the map
   stays in view); a search result opens the sheet straight away; drag or tap the handle for full height or to put
   it away, and tap empty sea to clear. On a phone held sideways (any touch screen under 500 px tall, however wide)
@@ -388,7 +389,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   has a tap area at least 32px across. Double-tap zooms in one step. Search opens the keyboard on the same tap,
   and results scroll within the space above it. Tablets held upright (up to 860px wide) use the phone's layout too, so
   the map isn't squeezed beside the panel; sideways, and on computers, map and panel sit side by side. When the sheet
-  opens over the place picked, the map moves it into what's left of the view (`bringBack`).
+  opens over the place picked, the map moves it into what's left of the view (`bringBack`). Everything else works on that
+  part too: + and − zoom on its middle, ⌂ fits the whole map into it, a nation or an event's places are framed in it, and
+  turning the phone keeps what was in its middle there.
 - **Tabs:** the Info tab keeps its place, Back trail and scroll while you look at Nations or Earlier history, until you
   pick something there. Stepping through seasons keeps the Nations list where it was. ← and → move between tabs.
 

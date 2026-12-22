@@ -4,7 +4,7 @@
 "date": "2026-12-12",
 "hash": "e496fb4cb244e081",
 "problems": [],
-"src": "d9ce28f8fa8e1513",
+"src": "301b8d61e4c45742",
 "verdict": "ok"
 },
 "event:377YE Autumn Equinox Senate sessions": {
@@ -12,7 +12,7 @@
 "date": "2026-12-12",
 "hash": "45ed8d99d01db791",
 "problems": [],
-"src": "9d957bc1fab054f9",
+"src": "ee516496801c7d23",
 "verdict": "ok"
 },
 "event:377YE Autumn Equinox Synod judgements": {
@@ -25,7 +25,7 @@
 "date": "2026-12-12",
 "hash": "4256433aefd4d482",
 "problems": [],
-"src": "fa6842a847de6f05",
+"src": "db781b8c5aeb0666",
 "verdict": "ok"
 },
 "event:377YE Summer Solstice Senate sessions": {
@@ -41,7 +41,7 @@
 "should_say": "a separate motion to resupply the army of the Golden Axe (22 to 5)"
 }
 ],
-"src": "0d6eacaefa395950",
+"src": "0c7dab004563b05b",
 "verdict": "minor"
 },
 "event:377YE Winter Solstice Conclave sessions": {
@@ -49,7 +49,7 @@
 "date": "2026-12-12",
 "hash": "11b354c6a594b506",
 "problems": [],
-"src": "c6df090a3aa54dac",
+"src": "0f750062cf3512e1",
 "verdict": "ok"
 },
 "event:377YE Winter Solstice Senate sessions": {
@@ -112,7 +112,7 @@
 "date": "2026-12-12",
 "hash": "a28cb14bea926f4b",
 "problems": [],
-"src": "d97c39a821050bea",
+"src": "991cdda61a0f0e92",
 "verdict": "ok"
 },
 "event:378YE Spring Equinox Synod judgements": {
@@ -161,7 +161,7 @@
 "should_say": "Mentioned in passing: the Jotun are not named on this summary page of Senate motions."
 }
 ],
-"src": "d1fe3f7932c08abc",
+"src": "bd82f2f0b70bab44",
 "verdict": "minor"
 },
 "event:378YE Summer Solstice Synod judgements": {
@@ -195,7 +195,7 @@
 "date": "2026-12-12",
 "hash": "8f147df5bb60c10c",
 "problems": [],
-"src": "acd7af7050d34f24",
+"src": "2a3ef8d7f438333e",
 "verdict": "ok"
 },
 "event:378YE Winter Solstice Synod judgements": {
@@ -218,7 +218,7 @@
 "should_say": "Highguard's national assembly upheld a statement that giving Empress Britta's grave goods to an inhuman entity in the Kallavesi Swamp went against the Doctrine of Human Destiny and the Virtues."
 }
 ],
-"src": "de6c63d5ca0eb41f",
+"src": "3af97ba41e153b11",
 "verdict": "minor"
 },
 "event:378YE Winter Solstice winds of fortune": {
@@ -246,7 +246,7 @@
 "date": "2026-12-12",
 "hash": "d685fbf6f3f56922",
 "problems": [],
-"src": "45e2a39276945ea7",
+"src": "a2be09211cde4bbd",
 "verdict": "ok"
 },
 "event:379YE Autumn Equinox Synod judgements": {
@@ -304,7 +304,7 @@
 "date": "2026-12-12",
 "hash": "d1e92ad7aca4f747",
 "problems": [],
-"src": "9739ef9f60646867",
+"src": "9351aaec3985507f",
 "verdict": "ok"
 },
 "event:379YE Spring Equinox Synod judgements": {
@@ -320,7 +320,7 @@
 "should_say": "The Highguard Assembly declared that the Imperial Orcs should be offered a material reward at least as large as the full output of the Vigilant Swan."
 }
 ],
-"src": "5af69bb2770b5eed",
+"src": "2df7cb64b3dec980",
 "verdict": "minor"
 },
 "event:379YE Spring Equinox winds of fortune": {
@@ -394,7 +394,7 @@
 "date": "2026-12-12",
 "hash": "2814354c86ae74a6",
 "problems": [],
-"src": "b7a2c578760e635f",
+"src": "37b7ce41b3b14167",
 "verdict": "ok"
 },
 "event:379YE Winter Solstice Synod judgements": {
@@ -433,7 +433,7 @@
 "date": "2026-12-12",
 "hash": "43f7d652e0fb8e60",
 "problems": [],
-"src": "0b7af75021434e21",
+"src": "c3943a0fa6ffe6e1",
 "verdict": "ok"
 },
 "event:380YE Autumn Equinox Synod judgements": {
@@ -492,7 +492,7 @@
 "date": "2026-12-12",
 "hash": "2b5a2bfb8f4c3e8c",
 "problems": [],
-"src": "568808fc9826636f",
+"src": "de12cbeca3a9e56b",
 "verdict": "ok"
 },
 "event:380YE Spring Equinox Synod judgements": {
@@ -523,7 +523,7 @@
 "date": "2026-12-12",
 "hash": "42641fe61d0435be",
 "problems": [],
-"src": "081241644effab95",
+"src": "1b56f95dcada5bec",
 "verdict": "ok"
 },
 "event:380YE Summer Solstice winds of fortune": {
@@ -554,7 +554,7 @@
 "should_say": "Mentioned in passing: Feroz is not named on this page; its link is through one of the listed motions or commissions."
 }
 ],
-"src": "dee011b1fd065d77",
+"src": "f866cbf8b5a86f29",
 "verdict": "minor"
 },
 "event:380YE Winter Solstice Synod judgements": {
@@ -596,7 +596,7 @@
 "should_say": "Arsenio Rezia di Tassato was the speaker for the passed concord inviting lord Adamant's koboldi to aid the Empire, without calling him a League speaker."
 }
 ],
-"src": "a839db3627be4427",
+"src": "b95e8676b6c480ef",
 "verdict": "minor"
 },
 "event:381YE Autumn Equinox Imperial elections": {
@@ -609,7 +609,7 @@
 "date": "2026-12-12",
 "hash": "d364481b542c199b",
 "problems": [],
-"src": "1fd2e464eae3c34e",
+"src": "dd80c3cfabf94e8e",
 "verdict": "ok"
 },
 "event:381YE Autumn Equinox Synod judgements": {
@@ -643,7 +643,7 @@
 "date": "2026-12-12",
 "hash": "da1570d1f8cafce8",
 "problems": [],
-"src": "85d56803c931f614",
+"src": "51597cedb26ce073",
 "verdict": "ok"
 },
 "event:381YE Spring Equinox Imperial elections": {
@@ -803,7 +803,7 @@
 "date": "2026-12-12",
 "hash": "21462595860defd0",
 "problems": [],
-"src": "cda630ecaf1b55c2",
+"src": "514ae92cdf14fa9f",
 "verdict": "ok"
 },
 "event:381YE Winter Solstice Imperial elections": {
@@ -850,7 +850,7 @@
 "date": "2026-12-12",
 "hash": "021c2a08630f2dc7",
 "problems": [],
-"src": "44f3909efc94570d",
+"src": "1979639375b19a48",
 "verdict": "ok"
 },
 "event:382YE Autumn Equinox Synod judgements": {
@@ -898,7 +898,7 @@
 "date": "2026-12-12",
 "hash": "7667b12909995760",
 "problems": [],
-"src": "f17aba311220efca",
+"src": "60afa23fb7999eec",
 "verdict": "ok"
 },
 "event:382YE Spring Equinox Imperial elections": {
@@ -919,7 +919,7 @@
 "should_say": "The Arcane Architect announced an intention to construct a summer vis sinecure in Reikos."
 }
 ],
-"src": "58d2bcf8c105a5d1",
+"src": "6fce27c7258295df",
 "verdict": "minor"
 },
 "event:382YE Spring Equinox Synod judgements": {
@@ -935,7 +935,7 @@
 "should_say": "After 90 Thrones of income and 165 Thrones of rewards, the Virtue Fund fell from 93 to 18 Thrones."
 }
 ],
-"src": "2de3705ad1742f98",
+"src": "c927551a99eb47b3",
 "verdict": "minor"
 },
 "event:382YE Spring Equinox winds of fortune": {
@@ -953,7 +953,7 @@
 "date": "2026-12-12",
 "hash": "4fe62ad49c11410b",
 "problems": [],
-"src": "f0bbcebd80bf598d",
+"src": "bae69a681643f000",
 "verdict": "ok"
 },
 "event:382YE Summer Solstice Senate sessions": {
@@ -961,7 +961,7 @@
 "date": "2026-12-12",
 "hash": "324a4e8a0785f3ce",
 "problems": [],
-"src": "fad7ffb1c72fa474",
+"src": "45dcfdf86d6ed991",
 "verdict": "ok"
 },
 "event:382YE Summer Solstice Synod judgements": {
@@ -984,7 +984,7 @@
 "should_say": "the laying to rest of many of the Greensward's ghosts"
 }
 ],
-"src": "d1e2fe61278a2777",
+"src": "c649930a1fb94fc2",
 "verdict": "minor"
 },
 "event:382YE Summer Solstice winds of fortune": {
@@ -1002,7 +1002,7 @@
 "date": "2026-12-12",
 "hash": "d5406ff2442e0359",
 "problems": [],
-"src": "1c07379848b75639",
+"src": "db29e63461da3ac1",
 "verdict": "ok"
 },
 "event:382YE Winter Solstice Senate sessions": {
@@ -1010,7 +1010,7 @@
 "date": "2026-12-12",
 "hash": "d4a7b53d50b1ecaf",
 "problems": [],
-"src": "f8b79ec88c564fe8",
+"src": "a57d68b5fdfc912c",
 "verdict": "ok"
 },
 "event:382YE Winter Solstice Synod judgements": {
@@ -1026,7 +1026,7 @@
 "should_say": "the spear Oathkeeper was given to the Empress by the artisan Tom of Upwold."
 }
 ],
-"src": "94b646d38545ef33",
+"src": "7185c5c715d50d6b",
 "verdict": "minor"
 },
 "event:382YE Winter Solstice winds of fortune": {
@@ -1044,7 +1044,7 @@
 "date": "2026-12-12",
 "hash": "5e49b0f97adfa43a",
 "problems": [],
-"src": "af1c18a197d921d5",
+"src": "92415d4aa5ee6276",
 "verdict": "ok"
 },
 "event:383YE Autumn Equinox Senate sessions": {
@@ -1060,7 +1060,7 @@
 "should_say": "Mentioned in passing: the page names the Valiant Pegasus among the Guerdon recipients and records a 10-throne donation by the Chapter Reumah's Redoubt, without saying either is connected to Highguard."
 }
 ],
-"src": "e85f26452a372a19",
+"src": "7ef703755d261a4e",
 "verdict": "minor"
 },
 "event:383YE Autumn Equinox Synod judgements": {
@@ -1114,7 +1114,7 @@
 "should_say": "so the Conclave did not accept Tharim's bargain for aid in the vallorn-held territory"
 }
 ],
-"src": "95e6c5f50bd089fb",
+"src": "a1bcff5794589131",
 "verdict": "minor"
 },
 "event:383YE Spring Equinox Senate sessions": {
@@ -1153,7 +1153,7 @@
 "should_say": "The assembly urged Highborn commanders to support any armies dedicated to liberating Tamarbode from the Eternal Llofir."
 }
 ],
-"src": "760f83184d765e79",
+"src": "4fff95e8ecd596c5",
 "verdict": "minor"
 },
 "event:383YE Spring Equinox winds of fortune": {
@@ -1186,7 +1186,7 @@
 "should_say": "Mention only Pitchwalker Vek of the Imperial Orcs receiving Sung's motes of the Bronze Idol."
 }
 ],
-"src": "e269c1bc60c58c52",
+"src": "6893fc88c0f7aa66",
 "verdict": "minor"
 },
 "event:383YE Summer Solstice Senate sessions": {
@@ -1232,7 +1232,7 @@
 "should_say": "several rewards were upheld but went unpaid for insufficient funds"
 }
 ],
-"src": "32905b9bf779474f",
+"src": "70917d9225f2f2b4",
 "verdict": "minor"
 },
 "event:383YE Summer Solstice interlude": {
@@ -1255,7 +1255,7 @@
 "date": "2026-12-12",
 "hash": "9d6a6f27fc5ef50b",
 "problems": [],
-"src": "cdc31721d91a8a1c",
+"src": "170afe649ede2867",
 "verdict": "ok"
 },
 "event:383YE Winter Solstice Imperial elections": {
@@ -1276,7 +1276,7 @@
 "should_say": "Wintermark's runesmiths were confirmed as rightful heirs of the Gildermark Runeforge, allowing the ruins to be carefully excavated and removed to Runegrott in Hahnmark."
 }
 ],
-"src": "83b5a33340bf911b",
+"src": "b97e5e9a56a43b5a",
 "verdict": "minor"
 },
 "event:383YE Winter Solstice Synod judgements": {
@@ -1344,7 +1344,7 @@
 "should_say": "A declaration that the Conclave had formed a broad consensus at the Summer Solstice that casting Thunderous Deluge on the whole Empire was desirable passed and was treated as an endorsement."
 }
 ],
-"src": "9cd1c312ff949572",
+"src": "2dab6a0c0944ada2",
 "verdict": "minor"
 },
 "event:384YE Autumn Equinox Imperial elections": {
@@ -1365,7 +1365,7 @@
 "should_say": "Senator Semmerholm proposed the Laroc tourney grounds motion, which was withdrawn, and seconded the Reapers' Repose."
 }
 ],
-"src": "3c5cc6ecec62159a",
+"src": "d009cc68d26432a9",
 "verdict": "minor"
 },
 "event:384YE Autumn Equinox Synod judgements": {
@@ -1381,7 +1381,7 @@
 "should_say": "Its mandates turned Highborn armies on the Druj legacy in Zenith and backed the Terunael raid; the Terunael mandate will cost every Highborn congregation 2 liao and 4 votes in the coming season."
 }
 ],
-"src": "db77f7a0c2b0fa40",
+"src": "153cfd1f6f546c33",
 "verdict": "minor"
 },
 "event:384YE Autumn Equinox interlude": {
@@ -1470,7 +1470,7 @@
 "should_say": "Priests were urged to guide Zenith's citizens to virtue, and scholars of the sword were urged to ensure repentant devotees of Hate get a fair trial."
 }
 ],
-"src": "cf8a44201849701b",
+"src": "09d6f645d9599ab6",
 "verdict": "minor"
 },
 "event:384YE Spring Equinox interlude": {
@@ -1501,7 +1501,7 @@
 "should_say": "The Conclave asked the Archmage of Day to announce the success of the battle in Zenith and to thank Zakalwe for the opportunity to work together."
 }
 ],
-"src": "1153d6b5bf1605fe",
+"src": "023549851c8f7a72",
 "verdict": "minor"
 },
 "event:384YE Summer Solstice Imperial elections": {
@@ -1590,7 +1590,7 @@
 "should_say": "Two passed concords set the Shuttered Lantern to investigate blood on the snow cultists and the Voice in the Pines in Sermersuaq, relating to Agramant's influence; the outcome of the Voice in the Pines investigation is told in the Anyone but you Wind of Fortune."
 }
 ],
-"src": "b9099a35bf3717a4",
+"src": "820f1f5de3d91941",
 "verdict": "minor"
 },
 "event:384YE Winter Solstice Imperial elections": {
@@ -1611,7 +1611,7 @@
 "should_say": "ordered an appraisal of how to restore or improve Kahraman's recently destroyed infrastructure"
 }
 ],
-"src": "8437af184546734d",
+"src": "58ae9dc10fdf73d6",
 "verdict": "minor"
 },
 "event:384YE Winter Solstice Synod judgements": {
@@ -1692,7 +1692,7 @@
 "should_say": "The Senate disbursed 400 thrones to the Senator for Karsk for military resupply."
 }
 ],
-"src": "9401cc1fc5e778b4",
+"src": "a668ed9e7037ac09",
 "verdict": "minor"
 },
 "event:385YE Autumn Equinox Synod judgements": {
@@ -1708,7 +1708,7 @@
 "should_say": "The Synod rewarded Giacomo Corvinoscuro with 28 Thrones to help finish naval defences in Sarvos against the Grendel; ninety percent of what was needed had been obtained."
 }
 ],
-"src": "e591aef416ae2136",
+"src": "cc3679d8ad045b12",
 "verdict": "minor"
 },
 "event:385YE Autumn Equinox interlude": {
@@ -1760,7 +1760,7 @@
 "should_say": "The Urdur spy network proposed by the Senator for Karov was abrogated."
 }
 ],
-"src": "a3a368250becb880",
+"src": "4452732e92a3141f",
 "verdict": "minor"
 },
 "event:385YE Spring Equinox Synod judgements": {
@@ -1797,7 +1797,7 @@
 "should_say": "It recognised General Amberlain and the Strong Reeds for the return of Bregasland, and separately recognised House Greywater for using Bregasland's hidden paths against the Jotun."
 }
 ],
-"src": "9b0f76b00c67e462",
+"src": "c020a2cf34472132",
 "verdict": "minor"
 },
 "event:385YE Spring Equinox interlude": {
@@ -1877,7 +1877,7 @@
 "should_say": "A mithril statue was commissioned in the peaks of Optarion, and the folly created the Urizen title of Oblivion Sentinel to keep watch over the Black Plateau."
 }
 ],
-"src": "317cae94a301c57f",
+"src": "04663fb50b8be189",
 "verdict": "minor"
 },
 "event:385YE Summer Solstice Synod judgements": {
@@ -1972,7 +1972,7 @@
 "date": "2026-12-12",
 "hash": "cfee9ad623999cb9",
 "problems": [],
-"src": "5f2a1f7b4986df5a",
+"src": "c34eece25cdaeb81",
 "verdict": "ok"
 },
 "event:385YE Winter Solstice Synod judgements": {
@@ -2039,7 +2039,7 @@
 "date": "2026-12-12",
 "hash": "052c9f0759589124",
 "problems": [],
-"src": "f1e8a11df10288d9",
+"src": "a23b147540421c86",
 "verdict": "ok"
 },
 "event:386YE Autumn Equinox Imperial elections": {
@@ -2057,7 +2057,7 @@
 "date": "2026-12-12",
 "hash": "c3c8bf26e31328ae",
 "problems": [],
-"src": "4ec6c386c1d83000",
+"src": "a5fc06987ed66538",
 "verdict": "ok"
 },
 "event:386YE Autumn Equinox Synod judgements": {
@@ -2065,7 +2065,7 @@
 "date": "2026-12-12",
 "hash": "5628effec2019702",
 "problems": [],
-"src": "5720a63828eda528",
+"src": "860dc468c8d77082",
 "verdict": "ok"
 },
 "event:386YE Autumn Equinox event schedule": {
@@ -2136,7 +2136,7 @@
 "should_say": "A proposal to build the Court of the Spider King in Elerael, a fane that would have been ceded to Arhallogen, failed."
 }
 ],
-"src": "3d27d4fab5bc95f1",
+"src": "472207e5b3a0cbdc",
 "verdict": "minor"
 },
 "event:386YE Spring Equinox Synod judgements": {
@@ -2209,7 +2209,7 @@
 "should_say": "Lashonar was moved from amity to neutrality for endangering the Imperial and non-Imperial citizens of Spiral."
 }
 ],
-"src": "1b7166f4635f925b",
+"src": "1324ac77e7437f6e",
 "verdict": "minor"
 },
 "event:386YE Summer Solstice Imperial elections": {
@@ -2253,7 +2253,7 @@
 "should_say": "A mandate urged the Tamazi to help against the Grendel threat, and members of the Tamazi will travel to Mareave to explore the opportunities there."
 }
 ],
-"src": "1d42087ecb7727f4",
+"src": "c293416305abf633",
 "verdict": "minor"
 },
 "event:386YE Summer Solstice event schedule": {
@@ -2281,7 +2281,7 @@
 "date": "2026-12-12",
 "hash": "e7494730306f9312",
 "problems": [],
-"src": "801bc9d91262e9de",
+"src": "f9a5f024a0cdecf4",
 "verdict": "ok"
 },
 "event:386YE Winter Solstice Imperial elections": {
@@ -2315,7 +2315,7 @@
 "date": "2026-12-12",
 "hash": "dc27be93d23b6b03",
 "problems": [],
-"src": "bdf23578724feaec",
+"src": "7d9d61207347413a",
 "verdict": "ok"
 },
 "event:386YE Winter Solstice event schedule": {
@@ -2343,7 +2343,7 @@
 "date": "2026-12-12",
 "hash": "19f7ac3a36d64b76",
 "problems": [],
-"src": "e8f3408bd2546e44",
+"src": "6fab7c0f0a8aac09",
 "verdict": "ok"
 },
 "event:387YE Autumn Equinox Imperial elections": {
@@ -2376,7 +2376,7 @@
 "should_say": "The Imperial Spymaster announced the decommissioning of the smugglers cove in Ayereed, to take place over the season."
 }
 ],
-"src": "e61d5e935f88bd8c",
+"src": "6b996e7d0a9899a8",
 "verdict": "minor"
 },
 "event:387YE Autumn Equinox Synod judgements": {
@@ -2392,7 +2392,7 @@
 "should_say": "A Marcher judgement noted the Jotun had once more been driven from the Mournwold."
 }
 ],
-"src": "422ef813d5e363ad",
+"src": "5baa93ea47b73a76",
 "verdict": "minor"
 },
 "event:387YE Autumn Equinox event schedule": {
@@ -2428,7 +2428,7 @@
 "should_say": "Only the veiled Whisper Gallery neutrality declaration is recorded as failing; the Cathan Canae declaration has no recorded outcome."
 }
 ],
-"src": "77843214c860bef4",
+"src": "6b8be1abf5e4c716",
 "verdict": "minor"
 },
 "event:387YE Spring Equinox Imperial elections": {
@@ -2498,7 +2498,7 @@
 "should_say": "A General Assembly statement of principle calling to defeat the Druj first failed, as it needed a greater majority."
 }
 ],
-"src": "aec3d976f5f2d0c0",
+"src": "8d8ae66a06527ffd",
 "verdict": "minor"
 },
 "event:387YE Spring Equinox event schedule": {
@@ -2534,7 +2534,7 @@
 "should_say": "accepted several offers (from Sadogua, Skathe, Boss Callarook, Ilarch Kario and Janon)"
 }
 ],
-"src": "00eeb00841d1a2fe",
+"src": "1ae736801f29f8ee",
 "verdict": "minor"
 },
 "event:387YE Summer Solstice Imperial elections": {
@@ -2560,7 +2560,7 @@
 "should_say": "The restoration of the throne room was commissioned and, once consecrated with true liao, will generate research into Dawn's early monarchs."
 }
 ],
-"src": "28911aeba0615ac2",
+"src": "5080853aa1141742",
 "verdict": "minor"
 },
 "event:387YE Summer Solstice Sodality resolutions": {
@@ -2657,7 +2657,7 @@
 "should_say": "Commissions and announcements produced a great lighthouse, docks, beacons, a tomb, gardens, a wayhouse, a dam and the rebuilt Great Library of Ankarien."
 }
 ],
-"src": "33aad1b295b345cb",
+"src": "657159b80d15357b",
 "verdict": "minor"
 },
 "event:387YE Winter Solstice Synod judgements": {
@@ -2673,7 +2673,7 @@
 "should_say": "two judgements were raised by citizens styled di Tassato"
 }
 ],
-"src": "595da774d08a333b",
+"src": "c7023b16e9e0f461",
 "verdict": "minor"
 },
 "event:387YE Winter Solstice event schedule": {
@@ -2754,7 +2754,7 @@
 "date": "2026-12-12",
 "hash": "b5e2584510c49351",
 "problems": [],
-"src": "8d9a8bd3704b8aa9",
+"src": "188ee48e924945e2",
 "verdict": "ok"
 },
 "event:388YE Autumn Equinox Synod judgements": {
@@ -2833,7 +2833,7 @@
 "date": "2026-12-12",
 "hash": "7b619335dead297d",
 "problems": [],
-"src": "4c4e00bcfcb4376c",
+"src": "1eb835c56e34cdf0",
 "verdict": "ok"
 },
 "event:388YE Spring Equinox Imperial elections": {
@@ -2887,7 +2887,7 @@
 "should_say": "stated its intention to return the region once it is safe from the vallorn."
 }
 ],
-"src": "a27121da3352b3d1",
+"src": "4fe81696cadf7b6d",
 "verdict": "minor"
 },
 "event:388YE Spring Equinox Synod judgements": {
@@ -2965,7 +2965,7 @@
 "should_say": "Sławomir Rabovich Bolotstrazh became Imperial Consul and embargoed Zemelslo, which responded in kind by closing the port of Radosmo to Imperial fleets."
 }
 ],
-"src": "caaf44c099248c45",
+"src": "d65709d4003c7e1d",
 "verdict": "minor"
 },
 "event:388YE Summer Solstice Synod judgements": {
@@ -3179,7 +3179,7 @@
 "should_say": "Mentioned in passing: Urizen is not named, but supporters of the raid rallied in northern Sarangrave, and the earlier conquest of Whisperwood had freed orcs held there."
 }
 ],
-"src": "c8c0589c9a3343f9",
+"src": "b71c95a825be65a5",
 "verdict": "minor"
 },
 "event:A habit I can't break": {
@@ -3315,7 +3315,7 @@
 "should_say": "The Tassato Chamber of Commerce helped bring the liao question to the Synod. The page does not tie this to Mariana di Tassato."
 }
 ],
-"src": "6a3562225d7a0a1a",
+"src": "a0484d7c8665ab35",
 "verdict": "minor"
 },
 "event:A murder of one": {
@@ -7356,7 +7356,7 @@
 "date": "2026-12-12",
 "hash": "5f64403d789d6124",
 "problems": [],
-"src": "df9ebf540be5dc9c",
+"src": "7429ce43afda70a7",
 "verdict": "ok"
 },
 "event:Dream to me": {
@@ -8156,7 +8156,7 @@
 "should_say": "A number of the refugees had already become Imperial Orcs by the time they reached Skarsind, after Grud travelled with them, though a great many remained uncertain."
 }
 ],
-"src": "b3b6fbfa8e3b778f",
+"src": "d97266c7da415728",
 "verdict": "minor"
 },
 "event:Hard to find": {
@@ -8589,7 +8589,7 @@
 "should_say": "The Suranni holdings were likely to be discussed with the Suranni delegation."
 }
 ],
-"src": "b3505bd68c4d5a68",
+"src": "63bb170367adf885",
 "verdict": "minor"
 },
 "event:It's my time": {
@@ -9360,7 +9360,7 @@
 "should_say": "The address renewed attention on the Holy City at Bastion and opened a new chance for nations not yet supporting it to back the project."
 }
 ],
-"src": "2b2f0c766dcb3f5d",
+"src": "c2c3567a57f5295a",
 "verdict": "minor"
 },
 "event:Propensity to truck, barter, and exchange": {
@@ -9673,7 +9673,7 @@
 "date": "2026-12-12",
 "hash": "4f070b054684745f",
 "problems": [],
-"src": "ddec393b85ef2a30",
+"src": "e9abc01c2ff2d7e3",
 "verdict": "ok"
 },
 "event:Received with a strange delight": {

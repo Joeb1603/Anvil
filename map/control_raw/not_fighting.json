@@ -24,5 +24,6 @@
   {"event": "388YE Spring", "territory": "Spiral", "source": "Deep blue sea; Wide azure skies", "note": "The Towerjacks arrive from Mareave and hold; no clash of armies is described."},
   {"event": "388YE Summer", "territory": "Mournwold", "source": "Who can you trust?", "note": "Named only in a unit's name (the Mournwold Sappers) in a table of military units; the Bounders were there to watch the passes, and no fighting is described."},
   {"event": "388YE Summer", "territory": "Zenith", "source": "Mithril and rope", "note": "Named only as where the Winter Sun and Seventh Wave had withdrawn to."},
-  {"event": "388YE Autumn", "territory": "Madruga", "source": "Salt lions", "note": "Named only as where the Fire of the South had been garrisoned before joining the assault in Mareave."}
+  {"event": "388YE Autumn", "territory": "Madruga", "source": "Salt lions", "note": "Named only as where the Fire of the South had been garrisoned before joining the assault in Mareave."},
+  {"event": "385YE Spring", "territory": "Bregasland", "regions": ["Gravenmarch"], "source": "Laid low", "note": "The Tusks' orders only say their conquest begins from Graven March; the fighting is in the fens beyond it."}
 ]

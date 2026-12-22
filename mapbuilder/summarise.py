@@ -123,12 +123,15 @@ def jobs() -> list[dict]:
             """The places with their holders, the nations to cover, and the key of the lot."""
             places, nations = [], set()
             for t, rs in sorted(e["pl"].items()):
-                named = {holder(t, r, e["s"]) for r in rs}
-                hs = sorted(named or whole(t, e["s"])) if every else sorted({holder(t, r, e["s"]) for r in (rs or [""])} | {holder(t, "", e["s"])})
+                near = {holder(t, r, e["s"]) for r in rs}  # who holds the regions the page names
+                hs = sorted(near or whole(t, e["s"])) if every else sorted({holder(t, r, e["s"]) for r in (rs or [""])} | {holder(t, "", e["s"])})
                 by = [names.get(h, h) for h in hs if h != "unknown"]
-                if every and not rs and len(by) > 1:  # who holds how much of it
-                    n = collections.Counter(names.get(holder(t, r, e["s"]), "") for r in regions[t])
-                    by = [f"{h} ({n[h]} of {len(regions[t])} regions)" for h in sorted(by, key=lambda h: -n[h])]
+                if every and len(whole(t, e["s"])) > 1:  # held by more than one: who holds how much of it, and which of those named
+                    of = collections.defaultdict(list)
+                    for r in regions[t]:
+                        of[holder(t, r, e["s"])].append(r)
+                    by = [f"{names.get(h, h)}: {len(x)} of {len(regions[t])} regions" + (f", {', '.join(r for r in x if r in rs)} among them" if set(x) & set(rs) else "")
+                          for h, x in sorted(of.items(), key=lambda k: -len(k[1])) if h != "unknown"]
                 places.append({"territory": t, "regions": rs, "held_by": by})
                 nations |= {h for h in hs if h in IMPERIAL or h in BARBARIAN}
             nations |= {n for n in IMPERIAL + BARBARIAN if re.search(r"(?<![\w'-])" + re.escape(n) + r"(?![\w'-])", text)}
@@ -152,7 +155,7 @@ def request(job: dict) -> dict:
     user = (f"Page title: {job['title']}\nSeason: {job['season']}\nKind: {job['type']}\n\n"
             "Nations to cover: " + (", ".join(job["nations"]) or "none") + "\n"
             "Territories to cover (with who held them that season):\n" +
-            ("\n".join(f"- {p['territory']} (held by {', '.join(p['held_by']) or 'unknown'})" for p in job["places"]) or "none") +
+            ("\n".join(f"- {p['territory']} (held by {'; '.join(p['held_by']) or 'unknown'})" for p in job["places"]) or "none") +
             "\nRegions to cover (Territory/Region):\n" + ("\n".join(f"- {r}" for r in regions) or "none") +
             "\n\n<page>\n" + job["text"] + "\n</page>" + job.get("fixed", ""))
     return {

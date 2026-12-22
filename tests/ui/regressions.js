@@ -27,6 +27,14 @@
 //   #115 "the Barrens" in a sentence links to The Barrens; a hall that shares a territory's name doesn't link to it
 //   #116 a phone turned sideways: opening the sheet to its fullest leaves the place picked in view
 //   #117 a river with two names shows each on its own stretch, and each opens its own page
+//   #118 a fight card's result keeps its whole outline when it wraps onto a line of its own
+//   #119 on a phone with the sheet half open: a nation found by search, an event's places, and the whole map (the home
+//        button) sit in the part of the map that shows; + zooms on its middle; turning the phone keeps the view
+//   #120 a place found by search from the Nations tab opens on the bright map, not the nation's faded one
+//   #121 with one region picked, the armies-sent dots fade on the rest of its territory
+//   #122 a region's card doesn't call it outside the Empire when the Empire holds it; no "0 regions in 0 territories"
+//   #123 a small enclave inside a nation's outline keeps its colour
+//   #124 the Nations key by touch: rows at least 24px tall, and on a phone its last row scrolls clear of the info sheet
 //   cd map && python3 -m http.server 8767 &      then      node tests/ui/regressions.js <outdir> [port] [issues, e.g. 1,4]
 // Writes <outdir>/<issue>_<NN>_<name>.png and <outdir>/report.json (each issue's problems and screenshots); a run that
 // stops early has no report. Exits non-zero if anything fails. Read the screenshots: the checks can't see everything.
@@ -58,7 +66,7 @@ const report = {};
     console.log(`#${issue} ${title}: ${r.problems.length ? r.problems.length + ' problem(s)\n' + r.problems.map(x => '    ' + x).join('\n') : 'ok'}`);
   };
   // what a person sees
-  const isPhone = p => p.viewportSize().width < 700;
+  const isPhone = p => p.viewportSize().width < 700 || p.viewportSize().height < 500;  // (sideways too)
   const tap = (p, l) => isPhone(p) ? l.tap() : l.click();
   const h2 = p => p.locator('#pbody h2').first().textContent().then(x => x.trim()).catch(() => '');
   const crumbs = p => p.locator('#pbody .crumb').allInnerTexts().then(x => x.join(' | '));
@@ -578,6 +586,82 @@ const report = {};
       if (!(await l.isVisible())) { await shot(p, `${name}_not_shown`.replace(/ /g, '_')); continue; }  // no room for it at this zoom
       await l.click(); await p.waitForTimeout(1000); await shot(p, name.replace(/ /g, '_')); if (await h2(p) !== name) fail(`clicking "${name}" on the map opens "${await h2(p)}"`);
       const t = await p.locator('#pbody').innerText(); if (!t.includes(`River in `) || !t.includes(land)) fail(`${name}'s page doesn't call it a river in ${land}`); if (t.length < 250) fail(`${name}'s page is all but empty`); }
+  });
+
+  await section(118, 'a result on a line of its own', async ({ open, shot, fail }) => {
+    for (const [dev, opt] of [['desktop', DESKTOP], ['phone', PHONE]]) {
+      const p = await open(opt); await search(p, 'Harvester of Graves'); await shot(p, dev);
+      const cut = await p.evaluate(() => { const t = document.querySelector('#peek .facts .fres'); return t && Math.round(t.closest('.facts').getBoundingClientRect().left - t.getBoundingClientRect().left); });
+      if (cut === null) fail(`${dev}: the card has no result`); else if (cut > 0) fail(`${dev}: ${cut} px of the result's outline is cut off on the left`); }
+  });
+
+  await section(119, 'the map beside a phone\'s half-open sheet', async ({ open, shot, fail }) => {
+    // how much of a box on the map shows above (or beside) the sheet, and where its middle is in that part (0 to 1)
+    const clearOf = (p, sel) => p.evaluate(q => { const a = document.querySelector(q).getBoundingClientRect(), m = document.getElementById('map').getBoundingClientRect(), s = document.getElementById('panel').getBoundingClientRect();
+      const side = s.left > m.left + m.width * .25, R = side ? s.left : m.right, B = side ? m.bottom : s.top;
+      const w = Math.max(0, Math.min(a.right, R) - Math.max(a.left, m.left)), hh = Math.max(0, Math.min(a.bottom, B) - Math.max(a.top, m.top));
+      return Math.round(100 * w * hh / (a.width * a.height)); }, sel);
+    for (const [dev, name] of [['iPhone 13', 'upright'], ['iPhone 13 landscape', 'sideways']]) {
+      const p = await open({ ...devices[dev] });
+      for (const n of ['Dawn', 'Vallorn', 'Jotun']) { await search(p, n, n); await shot(p, `${name}_${n}`); const k = await clearOf(p, '.selline'); if (k < 90) fail(`${name}: only ${k}% of ${n}'s lands show beside the sheet`); }
+      await p.tap('#zreset'); await p.waitForTimeout(900); await shot(p, `${name}_home`);
+      await search(p, 'The Synod speaks'); await shot(p, `${name}_event`);
+      const hid = await p.evaluate(() => { const s = document.getElementById('panel').getBoundingClientRect(), m = document.getElementById('map').getBoundingClientRect(), side = s.left > m.left + m.width * .25, e = window.__ATLAS__.events.find(x => x.ti === 'The Synod speaks');
+        return [...document.querySelectorAll('#map .mark')].length ? [...document.querySelectorAll('#map text')].filter(x => x.checkVisibility() && Object.keys(e.pl).includes(x.textContent)).filter(x => { const r = x.getBoundingClientRect(); return side ? r.left > s.left : r.top > s.top; }).map(x => x.textContent) : []; });
+      if (hid.length) fail(`${name}: ${hid.join(', ')} of the event ${hid.length > 1 ? 'are' : 'is'} behind the sheet`);
+      // + keeps what's in the middle of the part you can see in the middle
+      await search(p, 'Upwold'); const mid = () => p.evaluate(() => { const a = document.querySelector('.selline').getBoundingClientRect(); return [a.left + a.width / 2, a.top + a.height / 2]; });
+      const a = await mid(); await p.tap('#zin'); await p.waitForTimeout(900); await shot(p, `${name}_plus`); const c = await mid();
+      if (Math.hypot(a[0] - c[0], a[1] - c[1]) > 30) fail(`${name}: + slid Upwold ${Math.round(Math.hypot(a[0] - c[0], a[1] - c[1]))} px`);
+    }
+    // turned with nothing picked: what was in the middle still is
+    const p = await open({ ...devices['iPhone 13'] }); await p.tap('#handle'); await p.waitForTimeout(900); await shot(p, 'home_half_open');
+    const whole = await clearOf(p, '#map #world, #map .outline'); if (whole < 50) fail('the sheet hides the middle of the map');
+    await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(1200); await shot(p, 'turned');
+    // and zoomed in, with the sheet closed, open, and opened then closed again
+    const spot = q => q.evaluate(() => { const s = document.getElementById('panel').getBoundingClientRect(), m = document.getElementById('map').getBoundingClientRect(), side = s.left > m.left + m.width * .25, M = document.querySelector('#map .cell').getScreenCTM().inverse();
+      const x = (m.left + (side ? s.left : m.right)) / 2, y = (m.top + (side ? m.bottom : Math.min(m.bottom, s.top))) / 2; return [M.a * x + M.e, M.d * y + M.f]; });
+    for (const how of ['closed', 'open', 'opened_then_closed']) {
+      const q = await open({ ...devices['iPhone 13'] }, URL0 + '#s=388YE%20Summer&v=5,560,420');
+      if (how !== 'closed') { await q.tap('#handle'); await q.waitForTimeout(700); }
+      if (how === 'opened_then_closed') { const hb = await q.locator('#handle').boundingBox(), x = hb.x + hb.width / 2; await q.mouse.move(x, hb.y + 10); await q.mouse.down(); await q.mouse.move(x, hb.y + 300, { steps: 5 }); await q.mouse.up(); await q.waitForTimeout(600); }
+      const a = await spot(q); await q.setViewportSize({ width: 844, height: 390 }); await q.waitForTimeout(1200); await shot(q, `turned_${how}`); const c = await spot(q);
+      const off = Math.round(Math.hypot(a[0] - c[0], a[1] - c[1])); if (off > 20) fail(`turned with the sheet ${how.replace(/_/g, ' ')}: the middle of the view moved ${off} map units`);
+    }
+  });
+
+  await section(120, 'a search from the Nations tab', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP); await p.click('#tab-holders'); await p.locator('#pbody .row', { hasText: 'Navarr' }).first().click(); await p.waitForTimeout(900);
+    await search(p, 'Woodbury'); await shot(p, 'woodbury');
+    if (await p.locator('#map .cell.dim').count()) fail('the map is still faded round Navarr\'s lands');
+  });
+
+  await section(121, 'dots on a territory partly faded', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP), D = await p.evaluate(() => { const d = window.__ATLAS__, s = d.seasons.length - 1, t = Object.keys(d.sent[s] || {}).find(x => d.sent[s][x].some(a => !a.r)); return t && [t, d.territories.find(x => x.name === t).regions[0].name]; });
+    if (!D) return; while (await p.locator('#next').isEnabled()) { await p.click('#next'); await p.waitForTimeout(300); }
+    await p.evaluate(([t, r]) => window.__atlas.peek({ kind: 'r', name: r, t, r }), D); await p.waitForTimeout(900); await shot(p, 'one_region');
+    const n = await p.evaluate(() => [...document.querySelectorAll('#map .sent')].filter(e => e.checkVisibility() && !e.classList.contains('back')).length); if (n !== 1) fail(`${n} areas keep bright dots, not just ${D[1]}`);
+  });
+
+  await section(122, 'who holds a region', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP); await search(p, 'Lower Saarnath'); await shot(p, 'lower_saarnath');
+    const t = await p.locator('#pbody').innerText(); if (/Outside the Empire/.test(t) && /Held by The Empire/.test(t)) fail('Lower Saarnath is held by the Empire and "Outside the Empire"');
+    for (let i = 0; i < 12; i++) await p.click('#prev'); await search(p, 'Karass').catch(() => {}); await shot(p, 'no_lands'); if (/\b0 regions/.test(await p.locator('#pbody').innerText())) fail('"0 regions in 0 territories"');
+  });
+
+  await section(123, 'an enclave inside a nation', async ({ open, shot, fail }) => {
+    const p = await open(PHONE, URL0 + '#s=377YE%20Spring'); await search(p, 'Druj', 'Druj'); await shot(p, 'druj');
+  });
+
+  await section(124, "the Nations key on a touch tablet", async ({ open, shot, fail }) => {
+    const p = await open({ ...devices['iPad (gen 7) landscape'] }); await shot(p, 'tablet');
+    const low = await p.locator('#nkey button').evaluateAll(x => Math.min(...x.filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect().height))); if (low < 24) fail(`the key's rows are ${Math.round(low)}px tall`);
+    await p.locator('#nkey button', { hasText: 'Urizen' }).tap(); await p.waitForTimeout(900); await shot(p, 'urizen'); if (await h2(p) !== 'Urizen') fail('tapping Urizen in the key didn\'t open Urizen');
+    for (const [dev, name] of [['iPhone 13', 'phone'], ['iPhone SE', 'small_phone'], ['iPhone 13 landscape', 'sideways'], ['iPhone SE landscape', 'small_sideways']]) {
+      const q = await open({ ...devices[dev] }, URL0 + '#s=388YE%20Winter'); await q.tap('#ph-key'); await q.waitForTimeout(500); await shot(q, name);
+      const r = await q.evaluate(() => { const nk = document.getElementById('nk'); nk.scrollTop = 1e5; const x = nk.lastElementChild.getBoundingClientRect(); return [nk.contains(document.elementFromPoint(x.left + 20, x.top + x.height / 2)), nk.clientHeight]; });
+      await shot(q, name + '_end'); if (!r[0]) fail(`${name}: the key's last row stays behind the info sheet`); if (r[1] < 80) fail(`${name}: only ${r[1]}px of the key's list shows`);
+    }
   });
 
   await b.close();
