@@ -224,6 +224,7 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
   text-align: right; min-width: 0; }  /* beside a Back button it wraps rather than losing its end */
 .peek .x { border: 1px solid var(--line); background: var(--sunk); border-radius: 6px; width: 28px; height: 28px; cursor: pointer; flex: none; }
 .peek .sub { color: var(--muted); font-size: .82rem; }
+.peek .psum + .sub, .peek .psum + .empty, .peek details + .sub, .peek .sub + .empty { margin-top: 10px; }
 .peek .pev { border-top: 1px solid var(--line); padding: 6px 0; }
 .peek .pev b { display: block; font-size: .85rem; }
 .peek .pev p { margin: 2px 0 0; }
@@ -849,13 +850,13 @@ function init(D) {
   const peekLine = el("path", { class: "peekline" }, gSel);
   // one event-count marker for a region, shown when a territory or region is selected
   const rmark = el("g", { class: "mark" }, gMark), rmc = el("circle", {}, rmark), rmt = el("text", {}, rmark);
-  rmark.style.display = "none";
+  rmark.style.display = "none"; let regPick = null;
 
   // ---- frontiers: each outline is clipped to its own side, so gold and crimson sit on either side of a shared border
   // one clip and one line per power: the line is twice the visible width and clipped to the power's own
   // land, so a border between two powers shows two slim lines, each inside its own side
   const frPool = [];
-  const kindOf = id => { const g = (H[id] || {}).group || ""; return g === "Others" ? "Other power" : g.replace(/s$/, ""); };  // "Imperial nation", not the key's heading "Imperial nations"
+  const kindOf = id => { const g = (H[id] || {}).group || ""; return id === "Uncontrolled" ? "Held by no one" : id === "unknown" ? "Holder not recorded" : g === "Others" ? "Other power" : g.replace(/s$/, ""); };  // "Imperial nation", not the key's heading "Imperial nations"
   const sideOf = id => { const g = (H[id] || {}).group; return g === "Imperial nations" ? "imp" : g === "Barbarian powers" ? "barb" : "neu"; };
   let frShown = -1;
   function frontiers() {
@@ -1158,7 +1159,7 @@ function init(D) {
     const pt = peekState && peekState.target, other = pt && (pt.t !== st.sel?.t || (pt.r || "") !== st.sel?.r);  // a card on another place: only it is marked
     const rn = sr && !other && st.marks && lab() === "territories" ? regionCount(st.sel.t, st.sel.r, st.s) : 0;
     rmark.style.display = rn ? "" : "none";
-    if (rn) showMark({ g: rmark, c: rmc, t: rmt }, sr.centre[0], sr.centre[1], rn, pmu);
+    regPick = rn ? { r: sr, n: rn } : null;  // (labels() finds it a spot)
     frontiers();
     labels();
     refreshTip();
@@ -1352,6 +1353,10 @@ function init(D) {
     }
     placeMarks(tCounts.map(([t, bb]) => ({ bb, n: t.markN, k: mu, rings: t.curPolys || t.polys, g: () => ({ g: t.mark, c: t.mc, t: t.mt }), undo: () => {},
       done: (g, where) => { t.mark.style.display = g ? "" : "none"; } })));
+    // the picked region's own count: in its middle, or beside whatever is already there (its territory's name or
+    // count); with no room at this zoom it waits, like any count, until there is
+    if (regPick) { const { r, n } = regPick, g = { g: rmark, c: rmc, t: rmt }, bb = { x: r.centre[0] * scale, y: r.centre[1] * scale, w: 0, h: 0 };
+      rmark.style.display = placeMark(g, bb, n, mu, r.curPolys || r.polys) ? "" : "none"; }
     // region names. Each goes where it can be largest inside its region (one line, or two for long names), up
     // to the usual size for the zoom, shrinking to fit down to 8px. Imperial regions are named first (after the
     // selected territory's); other names are a touch smaller and lighter and only use room left over. A name
@@ -1374,8 +1379,15 @@ function init(D) {
         done: g => { if (g) { g.t0 = a.t.name; g.r0 = a.r.name; } } })));
       for (let i = k; i < regMarks.length; i++) regMarks[i].g.style.display = "none";
     } else for (const g of regMarks) g.g.style.display = "none";
+    if (coarse.matches) tapRoom();
     drawWater(u);
     waterNames(u, scale, placed, free, mode);
+  }
+  // a count's finger-sized ring stops halfway to the next count, so a tap on one never opens its neighbour
+  function tapRoom() {
+    const all = [...gMark.children].filter(g => g.style.display !== "none").map(g => g.querySelector(".hit")).filter(Boolean).map(h => ({ h, x: +h.getAttribute("cx"), y: +h.getAttribute("cy"), r: +h.getAttribute("r"), own: +h.nextElementSibling.getAttribute("r") }));
+    for (const a of all) { let near = Infinity; for (const b of all) if (b !== a) near = Math.min(near, Math.hypot(a.x - b.x, a.y - b.y));
+      a.h.setAttribute("r", Math.max(a.own, Math.min(a.r, near / 2))); }
   }
   // river and lake names, from the territory zoom on, in whatever room the other names and counts leave
   function waterNames(u, scale, placed, free, mode) {
@@ -2074,6 +2086,7 @@ function init(D) {
     if (x.pattern === "dots") s.style.backgroundImage = "radial-gradient(var(--surface) 1.5px, transparent 2px)", s.style.backgroundSize = "5px 5px"; return s; };
   const hname = id => (H[id] || H.unknown).name;
   const heldBy = id => id === "Uncontrolled" ? "Uncontrolled: no nation or army holds it" : id === "unknown" ? "Holder not recorded" : "Held by " + hname(id);
+  const heldIn = (r, id) => `${r}: ${heldBy(id).replace("Uncontrolled: ", "").replace(/^[HN]/, c => c.toLowerCase())}`;  // a town's or landmark's line: "Lightsea: held by The Brass Coast"
   // ---- written summaries (summaries/ beside the page): overview, detail, and a line per nation, territory
   // and region. summaries/index.json has every event's overview and which lines it has (and whether each is a
   // passing mention); each season's detail and line texts are in summaries/s<season>.json, fetched the first
@@ -2441,7 +2454,7 @@ function init(D) {
       pk.append(h("div", { className: "sub" }, `${KIND[x.k]} in `, h("button", { className: "plink", textContent: r, title: `Show ${r} on the map`,
         onclick: () => peek({ kind: "r", name: r, t: t.name, r }) }), `, ${t.name}`));
       const hid = holderAt(t.name, r, st.s);
-      pk.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r}: ${heldBy(hid)} in ${S[st.s]}` })));
+      pk.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${heldIn(r, hid)} in ${S[st.s]}` })));
       pk.append(townSummary(t, r, target.town, x, true));
       const evs = townEvents(x).filter(e => e.s <= st.s).sort((a, c) => c.s - a.s), later = (x.ev || []).length - evs.length;
       cardEvents(pk, `Events naming it up to ${S[st.s]}`, evs, true, () => ({ k: "r", id: t.name + "/" + r }));
@@ -2814,7 +2827,7 @@ function init(D) {
       h("button", { textContent: t.name, onclick: () => select(t.name, "") }), " › ", h("button", { textContent: r, onclick: () => select(t.name, r) })));
     b.append(h("h2", { textContent: n }), h("div", { className: "crumb", textContent: `${KIND[x.k]} in ${r}, ${t.name}` }));
     const hid = holderAt(t.name, r, st.s);
-    b.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r}: ${heldBy(hid)} in ${S[st.s]}` })));
+    b.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${heldIn(r, hid)} in ${S[st.s]}` })));
     b.append(townSummary(t, r, n, x));
     const all = townEvents(x);
     seasonAndHistory(b, [], all.filter(e => e.s === st.s), [], all.filter(e => e.s < st.s).sort((a, c) => c.s - a.s),

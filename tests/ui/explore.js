@@ -21,6 +21,9 @@ function invariants(phone) {  // runs in the page
       if (o === 'auto' || o === 'scroll' || o === 'hidden') { const c = a.getBoundingClientRect(); if (r.bottom < c.top + 2 || r.top > c.bottom - 2) return false; } }
     return true; };
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`page scrolls sideways (${document.documentElement.scrollWidth}px)`);
+  // event counts drawn over one another ("1" on "16" reads as "1 6")
+  const M = [...document.querySelectorAll('#map .mark')].filter(e => e.style.display !== 'none').map(e => { const r = e.querySelector('circle:not(.hit)').getBoundingClientRect(); return { n: e.querySelector('text').textContent, x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 }; });
+  M.forEach((a, i) => M.slice(i + 1).forEach(c => { if (Math.hypot(a.x - c.x, a.y - c.y) < a.r + c.r - 1.5) out.push(`event counts ${a.n} and ${c.n} overlap`); }));
   // text cut off: elements in the UI whose content is wider than they are (ellipsis on purpose excepted)
   for (const e of document.querySelectorAll('#pbody *, #peek *, .top *, .rail *, .tabs button, #htitle')) {
     if (!vis(e) || !e.childElementCount && !e.textContent.trim()) continue;

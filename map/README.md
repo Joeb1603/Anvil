@@ -77,7 +77,10 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   - Imperial nations, territories and regions are named first. Other regions' names are a touch smaller and
     lighter, and only use the room left over. Names never touch: there is always a little gap.
   - Event counts sit beside their name: below it, or else to its right, above it or to its left, wherever there
-    is room (over the name's own land if possible).
+    is room (over the name's own land if possible). A picked region's own count goes in its middle, or beside
+    whatever is already there (its territory's name or count). No count is ever drawn over another: one with no room
+    at this zoom waits until there is. To a finger each count is a target up to 32px across, stopping halfway to the
+    next count.
   - Names are placed for the whole map, so they never move while you pan: a name scrolls off the edge with its
     land. Only zooming, the season, a selection or the label mode changes where names go.
 - **Event counts** stay on for every place whatever is selected; only during a Nations-tab journey, when the

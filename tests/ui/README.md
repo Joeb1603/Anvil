@@ -77,12 +77,14 @@ misses. Serve the map first, then run a check:
   Sections 101 to 111 come from a top-to-bottom check of the atlas in December 2026: search with typos, seasons and
   battles; upright tablets; downloads that fail; the season arrows at the ends; quick season steps on a slow phone;
   names staying sharp; trackpads; the tabs keeping their place; the key's armies-sent row; the sheet opening over a
-  place; and the pointer's label during a drag. Sections 112 to 124 come from reading its screenshots and texts: one
+  place; and the pointer's label during a drag. Sections 112 to 126 come from reading its screenshots and texts: one
   outline round a nation; names for lands without regions; places an event's page never names; "the Barrens" as a
   link, and halls that aren't places; the full sheet on a sideways phone; rivers with two names;
   a fight's result wrapping onto its own line; the part of the map beside a phone's half-open sheet (a nation from the
   search, an event's places, the home button, + and turning the phone); a search from the Nations tab; dots on a
-  territory partly faded; who holds a region; small enclaves inside a nation's outline; and the key's rows by touch, all in reach. Sections can run at the same time in separate folders.
+  territory partly faded; who holds a region; small enclaves inside a nation's outline; the key's rows by touch,
+  all in reach; what land no one holds is called, a picked region's event count beside its territory's, and the space
+  between a card's lines; and taps on event counts that sit side by side. Sections can run at the same time in separate folders.
 
 `python3 tests/scraper_strict.py` (no browser, no network) runs the wiki update (`scraper/run.py --strict`) against a
 stub wiki in a throwaway folder: a page whose new revision fails to download must fail the run and leave the
@@ -158,3 +160,7 @@ if the dark colours for a dark device differ from those for the Theme button's D
 
 The page exposes `window.__atlas` for these scripts: `view(k, cx, cy)`, `setSeason(i)`, `select(t, r)`,
 `pickNation(id, from)`, `peek(target)`, `closePeek()` and `labels()` (a report of the last name placement).
+- A picked region's event count was drawn on top of its territory's, reading "1 6", and on a phone a tap on one count
+  could open the nation whose count sat beside it. Screenshots showed the first at one place in a dozen, and every
+  tap test aimed at the middle of a count on its own. explore.js now fails when two counts overlap, and section 126
+  taps the near side of counts that sit together.

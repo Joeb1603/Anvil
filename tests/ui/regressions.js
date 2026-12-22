@@ -34,6 +34,9 @@
 //   #121 with one region picked, the armies-sent dots fade on the rest of its territory
 //   #122 a region's card doesn't call it outside the Empire when the Empire holds it; no "0 regions in 0 territories"
 //   #123 a small enclave inside a nation's outline keeps its colour
+//   #125 land no one holds isn't called a power; a picked region's event count isn't drawn over its territory's; the
+//        lines in a card aren't hard against what's above them
+//   #126 on a phone, a tap on an event count opens its own nation, not the one whose count sits beside it
 //   #124 the Nations key by touch: rows at least 24px tall, and on a phone its last row scrolls clear of the info sheet
 //   cd map && python3 -m http.server 8767 &      then      node tests/ui/regressions.js <outdir> [port] [issues, e.g. 1,4]
 // Writes <outdir>/<issue>_<NN>_<name>.png and <outdir>/report.json (each issue's problems and screenshots); a run that
@@ -661,6 +664,32 @@ const report = {};
       const q = await open({ ...devices[dev] }, URL0 + '#s=388YE%20Winter'); await q.tap('#ph-key'); await q.waitForTimeout(500); await shot(q, name);
       const r = await q.evaluate(() => { const nk = document.getElementById('nk'); nk.scrollTop = 1e5; const x = nk.lastElementChild.getBoundingClientRect(); return [nk.contains(document.elementFromPoint(x.left + 20, x.top + x.height / 2)), nk.clientHeight]; });
       await shot(q, name + '_end'); if (!r[0]) fail(`${name}: the key's last row stays behind the info sheet`); if (r[1] < 80) fail(`${name}: only ${r[1]}px of the key's list shows`);
+    }
+  });
+
+  await section(125, 'land no one holds, and the lines in a card', async ({ open, shot, fail }) => {
+    const clash = async (q, what) => { const n = await q.evaluate(() => { const b = [...document.querySelectorAll('#map .mark')].filter(e => e.checkVisibility()).map(e => e.querySelector('circle:not(.hit)').getBoundingClientRect());
+      return b.flatMap((x, i) => b.slice(i + 1).filter(y => Math.hypot(x.left + x.width / 2 - y.left - y.width / 2, x.top + x.height / 2 - y.top - y.height / 2) < (x.width + y.width) / 2 - 1.5)).length; }); if (n) fail(`${what}: ${n} event count(s) drawn over another`); };
+    const p = await open(DESKTOP); await search(p, 'Tsirku'); await p.click('#tab-holders'); await p.waitForTimeout(500);
+    await p.locator('#pbody .row', { hasText: 'Uncontrolled' }).first().click(); await p.waitForTimeout(900); await p.locator('#nkey button', { hasText: 'Uncontrolled' }).click(); await p.waitForTimeout(900); await shot(p, 'uncontrolled');
+    const t = await p.locator('#pbody').innerText(); if (/Other power/.test(t) || !/Held by no one/.test(t)) fail('land no one holds is called a power');
+    const q = await open(DESKTOP); await search(q, 'Quzar'); await shot(q, 'town'); await clash(q, 'Lightsea'); const w = await q.locator('#pbody .holder').first().innerText(); if (!/^Lightsea: held by/.test(w)) fail(`a town's holder reads "${w}"`);
+    await search(q, 'Siroc Bayou'); await q.locator('#pbody .plink', { hasText: 'Madruga' }).first().click(); await q.waitForTimeout(1200); await shot(q, 'card');
+    const tight = await q.evaluate(() => [...document.querySelectorAll('#peek > .sub, #peek > .empty')].filter(e => { const x = e.previousElementSibling; return x && (x.matches('.psum, details')) && e.getBoundingClientRect().top - x.getBoundingClientRect().bottom < 8; }).map(e => e.textContent.slice(0, 40)));
+    if (tight.length) fail(`hard against what's above: ${tight.join('; ')}`);
+  });
+
+  await section(126, 'tapping an event count beside another', async ({ open, shot, fail }) => {
+    for (const dev of ['iPhone 13', 'iPhone SE']) {
+      const p = await open({ ...devices[dev] }), pairs = await p.evaluate(() => { const at = e => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2, n: e.parentNode.querySelector('text').textContent }; };
+        const M = [...document.querySelectorAll('#map .mark')].filter(e => e.style.display !== 'none').map(e => at(e.querySelector('circle:not(.hit)'))), out = [];
+        M.forEach(a => M.forEach(c => { const d = Math.hypot(a.x - c.x, a.y - c.y); if (a !== c && d < 32) out.push([a, c, d]); })); return out; });
+      await shot(p, dev.replace(' ', '_')); if (!pairs.length) fail(`${dev}: no counts close together to test`);
+      for (const [a, c, d] of pairs) {  // the side of a nearest c, well inside its circle
+        const q = [a.x + (c.x - a.x) / d * a.r * 0.6, a.y + (c.y - a.y) / d * a.r * 0.6], got = await p.evaluate(([x, y]) => { const e = document.elementsFromPoint(x, y).find(e => e.closest('.mark')); return e && e.closest('.mark').querySelector('text').textContent; }, q);
+        if (got !== a.n) fail(`${dev}: a tap on ${a.n}, beside ${c.n}, lands on ${got}`);
+      }
+      const [a, c, d] = pairs[0]; await p.touchscreen.tap(a.x + (c.x - a.x) / d * a.r * 0.6, a.y + (c.y - a.y) / d * a.r * 0.6); await p.waitForTimeout(900); await shot(p, 'tapped');
     }
   });
 
