@@ -15,11 +15,20 @@ misses. Serve the map first, then run a check:
 
 - `gestures.js <outdir>` pinches and drags the map on a phone with real touch events, on a CPU slowed four times
   (a mid-range phone). It fails if the map stutters while fingers are on it (one frame in ten over 70 ms, or any
-  over 400 ms), if the browser redraws the map while fingers move it (more than 15 paints a gesture, against about 6 now and 48 before the map moved as a picture: it
-  should slide as a picture and be drawn once when they lift), if the map doesn't zoom or move with the fingers, or if names disappear, reflow on a pure pan or fail to update within a
-  second after zooming. Then, zoomed in, it waits for the phone's baked picture of the map and drags and pinches it: it fails if the picture isn't made, isn't what moves under the fingers, leaves an empty edge mid-gesture, or the live map doesn't come back when they lift, or if moving it stutters (one frame in ten over 50 ms). It also checks that moving two fingers together pans at the same zoom, a slow
+  over 400 ms), if the browser repaints the page while fingers move the map (more than 4 times a gesture; 1 or 2 now,
+  about 48 before the map moved as a picture), if the map doesn't zoom or move with the fingers, or if names disappear,
+  reflow on a pure pan or fail to update within a second after zooming. Then, zoomed in, it drags and pinches the
+  phone's own drawing of the map: it fails if that isn't what moves under the fingers, leaves an empty edge mid-gesture,
+  isn't sharp again after they lift, or stutters (one frame in ten over 50 ms). Last, it makes gestures about a second
+  apart and fails if any finger waits over 800 ms for the page to notice it: testing single gestures with long rests
+  between them missed that for a long time, though it was the lag people felt. It also checks that moving two fingers together pans at the same zoom, a slow
   drag keeps the selected place, and Search focuses the input inside the tap handler. Saves a screenshot after
   each gesture; read them. About a minute.
+
+- `canvas_match.js <outdir>` compares the phone's own drawing of the map with the live map under it, pixel by pixel, in
+  seven states (home, zoomed in, a selection, a faded nation, another season, colour-blind colours), light, dark, sideways
+  and as an older Safari would draw it. It fails if over 0.12% of the map differs or a hairline crosses the empty background, and saves the two and their difference
+  side by side. Run it after any change to what the map draws or how it's styled. About half a minute.
 
 - `tour.js <outdir>` is a fixed tour of every kind of screen, with real clicks, on a desktop, a phone and in dark
   mode: the season overview from the top and with each fold open, the latest season, a nation (Key history
@@ -36,7 +45,7 @@ misses. Serve the map first, then run a check:
   phone, the tour checks that More clears the fade at the bottom of the card.
 
 - `explore.js <outdir> [steps] [seed]` is a wandering session (on the phone, drags are real finger drags, started on
-  a part of the map no card or panel covers, so they move the baked picture): real taps, clicks, drags, searches, season
+  a part of the map no card or panel covers, so they move the phone's drawing of it): real taps, clicks, drags, searches, season
   changes, rotations, cards, tabs and the key, in a random (seeded) order on a phone and a desktop, the way
   someone uses the atlas for a while. After every step it saves a screenshot and flags what a user would notice:
   page errors, sideways scrolling, text cut off, controls overlapping or too small to tap, the panel naming

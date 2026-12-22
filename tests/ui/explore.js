@@ -210,7 +210,7 @@ const ACTIONS = {
         const x = b.left + b.width * fx, y = b.top + b.height * fy; if (m.contains(document.elementFromPoint(x, y))) return [x, y]; }
       return [b.left + b.width / 2, b.top + b.height / 2]; });
     const dx = (rnd() - 0.5) * 300, dy = (rnd() - 0.5) * 250;
-    if (ph) { // a finger on a phone, which moves the phone's baked picture of the map when one is ready
+    if (ph) { // a finger on a phone, which moves the phone's own drawing of the map
       const c = touchers.get(p) || touchers.set(p, await p.context().newCDPSession(p)).get(p);
       const t = (type, pts) => c.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
       await t('touchStart', [r]); for (let i = 1; i <= 12; i++) await t('touchMove', [[r[0] + dx * i / 12, r[1] + dy * i / 12]]); await t('touchEnd', []);

@@ -186,17 +186,21 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   dragging stutter. Land just off screen is drawn too, so a drag shows it rather than an empty edge. Mid-pinch,
   names and lines stretch with the picture until the fingers lift. Finger movements share one update per frame.
   Panning reuses the existing labels and borders.
-  - **Phones bake the map into a picture.** On a touch screen, once the map has been still for a second and a half,
-    the page quietly draws it into an ordinary image: the view plus half as much again on every side, and, when zoomed
-    in, a softer copy of the whole map underneath for long drags and pinching out. While a finger is down only that image is
-    shown and moved, which phones' graphics chips do without redrawing anything, so a drag never waits for land to
-    be drawn. The live map comes back when the fingers lift. Mid-gesture the picture is a little soft and names
-    stretch with it. Any change to what the map shows (season, selection, theme) makes a new picture; until it's ready,
-    a phone redraws the map as it moves (Safari only partly draws a moved live map). After a zoom the old
-    picture, stretched, is moved until the new one is ready. If the picture can't be made, nothing changes. Between
-    gestures the picture stays on the page, see-through, so the phone already holds it when a finger lands, and the
-    live map goes see-through (not hidden) during a gesture so it keeps receiving the finger's movements. An
-    out-of-date picture is let go at once, to free its memory.
+  - **Phones show the page's own drawing of the map.** On a touch screen the browser's drawing of the live map was too
+    slow to have on screen at all: it was drawn again after every gesture, and a finger landing meanwhile waited for it
+    (up to two seconds on a slow phone). So there the page draws the map itself onto a canvas (`painter` in
+    `template.html`), sharp, for the view and up to a third of a screen past each edge, and, once zoomed in, a softer
+    canvas of the whole map under it for long drags and pinching out. Those canvases are all you ever see. Gestures and
+    camera moves only slide and stretch them, which phones' graphics chips do without drawing anything.
+    - The live map stays under them, see-through (which browsers skip drawing), and still takes the taps, holds the
+      names and is what screen readers get.
+    - When the map changes (season, selection, theme, a new zoom) or has been dragged far, the shapes and their
+      styles are read off the live map and drawn again, in slices of about 8 ms that stop at once for a finger. The old
+      drawing stays, and moves, until the new one is swapped in.
+    - The canvas draws everything the live map uses, in a few hundred lines. **Anything new put on the map (a new kind
+      of shape, pattern, mask or filter) must be drawn there too**: `node tests/ui/canvas_match.js <dir>` compares
+      the two and fails if anything is missing. Line shadows are drawn as wider, fainter lines, as blurring is very slow.
+    - If the drawing ever fails, the page goes back to showing the live map, redrawn as it moves.
   After zooming, names, counts and line widths are laid out again a tenth of a second after motion stops, and never while fingers are still on it (on a slow phone a single
   frame can outlast the tenth of a second). A pinch follows the midpoint of your fingers as well as their distance.
   Small movements add up to a drag, and releasing a drag or pinch leaves the selected place alone.

@@ -78,6 +78,8 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
 - After any change to rivers or lakes, run `python3 tests/water_places.py`, and sweep the whole illustrated map in tiles
   (not just the blue: some water is drawn in black ink, or hidden under names and trees).
 - After any change to how the map pans or zooms, run `node tests/ui/gestures.js <dir>` (a slow phone).
+- After any change to what the map draws or how it's styled, run `node tests/ui/canvas_match.js <dir>`: phones show a
+  canvas drawing of the map, which must draw the new thing too.
 - After any coastline change, run `python3 tests/coast.py` and read zoomed close-ups all round the coasts
   (`tests/ui/coast_zoom.js`), light and dark; slivers only show zoomed in.
 - When the user finds a problem, fix it, then work out why testing missed it and improve the tests to match.

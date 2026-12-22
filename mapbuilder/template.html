@@ -68,11 +68,11 @@ a { color: var(--accent); }
   will-change: transform; overflow: visible; }  /* its own layer, slid as a picture while fingers move it; land just off
   screen is drawn too, so a drag shows it rather than an empty edge (the frame around the map still clips it) */
 #map.drag { cursor: grabbing; }
-/* the baked picture moved while fingers move the map. It stays on the page, see-through, between gestures, so the
-   phone already holds it on its graphics chip when a finger lands (showing it is then only a change of opacity). */
-.bake { position: absolute; pointer-events: none; will-change: transform, opacity; opacity: 0; }
-.bake.on { opacity: 1; }
-@media (pointer: coarse) { #map { overflow: hidden; } }  /* the picture already covers land past the edge */
+/* on a touch screen, the pictures of the map that show instead of it (see `painter`). The live map lies under them,
+   see-through, and still takes the taps. */
+.bake { position: absolute; overflow: hidden; pointer-events: none; }
+.bake canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+@media (pointer: coarse) { #map { overflow: hidden; will-change: auto; } #map:focus-visible ~ .bake { outline: 2px solid var(--accent); outline-offset: -2px; } }
 #map:focus { outline: none; }
 #map:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1475,11 +1475,11 @@ function init(D) {
       }
       // the camera: as saved, or else framed on what the link opens (an event frames itself)
       const v = (q.get("v") || "").split(",").map(Number);
-      if (v.length === 3 && v.every(Number.isFinite)) { cancelAnimationFrame(anim);
+      if (v.length === 3 && v.every(Number.isFinite)) { stopGlide();
         st.k = Math.max(1, Math.min(14, v[0])); st.x = vx + vw / 2 - v[1] * st.k; st.y = vy + vh / 2 - v[2] * st.k; clamp(); apply(); }
       else if (t && !t.sea) focusOn(t);
       else if (n && H[n] && !ev) frameNation(n);
-      else if (!ev) { cancelAnimationFrame(anim); st.k = 1; st.x = 0; st.y = 0; apply(); }
+      else if (!ev) { stopGlide(); st.k = 1; st.x = 0; st.y = 0; apply(); }
     } finally { restoring = false; }
   }
 
@@ -1504,7 +1504,7 @@ function init(D) {
     paintT = setTimeout(() => {
       if (ptrs.size) return;
       // A pure pan moves the existing layer. Names scroll with the land and keep their positions.
-      if (paintedZoom !== st.k) { zoomRelayout = true; paint(); }
+      if (paintedZoom !== st.k) paint();
       else { refreshTip(); toHash(); }
     }, 90);
   };
@@ -1512,141 +1512,253 @@ function init(D) {
   // While fingers move the map, the browser slides and stretches the map it has already drawn, as a picture, and
   // nothing is drawn again until they lift: redrawing thousands of shapes, patterns and shadows every frame is what
   // makes a phone stutter. `layer` is the view the gesture started from and where the map sat on screen then.
-  let layer = null, touchGesture = false, zoomRelayout = false;
-  // On a touch screen even that can make the browser draw the map again mid-gesture (when the fingers reach land it
-  // hasn't drawn yet, or as a pinch changes the picture's size). So there, once the map settles, it is baked once
-  // into a plain picture of the view and half as much again on every side, and while fingers move the map that picture
-  // moves instead of the map. The map itself comes back, sharp, when they lift. The picture is made again whenever
-  // the map changes (a season, a selection, the theme, names laid out after a zoom) or has been dragged far off it.
-  const bake = { ok: false, busy: false, gen: 0, timer: 0, view: null, m: 0, w: 0, h: 0, wrap: null };
-  const bakes = matchMedia("(pointer: coarse)").matches;
+  let layer = null, gliding = false;
+  // On a touch screen even that isn't enough: the browser draws the map again when the fingers reach land it hasn't
+  // drawn, and again when they lift, and the next touch waits for it. So there the map on screen is always a picture
+  // the page draws itself, on a canvas: the view and some way past every edge, sharp, over a softer one of the whole
+  // map. The live map stays on the page, see-through (so the browser skips drawing it), and still takes the taps.
+  // Fingers and camera moves only slide and stretch the canvases. Whenever the map changes, or has moved far, new
+  // ones are drawn from the live map's shapes and styles in slices of a few milliseconds that stop for a finger, and
+  // swapped in when finished. Until the first is ready, or if anything goes wrong, the live map shows as usual.
+  const painter = { on: false, dead: !matchMedia("(pointer: coarse)").matches, gen: 1, listGen: 0, list: null, job: null, timer: 0, front: null, under: null, spare: null, wrap: null, fade: null };
+  const SLICE = 8, chan = new MessageChannel(); chan.port1.onmessage = () => paintSlice();
   const startLayer = () => { if (layer) return;
-    const rect = svgRect || (svgRect = svg.getBoundingClientRect()), ready = bake.ok && bake.w === rect.width && bake.h === rect.height;
-    // On a phone with no picture ready, the map is redrawn as it moves: Safari only partly draws a moved live map.
-    if (touchGesture && bakes && !ready) return;
-    layer = { rect, k: st.k, x: st.x, y: st.y };
-    const b = layer.rect; layer.m = Math.min(b.width / vw, b.height / vh);
-    if (touchGesture && ready) {
-      // the live map goes see-through rather than hidden, so it still receives the finger's movements
-      layer.baked = true; bake.wrap.classList.add("on"); svg.style.opacity = "0";
-    } else svg.style.transformOrigin = `${(b.width - vw * layer.m) / 2}px ${(b.height - vh * layer.m) / 2}px`; };
-  const endLayer = () => { if (!layer) { transformMap(); return; }  // a phone redrawing as it moved: draw where the finger left it
-    const baked = layer.baked; layer = null;
-    if (baked) { bake.wrap.classList.remove("on"); bake.wrap.style.transform = ""; svg.style.opacity = ""; if (!bake.ok) bake.wrap.replaceChildren(); }
-    svg.style.transform = ""; transformMap();
-    if (baked && bake.view.k === st.k) {
-      // a drag: the picture is still right, but make it again around the new view if little of it is left past the edge
-      const m = bake.m, far = Math.max(Math.abs(m * (st.x - bake.view.x)) / bake.w, Math.abs(m * (st.y - bake.view.y)) / bake.h);
-      if (far > 0.45) bakeSoon(true);
-    } };
-  const transformMap = () => {
-    if (layer) {
+    const b = svgRect || (svgRect = svg.getBoundingClientRect());
+    if (!painter.dead && !painter.on) return;  // a phone with no picture yet: the map is redrawn as it moves (Safari only partly draws a moved live map)
+    layer = { rect: b, k: st.k, x: st.x, y: st.y, m: Math.min(b.width / vw, b.height / vh) };
+    if (!painter.on) svg.style.transformOrigin = `${(b.width - vw * layer.m) / 2}px ${(b.height - vh * layer.m) / 2}px`; };
+  const endLayer = () => { layer = null; if (!painter.on) svg.style.transform = ""; transformMap(); };
+  // `gliding`: a camera move still under way, which a phone shows by moving its canvases alone
+  const transformMap = gliding => {
+    if (painter.on) { slideCanvases(); if (layer || gliding) return; drawSoon(); }
+    else if (layer) {
       // the same move as the map's own transform below, expressed in screen pixels from where the gesture began
-      // (or from where the baked picture was made)
-      const from = layer.baked ? bake.view : layer, m = layer.m, s = st.k / from.k;
-      (layer.baked ? bake.wrap : svg).style.transform = `translate(${m * (s * (vx - from.x) + st.x - vx)}px, ${m * (s * (vy - from.y) + st.y - vy)}px) scale(${s})`;
+      const m = layer.m, s = st.k / layer.k;
+      svg.style.transform = `translate(${m * (s * (vx - layer.x) + st.x - vx)}px, ${m * (s * (vy - layer.y) + st.y - vy)}px) scale(${s})`;
       return;
     }
     const next = `translate(${st.x} ${st.y}) scale(${st.k})`;
     if (vp.getAttribute("transform") !== next) vp.setAttribute("transform", next);
   };
-  // the page's styles and the current value of each of its colour variables, for the picture (which can't see the page)
-  let pageCss = null, varNames = null;
-  const cssOf = () => pageCss ?? (pageCss = [...document.styleSheets].map(sh => { try { return [...sh.cssRules].map(r => r.cssText).join("\n"); } catch (e) { return ""; } }).join("\n"));
-  const varsNow = () => { varNames ??= [...new Set(cssOf().match(/--[\w-]+(?=\s*:)/g) || [])];
-    const cs = getComputedStyle(svg); return varNames.map(n => [n, cs.getPropertyValue(n).trim()]).filter(([, v]) => v).map(([n, v]) => `${n}:${v}`).join(";"); };
-  // the page's fonts, built into the picture so names look the same in it (fetched once; without them it falls back)
-  let fontCss = "";
-  const fontLink = document.querySelector('link[href*="fonts.googleapis.com"]');
-  if (bakes && fontLink && window.fetch) fetch(fontLink.href).then(r => r.text()).then(async css => {
-    const blocks = css.split("/*").filter(x => /^\s*latin \*\//.test(x)).map(x => x.replace(/^[^/]*\*\//, ""));
-    const data = async u => { const b = await (await fetch(u)).blob(); return await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }); };
-    const out = [];
-    for (const blk of blocks) { const u = /url\((https:[^)]+)\)/.exec(blk); if (u) out.push(blk.replace(u[1], await data(u[1]))); }
-    fontCss = out.join("\n"); bakeSoon();
-  }).catch(() => {});
-  // `fresh`: the map hasn't changed, only where it sits, so the old picture stays usable until the new one is ready
-  // It waits for a pause of a second and a half (gestures often follow each other more closely) and for the browser to be idle.
-  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 2000 }) : f => setTimeout(f, 0);
-  // An out-of-date picture is let go at once, to free its memory.
-  function bakeSoon(fresh) { if (!bakes) return; if (!fresh) { bake.ok = false; bake.gen++; if (bake.wrap) { delete bake.wrap.dataset.ready; if (!layer?.baked) bake.wrap.replaceChildren(); } } clearTimeout(bake.timer); bake.timer = setTimeout(() => idle(bakeNow), 1500); }
-  function bakeNow() {
-    if (ptrs.size || layer || bake.busy || document.hidden) { bakeSoon(true); return; }
-    const b = svg.getBoundingClientRect(); if (!b.width || !b.height) return;
-    const m = Math.min(b.width / vw, b.height / vh), ox = (b.width - vw * m) / 2, oy = (b.height - vh * m) / 2;
-    // the part of the map on screen, in the map's own units, and half as much again on every side
-    const sw = b.width / m, sh = b.height / m, rx = vx - ox / m - sw / 2, ry = vy - oy / m - sh / 2;
-    const cw = b.width * 2, ch = b.height * 2, k = Math.min(devicePixelRatio || 1, 1.5, 4096 / cw, 4096 / ch, Math.sqrt(12e6 / (cw * ch)));
-    const W = Math.round(cw * k), H = Math.round(ch * k);
-    const copy = svg.cloneNode(true);
-    copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-    for (const a of ["data-theme", "data-cb"]) { const v = document.documentElement.getAttribute(a); copy.removeAttribute(a); if (v !== null) copy.setAttribute(a, v); }
-    copy.setAttribute("style", `${varsNow()};width:${W}px;height:${H}px;display:block;overflow:hidden`);
-    // styles that depend on the map's frame (such as a card on another place hiding the selection) move onto the map itself
-    for (const c of document.getElementById("mapwrap").classList) copy.classList.add(c);
-    const css = document.createElementNS("http://www.w3.org/2000/svg", "style"); css.textContent = fontCss + cssOf().replace(/\.mapwrap\./g, "#map."); copy.prepend(css);
-    const gen = bake.gen, view = { k: st.k, x: st.x, y: st.y };
-    // pictures to make: the view and half as much again on every side, sharp; whenever the map can move at all, also
-    // the whole map, softer, under it, so neither a long drag nor pinching out reaches an empty edge
-    const shots = [{ box: [rx, ry, sw * 2, sh * 2], W, H, css: [-b.width / 2, -b.height / 2, cw, ch] }];
-    if (st.k > 1) {
-      const k2 = Math.min(1, 2048 / (st.k * b.width * k), 2048 / (st.k * b.height * k)) * k;
-      shots.unshift({ box: [st.k * (vx - ox / m) + st.x, st.k * (vy - oy / m) + st.y, st.k * sw, st.k * sh], W: Math.round(st.k * b.width * k2), H: Math.round(st.k * b.height * k2),
-        css: [ox + m * (st.k * (vx - ox / m) + st.x - vx), oy + m * (st.k * (vy - oy / m) + st.y - vy), st.k * b.width, st.k * b.height] });
-    }
-    const still = () => gen === bake.gen && !ptrs.size && !layer && view.k === st.k && view.x === st.x && view.y === st.y;
-    const canvases = []; bake.busy = true;
-    const next = () => {
-      if (!still()) { bake.busy = false; bakeSoon(gen === bake.gen); return; }
-      if (canvases.length === shots.length) {
-        bake.busy = false;
-        if (!bake.wrap) { bake.wrap = document.createElement("div"); bake.wrap.className = "bake"; bake.wrap.setAttribute("aria-hidden", "true"); svg.after(bake.wrap); }
-        bake.wrap.replaceChildren(...canvases);
-        Object.assign(bake.wrap.style, { left: svg.offsetLeft + "px", top: svg.offsetTop + "px", width: b.width + "px", height: b.height + "px", transformOrigin: `${ox}px ${oy}px` });
-        Object.assign(bake, { ok: true, view, m, w: b.width, h: b.height }); bake.wrap.dataset.ready = "1";  // for the tests
-        return;
-      }
-      const shot = shots[canvases.length];
-      copy.setAttribute("viewBox", shot.box.join(" ")); copy.setAttribute("width", shot.W); copy.setAttribute("height", shot.H);
-      copy.style.width = shot.W + "px"; copy.style.height = shot.H + "px";
-      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: "image/svg+xml" }));
-      const img = new Image();
-      img.onerror = () => { URL.revokeObjectURL(url); bake.busy = false; };
-      img.onload = () => {
-        URL.revokeObjectURL(url);
-        if (!still()) { bake.busy = false; bakeSoon(gen === bake.gen); return; }
-        const c = document.createElement("canvas"); c.width = shot.W; c.height = shot.H;
-        try { c.getContext("2d").drawImage(img, 0, 0, shot.W, shot.H); } catch (e) { bake.busy = false; return; }
-        const [l, t, w, h] = shot.css; c.style.cssText = `position:absolute;left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
-        canvases.push(c); setTimeout(next, 0);
-      };
-      img.src = url;
-    };
-    next();
+  // where the map sits: pixels per map unit, and the margins around it, in a frame of this size
+  const frameOf = b => { const m = Math.min(b.width / vw, b.height / vh); return { m, ox: (b.width - vw * m) / 2, oy: (b.height - vh * m) / 2 }; };
+  function slideCanvases() {
+    const b = svgRect || (svgRect = svg.getBoundingClientRect()), f = frameOf(b), dpr = devicePixelRatio || 1;
+    for (const c of [painter.under, painter.front]) { if (!c) continue;
+      const v = c.view, z = st.k / v.k, s = z * f.m / v.m;
+      let x = f.m * (z * (vx - v.x) + st.x - vx) + f.ox + s * (v.left - v.ox), y = f.m * (z * (vy - v.y) + st.y - vy) + f.oy + s * (v.top - v.oy);
+      if (Math.abs(s - 1) < 1e-6) { x = Math.round(x * dpr) / dpr; y = Math.round(y * dpr) / dpr; }  // whole pixels, so it stays sharp
+      c.style.transform = `translate(${x}px,${y}px) scale(${s})`; }
   }
-  if (bakes) {
-    // any change to what the map shows, other than where it sits, makes the picture out of date
-    new MutationObserver(recs => {
-      // names and lines laid out again after a zoom: the old picture, stretched, is still close enough to move until a new one is made
-      const relayout = zoomRelayout; zoomRelayout = false;
-      if (recs.some(r => !(r.target === vp && r.attributeName === "transform") && !(r.target === svg && (r.attributeName === "style" || r.attributeName === "class")))) bakeSoon(relayout); })
+  // ---- reading the live map into a list of things to draw
+  const shapeOf = new WeakMap(), caseOf = new Map();  // caseOf: a river's pale casing -> the river
+  const pathFor = e => { const d = e.getAttribute("d") || ""; let p = shapeOf.get(e);
+    if (!p || p.d !== d) { p = { d, path: d ? new Path2D(d) : null, box: p && p.fixed ? p.box : d ? boxOf(d) : null, fixed: p && p.fixed }; shapeOf.set(e, p); }
+    return p; };
+  const boxOf = d => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, i = 0; for (const n of d.match(/-?[\d.]+(?:e-?\d+)?/g) || []) { const v = +n; if (i++ % 2) { if (v < y0) y0 = v; if (v > y1) y1 = v; } else { if (v < x0) x0 = v; if (v > x1) x1 = v; } } return [x0, y0, x1, y1]; };
+  for (const r of WT.rivers) { const xs = r.pts.map(p => p[0]), ys = r.pts.map(p => p[1]), box = [Math.min(...xs) - 4, Math.min(...ys) - 4, Math.max(...xs) + 4, Math.max(...ys) + 4];
+    caseOf.set(r.caseEl, r.el); for (const e of [r.el, r.caseEl]) shapeOf.set(e, { d: "", path: null, box, fixed: true }); }
+  const idOf = v => { const u = /url\(["']?#([^"')]+)/.exec(v || ""); return u && u[1]; };
+  const clear = v => !v || v === "none" || v === "transparent" || /^rgba\(.*, 0\)$/.test(v);
+  const shadowsOf = f => [...(f || "").matchAll(/drop-shadow\(((?:rgb|rgba|color)\([^)]*\))\s+\S+\s+\S+\s+([\d.]+)px\)/g)].map(m => ({ colour: m[1], blur: +m[2] }));
+  // (a see-through group's opacity goes to each shape in it; everything that fades with the edge of the known world comes
+  // first, so `out.faded` is where to draw that fade once, over all of it)
+  function* readMap(root, out, alpha = 1) {
+    for (const e of root.children) {
+      yield;
+      const tag = e.tagName; if (tag === "title" || tag === "defs") continue;
+      const cs = getComputedStyle(e); if (cs.display === "none") continue;
+      const op = +cs.opacity; if (!op) continue;
+      const mask = idOf(e.getAttribute("mask"));
+      if (tag === "g") {
+        if (!e.childElementCount) continue;
+        yield* readMap(e, out, alpha * op); if (mask === "wfade") out.faded = out.length;
+        continue;
+      }
+      const o = { alpha: alpha * op, fill: clear(cs.fill) ? null : cs.fill, fo: +cs.fillOpacity, stroke: clear(cs.stroke) || !parseFloat(cs.strokeWidth) || !+cs.strokeOpacity ? null : cs.stroke, so: +cs.strokeOpacity,
+        w: parseFloat(cs.strokeWidth), fixed: cs.vectorEffect === "non-scaling-stroke", join: cs.strokeLinejoin, cap: cs.strokeLinecap, dash: cs.strokeDasharray === "none" ? null : cs.strokeDasharray.split(/[ ,]+/).map(parseFloat), shadows: cs.filter === "none" ? [] : shadowsOf(cs.filter) };
+      if (!o.fill && !o.stroke) continue;
+      if (tag === "text") {
+        const runs = e.querySelectorAll("tspan"), size = parseFloat(cs.fontSize); let y = +e.getAttribute("y") || 0; const move = e.getAttribute("transform") || "", turn = /rotate\(([-\d.]+)/.exec(move), by = /translate\(([-\d.]+)[ ,]+([-\d.]+)/.exec(move) || [0, 0, 0];
+        const own = x => { const s = [...x.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join(""); return cs.textTransform === "uppercase" ? s.toUpperCase() : s; };
+        o.t = "text"; o.size = size; o.x = (+e.getAttribute("x") || 0) + +by[1]; o.y = y += +by[2]; o.turn = turn ? turn[1] * Math.PI / 180 : 0;
+        o.font = [cs.fontStyle, cs.fontWeight]; o.family = cs.fontFamily; o.space = parseFloat(cs.letterSpacing) || 0;
+        o.runs = runs.length ? [...runs].map(r => { y += (parseFloat(r.getAttribute("dy")) || 0) * size; return { s: own(r), dy: y - o.y }; }) : [{ s: own(e), dy: 0 }];
+        out.push(o); continue;
+      }
+      if (tag === "circle") { const r = +e.getAttribute("r"), x = +e.getAttribute("cx"), y = +e.getAttribute("cy"); if (!r) continue;
+        o.path = new Path2D(); o.path.arc(x, y, r, 0, 2 * Math.PI); o.box = [x - r, y - r, x + r, y + r]; }
+      else if (tag === "rect") { const [x, y, w, h] = ["x", "y", "width", "height"].map(a => +e.getAttribute(a) || 0); o.path = new Path2D(); o.path.rect(x, y, w, h); o.box = [x, y, x + w, y + h]; }
+      else if (tag === "path") { const p = pathFor(e); if (!p.path) continue; o.path = p.path; o.box = p.box; o.rule = cs.fillRule; }
+      else throw new Error("can't draw " + tag);
+      const cid = idOf(e.getAttribute("clip-path")), ce = cid && document.getElementById(cid)?.firstElementChild;
+      if (ce) { if (ce.tagName === "path") { const p = pathFor(ce).path; if (!p) continue; o.clip = p; } else { o.clip = new Path2D(); o.clip.rect(...["x", "y", "width", "height"].map(a => +ce.getAttribute(a))); } }
+      if (alpha < 1 && caseOf.has(e)) { o.clip = new Path2D(caseOf.get(e).getAttribute("d") || ""); o.clip.rect(-1e4, -1e4, 3e4, 3e4); }  // a faded river's casing doesn't show through it
+      if (mask === "selmask") { const hole = selHole.getAttribute("d"); if (hole) { o.clip = new Path2D(hole); o.clip.rect(-1e4, -1e4, 3e4, 3e4); } }  // only outside what's selected
+      if (mask === "wbm") o.radial = document.getElementById("wbg");  // guessed borders, fading out from the middle
+      o.t = "path"; if (e === dimWorld) out.dim = o; out.push(o); if (mask === "wfade") out.faded = out.length;
+    }
+  }
+  // the pattern's tile, drawn at the size it will show so it stays crisp
+  const HALO = [[2, 0.3], [1, 0.6]];
+  function* tileFor(id, S, tiles, shadow) {
+    if (tiles.has(id)) return tiles.get(id);
+    const p = document.getElementById(id), w = +p.getAttribute("width"), h = +p.getAttribute("height"), tr = p.getAttribute("patternTransform") || "";
+    const ps = +(/scale\(([\d.]+)/.exec(tr) || [0, 1])[1], c = document.createElement("canvas");
+    c.width = Math.max(1, Math.min(1024, Math.round(w * S * ps))); c.height = Math.max(1, Math.min(1024, Math.round(h * S * ps)));
+    const g = c.getContext("2d"), sx = c.width / w, sy = c.height / h;
+    for (const e of p.querySelectorAll("rect,path,line,circle")) { yield; const cs = getComputedStyle(e); let a = 1; for (let q = e; q !== p; q = q.parentNode) a *= +getComputedStyle(q).opacity;
+      const n = x => +e.getAttribute(x) || 0; let q;
+      if (e.tagName === "path") q = new Path2D(e.getAttribute("d")); else { q = new Path2D(); if (e.tagName === "rect") q.rect(n("x"), n("y"), n("width"), n("height")); else if (e.tagName === "line") { q.moveTo(n("x1"), n("y1")); q.lineTo(n("x2"), n("y2")); } else q.arc(n("cx"), n("cy"), n("r"), 0, 2 * Math.PI); }
+      g.setTransform(sx, 0, 0, sy, 0, 0); g.globalAlpha = a; g.lineCap = cs.strokeLinecap;
+      if (shadow) { g.strokeStyle = g.fillStyle = shadow.colour; g.globalAlpha = a * 0.8; g.fill(q); for (const [d, k] of HALO) { g.lineWidth = (parseFloat(cs.strokeWidth) || 0) + 2 * d * shadow.blur / ps; g.globalAlpha = a * k; g.stroke(q); } g.globalAlpha = a; }
+      if (!clear(cs.fill) && e.tagName !== "line") { g.fillStyle = cs.fill; g.fill(q); }
+      if (!clear(cs.stroke)) { g.strokeStyle = cs.stroke; g.lineWidth = parseFloat(cs.strokeWidth); g.stroke(q); } }
+    const pat = g.createPattern(c, "repeat"), m = new DOMMatrix(), turn = /rotate\(([-\d.]+)/.exec(tr);
+    if (turn) m.rotateSelf(+turn[1]); m.scaleSelf(ps / sx, ps / sy); pat.setTransform(m); tiles.set(id, pat); return pat;
+  }
+  const midline = new Map();  // how far a font's middle sits above its baseline, per pixel of size
+  // Draw the list for `view` onto `c`. S: canvas pixels per map unit; the map's origin lands at (X, Y).
+  function* drawMap(list, c, view, fine) {
+    const S = view.m * view.k * fine, X = fine * (view.m * (view.x - vx) + view.ox - view.left), Y = fine * (view.m * (view.y - vy) + view.oy - view.top), W = c.width, H = c.height, g = c.getContext("2d", { alpha: false }), voidColour = getComputedStyle(document.getElementById("mapwrap")).backgroundColor;
+    const seen = [-X / S, -Y / S, (W - X) / S, (H - Y) / S], tiles = new Map();
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = voidColour; g.fillRect(0, 0, W, H);
+    // the unknown beyond the edge: the background's colour laid over the land, thicker the less is known
+    const fadeOut = (colour, alpha) => { const F = painter.fade, [x0, y0, x1, y1] = [X + S * F.x, Y + S * F.y, X + S * (F.x + F.w), Y + S * (F.y + F.h)].map(Math.round) /* whole pixels, or a hairline shows at the join */, l = Math.max(0, x0), r = Math.min(W, x1);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = alpha; g.fillStyle = colour; g.drawImage(F.tint(colour), x0, y0, x1 - x0, y1 - y0);
+      if (y0 > 0) g.fillRect(0, 0, W, y0); if (y1 < H) g.fillRect(0, y1, W, H - y1);
+      const t = Math.max(0, y0), h = Math.min(H, y1) - t; if (h > 0) { if (l > 0) g.fillRect(0, t, l, h); if (r < W) g.fillRect(r, t, W - r, h); } };
+    const fading = painter.fade && !painter.fade.solid(seen), px = fine / S;  // px: one screen pixel in map units
+    for (let i = 0; i <= list.length; i++) { const o = list[i];
+      yield;
+      if (i === list.faded && fading) { fadeOut(voidColour, 1); if (list.dim) fadeOut(list.dim.fill, list.dim.alpha); }
+      if (!o) break;
+      if (o.t === "text") {
+        const x = o.x * S + X, y = o.y * S + Y, size = o.size * S, reach = size * 14; if (x < -reach || y < -reach || x > W + reach || y > H + reach || size < 1) continue;
+        const key = o.font.join(" ") + o.family; let mid = midline.get(key);
+        if (mid === undefined) { mctx.font = `${o.font.join(" ")} 100px ${o.family}`; const t = mctx.measureText("x"); mid = ((t.fontBoundingBoxAscent ?? 80) - (t.fontBoundingBoxDescent ?? 20)) / 200; midline.set(key, mid); }
+        g.setTransform(1, 0, 0, 1, x, y); if (o.turn) g.rotate(o.turn);
+        g.font = `${o.font.join(" ")} ${size}px ${o.family}`; g.textBaseline = "alphabetic"; g.lineJoin = "round"; const sp = o.space * S, native = "letterSpacing" in g; if (native) g.letterSpacing = sp + "px";
+        const each = (how, dy, s) => { const by = dy * S + mid * size; if (native || !sp) { g.textAlign = "center"; g[how](s, 0, by); return; }
+          g.textAlign = "left"; const x0 = -(g.measureText(s).width + sp * s.length) / 2; for (let i = 0; i < s.length; i++) g[how](s[i], x0 + g.measureText(s.slice(0, i)).width + sp * i, by); };
+        for (const sh of o.shadows) { g.shadowColor = sh.colour; g.shadowBlur = 2 * sh.blur * S; g.fillStyle = o.fill; for (const r of o.runs) each("fillText", r.dy, r.s); }
+        g.shadowColor = "transparent"; g.shadowBlur = 0;
+        for (const r of o.runs) { if (o.stroke) { g.globalAlpha = o.alpha * o.so; g.strokeStyle = o.stroke; g.lineWidth = o.w * S; each("strokeText", r.dy, r.s); } }
+        for (const r of o.runs) if (o.fill) { g.globalAlpha = o.alpha * o.fo; g.fillStyle = o.fill; each("fillText", r.dy, r.s); }
+        continue;
+      }
+      const lw = o.fixed ? o.w * px : o.w, pad = (o.stroke ? lw : 0) + 4 * px, b = o.box;
+      if (b && (b[2] < seen[0] - pad || b[0] > seen[2] + pad || b[3] < seen[1] - pad || b[1] > seen[3] + pad)) continue;
+      const pid = idOf(o.fill), fill = o.fill && (pid ? yield* tileFor(pid, S, tiles, o.shadows[0]) : o.fill); let stroke = o.stroke;
+      g.save(); g.setTransform(S, 0, 0, S, X, Y); if (o.clip) g.clip(o.clip, "evenodd");
+      if (o.radial) { const n = a => +o.radial.getAttribute(a), r = g.createRadialGradient(n("cx"), n("cy"), 0, n("cx"), n("cy"), n("r")); r.addColorStop(0.45, stroke); r.addColorStop(1, `color-mix(in srgb, ${stroke} 1%, transparent)`); stroke = r; }
+      if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.lineJoin = o.join; g.lineCap = o.cap; g.setLineDash(o.dash ? o.dash.map(v => o.fixed ? v * px : v) : []); }
+      // a line's shadow as two wider, fainter lines under it: blurring is by far the slowest thing a canvas does
+      if (stroke && o.shadows.length) { const sh = o.shadows[0]; g.strokeStyle = sh.colour; for (const [d, a] of HALO) { g.lineWidth = lw + 2 * d * sh.blur; g.globalAlpha = o.alpha * a; g.stroke(o.path); } g.strokeStyle = stroke; g.lineWidth = lw; }
+      if (fill) { g.globalAlpha = o.alpha * o.fo; g.fillStyle = fill; g.fill(o.path, o.rule || "nonzero"); }
+      if (stroke) { g.globalAlpha = o.alpha * o.so; g.stroke(o.path); }
+      g.restore();
+    }
+  }
+  // ---- deciding what to draw, and when
+  const MAXPX = 11e6;  // canvas pixels at most, to keep well inside a phone's memory
+  const canvasFor = (old, w, h) => { const c = old || document.createElement("canvas"); if (c.width !== w) c.width = w; if (c.height !== h) c.height = h; return c; };
+  function* paintJob() {
+    const gen = painter.gen, b = svg.getBoundingClientRect(); if (!b.width || !b.height) return;
+    if (painter.listGen !== gen) { const list = []; yield* readMap(vp, list);
+      painter.list = list; painter.listGen = gen; }
+    const f = frameOf(b), dpr = Math.min(3, devicePixelRatio || 1), pan = { k: st.k, x: st.x, y: st.y };
+    if (needs() & 1) {
+      // as much past each edge as fits in memory at full sharpness, up to a third of a screen
+      const pad = Math.max(0.08, Math.min(0.34, (Math.sqrt(MAXPX / (b.width * b.height)) / dpr - 1) / 2)), fine = Math.min(dpr, Math.sqrt(MAXPX / (b.width * b.height)) / (1 + 2 * pad));
+      const w = Math.round(b.width * (1 + 2 * pad) * fine), h = Math.round(b.height * (1 + 2 * pad) * fine), c = canvasFor(painter.spare, w, h); painter.spare = null;
+      c.view = { ...pan, ...f, bw: b.width, bh: b.height, gen, left: -Math.round(b.width * pad * fine) / fine, top: -Math.round(b.height * pad * fine) / fine, w: w / fine, h: h / fine };
+      try { yield* drawMap(painter.list, c, c.view, fine); } catch (e) { painter.spare = c; throw e; }
+      const old = painter.front; painter.front = c; show(c); if (old) { old.remove(); painter.spare = old; }
+    }
+    if (needs() & 2) {
+      const cw = b.width * st.k, ch = b.height * st.k, fine = Math.min(dpr, 2048 / cw, 2048 / ch), w = Math.round(cw * fine), h = Math.round(ch * fine), c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.view = { ...pan, ...f, bw: b.width, bh: b.height, gen, left: f.m * (st.k * (vx - f.ox / f.m) + st.x - vx) + f.ox, top: f.m * (st.k * (vy - f.oy / f.m) + st.y - vy) + f.oy, w: cw, h: ch };
+      yield* drawMap(painter.list, c, c.view, fine);
+      const old = painter.under; painter.under = c; show(c); if (old) { old.remove(); old.width = 0; }
+    }
+  }
+  function show(c) {
+    const p = painter; if (!p.wrap) { p.wrap = document.createElement("div"); p.wrap.className = "bake"; p.wrap.setAttribute("aria-hidden", "true"); svg.after(p.wrap); }
+    const b = svgRect = svg.getBoundingClientRect(), q = document.getElementById("mapwrap"), r = q.getBoundingClientRect();
+    Object.assign(p.wrap.style, { left: b.left - r.left - q.clientLeft + "px", top: b.top - r.top - q.clientTop + "px", width: b.width + "px", height: b.height + "px" });
+    c.style.width = c.view.w + "px"; c.style.height = c.view.h + "px"; if (c === p.under) p.wrap.prepend(c); else p.wrap.append(c);
+    if (!p.on && c === p.front) { p.on = true; svg.style.transform = ""; svg.style.opacity = "0"; }
+    slideCanvases();
+  }
+  // what's out of date: 1 the sharp picture, 2 the soft one of the whole map (only once zoomed in, as only then does the map move)
+  function needs() {
+    const b = svgRect || (svgRect = svg.getBoundingClientRect()), f = frameOf(b), stale = c => !c || c.view.gen !== painter.gen || c.view.k !== st.k || c.view.bw !== b.width || c.view.bh !== b.height; let n = 0;
+    if (stale(painter.front)) n |= 1; else { const v = painter.front.view, dx = f.m * (st.x - v.x), dy = f.m * (st.y - v.y); if (Math.abs(dx) > -v.left * 0.6 || Math.abs(dy) > -v.top * 0.6) n |= 1; }
+    if (st.k > 1 && stale(painter.under)) n |= 2;
+    return n;
+  }
+  function drawSoon(changed) {
+    if (painter.dead || !painter.fade) return;
+    if (changed) painter.gen++;
+    if (painter.wrap && needs()) delete painter.wrap.dataset.ready;  // for the tests
+    if (painter.timer) return;
+    painter.timer = setTimeout(() => { painter.timer = 0; if (!painter.job) paintSlice(); }, 30);
+  }
+  // one slice of drawing. It stops for a finger, a camera move or a hidden page, each of which starts it again after.
+  let jobView = "";
+  function paintSlice() {
+    const p = painter; if (p.dead) return;
+    if (ptrs.size || gliding || document.hidden) { p.paused = true; return; }
+    if (p.timer) { clearTimeout(p.timer); p.timer = 0; }
+    // the names are about to be laid out for a new zoom: wait for that rather than draw twice
+    if (paintedZoom !== st.k) { p.job = null; drawSoon(); return; }
+    try {
+      const now = [p.gen, st.k, st.x, st.y].join();
+      if (!p.job || jobView !== now) { p.job = null; if (!needs()) return; p.job = paintJob(); jobView = now; }
+      const end = performance.now() + SLICE; let r;
+      do { r = p.job.next(); } while (!r.done && performance.now() < end);
+      if (r.done) { p.job = null; if (needs()) drawSoon(); else if (p.wrap) p.wrap.dataset.ready = "1"; } else { chan.port2.postMessage(0); }
+    } catch (e) { p.dead = true; p.on = false; p.job = null; p.error = e; svg.style.opacity = ""; if (p.wrap) p.wrap.remove(); console.warn("The map's fast drawing stopped; using the ordinary one.", e); transformMap(); }
+  }
+  const drawAgain = () => { if (painter.paused && !ptrs.size && !gliding) { painter.paused = false; painter.job ? paintSlice() : drawSoon(); } };
+  if (!painter.dead) {
+    // any change to what the map shows, other than where it sits, makes the pictures out of date
+    new MutationObserver(recs => { if (recs.some(r => !(r.target === vp && r.attributeName === "transform") && !(r.target === svg && (r.attributeName === "class" || r.attributeName === "style")))) drawSoon(true); })
       .observe(svg, { subtree: true, attributes: true, childList: true, characterData: true });
-    new MutationObserver(() => bakeSoon()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-cb"] });
+    const changed = () => drawSoon(true);
+    new MutationObserver(changed).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-cb"] });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", changed);
     // (only peek-other changes how the map looks; the frame's other classes move buttons)
     const otherPeek = () => document.getElementById("mapwrap").classList.contains("peek-other");
     let frame = otherPeek();
-    new MutationObserver(() => { if (otherPeek() !== frame) { frame = otherPeek(); bakeSoon(); } }).observe(document.getElementById("mapwrap"), { attributes: true, attributeFilter: ["class"] });
-    addEventListener("resize", () => bakeSoon());
+    new MutationObserver(() => { if (otherPeek() !== frame) { frame = otherPeek(); changed(); } }).observe(document.getElementById("mapwrap"), { attributes: true, attributeFilter: ["class"] });
+    addEventListener("resize", changed);
+    document.fonts?.addEventListener?.("loadingdone", () => { midline.clear(); changed(); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { painter.paused = false; painter.job = null; changed(); } });  // the phone may have thrown the pictures away meanwhile
+    // the picture that fades the edge of the known world, as see-through-ness, and where it is fully solid
+    const im = document.querySelector("#wfade image"), ready = f => { painter.fade = f; drawSoon(true); };
+    if (!im) ready({ solid: () => true });
+    else { const pic = new Image(); pic.onerror = () => { painter.dead = true; };
+      pic.onload = () => { const c = document.createElement("canvas"); c.width = pic.naturalWidth; c.height = pic.naturalHeight; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(pic, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height), a = d.data, N = 64, low = new Uint8Array(N * N).fill(255);
+        for (let y = 0, i = 0; y < c.height; y++) for (let x = 0; x < c.width; x++, i += 4) { const v = a[i] * a[i + 3] / 255; a[i + 3] = 255 - v; const q = (y * N / c.height | 0) * N + (x * N / c.width | 0); if (v < low[q]) low[q] = v; }
+        g.putImageData(d, 0, 0);
+        const [x, y, w, h] = ["x", "y", "width", "height"].map(n => +im.getAttribute(n)), cell = (v, o, s) => Math.floor((v - o) / s * N);
+        const tinted = new Map(), tint = colour => { let t = tinted.get(colour); if (!t) { t = document.createElement("canvas"); t.width = c.width; t.height = c.height; const q = t.getContext("2d"); q.drawImage(c, 0, 0); q.globalCompositeOperation = "source-in"; q.fillStyle = colour; q.fillRect(0, 0, t.width, t.height); if (tinted.size > 3) tinted.clear(); tinted.set(colour, t); } return t; };
+        ready({ tint, x, y, w, h, solid: b => { const i0 = cell(b[0], x, w), i1 = cell(b[2], x, w), j0 = cell(b[1], y, h), j1 = cell(b[3], y, h); if (i0 < 0 || j0 < 0 || i1 >= N || j1 >= N) return false;
+          for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) if (low[j * N + i] < 254) return false; return true; } }); };
+      pic.src = im.getAttribute("href"); }
   }
   // Both fingers can move before the next frame. Draw only their combined position.
   const moveSoon = () => {
     if (!moveFrame) moveFrame = requestAnimationFrame(() => { moveFrame = 0; transformMap(); });
   };
-  const apply = () => { transformMap(); paintSoon(); };
+  const apply = () => { transformMap(gliding); paintSoon(); };
   const toMap = ev => { const b = layer ? layer.rect : svgRect || (svgRect = svg.getBoundingClientRect()), m = Math.min(b.width / vw, b.height / vh);
     return [(ev.clientX - b.left - (b.width - vw * m) / 2) / m + vx, (ev.clientY - b.top - (b.height - vh * m) / 2) / m + vy]; };
   function zoomAt(px, py, f) {
-    cancelAnimationFrame(anim);
+    stopGlide();
     const k = Math.max(1, Math.min(14, st.k * f));
     f = k / st.k;
     st.x = px - (px - st.x) * f;
@@ -1680,8 +1792,8 @@ function init(D) {
   };
   svg.addEventListener("pointerdown", ev => {
     if (ev.button !== 0) return;
-    cancelAnimationFrame(anim);
-    if (!ptrs.size) { forgetRect(); moved = false; dragStart = ev; touchGesture = ev.pointerType === "touch"; }
+    stopGlide();
+    if (!ptrs.size) { forgetRect(); moved = false; dragStart = ev; }
     ptrs.set(ev.pointerId, ev);
     if (ptrs.size > 1) {
       moved = true;
@@ -1744,6 +1856,7 @@ function init(D) {
       } else lastTap = ev;
     }
     paintSoon();
+    drawAgain();
   };
   addEventListener("pointerup", finishPointer);
   addEventListener("pointercancel", finishPointer);
@@ -1756,15 +1869,16 @@ function init(D) {
   }, true);
   $("zin").onclick = () => zoomAt(vx + vw / 2, vy + vh / 2, 1.25);  // same step as one wheel notch
   $("zout").onclick = () => zoomAt(vx + vw / 2, vy + vh / 2, 1 / 1.25);
-  $("zreset").onclick = () => { cancelAnimationFrame(anim); st.k = 1; st.x = 0; st.y = 0; apply(); };
+  $("zreset").onclick = () => { stopGlide(); st.k = 1; st.x = 0; st.y = 0; apply(); };
   // camera moves: animated, and framed inside the part of the map the peek card doesn't cover
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let anim = 0;
+  function stopGlide() { cancelAnimationFrame(anim); if (gliding) { gliding = false; transformMap(); } }
   function moveTo(k, x, y) {
-    cancelAnimationFrame(anim);
+    stopGlide();
     const a = { k: st.k, x: st.x, y: st.y }, t0 = performance.now(), dur = still.matches ? 0 : 320;
     const step = now => { const f = dur ? Math.min(1, (now - t0) / dur) : 1, e = f < .5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2;
-      st.k = a.k + (k - a.k) * e; st.x = a.x + (x - a.x) * e; st.y = a.y + (y - a.y) * e; apply(); if (f < 1) anim = requestAnimationFrame(step); };
+      st.k = a.k + (k - a.k) * e; st.x = a.x + (x - a.x) * e; st.y = a.y + (y - a.y) * e; gliding = f < 1; apply(); if (f < 1) anim = requestAnimationFrame(step); else drawAgain(); };
     anim = requestAnimationFrame(step);
   }
   // the visible map area in map units (minus the peek card, when open)
@@ -2910,7 +3024,7 @@ function init(D) {
       if (bi.length || todo.length) idle(step); };
     idle(step); }
   addEventListener("hashchange", fromHash);  // a link pasted into this tab
-  window.__atlas = { st, setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek, viewArea,
+  window.__atlas = { st, painter, setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek, viewArea,
     view: (k, cx, cy) => { st.k = k; st.x = vx + vw / 2 - cx * k; st.y = vy + vh / 2 - cy * k; clamp(); apply(); } };
 }
 })();
