@@ -21,6 +21,12 @@
 //   #109 the key only explains marks the season has
 //   #110 a place picked with the sheet closed isn't left behind it when the sheet opens
 //   #111 nothing follows the mouse while the map is dragged, and the pointer's label comes back after
+//   #112 a nation picked, in the panel or on a card, has one outline round its lands, not one round each region
+//   #113 lands the wiki gives no regions keep their name and event count among region names
+//   #114 an event isn't listed, lit or counted at a place its page never names
+//   #115 "the Barrens" in a sentence links to The Barrens; a hall that shares a territory's name doesn't link to it
+//   #116 a phone turned sideways: opening the sheet to its fullest leaves the place picked in view
+//   #117 a river with two names shows each on its own stretch, and each opens its own page
 //   cd map && python3 -m http.server 8767 &      then      node tests/ui/regressions.js <outdir> [port] [issues, e.g. 1,4]
 // Writes <outdir>/<issue>_<NN>_<name>.png and <outdir>/report.json (each issue's problems and screenshots); a run that
 // stops early has no report. Exits non-zero if anything fails. Read the screenshots: the checks can't see everything.
@@ -210,7 +216,7 @@ const report = {};
         await search(p, ev); await sheetTo(p, 'half');
         if (await h2(p) !== ev) fail(`${where}: searching opened "${await h2(p)}"`);
         await tap(p, p.locator('.tabs button', { hasText: tab })); await p.waitForTimeout(600);
-        const want = async (x, when) => { const got = await h2(x);
+        const want = async (x, when) => { const got = where === 'phone' && tab === 'Nations' ? await handle(x) : await h2(x);  // (on a phone the sheet's own title says it)
           if (!(title instanceof RegExp ? title.test(got) : got === title)) fail(`${where}: ${when} the panel shows "${got}", not the ${tab} tab`);
           if (await selected(x) !== tab) fail(`${where}: ${when} the selected tab is "${await selected(x)}", not ${tab}`); };
         await want(p, `after clicking ${tab}`);
@@ -524,6 +530,54 @@ const report = {};
     await p.mouse.move(520, 420); await p.waitForTimeout(400); if (!(await tip())) fail('pointing at the map shows no label');
     await p.mouse.down(); await p.mouse.move(640, 480, { steps: 8 }); await shot(p, 'mid_drag'); if (await tip()) fail('the pointer\'s label stays up during a drag');
     await p.mouse.up(); await p.waitForTimeout(900); await p.mouse.move(642, 482); await p.waitForTimeout(400); if (!(await tip())) fail('the pointer\'s label doesn\'t come back after a drag');
+  });
+
+  await section(112, 'one outline round a nation', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP), loops = c => p.evaluate(x => (document.querySelector(x).getAttribute('d') || '').split('M').length - 1, c);
+    await search(p, 'Highguard', 'Highguard'); await shot(p, 'nation'); const a = await loops('.selline'); if (!a || a > 4) fail(`Highguard's lands are outlined in ${a} pieces`);
+    await p.locator('#pbody .plink', { hasText: /^Urizen$/ }).first().click(); await p.waitForTimeout(900); await shot(p, 'nation_card'); const c = await loops('.peekline'); if (!c || c > 6) fail(`Urizen's card outlines its lands in ${c} pieces`);
+    if (!/^Events in .* \(\d+( on its lands, \d+ elsewhere)?\)$/.test(await p.locator('#peek summary', { hasText: 'Events in' }).innerText())) fail('the card doesn\'t say how many events are on the nation\'s lands');
+  });
+
+  await section(113, 'lands without regions keep their names', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP); await p.click('#lab-regions'); await search(p, 'Shayeel'); await shot(p, 'grendel_isles');
+    const seen = await p.evaluate(() => [...document.querySelectorAll('#map text')].filter(e => e.checkVisibility()).map(e => e.textContent));
+    for (const n of ['Shayeel', 'Tathar', 'Raineach']) if (!seen.some(x => x.includes(n))) fail(`${n} has no name on the map with the Regions labels on`);
+  });
+
+  await section(114, 'places an event\'s page never names', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP), D = await p.evaluate(() => window.__ATLAS__.events.filter(e => (e.un || []).some(x => x.length === 1)).slice(0, 3).map(e => ({ ti: e.ti, not: e.un.filter(x => x.length === 1).map(x => x[0]) })));
+    if (!D.length) fail('no such event to look at');
+    for (const e of D) { await search(p, e.ti); await shot(p, e.ti.replace(/\W+/g, '_').slice(0, 40)); const t = await p.locator('#pbody').innerText();
+      for (const n of e.not) if (new RegExp(`(^|\\W)${n}(\\W|$)`).test(t)) fail(`"${e.ti}" still lists ${n}, which its page never names`); }
+  });
+
+  await section(115, 'names in sentences link to the right place', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP); await search(p, 'Accept Barrens peace treaty');
+    const l = p.locator('#pbody .plink', { hasText: /^the Barrens$/ }).first(); if (!(await l.count())) fail('"the Barrens" isn\'t a link');
+    else { await l.click(); await p.waitForTimeout(800); await shot(p, 'the_barrens'); if (await p.locator('#peek h3').first().innerText() !== 'The Barrens') fail(`"the Barrens" opens ${await p.locator('#peek h3').first().innerText()}`); }
+    await search(p, 'Construct The Unbound Steel Hall'); await shot(p, 'redoubt');
+    const bad = await p.evaluate(() => [...document.querySelectorAll('#pbody .plink')].filter(e => e.textContent === 'Redoubt' && /['’]s $/.test((e.closest('.nowrap') || e).previousSibling?.textContent || '')).length); if (bad) fail('"Reumah\'s Redoubt" links to the territory Redoubt');
+  });
+
+  await section(116, 'the full sheet on a phone turned sideways', async ({ open, shot, fail }) => {
+    const p = await open({ ...devices['iPhone 13 landscape'] });
+    const want = async v => { for (let i = 0; i < 3 && await p.locator('#panel').evaluate(e => e.dataset.sheet) !== v; i++) { await p.tap('#handle'); await p.waitForTimeout(900); } };
+    for (const n of ['Weirwater', 'Skarsind']) { await p.tap('#ph-search'); await p.fill('#q', n); await p.waitForTimeout(500); await p.locator('#results button').first().tap(); await p.waitForTimeout(1100);
+      await want('full'); await shot(p, `full_${n}`);
+      const hid = await p.evaluate(() => { const a = document.querySelector('.selline').getBoundingClientRect(), s = document.getElementById('panel').getBoundingClientRect(); return a.width ? Math.max(0, a.right - s.left) / a.width : 1; });
+      if (hid > 0.15) fail(`${n}: ${Math.round(hid * 100)}% of it is behind the full sheet`);
+      await want('half'); }
+  });
+
+  await section(117, 'a river with two names', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP);
+    for (const [near, name, land] of [['Withy', 'River of Sighs', 'Astolat'], ['Holtford', 'Gancio', 'Miaren']]) {
+      await search(p, near); const l = p.locator('#map .wname', { hasText: name }).first();
+      if (!(await l.isVisible())) { await p.locator('#zout, [aria-label="Zoom out"]').first().click(); await p.waitForTimeout(600); }
+      if (!(await l.isVisible())) { await shot(p, `${name}_not_shown`.replace(/ /g, '_')); continue; }  // no room for it at this zoom
+      await l.click(); await p.waitForTimeout(1000); await shot(p, name.replace(/ /g, '_')); if (await h2(p) !== name) fail(`clicking "${name}" on the map opens "${await h2(p)}"`);
+      const t = await p.locator('#pbody').innerText(); if (!t.includes(`River in `) || !t.includes(land)) fail(`${name}'s page doesn't call it a river in ${land}`); if (t.length < 250) fail(`${name}'s page is all but empty`); }
   });
 
   await b.close();

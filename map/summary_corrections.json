@@ -650,8 +650,8 @@
  ],
  "fight:c|387YE Autumn|Sermersuaq": [
   {
-   "expect": "involving the Narwhal's Spear",
-   "fact": "No fighting involving the Narwhal's Spear is reported in Autumn 387YE, but Sermersuaq was not quiet: cultists guarded four obelisks there, a Winterfolk band trying to destroy the Tanikipari pillar was driven back with several badly wounded, and skirmishes to destroy the pillars were offered at the Autumn Equinox.",
+   "expect": "Smokehouse of Atalaq",
+   "fact": "In Autumn 387YE the Narwhal's Spear attacked the strongholds of the Cult of the Falconer across Sermersuaq and shattered the army the cult was raising, with few casualties; this is told in the Wind of Fortune \"Stand amid the roar\", not in a Wind of War. A band of Winterfolk trying to destroy the Tanikipari pillar was driven back, and skirmishes to destroy the four pillars were offered at the Autumn Equinox.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Stand_amid_the_roar"
   }
  ],
@@ -674,6 +674,13 @@
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Follow_me_my_friend"
   }
  ],
+ "fight:c|388YE Autumn|Madruga": [
+  {
+   "expect": "Siroc Bayou",
+   "fact": "In Autumn 388YE the Drakes and the Star Forged fought phantasmal soldiers in Madruga, finished the conquest of Siroc Bayou and then claimed Crucible, without casualties; the Star Forged emerged, but the Drakes vanished in the marshes. This is told in the Wind of Fortune \"When something is lost\", not in a Wind of War.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/When_something_is_lost"
+  }
+ ],
  "fight:c|388YE Autumn|Zenith": [
   {
    "expect": "ordered to give ground",
@@ -686,6 +693,13 @@
    "expect": "six Imperial armies",
    "fact": "The Autumn Hammers, the Burning Falcon and the Fire of the South did not merely promise aid: they forced-marched from Skallahn and fought for Gravenmarch that same season alongside the Bounders, Strong Reeds and Narwhal's Spear, six Imperial armies against five Jotun.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Old_blue_banners_dancing"
+  }
+ ],
+ "fight:c|388YE Spring|Spiral": [
+  {
+   "expect": "damming the River Doubt",
+   "fact": "The Towerjacks, with Towlen Nighthaven's military unit, spent the Spring 388YE season in Spiral building the dam on the River Doubt in Apstrus, which sends part of its flow to Icarion; it was finished that season.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Grace_that_comes_with_healing"
   }
  ],
  "fight:c|388YE Summer|Kallavesa": [
@@ -1119,6 +1133,25 @@
    "expect": "Seven Imperial armies",
    "fact": "Seven Imperial armies (three from Wintermark with the Imperial Orc Autumn Hammers, the Marcher Drakes and Bounders and the Highborn Seventh Wave) took Liaven's Glen, Liath's Ring and Schogsfestnir; the Autumn Hammers' siege engines breached the castle.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Axe-bite_and_ploughshare"
+  }
+ ],
+ "recap:388YE Autumn": [
+  {
+   "expect": "The Strong Reeds, hidden in the fens",
+   "fact": "The Strong Reeds are an Imperial (Marcher) army that had been lying low in occupied Bregasland, not rebels; in Autumn 388YE they rose to join eleven other Imperial armies in retaking the Rushes and Ottermire.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Mud,_blood,_and_manacles"
+  },
+  {
+   "expect": "brought Siroc Bayou and Crucible",
+   "fact": "The Drakes and the Star Forged completed the conquest of Siroc Bayou and claimed Crucible, both in Madruga, in Autumn 388YE; the Drakes then vanished in the marshes.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/When_something_is_lost"
+  }
+ ],
+ "recap:388YE Winter": [
+  {
+   "expect": "six to Bregasland",
+   "fact": "At the Autumn Equinox 388YE the Military Council sent six armies to Bregasland: the Golden Sun, Bounders, Strong Reeds and Tusks to hold it, and the Valiant Pegasus and Bloodcloaks to tend the fallen.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/388YE_Autumn_Equinox_Military_Council_orders"
   }
  ],
  "town:Astolat/Coombe/Caer Faucon": [

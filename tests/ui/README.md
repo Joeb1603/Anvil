@@ -77,7 +77,9 @@ misses. Serve the map first, then run a check:
   Sections 101 to 111 come from a top-to-bottom check of the atlas in December 2026: search with typos, seasons and
   battles; upright tablets; downloads that fail; the season arrows at the ends; quick season steps on a slow phone;
   names staying sharp; trackpads; the tabs keeping their place; the key's armies-sent row; the sheet opening over a
-  place; and the pointer's label during a drag. Sections can run at the same time in separate folders.
+  place; and the pointer's label during a drag. Sections 112 to 117 come from reading its screenshots and texts: one
+  outline round a nation; names for lands without regions; places an event's page never names; "the Barrens" as a
+  link, and halls that aren't places; the full sheet on a sideways phone; and rivers with two names. Sections can run at the same time in separate folders.
 
 `python3 tests/scraper_strict.py` (no browser, no network) runs the wiki update (`scraper/run.py --strict`) against a
 stub wiki in a throwaway folder: a page whose new revision fails to download must fail the run and leave the
@@ -114,6 +116,10 @@ Why problems got past testing, and what changed:
   used a trackpad, or opened the sheet over a nation picked from the key. And a picture of one name alone makes the
   browser draw it afresh, and sharp: measure how things look on a picture of the whole page. Sections 101 to 111 of
   regressions.js do these.
+- Every layout check passed while about 90 lines said a territory "held by Grendel" that the Brass Coast mostly held:
+  the summariser had been told so. Read what a text is told, not only the text, and check a claim the map can answer
+  (who held it that season) against the map: `tests/summary_checks.py` now does. A list of 600 false alarms hides the
+  real ones too: its name check now lists about 150.
 
 How to test a change (what these were built from): drive the page the way a person does (real clicks and taps,
 not the `__atlas` helpers); test the moments around the change, not just the change (a card or event open, a
@@ -127,7 +133,7 @@ an offered battle told as if fought. Also read a few cards of each result agains
 **What the summaries say.** Every AI-written text can look perfect and still be wrong. After a change to what a
 summariser is given or told, and after a summary run, run `python3 tests/summary_checks.py` (no browser needed; it
 writes `map/summary_checks.md`): names its sources never use, recap headlines claiming a whole territory, passed
-motions with no change of control, pinned corrections lost. Then read a few new texts of each kind against the wiki
+motions with no change of control, territories given to the wrong holder, pinned corrections lost. Then read a few new texts of each kind against the wiki
 page they came from, and log what you checked (`python3 -m mapbuilder.review`, `map/review/log.json`).
 
 **Water.** After any change to rivers or lakes run `python3 tests/water_places.py` (no browser needed): every lake,

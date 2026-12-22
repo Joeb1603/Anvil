@@ -353,6 +353,66 @@ def timeline(state):
 NO_LINK = {"Anvil"}  # named everywhere as the place the events are held, not as a spot to look at
 
 
+# Towns and a river whose names are also people's: "Gancio di Catazar", "Marcus Endsmeet", "Seren Embercast".
+SHARED = {"Gancio", "Kosti", "Emrys", "Holt", "Trivento", "Seren", "Endsmeet", "Stormspire", "Cevia", "Ashill", "Stockland"}
+OF_PEOPLE = {"Ashill", "Endsmeet", "Stormspire"}  # and used after "of": Friar Duncan of Ashill
+SPELT = {"Graven March": "Gravenmarch"}           # another spelling the wiki uses for a region
+
+
+def unnamed(events_src, summaries):
+    """Places an event is filed under that its page doesn't name, as its own line there says ("Mentioned in passing:
+    Morrow is not named; ...") and the page bears out, or that are only part of a person's or a building's name
+    ("appears only in the name of Richard of Holberg"), {title: [[territory], [territory, region], ...]}. The page
+    leaves them off the event and its counts; the summariser still gets them. An event always keeps one place."""
+    out = {}
+    for e in events_src:
+        f, x = ROOT / "wiki" / e["path"], summaries.get(e["title"]) or {}
+        if not f.exists():
+            continue
+        text = f.read_text(encoding="utf-8").replace("’", "'")
+        def off(kind, key, name):
+            line = (x.get(kind) or {}).get(key) or {}
+            names = [name] + [a for a, r in SPELT.items() if r == name]
+            if line.get("p") and NAME_ONLY.search(line.get("t", "")):
+                return True
+            return bool(line.get("p") and UNNAMED.search(line.get("t", ""))) and not any(
+                re.search(r"(?<![\w-])" + re.escape(n.replace("’", "'").removeprefix("The ")) + r"(?![\w-])", text, re.I) for n in names)
+        gone = []
+        for t, rs in e["places"].items():
+            rgone = [r for r in rs if off("r", f"{t}/{r}", r)]
+            if len(rgone) == len(rs) and off("t", t, t):
+                gone.append([t])
+            else:
+                gone += [[t, r] for r in rgone]
+        if gone and sum(len(g) == 1 for g in gone) < len(e["places"]):
+            out[e["title"]] = gone
+    return out
+
+
+UNNAMED = re.compile(r"\bnot (?:directly |actually |itself |specifically )?(?:named|mentioned)\b|isn['’]t named|doesn['’]t name|"
+                     r"does not (?:name|mention)|never (?:named|mentioned)", re.I)
+
+
+NAME_ONLY = re.compile(r"only (?:in|as part of|within|through) (?:the |a |an )?(?:\w+ ){0,2}names?\b|name only appears in the title of \w+ \w+['’]s herald|"
+                       r"only (?:in|as) (?:the|a) title of the eternal|not the (?:territory|region) itself", re.I)
+
+
+def a_person(name, text, start, end):
+    """Whether this use of a shared name is someone's, not the place."""
+    if name not in SHARED:
+        return False
+    a, b = text[max(0, start - 30):start], text[end:end + 24]
+    if name == "Gancio":  # the river is "the Gancio" or "the Gancio river"; alone, it is the Master of the Mint
+        return not re.search(r"\b([Tt]he|[Rr]iver) $", a) or bool(re.match(r" (di|[A-Z])", b))
+    if name == "Holt" and re.match(r" of ", b) or name == "Holt" and re.search(r"\bthe $", a):
+        return True  # the Holt of the Oak and the Holt of the Mudchurner are other places
+    if re.match(r"(['’]s)? (di|von|van|de|i|Vi)\b", b) or re.match(r" [A-Z][a-z]+", b) or re.match(r" ?\|", b) and re.search(r"\| ?$", a):
+        return True
+    if re.search(r"\b([Dd]i|[Vv]on|van|i) $", a) or name in OF_PEOPLE and re.search(r"[A-Z][\w’']+ of $", a):
+        return True
+    return bool(re.search(r"(?<!\. )\b(?!(?:River|The|In|At|To|From|New|And|For|Of|With)\b)[A-Z][a-zà-ÿ’']+ $", a))
+
+
 def town_links(territories, holders, events_src=()):
     """Mark the towns whose name in text should not become a link ("nl": the reason).
 
@@ -384,16 +444,23 @@ def town_links(territories, holders, events_src=()):
     # The events whose pages name each linked town ("ev": event indices). Longest names first, so "Graven Rock"
     # is not also counted as "Graven".
     linked = {p["n"]: p for t in territories for r in t["regions"] for p in r.get("towns", []) if not p.get("nl")}
+    for n in SHARED & set(linked):
+        linked[n]["sh"] = 1  # the page leaves "Gancio di Catazar" alone too
     if linked and events_src:
+        # (a region's other spelling is matched first, and then counted for nothing, so "Graven March" isn't Graven)
         rx = re.compile(r"(?<![\w'’-])(" + "|".join(re.escape(x).replace("'", "['’]")
-                                                for x in sorted(linked, key=len, reverse=True)) + r")(?![\w'’-])")
+                                                for x in sorted([*linked, *SPELT], key=len, reverse=True)) + r")(?![\w'’-])")
         norm = {x.replace("’", "'"): x for x in linked}
         for i, e in enumerate(events_src):
             f = ROOT / "wiki" / e["path"]
             if not f.exists():
                 continue
             text = re.sub(r"\]\([^)]*\)", "]", f.read_text(encoding="utf-8").split("\n---\n", 1)[-1])
-            for m, k in collections.Counter(x.replace("’", "'") for x in rx.findall(text)).items():
+            text = text.replace("*", "").replace("[", "").replace("]", "")
+            for m, k in collections.Counter(x[1].replace("’", "'") for x in rx.finditer(text)
+                                            if not a_person(x[1], text, x.start(), x.end())).items():
+                if norm.get(m) not in linked:
+                    continue
                 linked[norm[m]].setdefault("ev", []).append((bool(e.get("roundup")) or e.get("type") == "Other", -k, i))
         # events about the place first (not round-ups like elections or judgement lists, most mentions first),
         # newest first among equals; the page keeps this order
@@ -579,6 +646,11 @@ def build(archive_links=True):
     sidx = {s: i for i, s in enumerate(seasons)}
     events = [{"ti": e["title"], "s": sidx[e["event"]], "ty": e["type"], "pl": e["places"], "ex": e["excerpt"],
                "u": e["source"]} for e in ev["events"]]
+    sp = MAP_DIR / "summaries.json"
+    off = unnamed(ev["events"], json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {})
+    for e in events:
+        if e["ti"] in off:
+            e["un"] = off[e["ti"]]
     history = [{"y": h["year"], "t": h["territory"], "tx": h["text"], "u": h["source"]} for h in ev["history"]] + ctl["history"]
     history.sort(key=lambda h: (h["y"], h["t"]))
     xs = [p[0] for t in terr.values() for poly in t["polys"] for p in poly]
@@ -766,6 +838,9 @@ def contested(state, seasons, events, changes, orders, regions):
             for r in ([c["r"]] if c.get("r") else regions[c["t"]]):
                 if r in regions[c["t"]]:
                     add(c["t"], r, c["s"], c.get("src") or "Changes of control")
+    for x in fought_elsewhere():
+        for r in x.get("regions") or regions[x["territory"]]:
+            add(x["territory"], r, idx[x["event"]], x["source"])
     first_orders = min(orders) if orders else len(seasons)
     armies = known_armies() if first_orders else []
     for e in war_reports(events):
@@ -782,7 +857,38 @@ def contested(state, seasons, events, changes, orders, regions):
             for t, r in report_fighting(e, regions, armies):
                 if (seasons[i], t) not in unfought_seasons:
                     add(t, r, i, e["title"])
+    # A report that only mentions the territory in passing ("unlike the swamps of Sarangrave") isn't where the fighting
+    # was reported, when another report is.
+    for t, rs in out.items():
+        for r, by in rs.items():
+            for i, src in by.items():
+                told = [w for w in src if not in_passing(w, t, r)]
+                if told and len(told) < len(src):
+                    by[i] = told
     return out
+
+
+def in_passing(title, t, r):
+    """Whether a page names the territory at most twice, never in a heading, and not the region at all."""
+    from scraper.common import DATA
+    from .regions import page_body
+    pages = in_passing.pages = getattr(in_passing, "pages", None) or read_json(DATA / "pages.json")
+    seen = in_passing.seen = getattr(in_passing, "seen", {})
+    if title not in pages:
+        return False
+    if (title, t, r) not in seen:
+        body = page_body(pages[title])
+        n = lambda x, text: len(re.findall(r"(?<![\w'’-])" + re.escape(x) + r"(?![\w'’-])", text))
+        heads = "\n".join(re.findall(r"(?m)^#{2,4} .*", body))
+        seen[(title, t, r)] = n(t, body) <= 2 and not n(r, body) and not n(t, heads)
+    return seen[(title, t, r)]
+
+
+def fought_elsewhere():
+    """Fighting no Wind of War tells of but another page of the season does, checked by hand
+    (map/control_raw/fought_elsewhere.json): the Narwhal's Spear against the Cult of the Falconer in Sermersuaq,
+    387YE Autumn, is in a Wind of Fortune. `regions`: where, if not the whole territory."""
+    return read_json(ROOT / "map/control_raw/fought_elsewhere.json")
 
 
 def known_armies() -> list:
@@ -881,6 +987,8 @@ def armies_sent(seasons, events, orders):
     named = {}
     for e in war_reports(events):
         named.setdefault(e["event"], set()).update(e["places"])
+    for x in fought_elsewhere():
+        named.setdefault(x["event"], set()).add(x["territory"])
     out = {}
     for i, ts in orders.items():
         for t, armies in ts.items():

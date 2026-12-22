@@ -131,8 +131,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   not stored or shown): `python3 -m mapbuilder.coast IMAGE` separates its cyan sea from its white land, lines it
   up with our outlines by where it writes 34 territory names (`map/coast_labels.json`; median error about 12
   miles), and writes `map/world.json`, clipped to the community map's square. Names of outer lands are upright, each placed on its own land or sea and never on ours (one with no room, like the Eastern Sea, is left out). Where its coasts run further out than our Tactical outlines, the strip in between is just our own land drawn in more detail, so it becomes sea: the sea meets our borders, and only real landmasses are drawn as lands beyond. Where it joins an outer land to ours across a narrow gap (Fjorknae to the land north of it), the join is kept. Coasts are simplified to straight runs of a few miles, like the Tactical outlines, and then our own outlines are cut out of the lands and the Sea of Snow exactly, so every shared border is one line and no hairline of sea or land can open between them; sea narrower than about 4 miles beside land becomes land, land that thin becomes sea, needle-thin corners are removed, and the lands run out to the square's edge. Inside the square anything that isn't land is drawn as sea, and a sea territory's edge against open sea has no line. Where the trace gets a stretch wrong, a correction in `map/coast_labels.json` ("sea") marks it as not land beyond: west of Hordalant, its own land runs to the sea and the lands beyond start at its straight south border. `tests/coast.py` checks for slivers, spikes, Fjorknae being joined to the land beyond, and how long each territory's border with the lands beyond is (a border that grows means outer land drawn over ours); `python3 tests/coast.py --compare IMAGE OUT.png` draws our outlines over the community map to check by eye (a scratch file, never committed or shown); `tests/ui/coast_zoom.js` takes zoomed-in close-ups all round the coasts, light and dark. The lands beyond are drawn as land: a tan fill with a faint speckle (`#wgrain`), a firm coastline and two ripple lines off each coast, like an old map. Rough borders between the named lands are guessed by `mapbuilder/coast.py` (halfway between each pair of names, `borders` in `map/world.json`) and drawn dashed, fading out away from the Empire. The map fades into its background in the shape of what is known rather than as a square: `mapbuilder/coast.py` writes a small greyscale picture (`fade` in `map/world.json`), following an edge drawn by hand round the known world (`map/fade_line.json`, traced from a sketch on the atlas): solid inside it and softening over its last ~17 miles to nothing at the line (without that file, it falls back to fading out by distance from the places we know), which masks the outer map, the land, the borders and nation names (not territory names, counts or the selection). The north-west fades far sooner, since it is mostly guesswork: the Sea of Snow's far shores fade out; Fjorknae shows only the side the captains saw from the Blood Straits and the Sea of Snow, so whether it is an island ("what looks to be a huge island", the wiki says) can't be told; Tsirku's north fades and nothing at all is drawn north of it; and Tsirku's border with Urdur is kept short. `tests/coast.py` checks each of these. The fade has no hard frame (in dark mode that background is a soft charcoal, #34333a, so the land doesn't glare against black); `tests/colours.py` therefore no longer checks the sea or land against that background, only against each other and what they touch. Seas carry a scatter of small ~ waves (an SVG pattern, `#waves`), drawn only on the seas themselves so they never show through faded land. Names follow the wiki's spellings (Kabanja, Thronaskoni, Tujahan), and where the wiki says who holds a land its name has a small line beneath: Faraden (Menendram, Tujahan, Tebukan), Axos (Kabanja, Thronaskoni, Visokuma), Jotun of Narkyst (Ankashun). Fjorknae is an island, as the wiki's Sea of Snow page describes it (across the Blood Straits from Bryadvik), with sea all round it; `tests/coast.py` checks no land beyond touches it. A sea name with no room across may run up the page (the Eastern Sea). The Sea of Snow runs right up to Tsirku (our outline of Tsirku is an estimate, and the wiki believes they border; `tests/coast.py` checks they meet). The Sea of Snow is reshaped from this map too (`seaterr` in `map/world.json`, read by the build): its sea within reach of the wiki's wedge, so land closes it on the north and west and it opens to the south. Before that, `python3 -m mapbuilder.world` traces the wiki's Tactical
-  Master Map seas, which stay in `world.json` as a fallback. Lands beyond are near-white in light mode and a
-  dark slate in dark mode; anything not charted is the plain background. Uncontrolled places on our map, like
+  Master Map seas, which stay in `world.json` as a fallback. Lands beyond are tan in light mode and
+  taupe in dark mode; anything not charted is the plain background. Uncontrolled places on our map, like
   Tsirku, keep their ordinary colour. The key lists Sea, Lands beyond the Empire and Beyond the map, and
   `tests/colours.py` checks them against each other and against what they touch.
 - **Theme:** Auto (follows the device), Light or Dark, in the options row (under ☰ on phones), remembered on this
@@ -224,7 +224,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   nation's Lands, under its region count), and a card's overview (and a town card's summary) shows its first sentence (or first words, ending on a
   whole word) with "More" at the end of the line. Short or narrow screens show fewer words to keep "More"
   above the fade. The full text ends with "Less". The armies-sent and
-  fighting dashes stay at full strength whatever is selected.
+  fighting dashes stay at full strength whatever is selected (the armies-sent dots fade with land that fades).
 - **Earlier history tab:** dated entries from before play began; each place name opens its card.
 - **Season summaries:** the season overview (Info tab, nothing selected) opens with a headline and two short
   parts, written by Claude (`map/season_summaries.json`, `mapbuilder/summarise_seasons.py`) and marked as an AI
@@ -310,7 +310,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     first; round-ups such as election results and judgement lists come after.
   - A place named in any text links to its card. Names aren't linked when they are also a territory, region or
     nation (that link wins), belong to two places, are ordinary words the wiki also writes in lower case (Exile,
-    Sanctuary, Rest), or are Anvil (named everywhere as the event). The build prints how many are linked.
+    Sanctuary, Rest), or are Anvil (named everywhere as the event). A name people share with a place ("Abigail
+    Ashill", "Gancio di Sarvos", marked `sh` by the build) or a hall named like one ("Reumah's Redoubt") isn't linked,
+    and doesn't count as the place being named. The build prints how many are linked.
 - **Place summaries:** a nation, territory or region opened in the Info panel starts with an **Overview** (what
   the place is, from its wiki page) and a **Key history** (who holds it and the few most important events so far),
   written by Claude (`map/place_summaries.json`, `mapbuilder/summarise_places.py`), marked as an AI summary, with
@@ -322,7 +324,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Place names in text are links:** in event summaries and control notes, territory, region and nation
   names open a card on the map, beside the panel (across the top of the map on phones, with the info sheet folded down until you close it), with who holds
   it, any fighting and that season's events there; the map moves to it, outlines it with a dashed
-  line and fades everything else. The panel is untouched. Close the card (×, Esc or empty map) and the view goes back to where
+  line and fades everything else. A name that starts "The" links in the middle of a sentence too ("the Barrens"), and
+  another spelling on the wiki ("Graven March") links to the place. The panel is untouched. Close the card (×, Esc or empty map) and the view goes back to where
   it was; "Open in Info" selects it instead (from an event's page, the panel then offers "← Back to" the event).
   A card doesn't link its own name, and a card with more below fades at its foot. Following a place name inside the card opens that place in the card,
   with "← Back to …" at the top to step back through the places you opened, each scrolled to where you left it
@@ -346,7 +349,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     by itself when it names an Imperial army, is about fighting (at least four words such as battle, attack or siege),
     and is about the territory: named in its heading, or named (with its regions) more than any other territory and
     at least six times (`report_fighting`; Hahnmark 386YE Spring and Summer, with no change of hands). Sections read
-    by hand and found not to be fighting are listed in `control_raw/not_fighting.json`, one season and place each. An
+    by hand and found not to be fighting are listed in `control_raw/not_fighting.json`, one season and place each, and a
+    result told in another kind of page (a Wind of Fortune) is pointed to by `control_raw/fought_elsewhere.json`. An
     entry with `"listed": true` is from before the archived orders: armies were there, so the place stays in the
     "Military action" list as "On the move, no fighting reported" (`quiet` in data.json), without a mark on the map. A change a territory page
     dates only by year is listed but never marks a season's fighting. From 384YE each
@@ -395,8 +399,14 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   search results, and what a search result opened; the Play button is named Pause while the timeline plays.
 - **Nations key counts:** each nation in the key shows how many regions it holds that season. Above it, the key explains
   the fighting mark, and the armies-sent mark only in seasons that have some.
-- **A nation's events** are those on its lands, the same in the panel and the card and as counted on the map; a line
-  above them says how many more, elsewhere, tell of it.
+- **A nation's events** are those on its lands, as counted on the map, and those elsewhere that tell of it: the
+  heading gives both numbers ("26 on its lands, 7 elsewhere"), the same in the panel and the card.
+- **An event's places** leave out any its page never names, and any that is only part of a person's or building's name
+  ("Richard of Holberg"), as its own line there says ("Mentioned in passing: Morrow is not named"). The build works
+  them out (`un` on the event, `unnamed()` in `build.py`), and they're off the event, its lit map and the counts.
+- **Whose land:** a territory's page and card say whose it is as of the season shown: "Imperial territory", "Today an
+  Imperial territory" when the Empire holds less than half of it that season, or for a nation's land the Empire has
+  lost, whether it is all, partly or not in Imperial hands.
 - **Shareable links:** the address keeps the season, what is open (a place, and a town, landmark, river or lake
   in it; a nation; the Great Sinkhole; or an event), the tab (Nations or Earlier history, with the event, feature or
   nation still behind it), the label mode and the view, e.g.
@@ -567,8 +577,8 @@ rewritten), 146 false alarms and 370 trivial; the working files are in `review/t
   phrase the text must then contain.
 - **Free checks** (`python3 tests/summary_checks.py`, writing `summary_checks.md`, run after every summary run): name
   words a text uses that its sources never do ("the Pipe" for "the Piper"), recap headlines that take a whole
-  territory when only some regions changed hands, passed motions ceding land with no change of control, and pinned
-  corrections a text has lost. It also counts records written from older sources. `tests/fight_accounts.py` does the
+  territory when only some regions changed hands, passed motions ceding land with no change of control, lines that
+  give a territory to someone who held little of it that season, and pinned corrections a text has lost. It also counts records written from older sources. `tests/fight_accounts.py` does the
   same for fight accounts.
 
 ## Rebuilding

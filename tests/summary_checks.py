@@ -11,6 +11,8 @@ Layout tests can't see a summary that reads wrongly, so this catches the kinds o
   only some of its regions ("Druj seize Spiral" for two regions);
 - motions: a passed Senate motion ceding or assigning a place with no matching change in the control history (the
   Bleaks, ceded to the Karass in 388YE Autumn);
+- holders: an event's line that says a power held a whole territory when it held less than half of its regions that
+  season ("elected Senator for Feroz while the territory was held by Grendel", when the Brass Coast held most of it);
 - corrections: a fact pinned in map/summary_corrections.json (with an "expect" phrase) that its record doesn't say;
 - out of date: records whose sources have changed since they were written (listed by type, not as problems: the
   next summary run rewrites them).
@@ -74,7 +76,7 @@ def names_check(recs, inputs):
         got = inputs.get(r["id"])
         if not got or got[1] != got[2]:
             continue  # no request today, or written from older sources: see "out of date"
-        low = got[0].lower().replace("’", "'")
+        low = got[0].lower().replace("’", "'").replace("_", " ")  # "_" is the wiki's italics
         missing = []
         for sent in re.split(r"(?<=[.!?:;—–])\s+|\n|, ", r["text"].replace("’", "'")):
             for m in NAME.finditer(sent):
@@ -83,7 +85,8 @@ def names_check(recs, inputs):
                     if not w or not w[:1].isupper() or w in COMMON or w in NUMBERS or (m.start() == 0 and i == 0):
                         continue  # not a name, or a sentence's (or clause's) first word
                     lw = w.lower()
-                    if re.search(r"(?<![\w'-])" + re.escape(lw) + r"(?![\w-])", low):
+                    # also as part of "Sol-Devorador", and one Cinder of the Cinders
+                    if re.search(r"(?<![\w'])" + re.escape(lw.removesuffix("s")) + r"(?:s|es)?(?!\w)", low):
                         continue
                     if len(w) >= 7 and re.search(r"(?<![\w'-])" + re.escape(lw[:max(5, len(w) - 3)]), low):
                         continue  # another form of a word the sources use (Holbergers, Sarvosan)
@@ -170,6 +173,42 @@ def motions_check():
     return problems
 
 
+HELD = "held|controlled|occupied|ruled"
+
+
+def holders_check():
+    data = json.loads((MAP / "data.json").read_text())
+    summ = json.loads((MAP / "summaries.json").read_text())
+    names = {h["id"]: h["name"] for h in data["holders"] if h["group"] in ("Imperial nations", "Barbarian powers")}
+    regions = {t["name"]: [x["name"] for x in t["regions"]] for t in data["territories"] if t["regions"]}
+    problems = []
+    for e in data["events"]:
+        x = summ.get(e["ti"])
+        if not x:
+            continue
+        texts = [("overview", x.get("o", "")), ("details", x.get("d", ""))]
+        texts += [(f"{k}:{n}", v["t"]) for k in "ntr" for n, v in (x.get(k) or {}).items()]
+        for where, text in texts:
+            for sent in re.split(r"(?<=[.!?;])\s+", text):
+                if not re.search(rf"\b({HELD}|hands)\b", sent) or PARTIAL.search(sent) or re.search(r"\b(had|once|formerly|until|remain)\b", sent):
+                    continue
+                for t in e["pl"]:
+                    if t not in regions or not (t.removeprefix("The ") in sent or where == "t:" + t):
+                        continue
+                    T = re.escape(t.removeprefix("The "))
+                    for h, n in names.items():
+                        N = r"(?:the )?" + re.escape(n.removeprefix("The "))
+                        said = re.search(rf"{N}-(?:{HELD}) (?:[Tt]he )?{T}\b(?! (?:region|coast|lands?)\b)|\b{T},? (?:(?:was|is|then|which was|territory) )*(?:{HELD}) by {N}\b"
+                                         rf"|\b{T},? which {N} (?:then )?(?:{HELD})\b|\b{T},? (?:was|then|is) in {N}(?:['’]s?)? hands", sent)
+                        if not said and where == "t:" + t:
+                            said = re.search(rf"\bterritory,? (?:(?:was|is|then|which was) )*(?:(?:{HELD}) by {N}\b|in {N}(?:['’]s?)? hands)", sent)
+                        held = sum(holder(data, t, r, e["s"]) == h for r in regions[t])
+                        if said and held * 2 < len(regions[t]):
+                            problems.append(f"{data['seasons'][e['s']]} {e['ti']} ({where}): \"{sent}\", but {n} held {held} of "
+                                            f"{t}'s {len(regions[t])} regions")
+    return problems
+
+
 def corrections_check(recs):
     p = MAP / "summary_corrections.json"
     pinned = json.loads(p.read_text()) if p.exists() else {}
@@ -190,7 +229,7 @@ def main(argv):
     inputs = current_inputs({"event", "fight", "town", "place", "recap"})
     stale = collections.Counter(r["id"].split(":", 1)[0] for r in recs
                                 if r["id"] in inputs and inputs[r["id"]][1] != inputs[r["id"]][2])
-    found = {"names": names_check(recs, inputs), "scope": scope_check(), "motions": motions_check(),
+    found = {"names": names_check(recs, inputs), "scope": scope_check(), "motions": motions_check(), "holders": holders_check(),
              "corrections": corrections_check(recs)}
     lines = ["# Summary checks", "", "Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.", "",
              "Out of date (sources changed since written; the next summary run rewrites them): "

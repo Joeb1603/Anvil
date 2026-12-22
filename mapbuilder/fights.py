@@ -9,7 +9,8 @@ Three kinds, each with a stable id:
 
 For each one this gathers, with no AI:
 - setup: the section of the Wind of War that offers the battle or skirmish (and the page's opening), or for a
-  campaign the sections of the season's Winds of War about that territory, and the armies sent there;
+  campaign the sections of the season's Winds of War about that territory (or the page that tells of it instead, see
+  map/control_raw/fought_elsewhere.json), and the armies sent there;
 - result: the Winds of Fortune outcome, or for a campaign the changes of control it brought;
 - later: what pages from the next few seasons say about it (paragraphs that link to its section; for a battle, the
   next Winds of War on its territory; for a campaign, the next season's changes of control there).
@@ -273,6 +274,8 @@ def build(data=None) -> list[dict]:
 
     # campaigns between events: the "Military action" fold, territory by territory
     orders = {}
+    from .build import fought_elsewhere
+    elsewhere = fought_elsewhere()
     try:
         from .build import army_orders
         regions = {t["name"]: [r["name"] for r in t["regions"]] for t in data["territories"]}
@@ -300,6 +303,13 @@ def build(data=None) -> list[dict]:
             pages = [ar.by_title[x] for x in srcs if x in ar.by_title and ar.by_title[x].get("topic") == "winds-of-war"]
             pages += [p for p in wars(i) if p not in pages]
             regs = [r["name"] for tt in data["territories"] if tt["name"] == t for r in tt["regions"]]
+            # told only by another page of the season (see build.fought_elsewhere)
+            for x in elsewhere:
+                if (x["event"], x["territory"]) == (season, t) and x["source"] in ar.by_title:
+                    q = ar.by_title[x["source"]]
+                    body = next((b for _, hd, _, b in ar.sections(q["path"]) if hd == x["section"]), "")
+                    result.append(f"[The report of this season's fighting: \"{q['title']}\", the section \"{x['section']}\"]\n"
+                                  + fit(clean(body), 1000))
             # the season's Winds of War are the report of this fighting, so they are its result
             for q, hd, body in territory_sections(ar, pages, t, terr_path.get(t, ""), regs)[:6]:
                 result.append(f"[The report of this season's fighting: the Wind of War \"{q['title']}\", the section \"{hd}\"]\n"
