@@ -20,7 +20,7 @@ function check(expect) {  // runs in the page: where the outlined target sits re
   if (card.width < svg.width * 0.7) R = Math.min(R, card.left); else T = Math.max(T, card.bottom);
   if (sheet.top > svg.top && sheet.top < B && sheet.left < svg.left + 10) B = Math.min(B, sheet.top);
   const o = line.getBoundingClientRect(), problems = [];
-  const same = (a, b) => a.replace(/[’‘]/g, "'") === b.replace(/[’‘]/g, "'");
+  const plain = x => x.replace(/[’‘]/g, "'").replace(/^the /, 'The '), same = (a, b) => plain(a) === plain(b);  // (a link in a sentence says "the Rushes")
   if (!h3 || !same(h3.textContent, expect)) problems.push(`card shows "${h3 && h3.textContent}"`);
   if (!line.getAttribute('d')) problems.push('nothing outlined');
   else {
