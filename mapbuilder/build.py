@@ -590,6 +590,10 @@ def build(archive_links=True):
     unfought(ctl["changes"])
     data_contested = contested(state, seasons, ev["events"], ctl["changes"], orders, regions)
     data_sent = armies_sent(seasons, ev["events"], orders)
+    data_quiet = {}
+    for x in not_fighting_list():
+        if x.get("listed"):
+            data_quiet.setdefault(seasons.index(x["event"]), []).append(x["territory"])
     for i in sorted(data_sent):
         if i < len(seasons) - 1:
             print(f"  armies sent but never reported in {seasons[i]}: {', '.join(sorted(data_sent[i]))}")
@@ -674,7 +678,7 @@ def build(archive_links=True):
                 r["towns"] = sorted(ts, key=lambda p: (["city", "town", "village", "landmark"].index(p["k"]), p["n"]))
     town_links(territories, holders, ev["events"])
     data = {
-        "contested": data_contested, "sent": data_sent, "fightEdge": fight_edge, "ordered": {i: sorted(ts) for i, ts in orders.items()}, "features": features, "eras": eras,
+        "contested": data_contested, "sent": data_sent, "quiet": data_quiet, "fightEdge": fight_edge, "ordered": {i: sorted(ts) for i, ts in orders.items()}, "features": features, "eras": eras,
         "meta": {"snapshot": manifest["snapshot"]},
         "view": view, "frontiers": front,
         "nlabels": [[[fix(r[0])] + r[1:4] for r in season] for season in nlabels],
@@ -753,21 +757,21 @@ def contested(state, seasons, events, changes, orders, regions):
     """
     idx = {s: i for i, s in enumerate(seasons)}
     out = {}
+    unfought_seasons = {(x["event"], x["territory"]) for x in not_fighting_list()}  # land claimed with no one left to fight for it
     add = lambda t, r, i, why: out.setdefault(t, {}).setdefault(r, {}).setdefault(i, []).append(why) if why not in out.get(t, {}).get(r, {}).get(i, []) else None
     for c in changes:
         # a change dated only to its year ("early in 377YE") is history, not fighting in a particular season
-        if c.get("kind") in FIGHT_KINDS and not c.get("nf") and not c.get("yo") and c["t"] in regions:
+        if (c.get("kind") in FIGHT_KINDS and not c.get("nf") and not c.get("yo") and c["t"] in regions
+                and (seasons[c["s"]], c["t"]) not in unfought_seasons):
             for r in ([c["r"]] if c.get("r") else regions[c["t"]]):
                 if r in regions[c["t"]]:
                     add(c["t"], r, c["s"], c.get("src") or "Changes of control")
     first_orders = min(orders) if orders else len(seasons)
     armies = known_armies() if first_orders else []
-    # report sections the rule above reads as fighting, checked by hand and found not to be (map/control_raw/not_fighting.json)
-    not_fighting = {(x["event"], x["territory"]) for x in read_json(ROOT / "map/control_raw/not_fighting.json")}
     for e in war_reports(events):
         i = idx[e["event"]]
         for t, rs in e["places"].items():
-            if t in regions and t in orders.get(i, {}):
+            if t in regions and t in orders.get(i, {}) and (seasons[i], t) not in unfought_seasons:
                 for r in (rs or regions[t]):
                     if r in regions[t]:
                         add(t, r, i, e["title"])
@@ -776,7 +780,7 @@ def contested(state, seasons, events, changes, orders, regions):
         # change of hands); see report_fighting for the test.
         if i < first_orders - 1 and armies:
             for t, r in report_fighting(e, regions, armies):
-                if (seasons[i], t) not in not_fighting:
+                if (seasons[i], t) not in unfought_seasons:
                     add(t, r, i, e["title"])
     return out
 
@@ -862,16 +866,25 @@ def army_orders(seasons, names, regions):
     return out
 
 
+def not_fighting_list():
+    """Seasons in a territory that the rules in `contested` read as fighting, checked by hand against the reports and
+    found not to be (map/control_raw/not_fighting.json). `listed`: from before the archived orders, where armies or
+    lands moved without a fight; the season's Military action still lists it, with its account."""
+    return read_json(ROOT / "map/control_raw/not_fighting.json")
+
+
 def armies_sent(seasons, events, orders):
     """The armies sent into each territory that no Wind of War of the season names yet: the map's "armies sent"
-    marks, which clear territory by territory as the reports come out. In a past season anything left is a gap."""
+    marks, which clear territory by territory as the reports come out. In a past season anything left is a gap, or a
+    report that names the territory without any fighting there (`not_fighting_list`)."""
+    unfought_seasons = {(x["event"], x["territory"]) for x in not_fighting_list()}
     named = {}
     for e in war_reports(events):
         named.setdefault(e["event"], set()).update(e["places"])
     out = {}
     for i, ts in orders.items():
         for t, armies in ts.items():
-            if t not in named.get(seasons[i], set()):
+            if t not in named.get(seasons[i], set()) or (seasons[i], t) in unfought_seasons:
                 out.setdefault(i, {})[t] = armies
     return out
 

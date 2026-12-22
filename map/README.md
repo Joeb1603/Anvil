@@ -181,7 +181,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   darken with it. A town's card lights only its own region.
 - **Keys:** ← and → step the timeline (as do [ and ]); once you've clicked the map, the arrows pan it instead.
 - **Smooth panning:** while fingers (or the mouse) move the map, the browser slides and stretches the map it has
-  already drawn, as a picture on its own layer, and draws it properly only when they lift. Nothing is redrawn
+  already drawn, as a picture on its own layer (only while it moves: a layer kept for good left the names soft after
+  opening one place and then another), and draws it properly only when they lift. Nothing is redrawn
   mid-gesture: on a slow phone, redrawing thousands of shapes, patterns and shadows every frame was what made
   dragging stutter. Land just off screen is drawn too, so a drag shows it rather than an empty edge. Mid-pinch,
   names and lines stretch with the picture until the fingers lift. Finger movements share one update per frame.
@@ -196,7 +197,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
       names and is what screen readers get.
     - When the map changes (season, selection, theme, a new zoom) or has been dragged far, the shapes and their
       styles are read off the live map and drawn again, in slices of about 8 ms that stop at once for a finger. The old
-      drawing stays, and moves, until the new one is swapped in.
+      drawing stays, and moves, until the new one is swapped in. Stepping quickly through seasons, a drawing already
+      under way is finished and shown before the next begins, so the map keeps up instead of waiting for you to stop.
     - The canvas draws everything the live map uses, in a few hundred lines. **Anything new put on the map (a new kind
       of shape, pattern, mask or filter) must be drawn there too**: `node tests/ui/canvas_match.js <dir>` compares
       the two and fails if anything is missing. Line shadows are drawn as wider, fainter lines, as blurring is very slow.
@@ -273,6 +275,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     sections about that territory, given as its result (scored by mentions of the territory and its regions, since
     reports often name only the regions), the armies sent there, the changes of control, and the next season's Winds
     of War on the territory as later text, with the last report on the territory as background while none is out.
+    A long section keeps its first 1,000 words and its ending (`fit`): the wiki gives the result last, under "Game
+    Information", and cutting the end off lost it (five accounts said a reported result wasn't known until December 2026).
     Armies sent in a past season with no reported fighting are "No fighting reported" (the map key, fold and callout
     say "Armies sent, no fighting reported"); only the newest season says "not yet reported". Each fight's key is a hash of that text, so its account is written
     again when its result is reported, when later pages mention it, or when its pages are edited: the daily update
@@ -283,7 +287,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     never as fought, since the Military Council may have chosen another; such a card's headings are The sides and Result
     (What happened, if not taken) rather than Who fought and How it went.
   - `python3 tests/fight_accounts.py` checks the accounts against their sources with no AI: no-outcome fights told
-    as fought, "Not reported yet" long after the report, reported campaigns written as unreported, accounts talking
+    as fought, "Not reported yet" long after the report, reported campaigns written as unreported, "No fighting
+    reported" where the map marks fighting, results said to be unknown that the report gives, accounts talking
     about their sources, and missing accounts. A problem means rewriting that account, which costs money.
 - **Towns and places:** each region has a folded "Towns and places" box (tap to open, one place per line) of its named cities,
   towns, villages and landmarks, in the region panel and card; a territory's regions list shows each region's
@@ -325,7 +330,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   middle of the part you can see beside the card (or below it on phones), sliding past its edges if needed. The card always describes the season on the timeline:
   step or play the timeline and it updates in place.
 - **Armies sent and fighting reported:** two marks, intent and results, region by region where the sources say.
-  - **Armies sent** (white dashed outline with a thin dark edge, and solid white dots with a thin black edge, kept about 5px across at every zoom; thin at the home view, heavier zoomed in): where the Military
+  - **Armies sent** (white dashed outline with a thin dark edge, and solid white dots with a thin black edge, about 5px across zoomed in and smaller and closer on the whole map; thin at the home view, heavier zoomed in): where the Military
     Council sent fighting armies at the last Anvil (from the archived orders pages, `army_orders` in
     `mapbuilder/build.py`; billeting, tending the fallen, forced marches and the like are left out). An order that
     names a region ("Secure Beladrarsh") marks just that region when every army sent to the territory names one;
@@ -341,7 +346,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     by itself when it names an Imperial army, is about fighting (at least four words such as battle, attack or siege),
     and is about the territory: named in its heading, or named (with its regions) more than any other territory and
     at least six times (`report_fighting`; Hahnmark 386YE Spring and Summer, with no change of hands). Sections read
-    by hand and found not to be fighting are listed in `control_raw/not_fighting.json`. A change a territory page
+    by hand and found not to be fighting are listed in `control_raw/not_fighting.json`, one season and place each. An
+    entry with `"listed": true` is from before the archived orders: armies were there, so the place stays in the
+    "Military action" list as "On the move, no fighting reported" (`quiet` in data.json), without a mark on the map. A change a territory page
     dates only by year is listed but never marks a season's fighting. From 384YE each
     season's "<season> winds of war" page is an index of rules and tables beside the reports, so a territory named
     only there isn't counted (`war_reports`). Peaceful changes
@@ -353,8 +360,15 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     while none of the season's Winds of War are out.
 - **Nations:** picking a nation in the Nations tab or the key moves the map to show all its land as
   large as fits.
-- **Search** for a nation, territory, region, town, landmark, river or lake, or event title (places and nations first, an
-  exact name before the rest). A town or landmark (named rivers and lakes are among them) is listed with its region and
+- **Loading:** the map says "Loading the map…" until it is ready, and offers "Try again" if its data can't be fetched.
+  Summaries and accounts that fail to download are asked for again by themselves, up to six times with longer and
+  longer waits and as soon as a lost connection returns (`download` in `template.html`).
+- **Wheel and trackpad:** one notch of a wheel is one zoom step; a trackpad's small movements zoom in proportion, a
+  pinch on it zooms, and scrolling sideways does nothing.
+- **Search** for a nation, territory, region, town, landmark, river or lake, a season ("385YE Autumn" or "autumn 385"), a
+  battle, skirmish or campaign (by its account's name or the objective in the season's list), or an event title: places
+  and nations first, an exact name before the rest. Words can come in any order, and when nothing matches, names a
+  letter or two away are offered ("Did you mean"). A town or landmark (named rivers and lakes are among them) is listed with its region and
   territory, once for each region that has one of that name, and opens as if picked from the region's Towns and
   places. ↑ and ↓ pick a result, Enter opens it (or the first one), Esc closes the list. An event opens on its own in the Info tab (its season,
   summary and full article), with every territory and region it touches listed with what happened there;
@@ -368,14 +382,21 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   the phone layout stays, with a one-row season bar (phones leave out the year chart); the closed panel is just its handle and title, and it opens
   down the right-hand side instead. On phones the buttons, tabs and handle are at least 44px, and each event count
   has a tap area at least 32px across. Double-tap zooms in one step. Search opens the keyboard on the same tap,
-  and results scroll within the space above it. Tablets and computers keep the side-by-side layout.
+  and results scroll within the space above it. Tablets held upright (up to 860px wide) use the phone's layout too, so
+  the map isn't squeezed beside the panel; sideways, and on computers, map and panel sit side by side. When the sheet
+  opens over the place picked, the map moves it into what's left of the view (`bringBack`).
+- **Tabs:** the Info tab keeps its place, Back trail and scroll while you look at Nations or Earlier history, until you
+  pick something there. Stepping through seasons keeps the Nations list where it was. ← and → move between tabs.
 
 - **Keyboard:** Tab reaches the map; with the map focused (click it, or Tab to it) the arrow keys pan.
   Anywhere except while typing, + and − zoom, 0 resets the view, [ and ] step through the seasons and /
   jumps to search. Opening a place from a link moves focus into its card, and closing the card (Esc or ×)
-  puts focus back where it was. Screen readers hear the season once the timeline settles, the number of
+  puts focus back where it was; the panel keeps focus on the same button when it is redrawn. Screen readers hear the season once the timeline settles, the number of
   search results, and what a search result opened; the Play button is named Pause while the timeline plays.
-- **Nations key counts:** each nation in the key shows how many regions it holds that season.
+- **Nations key counts:** each nation in the key shows how many regions it holds that season. Above it, the key explains
+  the fighting mark, and the armies-sent mark only in seasons that have some.
+- **A nation's events** are those on its lands, the same in the panel and the card and as counted on the map; a line
+  above them says how many more, elsewhere, tell of it.
 - **Shareable links:** the address keeps the season, what is open (a place, and a town, landmark, river or lake
   in it; a nation; the Great Sinkhole; or an event), the tab (Nations or Earlier history, with the event, feature or
   nation still behind it), the label mode and the view, e.g.

@@ -2,9 +2,9 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): recap 4
+Out of date (sources changed since written; the next summary run rewrites them): event 1, fight 327, recap 4
 
-## names (675)
+## names (622)
 
 - event:377YE Autumn Equinox Synod judgements: "Irada" isn't in its sources
 - event:377YE Autumn Equinox Synod judgements: "Catchie" isn't in its sources
@@ -418,7 +418,6 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:Poor boy: "Prince" isn't in its sources
 - event:Possibility days: "Veil" isn't in its sources
 - event:Power, corruption, and lies: "Veils" isn't in its sources
-- event:Pride in the Marches: "Seized" isn't in its sources
 - event:Protect or punish: "Eater" isn't in its sources
 - event:Rain king: "Chosen" isn't in its sources
 - event:Ratify Axos Treaty Autumn 387YE: "Axou" isn't in its sources
@@ -520,63 +519,11 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:Write the lines: "Weakened" isn't in its sources
 - event:Write the lines: "Freshly" isn't in its sources
 - event:You could be happy: "Still" isn't in its sources
-- fight:b|381YE Autumn|thecrowroad: "Axou" isn't in its sources
-- fight:b|383YE Autumn|defenceofbillsabbey: "Swims" isn't in its sources
-- fight:b|383YE Summer|rojotaroad: "Swims" isn't in its sources
-- fight:b|384YE Autumn|lions-and-song-28battle29: "Speaks" isn't in its sources
-- fight:b|384YE Autumn|lions-and-song-28battle29: "Undivided" isn't in its sources
-- fight:b|384YE Winter|a-vile-het-28battle29: "Res" isn't in its sources
-- fight:b|384YE Winter|a-vile-het-28battle29: "Shorlac" isn't in its sources
-- fight:b|384YE Winter|the-towering-pines-28battle29: "Thrice" isn't in its sources
-- fight:b|385YE Autumn|hunger-28barrens-battle-opportunity29: "Thrice" isn't in its sources
-- fight:b|385YE Spring|braydon27s-jasse-28battle29: "King" isn't in its sources
-- fight:b|386YE Autumn|breakthegatheringstorm: "Isidore" isn't in its sources
-- fight:b|386YE Spring|siakhas-maw-battle: "Wraith" isn't in its sources
-- fight:b|386YE Summer|diamonds-are-forever-battle-opportunity: "Éadrom" isn't in its sources
-- fight:b|387YE Spring|glory-at-the-end-battle-opportunity: "Sal" isn't in its sources
-- fight:b|387YE Spring|glory-at-the-end-battle-opportunity: "Ott" isn't in its sources
 - fight:b|387YE Spring|tame-your-fears-battle-opportunity: "Gift" isn't in its sources
 - fight:b|387YE Spring|tame-your-fears-battle-opportunity: "Giver" isn't in its sources
 - fight:b|387YE Summer|tinkers-tribute-battle-opportunity: "Sings" isn't in its sources
-- fight:b|388YE Spring|battle-opportunity-wealth-of-water: "Scutt" isn't in its sources
-- fight:b|388YE Summer|battle-salt-and-stone: "Saim" isn't in its sources
-- fight:c|380YE Summer|Liathaven: "Ushkan" isn't in its sources
-- fight:c|380YE Winter|Kahraman: "Sol" isn't in its sources
-- fight:c|380YE Winter|Kahraman: "Devorador" isn't in its sources
-- fight:c|381YE Spring|Liathaven: "Sol" isn't in its sources
-- fight:c|381YE Spring|Liathaven: "Devorador" isn't in its sources
-- fight:c|381YE Winter|Mournwold: "Jarls" isn't in its sources
-- fight:c|381YE Winter|Spiral: "Axou" isn't in its sources
-- fight:c|382YE Winter|Mournwold: "Fell" isn't in its sources
-- fight:c|383YE Autumn|Bregasland: "Swims" isn't in its sources
-- fight:c|383YE Autumn|Feroz: "Sol" isn't in its sources
-- fight:c|383YE Autumn|Feroz: "Devorador" isn't in its sources
-- fight:c|383YE Winter|Bregasland: "Swims" isn't in its sources
-- fight:c|384YE Autumn|Kahraman: "Sol" isn't in its sources
-- fight:c|384YE Autumn|Kahraman: "Devorador" isn't in its sources
 - fight:c|384YE Spring|Segura: "Sol" isn't in its sources
 - fight:c|384YE Spring|Segura: "Devorador" isn't in its sources
-- fight:c|384YE Winter|Kahraman: "Sol" isn't in its sources
-- fight:c|384YE Winter|Kahraman: "Devorador" isn't in its sources
-- fight:c|385YE Spring|Bregasland: "Sure" isn't in its sources
-- fight:c|385YE Spring|Bregasland: "Footed" isn't in its sources
-- fight:c|385YE Spring|Kahraman: "Sol" isn't in its sources
-- fight:c|385YE Spring|Kahraman: "Devorador" isn't in its sources
-- fight:c|385YE Winter|Bastion: "Oath" isn't in its sources
-- fight:c|385YE Winter|Skallahn: "Sol" isn't in its sources
-- fight:c|385YE Winter|Skallahn: "Devorador" isn't in its sources
-- fight:c|385YE Winter|The Barrens: "Weapon" isn't in its sources
-- fight:c|385YE Winter|The Barrens: "Wise" isn't in its sources
-- fight:c|386YE Autumn|Feroz: "Sol" isn't in its sources
-- fight:c|386YE Autumn|Feroz: "Devorador" isn't in its sources
-- fight:c|386YE Spring|Bastion: "Knight" isn't in its sources
-- fight:c|386YE Spring|Kahraman: "Sol" isn't in its sources
-- fight:c|386YE Spring|Kahraman: "Devorador" isn't in its sources
-- fight:c|386YE Spring|Kallavesa: "Blood" isn't in its sources
-- fight:c|387YE Spring|Bregasland: "Sal" isn't in its sources
-- fight:c|387YE Spring|Bregasland: "Ott" isn't in its sources
-- fight:c|387YE Summer|Liathaven: "Sings" isn't in its sources
-- fight:c|387YE Summer|Tassato: "Liath" isn't in its sources
 - fight:k|384YE Autumn|aurelius-victorious-28conjunction29: "Hope" isn't in its sources
 - fight:k|384YE Autumn|lions-and-song-28battle29: "Speaks" isn't in its sources
 - fight:k|384YE Autumn|lions-and-song-28battle29: "Undivided" isn't in its sources

@@ -12018,7 +12018,7 @@
 "should_say": "Striking at the defenders offered the chance to weaken the garrison of the besieged fortress."
 }
 ],
-"src": "2575b455ecad1661",
+"src": "7f4e47753e418885",
 "verdict": "minor"
 },
 "fight:b|379YE Autumn|assaultonurithbarath": {
@@ -12034,7 +12034,7 @@
 "should_say": "Present the four as the armies that broke through the walls, or include the Wolves of War among the besiegers. Listing four as the full set of besiegers contradicts the five armies mentioned in Why."
 }
 ],
-"src": "8aaeafcb16e14547",
+"src": "31f3b57f3df554dd",
 "verdict": "minor"
 },
 "fight:b|379YE Summer|strikeagainstthescorpionsting": {
@@ -12144,7 +12144,7 @@
 "date": "2026-12-12",
 "hash": "a6be3e2108d174f8",
 "problems": [],
-"src": "6852d4a697ae0c99",
+"src": "5a894c9630131f17",
 "verdict": "ok"
 },
 "fight:b|381YE Summer|greenmarchconjunction": {
@@ -12185,7 +12185,7 @@
 "should_say": "This conjunction offered the chance to engage the orcs threatening Ulvenholm."
 }
 ],
-"src": "06e77a75703c76db",
+"src": "47efaeb5c763c7c7",
 "verdict": "minor"
 },
 "fight:b|381YE Winter|fulgentiussolitary": {
@@ -12216,7 +12216,7 @@
 "should_say": "three Highborn armies facing the Druj in Zenith, where flood had washed out the farms of Proceris"
 }
 ],
-"src": "dc020d53a837d81c",
+"src": "12c6dcc3ca6dd377",
 "verdict": "minor"
 },
 "fight:b|382YE Autumn|bleakvein": {
@@ -12284,7 +12284,7 @@
 "date": "2026-12-12",
 "hash": "87cb267d57035509",
 "problems": [],
-"src": "71514767fb72f8c9",
+"src": "cce66f541b53672d",
 "verdict": "ok"
 },
 "fight:b|382YE Winter|splinterthornwoods": {
@@ -12342,7 +12342,7 @@
 "date": "2026-12-12",
 "hash": "a5c84f9f04b568e8",
 "problems": [],
-"src": "ccfe8c00ea439547",
+"src": "cd4824a2e80aab98",
 "verdict": "ok"
 },
 "fight:b|383YE Summer|rojotaroad": {
@@ -12350,7 +12350,7 @@
 "date": "2026-12-12",
 "hash": "59395e1fdf2dc841",
 "problems": [],
-"src": "752250544b869188",
+"src": "5406b8455db131a4",
 "verdict": "ok"
 },
 "fight:b|383YE Summer|scorrerobluffs": {
@@ -12363,7 +12363,7 @@
 "date": "2026-12-12",
 "hash": "4176f4caf5bbb98d",
 "problems": [],
-"src": "a0c35f3293b46219",
+"src": "66bcb4252c8df4c0",
 "verdict": "ok"
 },
 "fight:b|383YE Winter|thebattleforpakaananspass": {
@@ -12371,7 +12371,7 @@
 "date": "2026-12-14",
 "hash": "a3daea414663d991",
 "problems": [],
-"src": "440ce6a9063a3b29",
+"src": "627ea963ada9dcfa",
 "verdict": "ok"
 },
 "fight:b|383YE Winter|thebattleofmiresend": {
@@ -12407,7 +12407,7 @@
 "date": "2026-12-12",
 "hash": "b1d139739954da21",
 "problems": [],
-"src": "16b1a5a1eab4affa",
+"src": "84db4f86663bf664",
 "verdict": "ok"
 },
 "fight:b|384YE Spring|earthquake-weather-28battle-opportunity29": {
@@ -12470,7 +12470,7 @@
 "date": "2026-12-12",
 "hash": "fd0be4960c0846eb",
 "problems": [],
-"src": "0f95111097cbaa83",
+"src": "3bb40675fc336856",
 "verdict": "ok"
 },
 "fight:b|384YE Winter|the-towering-pines-28battle29": {
@@ -12486,7 +12486,7 @@
 "should_say": "Jarl Iduna's warband, still working to subdue the territory, had tracked down a number of Navarri who remained there."
 }
 ],
-"src": "5b298450ff7472dc",
+"src": "59912b64dd36c090",
 "verdict": "minor"
 },
 "fight:b|385YE Autumn|breaking-down-28battle-opportunity29": {
@@ -12535,7 +12535,7 @@
 "date": "2026-12-12",
 "hash": "af0e674b6174d694",
 "problems": [],
-"src": "f7e85bc615302f5e",
+"src": "0ba98329113a6b5e",
 "verdict": "ok"
 },
 "fight:b|385YE Summer|redgate-pass-28battle29": {
@@ -12809,7 +12809,7 @@
 "should_say": "Riverwatch and Haros Water were the last parts of Reikos still in Highborn hands when a major Druj offensive struck them."
 }
 ],
-"src": "8e9ea2a485237817",
+"src": "c8ba766e247159b6",
 "verdict": "minor"
 },
 "fight:c|377YE Spring|Skarsind": {
@@ -12837,7 +12837,7 @@
 "should_say": "In the Winter of 377YE there were rumours of a Lasambrian orc army moving north into Liathaven, toward Beacon Point and Western Scout."
 }
 ],
-"src": "d1e1d725366d2ca5",
+"src": "13223651400ec132",
 "verdict": "minor"
 },
 "fight:c|377YE Winter|Segura": {
@@ -12850,7 +12850,7 @@
 "date": "2026-12-12",
 "hash": "f7915135841f46d0",
 "problems": [],
-"src": "a94f6b5dba285ec4",
+"src": "cebf163f17133343",
 "verdict": "ok"
 },
 "fight:c|378YE Autumn|Holberg": {
@@ -12880,7 +12880,7 @@
 "should_say": "Holmauer passed into League hands"
 }
 ],
-"src": "fdf0e01ddcfa384e",
+"src": "1fb08b10ab534f73",
 "verdict": "minor"
 },
 "fight:c|378YE Autumn|Karsk": {
@@ -12893,7 +12893,7 @@
 "date": "2026-12-12",
 "hash": "2bead00cee75c870",
 "problems": [],
-"src": "6c6379eb7075b698",
+"src": "730bbe0bd43c5b86",
 "verdict": "ok"
 },
 "fight:c|378YE Spring|Hercynia": {
@@ -12911,7 +12911,7 @@
 "date": "2026-12-14",
 "hash": "6b2dea200140ba86",
 "problems": [],
-"src": "fc8149ce02f15fbd",
+"src": "76392bcc499de18c",
 "verdict": "ok"
 },
 "fight:c|378YE Summer|Holberg": {
@@ -12919,7 +12919,7 @@
 "date": "2026-12-14",
 "hash": "f9ce7aab78ab51ed",
 "problems": [],
-"src": "d56abb142548b024",
+"src": "668e9f53ae1541ca",
 "verdict": "ok"
 },
 "fight:c|378YE Summer|Karsk": {
@@ -12955,7 +12955,7 @@
 "date": "2026-12-12",
 "hash": "bf818c041fcd145f",
 "problems": [],
-"src": "38cb121f0b5d2670",
+"src": "0bdd04e7a7951767",
 "verdict": "ok"
 },
 "fight:c|378YE Winter|Karsk": {
@@ -12992,7 +12992,7 @@
 "should_say": "The Thule claimed the upper foothills, leaving them in control of a little over half the Silver Peaks."
 }
 ],
-"src": "b1668a7a8273db5b",
+"src": "8a9d1cc37df0da1a",
 "verdict": "minor"
 },
 "fight:c|379YE Autumn|Brocéliande": {
@@ -13005,7 +13005,7 @@
 "date": "2026-12-14",
 "hash": "93421cef8a9c02a6",
 "problems": [],
-"src": "8fd2869bde05b785",
+"src": "a9fa3016fdb698d6",
 "verdict": "ok"
 },
 "fight:c|379YE Autumn|Reikos": {
@@ -13013,7 +13013,7 @@
 "date": "2026-12-12",
 "hash": "074705863e3858be",
 "problems": [],
-"src": "46dcdad1f0206714",
+"src": "3d50e1b880c9ab9a",
 "verdict": "ok"
 },
 "fight:c|379YE Autumn|Reinos": {
@@ -13036,7 +13036,7 @@
 "should_say": "There is some evidence that the Naguerro leaders blame the treaty with the Empire in part for this perceived betrayal."
 }
 ],
-"src": "6b3ec170e3df071f",
+"src": "57028bee40b6c6d2",
 "verdict": "minor"
 },
 "fight:c|379YE Autumn|Spiral": {
@@ -13052,7 +13052,7 @@
 "should_say": "In the following season Imperial relief armies marched into Ateri to drive the Grendel out, and the region was recaptured for the Urizen."
 }
 ],
-"src": "7f63413af93b0447",
+"src": "b929913c7d0b0332",
 "verdict": "minor"
 },
 "fight:c|379YE Spring|Holberg": {
@@ -13068,7 +13068,7 @@
 "should_say": "The fighting was part of the long struggle to liberate Holberg from the Druj, who still held the orc fortress at Rebeshof."
 }
 ],
-"src": "e6bdf83c40c04f6f",
+"src": "0f5c15cca9bcef44",
 "verdict": "minor"
 },
 "fight:c|379YE Spring|Karsk": {
@@ -13084,7 +13084,7 @@
 "date": "2026-12-12",
 "hash": "0d0202aa43cb231d",
 "problems": [],
-"src": "b62b6212a284d149",
+"src": "1f95b41f34c53427",
 "verdict": "ok"
 },
 "fight:c|379YE Spring|Sermersuaq": {
@@ -13092,7 +13092,7 @@
 "date": "2026-12-14",
 "hash": "450edfba7c0ae128",
 "problems": [],
-"src": "02b68b12c8cb7cd3",
+"src": "62a3c8604d71331c",
 "verdict": "ok"
 },
 "fight:c|379YE Summer|Holberg": {
@@ -13122,7 +13122,7 @@
 "should_say": "About a thousand Imperial dead, with the Summer Storm bearing the brunt of the casualties."
 }
 ],
-"src": "a456909262f9d5da",
+"src": "45f358087857d064",
 "verdict": "minor"
 },
 "fight:c|379YE Summer|Sermersuaq": {
@@ -13138,7 +13138,7 @@
 "should_say": "Perhaps as many as five thousand Imperial soldiers were killed, maimed or lost the will to fight in the year since the invasion, and nearly five thousand Thule fell."
 }
 ],
-"src": "fe0a39cb35035b2f",
+"src": "fd8c40edb61253f5",
 "verdict": "minor"
 },
 "fight:c|379YE Summer|Spiral": {
@@ -13159,7 +13159,7 @@
 "should_say": "After the Thule withdrew under the peace treaty, the Golden Axe swept through the uncontrolled regions of Crowslook and Branoc, and Varushka now holds them."
 }
 ],
-"src": "566115b15863f8b0",
+"src": "e4c5496471a9d491",
 "verdict": "minor"
 },
 "fight:c|379YE Winter|Liathaven": {
@@ -13175,7 +13175,7 @@
 "should_say": "Some of the Jotun armies slaughtered any Navarr they caught."
 }
 ],
-"src": "3c8450779dad0bd1",
+"src": "03a3346909c4ba10",
 "verdict": "minor"
 },
 "fight:c|379YE Winter|Mournwold": {
@@ -13188,7 +13188,7 @@
 "date": "2026-12-12",
 "hash": "dcc3c29b8bc79066",
 "problems": [],
-"src": "ead4334d41f4e9ce",
+"src": "90a9c29fae9911cd",
 "verdict": "ok"
 },
 "fight:c|379YE Winter|Spiral": {
@@ -13204,7 +13204,7 @@
 "should_say": "The Wolves were backed by nearly ten thousand independent captains, and were advised by mercenary Urizeni strategists and supported by Varushkan and Wintermark sellswords."
 }
 ],
-"src": "2f3120b6613bcef9",
+"src": "b631b6aae62cf4a0",
 "verdict": "minor"
 },
 "fight:c|380YE Autumn|Kahraman": {
@@ -13212,7 +13212,7 @@
 "date": "2026-12-12",
 "hash": "2fac57a65324a808",
 "problems": [],
-"src": "fd1b97006e753318",
+"src": "56bea02956523b13",
 "verdict": "ok"
 },
 "fight:c|380YE Autumn|Liathaven": {
@@ -13245,7 +13245,7 @@
 "should_say": "The scouts of the Quiet Step built a makeshift beacon by the tomb of Atuman to warn of naval invasion."
 }
 ],
-"src": "7f38a25c517420ca",
+"src": "32cdbe3530fda1ba",
 "verdict": "minor"
 },
 "fight:c|380YE Autumn|Spiral": {
@@ -13253,7 +13253,7 @@
 "date": "2026-12-12",
 "hash": "2608efbbdcb1e43d",
 "problems": [],
-"src": "92922a1f1472063a",
+"src": "8dd5cb9da7a43147",
 "verdict": "ok"
 },
 "fight:c|380YE Autumn|The Barrens": {
@@ -13271,7 +13271,7 @@
 "date": "2026-12-12",
 "hash": "985febd5ac1e532f",
 "problems": [],
-"src": "be6e8f67c51c15f5",
+"src": "67e789f2ab107bfd",
 "verdict": "ok"
 },
 "fight:c|380YE Spring|Reikos": {
@@ -13292,7 +13292,7 @@
 "should_say": "By the Spring Equinox the Grendel held Cigno and had made significant headway in Uccelini, chiefly around Glass Point."
 }
 ],
-"src": "64473a4691f8405a",
+"src": "5a6923769e4d9ba7",
 "verdict": "minor"
 },
 "fight:c|380YE Spring|Spiral": {
@@ -13300,7 +13300,7 @@
 "date": "2026-12-12",
 "hash": "994501f2f56be682",
 "problems": [],
-"src": "7a461f82f1dafade",
+"src": "3f231c5e06b836e0",
 "verdict": "ok"
 },
 "fight:c|380YE Spring|The Barrens": {
@@ -13331,7 +13331,7 @@
 "date": "2026-12-12",
 "hash": "a7a8ef551a503248",
 "problems": [],
-"src": "f171b0a14b6f3d6e",
+"src": "b9bef7ced96156ce",
 "verdict": "ok"
 },
 "fight:c|380YE Summer|Liathaven": {
@@ -13354,7 +13354,7 @@
 "should_say": "used terror tactics that led many Jotun to begin quitting southern Liathaven"
 }
 ],
-"src": "119dd41688fafe00",
+"src": "281ce973d2b1c110",
 "verdict": "minor"
 },
 "fight:c|380YE Summer|Madruga": {
@@ -13377,7 +13377,7 @@
 "should_say": "The need to break the enchanted fortress gave just enough extra support to stop the Jotun claiming the eastern Serra."
 }
 ],
-"src": "f96134f9814b5a2c",
+"src": "9a676a0a1940cfe1",
 "verdict": "minor"
 },
 "fight:c|380YE Summer|Mournwold": {
@@ -13385,7 +13385,7 @@
 "date": "2026-12-12",
 "hash": "d0526b6b645d8919",
 "problems": [],
-"src": "464012aedbbda451",
+"src": "ced6caaf3b575423",
 "verdict": "ok"
 },
 "fight:c|380YE Summer|Reikos": {
@@ -13401,7 +13401,7 @@
 "should_say": "...replaced by flourishing greenery as the magic's more supernatural effects began to fade outside Tamarbode."
 }
 ],
-"src": "8bbdf9bf0e888cc2",
+"src": "3658321c03e5c63f",
 "verdict": "minor"
 },
 "fight:c|380YE Summer|Sarvos": {
@@ -13417,7 +13417,7 @@
 "should_say": "joined by the Wolves of War"
 }
 ],
-"src": "716eae5c39c7a023",
+"src": "3632c809318a91cb",
 "verdict": "minor"
 },
 "fight:c|380YE Summer|The Barrens": {
@@ -13433,7 +13433,7 @@
 "should_say": "the Empire took perhaps a handful of villages there"
 }
 ],
-"src": "0a032588e3c6b280",
+"src": "8a7824328adea6ae",
 "verdict": "minor"
 },
 "fight:c|380YE Winter|Kahraman": {
@@ -13446,7 +13446,7 @@
 "date": "2026-12-12",
 "hash": "e11b459868faecee",
 "problems": [],
-"src": "fa8a1297f5a206dd",
+"src": "fc42b82f2d1c5bc3",
 "verdict": "ok"
 },
 "fight:c|380YE Winter|Mournwold": {
@@ -13479,7 +13479,7 @@
 "date": "2026-12-14",
 "hash": "9a892e399ea136af",
 "problems": [],
-"src": "1ff9055a0e37a5b9",
+"src": "ab5a149b86ab8cee",
 "verdict": "ok"
 },
 "fight:c|381YE Autumn|Weirwater": {
@@ -13502,7 +13502,7 @@
 "should_say": "lit the field on a starless night with only a sliver of moon, so that for one vital hour the Imperial host could fight as if the sun had never set"
 }
 ],
-"src": "61edd0d8599b7b88",
+"src": "ada861ec23c1f837",
 "verdict": "minor"
 },
 "fight:c|381YE Autumn|Zenith": {
@@ -13518,7 +13518,7 @@
 "should_say": "A marshwalker loosed by the Druj broke the dam of the Golden Cascade, ruining its terraced farms and sending a flood across the foothills and plains."
 }
 ],
-"src": "3a4a24b60f947548",
+"src": "38fe9d273f42e2ba",
 "verdict": "minor"
 },
 "fight:c|381YE Spring|Liathaven": {
@@ -13534,7 +13534,7 @@
 "should_say": "A week after the end of the Spring Equinox the Black Thorns crossed from West Ranging into Hordalant."
 }
 ],
-"src": "286b68e0c42b47cb",
+"src": "109b0120c9481ed2",
 "verdict": "minor"
 },
 "fight:c|381YE Spring|Mournwold": {
@@ -13557,7 +13557,7 @@
 "should_say": "The Golden Axe's advance in Freemoor was meant to distract the Jotun."
 }
 ],
-"src": "de8454bbbe5bad2b",
+"src": "38bdeb1601fc4417",
 "verdict": "minor"
 },
 "fight:c|381YE Spring|Redoubt": {
@@ -13573,7 +13573,7 @@
 "date": "2026-12-12",
 "hash": "3e9291ad5e6a5987",
 "problems": [],
-"src": "258fc4115807860f",
+"src": "4ee1bf99a7fd9d81",
 "verdict": "ok"
 },
 "fight:c|381YE Spring|Spiral": {
@@ -13594,7 +13594,7 @@
 "should_say": "The Jotun struck in a different place each day, leaving the outnumbered Navarr few openings to exploit."
 }
 ],
-"src": "ab5d089d7695effb",
+"src": "42b1de9d7c81b89a",
 "verdict": "minor"
 },
 "fight:c|381YE Summer|Liathaven": {
@@ -13610,7 +13610,7 @@
 "should_say": "A much larger force attacked from the south-east, pushing them back across the Volg, and the next day the northern force attacked again, pushing them westward."
 }
 ],
-"src": "20ce341dbe6d959e",
+"src": "399335d1124f437c",
 "verdict": "minor"
 },
 "fight:c|381YE Summer|Mournwold": {
@@ -13643,7 +13643,7 @@
 "should_say": "The Fire of the South held positions around the Twilight Gate, the pass to the plains of Proceris, having secured the major pass into Zenith, and awaited the Red Wind Corsairs."
 }
 ],
-"src": "94d863cad68276ee",
+"src": "0a576f276be62a71",
 "verdict": "minor"
 },
 "fight:c|381YE Summer|The Barrens": {
@@ -13671,7 +13671,7 @@
 "should_say": "some of the risen were Dawnish knights and nobles buried in their armour"
 }
 ],
-"src": "3cfdc4abb3768a50",
+"src": "d9cc561eaaf60b74",
 "verdict": "minor"
 },
 "fight:c|381YE Summer|Zenith": {
@@ -13692,7 +13692,7 @@
 "should_say": "Atalaya, Quzar, Midport and several smaller villages and family estates fell and were looted"
 }
 ],
-"src": "4edb3a0f8dbd6285",
+"src": "97527a22c4ab576c",
 "verdict": "minor"
 },
 "fight:c|381YE Winter|Mournwold": {
@@ -13715,7 +13715,7 @@
 "should_say": "the warbands in Green March mostly fell back at the first sign of Imperial forces"
 }
 ],
-"src": "69ac0a9303fe4304",
+"src": "908706a433c20912",
 "verdict": "minor"
 },
 "fight:c|381YE Winter|Segura": {
@@ -13723,7 +13723,7 @@
 "date": "2026-12-12",
 "hash": "9b789fd9b5ca73ff",
 "problems": [],
-"src": "137f9f6b6bd9ba05",
+"src": "fc61131e0d8de71f",
 "verdict": "ok"
 },
 "fight:c|381YE Winter|Semmerholm": {
@@ -13739,7 +13739,7 @@
 "should_say": "Against them stood the Druj, with the Black Wind at the forefront of the force pushing north towards the Semmerlak and Holberg."
 }
 ],
-"src": "93685a4872d9d038",
+"src": "310c34e918e84203",
 "verdict": "minor"
 },
 "fight:c|381YE Winter|Spiral": {
@@ -13762,7 +13762,7 @@
 "should_say": "while the Towerjacks withdrew toward Sarvos to resupply"
 }
 ],
-"src": "a05d869972ba7628",
+"src": "29b4ecebc1f47c71",
 "verdict": "minor"
 },
 "fight:c|381YE Winter|Zenith": {
@@ -13770,7 +13770,7 @@
 "date": "2026-12-12",
 "hash": "56455eb04d8c4d9f",
 "problems": [],
-"src": "4943293cf659fa90",
+"src": "a8521bbecec55649",
 "verdict": "ok"
 },
 "fight:c|382YE Autumn|Kahraman": {
@@ -13778,7 +13778,7 @@
 "date": "2026-12-12",
 "hash": "0fd4bec933227765",
 "problems": [],
-"src": "b8ecae1fe2948594",
+"src": "1ccd3b218b0e4399",
 "verdict": "ok"
 },
 "fight:c|382YE Autumn|Morrow": {
@@ -13794,7 +13794,7 @@
 "should_say": "Druj hordes poured out of Zenith into eastern Morrow, driving back the three Highborn armies sent to stop them."
 }
 ],
-"src": "1e52007b3a2123ad",
+"src": "9c6f2e8f4c9395a4",
 "verdict": "minor"
 },
 "fight:c|382YE Autumn|Ossium": {
@@ -13810,7 +13810,7 @@
 "should_say": "Summerborn heralds sounded their trumpets as the crossing began (the gate itself was roused by a witch chosen by tourney)."
 }
 ],
-"src": "52c5b600c84f8bac",
+"src": "dbb72536ac9f4f0c",
 "verdict": "minor"
 },
 "fight:c|382YE Autumn|Sarvos": {
@@ -13826,7 +13826,7 @@
 "should_say": "A number of Sarvosans fled, most to Foracci and Riposi and some as far as Tassato."
 }
 ],
-"src": "3bff475adde94e49",
+"src": "7f19cf16638fb4bb",
 "verdict": "minor"
 },
 "fight:c|382YE Autumn|Sermersuaq": {
@@ -13875,7 +13875,7 @@
 "should_say": "The Druj seem to have taken most of the bandits who had long troubled Ulvenholm and Boar's Dell south with them."
 }
 ],
-"src": "358239cba3b856f1",
+"src": "14aa5a81e242530a",
 "verdict": "minor"
 },
 "fight:c|382YE Spring|Spiral": {
@@ -13888,7 +13888,7 @@
 "date": "2026-12-12",
 "hash": "91e2b4ae2f7dce08",
 "problems": [],
-"src": "4415fea9bdbbbc6c",
+"src": "3f824ab318d11722",
 "verdict": "ok"
 },
 "fight:c|382YE Summer|Kahraman": {
@@ -13904,7 +13904,7 @@
 "should_say": "A Fort Braydon patrol raised the alarm, and the fort's garrison slowed the advance, preventing the orcs from seizing both Serra Damata and the Damatian Cliffs."
 }
 ],
-"src": "eef421b6521fc36a",
+"src": "4f3b3cc58cefa69c",
 "verdict": "minor"
 },
 "fight:c|382YE Summer|Madruga": {
@@ -13932,7 +13932,7 @@
 "should_say": "Without the Imperial armies the Jotun would have crushed Sealtoq within a month, and most likely the rest of the territory soon after."
 }
 ],
-"src": "c6d84a0b5ab2c5a7",
+"src": "304957b5fdb73da3",
 "verdict": "minor"
 },
 "fight:c|382YE Summer|Spiral": {
@@ -13960,7 +13960,7 @@
 "should_say": "with supernatural allies from the realms of Day and Winter; crystalline beasts also appeared on the walls of Canterspire"
 }
 ],
-"src": "3a77c8fb64dada0f",
+"src": "95b8663f16e81599",
 "verdict": "minor"
 },
 "fight:c|382YE Winter|Mournwold": {
@@ -13983,7 +13983,7 @@
 "should_say": "the Drakes were to push into Alderly to deal with the Feni there"
 }
 ],
-"src": "e078353d5b6b2291",
+"src": "ecf64aa7a7a785fb",
 "verdict": "minor"
 },
 "fight:c|382YE Winter|Ossium": {
@@ -14006,7 +14006,7 @@
 "should_say": "Moresvah secured wagon raiders to bring mining supplies to Lomaa for its mithril mine."
 }
 ],
-"src": "d75d3559f3e16485",
+"src": "3fa989decf6323bb",
 "verdict": "minor"
 },
 "fight:c|382YE Winter|Segura": {
@@ -14036,7 +14036,7 @@
 "should_say": "the Lasambrians moved on Segura to reclaim land"
 }
 ],
-"src": "651951239dd6b6fe",
+"src": "9edab8ef83a01125",
 "verdict": "minor"
 },
 "fight:c|382YE Winter|Sermersuaq": {
@@ -14066,7 +14066,7 @@
 "should_say": "The following season the Imperial generals ordered a steady advance into Stark."
 }
 ],
-"src": "8793d2d9171d8aab",
+"src": "b57e7c2889f99580",
 "verdict": "minor"
 },
 "fight:c|383YE Autumn|Bregasland": {
@@ -14082,7 +14082,7 @@
 "should_say": "A larger Jotun force of some thirty thousand followed, overwhelming the defences and claiming the western borders of Bregasland."
 }
 ],
-"src": "298b1ff113639e7c",
+"src": "fde22e02d3866037",
 "verdict": "minor"
 },
 "fight:c|383YE Autumn|Brocéliande": {
@@ -14105,7 +14105,7 @@
 "should_say": "The vates foretold that this would be the worst season, and the last at least for now."
 }
 ],
-"src": "1f7d687c2c0d4383",
+"src": "0280868693ddf657",
 "verdict": "minor"
 },
 "fight:c|383YE Autumn|Feroz": {
@@ -14160,7 +14160,7 @@
 "date": "2026-12-12",
 "hash": "5106bb739d35cfc4",
 "problems": [],
-"src": "30fef6a7fb6923a6",
+"src": "171a2ce6b462102c",
 "verdict": "ok"
 },
 "fight:c|383YE Spring|Morrow": {
@@ -14183,7 +14183,7 @@
 "should_say": "Having stalled the Druj advance and denied them Operus in the lead-up to the Winter Solstice"
 }
 ],
-"src": "48fd2e482ea4c355",
+"src": "cee00cc532ebfbc4",
 "verdict": "minor"
 },
 "fight:c|383YE Spring|Ossium": {
@@ -14204,7 +14204,7 @@
 "should_say": "An orc gathering in the Sobral Stand burned the woods as it withdrew, and the Freeborn afterwards found a recently broken-open burial mound at its heart; what the orcs did there is uncertain."
 }
 ],
-"src": "c3b3437ccdb7a718",
+"src": "e432f1f615707f5b",
 "verdict": "minor"
 },
 "fight:c|383YE Spring|Sermersuaq": {
@@ -14230,7 +14230,7 @@
 "should_say": "The vallorn's push grew harder to contain, but the defenders endured. Do not describe the result as a struggle in which neither side won a decisive result."
 }
 ],
-"src": "e90137cc136c59e6",
+"src": "a3bfa677b3037059",
 "verdict": "minor"
 },
 "fight:c|383YE Summer|Feroz": {
@@ -14260,7 +14260,7 @@
 "should_say": "The Grendel sought to complete their dominance of Feroz's coastal regions by taking Fontargenta."
 }
 ],
-"src": "b8f6365e2ae9aa0c",
+"src": "2ec8601fb362c650",
 "verdict": "minor"
 },
 "fight:c|383YE Summer|Liathaven": {
@@ -14268,7 +14268,7 @@
 "date": "2026-12-14",
 "hash": "a4097e1ad1ea61f5",
 "problems": [],
-"src": "882f1cf0af2ceec7",
+"src": "42b99d92540ad992",
 "verdict": "ok"
 },
 "fight:c|383YE Summer|Reikos": {
@@ -14276,7 +14276,7 @@
 "date": "2026-12-12",
 "hash": "9d9376a459d703a2",
 "problems": [],
-"src": "535dfc2fd4fd9ee3",
+"src": "3826e3dcdc690fa6",
 "verdict": "ok"
 },
 "fight:c|383YE Summer|Segura": {
@@ -14292,7 +14292,7 @@
 "should_say": "A large Escuta force led by a pale-skinned shaman met a Granite Pillar contingent escorting refugees to Anozel, showed little interest in the refugees and kept its distance."
 }
 ],
-"src": "468299cfd1d8c3cb",
+"src": "f6c8c329c810469f",
 "verdict": "minor"
 },
 "fight:c|383YE Summer|The Barrens": {
@@ -14300,7 +14300,7 @@
 "date": "2026-12-14",
 "hash": "5b2721a251164f3e",
 "problems": [],
-"src": "1253d9469aa62645",
+"src": "27f5ea3df0bd0872",
 "verdict": "ok"
 },
 "fight:c|383YE Winter|Bregasland": {
@@ -14308,7 +14308,7 @@
 "date": "2026-12-12",
 "hash": "01f729e03f49d691",
 "problems": [],
-"src": "dcfeb13ad19bba2c",
+"src": "389038a6aaa809cf",
 "verdict": "ok"
 },
 "fight:c|383YE Winter|Feroz": {
@@ -14331,7 +14331,7 @@
 "should_say": "In Winter 383YE no fighting was reported in Feroz."
 }
 ],
-"src": "d651c010c2a16f23",
+"src": "9e51da7e29111a16",
 "verdict": "minor"
 },
 "fight:c|383YE Winter|Forest of Ulnak": {
@@ -14368,7 +14368,7 @@
 "should_say": "as, by scattered final reports, a major Druj force swept in from the south and reclaimed the ground taken"
 }
 ],
-"src": "4987a78a88e2525d",
+"src": "226e3ceb9c699e07",
 "verdict": "minor"
 },
 "fight:c|383YE Winter|Liathaven": {
@@ -14376,7 +14376,7 @@
 "date": "2026-12-14",
 "hash": "2c4d1160c60bb715",
 "problems": [],
-"src": "626cdb9e247dbf7c",
+"src": "7ab3b5e0dd2d970a",
 "verdict": "ok"
 },
 "fight:c|383YE Winter|Skarsind": {
@@ -14384,7 +14384,7 @@
 "date": "2026-12-12",
 "hash": "4853921c65ffd3d2",
 "problems": [],
-"src": "6cc9c698c098501e",
+"src": "25edf473afb524e9",
 "verdict": "ok"
 },
 "fight:c|383YE Winter|Therunin": {
@@ -14400,7 +14400,7 @@
 "should_say": "Therunin, like Hercynia, had to be held against both threats."
 }
 ],
-"src": "31ac7711a4fcc02f",
+"src": "bcc3c95d3f2db23d",
 "verdict": "minor"
 },
 "fight:c|383YE Winter|Zenith": {
@@ -14416,7 +14416,7 @@
 "date": "2026-12-12",
 "hash": "ebf85556520cb186",
 "problems": [],
-"src": "b3f25b35fc6d95c0",
+"src": "4fbcf8f320ed3198",
 "verdict": "ok"
 },
 "fight:c|384YE Autumn|Kahraman": {
@@ -14437,7 +14437,7 @@
 "should_say": "The armies mopped up the less cautious raiders, while others fled into hiding, and brought Echofell back under Imperial control."
 }
 ],
-"src": "5421221bb64b80d6",
+"src": "44598d94f37f41a4",
 "verdict": "minor"
 },
 "fight:c|384YE Autumn|Sermersuaq": {
@@ -14453,7 +14453,7 @@
 "should_say": "As they retreated, a Jotun force made for the Thule encampment at Vankileiri, seeking to unleash the heralds of Hayaak upon the warlocks there."
 }
 ],
-"src": "d724a1d69823b468",
+"src": "0dcd1f5cfc86865f",
 "verdict": "minor"
 },
 "fight:c|384YE Autumn|Zenith": {
@@ -14466,7 +14466,7 @@
 "date": "2026-12-12",
 "hash": "76f477c03a9d5cee",
 "problems": [],
-"src": "cc6f5498d6a85306",
+"src": "8a7e8bfc3ab3bebe",
 "verdict": "ok"
 },
 "fight:c|384YE Spring|Kahraman": {
@@ -14490,7 +14490,7 @@
 "should_say": "with a handful of heralds of the Spider King accompanying the Quiet Step"
 }
 ],
-"src": "77b4b793ed4dd374",
+"src": "888e80f2a29b508c",
 "verdict": "minor"
 },
 "fight:c|384YE Spring|Sermersuaq": {
@@ -14498,7 +14498,7 @@
 "date": "2026-12-12",
 "hash": "490043ac4f87edfa",
 "problems": [],
-"src": "69b80c3a739e0492",
+"src": "558a2f45cfcd0945",
 "verdict": "ok"
 },
 "fight:c|384YE Spring|Zenith": {
@@ -14514,7 +14514,7 @@
 "should_say": "while the Tainted Basilisk gathered magical resources across Zenith, centralising them in Proceris for a sinister working"
 }
 ],
-"src": "b2a85614d38c850b",
+"src": "9878278163338c08",
 "verdict": "minor"
 },
 "fight:c|384YE Summer|Bregasland": {
@@ -14522,7 +14522,7 @@
 "date": "2026-12-21",
 "hash": "e0fda2e4668d3a21",
 "problems": [],
-"src": "6fe89633f3dbd291",
+"src": "2279bf26bcdfa6e6",
 "verdict": "ok"
 },
 "fight:c|384YE Summer|Kahraman": {
@@ -14540,7 +14540,7 @@
 "date": "2026-12-12",
 "hash": "cafd131df198ed86",
 "problems": [],
-"src": "32c71556d5368e1b",
+"src": "559c467b2f7f8e16",
 "verdict": "ok"
 },
 "fight:c|384YE Summer|The Barrens": {
@@ -14568,7 +14568,7 @@
 "should_say": "heroes aided by Zakalwe killed Karvor Eyepeel and stopped four of his tepel escaping with vital potions and herbs"
 }
 ],
-"src": "5b920a40548dab6c",
+"src": "1b9e4d47eaa8aee0",
 "verdict": "minor"
 },
 "fight:c|384YE Winter|Bregasland": {
@@ -14576,7 +14576,7 @@
 "date": "2026-12-12",
 "hash": "87740bafc5d395f9",
 "problems": [],
-"src": "49183a83130a07d4",
+"src": "27e48c5f2627ecb3",
 "verdict": "ok"
 },
 "fight:c|384YE Winter|Kahraman": {
@@ -14584,7 +14584,7 @@
 "date": "2026-12-12",
 "hash": "e26b3d304076a7cb",
 "problems": [],
-"src": "e014bc0f2b9e8cc1",
+"src": "9f27fc508a533820",
 "verdict": "ok"
 },
 "fight:c|384YE Winter|Liathaven": {
@@ -14607,7 +14607,7 @@
 "should_say": "Wherever possible, the Jotun slaughtered any Navarr they could find."
 }
 ],
-"src": "e2c4d4410b17083f",
+"src": "6d52264703f873fd",
 "verdict": "minor"
 },
 "fight:c|384YE Winter|Mitwold": {
@@ -14630,7 +14630,7 @@
 "should_say": "Imperial heroes were offered a chance to stop it at Sot's 'Ole by using rough music to rouse the ancient marshwalker Old Marjoram against the causeway. They could instead capture the traitor Bushel Sykes at the Oathstone to send a message to would-be collaborators."
 }
 ],
-"src": "2f192e8afd3131d7",
+"src": "628343f33671fda9",
 "verdict": "minor"
 },
 "fight:c|384YE Winter|Zenith": {
@@ -14664,7 +14664,7 @@
 "date": "2026-12-12",
 "hash": "b32959f8e20c6e4b",
 "problems": [],
-"src": "99ef17bb188ed4fc",
+"src": "5d985aa66b0cf181",
 "verdict": "ok"
 },
 "fight:c|385YE Spring|Bregasland": {
@@ -14692,7 +14692,7 @@
 "should_say": "His failure meant the Jotun armies could not easily assault Serra Briante."
 }
 ],
-"src": "710c2d021ce6d35f",
+"src": "b7c131f71d847257",
 "verdict": "minor"
 },
 "fight:c|385YE Spring|The Barrens": {
@@ -14708,7 +14708,7 @@
 "should_say": "though a devastating Druj magical tempest further ravaged the Saltmarsh and the Fangs (its motive is only guessed at, perhaps revenge on the Vendarri)."
 }
 ],
-"src": "2c182ca2dfec51cf",
+"src": "8af9d36de73dcbbe",
 "verdict": "minor"
 },
 "fight:c|385YE Summer|Bregasland": {
@@ -14716,7 +14716,7 @@
 "date": "2026-12-12",
 "hash": "6400b542c5b30c35",
 "problems": [],
-"src": "6cbd852ec9f37b8c",
+"src": "bf06f3fcb02c7f67",
 "verdict": "ok"
 },
 "fight:c|385YE Summer|Kahraman": {
@@ -14742,7 +14742,7 @@
 "should_say": "Against them stood scattered pockets of orcs loyal to the Salt Lords and the maddened wretches of Screed. Kaliact's supporters had already put down Lamhaich family resistance at the Legacy before the Wolves arrived."
 }
 ],
-"src": "5f8a20a1187cb56a",
+"src": "0b5fe7bc287cfa98",
 "verdict": "minor"
 },
 "fight:c|385YE Summer|The Barrens": {
@@ -14755,7 +14755,7 @@
 "date": "2026-12-14",
 "hash": "130a3bf6d4a9af0e",
 "problems": [],
-"src": "e457be09ea12e2e8",
+"src": "05d1c3a64cc4e30a",
 "verdict": "ok"
 },
 "fight:c|385YE Winter|Bregasland": {
@@ -14792,7 +14792,7 @@
 "should_say": "took the Fundindelve mithril mine and Clisearn, giving the Empire tenuous control of Mareave, though some regions remained outside Imperial hands."
 }
 ],
-"src": "26ef5d711ac34c7b",
+"src": "4b74a807119a97b9",
 "verdict": "minor"
 },
 "fight:c|385YE Winter|Miaren": {
@@ -14815,7 +14815,7 @@
 "should_say": "Leave this out, or say only that the thorns who stood against them suffered heavily."
 }
 ],
-"src": "23e21dd857e03a0b",
+"src": "7ce36dc062ae8e31",
 "verdict": "minor"
 },
 "fight:c|385YE Winter|Segura": {
@@ -14831,7 +14831,7 @@
 "should_say": "They faced the Fire Beacon, an army of Cold Sun scions whose archons burn with a cold blue flame."
 }
 ],
-"src": "d2150f106886d55d",
+"src": "1e966d8ec5f72809",
 "verdict": "minor"
 },
 "fight:c|385YE Winter|Skallahn": {
@@ -14839,7 +14839,7 @@
 "date": "2026-12-21",
 "hash": "2f9c79583a43afb1",
 "problems": [],
-"src": "8c53e8aa2b50fca7",
+"src": "b0ed1d26dfc7c872",
 "verdict": "ok"
 },
 "fight:c|385YE Winter|Spiral": {
@@ -14847,7 +14847,7 @@
 "date": "2026-12-12",
 "hash": "f2d128de98555392",
 "problems": [],
-"src": "5b0ecbce78d0aa2d",
+"src": "17cfca69307ac615",
 "verdict": "ok"
 },
 "fight:c|385YE Winter|The Barrens": {
@@ -14860,7 +14860,7 @@
 "date": "2026-12-12",
 "hash": "888a3dd64547c1e2",
 "problems": [],
-"src": "0787bb78ac6552f2",
+"src": "1c153eeaa3a4b0eb",
 "verdict": "ok"
 },
 "fight:c|386YE Autumn|Mournwold": {
@@ -14873,7 +14873,7 @@
 "date": "2026-12-12",
 "hash": "f25575d537593d29",
 "problems": [],
-"src": "46b8308157889634",
+"src": "1cb5564df2d0216a",
 "verdict": "ok"
 },
 "fight:c|386YE Spring|Hahnmark": {
@@ -14896,7 +14896,7 @@
 "should_say": "Forces supporting the Summer Storm, the Autumn Hammers, the Granite Pillar and the Beacons of Hahnmark may have been present at the Battle of the Tower of the Eagle."
 }
 ],
-"src": "e4fbba3358bb3f2b",
+"src": "6ea74f0601a9a2c4",
 "verdict": "minor"
 },
 "fight:c|386YE Spring|Kahraman": {
@@ -14912,7 +14912,7 @@
 "should_say": "The Corazón raided, and orc attacks targeted the labourers and the caravans carrying stone to Tassato."
 }
 ],
-"src": "2555c99278697b15",
+"src": "5f61b810e14583b5",
 "verdict": "minor"
 },
 "fight:c|386YE Spring|Kallavesa": {
@@ -14936,7 +14936,7 @@
 "date": "2026-12-12",
 "hash": "5b8a6b8da3866ea0",
 "problems": [],
-"src": "e66eb5dd4ce43b34",
+"src": "8adf750e02915a08",
 "verdict": "ok"
 },
 "fight:c|386YE Spring|Madruga": {
@@ -14969,7 +14969,7 @@
 "should_say": "the Quiet Step arrived to find Rhonwen's Fall taken by the scions, its gates broken and its woods blasted"
 }
 ],
-"src": "95afded6e1aa810f",
+"src": "72d25dbab83ab255",
 "verdict": "minor"
 },
 "fight:c|386YE Spring|Segura": {
@@ -14977,7 +14977,7 @@
 "date": "2026-12-12",
 "hash": "b4597954cd1d6d70",
 "problems": [],
-"src": "6812e98d6908803b",
+"src": "d1cb941a3a8f5046",
 "verdict": "ok"
 },
 "fight:c|386YE Spring|Skarsind": {
@@ -14985,7 +14985,7 @@
 "date": "2026-12-12",
 "hash": "9c18b38cb33a846a",
 "problems": [],
-"src": "234deec9207baeed",
+"src": "845eeb73f8aec68a",
 "verdict": "ok"
 },
 "fight:c|386YE Summer|Bregasland": {
@@ -15006,7 +15006,7 @@
 "should_say": "A force of scions was found threatening Wood Heath"
 }
 ],
-"src": "3908a9019cf2e5aa",
+"src": "00ecc9e25e8fe036",
 "verdict": "minor"
 },
 "fight:c|386YE Summer|Kahraman": {
@@ -15022,7 +15022,7 @@
 "should_say": "The Corazón raided caravans in Serra Briante, but resistance, much of it from the Tusks, kept them from the grasslands and the kamkrag works."
 }
 ],
-"src": "9f9ce1ad81ccaeb2",
+"src": "8e408e34c35d7705",
 "verdict": "minor"
 },
 "fight:c|386YE Summer|Madruga": {
@@ -15038,7 +15038,7 @@
 "should_say": "The chance to kill Questioner Polh followed from the earlier victory at Siakha's Maw, and the informant Sea-Wraith revealed a chance to strike at Rahab at Sabadellano."
 }
 ],
-"src": "f693839f5efaa55a",
+"src": "11c6a7d85e9952ca",
 "verdict": "minor"
 },
 "fight:c|386YE Summer|Mareave": {
@@ -15051,7 +15051,7 @@
 "date": "2026-12-21",
 "hash": "d8db47426511bce2",
 "problems": [],
-"src": "2e217f6ecfe99307",
+"src": "ca2dba8e3fa0b5a8",
 "verdict": "ok"
 },
 "fight:c|386YE Summer|Therunin": {
@@ -15136,7 +15136,7 @@
 "date": "2026-12-12",
 "hash": "c0c3531b884d6a85",
 "problems": [],
-"src": "cb524528067c628f",
+"src": "03d6f232c850494c",
 "verdict": "ok"
 },
 "fight:c|387YE Autumn|Liathaven": {
@@ -15172,7 +15172,7 @@
 "should_say": "Five more Druj armies, with the Black Wind in the vanguard, struck back into Kroll and Turan Flats; the Empire won a hard fight around Turan and pushed the Druj back there, though raiding went on along the frontier."
 }
 ],
-"src": "c8c74c4b9f5db59c",
+"src": "9474405694911c15",
 "verdict": "minor"
 },
 "fight:c|387YE Autumn|Sermersuaq": {
@@ -15195,7 +15195,7 @@
 "should_say": "The Military Council ordered the Narwhal's Spear to guard Sermersuaq, where cultist obelisks stood within the territory."
 }
 ],
-"src": "19ae4312d7d3b46b",
+"src": "a69ac501525fd81d",
 "verdict": "minor"
 },
 "fight:c|387YE Autumn|Therunin": {
@@ -15221,7 +15221,7 @@
 "should_say": "Retaking Lustri would free the region from the Druj; that it trapped the six armies is a result, not a stated aim."
 }
 ],
-"src": "192527c31e94a102",
+"src": "5fada5b27a62227a",
 "verdict": "minor"
 },
 "fight:c|387YE Spring|Astolat": {
@@ -15255,7 +15255,7 @@
 "date": "2026-12-12",
 "hash": "eaa0acb2a79f8392",
 "problems": [],
-"src": "59044b74637d42f8",
+"src": "3e9004c333bed82e",
 "verdict": "ok"
 },
 "fight:c|387YE Spring|Reinos": {
@@ -15273,7 +15273,7 @@
 "date": "2026-12-21",
 "hash": "1ec7859eedb20658",
 "problems": [],
-"src": "1d7e5cdbc48e68ba",
+"src": "a214c2aeb47f5f6d",
 "verdict": "ok"
 },
 "fight:c|387YE Spring|Therunin": {
@@ -15286,7 +15286,7 @@
 "date": "2026-12-12",
 "hash": "632c872c4d971053",
 "problems": [],
-"src": "07ae0aa53e36deb5",
+"src": "714433c594d9922c",
 "verdict": "ok"
 },
 "fight:c|387YE Summer|Bregasland": {
@@ -15309,7 +15309,7 @@
 "should_say": "Several times they had to relocate a warband or a cell of sympathisers at a few hours' notice."
 }
 ],
-"src": "4747eb06ab4aa64c",
+"src": "d4990b7442e1be20",
 "verdict": "minor"
 },
 "fight:c|387YE Summer|Casinea": {
@@ -15327,7 +15327,7 @@
 "date": "2026-12-12",
 "hash": "a7f1596141d8a926",
 "problems": [],
-"src": "d7bb3d3b61ca191c",
+"src": "10f8880df388c893",
 "verdict": "ok"
 },
 "fight:c|387YE Summer|Morrow": {
@@ -15353,7 +15353,7 @@
 "should_say": "apart from the Poison Crane and Hidden Snake, which stayed in Thornfen, the Druj armies in the north withdrew to the Salt Flats of Sanath"
 }
 ],
-"src": "b5c2b6cb66e0110b",
+"src": "a97b13425e095ed6",
 "verdict": "minor"
 },
 "fight:c|387YE Summer|Tassato": {
@@ -15369,7 +15369,7 @@
 "should_say": "Isidore i Boyaga's traitor corsairs sailed with the Gathered Storm, while the false-steading Liath's Blade attacked the garrison from inside the town at the same time."
 }
 ],
-"src": "bc053baa81d086b7",
+"src": "340e9e9038f82a52",
 "verdict": "minor"
 },
 "fight:c|387YE Summer|Zenith": {
@@ -15395,7 +15395,7 @@
 "should_say": "killing or capturing some two hundred Marcher soldiers"
 }
 ],
-"src": "88175fc49ff75490",
+"src": "6da5d0c6cc884f34",
 "verdict": "minor"
 },
 "fight:c|387YE Winter|Feroz": {
@@ -15403,7 +15403,7 @@
 "date": "2026-12-12",
 "hash": "fc669abef84daece",
 "problems": [],
-"src": "0ede99f8a4373b72",
+"src": "89ff1bba9485ea3e",
 "verdict": "ok"
 },
 "fight:c|387YE Winter|Holberg": {
@@ -15411,7 +15411,7 @@
 "date": "2026-12-12",
 "hash": "c8bc014ba30800fc",
 "problems": [],
-"src": "a641c7a98417128d",
+"src": "4addc1aadc1f093c",
 "verdict": "ok"
 },
 "fight:c|387YE Winter|Mareave": {
@@ -15424,7 +15424,7 @@
 "date": "2026-12-12",
 "hash": "cccfa1c5e00c9fc2",
 "problems": [],
-"src": "d9af59a1fb5232ea",
+"src": "aadf2821bff88e9f",
 "verdict": "ok"
 },
 "fight:c|387YE Winter|Redoubt": {
@@ -15490,7 +15490,7 @@
 "should_say": "In Autumn 388YE four Imperial armies were sent to defend Zenith."
 }
 ],
-"src": "48d4b1cbb20fbb29",
+"src": "64e92ed1f00dde68",
 "verdict": "minor"
 },
 "fight:c|388YE Spring|Astolat": {
@@ -15503,7 +15503,7 @@
 "date": "2026-12-21",
 "hash": "33a6c33e67fbfa7b",
 "problems": [],
-"src": "600c7b7be978587e",
+"src": "1c06decc67566513",
 "verdict": "ok"
 },
 "fight:c|388YE Spring|Forest of Ulnak": {
@@ -15511,7 +15511,7 @@
 "date": "2026-12-12",
 "hash": "22d99e00a4026ba0",
 "problems": [],
-"src": "6dac252f0aba40cb",
+"src": "b8e67e2def5ebca0",
 "verdict": "ok"
 },
 "fight:c|388YE Spring|Mareave": {
@@ -15544,7 +15544,7 @@
 "should_say": "They faced the Grendel of the Broken Shore occupying southern Redoubt, perhaps including some raiders and mercenaries."
 }
 ],
-"src": "4862297ec462f760",
+"src": "4db84f9bffc0c986",
 "verdict": "minor"
 },
 "fight:c|388YE Spring|Salt Flats of Sanath": {
@@ -15592,7 +15592,7 @@
 "should_say": "They met no opposition worth reporting."
 }
 ],
-"src": "837dceab897f2003",
+"src": "5cdeb30228b03078",
 "verdict": "minor"
 },
 "fight:c|388YE Summer|Madruga": {
@@ -15615,7 +15615,7 @@
 "should_say": "The following season the Fire of the South was ordered to Mareave to support the Imperial Orcs."
 }
 ],
-"src": "16ea30b13ad66bff",
+"src": "b5aeea944c0c1e19",
 "verdict": "minor"
 },
 "fight:c|388YE Summer|Mareave": {
@@ -15657,7 +15657,7 @@
 "should_say": "The Gryphon's Pride was sent to defend Ossium in Summer 388YE under orders for a solid defence."
 }
 ],
-"src": "eca673f0e49f08b7",
+"src": "f0b575775674651d",
 "verdict": "minor"
 },
 "fight:c|388YE Summer|Salt Flats of Sanath": {
@@ -15707,7 +15707,7 @@
 "should_say": "The season's Winds of War describe no fighting in Zenith, though the map records fighting in some of its regions."
 }
 ],
-"src": "72e0e88b09b2b849",
+"src": "42b367057bcb2008",
 "verdict": "minor"
 },
 "fight:c|388YE Winter|Astolat": {
@@ -15753,7 +15753,7 @@
 "should_say": "In Winter 388YE the Granite Pillar was ordered to stand on strategic defence in Zenith. How the season went has not yet been reported."
 }
 ],
-"src": "21643a62e3cf55ea",
+"src": "b03f0aac8c8b0f9a",
 "verdict": "minor"
 },
 "fight:k|380YE Autumn|envoytothekepahitnriver": {

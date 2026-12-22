@@ -9,6 +9,18 @@
 //   #9  switching an event type with the keyboard leaves focus on that switch
 //   #10 the Great Sinkhole, picked after an event, is what the phone's sheet and the link name
 //   #11 the Play button is announced as Pause while playing
+// and from the top-to-bottom check of December 2026:
+//   #101 search forgives a typo and word order, finds seasons and battles, and Enter opens the likeliest place
+//   #102 an upright tablet gets the phone's layout, with room for the map
+//   #103 a map that can't download says so and offers another try; a summary that failed is fetched again by itself
+//   #104 ◀ and ▶ are off at the first and last season
+//   #105 on a slow phone, stepping quickly through seasons still redraws the map as it goes, and settles
+//   #106 names on the map stay sharp after opening one place, then another
+//   #107 a trackpad's small movements zoom a little, a wheel's notch zooms one step, sideways scrolling does nothing
+//   #108 the tabs keep their place, and the arrow keys move between them
+//   #109 the key only explains marks the season has
+//   #110 a place picked with the sheet closed isn't left behind it when the sheet opens
+//   #111 nothing follows the mouse while the map is dragged, and the pointer's label comes back after
 //   cd map && python3 -m http.server 8767 &      then      node tests/ui/regressions.js <outdir> [port] [issues, e.g. 1,4]
 // Writes <outdir>/<issue>_<NN>_<name>.png and <outdir>/report.json (each issue's problems and screenshots); a run that
 // stops early has no report. Exits non-zero if anything fails. Read the screenshots: the checks can't see everything.
@@ -27,7 +39,7 @@ const report = {};
     if (ONLY.length && !ONLY.includes(String(issue))) return;
     const r = report['#' + issue] = { title, problems: [], shots: [] }; let n = 0; const ctxs = [];
     const fail = m => r.problems.push(m);
-    const open = async (opts, url = URL0, init) => { const ctx = await b.newContext({ ...opts, reducedMotion: 'reduce' }); ctxs.push(ctx);
+    const open = async (opts, url = URL0, init) => { const ctx = await b.newContext({ reducedMotion: 'reduce', ...opts }); ctxs.push(ctx);
       if (init) await ctx.addInitScript(init);
       const p = await ctx.newPage(); watch(p); await go(p, url); return p; };
     const watch = p => p.on('pageerror', e => fail(`page error: ${e.message}`));
@@ -160,12 +172,12 @@ const report = {};
     for (const opts of [DESKTOP, PHONE]) {
       const p = await open(opts), where = opts === PHONE ? 'phone' : 'desktop';
       await sheetTo(p, 'full');
-      const s = await season(p), total = +(/(\d+) located event/.exec(await p.locator('#now small').textContent()) || [])[1];
+      const s = await season(p), total = +(/(\d+) events? on the map/.exec(await p.locator('#now small').textContent()) || [])[1];
       await fold(p, 'Events (');
       const chips = p.locator('#pbody .chips button');
       for (let i = 0; i < await chips.count(); i++) { const c = chips.nth(i); if (await c.getAttribute('aria-pressed') === 'true') { await c.scrollIntoViewIfNeeded(); await tap(p, c); await p.waitForTimeout(250); } }
       const body = await p.locator('#pbody').innerText();
-      if (!new RegExp(`\\b${total} located events? this season`).test(body)) fail(`${where}: with every type off the overview no longer says ${s} has ${total} located events (${(/\d+ located events?[^.]*/.exec(body) || [''])[0]})`);
+      if (!new RegExp(`\\b${total} events? on the map this season`).test(body)) fail(`${where}: with every type off the overview no longer says ${s} has ${total} located events (${(/\d+ located events?[^.]*/.exec(body) || [''])[0]})`);
       if (/No events recorded this season/.test(body)) fail(`${where}: with every type off it says "No events recorded this season", though ${s} has ${total}`);
       if (!/No events match these filters/.test(body)) fail(`${where}: with every type off it doesn't say no events match the filters`);
       const reset = p.locator('#pbody button', { hasText: 'Reset filters' });
@@ -185,7 +197,7 @@ const report = {};
     const body = await p.locator('#pbody').innerText();
     if (!/No events recorded this season/.test(body)) fail('a season with no events doesn\'t say "No events recorded this season"');
     if (/No events match these filters/.test(body) || await p.locator('#pbody button', { hasText: 'Reset filters' }).count()) fail('a season with no events offers to reset the filters, as if they hid some');
-    if (!/\b0 located events this season/.test(body)) fail('a season with no events doesn\'t say it has 0 located events');
+    if (!/\b0 events on the map this season/.test(body)) fail('a season with no events doesn\'t say it has 0 events');
     await shot(p, 'empty_season');
   });
 
@@ -378,6 +390,140 @@ const report = {};
     await p.waitForTimeout(2600);
     if (await season(p) !== S[S.length - 1]) fail(`playing from the last season but one ended on ${await season(p)}`);
     await check('stopped at the last season', 'Play'); await shot(p, 'stopped_at_end');
+  });
+
+  await section(101, 'search forgives, and finds seasons and battles', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP);
+    const results = async q => { await p.locator('#q').fill(q); await p.waitForTimeout(400); return p.locator('#results button').allInnerTexts(); };
+    for (const [q, want] of [['Mourwold', 'Mournwold'], ['spring 384', '384YE Spring'], ['Autumn 385', '385YE Autumn'], ['Sinkhole Great', 'The Great Sinkhole'],
+                             ['Jarl Idunn', 'Defeat Jarl Idunn'], ['bregas', 'Bregasland']]) {
+      const got = await results(q); if (!got.slice(0, 5).some(x => x.includes(want))) fail(`searching "${q}" doesn't offer ${want}: ${got.slice(0, 5).join(' / ').replace(/\n/g, ', ') || 'nothing'}`); }
+    await shot(p, 'search');
+    for (const [q, want] of [['hol', 'Holberg'], ['navarr', 'Navarr'], ['the league', 'The League']]) {
+      await results(q); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
+      if (await h2(p) !== want) fail(`"${q}" and Enter opened "${await h2(p)}", not ${want}`); }
+    const none = await results('xyzzy'); const says = await p.locator('#results').innerText();
+    if (none.length || !/no|nothing/i.test(says)) fail(`a search with no matches says "${says}"`);
+  });
+
+  await section(102, 'an upright tablet has room for the map', async ({ open, shot, fail }) => {
+    for (const [w, h] of [[768, 1024], [820, 1180]]) {
+      const p = await open({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true });
+      const m = await p.locator('#map').boundingBox(); await shot(p, `tablet_${w}`);
+      if (m.width < w * 0.9 || m.height < h * 0.6) fail(`${w}×${h}: the map is only ${Math.round(m.width)}×${Math.round(m.height)}`);
+      const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 0) fail(`${w}×${h}: the page scrolls ${over}px sideways`);
+    }
+  });
+
+  await section(103, 'failed downloads are explained and tried again', async ({ open, shot, fail }) => {
+    const p = await open(PHONE);
+    // the page carries its own data on the site and fetches it in the private copy: this is the second, with no data to fetch
+    await p.context().route(/index\.html/, async r => { const a = await r.fetch(); r.fulfill({ response: a, body: (await a.text()).replace('window.__ATLAS__ ? Promise', 'false ? Promise') }); });
+    await p.context().route(/data\.json/, r => r.abort()); await p.reload(); await p.waitForTimeout(1500);
+    const says = await p.locator('#loading').innerText().catch(() => '(nothing)'); await shot(p, 'no_data');
+    if (!/could not be loaded/.test(says)) fail(`with no data the page says "${says}"`);
+    await p.context().unroute(/data\.json/); await p.getByRole('button', { name: 'Try again' }).tap(); await p.waitForTimeout(2500);
+    if (await p.locator('#loading').count()) fail('Try again didn\'t bring the map back');
+    // every written summary fails the first time only
+    const seen = {}; const q = await open(DESKTOP);
+    await q.context().route(/summaries|battles\.json/, r => { const u = r.request().url().split('/').pop().split('?')[0]; seen[u] = (seen[u] || 0) + 1; return seen[u] === 1 ? r.abort() : r.continue(); });
+    await q.goto(URL0 + '#s=388YE%20Summer&t=Mournwold'); await q.reload(); await q.waitForTimeout(4500);
+    const once = Object.entries(seen).filter(([u, n]) => n < 2 && !/^\d/.test(u)).map(([u]) => u); if (once.length) fail(`not asked for again after failing: ${once.join(', ')}`);
+    if (!(await q.locator('#pbody .psum, #pbody .overview, #pbody p').first().innerText()).trim()) fail('the summary didn\'t appear once it downloaded');
+    await shot(q, 'recovered');
+  });
+
+  await section(104, 'the season arrows stop at the ends', async ({ open, shot, fail }) => {
+    for (const [opts, where] of [[DESKTOP, 'desktop'], [PHONE, 'phone']]) {
+      const p = await open(opts), S = await p.evaluate(() => window.__ATLAS__.seasons);
+      if (await season(p) === S[S.length - 1] && !(await p.locator('#next').isDisabled())) fail(`${where}: ▶ can be pressed at the last season`);
+      const q = await open(opts, URL0 + `#s=${encodeURIComponent(S[0])}`); await shot(q, `${where}_first`);
+      if (!(await q.locator('#prev').isDisabled())) fail(`${where}: ◀ can be pressed at the first season`);
+      await tap(q, q.locator('#next')); await q.waitForTimeout(500);
+      if (await q.locator('#prev').isDisabled()) fail(`${where}: ◀ stays off after moving on from the first season`);
+    }
+  });
+
+  await section(105, 'quick season steps on a slow phone redraw the map', async ({ open, shot, fail }) => {
+    const p = await open(PHONE), cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); await p.waitForTimeout(2500);
+    for (const zoomed of [false, true]) {
+      if (zoomed) { for (let i = 0; i < 4; i++) await p.tap('#zin'); await p.waitForTimeout(5000); }
+      await p.evaluate(() => { window.__n = 0; (window.__mo = new MutationObserver(r => { for (const x of r) for (const a of x.addedNodes) if (a.tagName === 'CANVAS') window.__n++; })).observe(document.querySelector('.bake'), { childList: true }); });
+      const t0 = Date.now(); for (let i = 0; i < 10; i++) { await p.tap('#prev'); await p.waitForTimeout(Math.max(0, (i + 1) * 500 - (Date.now() - t0))); }
+      const n = await p.evaluate(() => { window.__mo.disconnect(); return window.__n; });
+      if (n < 3) fail(`${zoomed ? 'zoomed in' : 'whole map'}: ten steps, half a second apart, drew ${n} new picture(s) of the map`);
+      const settled = await p.waitForFunction(() => document.querySelector('.bake').dataset.ready === '1', null, { timeout: 15000 }).then(() => true, () => false);
+      if (!settled) fail(`${zoomed ? 'zoomed in' : 'whole map'}: the map hadn't finished drawing 15 seconds after the last step`);
+      await shot(p, zoomed ? 'steps_zoomed' : 'steps_home');
+    }
+  });
+
+  await section(106, 'names stay sharp', async ({ open, freshTab, shot, fail }) => {
+    // how hard the edges of a name are, from the screenshot itself: the browser can leave text soft without a word
+    const p = await open(DESKTOP), u = await freshTab(p, 'about:blank');
+    // the hardest-edged of the place names in the middle of the map (small or slanted names measure lower)
+    const sharp = async page => { const boxes = await page.evaluate(() => [...document.querySelectorAll('#map text')].filter(e => e.checkVisibility() && +getComputedStyle(e).opacity > 0.5).map(e => e.getBoundingClientRect())
+        .filter(r => r.width > 30 && r.left > 260 && r.right < 860 && r.top > 160 && r.bottom < 760).sort((a, b) => b.height - a.height).slice(0, 6)
+        .map(r => ({ x: Math.round(r.x - 4), y: Math.round(r.y - 2), width: Math.round(r.width + 8), height: Math.round(r.height + 4) })));
+      // cut from one picture of the whole page: a picture of the name alone makes the browser draw it afresh, and sharp
+      const page64 = (await page.screenshot()).toString('base64');
+      let best = -1; for (const box of boxes) best = Math.max(best, await u.evaluate(async ([d, B]) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const c = document.createElement('canvas'); c.width = B.width; c.height = B.height; const x = c.getContext('2d'); x.drawImage(i, -B.x, -B.y);
+        const D = x.getImageData(0, 0, c.width, c.height).data, g = []; for (let y = 0; y < c.height; y++) for (let k = 1; k < c.width; k++) { const a = (y * c.width + k) * 4; g.push(Math.abs(D[a] - D[a - 4])); }
+        g.sort((a, b) => b - a); return Math.round(g.slice(0, 200).reduce((a, b) => a + b) / 200); }, [page64, box]));
+      return best; };
+    // with the map's usual movements and a slower computer: that, in a window this size, is when the browser kept a soft picture of the names
+    const q = await open({ viewport: { width: 1366, height: 800 }, reducedMotion: 'no-preference' }), cdp = await q.context().newCDPSession(q); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 3 });
+    for (const [first, then] of [['Mitwold', 'Mournwold'], ['Holberg', 'Mitwold']]) {
+      for (const [name, wait] of [[first, 700], [then, 4000]]) { await q.goto('about:blank'); await q.goto(URL0 + `#s=388YE%20Summer&t=${name}`); await q.waitForTimeout(wait); }
+      const v = await sharp(q); await shot(q, `sharp_${then}`); if (v < 0) fail(`${then}: no name to measure`); else if (v < 120) fail(`names near ${then}, opened after ${first}, are drawn soft (${v}; sharp text measures about 168)`);
+      await q.mouse.move(420, 420); await q.mouse.down(); await q.mouse.move(520, 470, { steps: 8 }); await q.mouse.up(); await q.waitForTimeout(1800);
+      const w = await sharp(q); if (w >= 0 && w < 120) fail(`names near ${then} are soft after a drag (${w})`);
+    }
+  });
+
+  await section(107, 'a trackpad zooms gently, a wheel a step at a time', async ({ open, fail }) => {
+    const p = await open(DESKTOP), k = () => p.evaluate(() => +((/scale\(([\d.]+)/.exec(document.querySelector('#map > g').getAttribute('transform')) || [])[1] || 1));
+    await p.mouse.move(500, 400); const a = await k(); for (let i = 0; i < 12; i++) await p.mouse.wheel(0, -4); await p.waitForTimeout(500); const c = await k();
+    if (!(c > a && c < a * 1.4)) fail(`twelve small trackpad movements zoom from ${a} to ${c}`);
+    await p.mouse.wheel(60, 0); await p.waitForTimeout(400); if (await k() !== c) fail('scrolling sideways zooms the map');
+    await p.mouse.wheel(0, -100); await p.waitForTimeout(500); const d = (await k()) / c; if (d < 1.15 || d > 1.35) fail(`one notch of a mouse wheel zooms by ${d.toFixed(2)}, not about 1.25`);
+  });
+
+  await section(108, 'the tabs keep their place', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP, URL0 + '#s=388YE%20Autumn&t=Mournwold');
+    await p.click('#tab-place'); await p.keyboard.press('ArrowRight'); const other = await selected(p);
+    if (await p.locator('#tab-place').getAttribute('aria-selected') === 'true') fail('the right arrow key doesn\'t move to the next tab');
+    await p.keyboard.press('ArrowLeft'); if (await h2(p) !== 'Mournwold') fail(`after a look at "${other}", the first tab shows "${await h2(p)}", not Mournwold`);
+    await p.click('#tab-holders'); await p.waitForTimeout(300); await p.click('#tab-place'); await p.waitForTimeout(300);
+    if (await h2(p) !== 'Mournwold') fail(`back from the Nations tab, Info shows "${await h2(p)}"`); await shot(p, 'back_on_info');
+    await p.click('#tab-holders'); await p.locator('#pbody .row', { hasText: 'Varushka' }).click(); await p.waitForTimeout(600);
+    for (let i = 0; i < 3; i++) { await p.click('#prev'); await p.waitForTimeout(250); }
+    const seen = await p.evaluate(() => { const r = document.querySelector('#pbody .row[aria-pressed="true"]'); if (!r) return 'no row is picked'; const a = r.getBoundingClientRect(), c = document.getElementById('pbody').getBoundingClientRect(); return a.top >= c.top - 1 && a.bottom <= c.bottom + 1 ? '' : 'the picked row has scrolled away'; });
+    if (seen) fail(`stepping through seasons on the Nations tab: ${seen}`);
+  });
+
+  await section(109, 'the key explains only the marks there are', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP), D = await p.evaluate(() => ({ S: window.__ATLAS__.seasons, sent: Object.keys(window.__ATLAS__.sent || {}).filter(k => Object.keys(window.__ATLAS__.sent[k]).length).map(Number) }));
+    const without = D.S.findIndex((_, i) => i > 8 && !D.sent.includes(i)), withs = D.sent[D.sent.length - 1];
+    for (const [i, want] of [[without, false], [withs, true]]) { if (i === undefined || i < 0) continue;
+      const q = await open(DESKTOP, URL0 + `#s=${encodeURIComponent(D.S[i])}`), shown = await q.locator('.skey').isVisible(), marks = await q.evaluate(() => [...document.querySelectorAll('#map path')].some(x => /sentpat/.test(getComputedStyle(x).fill) && x.getBoundingClientRect().width > 0));
+      await shot(q, `key_${want ? 'with' : 'without'}`); if (shown !== want) fail(`${D.S[i]}: the key ${shown ? 'explains' : "doesn't explain"} the armies-sent mark, but the season has ${want ? 'some' : 'none'}`);
+      if (marks !== want) fail(`${D.S[i]}: armies-sent marks are ${marks ? '' : 'not '}on the map`); }
+  });
+
+  await section(110, 'the sheet doesn\'t open over the place picked', async ({ open, shot, fail }) => {
+    for (const nation of ['Urizen', 'The Brass Coast']) {
+      const p = await open(PHONE); await p.tap('#ph-key'); await p.waitForTimeout(300); await p.locator('#nk button', { hasText: nation }).tap(); await p.waitForTimeout(1200);
+      await p.tap('#handle'); await p.waitForTimeout(1500); await shot(p, `sheet_${nation.replace(/ /g, '_')}`);
+      const hid = await p.evaluate(() => { const a = document.querySelector('.selline').getBoundingClientRect(), s = document.getElementById('panel').getBoundingClientRect(); return a.height ? Math.max(0, a.bottom - s.top) / a.height : 1; });
+      if (hid > 0.12) fail(`${nation}: ${Math.round(hid * 100)}% of it is behind the sheet once the sheet opens`); }
+  });
+
+  await section(111, 'dragging the map drags only the map', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP), tip = () => p.locator('#tip').isVisible();
+    await p.mouse.move(520, 420); await p.waitForTimeout(400); if (!(await tip())) fail('pointing at the map shows no label');
+    await p.mouse.down(); await p.mouse.move(640, 480, { steps: 8 }); await shot(p, 'mid_drag'); if (await tip()) fail('the pointer\'s label stays up during a drag');
+    await p.mouse.up(); await p.waitForTimeout(900); await p.mouse.move(642, 482); await p.waitForTimeout(400); if (!(await tip())) fail('the pointer\'s label doesn\'t come back after a drag');
   });
 
   await b.close();

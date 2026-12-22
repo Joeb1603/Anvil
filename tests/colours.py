@@ -50,6 +50,27 @@ def palettes():
     return out
 
 
+def auto_dark():
+    """The dark colours are written twice: for the Theme button's Dark, and for a dark device with the theme on Auto.
+    Both must hold the same colours, and every colour must sit inside a rule (a browser drops a rule with a colour
+    outside its braces, and says nothing)."""
+    css = re.search(r'<style>(.*?)</style>', (ROOT / 'mapbuilder' / 'template.html').read_text(), re.S).group(1)
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    bad, depth, at = [], 0, ''
+    for part in re.split(r'([{}])', css):
+        if part == '{': depth += 1; at = (at + ' ' + last.strip())[-200:] if depth > 1 else last.strip()
+        elif part == '}': depth -= 1
+        elif re.search(r'--[\w-]+:', part) and (depth == 0 or (depth == 1 and at.startswith('@'))):
+            bad.append(f'a colour outside any rule: {part.strip()[:80]}')
+        last = part
+    cols = lambda b: dict(re.findall(r'--([\w-]+): ([^;]+);', b))
+    for what, auto, dark in (('normal', r':root:not\(\[data-theme="light"\]\) \{(.*?)\}', r':root\[data-theme="dark"\] \{(.*?)\}'),
+                             ('colour-blind', r':root\[data-cb\]:not\(\[data-theme="light"\]\) \{(.*?)\}', r':root\[data-cb\]\[data-theme="dark"\] \{(.*?)\}')):
+        a, b = cols(re.search(auto, css, re.S).group(1)), cols(re.search(dark, css, re.S).group(1))
+        bad += [f'{what} dark: --{k} is {a.get(k)} on a dark device but {b.get(k)} with Theme set to Dark' for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
+    return bad
+
+
 def neighbours(powers=None):
     d = json.loads((ROOT / 'map' / 'data.json').read_text())
     imp = powers or {h['id'] for h in d['holders'] if h['group'] == 'Imperial nations' and h['id'] in KEY.values()}
@@ -75,7 +96,7 @@ def r_ok(t): return not t.get('sea')
 
 
 def main():
-    nb, bad = neighbours(), []
+    nb, bad = neighbours(), auto_dark()
     for name, pal in palettes().items():
         n1 = min((dE(pal[a], pal[b]), a, b) for a, b in nb)
         n2 = min((dE(pal[a], pal[b], k), a, b, k) for a, b in nb for k in M)

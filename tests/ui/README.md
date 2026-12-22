@@ -12,6 +12,8 @@ misses. Serve the map first, then run a check:
   the card shows the place clicked, that a town names its region, that the place is
   outlined, sits inside the visible part of the map (not under the card or sheet), is roughly centred and big
   enough to see, and that the card's Back button returns to the card before. It reports event links separately so a loss of coverage is visible.
+  The whole run is about 17,000 checks and takes most of an hour. `card_links.js 8767 1/3`, `2/3` and `3/3` split it between three
+  runs that can go at the same time and together check the same things.
 
 - `gestures.js <outdir>` pinches and drags the map on a phone with real touch events, on a CPU slowed four times
   (a mid-range phone). It fails if the map stutters while fingers are on it (one frame in ten over 70 ms, or any
@@ -72,6 +74,10 @@ misses. Serve the map first, then run a check:
   the Great Sinkhole picked after an event on a phone, and the Play button's name as screen readers hear it (read
   from the accessibility tree). Give issue numbers (`1,8`) to run only those. Each section failed on the page before
   its fix. Writes `<outdir>/report.json` and a screenshot per step; about three minutes.
+  Sections 101 to 111 come from a top-to-bottom check of the atlas in December 2026: search with typos, seasons and
+  battles; upright tablets; downloads that fail; the season arrows at the ends; quick season steps on a slow phone;
+  names staying sharp; trackpads; the tabs keeping their place; the key's armies-sent row; the sheet opening over a
+  place; and the pointer's label during a drag. Sections can run at the same time in separate folders.
 
 `python3 tests/scraper_strict.py` (no browser, no network) runs the wiki update (`scraper/run.py --strict`) against a
 stub wiki in a throwaway folder: a page whose new revision fails to download must fail the run and leave the
@@ -103,6 +109,12 @@ Why problems got past testing, and what changed:
   regressions.js now copies the address bar into a fresh tab after each journey, drives filters with Tab and Space,
   fails a download once, and reads the accessibility tree.
 
+- Only what had been reported was checked, on two window sizes: names left soft on the map after opening two places
+  showed at 1366 × 800 and not at 1400 × 900, where every check ran; nobody held a tablet upright, misspelt a name,
+  used a trackpad, or opened the sheet over a nation picked from the key. And a picture of one name alone makes the
+  browser draw it afresh, and sharp: measure how things look on a picture of the whole page. Sections 101 to 111 of
+  regressions.js do these.
+
 How to test a change (what these were built from): drive the page the way a person does (real clicks and taps,
 not the `__atlas` helpers); test the moments around the change, not just the change (a card or event open, a
 phone turned sideways, a panel open); look at every screen after every action, not only the ones you expect to
@@ -132,7 +144,8 @@ the whole-map shots in the tour never catch them.
 
 `tests/colours.py` (no browser needed) checks the nation colours in all four sets (normal and colour-blind mode,
 light and dark) stay distinct for neighbours and, in colour-blind mode, for any two nations, under simulated
-colour blindness. Run it after any colour change.
+colour blindness. It also fails if a colour sits outside any rule (the browser then drops the whole rule, silently) or
+if the dark colours for a dark device differ from those for the Theme button's Dark. Run it after any colour change.
 
 The page exposes `window.__atlas` for these scripts: `view(k, cx, cy)`, `setSeason(i)`, `select(t, r)`,
 `pickNation(id, from)`, `peek(target)`, `closePeek()` and `labels()` (a report of the last name placement).

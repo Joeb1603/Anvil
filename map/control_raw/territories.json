@@ -888,7 +888,7 @@
     "previous_holder": "nobody",
     "kind": "conquered",
     "confidence": "medium",
-    "note": "Red Wind Corsairs begin retaking it; listed as Freeborn by the Summer Solstice."
+    "note": "The Red Wind Corsairs begin the slow conquest of it for the Brass Coast."
    }
   ],
   "confidence": "medium",
@@ -1085,9 +1085,9 @@
     "region": "Meade March",
     "holder": "The Marches",
     "previous_holder": "Jotun",
-    "kind": "liberated",
+    "kind": "abandoned",
     "confidence": "high",
-    "note": "Jotun driven out after Spring Equinox 388YE; Marches hold everything."
+    "note": "The Jotun withdrew after the Spring Equinox, giving up their gains without a fight; the Marches hold everything."
    }
   ],
   "confidence": "medium",

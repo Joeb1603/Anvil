@@ -473,8 +473,8 @@
  ],
  "fight:c|382YE Spring|Liathaven": [
   {
-   "expect": "A few",
-   "fact": "Spores that found open wounds sprouted into plants feeding on the body, and a few soldiers got spores in their eyes, most losing their sight; the wiki does not say many were blinded.",
+   "expect": "turned back",
+   "fact": "The vallorn was turned back and the Empire made significant gains in north-western Liathaven, but had not yet secured West Ranging.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/382YE_Spring_Equinox_winds_of_war"
   }
  ],
@@ -495,6 +495,13 @@
   {
    "fact": "Only the Northern Eagle went on to join the push into Zenith, after breaking its journey briefly in Therunin; the Valiant Pegasus stayed in Therunin to defend it against the vallorn.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war"
+  }
+ ],
+ "fight:c|383YE Autumn|Sermersuaq": [
+  {
+   "expect": "collapsed",
+   "fact": "The raid was a full success: the mithril was carried off, the mine collapsed and two hundred thralls freed. The result is an Imperial victory.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Autumn_Equinox_winds_of_war"
   }
  ],
  "fight:c|383YE Summer|Brocéliande": [
@@ -553,6 +560,13 @@
    "source": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war"
   }
  ],
+ "fight:c|383YE Winter|Zenith": [
+  {
+   "expect": "Morrow",
+   "fact": "The two sides were almost perfectly matched; the Empire gained nothing and withdrew to Morrow.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_winds_of_war"
+  }
+ ],
  "fight:c|384YE Autumn|Sermersuaq": [
   {
    "expect": "Marcher Drakes",
@@ -581,6 +595,13 @@
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Things_that_burn"
   }
  ],
+ "fight:c|385YE Winter|Bregasland": [
+  {
+   "expect": "destroyed",
+   "fact": "The Ending Tide was destroyed three weeks before the Winter Solstice and the Still Rock imploded. The result is an Imperial victory.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Things_that_burn"
+  }
+ ],
  "fight:c|385YE Winter|Segura": [
   {
    "fact": "The heralds who overwhelmed the Cerevado Nets and stole its ilium just before the Autumn Equinox 385YE belonged to the army of scions that had emerged in Segura, apparently the Fire Beacon itself, not to some other Cold Sun force.",
@@ -597,6 +618,13 @@
    "expect": "keen to test",
    "fact": "The Summer Storm were keen to test themselves against the walls of the Ulfrsborg but never reached them, since the path to Ulfrsmoor was blocked; they fought in the stalemate below Oversgaard instead.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Against_the_Jotun"
+  }
+ ],
+ "fight:c|386YE Spring|Kallavesa": [
+  {
+   "expect": "Bloodcloaks and the Green Shield",
+   "fact": "The Bloodcloaks and the Green Shield caught the Exigent Span at the Rikkivesi and annihilated it; the Hyljehal took only minor damage. The result is an Imperial victory.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/Eclipse"
   }
  ],
  "fight:c|386YE Summer|Hahnmark": [
@@ -721,6 +749,13 @@
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Karsk"
   }
  ],
+ "place_history:n:Wintermark": [
+  {
+   "expect": "Autumn 387YE",
+   "fact": "The Fist of the Mountains, Wintermark's oldest army, was destroyed in 387YE Autumn, fighting the Grendel at Elos in Redoubt; what followed in 388YE Summer was a proposal to honour its sacrifice there.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/To_ruin"
+  }
+ ],
  "place_history:r:Bastion/Sybella Cross": [
   {
    "expect": "Lord Rain",
@@ -806,6 +841,13 @@
    "expect": "Master of Works",
    "fact": "Forte Fidelis was approved in 377YE Winter by the Imperial Master of Works, Richard Tunstall, not by the Senate, and was completed shortly before the Winter Solstice 378YE; it significantly reduced, but did not end, Golden Downs' need for war-readiness against Jotun raids.",
    "source": "https://www.profounddecisions.co.uk/empire-wiki/Mitwold"
+  }
+ ],
+ "place_history:r:Mitwold/Maiden Downs": [
+  {
+   "expect": "388YE Summer",
+   "fact": "Jyll Longleys and her allies were killed at the 388YE Summer Solstice, before she could curse the Maiden Stone.",
+   "source": "https://www.profounddecisions.co.uk/empire-wiki/388YE_Autumn_Equinox_winds_of_fortune"
   }
  ],
  "place_history:r:Necropolis/Coursmouth": [

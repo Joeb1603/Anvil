@@ -1,12 +1,15 @@
 // Follows every link in the place cards and checks what happens, on a desktop and a phone screen.
-//   cd map && python3 -m http.server 8767 &      then      node tests/ui/card_links.js [port]
+//   cd map && python3 -m http.server 8767 &      then      node tests/ui/card_links.js [port] [part, e.g. 1/4]
+// The whole run is about 17,000 checks. A part does its share of the starting cards on both screens, so the parts can
+// run at the same time (1/4, 2/4, 3/4 and 4/4 together check exactly what a run without a part does).
 // For each territory and nation card: every visible place link is clicked, and the check fails if
 //   - the card that opens isn't the place clicked (a town opens its own card, outlining its region), or nothing is outlined;
 //   - the outlined place isn't inside the visible part of the map (not under the card, the sheet or an edge),
 //     isn't roughly centred there, or is too small to see;
 //   - the card's Back button doesn't return to the card before.
 const { chromium, devices } = require('playwright');
-const PORT = process.argv[2] || 8767;
+const PORT = process.argv[2] || 8767, [PART, PARTS] = (process.argv[3] || '1/1').split('/').map(Number);
+if (!(PART >= 1 && PART <= PARTS)) { console.error(`"${process.argv[3]}" isn't a part: write 1/4, 2/4 and so on`); process.exit(2); }
 const SCREENS = [['desktop 1440', { viewport: { width: 1440, height: 900 } }], ['iPhone 13', { ...devices['iPhone 13'] }]];
 
 function check(expect) {  // runs in the page: where the outlined target sits relative to the visible map
@@ -74,9 +77,10 @@ function cardLinks(text) {
     await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle');
     // With reduced motion the camera settles on its next frame, even on a busy runner.
     const cameraFrame = () => p.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
-    const starts = await p.evaluate(() => [
+    const starts = (await p.evaluate(() => [
       ...window.__ATLAS__.territories.filter(t => !t.sea).map(t => ({ kind: 't', name: t.name, t: t.name })),
-      ...window.__ATLAS__.holders.filter(h => h.group === 'Imperial nations' && h.id !== 'The Empire').map(h => ({ kind: 'n', name: h.id }))]);
+      ...window.__ATLAS__.holders.filter(h => h.group === 'Imperial nations' && h.id !== 'The Empire').map(h => ({ kind: 'n', name: h.id }))]))
+      .filter((_, i) => i % PARTS === PART - 1);
     const bad = []; let eventLinks = 0;
     for (const start of starts) {
       await p.evaluate(t => { window.__atlas.closePeek(); window.__atlas.view(1, 0, 0); window.__atlas.peek(t); }, start); await cameraFrame();
@@ -109,6 +113,6 @@ function cardLinks(text) {
     for (const [k, v] of Object.entries(by).sort((a, c) => c[1].length - a[1].length)) console.log(`  ${v.length} × ${k}   e.g. ${v.slice(0, 3).join(' / ')}`);
     await p.close();
   }
-  console.log(`\n${checks} checks, ${failures} problems`);
+  console.log(`\n${PARTS > 1 ? `part ${PART} of ${PARTS}: ` : ''}${checks} checks, ${failures} problems`);
   await b.close(); process.exit(failures ? 1 : 0);
 })();
