@@ -2,7 +2,7 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): none
+Out of date (sources changed since written; the next summary run rewrites them): recap 4
 
 ## names (675)
 

@@ -6,8 +6,8 @@ topic: groups
 categories:
 - Highguard
 - Groups
-last_edited: '2026-10-20T15:20:13Z'
-revision: 146331
+last_edited: '2026-12-17T13:26:40Z'
+revision: 146516
 in_character_boxes: 2
 ---
 
@@ -184,6 +184,23 @@ Within a short time, the chapter also became a hostel for those who require guid
 Felix's Watch is politically active and, since the death of [Britta](../../in-character/history/Empress_Britta.md), have been regular visitors to Anvil. Militarily, the chapter is small but focussed on emulating the 'cavalry' of years long gone, waiting for an opportunity, striking hard and then withdrawing in good order to repeat the process.
 
 Since coming to Anvil, the chapter has become more involved with magic and the [Conclave](../../mixed/government/conclave/Conclave.md), working hard to protect the Empire from dangerous behaviour within the Hall of Worlds and trying to encourage greater Wisdom and Vigilance in dealings with [eternals](../../in-character/eternals/Eternal.md).
+
+#### Stone's Vigil
+
+- **Location:**Syrwatch
+- **Colours:** Mustard yellow, black, and white
+- **Virtues:** Courage
+- **Exarch:** Cerys of Stone's Vigil
+
+Within the region of Syrwatch, Casinea, stands an old watchtower, once abandoned but now finding renewed purpose as the home of Stone's Vigil. Founded upon the Virtue of Courage, the chapter was established by those who believed no pilgrim, traveller or individual seeking sanctuary should be left to face hardship alone.
+
+Its members believe that Courage is not found solely upon the battlefield, but also in the strength required to seek refuge, confront adversity, question injustice and continue forward when the road ahead is uncertain.
+
+Stone's Vigil welcomes pilgrims, travellers and those seeking shelter or spiritual guidance. Though its members may follow different Virtues, they are united by a shared commitment to the chapter's founding principles.
+
+Drawing upon the priesthood, military service, apothecarial and healing arts, the chapter seeks not only to provide sanctuary within its walls, but also to offer protection and assistance to those still travelling the roads. At the heart of the chapter stands a lantern surrounded by stones. Visitors are invited to leave a stone from their travels, symbolising their journey and the Courage that carries them onward.
+
+The chapter also maintains The Book of Those Who Wander, an ever-growing collection of stories, reflections and experiences entrusted to its care. Through hospitality, protection and the pursuit of Virtue, Stone's Vigil seeks to ensure that no traveller needs face the darkness entirely alone.
 
 #### Storm’s Fury
 

@@ -7,7 +7,7 @@
 "from": "start"
 }
 ],
-"dollars": 162.6381,
+"dollars": 165.6278,
 "runs": [
 {
 "direct": true,
@@ -255,6 +255,35 @@
 "dollars": 0.1073,
 "failed": 0,
 "towns": 15
+},
+{
+"checked": 15,
+"direct": true,
+"dollars": 0.7381,
+"what": "verify"
+},
+{
+"checked": 15,
+"direct": true,
+"dollars": 0.8777,
+"what": "verify"
+},
+{
+"direct": true,
+"dollars": 0.7042,
+"events": 4
+},
+{
+"direct": true,
+"dollars": 0.0749,
+"fights": 1,
+"what": "fights"
+},
+{
+"checked": 15,
+"direct": true,
+"dollars": 0.5948,
+"what": "verify"
 }
 ]
 }

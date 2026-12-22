@@ -9,8 +9,8 @@ categories:
 - Military Council
 - Winds of War
 event: 384YE Summer
-last_edited: '2026-09-05T15:02:08Z'
-revision: 144789
+last_edited: '2026-12-15T14:47:00Z'
+revision: 146510
 in_character_boxes: 10
 ---
 
@@ -100,7 +100,7 @@ The Jotun do not pursue. Once it is clear that the Ottermire is theirs, there is
 
 Imperial tactics, the Spring magic that lies over the territory, and the fact the Jotun strategy was to overwhelm the Imperial armies rather than merely slaughter their soldiers, has helped preserve Imperial lives. However, in spite all this, nearly fifteen hundred soldiers are left behind in the mud of Grey Fens and Ottermire. The Jotun have also suffered with well over a thousand casualties - while the Imperial strategy was to avoid costly engagements wherever possible, the risks the Jotun have taken in their disregard for the dangers of the marshes have cost them dearly.
 
-With Ottermire lost, Bregasland falls to the Jotun. Mathilda Fisher declares herself the Steward of Bregasland, and calls on all Bregas to support her new independent nation. Imperial successes such as that gained by Imperial heroes at [Dank Mere](False_kings.md#up-here-on-the-hill-28conjunction29) during the Spring Equinox, as well as exhortation of the Marcher Assembly, mean that most Bregas see Mathilda Fisher and her Yegarra as pawns of the Jotun. On the other hand, she is very persuasive. and there are still a few of the smaller households of North Fen and Grey Fen that have chosen to throw their lot in with the "returning" Steward. The vast majority give her short shrift, however. The Jotun are still giving Bregas who fall to them the Choice, but they are framing it in terms of serving the Steward of Bregasland - and it is reported that the orcs often forget to use the correct title and refer to her as the Jarl of the Bregas. Exactly how many people have genuinely fallen for Mathilda's lies is impossible to say, if only because many Bregas would rather knuckle-down and become thralls rather than be thrown off their lands or killed.
+With Ottermire lost, Bregasland falls to the Jotun. Mathilda Fisher declares herself the Steward of Bregasland, and calls on all Bregas to support her new independent nation. Imperial successes such as that gained by Imperial heroes at [Dank Mere](False_kings.md#up-here-on-the-hill-28conjunction29) during the Spring Equinox, as well as exhortation of the Marcher Assembly, mean that most Bregas see Mathilda Fisher and her Yegarra as pawns of the Jotun. On the other hand, she is very persuasive, and there are still a few of the smaller households of North Fen and Grey Fen that have chosen to throw their lot in with the "returning" Steward. The vast majority give her short shrift, however. The Jotun are still giving Bregas who fall to them the Choice, but they are framing it in terms of serving the Steward of Bregasland - and it is reported that the orcs often forget to use the correct title and refer to her as the Jarl of the Bregas. Exactly how many people have genuinely fallen for Mathilda's lies is impossible to say, if only because many Bregas would rather knuckle-down and become thralls rather than be thrown off their lands or killed.
 
 ## Game Information
 

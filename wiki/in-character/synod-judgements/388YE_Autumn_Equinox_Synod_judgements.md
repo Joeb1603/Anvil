@@ -9,8 +9,8 @@ categories:
 - Synod Judgements
 - 388YE Autumn
 event: 388YE Autumn
-last_edited: '2026-12-02T17:07:17Z'
-revision: 146478
+last_edited: '2026-12-16T23:07:40Z'
+revision: 146515
 in_character_boxes: 1
 ---
 
@@ -197,8 +197,8 @@ During the Autumn Equinox 388YE, the Synod raised 169 judgements.
 
 - **Assembly:** Urizen
 - **Raised By:** Solas
-- **Judgement:**
-- **Outcome:**
+- **Judgement:** We call on those in the Sarangrave and fighting against the Druj elsewhere to gather knowledge of their creation of auras of Fear, where it is safe to do so. We give an Assurance that we have no interest in the end result of this knowledge, but there may be methods and techniques underpinning it that we can use for Virtuous means. If we can subvert the tools of the Druj to build a better world, let us do so.
+- **Outcome:** Upheld (166-30)
 
 ### Judgement 64
 
@@ -272,8 +272,8 @@ During the Autumn Equinox 388YE, the Synod raised 169 judgements.
 
 - **Assembly:** Highborn
 - **Raised By:** Rinnah of the Shattered Tower
-- **Judgement:**
-- **Outcome:**
+- **Judgement:** The Highborn Assembly invite the Champions of virtue to be the next to be housed within the Grand Inspiration of the Way. Let them each establish a palaestra within the sacred precincts where they may give martial instruction, preach sermons and inspire Virtue in those who come to learn
+- **Outcome:**Upheld with a **Greater Majority** (506-0)
 
 ### Judgement 84
 

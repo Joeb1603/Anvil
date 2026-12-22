@@ -4955,8 +4955,8 @@
    "Recent History"
   ],
   "rule": "category:Winds of Fortune",
-  "revision": 134873,
-  "last_edited": "2026-03-04T21:30:03Z",
+  "revision": 146511,
+  "last_edited": "2026-12-15T15:38:55Z",
   "aliases": [],
   "ic_boxes": 0,
   "words": 2437,
@@ -5306,8 +5306,8 @@
    "Recent History"
   ],
   "rule": "category:Winds of Fortune",
-  "revision": 135512,
-  "last_edited": "2026-03-16T16:59:03Z",
+  "revision": 146512,
+  "last_edited": "2026-12-15T15:39:40Z",
   "aliases": [],
   "ic_boxes": 0,
   "words": 3020,
@@ -7356,11 +7356,11 @@
    "388YE Autumn"
   ],
   "rule": "category:Synod Results",
-  "revision": 146478,
-  "last_edited": "2026-12-02T17:07:17Z",
+  "revision": 146515,
+  "last_edited": "2026-12-16T23:07:40Z",
   "aliases": [],
   "ic_boxes": 1,
-  "words": 14927,
+  "words": 15063,
   "source": "https://www.profounddecisions.co.uk/empire-wiki/388YE_Autumn_Equinox_Synod_judgements",
   "held_back": false
  },
@@ -42238,8 +42238,8 @@
    "Winds of War"
   ],
   "rule": "category:Winds of War",
-  "revision": 144789,
-  "last_edited": "2026-09-05T15:02:08Z",
+  "revision": 146510,
+  "last_edited": "2026-12-15T14:47:00Z",
   "aliases": [],
   "ic_boxes": 10,
   "words": 4080,
@@ -56742,11 +56742,11 @@
    "Groups"
   ],
   "rule": "title: groups$",
-  "revision": 146331,
-  "last_edited": "2026-10-20T15:20:13Z",
+  "revision": 146516,
+  "last_edited": "2026-12-17T13:26:40Z",
   "aliases": [],
   "ic_boxes": 2,
-  "words": 6618,
+  "words": 6865,
   "source": "https://www.profounddecisions.co.uk/empire-wiki/Highguard_groups",
   "held_back": false
  },
@@ -98758,8 +98758,8 @@
    "Runesmith's Law"
   ],
   "rule": "category:Magic Items",
-  "revision": 104632,
-  "last_edited": "2023-08-09T18:25:01Z",
+  "revision": 146513,
+  "last_edited": "2026-12-15T15:40:46Z",
   "aliases": [],
   "ic_boxes": 0,
   "words": 211,
@@ -102537,11 +102537,11 @@
    "Groups"
   ],
   "rule": "title: groups$",
-  "revision": 145026,
-  "last_edited": "2026-09-07T01:40:03Z",
+  "revision": 146517,
+  "last_edited": "2026-12-17T14:23:52Z",
   "aliases": [],
   "ic_boxes": 0,
-  "words": 5754,
+  "words": 5900,
   "source": "https://www.profounddecisions.co.uk/empire-wiki/Urizen_groups",
   "held_back": false
  },

@@ -8,8 +8,8 @@ categories:
 - 385YE Autumn
 - Recent History
 event: 385YE Autumn
-last_edited: '2026-03-04T21:30:03Z'
-revision: 134873
+last_edited: '2026-12-15T15:38:55Z'
+revision: 146511
 ---
 
 # 385YE Autumn Equinox interlude
@@ -185,7 +185,7 @@ No new rituals were added to [Urizen lore](../nations/urizen/Urizen_magical_trad
 
 Three new [schema](../../out-of-character/rules/Magic_items.md#schema) were presented for inclusion in [Runesmith's Law](../nations/wintermark/Wintermark_economic_interests.md#runesmith27s-law) at Runegrott.
 
-- Eagles Talon
+- [Eagle's Talon](../../mixed/magic/items/Thorn-s_Mark.md)
 - [Icewalker's Anvil](../../mixed/magic/items/Icewalker-s_Anvil.md)
 - [Kingfisher's Promise](../../mixed/magic/items/Kingfisher-s_Promise.md)
 

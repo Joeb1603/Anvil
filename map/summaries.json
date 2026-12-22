@@ -21496,36 +21496,36 @@
 }
 },
 "385YE Autumn Equinox interlude": {
-"d": "Dawnish and Navarri units could fight the heralds of Cold Sun. Freeborn and League units could guard Kahraman's caravans at Senate expense. Highborn and Varushkan units could arm and train the Dreamers of the Dark Forest in Echofell. Freeborn corsairs and Highborn fleets could help ships slip through the Asavean blockade of Sumaah ports. Bright Eyes Gleam in the Depths added ingots to every Imperial mine. Dawnish magicians infused their four territories with Summer magic. Tharim began feasting on Brass Coast and Dawnish resources in return for military support. Dho'uala's harassment of Semmerlak fleets eased. The Guerdon stood at 350 thrones, shared among five armies.",
-"key": "904c0a04e0bc744c",
+"d": "New adventures opened. Dawnish and Navarri units could fight the heralds of Cold Sun. Freeborn and League units could guard Kahraman's caravans. Highborn and Varushkan units could train the Dreamers of the Dark Forest in Echofell. Freeborn corsairs and Highborn fleets could help thwart the Asavean blockade of Sumaah ports. The 350-throne Guerdon went to supporters of five armies. Bright Eyes Gleam in the Depths added ingots to Imperial mines. Dawn's four territories were infused with Summer magic. Tharim feasted on Brass Coast and Dawnish resources in return for military support. Highguard faced several production penalties and bonuses. Dho'uala's harassment of Semmerlak fleets eased for the season. Seven mandates were upheld.",
+"key": "f2aab86f7597a49b",
 "n": {
 "Dawn": {
 "p": false,
-"t": "Dawnish units could defend their people against Cold Sun, and all four Dawnish territories were infused with Summer magic. Dawnish mana sites and farms paid a tithe to Tharim in return for support for an army in the Barrens, while Dawnish fleets were temporarily freed from Dho'uala's penalty."
+"t": "Dawnish military units could take the Against Cold Sun adventure for 132 rings and a pawn of prismatic ink, and Dawnish magicians infused all four Dawnish territories with Summer magic. Dawnish mana sites and farms were losing a crystal mana or 36 rings each in return for Tharim supporting a Dawnish army in the Barrens, while Dawnish fleets were temporarily freed from Dho'uala's production penalty."
 },
 "Druj": {
-"p": false,
-"t": "The Dreamers sept were being armed and trained to drive the remaining Druj out of Echofell's forest depths. Tharim's knights would also support a Dawnish army fighting in the Barrens."
+"p": true,
+"t": "Mentioned in passing: armed Dreamers of the Dark Forest would fight to drive the remaining Druj out of the depths of the forest in Echofell, and the Druj-held Barrens was among the territories infused with Summer magic."
 },
 "Grendel": {
 "p": false,
-"t": "Grendel merchants traded enthusiastically with Highborn businesses in Necropolis under the Wildfyre mandate. Grendel's continued hold on Feroz kept the Atalaya Harbour discount in place for Madruga."
+"t": "Grendel merchants were enthusiastically trading with Highborn businesses in Necropolis under a mandate enacted by Wildfyre, adding 2 crowns to every business there each season."
 },
 "Highguard": {
 "p": false,
-"t": "Highguard faced reduced mana from the hunt for the Whisper Gallery and a production penalty on every business to fund Free Folk tutelage. Against this, its congregations gained liao, votes and income from the Birthplace of the Way, and its units and fleets could train the Dreamers or thwart the blockade."
+"t": "Highborn units could train the Dreamers and Highborn fleets could help thwart the Asavean blockade, and Highborn congregations gained an extra liao, 2 Synod votes and a crown of income. Against this, Highborn mana sites produced 1 fewer crystal during the Whisper Gallery hunt, and every Highborn business took a -1 rank penalty to support Free Folk priests."
 },
 "Navarr": {
 "p": false,
-"t": "With the Navarri assembly's statement reaching their priests in time, Navarri military units could take up the fight against the heralds of Cold Sun."
+"t": "After the Navarri assembly's statement received a greater majority, Navarri military units could take the Against Cold Sun adventure to defend their people. Each standard unit received 132 rings and a pawn of prismatic ink."
 },
 "The Brass Coast": {
 "p": false,
-"t": "Tharim's black frost drained a crystal from every Freeborn mana site and three drams of true vervain from every herb garden, in return for supporting the Fire of the South. Freeborn units could guard Kahraman's caravans, and corsairs could help thwart the Asavean blockade."
+"t": "Tharim was free to feast on Freeborn resources, costing every mana site a crystal and every herb garden three drams of true vervain until the Summer Solstice 386YE, in exchange for steel-bound knights supporting the Fire of the South. Freeborn units could guard Kahraman's caravans, corsairs could help thwart the Asavean blockade, and fleets in Madruga cost one less wain to upgrade."
 },
 "The League": {
 "p": false,
-"t": "League units could take paid work guarding Kahraman's caravans, and League congregations preaching Ambition gained liao and Synod votes. League businesses were also cheaper to upgrade during a grand competition."
+"t": "League military units could take the Kahraman Caravan Guards adventure, and League congregations preaching Ambition gained an extra liao and two Synod votes. League businesses cost one less wain to upgrade, and Holberg fleets were freed from Dho'uala's penalty this season."
 },
 "Urizen": {
 "p": true,
@@ -21533,64 +21533,64 @@
 },
 "Varushka": {
 "p": false,
-"t": "Varushkan units could help arm and train the Dreamers in Echofell, and Varushkan fleets were temporarily freed from Dho'uala's harassment. The Deadwood Knight's curse did not fall on Karov."
+"t": "Varushkan military units could help train the Dreamers of the Dark Forest in Ossium for herbs and forest resources, and Varushkan fleets were temporarily freed from Dho'uala's production penalty. The defeated Deadwood Knight's curse did not fall on Karov."
 }
 },
-"o": "Between the 385YE Summer Solstice and Autumn Equinox, a round-up set out the season's special downtime options and large-scale effects. These included adventures against Cold Sun, caravan guarding in Kahraman, training the Dreamers sept and thwarting the Asavean blockade, alongside enchantments, curses and mandates affecting production across the Empire.",
+"o": "Ahead of Autumn 385YE, an out-of-character interlude summarised the consequences of the Summer Solstice for downtime. These included new military and fleet adventures, the Imperial Guerdon allocation, and a range of enchantments, curses and mandates affecting resources across the Empire.",
 "r": {
 "Ossium/Echofell": {
 "p": false,
-"t": "The Dreamers of the Dark Forest sept in Echofell were being given weapons, armour and training by Highborn and Varushkan units so they could drive the remaining Druj from the forest."
+"t": "Echofell is home to the Dreamers of the Dark Forest sept, whom Highborn and Varushkan units could arm and train until the Summer Solstice 386YE so they could fight to drive the remaining Druj from the forest's depths."
 }
 },
 "t": {
 "Astolat": {
 "p": false,
-"t": "Astolat was infused with Summer magic by Dawnish magicians aided by Meraud, likely drawing heralds of that realm to its people."
+"t": "Astolat was one of the four Dawnish territories that Dawnish magicians, aided by Meraud, infused with Summer magic, which will at least encourage heralds of that realm to visit."
 },
 "Feroz": {
 "p": true,
-"t": "Mentioned in passing: the Madruga fleet upgrade discount would last only as long as the Freeborn did not control Feroz."
+"t": "Mentioned in passing: the cheaper fleet upgrades in Madruga last only as long as the Atalaya Harbour remains and the Freeborn do not control Feroz."
 },
 "Holberg": {
 "p": false,
-"t": "Holberg's fleets were freed, for this season at least, from the one-rank production penalty caused by Dho'uala's harassment on the Semmerlak."
+"t": "Fleets based in Holberg were temporarily freed from the one-rank production penalty imposed by Dho'uala's harassment on the Semmerlak."
 },
 "Kahraman": {
 "p": false,
-"t": "The Senate paid for guards and mercenaries to give Kahraman's people short-term protection from raiders, smugglers, bandits and accidents, using Freeborn and League units."
+"t": "The Senate paid for guards and mercenaries to protect Kahraman's people from raiders, smugglers, bandits and accidents, through an adventure open to Freeborn and League units that lasts as long as the Senate pays the upkeep."
 },
 "Karov": {
 "p": false,
-"t": "Although the Deadwood Knight was defeated, for some reason their curse did not fall on Karov."
+"t": "The Deadwood Knight was defeated and, for some reason, their curse did not fall on Karov."
 },
 "Madruga": {
 "p": false,
-"t": "While the Atalaya Harbour remained, fleets in Madruga cost one less wain of weirwood to upgrade."
+"t": "Fleets in Madruga cost one less wain of weirwood to upgrade, for as long as the Atalaya Harbour remains and the Freeborn do not control Feroz."
 },
 "Necropolis": {
 "p": false,
-"t": "Visiting Grendel traders dealt with Highborn businesses in Necropolis, giving each business an extra 2 crowns a season."
+"t": "Grendel traders visiting Necropolis were dealing with Highborn business owners under Wildfyre's mandate, so every business in the territory produces an additional 2 crowns each season."
 },
 "Ossium": {
 "p": false,
-"t": "Training the Dreamers sept to drive out the remaining Druj could, with Senate approval, lift Ossium's under-threat quality."
+"t": "Highborn and Varushkan units could arm and train the Dreamers of the Dark Forest in Ossium. Properly equipped, the Dreamers would fight to drive out the remaining Druj and, with Senate approval, remove the territory's under threat quality."
 },
 "Semmerholm": {
 "p": false,
-"t": "Semmerholm was infused with Summer magic, likely encouraging heralds of that realm to visit."
+"t": "Semmerholm was one of the four Dawnish territories that Dawnish magicians infused with Summer magic, whose exact effect was hard to predict."
 },
 "The Barrens": {
 "p": false,
-"t": "The Barrens were infused with Summer magic alongside Dawn's other territories. Tharim pledged steel-bound support to a Dawnish army fighting there."
+"t": "The Barrens, held by the Druj, was among the four Dawnish territories infused with Summer magic, and Tharim pledged to support a Dawnish army fighting there."
 },
 "The Semmerlak": {
 "p": false,
-"t": "Dho'uala's harassment of Dawnish, Varushkan and Holberg fleets on the Semmerlak eased this season. However, the Custodian of Ivarsgard Docks and the Harbourmaster of the Semmerlak faced higher prices, and the Harbourmaster lost access to ilium."
+"t": "Harassment of fleets by the sovereign Dho'uala on the Semmerlak was significantly reduced, but Semmerlak port titles still faced penalties. The Custodian of Ivarsgard Docks paid a fifth more for Cerulean Mazzarine, and the Harbourmaster faced dearer weirwood and had no ilium available to buy."
 },
 "Weirwater": {
 "p": false,
-"t": "Weirwater was infused with Summer magic, and every herb garden there would yield an extra dose of bladeroot from the defeated Deadwood Knight's boon."
+"t": "Weirwater was infused with Summer magic along with the other Dawnish territories. Thanks to the Deadwood Knight's boon, every herb garden there will produce an additional dose of bladeroot in the coming season."
 }
 }
 },
@@ -24195,129 +24195,129 @@
 }
 },
 "385YE Summer Solstice interlude": {
-"d": "Military units could join the Break the Vyig adventure or the new War of Whispers. The 350-throne Guerdon went to units supporting the Iron Helms, Citadel Guard, Bounders, Fist of the Mountains and Summer Storm. Dho'uala in the Semmerlak cut fleet production for Dawn, Varushka and Holberg. Tharim's Black Frost drained Dawnish mana sites and farms in return for knights against the Barrens. Highborn and Ambition-preaching League congregations gained liao and votes. Raiders hampered Kahraman's titles. The Mournwold, Necropolis, Navarr herb gardens and League businesses gained boons. Farm and forest diversification became free outside several contested territories. The Assembly of the Nine opened a contest to remake Bastion, and three rituals entered Imperial Lore.",
-"key": "6ec331883aaae841",
+"d": "Military units could join the Break the Vyig adventure for one more season or the new War of Whispers adventure. The 350-throne Guerdon went to the Iron Helms, Citadel Guard, Bounders, Fist of the Mountains and Summer Storm. Dho'uala's rise in the Semmerlak cut production for Dawnish, Varushkan and Holberg fleets. Tharim's Black Frost drained Dawn's mana sites and farms in return for knights to aid an attack on the Barrens. Highguard congregations gained from the Birthplace of the Way, but Highborn businesses lost a rank. Raiders continued to hamper Kahraman. Diversification costs were waived in most places, every forest gained a Grimmelkint boon, and three rituals entered Imperial Lore.",
+"key": "fc6516404ccf5c10",
 "n": {
 "Dawn": {
 "p": false,
-"t": "Dawnish fleets lost a rank of production to Dho'uala's Tithe, and the Black Frost cost every Dawnish mana site a crystal and every farm 36 rings. In return, Tharim's steel-bound knights would support any Dawnish army attacking the Barrens."
+"t": "Dawnish fleets lost a rank of production to Dho'uala's Tithe. Tharim's Black Frost cost every Dawnish mana site one crystal and every farm 36 rings until the Autumn Equinox, in return for steel-bound knights supporting any Dawnish army attacking the Barrens."
 },
 "Druj": {
-"p": false,
-"t": "Tharim's steel-bound knights were pledged to support Dawnish armies attacking the Druj-held Barrens, where farms and forests were also excluded from free diversification."
+"p": true,
+"t": "Mentioned in passing: the Druj are not named, but the Barrens they hold were the target of the Tharim-backed Dawnish attack and were excluded from the diversification waiver."
 },
 "Grendel": {
 "p": false,
-"t": "Grendel merchants traded eagerly with Highborn businesses in Necropolis under the Wildfyre mandate. Grendel-held Feroz was excluded from free diversification, and the Atalaya Harbour discount would last only while the Freeborn did not control Feroz."
+"t": "Grendel merchants traded enthusiastically with Highborn businesses in Necropolis under the Wildfyre mandate. The Freeborn fleet discount in Madruga also depended on the Freeborn not controlling Grendel-held Feroz."
 },
 "Highguard": {
 "p": false,
-"t": "Highborn congregations gained extra liao, two Synod votes and a crown of income from the Birthplace of the Way. Every Highborn business suffered a rank penalty to fund Free Folk tutelage, Necropolis businesses gained 2 crowns from Grendel trade, and a contest opened to transform Bastion."
+"t": "Highborn congregations gained an extra liao, two Synod votes and a crown of income from the Birthplace of the Way, while every Highborn business took a -1 rank penalty to fund the Free Folk's priestly tutelage. Necropolis businesses gained 2 crowns, and a contest was opened to transform Bastion."
 },
 "Imperial Orcs": {
 "p": false,
-"t": "Imperial Orc military units could take part, for one more season, in the Break the Vyig adventure to destroy the criminal organisation."
+"t": "Imperial Orc military units were among those able to join the Break the Vyig adventure for one more season."
 },
 "Jotun": {
-"p": false,
-"t": "Jotun-held Bregasland and Liathaven were excluded from free farm and forest diversification. The page noted that Kahraman's troubles might become moot if the Jotun conquered Jade Range."
+"p": true,
+"t": "Mentioned in passing: the Kahraman problems might become moot if the Jotun conquered Jade Range, and Jotun-held Bregasland and Liathaven were excluded from the diversification waiver."
 },
 "Navarr": {
 "p": false,
-"t": "Thanks to the Great Forest Orcs, Navarr with herb gardens in Therunin, Hercynia, Miaren and Brocéliande could upgrade them for one fewer wain of weirwood."
+"t": "Thanks to the Great Forest Orcs' expertise, Navarr with herb gardens in Therunin, Miaren, Hercynia or Brocéliande could upgrade them for one fewer wain of weirwood, until the start of the Summer Solstice 385YE."
 },
 "The Brass Coast": {
 "p": false,
-"t": "Raiders cut production at the Damatian Cliffs and the Great Mine of Briante and restricted two Kahraman ministries. Regrow the Land's Heart was cast in Madruga against the blight, and Madruga fleets cost one less wain to upgrade."
+"t": "Raiders cut production at the Damatian Cliffs and the Great Mine of Briante and restricted two Kahraman ministries. In Madruga, Regrow the Land's Heart helped contain the blight on the Great Grasses, and fleets there cost one less wain to upgrade."
 },
 "The League": {
 "p": false,
-"t": "The League assembly's mandate let units join the Break the Vyig adventure, and Ambition congregations run by League citizens gained extra liao and votes. League businesses became cheaper to upgrade, while Holberg fleets suffered under Dho'uala's Tithe."
+"t": "League military units could join the Break the Vyig adventure, and League congregations preaching Ambition gained an extra liao and two Synod votes. League businesses cost one less wain to upgrade, but Holberg fleets suffered Dho'uala's Tithe."
 },
 "The Marches": {
 "p": false,
-"t": "Mournwold characters could retrain their skills and Mournwold businesses earned an extra 36 rings, while Marcher farmers could build mana-producing monoliths without the usual diversification cost."
+"t": "Characters with resources in the Mournwold could change their skills, and every Mournwold business gained 36 rings. Marcher farmers' monolith diversification was also covered by the waived costs."
 },
 "Urizen": {
 "p": true,
-"t": "Mentioned in passing: the page notes that no new rituals were added to Urizen lore during the Spring Equinox."
+"t": "Mentioned in passing: no new rituals were added to Urizen lore during the Spring Equinox."
 },
 "Varushka": {
 "p": false,
-"t": "Varushkan fleets lost a rank of production to Dho'uala's Tithe, and the Varushkan assembly's mandate let military units join the Break the Vyig adventure."
+"t": "Varushkan military units could join the Break the Vyig adventure under their assembly's mandate, while Varushkan fleets lost a rank of production to Dho'uala's Tithe."
 }
 },
-"o": "Following the Spring Equinox 385YE, the Summer Solstice interlude set out the effects shaping that season's downtime, including military adventures, the Imperial Guerdon, curses and boons on various nations and territories, and a cardinals' contest to transform Bastion.",
+"o": "Published before the Summer Solstice 385YE, this interlude summarised the effects of the Spring Equinox on downtime choices. They included new and continuing adventures for military units, the Guerdon allocation, curses and boons on fleets, farms, forests and businesses, and a contest to transform Bastion.",
 "r": {
 "Kahraman/Jade Range": {
 "p": false,
-"t": "The Dust Parador in Jade Range lost the top two ranks of its ministry because moving metal out of the mountains was too dangerous, a matter that might become moot if the Jotun conquered the region."
+"t": "With metal hard to move safely out of the mountains, the Mistress of the Dust Parador, which stands in Jade Range, lost access to her ministry's top two ranks. The matter might become moot if the Jotun conquered the region."
 }
 },
 "t": {
 "Bastion": {
 "p": false,
-"t": "The Assembly of the Nine opened a contest for a construction to turn Bastion into a beacon for pilgrims and supplant Timoj as the centre of the Way of Virtue."
+"t": "A contest was opened at the Summer Solstice for a construction to make Bastion a beacon for pilgrims and supplant Timoj as the centre of the Way of Virtue, with the Assembly of the Nine judging the submissions."
 },
 "Bregasland": {
-"p": false,
-"t": "Resources in Bregasland were excluded from the waived cost of diversifying farms and forests."
+"p": true,
+"t": "Mentioned in passing: resources in Bregasland were excluded from the waived farm and forest diversification costs."
 },
 "Brocéliande": {
 "p": false,
-"t": "Navarr herb gardens in Brocéliande could be upgraded for one fewer wain of weirwood, though the territory was excluded from free farm and forest diversification."
+"t": "Navarr herb gardens in Brocéliande could be upgraded for one fewer wain of weirwood, though resources there were excluded from the diversification waiver."
 },
 "Feroz": {
-"p": false,
-"t": "Feroz was excluded from free diversification, and the Atalaya Harbour fleet discount depended on the Freeborn not controlling it."
+"p": true,
+"t": "Mentioned in passing: Feroz was excluded from the diversification waiver, and the Madruga fleet discount lasted only while the Freeborn did not control Feroz."
 },
 "Hercynia": {
 "p": false,
-"t": "Navarr herb gardens in Hercynia could be upgraded for one fewer wain of weirwood with Great Forest Orc help."
+"t": "Navarr with herb gardens in Hercynia could upgrade them for one fewer wain of weirwood thanks to the Great Forest Orcs."
 },
 "Holberg": {
 "p": false,
-"t": "Fleets based in Holberg lost a rank of production as Dho'uala haunted the Semmerlak."
+"t": "Holberg fleets suffered a one-rank production penalty from Dho'uala's Tithe in the Semmerlak."
 },
 "Kahraman": {
 "p": false,
-"t": "Orc and human raiders cut the Damatian Cliffs' output by 7 wains and the Great Mine of Briante's by 6. The Dhomiro of the Cinnabar Hills and the Mistress of the Dust Parador lost access to the top two ranks of their ministries while Senate-commissioned roads and kamkrag were built."
+"t": "While the Senate's road repairs and kamkrag were being built, raiders cut the Damatian Cliffs by 7 wains and the Great Mine of Briante by 6 wains each season. The Dhomiro of the Cinnabar Hills and the Mistress of the Dust Parador each lost their two highest ministry ranks."
 },
 "Liathaven": {
-"p": false,
-"t": "Resources in Liathaven were excluded from the waived cost of diversifying farms and forests."
+"p": true,
+"t": "Mentioned in passing: resources in Liathaven were excluded from the waived diversification costs."
 },
 "Madruga": {
 "p": false,
-"t": "Regrow the Land's Heart was cast in Madruga to contain the desiccating blight on the Great Grasses, and fleets there cost one less wain of weirwood to upgrade while Atalaya Harbour remained."
+"t": "Regrow the Land's Heart was cast in Madruga to help contain the desiccating blight on the Great Grasses. Fleets there cost one less wain of weirwood to upgrade while Atalaya Harbour remained."
 },
 "Miaren": {
 "p": false,
-"t": "Navarr herb gardens in Miaren could be upgraded for one fewer wain of weirwood with Great Forest Orc help."
+"t": "Navarr with herb gardens in Miaren could upgrade them for one fewer wain of weirwood."
 },
 "Mournwold": {
 "p": false,
-"t": "Summer magic let characters with resources in the Mournwold change their skills, and every business there produced an extra 36 rings as its crafts and wares were in demand."
+"t": "A summer enchantment let characters with resources in the Mournwold change their skills, and every business there produced an extra 36 rings."
 },
 "Necropolis": {
 "p": false,
-"t": "Visiting Grendel traders boosted every business in Necropolis by an additional 2 crowns each season."
+"t": "Under the Wildfyre mandate, Grendel traders visited Necropolis and every business there produced an extra 2 crowns each season."
 },
 "Spiral": {
-"p": false,
-"t": "Resources in Spiral were excluded from the waived cost of diversifying farms and forests."
+"p": true,
+"t": "Mentioned in passing: resources in Spiral were excluded from the waived diversification costs."
 },
 "The Barrens": {
 "p": false,
-"t": "Tharim's steel-bound knights would aid any Dawnish army attacking the Barrens, and resources there were excluded from free diversification."
+"t": "Tharim's steel-bound knights were to support any Dawnish army attacking the Barrens, and resources there were excluded from the diversification waiver."
 },
 "The Semmerlak": {
 "p": false,
-"t": "The sovereign Dho'uala rose in the Semmerlak, haunting fleets with eerie encounters and raising the prices of the Ivarsgard Docks and Harbourmaster of the Semmerlak ministries."
+"t": "The rise of the sovereign Dho'uala impeded fleets, and the Harbourmaster of the Semmerlak found less ilium available at higher prices."
 },
 "Therunin": {
 "p": false,
-"t": "Navarr herb gardens in Therunin could be upgraded for one fewer wain of weirwood with Great Forest Orc help."
+"t": "Navarr with herb gardens in Therunin could upgrade them for one fewer wain of weirwood."
 }
 }
 },
@@ -40756,193 +40756,193 @@
 }
 },
 "388YE Autumn Equinox Synod judgements": {
-"d": "Skywise Rykana's change of doctrine passed by a greater majority (2733-54). A Navarr veto of the Senate's cession of the Last Battle Wayhouse in the Barrens to the Karass failed (0-112). Enacted mandates consecrated Rebellion's Ridge in the Mournwold to Pride, removed the abandoned quality from Afarjasse and Oranseri, roused Marcher expectations over Liathaven, reassured the Freeborn about the Marracossan exiles, and sent League bravos to the Protectorate of Morajasse. A Varushkan mandate on Tsirku passed but had no effect. The Beacons of Sermersuaq were consecrated to Vigilance, and the last Great Forest Orcs in the Forest of Ulnak were freed. Numerous appointments, inquisitions, sanctions and rewardings were also made.",
-"key": "ce19cd47c864ea19",
+"d": "Skywise Rykana's change of doctrine passed with a greater majority. A Navarr veto of the Senate motion ceding the Last Battle Wayhouse in the Barrens to the Karass failed 0-112. Enacted mandates consecrated Rebellion's Ridge to Pride, imposing a two-rank penalty on personal resources in the Mourn and letting its mine owners elect the next senator. Others stripped Afarjasse and Oranseri of the abandoned quality, raised Marcher expectations over Liathaven, sent League bravos to court the Protectorate of Morajasse and reassured the Freeborn about the Marracossan exiles. A Writ of Consecration for the Beacons of Sermersuaq was upheld. Many statements, inquisitions, sanctions, appointments and rewardings were also decided.",
+"key": "91115109bf49094d",
 "n": {
 "Dawn": {
 "p": false,
-"t": "The Dawn assembly named its Champions of Virtue and asked the civil service to restart the Barrens Roads appraisal, with roads to the Rahvin and Great Forest Orcs but not the Karass. Dawnish appointments included Tren Meals as Reeve of Greenforest Fair."
+"t": "The Dawn Assembly named its Champions of Virtue and asked the civil service to restart the Barrens Roads appraisal with roads to the Rahvin and Great Forest Orcs but not the Karass. Tren Meals was appointed Reeve of Greenforest Fair and Daugon Orzel Challenger in Waiting."
 },
 "Druj": {
 "p": false,
-"t": "The Courage Assembly recorded that the last Great Forest Orcs trapped in the Forest of Ulnak had been freed from the Druj, with Karass help also rewarded."
+"t": "The Urizen Assembly urged those fighting the Druj to gather knowledge of how they create auras of Fear. The Courage Assembly celebrated the freeing of the last Great Forest Orcs trapped in the Forest of Ulnak."
 },
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: the Freeborn Assembly thanked Varushkan fleets and called for united fleets to defy the Grendel."
+"t": "Mentioned in passing: the Freeborn Assembly thanked Varushkan fleets for helping protect their coasts and called for united fleets to defy the Grendel."
 },
 "Highguard": {
 "p": false,
-"t": "The Highborn Assembly pledged to welcome Great Forest Orcs settling in Reikos, entrusted the Relic of Rhonwen to Dagon Nighthaven and warned of the Chapter of Naphtali's Capture in Casinea. It also sought the destruction of a labyrinth spirit threatening Necropolis."
+"t": "The Highborn Assembly sought military experience to shape a Benefactors Court at Virtues Rest and invited the Champions of Virtue to establish palaestras in the Grand Inspiration of the Way. It pledged to welcome Great Forest Orcs settling in Reikos, entrusted the Relic of Rhonwen to Dagon Nighthaven and called for the destruction of a labyrinth spirit threatening Necropolis."
 },
 "Imperial Orcs": {
 "p": false,
-"t": "An orc-raised change of doctrine replaced the Howling Abyss with the Final Challenge, and the Imperial Orc assembly urged its people to reject reincarnation. It also sent Firesong Galath to study the ancestors of the Jotun."
+"t": "The doctrine change raised by Skywise Rykana redefined the orc afterlife as the Final Challenge, and the Imperial Orc Assembly urged orcs to reject reincarnation. An enacted mandate sent Firesong Galath to seek lore about the Jotun ancestors, and Navarr pilgrims were sent to share what they have with the Imperial Orcs to prepare the Vallornguard."
 },
 "Jotun": {
 "p": false,
-"t": "A Marcher mandate roused the Marches to seek to take Liathaven from the Jotun once Bregasland is secure. An oath of loyalty to Bregasland against Jotun conquerors was added to the Forge of Bonds."
+"t": "Amberlain P. Black's oath, added to the Forge of Bonds, proclaims that Queen Fisher and her Jotun masters fled Bregasland. An enacted Marcher mandate stirred ambitions to take Liathaven from the Jotun once Bregasland is secure."
 },
 "Navarr": {
 "p": false,
-"t": "The Navarr assembly's veto of the Last Battle Wayhouse cession failed, while a Navarr mandate sent Navarr to help the Imperial Orcs prepare for the Vallornguard's fight. 433 Navarr were honoured for freeing the Great Forest Orcs."
+"t": "Corey Wayfarer's veto of the cession of the Last Battle Wayhouse to the Karass failed 0-112, while 433 Navarr were praised for helping free the Great Forest Orcs. Father Dagda's mandate sent Navarr to aid the Imperial Orcs in preparing the Vallornguard, and Oleander Dreamsreach was appointed Dreamspeaker of Seren."
 },
 "The Brass Coast": {
 "p": false,
-"t": "A Freeborn mandate reassured the nation that trade with the Marracossan exiles may resume, with Madruga pledged to resist any move against them for ten years. The assembly also sought Kohan aid against tyrants at its borders."
+"t": "An enacted Freeborn mandate reassured the Freeborn about trading with the Marracossan exiles; Madruga will resist any move against them for ten years. The Freeborn Assembly also called on the Hakima to seek the Kohan's aid against tyrants at their borders and summoned Gisli the Provider to inquisition."
 },
 "The League": {
 "p": false,
-"t": "A League mandate sent bravos to woo the Protectorate of Morajasse, while a rival mandate to approach Leen failed (136-152). The assembly celebrated Sarvos's spiritual sites, and the Pride Assembly recognised Lorenzo 'La Volpe' Macelliao von Temeschwar as an Exemplar."
+"t": "An enacted mandate sent League bravos to reach out to the Protectorate of Morajasse, while a rival mandate urging Tassato to court Leen failed 136-152. The League Assembly celebrated Sarvos's five spiritual sites and called Rafael Barossa d'Apulian to inquisition."
 },
 "The Marches": {
 "p": false,
-"t": "The Marches gained an enacted mandate staking a claim to Liathaven and saw Rebellion's Ridge consecrated, with Mournwold mine owners to elect its next senator. The Marcher assembly also proclaimed William Guildernstern a folk hero."
+"t": "Rebellion's Ridge was consecrated to Pride, disrupting personal resources in the Mourn, and an enacted mandate created an expectation that Marchers get first crack at Liathaven. The Marcher Assembly hailed William Guildernstern as a folk hero, praised its festivals and proposed teaching foot-the-ball to Tsark."
 },
 "Thule": {
 "p": true,
-"t": "Mentioned in passing: the Varushkan Assembly warned that the Thule command Varushkan regions, and the Bloodcloak was recalled as recovered from Thule possession."
+"t": "Mentioned in passing: the Varushkan Assembly warned of coming war while the Thule command its regions, and the Bloodcloak is noted as recovered from a century of Thule possession."
 },
 "Urizen": {
 "p": false,
-"t": "The Urizen assembly welcomed the Proffered Hand's work with the displaced Septs of Sarangrave. It also exalted Orson BogMyrtle's Prosperity and urged burying grudges with the Marches."
+"t": "The Urizen Assembly welcomed the Proffered Hand to work with the displaced Septs of Sarangrave and exalted Orson BogMyrtle's Prosperity, urging past grudges with the Marches be buried. It also called for knowledge of Druj fear auras to be gathered for virtuous ends."
 },
 "Varushka": {
 "p": false,
-"t": "The Varushkan Assembly urged the nation to prepare for war while the Thule hold its regions. Its Tsirku mandate passed but was not enacted, lacking a greater majority, and a General Assembly reward for Varushkan Winter magicians failed."
+"t": "The Varushkan Assembly warned that war dawns while the Thule command its regions, and set Sigismund a detailed penance. Its Tsirku mandate was upheld 108-60 but not enacted for lacking a greater majority, and a reward for Varushkan Winter magicians in Volodmartz failed."
 },
 "Wintermark": {
 "p": false,
-"t": "The Beacons of Sermersuaq were consecrated to Vigilance, and the Wintermark assembly celebrated the Hall of the Soturi in Kallavesa and named regions in Tsirku. Nora Falcon's Light was entered into the Chronicle of Heroes."
+"t": "The Wintermark Assembly entered Nora Falcon's Light in the Chronicle of Heroes, celebrated the Hall of the Soturi in Kallavesa and supported consecrating the Beacons of Sermersuaq. It also named a scouted region of Tsirku the Fractured Silence and called for a mediator at the Atalaq tradehall."
 }
 },
-"o": "At the Autumn Equinox 388YE the Imperial Synod raised 169 judgements, most notably upholding a change of doctrine that replaced the Doctrine of the Howling Abyss with the Doctrine of the Final Challenge. Several mandates also took effect across the Empire.",
+"o": "At the Autumn Equinox 388YE the Imperial Synod raised 169 judgements, most notably upholding a change of doctrine that replaced the Doctrine of the Howling Abyss with the Doctrine of the Final Challenge by 2733 votes to 54.",
 "r": {
 "Brocéliande/Terunael": {
 "p": true,
-"t": "Mentioned in passing: a Highborn judgement named the Heirs of Terunael as corruption left by the Vallorn."
+"t": "Mentioned in passing: the Heirs of Terunael are cited as corruption brought about by the Vallorn."
 },
 "Feroz/Afarjasse": {
 "p": false,
-"t": "Afarjasse lost the abandoned quality under an enacted Prosperity mandate."
+"t": "Afarjasse lost the abandoned quality as a result of the enacted Prosperity mandate."
 },
 "Feroz/Morajasse": {
 "p": false,
-"t": "League bravos will reach out to the Protectorate of Morajasse to bring it closer to the League."
+"t": "League bravos will reach out to the Protectorate of Morajasse to see what could bring it closer to the League."
 },
 "Feroz/Oranseri": {
 "p": false,
-"t": "Oranseri lost the abandoned quality under an enacted Prosperity mandate."
+"t": "Oranseri lost the abandoned quality as a result of the enacted Prosperity mandate."
 },
 "Forest of Ulnak/The Bonewall": {
 "p": true,
-"t": "Mentioned in passing: the doctrine change recalled the Bonewall as where orc beliefs were first enshrined in Doctrine."
+"t": "Mentioned in passing: the doctrine judgement recalls when the Bonewall first enshrined orc beliefs in doctrine."
 },
 "Hahnmark/Northspires": {
 "p": true,
-"t": "Mentioned in passing: Northspires is not named in the judgements recorded on this page."
+"t": "Mentioned in passing: Northspires is not named; Hahnmark appears only in a list of places with Lorenzo's Legacies of Virtue."
 },
 "Kallavesa/Skymark": {
 "p": true,
-"t": "Mentioned in passing: Skymark is not named in the judgements recorded on this page."
+"t": "Mentioned in passing: Skymark is not named; judgements concern Kallavesa generally, such as the Hall of the Soturi."
 },
 "Karsk/Kopevnost": {
 "p": true,
-"t": "Mentioned in passing: Kopevnost is not named in the judgements recorded on this page."
+"t": "Mentioned in passing: Kopevnost is not named in any judgement."
 },
 "Miaren/Serenael": {
 "p": true,
-"t": "Mentioned in passing: not named directly, though the Relic of Rhonwen was entrusted to aid the reconquest of Seren."
+"t": "Mentioned in passing: Serenael is not named; Miaren appears only in a writ concerning its former senator."
 },
 "Morrow/Ravion": {
 "p": true,
-"t": "Mentioned in passing: Ravion is not named in the judgements recorded on this page."
+"t": "Mentioned in passing: Ravion is not named in any judgement."
 },
 "Mournwold/Alderly": {
 "p": true,
-"t": "Mentioned in passing: Harry the Axe of Alderly was called to inquisition over Pride, Loyalty and five wains of weirwood."
+"t": "Mentioned in passing: Harry the Axe of Alderly was called to inquisition over Pride, Loyalty and five wains of fresh-cut weirwood."
 },
 "Mournwold/Ore Hills": {
-"p": true,
-"t": "Mentioned in passing: Rebellion's Ridge was consecrated to Pride in memory of the Ore Hills Rebels."
+"p": false,
+"t": "Rebellion's Ridge was consecrated to Pride with true liao in memory of the Ore Hills Rebels."
 },
 "Otkodov/Sküld": {
 "p": true,
-"t": "Mentioned in passing: Sküld is not named in the judgements recorded on this page."
+"t": "Mentioned in passing: Sküld is not named in any judgement."
 },
 "Reikos/Tamarbode": {
 "p": false,
-"t": "The Vigilance Assembly recalled Llofir's past claim on Tamarbode and its harm there, and urged the Empire not to accept the Eternal's help."
+"t": "The Vigilance Assembly recalled that Llofir held the Sign of Tamar and claimed Tamarbode, and upheld that its help cannot be accepted."
 },
 "Salt Flats of Sanath/Upper Saarnath": {
 "p": true,
-"t": "Mentioned in passing: Upper Saarnath is not named in the judgements recorded on this page."
+"t": "Mentioned in passing: Upper Saarnath is not named in any judgement."
 },
 "Salt Flats of Sanath/Ûrinth": {
 "p": true,
-"t": "Mentioned in passing: Ûrinth is not named in the judgements recorded on this page."
+"t": "Mentioned in passing: Ûrinth is not named in any judgement."
 },
 "Sermersuaq/Sealtoq": {
 "p": true,
-"t": "Mentioned in passing: Sealtoq is not named on the page, though the Beacons of Sermersuaq were consecrated to Vigilance."
+"t": "Mentioned in passing: Sealtoq is not named; the judgements refer to the Beacons of Sermersuaq without naming their region."
 },
 "Sermersuaq/Suaq Wastes": {
 "p": true,
-"t": "Mentioned in passing: the Suaq Wastes are not named on the page, though the Beacons of Sermersuaq were consecrated to Vigilance."
+"t": "Mentioned in passing: the Suaq Wastes are not named in any judgement."
 },
 "Spiral/Apulus": {
 "p": true,
-"t": "Mentioned in passing: Paris of Apulus was rewarded 15 thrones for a self-funded waystation for foreign pilgrims."
+"t": "Mentioned in passing: Paris of Apulus was rewarded 15 thrones for a waystation for foreign pilgrims."
 },
 "The Barrens/Bitter Strand": {
 "p": false,
-"t": "The Dawn assembly asked for the restarted Barrens Roads appraisal to include roads to the Rahvin in the Bitter Strand."
+"t": "The Dawn Assembly asked that the restarted Barrens Roads appraisal include roads to the Rahvin in the Bitter Strand."
 },
 "The Barrens/Heart of Peytaht": {
 "p": false,
-"t": "The Dawn assembly asked for the restarted Barrens Roads appraisal to include roads to the Great Forest Orcs in the Heart of Peytaht."
+"t": "The Dawn Assembly asked that the restarted Barrens Roads appraisal include roads to the Great Forest Orcs in the Heart of Peytaht."
 },
 "The Barrens/The Bleaks": {
 "p": false,
-"t": "The Dawn assembly asked that the restarted Barrens Roads appraisal exclude roads to the Karass in the Bleaks."
+"t": "The Dawn Assembly asked that the Barrens Roads appraisal exclude roads to the Karass in the Bleaks."
 },
 "Tsirku/Warriors' Gate": {
 "p": false,
-"t": "Claude Deeds was rewarded 10 thrones for leading a band to Warriors Gate to free the ghost of Theodric Mooting so he could pass through the Labyrinth."
+"t": "Claude Deeds was rewarded 10 thrones for leading a band to Warriors Gate to free the trapped soul of the scop Theodric Mooting."
 },
 "Volodmartz/Livardz": {
 "p": true,
-"t": "Mentioned in passing: Livardz is not named in the judgements recorded on this page."
+"t": "Mentioned in passing: Livardz is not named; Volodmartz appears only in a failed rewarding."
 }
 },
 "t": {
 "Bastion": {
-"p": true,
-"t": "Mentioned in passing: a rewarding for weirwood supplied to Berechiah's Basilica in Bastion was not upheld."
+"p": false,
+"t": "A rewarding of 13 thrones to Ehud or Rumah's Redoubt for providing weirwood for Berechiah's Basilica in Bastion was not upheld (493-550)."
 },
 "Bregasland": {
 "p": false,
-"t": "Amberlain P. Black's oath that the Marchers will never abandon Bregasland was added to the Forge of Bonds, and a Marcher folk tale of battle in its fens was celebrated."
+"t": "Amberlain P. Black's oath that the Strong Reeds will never abandon Bregasland was added to the Forge of Bonds. William Guildernstern's slaying of Sigrun on Bregasland's battlefields was celebrated by the Marcher Assembly."
 },
 "Brocéliande": {
 "p": true,
-"t": "Mentioned in passing: not named directly, though Highborn judgements warned of the Vallorn's threat and the Heirs of Terunael."
+"t": "Mentioned in passing: the Highborn Assembly's warning about the Vallorn cites the Heirs of Terunael as corruption it has brought about."
 },
 "Casinea": {
 "p": false,
-"t": "Two assemblies warned that the Chapter of Naphtali's Capture, wielding a shield cover made in the name of Vengeance, is still active in Casinea."
+"t": "Two upheld statements warned that the Chapter of Naphtali's Capture, wielding a shield cover in the name of Vengeance, is still active in Casinea and recruits at Anvil."
 },
 "Feroz": {
 "p": false,
-"t": "Afarjasse and Oranseri lost the abandoned quality, but new commissions in Feroz cost four crowns a wain in labour until no region is impoverished. League bravos will also approach the Protectorate of Morajasse."
+"t": "An enacted mandate removed the abandoned quality from Afarjasse and Oranseri, but new commissions in Feroz will cost four crowns a wain in labour until no region is impoverished. League bravos will also reach out to the Protectorate of Morajasse."
 },
 "Forest of Ulnak": {
 "p": false,
-"t": "The last Great Forest Orcs still trapped in the Forest of Ulnak, in the Grove of Woe, were freed through Navarr and Imperial Orc efforts."
+"t": "The Courage Assembly recognised that the last Great Forest Orcs trapped in the Forest of Ulnak were freed from the Grove of Woe through the efforts of Navarr and Imperial Orc citizens."
 },
 "Hahnmark": {
 "p": true,
-"t": "Mentioned in passing: Lorenzo von Temeschwar's Legacies of Virtue were described as built from Hahnmark to Casinea."
+"t": "Mentioned in passing: Lorenzo von Temeschwar's Legacies of Virtue are described as built in territories from Hahnmark to Casinea."
 },
 "Holberg": {
 "p": true,
@@ -40950,75 +40950,75 @@
 },
 "Kallavesa": {
 "p": false,
-"t": "The Wintermark assembly celebrated the Hall of the Soturi, which will host the army to be raised in Kallavesa. Theodric Mooting's remains were recorded as laid to rest there."
+"t": "The Wintermark Assembly celebrated the Senate's commissioning of the Hall of the Soturi to host the army to be raised in Kallavesa. Theodric Mooting's drum was laid to rest in Kallavesa."
 },
 "Karsk": {
 "p": true,
-"t": "Mentioned in passing: not named on the page; the nearest reference is the Varushkan Assembly's statement that the Thule command Varushkan regions."
+"t": "Mentioned in passing: Karsk is not named; the only link is the Varushkan Assembly's general warning that the Thule command its regions."
 },
 "Liathaven": {
 "p": false,
-"t": "An enacted Marcher mandate creates an opportunity for the Marches to focus on conquering Liathaven from the Jotun once Bregasland is secure, and raised a Marcher expectation of first claim on it."
+"t": "An enacted Marcher mandate created an opportunity for the Marches to focus on conquering Liathaven from the Jotun once Bregasland is secure, with Marchers expecting first claim if the Senate assigns it."
 },
 "Madruga": {
 "p": false,
-"t": "After a Freeborn mandate, trade with the Marracossan exiles in Madruga will resume. The people of Madruga will resist any move against the exiles over the next ten years."
+"t": "Madruga's people will oppose any move against the Marracossan exiles for the next ten years as if it targeted their Freeborn neighbours. Gisli the Provider was called to inquisition following the magics upon Madruga."
 },
 "Mareave": {
 "p": true,
-"t": "Mentioned in passing: Bloodcrow Rasp was praised for securing Mareave as a territory for the Imperial Orcs."
+"t": "Mentioned in passing: Bloodcrow Rasp's vindication credits him with securing Mareave as a territory for the Imperial Orcs."
 },
 "Miaren": {
 "p": true,
-"t": "Mentioned in passing: Asthore Autumngale was called to inquisition over his time as Senator for Miaren."
+"t": "Mentioned in passing: a writ of inquisition calls Asthore Autumngale to account for his time as Senator for Miaren."
 },
 "Morrow": {
 "p": true,
-"t": "Mentioned in passing: Morrow is not named in the judgements recorded on this page."
+"t": "Mentioned in passing: Morrow is not named in any judgement; its link is only through the Urizen Assembly's judgements."
 },
 "Mournwold": {
 "p": false,
-"t": "Rebellion's Ridge was consecrated to Pride with true liao, imposing a two-rank penalty on personal resources in the Mourn for the season. The mine owners of the Mournwold will elect its next senator."
+"t": "Rebellion's Ridge was consecrated to Pride in memory of the Ore Hills Rebels; personal resources in the Mourn suffer a two-rank penalty this coming season, and the mine owners will elect its next senator. Hamma the Lame of Eversweet Orchard and Harry the Axe of Alderly were called to inquisition."
 },
 "Necropolis": {
 "p": false,
-"t": "The Highborn Assembly upheld a call to retrieve the fetter 'Sufference' from the Tomb of Aboshec. It is to be used to destroy the labyrinth spirit 'The Child of Faithless Grief' that threatens Necropolis."
+"t": "The Highborn Assembly called for Octavia of the Stream's Source to enter the Tomb of Aboshec to retrieve the fetter Sufference, so that the labyrinth spirit the Child of Faithless Grief can be destroyed."
 },
 "Ossium": {
 "p": true,
-"t": "Mentioned in passing: Bronimir, Senator for Ossium, was issued a writ of inquisition about mustering an army in two seasons."
+"t": "Mentioned in passing: Bronimir, Senator for Ossium, was issued a writ of inquisition over mustering an army in two seasons."
 },
 "Otkodov": {
 "p": true,
-"t": "Mentioned in passing: Otkodov is not named in the judgements recorded on this page."
+"t": "Mentioned in passing: Otkodov is not named; the only link is the Varushkan Assembly's warning that the Thule command its regions."
 },
 "Redoubt": {
 "p": true,
-"t": "Mentioned in passing: the territory is not named on the page, beyond a failed rewarding naming Ehud or Rumah's Redoubt."
+"t": "Mentioned in passing: Redoubt is not named in any judgement; its link is only through the Urizen Assembly's judgements."
 },
 "Reikos": {
 "p": false,
-"t": "The Highborn Assembly pledged that Great Forest Orcs wishing to settle in Reikos will be welcomed. Micah was rewarded 8 wains of weirwood for building the Navarri wayhouse Micah's Stand there."
+"t": "The Highborn Assembly pledged its chapters will assist Great Forest Orcs who wish to settle in Reikos, and Micah was rewarded 8 wains of weirwood for building the Navarri wayhouse Micah's Stand there. The Vigilance Assembly warned against accepting help from Llofir, which once held Tamarbode."
 },
 "Salt Flats of Sanath": {
 "p": true,
-"t": "Mentioned in passing: the Salt Flats of Sanath are not named in the judgements recorded on this page."
+"t": "Mentioned in passing: not named, though a rewarding notes Great Forest Orcs enslaved by the Druj were rescued from two territories with Karass aid."
 },
 "Sarangrave": {
-"p": true,
-"t": "Mentioned in passing: the Urizen assembly welcomed the Proffered Hand's work with the displaced Septs of Sarangrave."
+"p": false,
+"t": "The Urizen Assembly called on those in the Sarangrave to gather knowledge of Druj fear auras where safe, and welcomed the Proffered Hand to work with the displaced Septs of Sarangrave."
 },
 "Sarvos": {
 "p": false,
-"t": "The League assembly celebrated Sarvos as holding five of the Empire's twenty-three recorded spiritual sites, representing four Virtues. The Colossus of Sarvos was cited in Lorenzo's recognition."
+"t": "The League Assembly celebrated Sarvos as holding five of the Empire's twenty-three spiritual locations, representing four of the Seven Virtues."
 },
 "Semmerholm": {
 "p": true,
-"t": "Mentioned in passing: the Marshal of the Faith congratulated General Dame Aurum de Castellan, the Star of Semmerholm, on retirement."
+"t": "Mentioned in passing: retiring General Dame Aurum de Castellan is titled The Star of Semmerholm."
 },
 "Sermersuaq": {
 "p": false,
-"t": "A Writ of Consecration permanently consecrated the Beacons of Sermersuaq to Vigilance with true liao. The Wintermark assembly also said the Atalaq tradehall will need a mediator."
+"t": "A Writ of Consecration to permanently consecrate the Beacons of Sermersuaq to Vigilance with true liao was upheld 250-0. The Wintermark Assembly also called for a mediator at the Atalaq tradehall."
 },
 "Spiral": {
 "p": true,
@@ -41026,15 +41026,15 @@
 },
 "Tassato": {
 "p": false,
-"t": "A mandate urging Tassato's twin cities to court the twin cities of Leen failed (136-152). Instead, Aurelio Sanguineo Rezia di Tassato's mandate on Morajasse was enacted."
+"t": "A League mandate urging the twin cities of Tassato to reach out to Leen was not upheld (136-152)."
 },
 "Temeschwar": {
 "p": true,
-"t": "Mentioned in passing: Lorenzo von Temeschwar was recognised as an Exemplar of Pride by the Pride Assembly, and Vitore van Temeschwar was appointed Watcher of Ratibor's Torch."
+"t": "Mentioned in passing: the Pride Assembly recognised Lorenzo 'La Volpe' Macelliao von Temeschwar as an Exemplar of Pride, and Vitore van Temeschwar was appointed Watcher of Ratibor's Torch."
 },
 "The Barrens": {
 "p": false,
-"t": "The veto of the Last Battle Wayhouse's cession to the Karass failed, and a Prosperity mandate sent pilgrims to the Barrens to seek an opportunity to restore its people's rights. The Dawn assembly asked for the roads appraisal to restart."
+"t": "The veto of the cession of the Last Battle Wayhouse to the Karass failed, and the Dawn Assembly asked for the Barrens Roads appraisal to resume. A Prosperity mandate sends pilgrims with Tren Meals to the Barrens, producing an opportunity to restore the dignity, freedom and prosperity of its people."
 },
 "The Semmerlak": {
 "p": true,
@@ -41042,15 +41042,15 @@
 },
 "Therunin": {
 "p": true,
-"t": "Mentioned in passing: Highborn priests recalled the Pilgrims' Defiance in Therunin and the march there, and a rewarding cited growing dangers in Therunin."
+"t": "Mentioned in passing: Highborn statements recall the Pilgrims' Defiance in Therunin, and Micah's reward cites the growing dangers there."
 },
 "Tsirku": {
 "p": false,
-"t": "The Wintermark assembly named an unnamed region the Fractured Silence and the Great Pit Firefall. A Varushkan mandate to gather Tsirku's treasures passed but was not enacted."
+"t": "Wintermark named a scouted region of Tsirku the Fractured Silence and its Great Pit Firefall. A Varushkan mandate for northern explorers there was upheld but not enacted, and a Vigilance condemnation of the Whisper Gallery's agents in Tsirku was withdrawn."
 },
 "Volodmartz": {
 "p": false,
-"t": "A proposed reward for Varushkan Winter magicians who destroyed the Sumisev Peegel, a corrupted regio threatening the souls of Volodmartz, failed (463-558)."
+"t": "A rewarding for Auntie Armand Mariyavich Remislav for destroying the Cold Sun-corrupted regio Sumisev Peegel, which endangered Volodmartz, failed (463-558)."
 }
 }
 },
@@ -79428,61 +79428,61 @@
 }
 },
 "Deep when the river's high": {
-"d": "About twenty thousand Imperial troops (the Tusks, Strong Reeds, Bounders and Winter Sun) faced roughly thirty thousand Jotun alongside Mathilda Fisher's Yegarra. A cautious Imperial advance into Grey Fens was overwhelmed and pushed back into Ottermire. Despite Night magic, flooded fields and barricades, the Jotun stormed Ottery's western gates and the Imperials retreated south to Sallow in the Rushes. Nearly fifteen hundred Imperial soldiers and well over a thousand Jotun fell. Bregasland became a Jotun territory and Fisher declared herself Steward of Bregasland, though most Bregas rejected her. Imperial heroes could save the Greywaters from Ulfur executioners, and the Imperial Orcs could try to take Oath-Heart from Dillion Fisher.",
-"key": "34c7fc539237154a",
+"d": "Some twenty thousand Imperial troops (the Strong Reeds, Bounders, Tusks, the Imperial Orc Winter Sun and independent units) faced about thirty thousand Jotun and elfin knights from the Fields of Glory. A cautious Imperial advance into Grey Fens was stalled and turned back by the aggressive Jotun, led by the Mandowla's Roar and Mathilda Fisher's Yegarra. Despite Night magic, Spring magic and Bregas resistance, the Jotun stormed Ottery and the Imperials retreated south to Sallow. Nearly fifteen hundred Imperial soldiers died; the Jotun lost well over a thousand. Mathilda Fisher declared herself Steward of Bregasland, though most Bregas rejected her. Only the Rushes and Gravenmarch remain Imperial.",
+"key": "3efbfe09047c1446",
 "n": {
 "Imperial Orcs": {
 "p": false,
-"t": "The Winter Sun force-marched from Segura to bolster the Marchers but shared in the defeat and retreat to Sallow. Sinokenon named the Imperial Orcs as exemplars of Loyalty and offered them, through Archmage of Day Gralka, the chance to recover Oath-Heart from Dillion Fisher."
+"t": "The Winter Sun force-marched from Segura to support the Marchers and was driven back with them; separately, the eternal Sinokenon named the Imperial Orcs the people to recover Oath-Heart from Dillion Fisher, passing the conjunction's location to Gralka, the Archmage of Day."
 },
 "Jotun": {
 "p": false,
-"t": "Jotun armies led by the Mandowla's Roar overwhelmed the Imperials in Grey Fens and Ottermire, stormed Ottery and conquered Bregasland, though they lost well over a thousand warriors. They are now offering the Bregas the Choice in the name of their puppet Steward, Mathilda Fisher."
+"t": "Jotun armies, with the Mandowla's Roar at the fore, overwhelmed the Imperials and took Ottermire, making Bregasland a Jotun territory at a cost of well over a thousand casualties; they sent Ulfur to make an example of House Greywater."
 },
 "The Brass Coast": {
 "p": true,
-"t": "Mentioned in passing: the Winter Sun's general said their Brass Coast allies must rest as the orcs left Segura to march north."
+"t": "Mentioned in passing: the Winter Sun's general said their Brass Coast allies and friends must now rest as the army left Segura."
 },
 "The Marches": {
 "p": false,
-"t": "The Marches lost Bregasland to the Jotun after the Tusks, Strong Reeds and Bounders were driven out of Grey Fens and Ottermire, leaving many Bregas as thralls, in hiding or as refugees. Some households have sided with Mathilda Fisher, while House Greywater plans to resist."
+"t": "Marcher armies lost Grey Fens and Ottermire and nearly fifteen hundred soldiers were left behind, while Bregas folk faced the Choice, fled south or hid; Mathilda Fisher's claim to be Steward was largely given short shrift."
 },
 "Varushka": {
 "p": true,
-"t": "Mentioned in passing: Varushka is not directly named in this account of the Bregasland fighting."
+"t": "Mentioned in passing: Varushka is not named in this report; it is attached only through its hold on Ossium."
 }
 },
-"o": "In Summer 384YE the Marcher armies and the Imperial Orcs' Winter Sun tried to drive the Jotun out of Bregasland but were beaten back through Grey Fens and defeated at Ottery, losing Ottermire and with it the territory. Two Sentinel Gate conjunctions were also offered: one to protect House Greywater's resistance and one to recover the shield Oath-Heart.",
+"o": "In Summer 384YE the Imperial campaign to retake Bregasland failed: Jotun forces drove the Marcher and Imperial Orc armies out of Grey Fens, won the Battle of Ottery and took Ottermire, leaving Bregasland a Jotun territory. Two Sentinel Gate conjunctions were offered, one to save House Greywater and one to recover the shield Oath-Heart.",
 "r": {
 "Bregasland/Gravenmarch": {
 "p": false,
-"t": "Gravenmarch stays in Imperial hands, and many displaced Bregas have moved there and been grudgingly taken in."
+"t": "Gravenmarch remained in Imperial hands, and Bregas who moved south were grudgingly taken in by the Marchers there."
 },
 "Bregasland/Grey Fens": {
 "p": false,
-"t": "The first clash took place among the dead pools of Grey Fens, where the Imperial advance stalled and was driven out. If House Greywater escapes there to wage a guerrilla campaign, Grey Fens will hold allied insurgents working for the Empire."
+"t": "The Imperial advance into Grey Fens stalled and was pushed out entirely; a few smaller households sided with Fisher, and House Greywater hoped to flee into its depths to wage a guerrilla campaign if the Empire bought them time."
 },
 "Bregasland/North Fens": {
 "p": false,
-"t": "The Jotun assault struck south out of North Fens, and a few smaller households there have thrown in their lot with Mathilda Fisher."
+"t": "The Jotun struck south out of North Fens, and a few smaller North Fen households chose to support Mathilda Fisher as Steward."
 },
 "Bregasland/Ottermire": {
 "p": false,
-"t": "Ottermire saw the decisive Battle of Ottery, where the Jotun smashed the western gates and took the region, turning its protective mists against the Empire. A conjunction to the Greywater estate there offers a chance to stop the Ulfur sent to execute the household."
+"t": "Ottermire saw the Battle of Ottery, where the Jotun smashed the town's gates and took the region, and a conjunction opened to the Greywater estate there to intercept the Ulfur."
 },
 "Bregasland/The Rushes": {
 "p": false,
-"t": "The beaten Imperial armies retreated past Sabbey's Mound to Sallow in the Rushes, which remains Imperial and has taken in Bregas refugees."
+"t": "Protected by Imperial enchantment, the Rushes became the refuge of the retreating armies at Sallow and of fleeing Bregas, and remained in Imperial hands."
 }
 },
 "t": {
 "Bregasland": {
 "p": false,
-"t": "Bregasland fell to the Jotun when Ottermire was lost, and Mathilda Fisher proclaimed herself its Steward. The Rushes and Gravenmarch remain in Imperial hands and a sizeable Marcher population stays on under occupation."
+"t": "With Ottermire lost, Bregasland fell to the Jotun, leaving only the Rushes and Gravenmarch in Imperial hands, and it can no longer be enchanted with Dripping Echoes of the Fen from Anvil."
 },
 "Hordalant": {
 "p": true,
-"t": "Mentioned in passing: the Jotun broke Ottery's gates with a rune-carved tree trunk apparently carried all the way from Hordalant."
+"t": "Mentioned in passing: the Jotun broke Ottery's western gates with a rune-carved tree trunk apparently brought all the way from Hordalant."
 },
 "Mitwold": {
 "p": true,
@@ -79490,15 +79490,15 @@
 },
 "Ossium": {
 "p": true,
-"t": "Mentioned in passing: Ossium is not directly named in this account."
+"t": "Mentioned in passing: Ossium is not named in this report."
 },
 "Segura": {
 "p": true,
-"t": "Mentioned in passing: the Winter Sun made its long, enchanted march north from Segura to join the fighting in Bregasland."
+"t": "Mentioned in passing: the Winter Sun began its long, enchanted march north to Bregasland from Segura."
 },
 "Upwold": {
 "p": true,
-"t": "Mentioned in passing: Upwold wood shipped along the Otterway was used to build barricades and spikes around Ottery."
+"t": "Mentioned in passing: Upwold wood brought along the Otterway from Odd's End was used to build barricades and spikes around Ottery."
 }
 }
 },
