@@ -24,7 +24,7 @@ on:
         description: "Effort: low, medium or high"
         default: "high"
       scope:
-        description: "verify: sample (the hand-reviewed records), or types and a share, e.g. recap,fight or event:0.25. collect: the batch id"
+        description: "verify: sample (the hand-reviewed records), or types and a share, e.g. recap,fight or event:0.25, or the newest up to a cost in dollars, e.g. event:newest:6. collect: the batch id"
         default: "sample"
 
 permissions:
