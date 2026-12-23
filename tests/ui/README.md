@@ -173,3 +173,11 @@ The page exposes `window.__atlas` for these scripts: `view(k, cx, cy)`, `setSeas
   for which territory it was round: section 129 checks six whose place text names a second territory.
 - Some loads never reach the test tool's "network idle", though the page has fetched everything within three seconds. The
   scripts wait for it for six seconds at most, then carry on: a section that "stopped" there said nothing about the page.
+- Counts on a neighbour's land were read off screenshots of the latest season only. Section 133 now steps through every
+  season on a phone and a computer and asks the page where each count went (`labels()` in `window.__atlas`). A count can
+  be on its own land and still look like someone else's, beside another nation's name: look for that in the screenshots.
+- Sizes were only looked at in screenshots, where small text is easy to excuse: section 134 measures the key's rows and
+  the counts' digits on a laptop and a big screen. Section 132 checks that what's on screen sharpens first after a pinch,
+  135 that Back to a place brings the map to it (explore.js had said so as "off the map view": read its problems even when
+  every page looks right),
+  13 that a phone's closed sheet is empty and opens the same, 14 that late text never touches the map.

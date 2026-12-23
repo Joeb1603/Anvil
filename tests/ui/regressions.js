@@ -45,6 +45,15 @@
 //   #129 a fight lights up, and is listed under, the territory it was in, not a neighbour its place text mentions
 //   #130 in the dark theme, names on the vallorn's land and on the lands beyond the Empire stand out
 //   #131 land the Empire holds without a nation isn't called an Imperial nation
+// and from the last known small faults:
+//   #132 after a pinch, what's on screen is sharp before the part of the map beyond the screen is drawn, and the picture
+//        in use is never left as that first one
+//   #133 each nation's event count is on its own land, every season, on a phone and a computer
+//   #134 on a computer, the key's rows and the count numbers are big enough to read
+//   #135 going Back to a place whose page was left for one far off brings the map back to it too
+//   #12  the quick repack of the summaries is tests/repack.py
+//   #13  a phone's closed sheet isn't built until it opens, and then says the same as one built at once
+//   #14  summaries that arrive late change the text, not the map, and leave the reader's place
 //   cd map && python3 -m http.server 8767 &      then      node tests/ui/regressions.js <outdir> [port] [issues, e.g. 1,4]
 // Writes <outdir>/<issue>_<NN>_<name>.png and <outdir>/report.json (each issue's problems and screenshots); a run that
 // stops early has no report. Exits non-zero if anything fails. Read the screenshots: the checks can't see everything.
@@ -795,6 +804,67 @@ const report = {};
   await section(131, 'Imperial land with no nation', async ({ open, shot, fail }) => {
     const p = await open(DESKTOP); await p.click('#tab-holders'); await p.locator('#pbody .row', { hasText: 'no nation assigned' }).first().click(); await p.waitForTimeout(700); await p.locator('#nkey button', { hasText: 'no nation assigned' }).click(); await p.waitForTimeout(900); await shot(p, 'picked');
     const t = await p.locator('#pbody .holder').first().innerText(); if (t.trim() !== 'Imperial land') fail(`it's called "${t}"`); await p.fill('#q', 'the empire'); await p.waitForTimeout(500); await shot(p, 'search'); if (/no nation assigned\)?\s*Imperial nation/.test(await p.locator('#results').innerText())) fail('search calls it an Imperial nation');
+  });
+
+  await section(132, 'sharp soon after a pinch', async ({ open, shot, fail }) => {
+    const p = await open(PHONE), cdp = await p.context().newCDPSession(p), m = await p.locator('#map').boundingBox(), cx = m.x + m.width / 2, cy = m.y + m.height / 2;
+    await p.waitForFunction(() => document.querySelector('.bake[data-ready]')); const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
+    // every picture shown from the moment the fingers lift: how zoomed it is, and whether it's only what's on screen
+    await p.evaluate(() => { window.__seen = []; addEventListener('touchend', () => { const { painter, st } = window.__atlas; let last = painter.front; const f = () => { const c = painter.front; if (c !== last || c.view.k !== (window.__k || 0)) { last = c; window.__k = c.view.k; window.__seen.push([c.view.k === st.k, !!c.view.quick]); } requestAnimationFrame(f); }; f(); }, { once: true, capture: true }); });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    await touch('touchStart', [[cx - 40, cy], [cx + 40, cy]]); for (let i = 1; i <= 20; i++) await touch('touchMove', [[cx - 40 - 4 * i, cy], [cx + 40 + 4 * i, cy]]); await touch('touchEnd', []);
+    await p.waitForFunction(() => window.__atlas.painter.front.view.k === window.__atlas.st.k, null, { timeout: 15000 }); await shot(p, 'first_sharp');
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await p.waitForFunction(() => document.querySelector('.bake[data-ready]'), null, { timeout: 15000 }); await p.waitForTimeout(400); await shot(p, 'finished');
+    // pinched again while that first picture is the one on screen: the next must be drawn out of sight, not over it
+    await p.evaluate(() => { const { painter } = window.__atlas; window.__over = 0; let c = null, v = null; const f = () => { if (painter.front === c && c.view !== v) window.__over++; c = painter.front; v = c.view; requestAnimationFrame(f); }; f(); });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    for (const [d0, d1] of [[120, 60], [60, 110], [110, 70]]) { await touch('touchStart', [[cx - d0, cy], [cx + d0, cy]]); for (let i = 1; i <= 12; i++) { const d = d0 + (d1 - d0) * i / 12; await touch('touchMove', [[cx - d, cy], [cx + d, cy]]); } await touch('touchEnd', []);
+      await p.waitForFunction(() => { const { painter, st } = window.__atlas; return painter.front.view.quick && painter.front.view.k === st.k; }, null, { timeout: 15000, polling: 'raf' }).catch(() => fail('no quick picture after pinching again')); }
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await p.waitForFunction(() => document.querySelector('.bake[data-ready]'), null, { timeout: 15000 }); await p.waitForTimeout(400); await shot(p, 'again');
+    const over = await p.evaluate(() => window.__over); if (over) fail(`the picture on screen was drawn over ${over} time(s) after pinching again`);
+    const seen = await p.evaluate(() => window.__seen), end = await p.evaluate(() => !!window.__atlas.painter.front.view.quick);
+    if (!seen.some(([sharp, quick]) => sharp && quick)) fail(`what's on screen wasn't drawn first: ${JSON.stringify(seen)}`); if (end) fail('the map is left as the picture that stops at the edges of the screen');
+  });
+
+  await section(133, 'counts on their own land', async ({ open, shot, fail }) => {
+    for (const [name, dev, most] of [['phone', PHONE, 6], ['desktop', { viewport: { width: 1280, height: 800 } }, 3]]) { const p = await open(dev); if (dev === PHONE) await sheetTo(p, 'closed'); await p.waitForTimeout(500);
+      const bad = await p.evaluate(async () => { const A = window.__atlas, out = []; for (let s = 0; s < 49; s++) { A.setSeason(s); await new Promise(f => setTimeout(f, 15)); for (const x of A.labels().nations) if (x.prim && x.count === 'other') out.push(`${x.id} in season ${s}`); } return out; });
+      if (bad.length > most || bad.some(x => /^(The League|Urizen|Highguard)/.test(x))) fail(`${name}: counts on someone else's land: ${bad.join(', ')}`); await p.waitForTimeout(900); await shot(p, name); }
+  });
+
+  await section(134, 'readable on a computer', async ({ open, shot, fail }) => {
+    for (const viewport of [{ width: 1280, height: 720 }, { width: 1920, height: 1080 }]) { const p = await open({ viewport }); await p.waitForTimeout(600); await shot(p, viewport.width);
+      const r = await p.evaluate(() => { const px = e => parseFloat(getComputedStyle(e).fontSize), t = [...document.querySelectorAll('.mark text')].filter(e => e.getBoundingClientRect().width), s = document.getElementById('map').getScreenCTM().a * window.__atlas.st.k; return { row: px(document.querySelector('.nkey button')), count: Math.min(...t.map(e => parseFloat(e.style.fontSize) * s)), key: document.querySelector('.nkey').getBoundingClientRect().width }; });
+      if (r.row < 14 || r.key > 240) fail(`${viewport.width}: key rows ${r.row}px in a key ${Math.round(r.key)}px wide`); if (r.count < 7) fail(`${viewport.width}: a count's number is ${r.count.toFixed(1)}px`); }
+  });
+
+  await section(13, 'the closed sheet waits', async ({ open, shot, fail }) => {
+    const text = p => p.evaluate(() => document.getElementById('pbody').textContent), size = p => p.evaluate(() => document.getElementById('pbody').querySelectorAll('*').length);
+    for (const hash of ['', '#s=388YE%20Autumn&t=Reikos', '#s=385YE%20Summer&t=Holberg']) { const p = await open(PHONE, URL0 + hash); if (await p.evaluate(() => document.getElementById('panel').dataset.sheet) !== 'closed') await sheetTo(p, 'closed'); await p.reload(); await p.waitForTimeout(1500);
+      if (await p.evaluate(() => document.getElementById('panel').dataset.sheet) === 'closed') { await p.tap('#next').catch(() => {}); await p.tap('#prev').catch(() => {}); await p.waitForTimeout(500); const n = await size(p); if (n > 0 && !hash) fail(`${n} things are in the closed sheet`); }
+      await sheetTo(p, 'half'); await p.waitForTimeout(500); await shot(p, `opened_${hash.split('t=')[1] || 'season'}`); const got = await text(p); for (const b of ['#prev', '#next']) { await p.tap(b); await p.waitForTimeout(400); }
+      if (got.length < 100 || got !== await text(p)) fail(`${hash || 'the season'}: the opened sheet says something else than one built at once`);
+      // where the reader was survives closing the sheet, stepping a season there and back is a new page
+      await p.evaluate(() => { document.getElementById('pbody').scrollTop = 60; }); const at = await p.evaluate(() => document.getElementById('pbody').scrollTop); await sheetTo(p, 'closed'); await sheetTo(p, 'half'); await p.waitForTimeout(300);
+      if (Math.abs(at - await p.evaluate(() => document.getElementById('pbody').scrollTop)) > 2) fail(`${hash || 'the season'}: closing and opening the sheet lost the reader's place`);
+      const f = await p.$('#pbody details:not([open]) > summary:visible'); if (f) { await f.tap(); await p.waitForTimeout(300); if ((await f.evaluate(e => e.parentElement.textContent.length - e.textContent.length)) < 5) fail(`${hash || 'the season'}: "${await f.textContent()}" opens empty`); await shot(p, `fold_${hash.split('t=')[1] || 'season'}`); } }
+  });
+
+  await section(14, 'late text leaves the map alone', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP); let go; const gate = new Promise(f => { go = f; }); await p.route(/summaries\/(index|s\d+)\.json|(place|season|fight|town)_summaries\.json/, async r => { await gate; await r.continue(); });
+    await p.goto('about:blank'); await p.goto(URL0 + '#s=388YE%20Autumn&t=Reikos'); await p.waitForTimeout(2500); const before = await p.evaluate(() => { window.__muts = 0; new MutationObserver(x => { window.__muts += x.length; }).observe(document.getElementById('map'), { subtree: true, childList: true, attributes: true, characterData: true }); const b = document.getElementById('pbody'); b.scrollTop = 40; return [b.scrollTop, b.textContent.length]; });
+    await shot(p, 'before'); go(); await p.waitForTimeout(1500); await shot(p, 'after'); const after = await p.evaluate(() => [document.getElementById('pbody').scrollTop, document.getElementById('pbody').textContent.length, window.__muts]);
+    if (after[1] <= before[1]) fail(`no text arrived (${before[1]} characters, then ${after[1]})`); if (after[2]) fail(`the map changed ${after[2]} times`); if (after[0] !== before[0]) fail(`the reader was moved from ${before[0]} to ${after[0]}`);
+  });
+
+  await section(135, 'Back brings the map too', async ({ open, shot, fail }) => {
+    // how much of the picked place shows in the open part of the map
+    const seen = p => p.evaluate(() => { const A = window.__atlas, [ax, ay, aw, ah] = A.viewArea();
+      const t = A.st.sel, r = window.__ATLAS__.territories.find(x => x.name === t.t).regions.find(x => x.name === t.r), [cx, cy] = r.centre, x = cx * A.st.k + A.st.x, y = cy * A.st.k + A.st.y; return [t.r, x > ax && x < ax + aw && y > ay && y < ay + ah]; });
+    for (const [name, dev] of [['phone', PHONE], ['desktop', DESKTOP]]) for (const how of ['link', 'gesture']) { if (how === 'gesture' && dev !== PHONE) continue;
+      const p = await open(dev); await search(p, 'The Chase', 'Region'); await search(p, 'Woodbury', 'Region'); await shot(p, `${name}_${how}_away`);
+      if (how === 'link') await tap(p, p.locator('#pbody .back')); else await p.goBack(); await p.waitForTimeout(1300); await shot(p, `${name}_${how}_back`);
+      const [r, ok] = await seen(p); if (r !== 'The Chase' || !ok) fail(`${name}, ${how}: back at ${r}, ${ok ? 'in' : 'out of'} view`); }
   });
 
   await b.close();

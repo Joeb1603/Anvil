@@ -203,6 +203,10 @@ a { color: var(--accent); }
 .nkey .sw { width: 12px; height: 12px; }
 .nkey .nkrow { display: flex; align-items: center; gap: 5px; font-size: .76rem; white-space: nowrap; }
 @media (pointer: coarse) { .nkey button, .nkey summary { min-height: 24px; } .nkey .nk { max-height: min(306px, var(--room, 42vh)); } }  /* room for a fingertip, and still every Imperial nation at once */
+@media (min-width: 861px) and (pointer: fine) {  /* a computer: text the size of the rest of the page */
+  .nkey { font-size: .92rem; } .nkey button, .nkey .nkrow { font-size: .88rem; line-height: 1.25; gap: 7px; padding: 1.5px 0; white-space: normal; } .nkey .nk { width: 192px; } .nkey button .nkn { font-size: .85rem; }
+  .nkey .nkg { font-size: .8rem; } .nkey .nkc { width: 17px; height: 17px; font-size: .72rem; } .nkey .sw { width: 14px; height: 14px; } .nkey .nk { max-height: 290px; }
+}
 .sw.sea { background: var(--sea); } .sw.void { background: var(--void); } .sw.far { background: var(--far); }
 .flegend span { display: flex; align-items: center; gap: 7px; }
 .flegend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; }
@@ -907,16 +911,18 @@ function init(D) {
   const regOrder = [...allRegions.filter(a => a.t.imperial), ...allRegions.filter(a => !a.t.imperial)];  // Imperial names first
   const shortName = id => (H[id] ? H[id].name : id).replace(/\s*\(.*\)$/, "");
   const pool = [];
+  // their size: small on a phone's map, larger on a computer's, where there's room and the reader sits further away
+  const markU = l => (Math.min(l.cw, l.ch) < 520 ? 0.7 : 1) * (coarse.matches || l.cw < 700 ? 1 : 1.2);
   const markR = (n, u) => (5.5 + Math.sqrt(n) * 1.05) * u;  // count circles: small, growing gently
   const natMarks = [];
   const regMarks = [];
   const regMark = i => { while (regMarks.length <= i) { const g = el("g", { class: "mark" }, gMark), m = { g, c: el("circle", {}, g), t: el("text", {}, g) };
     g.addEventListener("click", () => { leaveList(); select(m.t0, m.r0, false, true); }); regMarks.push(m); } return regMarks[i]; };
   const coarse = matchMedia("(pointer: coarse)"); let px1 = 1, labelReport = null;  // labelReport: what the last labels() did, for checks  // one screen pixel in map units, as of the last paint
-  const showMark = (g, x, y, n, u) => { const rr = markR(n, u); g.c.setAttribute("cx", x); g.c.setAttribute("cy", y); g.c.setAttribute("r", rr);
+  const showMark = (g, x, y, n, u, digits = u) => { const rr = markR(n, u); g.c.setAttribute("cx", x); g.c.setAttribute("cy", y); g.c.setAttribute("r", rr);
     let hit = g.g.querySelector(".hit"); if (!hit) { hit = document.createElementNS("http://www.w3.org/2000/svg", "circle"); hit.setAttribute("class", "hit"); g.g.prepend(hit); }
     hit.setAttribute("cx", x); hit.setAttribute("cy", y); hit.setAttribute("r", coarse.matches ? Math.max(rr, 16 * px1) : rr);  // at least 32px across to a finger
-    g.t.setAttribute("x", x); g.t.setAttribute("y", y); g.t.textContent = n; g.t.style.fontSize = 9 * u + "px"; g.g.style.display = ""; };
+    g.t.setAttribute("x", x); g.t.setAttribute("y", y); g.t.textContent = n; g.t.style.fontSize = 9 * digits + "px"; g.g.style.display = ""; };
   const natMark = i => { while (natMarks.length <= i) { const g = el("g", { class: "mark" }, gMark), m = { g, c: el("circle", {}, g), t: el("text", {}, g) };
     g.addEventListener("click", () => { leaveList(); pickNation(m.id, "map"); }); natMarks.push(m); } return natMarks[i]; };
   const natLabel = i => { while (pool.length <= i) pool.push(el("text", { class: "nlabel" }, gNat)); return pool[i]; };
@@ -1101,7 +1107,7 @@ function init(D) {
   let paintedZoom = null;
   function paint() {
     paintedZoom = st.k;
-    const pu = unit(), pmu = pu * (Math.min(layout().cw, layout().ch) < 520 ? 0.7 : 1); px1 = pu; if (phone()) viewArea();  // read the layout once, before any writes (reading it between writes forces a relayout each time)
+    const pu = unit(), pmu = pu * markU(layout()); px1 = pu; if (phone()) viewArea();  // read the layout once, before any writes (reading it between writes forces a relayout each time)
     applyEra();
     for (const c of cells) {
       if (c.t.sea) continue;
@@ -1183,7 +1189,7 @@ function init(D) {
     const u = unit(), scale = 1 / u, placed = [], mode = lab(), selT = st.sel && st.sel.t;
     const free = b => !placed.some(q => b.x < q.x + q.w && q.x < b.x + b.w && b.y < q.y + q.h && q.y < b.y + b.h);
     const box = (x, y, w, hh) => ({ x: x * scale - w / 2, y: y * scale - hh / 2, w, h: hh });
-    const mu = Math.min(layout().cw, layout().ch) < 520 ? 0.7 : 1, va = visArea(scale);  // smaller counts on small maps
+    const mu = markU(layout()), va = visArea(scale);  // smaller counts on small maps
     const vmin = Math.min(va.fx1 - va.fx0, va.fy1 - va.fy0);
     // names keep to the visible map and off the controls drawn over it (and off the Great Sinkhole's name)
     placed.push(...va.obs);
@@ -1247,28 +1253,41 @@ function init(D) {
       return null;
     }
     // An event count beside its name (bb, label frame; zero size for a count on its own at that point): below,
-    // right, above or left, then the corners, then a step further out; the first spot that is free, on screen
-    // and over the name's own land, or failing that the first free one. Returns whether it is over its own land.
-    function placeMark(g, bb, n, k, rings, usual = false) {
-      const rr = markR(n, 1) * k, d = 1.5, cx = bb.x + bb.w / 2, cy = bb.y + bb.h / 2;
-      const L = bb.x - rr - d - 1, R = bb.x + bb.w + rr + d + 1, T = bb.y - rr - d, B = bb.y + bb.h + rr + d, step = 2 * rr + d;
-      const sp = bb.w
-        ? [[cx, B], [R, cy], [cx, T], [L, cy], [R - rr, B], [L + rr, B], [R - rr, T], [L + rr, T], [cx, B + step], [cx, T - step], [R + step, cy], [L - step, cy]]
-        : [[cx, cy], [cx, cy + step], [cx, cy - step], [cx + step, cy], [cx - step, cy]];
-      const ok = (usual ? sp.slice(0, 1) : sp).map(([x, y]) => ({ x, y, b: { x: x - rr, y: y - rr, w: 2 * rr, h: 2 * rr } })).filter(p => inVis(p.b) && free(p.b));
-      if (usual && !(ok.length && rings && inRings(rings, ok[0].x / scale, ok[0].y / scale))) return null;
-      let own = rings && ok.find(p => inRings(rings, p.x / scale, p.y / scale));
-      if (!own && rings && !usual) {  // further out over its own land on screen, nearest to the name first
-        const [rx0, ry0, rx1, ry1] = ringsBox(rings), x0 = Math.max(rx0, va.x0), x1 = Math.min(rx1, va.x1), y0 = Math.max(ry0, va.y0), y1 = Math.min(ry1, va.y1), far = [];
-        if (x1 > x0 && y1 > y0) for (let i = 0; i <= 7; i++) for (let j = 0; j <= 7; j++) { const X = (x0 + (x1 - x0) * (i + 0.5) / 8) * scale, Y = (y0 + (y1 - y0) * (j + 0.5) / 8) * scale;
-          const p = { x: X, y: Y, b: { x: X - rr, y: Y - rr, w: 2 * rr, h: 2 * rr } };
-          if (inRings(rings, X / scale, Y / scale) && inVis(p.b) && free(p.b)) far.push(p); }
-        far.sort((p, q) => Math.hypot(p.x - cx, p.y - cy) - Math.hypot(q.x - cx, q.y - cy));
-        if (far.length && Math.hypot(far[0].x - cx, far[0].y - cy) < 6 * rr + bb.w) own = far[0];
+    // right, above or left, then the corners, then a step further out, at full size and then a little smaller, then
+    // anywhere near over its own land: the first spot that is free, on screen and with most of the circle over the
+    // name's own land (`rings`). Failing
+    // that another block of the same power's land (`alt`), then half over its own land,
+    // then the first free spot. Returns whether it is over its own land.
+    function placeMark(g, bb, n, k, rings, usual = false, alt = []) {
+      const cx = bb.x + bb.w / 2, cy = bb.y + bb.h / 2;
+      // how much of a circle is over these rings: its middle and eight points most of the way to its edge
+      const over = (rs, x, y, rr) => { let c = inRings(rs, x / scale, y / scale) ? 1 : 0; if (!c) return 0;
+        for (let i = 0; i < 8; i++) if (inRings(rs, (x + 0.75 * rr * Math.cos(i * Math.PI / 4)) / scale, (y + 0.75 * rr * Math.sin(i * Math.PI / 4)) / scale)) c++; return c / 9; };
+      const spot = (x, y, rr) => ({ x, y, b: { x: x - rr, y: y - rr, w: 2 * rr, h: 2 * rr } }), open = p => inVis(p.b) && free(p.b), MOST = 0.85;
+      const around = rr => { const d = 1.5, L = bb.x - rr - d - 1, R = bb.x + bb.w + rr + d + 1, T = bb.y - rr - d, B = bb.y + bb.h + rr + d, step = 2 * rr + d;
+        return (bb.w ? [[cx, B], [R, cy], [cx, T], [L, cy], [R - rr, B], [L + rr, B], [R - rr, T], [L + rr, T], [cx, B + step], [cx, T - step], [R + step, cy], [L - step, cy]]
+          : [[cx, cy], [cx, cy + step], [cx, cy - step], [cx + step, cy], [cx - step, cy]]).map(([x, y]) => spot(x, y, rr)); };
+      // spots over land on screen, nearest to the name first, no further from it than `reach`
+      const near = p => Math.hypot(Math.max(bb.x - p.x, 0, p.x - bb.x - bb.w), Math.max(bb.y - p.y, 0, p.y - bb.y - bb.h));
+      const across = (rs, rr, reach) => { const [rx0, ry0, rx1, ry1] = ringsBox(rs), x0 = Math.max(rx0 * scale, va.x0 * scale, bb.x - reach), x1 = Math.min(rx1 * scale, va.x1 * scale, bb.x + bb.w + reach), y0 = Math.max(ry0 * scale, va.y0 * scale, bb.y - reach), y1 = Math.min(ry1 * scale, va.y1 * scale, bb.y + bb.h + reach), out = [];
+        if (x1 > x0 && y1 > y0) { const nx = Math.min(16, Math.ceil((x1 - x0) / 3)), ny = Math.min(16, Math.ceil((y1 - y0) / 3));
+          for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const p = spot(x0 + (x1 - x0) * (i + 0.5) / nx, y0 + (y1 - y0) * (j + 0.5) / ny, rr); if (open(p)) out.push(p); } }
+        return out.filter(p => near(p) <= reach).sort((p, q) => near(p) - near(q)); };
+      const put = (p, k2, where) => { placed.push(p.b); showMark(g, p.x / scale, p.y / scale, n, u * k2, u * k); return where; };
+      const rr = markR(n, 1) * k, sp = around(rr);
+      if (usual) return open(sp[0]) && rings && over(rings, sp[0].x, sp[0].y, rr) >= MOST ? put(sp[0], k, "own") : null;
+      const ok = sp.filter(open);
+      if (rings) {
+        const good = (rs, r) => p => over(rs, p.x, p.y, r) >= MOST, tight = 0.85;
+        // beside its name even if a little smaller, before full size further off, where it could pass for another name's
+        const r2 = rr * tight; let own = ok.find(good(rings, rr)); if (own) return put(own, k, "own");
+        own = around(r2).filter(open).find(good(rings, r2)); if (own) return put(own, k * tight, "own");
+        own = across(rings, rr, 6 * rr).find(good(rings, rr)); if (own) return put(own, k, "own");
+        own = across(rings, r2, 6 * rr).find(good(rings, r2)); if (own) return put(own, k * tight, "own");
+        const far = alt.flatMap(rs => across(rs, r2, 9 * rr).filter(good(rs, r2)).slice(0, 1)).sort((p, q) => near(p) - near(q))[0]; if (far) return put(far, k * tight, "own block");
+        const half = [...ok, ...across(rings, rr, 6 * rr)].map(p => [over(rings, p.x, p.y, rr), p]).filter(x => x[0]).sort((a, c) => c[0] - a[0])[0]; if (half) return put(half[1], k, "part");
       }
-      if (!ok.length && !own) return null;
-      const at = own || ok[0];
-      placed.push(at.b); showMark(g, at.x / scale, at.y / scale, n, u * k); return own ? "own" : "other";
+      return ok.length ? put(ok[0], k, "other") : null;
     }
 
     // Counts for several names: first every count that can go in its usual spot (under its name, over its own
@@ -1280,7 +1299,7 @@ function init(D) {
       return left;
     }
     function otherMarks(items) {  // round two
-      for (const it of items) { const g = it.g(); const w = placeMark(g, it.bb, it.n, it.k, it.rings); if (w) it.done(g, w); else { it.undo(); it.done(null, "none"); } }
+      for (const it of items) { const g = it.g(); const w = placeMark(g, it.bb, it.n, it.k, it.rings, false, it.alt); if (w) it.done(g, w); else { it.undo(); it.done(null, "none"); } }
     }
     const placeMarks = items => otherMarks(usualMarks(items));
 
@@ -1304,7 +1323,7 @@ function init(D) {
       // then further over their own land for room
       const at = new Map(), counts = [];  // where each power is already named (label frame)
       let later = [];
-      const countItems = () => counts.splice(0).map(({ b, bb, rep }) => ({ bb, n: natCount(b.id, st.s), k: mu, rings: b.rings,
+      const countItems = () => counts.splice(0).map(({ b, bb, rep }) => ({ bb, n: natCount(b.id, st.s), k: mu, rings: b.rings, alt: shown.filter(x => x.id === b.id && x !== b).map(x => x.rings),
         g: () => natMark(nm++), undo: () => nm--, done: (g, where) => { if (g) g.id = b.id; rep.count = where; } })).filter(it => it.n);
       for (const b of order) {
         if (counts.length && first.get(b.id) !== b) later = usualMarks(countItems());  // main names done: counts in their usual spots
@@ -1568,7 +1587,7 @@ function init(D) {
       // A pure pan moves the existing layer. Names scroll with the land and keep their positions.
       if (paintedZoom !== st.k) paint();
       else { refreshTip(); toHash(); }
-    }, 90);
+    }, painter.on && !ptrs.size && !gliding ? 40 : 90);  // a phone shows a stretched picture until this has run
   };
   let moveFrame = 0;
   // While fingers move the map, the browser slides and stretches the map it has already drawn, as a picture, and
@@ -1582,7 +1601,7 @@ function init(D) {
   // Fingers and camera moves only slide and stretch the canvases. Whenever the map changes, or has moved far, new
   // ones are drawn from the live map's shapes and styles in slices of a few milliseconds that stop for a finger, and
   // swapped in when finished. Until the first is ready, or if anything goes wrong, the live map shows as usual.
-  const painter = { on: false, dead: !matchMedia("(pointer: coarse)").matches, gen: 1, listGen: 0, list: null, job: null, timer: 0, front: null, under: null, spare: null, wrap: null, fade: null };
+  const painter = { on: false, dead: !matchMedia("(pointer: coarse)").matches, gen: 1, listGen: 0, list: null, job: null, timer: 0, front: null, under: null, spare: null, quick: null, wrap: null, fade: null };
   const SLICE = 8, chan = new MessageChannel(); chan.port1.onmessage = () => paintSlice();
   const startLayer = () => { if (layer) return;
     const b = svgRect || (svgRect = svg.getBoundingClientRect());
@@ -1735,10 +1754,18 @@ function init(D) {
     if (needs() & 1) {
       // as much past each edge as fits in memory at full sharpness, up to a third of a screen
       const pad = Math.max(0.08, Math.min(0.34, (Math.sqrt(MAXPX / (b.width * b.height)) / dpr - 1) / 2)), fine = Math.min(dpr, Math.sqrt(MAXPX / (b.width * b.height)) / (1 + 2 * pad));
+      // after a zoom the picture on screen is stretched: first just what's on screen, at up to double density, which is
+      // far quicker to draw (never onto the picture being looked at, which after another pinch can be the last of these)
+      if (stretched()) {
+        const q = Math.min(fine, 2), c = canvasFor(painter.quick === painter.front ? null : painter.quick, Math.round(b.width * q), Math.round(b.height * q)); c.view = { ...pan, ...f, bw: b.width, bh: b.height, gen, left: 0, top: 0, w: c.width / q, h: c.height / q, quick: true };
+        painter.quick = c; yield* drawMap(painter.list, c, c.view, q);
+        const old = painter.front; painter.front = c; show(c); if (old && old !== c) { old.remove(); painter.spare = old; }
+        if (gen !== painter.gen) return;
+      }
       const w = Math.round(b.width * (1 + 2 * pad) * fine), h = Math.round(b.height * (1 + 2 * pad) * fine), c = canvasFor(painter.spare, w, h); painter.spare = null;
       c.view = { ...pan, ...f, bw: b.width, bh: b.height, gen, left: -Math.round(b.width * pad * fine) / fine, top: -Math.round(b.height * pad * fine) / fine, w: w / fine, h: h / fine };
       let whole = false; try { yield* drawMap(painter.list, c, c.view, fine); whole = true; } finally { if (!whole) painter.spare = c; }  // given up part-way: keep the canvas for the next one
-      const old = painter.front; painter.front = c; show(c); if (old) { old.remove(); painter.spare = old; }
+      const old = painter.front; painter.front = c; show(c); if (old) { old.remove(); if (old !== painter.quick) painter.spare = old; }
     }
     if (gen !== painter.gen) return;  // the map has changed since: the sharp picture of it comes first
     if (needs() & 2) {
@@ -1758,7 +1785,7 @@ function init(D) {
   }
   // what's out of date: 1 the sharp picture, 2 the soft one of the whole map (only once zoomed in, as only then does the map move)
   function needs() {
-    const b = svgRect || (svgRect = svg.getBoundingClientRect()), f = frameOf(b), stale = c => !c || c.view.gen !== painter.gen || c.view.k !== st.k || c.view.bw !== b.width || c.view.bh !== b.height; let n = 0;
+    const b = svgRect || (svgRect = svg.getBoundingClientRect()), f = frameOf(b), stale = c => !c || c.view.quick || c.view.gen !== painter.gen || c.view.k !== st.k || c.view.bw !== b.width || c.view.bh !== b.height; let n = 0;
     if (stale(painter.front)) n |= 1; else { const v = painter.front.view, dx = f.m * (st.x - v.x), dy = f.m * (st.y - v.y); if (Math.abs(dx) > -v.left * 0.6 || Math.abs(dy) > -v.top * 0.6) n |= 1; }
     if (st.k > 1 && stale(painter.under)) n |= 2;
     return n;
@@ -1768,7 +1795,7 @@ function init(D) {
     if (changed) painter.gen++;
     if (painter.wrap && needs()) delete painter.wrap.dataset.ready;  // for the tests
     if (painter.timer) return;
-    painter.timer = setTimeout(() => { painter.timer = 0; if (!painter.job) paintSlice(); }, 30);
+    painter.timer = setTimeout(() => { painter.timer = 0; if (!painter.job) paintSlice(); }, stretched() ? 0 : 30);
   }
   // one slice of drawing. It stops for a finger, a camera move or a hidden page, each of which starts it again after.
   // A picture is given up if the map moves to where it won't fit. If what the map shows changes part-way (someone
@@ -1776,6 +1803,7 @@ function init(D) {
   // would leave the map on the old season until they stopped.
   let jobView = "", jobGen = 0;
   const dropJob = () => { const j = painter.job; painter.job = null; painter.reading = false; if (j) j.return(); };
+  const stretched = () => !!painter.front && painter.front.view.k !== st.k;  // the picture on screen is of another zoom: sharpen it first
   function paintSlice() {
     const p = painter; if (p.dead) return;
     if (ptrs.size || gliding || document.hidden) { p.paused = true; return; }
@@ -1786,10 +1814,10 @@ function init(D) {
       const view = [st.k, st.x, st.y].join();
       if (p.job && (jobView !== view || (p.reading && jobGen !== p.gen))) dropJob();
       if (!p.job) { if (!needs()) return; p.job = paintJob(); jobView = view; jobGen = p.gen; }
-      const end = performance.now() + SLICE; let r;
+      const end = performance.now() + (stretched() ? 2 * SLICE : SLICE); let r;
       do { r = p.job.next(); } while (!r.done && performance.now() < end);
       if (r.done) { p.job = null; if (needs()) drawSoon(); else if (p.wrap) p.wrap.dataset.ready = "1"; } else { chan.port2.postMessage(0); }
-    } catch (e) { p.dead = true; p.on = false; p.job = null; p.error = e; svg.style.opacity = ""; if (p.wrap) p.wrap.remove(); for (const c of [p.front, p.under, p.spare]) if (c) c.width = 0; console.warn("The map's fast drawing stopped; using the ordinary one.", e); transformMap(); }
+    } catch (e) { p.dead = true; p.on = false; p.job = null; p.error = e; svg.style.opacity = ""; if (p.wrap) p.wrap.remove(); for (const c of [p.front, p.under, p.spare, p.quick]) if (c) c.width = 0; console.warn("The map's fast drawing stopped; using the ordinary one.", e); transformMap(); }
   }
   const drawAgain = () => { if (painter.paused && !ptrs.size && !gliding) { painter.paused = false; painter.job ? chan.port2.postMessage(0) : drawSoon(); } };
   if (!painter.dead) {
@@ -2064,7 +2092,7 @@ function init(D) {
     const next = t ? { t, r: r || "", town: town || "" } : null;
     if (!fromBack) fresh(!next ? "season" : next.town ? `p:${next.t}/${next.r}/${next.town}` : next.r ? `r:${next.t}/${next.r}` : "t:" + next.t);  // reached anew: starts fresh
     if (!fromBack) {
-      const top = $("pbody").scrollTop;  // where the reader was, for Back
+      const top = panelTop();  // where the reader was, for Back
       if (next && st.iso) st.back.push({ iso: st.iso, from: st.isoFrom, top });  // came from a nation: Back returns to it
       else if (next && st.ev && !st.sel) st.back.push({ ev: st.ev, top });  // came from an event: Back returns to it
       else if (next && st.sel && (st.sel.t !== next.t || st.sel.r !== next.r || (st.sel.town || "") !== next.town)) st.back.push({ ...st.sel, top });
@@ -2075,10 +2103,11 @@ function init(D) {
     if (phone()) st.sheet = !next ? "closed" : fromMap ? st.sheet : (st.sheet === "full" ? "full" : "half");
     render(); }
   const goBack = () => { const prev = st.back.pop();
-    if (prev && prev.ev) { st.sel = null; st.iso = null; st.feat = null; st.ev = prev.ev; st.s = prev.ev.s; range.value = st.s; st.tab = "place"; render(); if (prev.top) $("pbody").scrollTop = prev.top; return; }
-    if (prev && prev.iso) { st.sel = null; st.iso = prev.iso; st.isoFrom = prev.from; if (st.fromList) st.labOverride = "territories"; st.tab = prev.from === "list" ? "holders" : "place"; render(); if (prev.top) $("pbody").scrollTop = prev.top; else scrollToNation(); frameNation(prev.iso); return; }
+    if (prev && prev.ev) { st.sel = null; st.iso = null; st.feat = null; st.ev = prev.ev; st.s = prev.ev.s; range.value = st.s; st.tab = "place"; render(); if (prev.top) panelTop(prev.top); return; }
+    if (prev && prev.iso) { st.sel = null; st.iso = prev.iso; st.isoFrom = prev.from; if (st.fromList) st.labOverride = "territories"; st.tab = prev.from === "list" ? "holders" : "place"; render(); if (prev.top) panelTop(prev.top); else scrollToNation(); frameNation(prev.iso); return; }
     select(prev ? prev.t : null, prev ? prev.r : "", true, false, prev ? prev.town : "");
-    if (prev && prev.top) $("pbody").scrollTop = prev.top; };
+    if (prev && prev.top) panelTop(prev.top);
+    if (prev) bringBack(); };  // the map had gone to the place just left
   const scrollToNation = () => { const row = $("pbody").querySelector('.row[aria-pressed="true"]'); if (row) row.scrollIntoView({ block: "nearest" }); };
   svg.addEventListener("click", e => {
     if (peekState && !e.target.closest(".cell, .mark, .pit")) { closePeek(); return; }
@@ -2260,7 +2289,7 @@ function init(D) {
   }
   function battleFolds(b) {
     const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }), o = ps().open; d.open = !!o[key];
-      d.addEventListener("toggle", () => { o[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fill(d); b.append(d); };
+      d.addEventListener("toggle", () => { o[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fillOnOpen(d, fill); b.append(d); };
     const x = BATTLES[S[st.s]];
     if (!x) { const first = Object.keys(BATTLES).find(k => !BATTLES[k].early);
       if (first && st.s < S.indexOf(first)) b.append(h("div", { className: "crumb", textContent: "No battles at this event are recorded on the wiki." })); return; }
@@ -2588,7 +2617,7 @@ function init(D) {
     const inCard = $("peek").contains(document.activeElement);
     $("peek").hidden = true; $("mapwrap").classList.remove("peeking", "peek-other"); relayout(); peekLine.setAttribute("d", ""); paint();
     if (inCard) { const back = ps.from && ps.from.isConnected && ps.from !== document.body ? ps.from : svg; try { back.focus({ preventScroll: true }); } catch (e) {} }
-    if (phone() && restore) { st.sheet = ps.sheet; $("panel").dataset.sheet = ps.sheet; }
+    if (phone() && restore) { st.sheet = ps.sheet; $("panel").dataset.sheet = ps.sheet; freshPanel(); }
     if (restore) returnTo(ps.cam);
   }
   const closePeek = () => endPeek(true);
@@ -2759,7 +2788,7 @@ function init(D) {
       for (const br of D.breaks || []) if (br.i === st.s) b.append(h("div", { className: "callout" }, h("b", { textContent: "Covid break" }), br.note));
       const ch = D.control.changes.filter(c => c.s === st.s && c.kind !== "status");
       const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }), o = ps().open; d.open = !!o[key];
-        d.addEventListener("toggle", () => { o[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fill(d); b.append(d); };
+        d.addEventListener("toggle", () => { o[key] = d.open; }); d.append(h("summary", { textContent: `${title} (${n})` })); fillOnOpen(d, fill); b.append(d); };
       fold("ovEv", "Events", evs.length < all.length ? `${evs.length} of ${all.length}` : evs.length, d => fillOnOpen(d, () => {
         if (!all.length) d.append(h("div", { className: "empty", textContent: "No events recorded this season." }));
         d.append(h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: "Show event types" }), typeChips(ps().types)));
@@ -2770,13 +2799,14 @@ function init(D) {
         for (const c of ch) d.append(changeItem(c, true)); });
       if (!(ssum && (ssum.g || ssum.w))) battleFolds(b);  // otherwise they sit under At Anvil
       const tw = phoneFold(b, "ovTerr", `Territories (${T.filter(t => !t.sea).length})`);
-      const tb = h("table"); tb.innerHTML = '<thead><tr><th>Territory</th><th>Held by</th><th class="n">Events</th></tr></thead>';
+      const terrTable = () => { const tb = h("table"); tb.innerHTML = '<thead><tr><th>Territory</th><th>Held by</th><th class="n">Events</th></tr></thead>';
       const body = h("tbody");
       T.filter(t => !t.sea).map(t => [t, countAt(t.name, st.s)]).sort((a, c) => c[1] - a[1] || a[0].name.localeCompare(c[0].name)).forEach(([t, n]) => {
         const tr = h("tr"); const btn = h("button", { className: "linkish", textContent: t.name, onclick: () => { select(t.name, ""); focusOn(t); } });
         const hd = h("td"); const wrap = h("span", { style: "display:inline-flex;gap:6px;align-items:center" }, swatch(majority(t.name, st.s)), hname(majority(t.name, st.s))); hd.append(wrap);
         tr.append(h("td", {}, btn), hd, h("td", { className: "n", textContent: n || "" })); body.append(tr); });
-      tb.append(body); tw.append(h("div", { className: "tablewrap" }, tb));
+      tb.append(body); tw.append(h("div", { className: "tablewrap" }, tb)); };
+      if (tw.tagName === "DETAILS") fillOnOpen(tw, terrTable); else terrTable();
       return;
     }
     if (!st.sel && st.iso) {
@@ -3047,10 +3077,10 @@ function init(D) {
     const up = phone() && st.sheet === "closed", was = up ? showing(inView().box, true) : 0; if (up) st.sheet = "half";
     let top = 0;
     if (tab !== st.tab) {
-      if (st.tab === "place") st.left = { sel: st.sel, iso: st.iso, back: st.back, top: $("pbody").scrollTop };
+      if (st.tab === "place") st.left = { sel: st.sel, iso: st.iso, back: st.back, top: panelTop() };
       st.iso = null; if (tab !== "place") st.sel = null; st.back = []; leaveList();
       if (tab === "place" && st.left) { st.sel = st.left.sel; st.iso = st.left.iso; st.isoFrom = "map"; st.back = st.left.back; top = st.left.top; st.left = null; } }
-    st.tab = tab; render(); if (top) $("pbody").scrollTop = top; if (up) bringBack(was); };
+    st.tab = tab; render(); if (top) panelTop(top); if (up) bringBack(was); };
   document.querySelector(".tabs").addEventListener("keydown", e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault();
     const ts = [...e.currentTarget.children], t = ts[(ts.indexOf(document.activeElement) + d + ts.length) % ts.length]; t.focus(); t.click(); });
   const q = $("q"), res = $("results");
@@ -3194,7 +3224,7 @@ function init(D) {
     nkFit(); };
   svg.addEventListener("pointerdown", () => { if (!phone()) return; closeMenus(); $("mapwrap").classList.remove("keys-open"); $("ph-key").setAttribute("aria-expanded", false); });
   const LEVELS = ["closed", "half", "full"];
-  const setSheet = v => { const up = (st.sheet === "closed" && v === "half") || (v === "full" && st.sheet !== "full" && matchMedia("(orientation: landscape)").matches), was = up ? showing(inView().box, true) : 0; if (v !== "closed" && peekState) yieldPeek(); st.sheet = v; panel.dataset.sheet = v; $("mapwrap").classList.toggle("side-open", phone() && v !== "closed"); relayout(); if (phone()) { viewArea(); nkFit(); }
+  const setSheet = v => { const up = (st.sheet === "closed" && v === "half") || (v === "full" && st.sheet !== "full" && matchMedia("(orientation: landscape)").matches), was = up ? showing(inView().box, true) : 0; if (v !== "closed" && peekState) yieldPeek(); st.sheet = v; panel.dataset.sheet = v; freshPanel(); $("mapwrap").classList.toggle("side-open", phone() && v !== "closed"); relayout(); if (phone()) { viewArea(); nkFit(); }
     if (up || (v === "closed" && st.k < 1.01 && !inView().box && !st.ev)) bringBack(was); };
   { let y0 = null;
     $("handle").addEventListener("pointerdown", e => { y0 = e.clientY; try { $("handle").setPointerCapture(e.pointerId); } catch (x) {} });
@@ -3225,7 +3255,16 @@ function init(D) {
     paint();
     if (peekState) peek(peekState.target, true);
   }
+  // A phone's closed sheet shows only its title and tabs, so what's in it is built when it opens, not before: that is
+  // most of the work of starting up and of changing season. `heldTop` is where it will be scrolled to then.
+  let panelStale = false, heldTop = 0;
+  const panelTop = v => { const b = $("pbody"); if (v === undefined) return panelStale ? heldTop : b.scrollTop; if (panelStale) heldTop = v; else b.scrollTop = v; };
+  function freshPanel() { if (!panelStale || (phone() && st.sheet === "closed")) return;
+    const top = heldTop; renderPanel(false); $("pbody").scrollTop = top; if (st.tab === "holders" && !top) scrollToNation(); }
   function renderPanel(keepScroll) {
+    if (phone() && st.sheet === "closed" && !$("pbody").contains(document.activeElement)) {
+      heldTop = keepScroll ? panelTop() : 0; panelStale = true; $("pbody").inert = true; return; }
+    panelStale = false; $("pbody").inert = false;
     const b = $("pbody"), top = b.scrollTop, had = b.contains(document.activeElement) && document.activeElement, was = had && had !== b && [had.tagName, had.textContent, had.className].join("|"); b.innerHTML = "";
     // the page's own name isn't a link on its page (it would only open a card of the same place)
     cardSelf = st.tab !== "place" ? null : st.sel ? (st.sel.town ? { kind: "p", town: st.sel.town } : st.sel.r ? { kind: "r", t: st.sel.t, r: st.sel.r } : { kind: "t", name: st.sel.t })

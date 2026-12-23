@@ -83,7 +83,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           python3 -m mapbuilder.summarise --changed --limit 60 || echo "::warning::Summaries not updated"
-          python3 -m mapbuilder.build
+          python3 -m mapbuilder.build --summaries  # only the summary files, unless they change the map's data
           # battles, skirmishes and campaigns whose sources changed (a result reported, later news): at most 40 a day
           python3 -m mapbuilder.summarise_fights --limit 40 || echo "::warning::Fight summaries not updated"
           # new or rewritten fight accounts, towns, places and recaps checked against their sources

@@ -1024,14 +1024,46 @@ def reconcile(ctl, regions, seasons, pages):
     return added
 
 
-def write(data):
+def page_of(blob):
+    """The whole page: the template with the atlas's data (as JSON text) inside."""
     template = (ROOT / "mapbuilder" / "template.html").read_text(encoding="utf-8")
-    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    (MAP_DIR / "data.json").write_text(blob, encoding="utf-8")
     inline = "<script>window.__ATLAS__=" + blob.replace("</", "<\\/") + ";</script>"
-    page = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n</head>\n<body>\n'
             + template.replace("<!--DATA-->", inline) + "\n</body>\n</html>\n")
+
+
+def repack():
+    """After only the written summaries changed (`--summaries`, a second or two instead of a whole build): the page's
+    summary files and their checks, from the atlas the last build made. False, with nothing written, if that won't do:
+    the page isn't this template with that data, its events aren't today's, or a rewritten summary changes which places
+    an event counts at (`unnamed`), which is in the data itself. Only for straight after a build: it can't tell whether
+    the shapes or the control records changed since."""
+    try:
+        blob, page = ((MAP_DIR / f).read_text(encoding="utf-8") for f in ("data.json", "index.html"))
+        data, src = json.loads(blob), json.loads((MAP_DIR / "events.json").read_text(encoding="utf-8"))["events"]
+        summaries = json.loads((MAP_DIR / "summaries.json").read_text(encoding="utf-8"))
+        if not (MAP_DIR / "checks.json").exists():
+            return False
+    except (OSError, ValueError, KeyError):
+        return False
+    S = data["seasons"]
+    if page != page_of(blob) or [(e["ti"], S[e["s"]], e["pl"]) for e in data["events"]] != [(e["title"], e["event"], e["places"]) for e in src]:
+        return False
+    if json.loads(json.dumps(unnamed(src, summaries))) != {e["ti"]: e["un"] for e in data["events"] if "un" in e}:
+        return False
+    from . import checks
+    write_summaries(data, MAP_DIR / "summaries")
+    result = checks.recheck(data)
+    checks.write(result)
+    print("repacked the summaries |", checks.summary(result))
+    return True
+
+
+def write(data):
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    (MAP_DIR / "data.json").write_text(blob, encoding="utf-8")
+    page = page_of(blob)
     (MAP_DIR / "index.html").write_text(page, encoding="utf-8")
     write_summaries(data, MAP_DIR / "summaries")
     from . import battles
@@ -1071,6 +1103,8 @@ def write_summaries(data, out):
 
 
 if __name__ == "__main__":
+    if "--summaries" in sys.argv and repack():
+        sys.exit(0)
     data, ctl = build()
     nb, npg = write(data)
     print(f"data.json {nb / 1e6:.2f} MB | index.html {npg / 1e6:.2f} MB")
