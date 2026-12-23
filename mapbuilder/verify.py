@@ -10,9 +10,11 @@ season recap) the model gets the text a reader sees and the request its summaris
 and lists every claim that isn't fully supported: overstated, unsupported, contradicted (including by a later item in
 the material) or misspelt, with the material's own words. Results go to map/review/verify.json, keyed by record id, as
 {hash: of the text checked, src: of the sources, date, verdict: ok / minor / major, problems: [...]}, and into the review
-log (map/review/log.json, "by": "AI check"). A record is checked again only when its text or its sources change. Records not checked in a pass can be marked
-"unchecked" (--mark-unchecked): the daily run then leaves them alone until they're rewritten, so it only checks new
-texts and never works through a backlog at full price; a sampled pass (--sample, --ids) still picks them.
+log (map/review/log.json, "by": "AI check"). A plain run (the daily and monthly ones) checks a text once: again only
+when it's rewritten, not when only its sources or its summariser's instructions change, which would queue hundreds at
+once. Texts no pass has checked can be marked "unchecked" (--mark-unchecked), and plain runs then leave them alone
+until they're rewritten; do this after rewriting many at once, or the daily run works through them at full price.
+A sampled pass (--sample, with 1 for all, or --ids) still picks both.
 
 Records written from older sources (their summariser would now send something different) aren't checked: they're
 rewritten first. Every problem it finds is read against the wiki before anything is fixed (a rewrite with better
@@ -87,7 +89,7 @@ def jobs(types: list[str], ids: list[str] | None = None, share: float = 0.0, see
         random.Random(seed).shuffle(recs)
         recs = recs[: max(1, round(len(recs) * share))]
     reqs = requests({KINDS[t] for t in types})
-    out, skipped = [], {"old sources": 0, "no request": 0, "already checked": 0}
+    out, skipped = [], {"old sources": 0, "no request": 0, "already checked": 0, "left unchecked": 0}
     for r in recs:
         q = reqs.get(r["id"])
         if not q:
@@ -100,9 +102,9 @@ def jobs(types: list[str], ids: list[str] | None = None, share: float = 0.0, see
         prev = done.get(r["id"]) or {}
         if prev.get("hash") == h:
             if prev.get("verdict") == "unchecked" and ids is None and not share:
-                skipped["left unchecked"] = skipped.get("left unchecked", 0) + 1  # see --mark-unchecked
+                skipped["left unchecked"] += 1  # see --mark-unchecked
                 continue
-            if prev.get("verdict") != "unchecked" and prev.get("src") == s:
+            if prev.get("verdict") != "unchecked" and (prev.get("src") == s or (ids is None and not share)):
                 skipped["already checked"] += 1
                 continue
         out.append({"id": r["id"], "type": r["type"], "text": r["text"], "req": q, "hash": h, "src": s})
@@ -157,8 +159,9 @@ def main(argv=None):
     ap.add_argument("--wait", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--mark-unchecked", action="store_true",
-                    help="record every record not yet checked as deliberately left unchecked, so the daily run only "
-                         "checks texts written or rewritten from now on (a sampled pass can still pick them)")
+                    help="record every text not checked as it now stands (never, or rewritten since) as deliberately left "
+                         "unchecked, so the daily run only checks texts written or rewritten from now on (a sampled pass "
+                         "can still pick them)")
     ap.add_argument("--scope", default="", help="for the workflow: 'sample' (the reviewed sample), or types with an "
                     "optional share, e.g. 'recap,fight' or 'event:0.25'")
     a = ap.parse_args(argv)
@@ -175,9 +178,10 @@ def main(argv=None):
     if a.mark_unchecked:
         n = 0
         for r in records():
-            if r["text"].strip() and r["id"] not in done:
-                done[r["id"]] = {"hash": text_hash(r["text"]), "verdict": "unchecked", "date": datetime.date.today().isoformat()}
-                n += 1
+            h, prev = text_hash(r["text"]), done.get(r["id"]) or {}
+            if r["text"].strip() and prev.get("hash") != h:
+                done[r["id"]] = {"hash": h, "verdict": "unchecked", "date": datetime.date.today().isoformat()}
+                n += 1  # (an earlier check of its older text stays in the review log)
         save(OUT, done)
         print(f"{n} records marked as left unchecked")
         return 0
