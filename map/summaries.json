@@ -23584,10 +23584,6 @@
 "p": false,
 "t": "The Legion Engineer announced the Open Hand of the Ancestors, a congregation sinecure in north Solvihill creating the title Guide to the Lost. The Golden Market of Aggido was restricted to a Bearer of an Imperial Wayleave and was not built."
 },
-"Jotun": {
-"p": true,
-"t": "Mentioned in passing: the Jotun are not named, but the Senator for Bregasland, which they held, proposed the Speaker of the Magpies title and seconded a withdrawn motion."
-},
 "Navarr": {
 "p": false,
 "t": "Stones from Blood, a proposed mana ministry for the Navarr Vates Council, was withdrawn. Navarr senators otherwise appear only as proposers and seconders."
@@ -24978,10 +24974,6 @@
 "p": false,
 "t": "Bloodcrow Rasp was elected Senator for Skarsind, the territory the Imperial Orcs held at the time."
 },
-"Jotun": {
-"p": true,
-"t": "Mentioned in passing: the Jotun are not named; they are linked only as holders of Bregasland, for which Lizzie Stamp of Bildewold was returned as senator."
-},
 "Navarr": {
 "p": false,
 "t": "Navarr returned Rowyn of the Waystone Path as Senator for Hercynia, and Edric Lonestrider was appointed Strategos of Navarr."
@@ -25686,10 +25678,6 @@
 "Highguard": {
 "p": false,
 "t": "Highguard felt Grendel raids on its fleets, a Whisper Gallery hunt that cut mana output, and business losses from funding Free Folk priests. Its congregations, however, gained liao, votes and income from the Birthplace of the Way, and Casinea was cursed."
-},
-"Jotun": {
-"p": true,
-"t": "Mentioned in passing: Jotun is not named, though Bregasland, which it held, was disrupted by magistrates sent by the Senate to root out traitors among the households."
 },
 "The Brass Coast": {
 "p": false,
@@ -27918,10 +27906,6 @@
 "Imperial Orcs": {
 "p": false,
 "t": "After the successful prospecting in Skarsind, the Golden Pyramid was asked to do similar work in Mareave, which the page calls the Imperial Orcs territory, at a cost of 20 crystal mana."
-},
-"Jotun": {
-"p": true,
-"t": "Mentioned in passing: the Jotun are not named on the page and are linked only through their hold on part of Bregasland."
 },
 "Navarr": {
 "p": false,
@@ -40011,7 +39995,7 @@
 }
 },
 "388YE Autumn Asavean ambassador briefing": {
-"d": "Lady Madrianna rejected the Ambassador's portrayal of the Plenum's relationship with the Salt Lords, calling the Grendel model allies whom Asavea would support for as long as the war with the Senate continued. She conceded that Asavean backing for the Empire's enemies, such as the Faraden Cinders and hired privateers, had been ineffective, and implied that the Plenum would now mobilise many fleets and warbands, echoing the burning of Chalonsio. Her minimum terms for peace were an apology and reparations for Chalonsio, an end to missionary work and Synod-backed rebellion with the names of contacts, the handing over of Rafael Barossa, and an end to the trade embargo with favourable tariffs.",
+"d": "Lady Madrianna rejected the Ambassador's portrayal of the Plenum's relationship with the Salt Lords, calling the Grendel model allies whom Asavea would support for as long as the war with the Senate continued. She conceded that Asavean backing for the Empire's enemies, such as the Faraden Cinders and an abortive attempt to hire privateers, had been ineffective, and implied that the Plenum was looking at ways to mobilise many fleets and warbands, echoing the burning of Chalonsio. Her minimum terms for peace were an apology and reparations for Chalonsio, an end to missionary work and Synod-backed rebellion with the names of contacts, the handing over of Rafael Barossa, and an end to the trade embargo with favourable tariffs.",
 "key": "bb94075fd57484da",
 "n": {
 "Grendel": {
@@ -40029,7 +40013,7 @@
 }
 },
 "388YE Autumn Axos ambassador briefing": {
-"d": "The Shield of Ipotavo fought Winter spirits in northern Sarangrave and saved many former Druj slaves. The Axou will honour the defence agreement but resent fighting alone and will give ground under attack. They are remodelling the Tower of the Skink into a settlement, possibly to be renamed New Solokah, which will weaken it. Ipotavo offered 65 Thrones for 20 wains of weirwood. The Axou declined to send armies to Sanath unless promised Leen Rarckan, but offered mercenaries. They offered help with fortifications and asked for trods in Sarangrave to be outlawed. Ilarch Skopos also demanded an apology for an insulting letter.",
+"d": "The Shield of Ipotavo fought Winter spirits in northern Sarangrave and saved many former Druj slaves. The Axou will honour the defence agreement but resent fighting alone and will give ground under attack. They are remodelling the Tower of the Skink into a settlement, possibly to be renamed New Solokah, which will weaken it. Ipotavo offered 65 Thrones for 20 wains of weirwood. The Axou committed no armies to Sanath, though they might be persuaded if promised Leen Rarckan, and offered mercenaries. They offered help with fortifications and asked for trods in Sarangrave to be outlawed. Ilarch Skopos also demanded an apology for an insulting letter.",
 "key": "a51396cc93e5a8dc",
 "n": {
 "Dawn": {
@@ -40046,7 +40030,7 @@
 },
 "The League": {
 "p": true,
-"t": "Mentioned in passing: the Walls of Holberg are cited as the only Imperial fortification the Tower of the Skink once fell short of."
+"t": "Mentioned in passing: the Walls of Holberg are cited as the only Imperial fortification the enchanted Tower of the Skink did not surpass."
 },
 "Urizen": {
 "p": false,
@@ -40151,10 +40135,6 @@
 "Dawn": {
 "p": false,
 "t": "The Conclave endorsed casting The Crimson Conjunction on Dawn's territory of Semmerholm, which will leave it cursed, and agreed to help recover the damage."
-},
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: the Black Sand Circle coven the Conclave sought to trade Streams of Silver with is of Beoraidh, a region Grendel held."
 },
 "Highguard": {
 "p": true,
@@ -40306,7 +40286,7 @@
 }
 },
 "388YE Autumn Equinox Military Council orders": {
-"d": "Thirty-two armies received orders. In the Salt Flats, the Towerjacks sought to be first through the gates of Iskrid, the Druj capital, and the Northern Eagle moved to secure Beladrarsh. In Reinos, Brass Coast, League, Imperial Orc, Navarr and Wintermark armies attacked the Jotun, with the Red Wind Corsairs raiding Ribeira. In Mareave, seven armies stood against the Grendel, led by the Eastern Sky calling on the Mistress of Blizzards. In Bregasland, Marcher armies stood shoulder to shoulder, supported by healers and the Golden Sun's heroic stand. Elsewhere, the Granite Pillar defended Zenith, the Black Thorns reinforced Astolat and the Drakes stayed in Madruga. Only the Seventh Wave and Golden Axe offered supporting units a share of the Guerdon.",
+"d": "Thirty-two armies received orders. In the Salt Flats, the Towerjacks sought to be first through the gates of Iskrid, the Druj capital, and the Northern Eagle moved to secure Beladrarsh. In Reinos, Brass Coast, League, Imperial Orc, Navarr and Wintermark armies attacked the Jotun, with the Red Wind Corsairs raiding Ribeira. In Mareave, seven armies stood against the Grendel, among them the Eastern Sky calling on the Mistress of Blizzards. In Bregasland, Marcher armies stood shoulder to shoulder, supported by healers and the Golden Sun's heroic stand. Elsewhere, the Granite Pillar defended Zenith, the Black Thorns reinforced Astolat and the Drakes stayed in Madruga. Only the Seventh Wave and Golden Axe offered supporting units a share of the Guerdon.",
 "key": "1124ca3ad5db9a70",
 "n": {
 "Dawn": {
@@ -40339,7 +40319,7 @@
 },
 "The Brass Coast": {
 "p": false,
-"t": "Aracelis i Erigo handed the Burning Falcon to Shivana i Erigo for a triumphant charge into Reinos, and the Red Wind Corsairs raided Ribeira's wagons. The Fire of the South stood in defence of the Unshackled in Mareave."
+"t": "Aracelis i Erigo handed the Burning Falcon to Shivana i Erigo for a triumphant charge into Reinos, and the Red Wind Corsairs set out against the Jotun wagon raiders of Ribeira. The Fire of the South stood in defence of the Unshackled in Mareave."
 },
 "The League": {
 "p": false,
@@ -41154,7 +41134,7 @@
 },
 "Imperial Orcs": {
 "p": false,
-"t": "Imperial orcs could join the effort to rescue the Great Forest Orcs from the Druj, and units supporting the Eastern Sky in Mareave shared the Guerdon."
+"t": "Imperial orcs could join the effort to rescue the Great Forest Orcs from the Druj."
 },
 "Jotun": {
 "p": false,
@@ -41329,7 +41309,7 @@
 },
 "Grendel": {
 "p": false,
-"t": "Grendel assassins drove Imperials out of Couros Field and kidnapped Professor Gelberg. Elsewhere, Grendel were wiped out at Isaac's End, poisoned in Fleisardh and defeated at Frithstan's Fen, and they still compete with the Empire for the Bay of Catazar."
+"t": "Grendel assassins drove Imperials out of Couros Field and kidnapped Professor Gelberg. Elsewhere, Grendel were wiped out at Isaac's End and poisoned in Fleisardh, the Iontach Meddool Miniog was taken from them at Frithstan's Fen, and they still compete with the Empire for the Bay of Catazar."
 },
 "Highguard": {
 "p": false,
@@ -41408,7 +41388,7 @@
 },
 "Kallavesa/Wittal Grove": {
 "p": false,
-"t": "The Grendel were defeated at Frithstan's Fen and the Iontach Meddool Miniog was rescued and returned to Anvil."
+"t": "The Iontach Meddool Miniog was rescued from the Grendel at Frithstan's Fen and returned to Anvil."
 },
 "Karov/Malimorzi": {
 "p": false,
@@ -41456,7 +41436,7 @@
 },
 "Necropolis/Coursmouth": {
 "p": false,
-"t": "The waters of Siakha were spilled at the Veiled Garden and the bucket was returned to Anvil."
+"t": "A bucket of the waters of Siakha was recovered at the Veiled Garden and returned to Anvil."
 },
 "Ossium/Bittershore": {
 "p": false,
@@ -41638,7 +41618,7 @@
 },
 "Mountains of the Moon": {
 "p": false,
-"t": "Tsark's Sage's Council has warmed to the idea of Prosperity, and the adept Camilla seeks inspirational Imperial figures to learn from."
+"t": "Tsark's Sage's Council did not reject the idea of Prosperity out of hand, and the adept Camilla seeks inspirational Imperial figures to learn from."
 },
 "Mournwold": {
 "p": false,
@@ -41646,7 +41626,7 @@
 },
 "Necropolis": {
 "p": false,
-"t": "The waters of Siakha were spilled at the Veiled Garden and the bucket returned to Anvil, and local congregations are flagged in Gelberg's appraisal."
+"t": "A bucket of the waters of Siakha was recovered at the Veiled Garden and returned to Anvil, and local congregations are flagged in Gelberg's appraisal."
 },
 "Ossium": {
 "p": false,
@@ -41752,7 +41732,7 @@
 },
 "The Brass Coast": {
 "p": false,
-"t": "Freeborn titles were made responsible for several conjunctions, from stopping Janon heralds cursing Kahraman to raids in Bregasland. The Burning Falcon and Fire of the South carried special order rules tied to the Knights of Glory enchantment."
+"t": "Freeborn titles were made responsible for several conjunctions, from stopping Janon heralds cursing Kahraman and Bregasland to claiming the wealth of the yegarra in Bregasland. The Burning Falcon and Fire of the South carried special order rules tied to the Knights of Glory enchantment."
 },
 "The Marches": {
 "p": false,
@@ -42111,10 +42091,6 @@
 "d": "With the Children of Wrecks dealt with, Baroness Lavasse sent Ser Marquette and Marquise Katerine Lavasse to Anvil to negotiate a treaty, which the Senate ratified. Talks were expected to cover Suranni holdings in the Brass Coast, which they would not surrender, and their invasion of the Lasambrian Hills. The dukes offered Imperial warbands a chance to fight alongside Baron Hendrick in Reinos, possibly as a test. Duke Harold Guiscard asked for help against the Hand of Dumon after a further curse on Kalino. Baroness Lavasse asked about Brother Luke, who was later fined ten thrones and branded, an outcome the Suranni may see as a miscarriage of justice.",
 "key": "2c50dbadb64433ac",
 "n": {
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel is not named, but Arbonne is described as a wealthy province next to its territory of Feroz."
-},
 "Jotun": {
 "p": false,
 "t": "Three Jotun armies of the Lasambrian Hills were reportedly putting up significant resistance to the Suranni invasion, which threatened the Hierro and the Corazón. The dukes invited Imperial warbands to fight against them, and the civil service warned of the Suranni's poor record with captured orcs."
@@ -42199,7 +42175,7 @@
 }
 },
 "388YE Autumn Sumaah ambassador briefing": {
-"d": "The Republic will answer the Empire's mercantilist tariffs with its own on Imperial imports, felt by the Winter Solstice. Oxtitocszin judged the Wandering Port's prices too high and offered 3 thrones 1 crown a wain for weirwood, 3 thrones 6 crowns for mithril, or one-for-one trades in white granite, for up to 100 wains bought through heralds of the Polyptoton at the Winter Solstice. The High House of Vigilance offered to assess Imperial rituals drawing on eternals; the Conclave instead invited the High House of Wisdom to work with the Celestial Arch. The Commonwealth has effectively left the Liberty Pact, alarming Sumaah. The Cardinal of Prosperity asked why the two Synods differ over Zemress.",
+"d": "The Republic will answer the Empire's mercantilist tariffs with its own on Imperial imports, felt by the Winter Solstice. Oxtitocszin judged the prices the Empire proposed too high and offered 3 thrones 1 crown a wain for weirwood, 3 thrones 6 crowns for mithril, or one-for-one trades in white granite, for up to 100 wains bought through heralds of the Polyptoton at the Winter Solstice. The High House of Vigilance offered to assess Imperial rituals drawing on eternals; the Conclave instead invited the High House of Wisdom to work with the Celestial Arch. The Commonwealth has effectively left the Liberty Pact, alarming Sumaah. The Cardinal of Prosperity asked why the two Synods differ over Zemress.",
 "key": "54306b8ed8c2dfc8",
 "n": {
 "Grendel": {
@@ -42397,7 +42373,7 @@
 },
 "Druj": {
 "p": false,
-"t": "Three Imperial armies vowed to break the Druj Snake and Crane armies in Sarangrave, and the Northern Eagle set out to cut off Druj garrisons in Lower Saarnath."
+"t": "Two Imperial armies, the Citadel Guard and the Golden Axe, vowed to break the Druj Snake and Crane armies in Sarangrave, and the Northern Eagle set out to cut off Druj garrisons in Lower Saarnath."
 },
 "Grendel": {
 "p": false,
@@ -42565,10 +42541,6 @@
 "Druj": {
 "p": false,
 "t": "The Senate declared that the Nesustak Forest rebels had risen against the Druj by their own strength. The Spymaster announced that the smugglers cove in the Druj-held Salt Flats of Sanath would be decommissioned after the raid on Leen."
-},
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel is not named on the page, though commissions were built in Feroz and Mareave, territories it partly held."
 },
 "Highguard": {
 "p": false,
@@ -42870,7 +42842,7 @@
 }
 },
 "388YE Spring Equinox Synod judgements": {
-"d": "The General Assembly updated the Doctrine of Seven (2039-358). It proscribed as idolatry ending a life as an offering to an inhuman power and serving labyrinth entities, and added Theism, Realmism and preaching that the Way is unhelpful to orcs or humans as heresies; a usury proscription failed. Assemblies declared highest callings, and several marked the sixth anniversary of the Black Plateau's rousing with pilgrimages to the Apstrus Dam and Dreaming Spire. Mandates reduced the penalty for non-northern units in Tsirku and backed the Vallornguard. Urizen's veto over Thornfen failed. Rewards included 40 thrones to Donato of the Crucible, and twenty-one appointments were made.",
+"d": "The General Assembly updated the Doctrine of Seven (2039-358). It proscribed as idolatry ending a life as an offering to an inhuman power and serving labyrinth entities, and added Theism, Realmism and preaching that the Way is unhelpful to orcs or humans as heresies; a usury proscription failed. Assemblies declared highest callings, and several marked the sixth anniversary of the Black Plateau's rousing with pilgrimages to the Apstrus Dam and Dreaming Spire. Mandates reduced the penalty for non-northern units in Tsirku and backed the Vallornguard. Urizen's veto over Thornfen failed. Rewards included 40 thrones to Donato of the Crucible, and twenty appointments were made, with the vote for Speaker of the Crows tied.",
 "key": "4f36c9481a1997c7",
 "n": {
 "Dawn": {
@@ -43208,10 +43180,6 @@
 "p": false,
 "t": "Dawn elected the senator for The Barrens at 2:30pm on Saturday, immediately after the tourney, and the schedule included a Dawnish Fleet Captains' Meeting and the Tourney for the Rose Throne."
 },
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: the Druj are not named, but the Sarangrave they held had its senator chosen by Urizen."
-},
 "Grendel": {
 "p": true,
 "t": "Mentioned in passing: the Grendel are not named, but the Mareave they held had its senator chosen by the Imperial Orcs."
@@ -43308,7 +43276,7 @@
 },
 "Druj": {
 "p": false,
-"t": "The Druj faced a Thule assault on the Forest of Ulnak led by the Earthquake Drummers, which Imperial warbands were invited to join, while the Eastern Sky in Sarangrave drew Guerdon support."
+"t": "The Druj faced a Thule assault on the Forest of Ulnak led by the Earthquake Drummers, which Imperial warbands were invited to join."
 },
 "Grendel": {
 "p": true,
@@ -43328,7 +43296,7 @@
 },
 "Navarr": {
 "p": false,
-"t": "The Pilgrim's Defiance fighting the vallornspawn in Therunin could be bolstered by Highborn congregations, with ten reducing casualties and twenty increasing territory taken."
+"t": "Highguard's Pilgrim's Defiance, fighting the vallornspawn in Therunin, could be bolstered by Highborn congregations, with ten reducing casualties and twenty increasing territory taken."
 },
 "The Brass Coast": {
 "p": false,
@@ -43344,7 +43312,7 @@
 },
 "Thule": {
 "p": false,
-"t": "The Thule invited Imperial warbands to join the Earthquake Drummers' assault on the Druj in the Forest of Ulnak for mana crystals, and the Claws of the Dragon worked with Varushkans against the trudnik."
+"t": "The Thule invited Imperial warbands to join the Earthquake Drummers' assault on the Druj in the Forest of Ulnak for mana crystals, and Varushkan units could work with the Claws of the Dragon against the trudnik."
 },
 "Urizen": {
 "p": false,
@@ -43878,11 +43846,11 @@
 },
 "Jotun": {
 "p": false,
-"t": "The Jotun had invaded Mitwold, looting Meade, and occupied Bregasland, though the Mournwold had slipped from their grasp. Lasambrian and Jotun warbands featured in conjunctions in Hahnmark, Sermersuaq and Reinos."
+"t": "The Jotun had invaded Mitwold, looting Meade, and occupied Bregasland, though the Mournwold had slipped from their grasp. Jotun joined a Lasambrian warband in Hahnmark and yegarra in Sermersuaq, both met through conjunctions, and another in Reinos sought the Lasambrian banner."
 },
 "Navarr": {
 "p": false,
-"t": "Navarr, with a force weight of 60, saw the Pilgrim's Defiance fight a hopeless delaying war against the vallorn of Tharunind in Therunin. Ettercap threats emerged in Hercynia and Brocéliande."
+"t": "Navarr, with a force weight of 60, saw Highguard's Pilgrim's Defiance fight a hopeless delaying war against the vallorn of Tharunind in Therunin. Ettercap threats emerged in Hercynia and Brocéliande."
 },
 "The Brass Coast": {
 "p": false,
@@ -44709,7 +44677,7 @@
 },
 "Highguard": {
 "p": false,
-"t": "Highborn judgements called for unexploited resources to be reported for the Grand Inspiration, brought choristers to Bastion and named Brother Nathaniel Custodian of the Greenwatch. They also gave the inquisitorial court the next rooms in the Grand Inspiration and welcomed Navarr's highest calling against the vallorn."
+"t": "Highborn judgements called for unexploited resources to be reported for the Grand Inspiration, brought choristers to Bastion and urged pilgrims to learn from Brother Nathaniel, the new Custodian of the Greenwatch. They also gave the inquisitorial court the next rooms in the Grand Inspiration and welcomed Navarr's highest calling against the vallorn."
 },
 "Imperial Orcs": {
 "p": false,
@@ -44721,7 +44689,7 @@
 },
 "Navarr": {
 "p": false,
-"t": "Navarr's oath not to rebuild Hacynian was added to the Forge of Bonds, and Ioan Longshadow was named to lead the rescue of the Great Forest Orcs. The assembly swore not to use Surut to burn their groves, rejected Agramant's offer for Therunin and sent the Golden Axe to Lower Tarn Valley."
+"t": "Navarr's oath not to rebuild Hacynian was added to the Forge of Bonds, and Ioan Longshadow was named to lead the rescue of the Great Forest Orcs. The assembly swore not to use Surut to burn their groves, rejected Agramant's offer for Therunin and hailed Varushka's Golden Axe marching to Lower Tarn Valley."
 },
 "The Brass Coast": {
 "p": false,
@@ -44764,7 +44732,7 @@
 },
 "Casinea/Woodwych": {
 "p": true,
-"t": "Mentioned in passing: priests of the Woodwych Harts raised Highborn judgements, including one naming Brother Nathaniel Custodian of the Greenwatch."
+"t": "Mentioned in passing: priests of the Woodwych Harts raised Highborn judgements, including one urging pilgrims to visit the Greenwatch and its new Custodian, Brother Nathaniel."
 },
 "Feroz/Morajasse": {
 "p": false,
@@ -45022,10 +44990,6 @@
 "p": false,
 "t": "Dawn chose Weirwater's senator at 2:30pm on Saturday after the grand tourney, and elected the Reeve of Drycastle and Envoy to the Karass at Glory Square at 5pm."
 },
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel is not named; Feroz, which it held that season, appears only as the subject of a Brass Coast senator auction."
-},
 "Highguard": {
 "p": false,
 "t": "Highguard began its inquisition of candidates for Bastion's senator at 2pm, then elected the Vigilant Swan and Cinderpath Custodian at the Chapel at 3:30pm."
@@ -45146,7 +45110,7 @@
 },
 "Thule": {
 "p": false,
-"t": "The Thule Earthquake Drummers pressed their invasion of the Forest of Ulnak, paying Imperial units mana crystals to join them, while the Empire and the Karass spied on Thule attempts to claim a Black Lotus. Mists now barred all but the ritualists from the Painted Caves in Thule-held Mieriada."
+"t": "The Thule Earthquake Drummers pressed their invasion of the Forest of Ulnak, paying Imperial units mana crystals to join them, while Imperial units could join the Karass in spying on Thule attempts to claim a Black Lotus. Mists now barred all but the ritualists from the Painted Caves in Thule-held Mieriada."
 },
 "Urizen": {
 "p": false,
@@ -45215,7 +45179,7 @@
 },
 "Forest of Ulnak": {
 "p": false,
-"t": "The Thule Earthquake Drummers continued their invasion against the Druj here, while Imperial units working with Karass scouts spied on Thule attempts to claim a Black Lotus. That effort earned Guerdon shares and could enable use of the Sentinel Gate with 4000 strength."
+"t": "The Thule Earthquake Drummers continued their invasion against the Druj here, while Imperial units could work with Karass scouts to spy on Thule attempts to claim a Black Lotus. That effort earned Guerdon shares and could enable use of the Sentinel Gate with 4000 strength."
 },
 "Hercynia": {
 "p": false,
@@ -45652,7 +45616,7 @@
 "n": {
 "Dawn": {
 "p": false,
-"t": "Dawn was listed with the largest force weight, 67. Its armies could not take Cautious Advance or Give Ground, nor Steady Conquest against the Druj, until Summer 389YE, though they could take Triumphant Charge. Dawnish knights faced Druj threats at Dawnguard and in Saltmarsh, Bitter Strand and the Untrod Groves."
+"t": "Dawn was listed with the largest force weight, 67. Its armies could not take Cautious Advance or Give Ground. Until Summer 389YE they could not take Steady Conquest against the Druj, but could take Triumphant Charge. Dawnish knights faced Druj threats at Dawnguard and in Saltmarsh, Bitter Strand and the Untrod Groves."
 },
 "Druj": {
 "p": false,
@@ -45931,7 +45895,7 @@
 },
 "Highguard": {
 "p": false,
-"t": "Highborn units received a one-rank bonus for aiding the Commonwealth against Cold Sun. Pilgrims were urged to travel to Bastion to help build the Grand Inspiration, and Casinea was enchanted with a song spreading across the trods."
+"t": "Highborn units would receive a one-rank bonus for aiding the Commonwealth against Cold Sun. Pilgrims were urged to travel to Bastion to help build the Grand Inspiration, and Casinea was enchanted with a song spreading across the trods."
 },
 "Imperial Orcs": {
 "p": false,
@@ -45955,7 +45919,7 @@
 },
 "The Marches": {
 "p": false,
-"t": "Marchers rallied to rescue the Drakes lost in Crucible. Mournwold suffered disruption from the Rebellion's Ridge consecration, Upwold's forges were enchanted to speed a new army, and Marchers could convert resources to farms for free."
+"t": "Marchers could support efforts to rescue the Drakes lost in Crucible. Mournwold suffered disruption from the Rebellion's Ridge consecration, Upwold's forges were enchanted to speed a new army, and Marchers could convert resources to farms for free."
 },
 "Thule": {
 "p": false,
@@ -47668,7 +47632,7 @@
 },
 "Wintermark": {
 "p": false,
-"t": "Wintermark loses the Parliament of Owls but gains a yearly Witan-chosen appraisal by the mystics and a way to experience the Raven's Dream if it can supply true liao. The Crown of Three Tears is held back until Agramant's servants are slain, after which the nation's mystics will choose a Champion for a Witan-chosen cause. The Raven Seer may also accept Sung's offer to enfold the Aviary at Ishal."
+"t": "Wintermark loses the Parliament of Owls but gains a yearly Witan-chosen appraisal by the mystics and a way to experience the Raven's Dream if it can supply true liao. The Crown of Three Tears is held back until Agramant's servants are slain, after which the nation's mystics will choose a Champion for a Witan-chosen cause. If the Archmage of Night asks, Sung will also enfold the Aviary at Ishal."
 }
 },
 "o": "Returning from their exploration of Tsirku, the Mystics of Ishal reorganised the help they give Wintermark and the Raven Seer. They ended the Parliament of Owls, offered the Raven's Dream in exchange for true liao, set out new rules for crowning a Champion of Wintermark, and brought offers of aid against threats from the Gullet.",
@@ -48506,10 +48470,6 @@
 "p": true,
 "t": "Mentioned in passing: Vesna commended a list of citizens for taking the first successful steps towards diplomacy with the Jotun."
 },
-"Navarr": {
-"p": true,
-"t": "Mentioned in passing: Druj-held regions of Therunin, a territory Navarr shared with the Druj, were among those Dawnish armies could charge."
-},
 "Thule": {
 "p": true,
 "t": "Mentioned in passing: the Thule push into the Forest of Ulnak was noted as being supported by Imperial mercenaries."
@@ -48762,7 +48722,7 @@
 }
 },
 "A lasting commitment": {
-"d": "Inspired by Rafael Barossa d'Apulian, the Ambition Assembly invoked the Hallowing of the Patron. A mandate could spread word across the Empire that the project will be finished by the start of 389YE. Success would inspire the faithful, and failure carries no price. Rinnah's statement inviting the Voices of Virtue into the edifice failed to gain a greater majority. Even so, the Senate could add seven gardens that give each Voice five liao a season and create the Annals of Virtue. Nicodemus's upheld call for residentiary canons suggested offices for national speakers. A Highguard mandate encouraging cantors could allow a choristers balcony to be added.",
+"d": "Inspired by Rafael Barossa d'Apulian, the Ambition Assembly invoked the Hallowing of the Patron. A mandate could spread word across the Empire that the project will be finished by the start of 389YE. Success would inspire the faithful, and failure carries no price. Rinnah's statement inviting the Voices of Virtue into the edifice failed to gain a greater majority. Even so, the Senate could add seven gardens that give each Voice five liao a season and create the Annals of Virtue. Nicodemus's upheld statement called for residentiary canons, one elected by each National Assembly; offices for the national speakers were suggested as an alternative. A Highguard mandate encouraging cantors could allow a choristers balcony to be added.",
 "key": "1c568d9114ebbb0b",
 "n": {
 "Highguard": {
@@ -50825,7 +50785,7 @@
 },
 "Varushka": {
 "p": false,
-"t": "The Painted Caves in Varushkan-held Miekarova are now permanently shrouded, removable only by a magnitude-60 Piercing Light of Revelation with sixty rings of ilium. Some Varushkan merchants have grown suspicious of cash."
+"t": "The Painted Caves in Miekarova, in a region ceded to the Thule by treaty, are now permanently shrouded, removable only by a magnitude-60 Piercing Light of Revelation with sixty rings of ilium. Some Varushkan merchants have grown suspicious of cash."
 },
 "Wintermark": {
 "p": false,
@@ -51743,7 +51703,7 @@
 },
 "Thule": {
 "p": false,
-"t": "The Thule would allow Imperial armies to join their fight in Ulnak from Oerwealt, but only if they acknowledged Tathenon the Gyre's strategy. Their war has put Cassad Ûln's garrison on high alert."
+"t": "The Thule would allow Imperial armies to join their fight in Ulnak from Otkodov, but only if they acknowledged Tathenon the Gyre's strategy. Their war has put Cassad Ûln's garrison on high alert."
 },
 "Urizen": {
 "p": true,
@@ -51837,7 +51797,7 @@
 }
 },
 "All I can do": {
-"d": "Beoraidh, a neutral free port under Sarcophan protection, offered to halve the basilica's 27-Throne labour cost if an orc commissioned it. Elsbeth di Sarvos noted that an army enchanted with Bound by Common Cause on a defensive order could supply 108 crowns of labour. The Weavers of Culwich offered tapestries of weltsilver and iridescent gloaming in place of mithril. Tibisi of Shelah's Bounty suggested redirecting the Grand Ossuary of Reikos's donations to provide 10 wains of white granite. The Aghnayadh Apothecaries offered to fund the land if the Senate devolved drug legality to the Imperial Apothecaries Guild. Ambassador Kaltrin also tacitly welcomed discreet Imperial spies, through a proposed 12-Throne Regario Dossier motion.",
+"d": "Beoraidh, a neutral free port under Sarcophan protection, offered to halve the basilica's 27-Throne labour cost if an orc commissioned it. Elsbeth di Sarvos noted that an army enchanted with Bound by Common Cause on a defensive order could supply 108 crowns of labour. The Weavers of Culwich offered tapestries of weltsilver and iridescent gloaming in place of mithril. Tibisi of Shelah's Bounty suggested redirecting the Grand Ossuary of Reikos's donations to provide 10 wains of white granite. The Aghnayadh Apothecaries offered to fund the land if the Senate devolved drug legality to the Imperial Apothecaries Guild. Ambassador Kaltrin also tacitly welcomed discreet Imperial spies, and the Senate could extend the Regario Dossier to Beoraidh for 12 thrones.",
 "key": "b3297a5536b1c737",
 "n": {
 "Dawn": {
@@ -53336,7 +53296,7 @@
 "n": {
 "Druj": {
 "p": false,
-"t": "The Druj lost Oerwealt and most of the Bonewall, and their garrisons at Cassad Ûln and the Thistle of Barbs took heavy losses, though both bastions remain untouched. Unless their armies respond, the Great Pit is expected to fall by the Summer Solstice."
+"t": "The Druj lost Oerwealt and were pushed back through three-quarters of the Bonewall, and their garrisons at Cassad Ûln and the Thistle of Barbs took heavy losses, though both bastions remain untouched. Unless their armies respond, the Great Pit is expected to fall by the Summer Solstice."
 },
 "Thule": {
 "p": false,
@@ -61709,7 +61669,7 @@
 "n": {
 "Jotun": {
 "p": false,
-"t": "The orcs of Fjorknae give fealty to a Jarl of Jarls, though nobody knows which. The hylje would offer their fullest help with Tsirku only if the Empire seized Skyfall Waste in Tromsa from the Jotun."
+"t": "The orcs of Fjorknae give fealty to a Jarl of Jarls, though nobody knows which. The hylje could offer more help with Tsirku if the Empire seized Skyfall Waste and the Icewood in Tromsa from the Jotun."
 },
 "Wintermark": {
 "p": false,
@@ -61754,7 +61714,7 @@
 },
 "Sermersuaq": {
 "p": false,
-"t": "Home of the Hyljehal and the Suaq, the hylje's close kin, Sermersuaq was to be enchanted by a hylje ritual of Autumn magic during the festival. The hylje would also tell their tale of the legendary Sermersuaq herself."
+"t": "Home of the Suaq, the hylje's close kin, Sermersuaq was to be enchanted by a hylje ritual of Autumn magic during the festival. The hylje would also tell their tale of the legendary Sermersuaq herself."
 },
 "Tromsa": {
 "p": false,
@@ -68103,10 +68063,6 @@
 "d": "Proposed by Kahraman and seconded by Zenith, the commission created the Cerulean Balmhouse, a herb sinecure whose holder is elected by the Freeborn National Assembly and has tenure. The motion drew on the aid of the Sumaah Republic offered through the Forging Links wind of fortune, as part of ongoing co-operation. Construction required standard costs, 20 wains of weirwood and 20 crowns in labour, reduced because Fontargenta was impoverished, and took three months. After the Spring Equinox, Mont i Sawa i Erigo provided 1 throne 2 crowns and the 20 wains of weirwood, and Sumaah citizens provided a further 1 throne 2 crowns. The Freeborn Assembly would appoint the first Herb Tender at the Summer Solstice 388YE.",
 "key": "1b0a6d89ca923546",
 "n": {
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel is not named in the motion and is linked to it only because it held part of Feroz that season."
-},
 "The Brass Coast": {
 "p": false,
 "t": "The Freeborn gained a new tenured herb sinecure in Feroz, with the Herb Tender of the Cerulean Balmhouse to be elected by their National Assembly from the Summer Solstice 388YE."
@@ -68122,7 +68078,7 @@
 "t": {
 "Feroz": {
 "p": false,
-"t": "Feroz gained a new herb sinecure, the Cerulean Balmhouse, built in Fontargenta with Sumaah support while control of the territory was divided between Grendel and the Brass Coast."
+"t": "Feroz gained a new herb sinecure, the Cerulean Balmhouse, built in Fontargenta with Sumaah support while the Brass Coast held three of the territory's five regions."
 }
 }
 },
@@ -68342,7 +68298,7 @@
 "n": {
 "The Brass Coast": {
 "p": false,
-"t": "Freeborn citizens backed the project with mandates and contributed most of the materials and coin. The completed edifice gives the Brass Coast three new archetypes, the Firebrand, the Hawker and the Trailblazer, and promises wealth, adventure and new ideas."
+"t": "Freeborn citizens backed the project with mandates, and many named citizens contributed materials and coin. The completed edifice gives the Brass Coast three new archetypes, the Firebrand, the Hawker and the Trailblazer, and promises wealth, adventure and new ideas."
 }
 },
 "o": "Firesong Arachas, the Legion Engineer, announced the construction of the City of Wonders edifice in Anduzjasse, Segura, following the example of Dust, Glass, and Flame and taking up the opportunity of the On the road ahead wind of fortune.",
@@ -71477,7 +71433,7 @@
 "r": {
 "Holberg/Utterlund": {
 "p": false,
-"t": "Utterlund is the site of the Lisabetta Docks, a marshland great work that will host a new port town, a Sand Fisher weirwood enclave and offices for the new Prince of the Docks."
+"t": "Utterlund is the site of the Lisabetta Docks, a marshland great work that will found a new town on the Holberg coast, a Sand Fisher weirwood enclave and offices for the new Prince of the Docks."
 },
 "Ossium/Bittershore": {
 "p": false,
@@ -72996,7 +72952,7 @@
 }
 },
 "Construct Red Wind Wharfs": {
-"d": "Proposed by Eulàlia i Phovas i Riqueza, Senator for the Madruga, and seconded by Garviel i Abrira i Erigo, Senator for Feroz, the motion followed the opportunity set out in the Mermaids in the basement wind of fortune. The edifice was to cost 5 wains of mithril and 15 crowns in labour and take three months to build. After the Summer Solstice, Gisli i Phovas i Guerra provided 1 throne, 7 crowns and 5 wains of weirwood towards it. Once finished, any army with the Forayer quality can move normally between Free Landing and the mainland, ignoring the island quality, while the upkeep of the Municipal Docks rises by one throne.",
+"d": "Proposed by Eulàlia i Phovas i Riqueza, Senator for the Madruga, and seconded by Garviel i Abrira i Erigo, Senator for Feroz, the motion followed the opportunity set out in the Mermaids in the basement wind of fortune. The edifice was to cost 5 wains of mithril and 15 crowns in labour and take three months to build. After the Summer Solstice, Gisli i Phovas i Guerra provided 1 throne, 7 crowns and 5 wains of weirwood towards it. Once finished, any army with the Forayer quality can move normally between Free Landing and the mainland, ignoring the island quality, while the wharfs' upkeep rises by one throne.",
 "key": "d3ed1263bcae0077",
 "n": {
 "The Brass Coast": {
@@ -73008,7 +72964,7 @@
 "r": {
 "Madruga/Calvos Sound": {
 "p": false,
-"t": "The Red Wind Wharfs were to be built onto the Municipal Docks at Calvos in Calvos Sound, raising the docks' upkeep by one throne."
+"t": "The Red Wind Wharfs were to be built onto the Municipal Docks at Calvos in Calvos Sound, raising the wharfs' upkeep by one throne."
 },
 "Madruga/Free Landing": {
 "p": false,
@@ -73285,7 +73241,7 @@
 "t": "Wintermark gained a rune lore school honouring one of its fallen thanes, funded by its own people. It also gained a new national title, Dean of Runesmith's Caution, chosen by its military unit captains."
 }
 },
-"o": "In Spring 388YE the Imperial Senate commissioned Runesmith's Caution, a white granite school for Wintermark artisans in Kalpamark, Hahnmark. The sinecure honours Wayland Runesmith's Caution, who died fighting the Druj in Summer 386YE.",
+"o": "In Spring 388YE the Master of Rings, Laughlan Vi Temeschwar, commissioned Runesmith's Caution, a white granite school for Wintermark artisans in Kalpamark, Hahnmark. The sinecure honours Wayland Runesmith's Caution, who died fighting the Druj in Summer 386YE.",
 "r": {
 "Hahnmark/Kalpamark": {
 "p": false,
@@ -73808,7 +73764,7 @@
 "t": "Urizen gains a new mana sinecure in Sarangrave, and its Senators will appoint the Lighter of the Forge once the Spark of Ignition is complete. It was funded largely by Sarangrave Reforged and announced by Berrak of The Phoenix Reach."
 }
 },
-"o": "In Autumn 388YE the Senate authorised construction of the Spark of Ignition, a mana sinecure in Whisperwood, Sarangrave, built as a memorial to those who fell defending the territory. It carries the title Lighter of the Forge.",
+"o": "In Autumn 388YE Berrak of The Phoenix Reach announced the construction of the Spark of Ignition, a mana sinecure in Whisperwood, Sarangrave, built as a memorial to those who fell defending the territory. It carries the title Lighter of the Forge.",
 "r": {
 "Sarangrave/Whisperwood": {
 "p": false,
@@ -75191,7 +75147,7 @@
 "t": {
 "Volodmartz": {
 "p": false,
-"t": "The tower's completion in Volodmartz removed the threat of the ashen wind and was meant to bring prosperity to lands ruined by the Cold Sun."
+"t": "The tower's completion in Volodmartz removed the threat of the ashen wind, and it was to be funded by the Vale of the Verdant Promise, meant to bring prosperity to the ruins left by the Cold Sun."
 }
 }
 },
@@ -81533,10 +81489,6 @@
 "d": "Proposed by Mitwold's senator and seconded by Kallavesa's, the commission cost 50 wains of weirwood, 30 wains of white granite and 30 thrones, and took six months. Henry Birchsmith supplied most of the materials and money across two seasons, with smaller donations from Watkin, Kostjya, Fintan Nighthaven and others. Once complete, it created the Alder of Meade, a Marcher Bourse position and liaison to the Tseriyn family of Faraden, elected annually by the owners of Marcher farms. It also created the Mediator of Fisk, elected by the commanders of Wintermark's military units. Meade March gained the coastal quality, and seasonal taxation from Bregasland, Kallavesa and Mitwold rose by nine thrones overall.",
 "key": "6efab40cad27b914",
 "n": {
-"Jotun": {
-"p": true,
-"t": "Mentioned in passing: Jotun is not named on the page, but it held Bregasland, one of the territories listed as contributing to the increase in taxation."
-},
 "The Marches": {
 "p": false,
 "t": "Mitwold's senator proposed the motion, Marcher donors largely funded it, and the farm owners of the Marches gained the right to elect the Alder of Meade, a new mithril ministry and Bourse position."
@@ -84334,14 +84286,6 @@
 "d": "The Guild's manifesto covers artisans and the study, innovation and creation of magic items, without conflicting with the Apothecaries' Guild or the Conclave. If ratified, it would take the power to enjoin magic items and disseminate schemas from the Senate, resolving what the magistrate called the Conclave's overreach in interdicting items. Four titles would automatically be appointed by the Guild, and seven more could be. Estavus offered schemas, the Carmine Band promised donations to the Golden Pyramid for its support, Treji's artisans proposed a great work in Hercynia, and Jasna Kazimerczyk urged the Pride Assembly to back the Guild. The magistrate also warned that the name was confusingly similar to the Apothecaries' Guild and risked suggesting League ties.",
 "key": "0d416a5de2f93f04",
 "n": {
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: the Golden Pyramid's grandmaster, expected to rally Conclave support, is named as Terentia of Sarangrave Reforged."
-},
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: the Prosperity Assembly is noted as having a highest calling to discharge in Feroz, after which it may have views on sodalities."
-},
 "Highguard": {
 "p": true,
 "t": "Mentioned in passing: Jasna recalls years of travelling to Anvil in Casinea to campaign for artisans' recognition."
@@ -84368,7 +84312,7 @@
 },
 "Varushka": {
 "p": false,
-"t": "Jasna Kazimerczyk, a Varushkan artisan and former Assembly preacher, wrote to her old allies across the north and urged the Pride Assembly to make supporting new sodalities its highest calling."
+"t": "Jasna Kazimerczyk, a Varushkan artisan and former Assembly preacher, wrote to her old allies across the north and urged the Pride Assembly to back the new sodality."
 }
 },
 "o": "At Emperor Vesna's request, Magistrate Abraham of the Constitutional Court appraised the implications of making the Imperial Guild of Artisans an Imperial sodality, setting out the powers and titles it would gain and the groups offering support if the Senate ratified it.",
@@ -85800,7 +85744,7 @@
 }
 },
 "Five flames": {
-"d": "The Court of the Five Winds welcomed work beginning on Yakholme Grange and the prospect of trade with Dawn. Faraden expected to renew its peace treaty with the Jotun at the Summer Solstice. A true consecration of the Temple of the High Flames, made possible by liao from the Imperial Gatekeepers, weakened Asavean religious influence but cooled Faraden interest in the Way. Ambassador Mistress Singua Karadragha sought assurance that the Synod's new proscriptions on Vengeance, which the Empire holds to be the same as Faraden's flame of Justice, would not apply to Faraden travellers. The Cinders' leaders were tried and executed, including Zuchlagch, who was burned at the stake. The Lictors offered a chamber for Asavean Tommaso Triusti's trial and requested testimony from Imperial Spymaster Rahmah i Darwisj i Erigo.",
+"d": "The Court of the Five Winds welcomed work beginning on Yakholme Grange and the prospect of trade with Dawn. Faraden expected to renew its peace treaty with the Jotun at the Summer Solstice. A true consecration of the Temple of the High Flames, made possible by liao from the Imperial Gatekeepers, weakened Asavean religious influence but cooled Faraden interest in the Way. Ambassador Mistress Singua Karadragha sought assurance that the Synod's new proscriptions on Vengeance, which the Empire holds to be the same as Faraden's flame of Justice, would not apply to Faraden travellers. The Cinders' leaders were tried and executed, including Zuchlagch, who was burned at the stake. The Lictors offered a chamber for Asavean Tommaso Triusti's trial, and the judge requested testimony from Imperial Spymaster Rahmah i Darwisj i Erigo.",
 "key": "e7321c15a1e6c0fb",
 "n": {
 "Dawn": {
@@ -85856,7 +85800,7 @@
 }
 },
 "Flames and the dark": {
-"d": "Thanks to Umarth \"Winter's Flame\" Kannask and the Fist of the Mountains, Elos escaped the worst, and no major Senate repairs were needed. The Grendel instead looted spire libraries and citadel armouries for anything magical, and used Sky magic to strip the Night aspect from the Tilphussian Reach. Sadogua, the Whisper Gallery, the Azoth and Phaleron each offered to rebuild it, all needing a Conclave declaration of acceptance. Phaleron's offer was accepted, and the arcane projection to entreat the guardian Phoebus Al-Pulpi was delivered in Summer 388YE. Umarth's prophecy about retaking Elos also gave the Synod an opportunity to consecrate the docks with true liao, binding Wintermark and Urizen.",
+"d": "Thanks to Umarth \"Winter's Flame\" Kannask and the Fist of the Mountains, Elos escaped the worst, and no major Senate repairs were needed. The Grendel instead looted spire libraries and citadel armouries for anything magical, and used Sky magic to strip the Night aspect from the Tilphussian Reach. Sadogua, the Whisper Gallery and the Azoth each offered to rebuild it, while Phaleron offered to turn the regio wholly to Day, all needing a Conclave declaration of acceptance. Phaleron's offer was accepted, and the arcane projection to entreat the guardian Phoebus Al-Pulpi was delivered in Summer 388YE. Umarth's prophecy about retaking Elos also gave the Synod an opportunity to consecrate the docks with true liao, binding Wintermark and Urizen.",
 "key": "d72e83145a17ef7b",
 "n": {
 "Druj": {
@@ -86793,16 +86737,12 @@
 }
 },
 "Forging links": {
-"d": "The House of the People gave twenty wains of white granite and forty doses of liao, plus sevensalve for Ambassador Accalon, unloaded at Oran. Sumaah volunteers in Feroz offered to halve the labour cost of one single-season commission there, if a Senate motion asks for their help. A Winter Liberty Pact meeting chaired by Axos dissolved into confusion over tie-breaks, and only three of seven points stood. Judging the Pact's anti-slavery aims largely won, Oxtitocszin proposed ending regular meetings and leaving Pact business to ambassadors. Sumaah also agreed to one Senate-arranged appraisal of magical cooperation, available until the end of the Spring Equinox 388YE.",
+"d": "The House of the People gave twenty wains of white granite and forty doses of liao, plus sevensalve. The granite was unloaded at Oran; the rest went to Anvil for Ambassador Accalon to collect. Sumaah volunteers in Feroz offered to halve the labour cost of one single-season commission there, if a Senate motion asks for their help. A Winter Liberty Pact meeting chaired by Axos dissolved into confusion over tie-breaks, and only three of seven points stood. Judging the Pact's anti-slavery aims largely won, Oxtitocszin proposed ending regular meetings and leaving Pact business to ambassadors. Sumaah also agreed to one Senate-arranged appraisal of magical cooperation, available until the end of the Spring Equinox 388YE.",
 "key": "3bd00ce70926e72f",
 "n": {
 "Dawn": {
 "p": false,
 "t": "Five Dawnish captains, including Ser Raine de Sarroi and Sir Edmund de Verlaine, helped escort the Stone Fleet, and Jarrigk Silktongue of Dawn, as Voice of Liberty, faces Sumaah's proposal to end Liberty Pact meetings."
-},
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel is not named on the page; its only link is holding part of Feroz, where the Sumaah aid was delivered."
 },
 "Highguard": {
 "p": false,
@@ -87542,7 +87482,7 @@
 }
 },
 "Forward into depthless dark": {
-"d": "The Gryphon's Pride, Lions of Adelmar, Black Thorns, Quiet Step and Citadel Guard fought a disunited Druj defence of White Lions, Hidden Widow, Jagged Claws, Red Lizard and Black Wind. Northern Eagle sabotage kept the Druj fortification garrisons out of the fight. Lower Saarnath fell at a cost of a thousand Imperial lives. Vileshrike vikari and Night heralds hid the Dripping Tor behind a magnitude 120 shroud. The Citadel Guard's Technique of the Transcendent Claw devastated the Beacon of Iskrid, but it still stands. A battle opportunity at Rivenglade offered the chance to break three Night Shackles, prevent Upper and Lower Saarnath and Beladrarsh becoming terror-stricken, and possibly finish off the Beacon.",
+"d": "The Gryphon's Pride, Lions of Adelmar, Black Thorns, Quiet Step and Citadel Guard fought a disunited Druj defence of White Lions, Hidden Widow, Jagged Claws, Red Lizard and Black Wind. Northern Eagle sabotage kept the Druj fortification garrisons out of the fight. Lower Saarnath fell at a cost of a thousand Imperial lives. A magnitude 120 shroud of Night magic hid the Vileshrikes' Dripping Tor. The Citadel Guard's Technique of the Transcendent Claw devastated the Beacon of Iskrid, but it still stands. A battle opportunity at Rivenglade offered the chance to break three Night Shackles, prevent Upper and Lower Saarnath and Beladrarsh becoming terror-stricken, and possibly finish off the Beacon.",
 "key": "fb1170c045f31868",
 "n": {
 "Dawn": {
@@ -89081,7 +89021,7 @@
 },
 "Urizen": {
 "p": false,
-"t": "Urizen's Morrow and Redoubt already benefit from significant great works, but would still gain 36 rings each season for their congregations if the Hedra docks are built."
+"t": "Urizen's Morrow and Redoubt already benefit from significant great works, but would still gain 36 rings each season for their congregations if the Hedra docks are built and the Grand Inspiration of the Way is complete."
 },
 "Wintermark": {
 "p": true,
@@ -89114,7 +89054,7 @@
 },
 "Redoubt": {
 "p": false,
-"t": "Redoubt's congregations would receive 36 rings each season from the pilgrim trade if the Hedra docks great work is completed."
+"t": "Redoubt's congregations would receive 36 rings each season from the pilgrim trade if the Hedra docks great work and the Grand Inspiration of the Way are completed."
 },
 "Therunin": {
 "p": true,
@@ -89268,7 +89208,7 @@
 "r": {
 "Astolat/Grovesyard": {
 "p": false,
-"t": "The Effervescent Brook ministry would be built in Grovesyard, giving the Tender of the Phoenix Flame access to vials of Whitesmoke for one year."
+"t": "The Effervescent Brook ministry could be commissioned in Grovesyard within the year, giving the Tender of the Phoenix Flame access to vials of Whitesmoke."
 },
 "Reikos/Riverwatch": {
 "p": false,
@@ -89434,7 +89374,7 @@
 }
 },
 "Gossamer threads": {
-"d": "The Wings of Kobol navy defeated the Wreckers in the Cazar Straits, and the Dukes refused to cede the islands. They planned to take Free Landing after the Spring Equinox and invited Freeborn fleets to join, offering loot and, with 4000 military strength, access to Atalaya's relics. A hakima, Indira 'Stormdancer' i Guerra, proposed an ilium-enhanced curse on Madruga to wreck the assault at heavy local cost. Suranni troops attacked Reinos, and Duke Guiscard of Arbonne sought supply passage through Segura for mithril. Four conjunctions involved the Hand of Dumon and a fleeing Lasambrian warband.",
+"d": "The Wings of Kobol navy defeated the Wreckers in the Cazar Straits, and the Dukes refused to cede the islands. They planned to take Free Landing after the Spring Equinox and invited Freeborn fleets to join, offering loot and, with 4000 military strength, access to Atalaya's relics. A Spring magician of no fixed allegiance, Indira 'Stormdancer' i Guerra, proposed an ilium-enhanced curse on Madruga to wreck the assault at heavy local cost. Suranni troops attacked Reinos, and Duke Guiscard of Arbonne sought supply passage through Segura for mithril. Four conjunctions involved the Hand of Dumon and a fleeing Lasambrian warband.",
 "key": "535926ad96abc7de",
 "n": {
 "Grendel": {
@@ -89447,7 +89387,7 @@
 },
 "The Brass Coast": {
 "p": false,
-"t": "Freeborn fleets were invited to join the Suranni assault on Free Landing for loot and a chance to reclaim Atalaya's relics. A Freeborn hakima instead proposed a costly curse on Madruga to make the attack fail."
+"t": "Freeborn fleets were invited to join the Suranni assault on Free Landing for loot and a chance to reclaim Atalaya's relics. The magician Indira 'Stormdancer' i Guerra instead proposed a costly curse on Madruga to make the attack fail."
 },
 "The League": {
 "p": false,
@@ -89458,7 +89398,7 @@
 "t": "Wintermark historical researcher Marko Siwarsbairn was seized by the Hand of Dumon while returning through Arbonne, to be sacrificed unless rescued along with his research."
 }
 },
-"o": "In Spring 388YE the Iron Confederacy, at peace with the Empire but no ally, held the Cazar Straits after crushing the Children of Wrecks, announced an attack on Free Landing and invaded Reinos. Ambassador Baroness Katerine Lavasse floated treaty, trade and supply-route proposals.",
+"o": "In Spring 388YE the Iron Confederacy, at peace with the Empire but no ally, held the Cazar Straits after crushing the Children of Wrecks, announced an attack on Free Landing and invaded Reinos. Ambassador Baroness Katerine Lavasse discussed treaty and trade, and Duke Guiscard of Arbonne proposed a supply-route treaty.",
 "r": {
 "Feroz/Cazar Straits": {
 "p": false,
@@ -91075,7 +91015,7 @@
 },
 "Navarr": {
 "p": false,
-"t": "The Navarr Archmage of Spring, Arwydd Clearbramble, was invited to parley with Llofir over the interdiction on completing the trod network. Lashonar said it had recently sung with the Navarr and sent servants to aid them in Therunin."
+"t": "The Navarr Archmage of Spring, Arwydd Clearbramble, was invited to parley with Llofir over the interdiction on completing the trod network. Lashonar said it had recently sung with the Navarr and aided them in Brocéliande, and had sent servants to Therunin so those fighting there could speak to one another."
 },
 "Thule": {
 "p": true,
@@ -93993,10 +93933,6 @@
 "p": false,
 "t": "The Druj's methods of creating auras of fear are the subject of a Silent Bell report and of a debate over whether the Empire should seek the secret lore of the Buruk Tepel or let it die with them."
 },
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel is not named directly; Feroz is cited as still in poverty after Governor Rahab's rule, and roughly a thousand people were rescued from Leen."
-},
 "Thule": {
 "p": true,
 "t": "Mentioned in passing: Thule-held Otkodov is listed among lands where the Empire might one day build further refuges if it sought to liberate their people."
@@ -95099,12 +95035,7 @@
 "Invest in Beoraidh Docks": {
 "d": "Bloodcrow Rasp, Senator for Skarsind, proposed the motion and Rane Shardbearer, Senator for Kallavesa, seconded it. It passed at 75 thrones, which were disbursed to the Senator for Skarsind. The edifice required 30 wains of weirwood, 90 crowns in labour and three months to build. After the Summer Solstice, Pathfinder Gaddak, Zaccaria di Sarvos and Farren Silver Streams contributed money. After the Autumn Equinox, Bloodcrow Rasp and Karrak supplied the 30 wains of weirwood. Once complete, the docks would open Beoraidh to Imperial fleet captains, raise taxation in Mareave by three thrones and raise tariffs by seven thrones. Further background appears in the Each ages a lens wind of fortune.",
 "key": "738200e501aa12f5",
-"n": {
-"Grendel": {
-"p": false,
-"t": "The docks were to be built at Beoraidh, a port the Grendel held at the time, and would open it to Imperial fleet captains for trade."
-}
-},
+"n": {},
 "o": "In Summer 388YE the Senate passed a motion to commission new docks at Beoraidh in Mareave, disbursing 75 thrones so that Imperial fleet owners could trade with the port and the Empire could raise revenue from tariffs and tax.",
 "r": {
 "Mareave/Beoraidh": {
@@ -95560,7 +95491,7 @@
 }
 },
 "Islands in the dream": {
-"d": "Lost in woods confounded by Ossium's dream enchantment, the party was guided by a herald of the Night Singer to Dimmorden, now a walled village twice its former size after several hundred kin left Thule-held Webwood. Three dimwalkers lead the sept. They believe ancestors dwell in a dream-world called the Dark Forest, that bad ancestors rise from the Nightmare, and that six precepts mark a good ancestor. They do not count the Thule as people. They refused to let the Illarawm build bridges to their ancestors. Their missing families remain scattered across Ghul'Thak, and conquering the region this season would bring 2,000 strength from the Dreamers and 2,000 from Irra Harah. It would also let the Winter Sun issue a Break the Chains order there.",
+"d": "Lost in woods confounded by Ossium's dream enchantment, the party was guided by a herald of the Night Singer to Dimmorden, now a walled village twice its former size after several hundred kin left Thule-held Webwood. Three dimwalkers lead the sept. They believe ancestors dwell in a dream-world called the Dark Forest, that bad ancestors rise from the Nightmare, and that six precepts mark a good ancestor. They do not count the Thule as people. They refused to let the Illarawm build bridges to their ancestors. Their missing families remain scattered across Ghul'Thak, and conquering the region this season would bring 2,000 strength from the Dreamers and, if the generals' orders made clear they came to free the orcs, 2,000 from Irra Harah. The Dreamers' support would also allow a Break the Chains order there, but the Winter Sun was in Mareave, too far away to reach it that season.",
 "key": "c7eb237ae65de420",
 "n": {
 "Dawn": {
@@ -95600,7 +95531,7 @@
 "r": {
 "Forest of Ulnak/Ghul'thak Forest": {
 "p": false,
-"t": "The three missing families of the Dreamers are spread across Ghul'Thak. An Imperial attack this season would gain 2,000 strength from the Dreamers and 2,000 from Irra Harah, and would allow a Break the Chains order there."
+"t": "The three missing families of the Dreamers are spread across Ghul'Thak. An Imperial attack this season would gain 2,000 strength from the Dreamers and, if its orders made clear it came to free the orcs, 2,000 from Irra Harah."
 },
 "Forest of Ulnak/Oerwealt": {
 "p": false,
@@ -95862,10 +95793,6 @@
 "Dawn": {
 "p": false,
 "t": "General Hendrick of the Black Eagle Banner wished to fight alongside Dawnish knights, offering any Dawnish military unit that joined the Reinos campaign two extra ingots of green iron regardless of experience."
-},
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel is not named on the page; it is linked only through its shared hold on Feroz, where the Iron Confederacy controlled the Cazar Straits."
 },
 "Jotun": {
 "p": false,
@@ -96359,7 +96286,7 @@
 "n": {
 "Highguard": {
 "p": false,
-"t": "Ambassador Accalon of Highguard was asked to name a price and volume for mithril and weirwood wains, and the Sjördeyr enquiry he received came from the Senator of Bastion."
+"t": "Ambassador Accalon of Highguard was asked to name a price and volume for mithril and weirwood wains, and the Sumaah answered an enquiry from the Senator of Bastion about the Sjördeyr."
 },
 "The League": {
 "p": false,
@@ -98976,7 +98903,7 @@
 "t": "Mentioned in passing: Dawnish characters recall the conquest of Ossium as one of the Empire's victories over the Druj."
 }
 },
-"o": "After the Dawnish National Assembly upheld the Earl of Fools' Highest Calling to fight the vallorn, Dawn was offered several ways to prepare for war against it. The Assembly backed a mandate opening Greenwood Manor to the Vallornguard and citizens of all nations, and Dame Katelyn Quinnell De Cordraco met the eiaran Eleonaris.",
+"o": "After the Dawnish National Assembly upheld the Earl of Fools' Highest Calling to fight the vallorn, Dawn was offered several ways to prepare for war against it. The Assembly backed a mandate encouraging citizens of every nation to come to Greenwood Manor, with a Senate motion to follow on opening its title to the Vallornguard, and Dame Katelyn Quinnell De Cordraco met the eiaran Eleonaris.",
 "r": {
 "Brocéliande/Boar's Dell": {
 "p": false,
@@ -100980,10 +100907,6 @@
 "p": false,
 "t": "The Golden Sun joined the advance into Bregasland, and at Ottery enchanted Jotun warbands sought out the knights of Dawn, breaking many Dawnish shields."
 },
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: the page notes only that the Knights of Glory influence first showed itself during recent fighting in the Sarangrave."
-},
 "Imperial Orcs": {
 "p": false,
 "t": "The Autumn Hammers fought alongside contracted Lictors of the City of Bar and Bond and cursed every Jotun army in Bregasland, so none can move more than one territory after the Equinox."
@@ -101676,7 +101599,7 @@
 },
 "Mareave": {
 "p": false,
-"t": "Beoraidh, in Mareave, opened a salt-for-beef trading post, saw the Senate commission docks, held talks with Skoura in Eoradal, and arranged a meeting with the Brine Turtles of Fleisardh."
+"t": "In Mareave the Empire commissioned docks at Beoraidh and a trading post to exchange beef for its salt; talks were held with Skoura in Eoradal, and a meeting was arranged with the Brine Turtles of Fleisardh."
 },
 "Miekarova": {
 "p": true,
@@ -101989,10 +101912,6 @@
 "Dawn": {
 "p": true,
 "t": "Mentioned in passing: a small orc settlement from the old legion-camp days is noted as still existing in Estcastle."
-},
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel is not named on the page and is linked only through its holdings in Feroz and Mareave at the time."
 },
 "Imperial Orcs": {
 "p": false,
@@ -104797,7 +104716,7 @@
 },
 "Druj": {
 "p": false,
-"t": "The Sand Fishers' decades of brutal Druj rule shape every objection they raise. They now suspect their belief in reincarnation was a lie the Druj spread to crush their spirits, and they refuse to belong to an Empire that imitates the Druj."
+"t": "The Sand Fishers' decades of brutal Druj rule shape every objection they raise. They now suspect their belief in reincarnation was a lie the Druj spread to crush their spirits, and they fear sharing the blame if they join an Empire that imitates the Druj."
 },
 "Imperial Orcs": {
 "p": true,
@@ -107538,10 +107457,6 @@
 "p": false,
 "t": "Great feasts marked the coronation in Skarsind, and as a nation that had declined to support the Holy City, the Imperial Orcs could enact the new mandate to back the project."
 },
-"Jotun": {
-"p": true,
-"t": "Mentioned in passing: the Jotun are not named, though Bregasland, which they held, is one of the troubled places where the call for unity created new opportunities."
-},
 "Navarr": {
 "p": true,
 "t": "Mentioned in passing: there was feasting and storytelling in the steadings of Navarr, and Navarr is listed among the nations that pledged a single year's support to the Holy City."
@@ -107616,12 +107531,7 @@
 "Propensity to truck, barter, and exchange": {
 "d": "After fast-moving prices and a change of trading staff angered Imperial merchants at the Spring Equinox, the herald Crown consulted the Urizeni architect Abel the Rounder. The City then made eight contracts available for auction to the highest bidder in the Hall of Worlds. Each had to be fulfilled in full at the same summit, with payment three days later, to keep bulk sales from flooding the market. The City also published guidance on the goods it values, favouring ingots, measures, unique goods, herbs and liao, and said large bulk sales outside contracts would draw lower offers. Heralds were open to becoming patron of the Golden Pyramid or its grand lodge, provided the Archmage of Autumn secured a dedicated plenipotentiary before the end of Spring 389YE.",
 "key": "73d55902679df987",
-"n": {
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: the Druj are not named; their only link is that they held Sarangrave, the territory the heralds' banter calls Abel the Rounder's home."
-}
-},
+"n": {},
 "o": "Ephisis, Sovereign Lady of the City of Gold and Lead, announced changes to trading through Ephisis' Scale after price problems at the Spring Equinox. Eight large contracts would be auctioned in the Hall of Worlds, alongside published price guidance and an offer to discuss patronage of the Golden Pyramid.",
 "r": {},
 "t": {
@@ -109492,10 +109402,6 @@
 "d": "Velasco i Guerra, Senator for Kahraman, proposed the motion and Bartimaeus, Senator for Sarangrave, seconded it. It followed the Architect of Hammers' announcement the previous season, and Architect Noether drew up the spire's design. The cost was set by the opportunity, with 70 thrones in labour and three months to complete. Able the Taller of Sarangrave Reforged paid the 70 thrones after the Autumn Equinox, so the project was self-funded. Once complete, the Arch of the Sky produces an additional two wains of white granite, and its custodian can purchase further wains. In return, the investment that businesses in Zenith received from the Bridge of the Air was removed and redirected to support the quarry workers.",
 "key": "d34869df7714fc57",
 "n": {
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: the Druj are not named, and the only link is that the Senator for Sarangrave, a territory they held, seconded the motion."
-},
 "Urizen": {
 "p": false,
 "t": "Urizen gains a rebuilt spire in Zenith that boosts white granite production at the Arch of the Sky. The cost is that Zenith's businesses lose their investment from the Bridge of the Air."
@@ -114054,7 +113960,7 @@
 },
 "Sarangrave/Thornfen": {
 "p": false,
-"t": "Thornfen passed fully into Axou hands. Its inhabitants were expelled, Druj guerillas continue to harass the occupiers, Sephals is being stripped for white granite, and a garrison is slowly forming at the Tower of the Skink."
+"t": "Thornfen passed fully into Axou hands. Its inhabitants were expelled, Druj guerillas continue to harass the occupiers, the Axou look set to tear Sephals apart for building materials, and a garrison is slowly forming at the Tower of the Skink."
 },
 "Sarangrave/Whisperwood": {
 "p": false,
@@ -116529,7 +116435,7 @@
 },
 "Sarangrave/Thornfen": {
 "p": false,
-"t": "The Axou garrison of the Tower of the Skink, estimated at around 500, stayed behind its walls and offered sanctuary to Urizen settlers, while orcs exiled from the region swelled the refugee crisis elsewhere."
+"t": "The Axou garrison of the Tower of the Skink, fewer than three hundred strong, stayed behind its walls and offered sanctuary to Urizen settlers, while orcs exiled from the region swelled the refugee crisis elsewhere."
 },
 "Sarangrave/Turan Flats": {
 "p": false,
@@ -124123,7 +124029,7 @@
 },
 "Urizen": {
 "p": true,
-"t": "Mentioned in passing: the Golden Axe set out from the Turan Flats in Sarangrave, a territory Urizen then shared with the Druj."
+"t": "Mentioned in passing: the Golden Axe set out from the Turan Flats in Sarangrave, a region Urizen held."
 },
 "Varushka": {
 "p": false,
@@ -124162,7 +124068,7 @@
 },
 "Therunin/Lower Tarn Valley": {
 "p": false,
-"t": "The Golden Axe claimed the region and razed Razorhill, but the Lower Tarn Valley kept its poisoned quality, which would continue to inflict casualties on Imperial armies until it was cleansed."
+"t": "The Golden Axe claimed the region, and Razorhill burned in a fire set by its own leader, but the Lower Tarn Valley kept its poisoned quality, which would continue to inflict casualties on Imperial armies until it was cleansed."
 },
 "Therunin/Peakedge Song": {
 "p": false,
@@ -129748,7 +129654,7 @@
 },
 "Druj": {
 "p": false,
-"t": "The address recalls Druj cruelty, which held no terror over the Iron Helms, and appears crafted to blunt the temptation offered by Agramant, the Druj warlord, whose response is awaited."
+"t": "The address recalls Druj cruelty, which held no terror over the Iron Helms, and appears crafted to blunt the temptation offered by the eternal Agramant, whose response is awaited."
 },
 "Navarr": {
 "p": false,
@@ -133550,10 +133456,6 @@
 "d": "Paulk Thornweaver won the patronage of the Beurteilung at the Winter Solstice for twenty-six thrones. Gelberg's team proposed that Highborn generals on defensive orders could send officers and experts to aid Commonwealth counterparts in return for gifts, or send key figures from a newly raised army to Commonwealth war colleges for six months. Henrik Hexenjäger asked Highguard to build a Hexenjäger Academy, creating the national title of Bursar of the Hexenjäger. The Synod could also explicitly rule that preaching the Common Good was not heresy, though Naomi of Virtue's Rest warned this risked weakening the faith. Gelberg announced he would complete one final assignment and return home shortly before the Summer Solstice 388YE.",
 "key": "f59981823e154b45",
 "n": {
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: the Druj are not named; the only link is Naomi of Virtue's Rest saying she had been engaged with matters in the Sarangrave, which they held."
-},
 "Highguard": {
 "p": false,
 "t": "Highborn generals were offered the chance to aid the Commonwealth or train a new army there, and the nation could commission the Hexenjäger Academy in any Highborn region to create the Bursar of the Hexenjäger, appointed by Tally of the Votes or the National Assembly. Naomi of Virtue's Rest cautioned the Synod against permitting the Common Good to spread."
@@ -136499,13 +136401,9 @@
 }
 },
 "War games": {
-"d": "Ambassador Thaumiel told Jarm that the perpetrators of the Lantir incursion were dead and that no Jarmish prince was responsible. Ambassador Cyrus told the Commonwealth that the Shuttered Lantern had traced it to deceased Commonwealth citizens and that Jarm and the world would be told. Jarm now demands everything the Empire knows, threatening war if the Empire is implicated. The Commonwealth demands secrecy, has put observers on the Conclave orders aiding it and has declared the Liberty Pact at an end. Cold Sun made only minor gains. The City of Locks offered a hidden smugglers' port on the Sea of Steel, and the Senate could make embassy letters public.",
+"d": "Ambassador Thaumiel told Jarm that the perpetrators of the Lantir incursion were dead and that no Jarmish prince was responsible. Ambassador Cyrus told the Commonwealth that the Shuttered Lantern had traced it to deceased Commonwealth citizens and that Jarm and the world would be told. Jarm now demands everything the Empire knows, threatening war if the Empire is implicated. The Commonwealth demands secrecy, has put observers on the Conclave orders aiding it and talks of withdrawing from the Liberty Pact. Cold Sun made only minor gains. The City of Locks offered a hidden smugglers' port on the Sea of Steel, and the Senate could make embassy letters public.",
 "key": "804032cfee872553",
 "n": {
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: the Druj are not named; the only link is that the Autumn Archmage who arranged the summit is Vossk of Sarangrave Reforged."
-},
 "Highguard": {
 "p": false,
 "t": "Both Highborn ambassadors, Thaumiel of Steeplechase Toll and Cyrus of Ebon's Hall, are at the heart of the crisis. Officers of the Pilgrim's Defiance, Seventh Wave and Valiant Pegasus visited the Commonwealth, which earned every Highborn general a heldenstein, gesetzstein and kriegsamulett, but further training opportunities are stalled until the crisis is resolved."
@@ -136553,7 +136451,7 @@
 },
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: the opening fiction refers to orc warriors from the arid plains of Mareave, Grendel's territory at the time, learning to ski."
+"t": "Mentioned in passing: the opening fiction refers to orc warriors from the arid plains of Mareave, one region of which the Grendel then held, learning to ski."
 },
 "Imperial Orcs": {
 "p": false,
@@ -138554,7 +138452,7 @@
 },
 "The Brass Coast": {
 "p": false,
-"t": "The Freeborn territory of Madruga is now wholly Imperial but steeped in Night magic. Iñez i Azul-Mar i Riqueza led one of the escaped units, and Freeborn units are fully effective in the rescue."
+"t": "The last mainland regions of Madruga are Imperial again, though the Suranni hold the islands and the territory is steeped in Night magic. Iñez i Azul-Mar i Riqueza led one of the escaped units, and Freeborn units are fully effective in the rescue."
 },
 "The Marches": {
 "p": false,

@@ -12,7 +12,8 @@ Layout tests can't see a summary that reads wrongly, so this catches the kinds o
 - motions: a passed Senate motion ceding or assigning a place with no matching change in the control history (the
   Bleaks, ceded to the Karass in 388YE Autumn);
 - holders: an event's line that says a power held a whole territory when it held less than half of its regions that
-  season ("elected Senator for Feroz while the territory was held by Grendel", when the Brass Coast held most of it);
+  season ("elected Senator for Feroz while the territory was held by Grendel", when the Brass Coast held most of it), or
+  a nation's own line that says it held some of a place it held none of;
 - armies: a text that gives an Imperial army to a nation other than its own ("the League's Seventh Wave", which is
   Highguard's), from the wiki's army pages;
 - corrections: a fact pinned in map/summary_corrections.json (with an "expect" phrase) that its record doesn't say;
@@ -178,6 +179,10 @@ def motions_check():
 HELD = "held|controlled|occupied|ruled"
 
 
+OWN = (r"\b(?:which|that|because|as|port the \w+) (?:it |they )?(?:then |still |partly )?(?:held|shared)\b|\b(?:it|they) (?:then |partly )?(?:held|shared?)\b"
+       r"|\b(?:holding part of|holders of|holdings in|(?<!years-long )(?<!continued )hold on|its territory of|its territory at the time)\b|, a (?:region|territory|port) [\w ]+? (?:held|shared)\b")
+
+
 def holders_check():
     data = json.loads((MAP / "data.json").read_text())
     summ = json.loads((MAP / "summaries.json").read_text())
@@ -190,9 +195,11 @@ def holders_check():
             continue
         texts = [("overview", x.get("o", "")), ("details", x.get("d", ""))]
         texts += [(f"{k}:{n}", v["t"]) for k in "ntr" for n, v in (x.get(k) or {}).items()]
+        passing = {f"n:{n}" for n, v in (x.get("n") or {}).items() if v.get("p")}
         for where, text in texts:
             for sent in re.split(r"(?<=[.!?;])\s+", text):
-                if not re.search(rf"\b({HELD}|hands)\b", sent) or PARTIAL.search(sent) or re.search(r"\b(had|once|formerly|until|remain)\b", sent):
+                own = where in passing and re.search(OWN, sent)  # "part of" is no excuse when it held none
+                if (not own and (not re.search(rf"\b({HELD}|hands)\b", sent) or PARTIAL.search(sent))) or re.search(r"\b(had|once|formerly|until|remain)\b", sent):
                     continue
                 for t in e["pl"]:
                     if t not in regions or not (t.removeprefix("The ") in sent or where == "t:" + t):
@@ -205,6 +212,11 @@ def holders_check():
                         if not said and where == "t:" + t:
                             said = re.search(rf"\bterritory,? (?:(?:was|is|then|which was) )*(?:(?:{HELD}) by {N}\b|in {N}(?:['’]s?)? hands)", sent)
                         held = sum(holder(data, t, r, e["s"]) == h for r in regions[t])
+                        # a nation's own line that says it held a place it held none of ("Grendel is not named; its only
+                        # link is holding part of Feroz", years after it lost the last of it)
+                        if own and where == "n:" + n and not any(holder(data, u, r, e["s"]) == h for u in regions
+                                                                 if u.removeprefix("The ") in sent for r in regions[u]):
+                            said = re.search(OWN, sent)
                         if said and held * 2 < len(regions[t]):
                             problems.append(f"{data['seasons'][e['s']]} {e['ti']} ({where}): \"{sent}\", but {n} held {held} of "
                                             f"{t}'s {len(regions[t])} regions")
