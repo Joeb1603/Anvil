@@ -752,7 +752,7 @@
 },
 "Imperial Orcs": {
 "p": false,
-"t": "The Fist of the Mountain fought the Thule in the Silver Peaks, and the Summer Storm's discipline steadied Holberg's defenders and opened the path for the sally against the marshwalkers."
+"t": "The Winter Sun, with a thousand husks from Holberg, joined the fight against the Thule in the Silver Peaks, and the Summer Storm's discipline steadied Holberg's defenders and opened the path for the sally against the marshwalkers."
 },
 "Jotun": {
 "p": false,
@@ -788,7 +788,7 @@
 },
 "Wintermark": {
 "p": false,
-"t": "The Green Shield and the Winter Sun, with a thousand husks from Holberg, fought the Thule in Sermersuaq but could only slow their advance as the Stonefields were lost."
+"t": "The Green Shield and the Fist of the Mountain, joined by the Winter Sun and the Fire of the South, fought the Thule in Sermersuaq but could only slow their advance as the Stonefields were lost."
 }
 },
 "o": "In Autumn 378YE, Imperial forces in Holfried repelled a massive Druj siege of Holberg, inflicting perhaps ten thousand casualties. Meanwhile the Thule took the Stonefields in Sermersuaq and pressed the Varushkans back in Karsk, and a supernatural tempest wrecked the Grendel-held port of Apulus in Spiral.",
@@ -1785,7 +1785,7 @@
 },
 "Wintermark": {
 "p": false,
-"t": "Wintermark suffered tremendous loss of life as the Winter Sun and its allies fought the Thule to a near standstill in Sermersuaq, keeping them from the Ice Caves but ceding the upper foothills."
+"t": "Wintermark suffered tremendous loss of life as Imperial armies fought the Thule to a near standstill in Sermersuaq, keeping them from the Ice Caves but ceding the upper foothills."
 }
 },
 "o": "In Winter 378YE the Empire pushed forward in the east, retaking Karsk from the Thule with a host of magical aid, clearing Holmauer and besieging the Druj in Rebeshof, and gaining a bloody foothold in devastated Reikos. In the west, the Lasambrian orcs largely withdrew from Segura, while the Thule edged forward in the Silver Peaks at great cost to Wintermark.",
@@ -4456,7 +4456,7 @@
 },
 "Imperial Orcs": {
 "p": false,
-"t": "The Summer Storm helped liberate Serra Briante. The Tusks and Winter Sun shaped the Mournwold defence but were forced out with the other defenders, and a fleet from Skarsind sailed with the Freeborn Storm."
+"t": "The Summer Storm helped liberate Serra Briante. The Winter Sun helped shape the Mournwold's defence but was forced out with the other defenders, and a fleet from Skarsind sailed with the Freeborn Storm."
 },
 "Jotun": {
 "p": false,
@@ -5687,7 +5687,7 @@
 },
 "Highguard": {
 "p": false,
-"t": "The Citadel Guard drove on Ossuary and the Granite Pillar held the Necropolis coast, while Highborn armies helped defend Kahraman. In Reikos, Highborn ruins and heritage were being unmade by the servants of Llofir."
+"t": "The Granite Pillar held the Necropolis coast, while Highborn armies helped defend Kahraman. In Reikos, Highborn ruins and heritage were being unmade by the servants of Llofir."
 },
 "Imperial Orcs": {
 "p": false,
@@ -5719,7 +5719,7 @@
 },
 "Urizen": {
 "p": false,
-"t": "Urizen magic, including the Winter's Ghosts curse, harried Spiral. Any Urizen children held hostage at Apulus are believed lost when the town sank."
+"t": "The Citadel Guard and the Northern Eagle led the drive on Ossuary. Urizen magic, including the Winter's Ghosts curse, harried Spiral. Any Urizen children held hostage at Apulus are believed lost when the town sank."
 },
 "Varushka": {
 "p": false,
@@ -7856,11 +7856,11 @@
 },
 "The League": {
 "p": false,
-"t": "Magdelena Alanga Di Sarvos held the Sarvos seat, Will Talbot kept the Drakes and a Sarvos citizen became Imperial Consul. The Wolves of War passed to the Throne after its general, Gabriel Barossa, was removed, and the Cavabianca Dock overseer was held over to Autumn."
+"t": "Magdelena Alanga Di Sarvos held the Sarvos seat and a Sarvos citizen became Imperial Consul. The Wolves of War passed to the Throne after its general, Gabriel Barossa, was removed, and the Cavabianca Dock overseer was held over to Autumn."
 },
 "The Marches": {
 "p": false,
-"t": "William Guildenstern became Senator for Mitwold and new generals took the Tusks and the Bounders. Martin Orchard of the Marches became Imperial Inquisitor, but the Sheriff of Overton was recorded as no longer in Imperial hands."
+"t": "William Guildenstern became Senator for Mitwold, Will Talbot kept the Drakes, and new generals took the Tusks and the Bounders. Martin Orchard of the Marches became Imperial Inquisitor, but the Sheriff of Overton was recorded as no longer in Imperial hands."
 },
 "Urizen": {
 "p": false,
@@ -7872,7 +7872,7 @@
 },
 "Wintermark": {
 "p": false,
-"t": "Atte was returned as Senator for Sermersuaq and Irontide Skar kept the Summer Storm. Kai of Wintermark was named Guardian of Dunfrith."
+"t": "Atte was returned as Senator for Sermersuaq and Erkenbrand kept the Fist of the Mountains. Kai of Wintermark was named Guardian of Dunfrith."
 }
 },
 "o": "The Summer Solstice 381YE Imperial elections filled Senate seats, generalships, Synod titles, Conclave positions and Bourse seats across the Empire. Several incumbents were returned and a number of new title-holders appointed.",
@@ -9239,7 +9239,7 @@
 },
 "Highguard": {
 "p": false,
-"t": "The Senate passed a motion to fortify Coursmouth, and the Citadel Guard was among the armies resupplied by the Quartermaster General."
+"t": "The Senate passed a motion to fortify Coursmouth."
 },
 "The Brass Coast": {
 "p": false,
@@ -9255,7 +9255,7 @@
 },
 "Urizen": {
 "p": false,
-"t": "The Senate passed a motion commissioning a report on the evacuation of Morrow."
+"t": "The Senate passed a motion commissioning a report on the evacuation of Morrow, and the Citadel Guard was among the armies resupplied by the Quartermaster General."
 },
 "Wintermark": {
 "p": false,
@@ -15065,11 +15065,11 @@
 },
 "Imperial Orcs": {
 "p": false,
-"t": "The Imperial Orcs chose Rurik as Senator for Skarsind, and Zerk was appointed General of the Summer Storm."
+"t": "The Imperial Orcs chose Rurik as Senator for Skarsind, and Zerk and Rykana were appointed generals of the Summer Storm and the Winter Sun."
 },
 "Navarr": {
 "p": false,
-"t": "Navarr filled two senate seats, Rhisiart Dancewalker for Hercynia and Travid Longest Path for Therunin, and Iron Osric was appointed General of the Green Shield."
+"t": "Navarr filled two senate seats, Rhisiart Dancewalker for Hercynia and Travid Longest Path for Therunin."
 },
 "The Brass Coast": {
 "p": false,
@@ -15089,7 +15089,7 @@
 },
 "Wintermark": {
 "p": false,
-"t": "Wintermark chose Rane Sherarding as Senator for Kallavesa, and Rykana was appointed General of the Winter Sun."
+"t": "Wintermark chose Rane Sherarding as Senator for Kallavesa, and Iron Osric was appointed General of the Green Shield."
 }
 },
 "o": "At the 383YE Winter Solstice summit, the Empire filled a wide range of Imperial titles, from twelve national Senate seats to Senate-appointed generals, Synod and Bourse positions and Conclave grandmasterships.",
@@ -19312,7 +19312,7 @@
 },
 "Highguard": {
 "p": false,
-"t": "The Citadel Guard and the Highborn crusade drove the Zenith invasion forward, while a Winter-tainted flood devastated Syrene's Wisdom in Casinea."
+"t": "The Highborn crusade helped drive the invasion of Zenith forward, while a Winter-tainted flood devastated Syrene's Wisdom in Casinea."
 },
 "Imperial Orcs": {
 "p": false,
@@ -20655,7 +20655,7 @@
 },
 "Imperial Orcs": {
 "p": false,
-"t": "The Tusks stood guard in Kallavesa. The Imperial Orc general Rykana led the Winter Sun to smash Druj saboteurs in the Drownbark Forest in support of Varushka."
+"t": "The Summer Storm stood guard in Kallavesa. The Imperial Orc general Rykana led the Winter Sun to smash Druj saboteurs in the Drownbark Forest in support of Varushka."
 },
 "Jotun": {
 "p": false,
@@ -41150,7 +41150,7 @@
 },
 "Highguard": {
 "p": false,
-"t": "Pilgrims answering the Highborn Assembly's call were urged to travel to Bastion to labour on the Grand Inspiration, and units supporting the Citadel Guard in the Salt Flats of Sanath shared the Guerdon."
+"t": "Pilgrims answering the Highborn Assembly's call were urged to travel to Bastion to labour on the Grand Inspiration."
 },
 "Imperial Orcs": {
 "p": false,
@@ -50613,7 +50613,7 @@
 },
 "Imperial Orcs": {
 "p": false,
-"t": "The Tusks fought in the conquest of Sermersuaq, expecting Wintermark to repay them in Bregasland. Jarl Snekmar also demanded that Imperial Orcs join the warriors sent to face him in a final battle."
+"t": "The Summer Storm withdrew east to Skarsind as the campaign began. Jarl Snekmar later demanded that Imperial Orcs join the warriors sent to face him in a final battle."
 },
 "Jotun": {
 "p": false,
@@ -58922,7 +58922,7 @@
 }
 },
 "Archive:382YE Spring Equinox Imperial titles": {
-"d": "Empress Lisabetta Giacomi von Holberg also used the Throne's power of Defender of the Empire to command Navarr's League of the Quiet Step. The Senate seat for Temeschwar was vacant, as were several ambassadorships, the Dean of the Academy and the Imperial Master of Works. Spiral's senator, Tanwyn Ankarien, was still listed among Urizen's senators. The Synod's cardinals came from Dawn, Wintermark, the League, the Imperial Orcs and elsewhere. The Archmagi and Grandmasters were recorded, as were the Bourse seats and the prices paid for them. The Thule were recorded as holding Wintermark's Stonefield Ice Caves. Three Imperial wayleaves auctioned at the Winter Solstice were also listed.",
+"d": "Empress Lisabetta Giacomi von Holberg also used the Throne's power of Defender of the Empire to command Navarr's army of the Quiet Step. The Senate seat for Temeschwar was vacant, as were several ambassadorships, the Dean of the Academy and the Imperial Master of Works. Spiral's senator, Tanwyn Ankarien, was still listed among Urizen's senators. The Synod's cardinals came from Dawn, Wintermark, the League, the Imperial Orcs and elsewhere. The Archmagi and Grandmasters were recorded, as were the Bourse seats and the prices paid for them. The Thule were recorded as holding Wintermark's Stonefield Ice Caves. Three Imperial wayleaves auctioned at the Winter Solstice were also listed.",
 "key": "621dfea6f66fccdc",
 "n": {
 "Dawn": {
@@ -58943,7 +58943,7 @@
 },
 "Navarr": {
 "p": false,
-"t": "Navarr held seats for Hercynia, Miaren and Therunin, and Eira Pridestalker commanded the Black Thorns. The Empress herself took command of the League of the Quiet Step as Defender of the Empire, and Heilyn of Bronwen's Rest served as Warmage."
+"t": "Navarr held seats for Hercynia, Miaren and Therunin, and Eira Pridestalker commanded the Black Thorns. The Empress herself took command of the Quiet Step as Defender of the Empire, and Heilyn of Bronwen's Rest served as Warmage."
 },
 "The Brass Coast": {
 "p": false,
@@ -59117,7 +59117,7 @@
 }
 },
 "Archive:382YE Summer Solstice Imperial titles": {
-"d": "Empress Lisabetta sat on the Throne and also commanded the League of the Quiet Step through her power as Defender of the Empire. The record named every territorial senator, with Upwold's seat vacant, alongside Senate advisors, ambassadors, commissioners, sinecures and ministries. Several trade envoy posts were still to be confirmed. It also listed each nation's generals, the Warmage, Quartermaster General and Imperial Fleet Master. The Synod section covered the cardinals, gatekeepers, virtue inquisitors and other religious posts. The Conclave section named the archmagi and grandmasters. The Bourse section gave seat holders with their bids, though the Damatian Cliffs awaited allocation. The Senate auctioned three Imperial wayleaves that season.",
+"d": "Empress Lisabetta sat on the Throne and also commanded Navarr's army of the Quiet Step through her power as Defender of the Empire. The record named every territorial senator, with Upwold's seat vacant, alongside Senate advisors, ambassadors, commissioners, sinecures and ministries. Several trade envoy posts were still to be confirmed. It also listed each nation's generals, the Warmage, Quartermaster General and Imperial Fleet Master. The Synod section covered the cardinals, gatekeepers, virtue inquisitors and other religious posts. The Conclave section named the archmagi and grandmasters. The Bourse section gave seat holders with their bids, though the Damatian Cliffs awaited allocation. The Senate auctioned three Imperial wayleaves that season.",
 "key": "34b012a7283cf5a0",
 "n": {
 "Dawn": {
@@ -59138,7 +59138,7 @@
 },
 "Navarr": {
 "p": false,
-"t": "Navarr held three senatorships, the Warmage post and the generalship of the Black Thorns, while the League of the Quiet Step was commanded by the Empress as Defender of the Empire."
+"t": "Navarr held three senatorships, the Warmage post and the generalship of the Black Thorns, while the Quiet Step was commanded by the Empress as Defender of the Empire."
 },
 "The Brass Coast": {
 "p": false,
@@ -83519,7 +83519,7 @@
 },
 "Highguard": {
 "p": false,
-"t": "Highborn soldiers captured during the retreat from Zenith faced brutal treatment, and a rescue could return at least two hundred to the Granite Pillar, Valiant Pegasus and Seventh Wave. The Citadel Guard's camp in Spiral was also threatened by frenzied soldiers."
+"t": "Highborn soldiers captured during the retreat from Zenith faced brutal treatment, and a rescue could return at least two hundred to the Granite Pillar, Valiant Pegasus and Seventh Wave."
 },
 "Jotun": {
 "p": false,
@@ -83535,7 +83535,7 @@
 },
 "The Marches": {
 "p": false,
-"t": "Marcher lands faced spreading Feni raids through Upwold and into the Mournwold, and the Towerjacks' camp in Spiral was threatened by frenzied soldiers. Marchers had also fought in Madruga and were asked to join the Navarr against the vallorn."
+"t": "Marcher lands faced spreading Feni raids through Upwold and into the Mournwold. Marchers had also fought in Madruga and were asked to join the Navarr against the vallorn."
 },
 "Thule": {
 "p": false,
@@ -83543,7 +83543,7 @@
 },
 "Urizen": {
 "p": false,
-"t": "The Winter Sun's camp in Ossuary was among those threatened by the frenzied Iron Helms. Urizen egregores identified the conjunction to Blue Haven for Dogri Thulebane's handover."
+"t": "The Citadel Guard's camp in Ossuary was among those threatened by the frenzied Iron Helms. Urizen egregores identified the conjunction to Blue Haven for Dogri Thulebane's handover."
 },
 "Varushka": {
 "p": false,
@@ -96649,7 +96649,7 @@
 },
 "Imperial Orcs": {
 "p": false,
-"t": "The Tusks' disciplined scouts helped time the attack, and their supernatural clarity let them head off foes with a balanced attack. General Jakkan of the Fell Hammers took particular pains to engage the Imperial Orcs."
+"t": "The Summer Storm helped take Fisher's Rock, and supernatural clarity let its soldiers head off their foes with a balanced attack. General Jakkan of the Fell Hammers took particular pains to engage the Imperial Orcs."
 },
 "Jotun": {
 "p": false,
@@ -96665,11 +96665,11 @@
 },
 "The Marches": {
 "p": false,
-"t": "The Strong Reeds, the Drakes, House Greywater, independent captains and beaters supplied from nearly every Marcher farm helped retake Bregasland. Many households welcomed the Marcher armies, though Old Bushel Sykes had turned some households against the Empire."
+"t": "The Strong Reeds, the Drakes, the Tusks, House Greywater, independent captains and beaters supplied from nearly every Marcher farm helped retake Bregasland. Many households welcomed the Marcher armies, though Old Bushel Sykes had turned some households against the Empire."
 },
 "Wintermark": {
 "p": false,
-"t": "The Fist of the Mountains fought in the vanguard against the yegarra and the Summer Storm helped take Fisher's Rock. The Winterfolk fought heroically and avoided needless slaughter."
+"t": "The Fist of the Mountains fought in the vanguard against the yegarra, and its seers helped time the attack. The Winterfolk fought heroically and avoided needless slaughter."
 }
 },
 "o": "In Spring 385YE the Strong Reeds rose up inside Bregasland while seven more Imperial armies attacked from outside. Fisher's Rock fell, Mathilda Fisher's Free Bregas was broken and Bregasland became an Imperial territory once again.",
@@ -97460,7 +97460,7 @@
 "n": {
 "Imperial Orcs": {
 "p": true,
-"t": "Mentioned in passing: the Tusks are named as one of the armies that fought the vallorn's expansion in Liathaven in Spring 382YE."
+"t": "Mentioned in passing: the nation is not named, but Kalpaheim in Skarsind, which the Imperial Orcs held, is one end of the Old Ranging trade route menaced by Feni bandits."
 },
 "Jotun": {
 "p": true,
@@ -98267,7 +98267,7 @@
 },
 "Highguard": {
 "p": false,
-"t": "Necropolis faced Grendel-escorted Asavean scouts probing its defences while the Shamal lay anchored offshore, and the General of the Citadel Guard was charged with defeating the Courath of Icarion in Mareave."
+"t": "Necropolis faced Grendel-escorted Asavean scouts probing its defences while the Shamal lay anchored offshore."
 },
 "Imperial Orcs": {
 "p": true,
@@ -100351,7 +100351,7 @@
 },
 "Imperial Orcs": {
 "p": false,
-"t": "The Falconer's two envoys asked to meet a senator in the Imperial Orc fighting pit at 21:00. Generals of the Granite Pillar and Tusks could each nominate a captain to receive a boon from the Lion of Summer's herald Rikkan."
+"t": "The Falconer's two envoys asked to meet a senator in the Imperial Orc fighting pit at 21:00."
 },
 "Jotun": {
 "p": true,
@@ -100367,7 +100367,7 @@
 },
 "The Marches": {
 "p": false,
-"t": "The Drakes, who fought the Jotun in the Mournwold beside the Knights of Glory, could nominate a captain for a boon. The Seventh Wave's unconquered opened a conjunction from their camp at West Millston after helping secure Imperial victory in the Marches."
+"t": "The Drakes and the Tusks, who fought the Jotun in the Mournwold beside the Knights of Glory, could each nominate a captain for a boon. The Seventh Wave's unconquered opened a conjunction from their camp at West Millston after helping secure Imperial victory in the Marches."
 },
 "Urizen": {
 "p": false,
@@ -112156,7 +112156,7 @@
 },
 "Highguard": {
 "p": false,
-"t": "The Granite Pillar marched with the northern force, and its Highborn first spotted the caged captives and the rising horror at the lake. The Citadel Guard wove the Glass Labyrinth that trapped the Druj armies, but they are among the four southern armies now cut off from supply."
+"t": "The Granite Pillar marched with the northern force, and its Highborn first spotted the caged captives and the rising horror at the lake."
 },
 "Navarr": {
 "p": false,
@@ -112164,7 +112164,7 @@
 },
 "Urizen": {
 "p": false,
-"t": "Urizen lost Lustri, and the garrison of Stork's Gaze died holding the fortification, sending a final heliopticon message of 'remember us'. Vigilance encouraged by the Urizen Assembly's mandate largely confined the invasion to Lustri."
+"t": "Urizen lost Lustri, and the garrison of Stork's Gaze died holding the fortification, sending a final heliopticon message of 'remember us'. The Citadel Guard wove the Glass Labyrinth that trapped the Druj armies, but is among the four southern armies now cut off from supply. Vigilance encouraged by the Urizen Assembly's mandate largely confined the invasion to Lustri."
 },
 "Varushka": {
 "p": false,
@@ -113550,11 +113550,11 @@
 },
 "The Brass Coast": {
 "p": false,
-"t": "The Brass Coast's Towerjacks fought through Clisearn and then held it against attack from the west, while the presence of Catella Cerularios offers a chance at vengeance for the burning of Siroc."
+"t": "The presence in Mareave of Catella Cerularios, an Asavean mercenary captain, offers a chance at vengeance for the burning of Siroc."
 },
 "The League": {
 "p": false,
-"t": "The League's Seventh Wave stormed the Gate of Storms using captured intelligence and carried the general's invitation to parley that drew Ehsan's offer of neutrality."
+"t": "The League's Towerjacks helped take Clisearn, then secured it with the Winter Sun against an attack from the west that never came."
 },
 "Urizen": {
 "p": false,

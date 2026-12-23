@@ -560,7 +560,9 @@ rewritten), 146 false alarms and 370 trivial; the working files are in `review/t
 - **Sources:** each is written from primary text: the page itself, and for places, towns and recaps the Senate, Synod
   and Conclave decisions in their own words (`mapbuilder/sources.py`). Summaries built only from other summaries lost
   precision at each step ("much of Spiral" became "Druj seize Spiral"), and a town or place missed decisions that
-  changed it.
+  changed it. Event summaries and fight accounts are also told which nation each army they name belongs to
+  (`armies_block`, from the wiki's army pages), because reports seldom say and the writer guessed: "the League's
+  Seventh Wave", which is Highguard's. That isn't part of a text's key, so adding it made nothing due to be rewritten.
 - **Rules in every prompt:** keep scope exact (a region isn't the territory, "much of" isn't all), keep the source's
   verbs and certainty, only passed motions happened, copy names exactly, and describe as current only what the latest
   material supports.
@@ -586,7 +588,10 @@ rewritten), 146 false alarms and 370 trivial; the working files are in `review/t
 - **Free checks** (`python3 tests/summary_checks.py`, writing `summary_checks.md`, run after every summary run): name
   words a text uses that its sources never do ("the Pipe" for "the Piper"), recap headlines that take a whole
   territory when only some regions changed hands, passed motions ceding land with no change of control, lines that
-  give a territory to someone who held little of it that season, and pinned corrections a text has lost. It also counts records written from older sources. `tests/fight_accounts.py` does the
+  give a territory to someone who held little of it that season, armies given to a nation that isn't theirs, and pinned
+  corrections a text has lost. It only sees an army given away outright ("the Dawnish army the Granite Pillar"), not
+  one filed under another nation's line; reading every such line in December 2026 found about 20 more, now corrected.
+  It also counts records written from older sources. `tests/fight_accounts.py` does the
   same for fight accounts.
 
 ## Rebuilding

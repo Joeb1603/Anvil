@@ -22,7 +22,7 @@ import time
 
 from .fights import build
 from .geometry import MAP_DIR
-from .sources import corrections_block
+from .sources import armies_block, corrections_block
 from .summarise import BATCH_DISCOUNT, BUDGET, COST, EFFORT, MODEL, PRICE, cost_of, load, save, used
 
 PROMPT_VERSION = 2
@@ -116,7 +116,8 @@ def request(job: dict) -> dict:
             lst.append(f"Responsibility of: {job['who']}")
         lst.append("Outcome: " + (job.get("out") or ("not reported" if job.get("after") or result_due(job["season"]) else "not reported yet")))
     user = "\n".join(lst) + "\n\n" + "\n\n".join(
-        f"<{k}>\n{job[k] or '(none)'}\n</{k}>" for k in ("setup", "result", "later")) + job.get("fixed", "")
+        f"<{k}>\n{job[k] or '(none)'}\n</{k}>" for k in ("setup", "result", "later"))
+    user += armies_block(user) + job.get("fixed", "")
     return {"model": MODEL, "max_tokens": 16000,
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": user}],

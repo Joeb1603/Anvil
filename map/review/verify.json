@@ -81,8 +81,8 @@
 "verdict": "unchecked"
 },
 "event:378YE Autumn Equinox winds of war": {
-"date": "2026-12-12",
-"hash": "59a98d0a4a35922b",
+"date": "2026-12-23",
+"hash": "54af01d29b204407",
 "verdict": "unchecked"
 },
 "event:378YE Spring Equinox Senate sessions": {
@@ -99,8 +99,8 @@
 "verdict": "unchecked"
 },
 "event:378YE Spring Equinox winds of war": {
-"date": "2026-12-12",
-"hash": "149c9e900ff36297",
+"date": "2026-12-23",
+"hash": "b6db837f7a2f2340",
 "verdict": "unchecked"
 },
 "event:378YE Summer Solstice Announcements by the Quartermaster General": {
@@ -194,8 +194,8 @@
 "verdict": "unchecked"
 },
 "event:378YE Winter Solstice winds of war": {
-"date": "2026-12-12",
-"hash": "031fe9e347cb31b2",
+"date": "2026-12-23",
+"hash": "2f0e439b4bc571d0",
 "verdict": "unchecked"
 },
 "event:379YE Autumn Equinox Announcements by the Minister for Historical Research": {
@@ -382,8 +382,8 @@
 "verdict": "unchecked"
 },
 "event:380YE Autumn Equinox winds of war": {
-"date": "2026-12-12",
-"hash": "d7829665233ec611",
+"date": "2026-12-23",
+"hash": "9e48e8e40984da21",
 "verdict": "unchecked"
 },
 "event:380YE Spring Equinox Announcement by the Civilian Commissioner of Dawn": {
@@ -456,8 +456,8 @@
 "verdict": "unchecked"
 },
 "event:380YE Summer Solstice winds of war": {
-"date": "2026-12-12",
-"hash": "fa1f45e068a3dee0",
+"date": "2026-12-23",
+"hash": "c2bfadb1d71abb7c",
 "verdict": "unchecked"
 },
 "event:380YE Winter Solstice Imperial elections": {
@@ -633,8 +633,8 @@
 "verdict": "minor"
 },
 "event:381YE Summer Solstice Imperial elections": {
-"date": "2026-12-12",
-"hash": "53b33bde830813f8",
+"date": "2026-12-23",
+"hash": "883d0646b542cd74",
 "verdict": "unchecked"
 },
 "event:381YE Summer Solstice Senate sessions": {
@@ -694,12 +694,9 @@
 "verdict": "unchecked"
 },
 "event:382YE Autumn Equinox Senate sessions": {
-"claims": 34,
-"date": "2026-12-12",
-"hash": "021c2a08630f2dc7",
-"problems": [],
-"src": "1979639375b19a48",
-"verdict": "ok"
+"date": "2026-12-23",
+"hash": "cd56bbe43bf8af5a",
+"verdict": "unchecked"
 },
 "event:382YE Autumn Equinox Synod judgements": {
 "date": "2026-12-23",
@@ -1028,8 +1025,8 @@
 "verdict": "ok"
 },
 "event:383YE Winter Solstice Imperial elections": {
-"date": "2026-12-12",
-"hash": "3208b8d0239d0857",
+"date": "2026-12-23",
+"hash": "f7c72e2d090e20fc",
 "verdict": "unchecked"
 },
 "event:383YE Winter Solstice Senate sessions": {
@@ -1240,8 +1237,8 @@
 "verdict": "unchecked"
 },
 "event:384YE Summer Solstice winds of fortune": {
-"date": "2026-12-12",
-"hash": "6346bec441e6c217",
+"date": "2026-12-23",
+"hash": "089cd6f335b72f95",
 "verdict": "unchecked"
 },
 "event:384YE Summer Solstice winds of war": {
@@ -1302,8 +1299,8 @@
 "verdict": "unchecked"
 },
 "event:384YE Winter Solstice winds of war": {
-"date": "2026-12-12",
-"hash": "04612ac23d1b2e61",
+"date": "2026-12-23",
+"hash": "ac3e8061ae7b232d",
 "verdict": "unchecked"
 },
 "event:385YE Autumn Equinox Conclave sessions": {
@@ -2108,8 +2105,8 @@
 "verdict": "unchecked"
 },
 "event:388YE Autumn Equinox interlude": {
-"date": "2026-12-12",
-"hash": "fd30424edcaf8d47",
+"date": "2026-12-23",
+"hash": "208e937f0c58bc64",
 "verdict": "unchecked"
 },
 "event:388YE Autumn Equinox winds of fortune": {
@@ -2656,8 +2653,8 @@
 "verdict": "unchecked"
 },
 "event:A wandering fire": {
-"date": "2026-12-12",
-"hash": "cef7328c2e304973",
+"date": "2026-12-23",
+"hash": "89f2d57bcd65b1f8",
 "verdict": "unchecked"
 },
 "event:A wild night and a new road": {
@@ -3221,13 +3218,13 @@
 "verdict": "unchecked"
 },
 "event:Archive:382YE Spring Equinox Imperial titles": {
-"date": "2026-12-12",
-"hash": "a4c7b2638d78a400",
+"date": "2026-12-23",
+"hash": "d09daa80f9c4ed90",
 "verdict": "unchecked"
 },
 "event:Archive:382YE Summer Solstice Imperial titles": {
-"date": "2026-12-12",
-"hash": "bb5a1957d82d783e",
+"date": "2026-12-23",
+"hash": "668bb4853faeed47",
 "verdict": "unchecked"
 },
 "event:Archive:Paid Work Autumn Equinox 384YE": {
@@ -6514,8 +6511,8 @@
 "verdict": "unchecked"
 },
 "event:Domain expansion": {
-"date": "2026-12-12",
-"hash": "bbde08824450d140",
+"date": "2026-12-23",
+"hash": "85e5de12de11a805",
 "verdict": "unchecked"
 },
 "event:Don't blame me": {
@@ -6707,8 +6704,8 @@
 "verdict": "unchecked"
 },
 "event:Everything has rhythm": {
-"date": "2026-12-12",
-"hash": "c4d5dc6cda4f1365",
+"date": "2026-12-23",
+"hash": "a1eac4824cc92241",
 "verdict": "unchecked"
 },
 "event:Everything is broken": {
@@ -7821,8 +7818,8 @@
 "verdict": "unchecked"
 },
 "event:Laid low": {
-"date": "2026-12-12",
-"hash": "8fe324db21abf899",
+"date": "2026-12-23",
+"hash": "e4209fb2dff9ae6e",
 "verdict": "unchecked"
 },
 "event:Land fit for heroes": {
@@ -7881,8 +7878,8 @@
 "verdict": "unchecked"
 },
 "event:Lethal and elusive": {
-"date": "2026-12-12",
-"hash": "12743f391d792710",
+"date": "2026-12-23",
+"hash": "53047fa50df9f4d1",
 "verdict": "unchecked"
 },
 "event:Light upon the water": {
@@ -7936,8 +7933,8 @@
 "verdict": "unchecked"
 },
 "event:Long grass and stormclouds": {
-"date": "2026-12-12",
-"hash": "a5c7859943bb6491",
+"date": "2026-12-23",
+"hash": "e26d22349cde5669",
 "verdict": "unchecked"
 },
 "event:Long roads to ruin": {
@@ -8071,8 +8068,8 @@
 "verdict": "unchecked"
 },
 "event:Mistaken for strangers": {
-"date": "2026-12-12",
-"hash": "bb32cd84e0f1c2c2",
+"date": "2026-12-23",
+"hash": "f8d8863429e04fe9",
 "verdict": "unchecked"
 },
 "event:Mithril and rope": {
@@ -8496,8 +8493,8 @@
 "verdict": "unchecked"
 },
 "event:Pride in the Marches": {
-"date": "2026-12-12",
-"hash": "9314a8d48b0c09a4",
+"date": "2026-12-23",
+"hash": "284006d0ccaf5899",
 "verdict": "unchecked"
 },
 "event:Pride of the Marches": {
@@ -9125,8 +9122,8 @@
 "verdict": "unchecked"
 },
 "event:Root and branch": {
-"date": "2026-12-12",
-"hash": "ed3181f568a6ae52",
+"date": "2026-12-23",
+"hash": "e47d47d155a520fe",
 "verdict": "unchecked"
 },
 "event:Root hog, or die": {
@@ -9205,8 +9202,8 @@
 "verdict": "unchecked"
 },
 "event:Sea-wood fed with copper": {
-"date": "2026-12-12",
-"hash": "d681a8e0ac8b6a89",
+"date": "2026-12-23",
+"hash": "ec8b0d7721c54644",
 "verdict": "unchecked"
 },
 "event:Seals and stars": {
@@ -12011,12 +12008,9 @@
 "verdict": "unchecked"
 },
 "fight:c|378YE Autumn|Sermersuaq": {
-"claims": 18,
-"date": "2026-12-12",
-"hash": "2bead00cee75c870",
-"problems": [],
-"src": "730bbe0bd43c5b86",
-"verdict": "ok"
+"date": "2026-12-23",
+"hash": "9ea8494300fb6b1c",
+"verdict": "unchecked"
 },
 "fight:c|378YE Spring|Hercynia": {
 "date": "2026-12-12",
@@ -13884,12 +13878,9 @@
 "verdict": "minor"
 },
 "fight:c|385YE Summer|Bregasland": {
-"claims": 20,
-"date": "2026-12-12",
-"hash": "6400b542c5b30c35",
-"problems": [],
-"src": "bf06f3fcb02c7f67",
-"verdict": "ok"
+"date": "2026-12-23",
+"hash": "756f6a51ba13e736",
+"verdict": "unchecked"
 },
 "fight:c|385YE Summer|Kahraman": {
 "date": "2026-12-12",
@@ -14594,8 +14585,8 @@
 "verdict": "ok"
 },
 "fight:c|387YE Winter|Mareave": {
-"date": "2026-12-12",
-"hash": "d1c981f206804764",
+"date": "2026-12-23",
+"hash": "a535dd481602d9d4",
 "verdict": "unchecked"
 },
 "fight:c|387YE Winter|Mitwold": {
@@ -14673,8 +14664,8 @@
 "verdict": "minor"
 },
 "fight:c|388YE Spring|Astolat": {
-"date": "2026-12-12",
-"hash": "755bea3cadc0bd75",
+"date": "2026-12-23",
+"hash": "f499f9627e40db3c",
 "verdict": "unchecked"
 },
 "fight:c|388YE Spring|Bregasland": {
@@ -14737,8 +14728,8 @@
 "verdict": "unchecked"
 },
 "fight:c|388YE Spring|Semmerholm": {
-"date": "2026-12-12",
-"hash": "ab1c905dbc4f7059",
+"date": "2026-12-23",
+"hash": "378ac1756f5bf3d2",
 "verdict": "unchecked"
 },
 "fight:c|388YE Spring|Spiral": {

@@ -215,6 +215,38 @@
    "status": "minor_only"
   }
  ],
+ "event:378YE Autumn Equinox winds of war": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Imperial Orcs] The Fist of the Mountain fought the Thule in the Silver Peaks,",
+     "fix": "The Winter Sun, with a thousand husks from Holberg, joined the fight against the Thule in the Silver Peaks,",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Fist of the Mountains is a Wintermark army; \"joined by the stoic Winter Sun (accompanied by a thousand silent husks torn from the battlefields of Holberg)\""
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Wintermark] The Green Shield and the Winter Sun, with a thousand husks from Holberg, fought the Thule",
+     "fix": "The Green Shield and the Fist of the Mountain, joined by the Winter Sun and the Fire of the South, fought the Thule",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "\"The Green Shield and the Fist of the Mountain ... are joined by the stoic Winter Sun ... and the fleet-footed Freeborn of the Fire of the South\""
+    }
+   ],
+   "hash": "54af01d29b204407",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/378YE_Autumn_Equinox_winds_of_war",
+    "https://www.profounddecisions.co.uk/empire-wiki/Fist_of_the_Mountains",
+    "https://www.profounddecisions.co.uk/empire-wiki/Winter_Sun"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:378YE Spring Equinox Senate sessions": [
   {
    "by": "AI check",
@@ -297,6 +329,19 @@
     "wiki/in-character/synod-judgements/378YE_Spring_Equinox_Synod_judgements.md"
    ],
    "status": "minor_only"
+  }
+ ],
+ "event:378YE Spring Equinox winds of war": [
+  {
+   "by": "session, by hand",
+   "commit": "701803f",
+   "date": "2026-12-23",
+   "findings": [],
+   "hash": "b6db837f7a2f2340",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/378YE_Spring_Equinox_winds_of_war"
+   ],
+   "status": "verified"
   }
  ],
  "event:378YE Summer Solstice Senate sessions": [
@@ -479,6 +524,29 @@
     "wiki/in-character/synod-judgements/378YE_Winter_Solstice_Synod_judgements.md"
    ],
    "status": "verified"
+  }
+ ],
+ "event:378YE Winter Solstice winds of war": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Wintermark] as the Winter Sun and its allies fought the Thule",
+     "fix": "as Imperial armies fought the Thule",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Winter Sun is an Imperial Orc army, one of several there"
+    }
+   ],
+   "hash": "2f0e439b4bc571d0",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/378YE_Winter_Solstice_winds_of_war",
+    "https://www.profounddecisions.co.uk/empire-wiki/Winter_Sun"
+   ],
+   "status": "fixed"
   }
  ],
  "event:379YE Autumn Equinox Senate sessions": [
@@ -821,6 +889,29 @@
    "status": "verified"
   }
  ],
+ "event:380YE Autumn Equinox winds of war": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Imperial Orcs] The Tusks and Winter Sun shaped the Mournwold defence but were forced out with the other defenders,",
+     "fix": "The Winter Sun helped shape the Mournwold's defence but was forced out with the other defenders,",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Tusks are a Marcher army; \"the generals of the Tusks and the Winter Sun develop the Empires defensive strategy\""
+    }
+   ],
+   "hash": "9e48e8e40984da21",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/380YE_Autumn_Equinox_winds_of_war",
+    "https://www.profounddecisions.co.uk/empire-wiki/Tusks"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:380YE Spring Equinox Senate sessions": [
   {
    "by": "AI check",
@@ -858,6 +949,37 @@
     "(its request)"
    ],
    "status": "verified"
+  }
+ ],
+ "event:380YE Summer Solstice winds of war": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Highguard] The Citadel Guard drove on Ossuary and the Granite Pillar held",
+     "fix": "The Granite Pillar held",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Citadel Guard is Urizen's"
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Urizen] Urizen magic, including",
+     "fix": "The Citadel Guard and the Northern Eagle led the drive on Ossuary. Urizen magic, including",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "\"The Citadel Guard and Northern Eagle set the pace\""
+    }
+   ],
+   "hash": "c2bfadb1d71abb7c",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/380YE_Summer_Solstice_winds_of_war",
+    "https://www.profounddecisions.co.uk/empire-wiki/Citadel_Guard"
+   ],
+   "status": "fixed"
   }
  ],
  "event:380YE Winter Solstice Senate sessions": [
@@ -1287,6 +1409,46 @@
    "status": "verified"
   }
  ],
+ "event:381YE Summer Solstice Imperial elections": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:The League] held the Sarvos seat, Will Talbot kept the Drakes and a Sarvos citizen",
+     "fix": "held the Sarvos seat and a Sarvos citizen",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Drakes are a Marcher army"
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:The Marches] William Guildenstern became Senator for Mitwold and new generals took the Tusks and the Bounders.",
+     "fix": "William Guildenstern became Senator for Mitwold, Will Talbot kept the Drakes, and new generals took the Tusks and the Bounders.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "\"General for The Drakes: Will Talbot (incumbent)\""
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Wintermark] Senator for Sermersuaq and Irontide Skar kept the Summer Storm.",
+     "fix": "Senator for Sermersuaq and Erkenbrand kept the Fist of the Mountains.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Summer Storm is an Imperial Orc army; \"General for Fist of the Mountain: Erkenbrand (incumbent)\""
+    }
+   ],
+   "hash": "883d0646b542cd74",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/381YE_Summer_Solstice_Imperial_elections",
+    "https://www.profounddecisions.co.uk/empire-wiki/Drakes",
+    "https://www.profounddecisions.co.uk/empire-wiki/Summer_Storm"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:381YE Summer Solstice Senate sessions": [
   {
    "by": "AI check",
@@ -1475,6 +1637,35 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Highguard] The Senate passed a motion to fortify Coursmouth, and the Citadel Guard was among the armies resupplied by the Quartermaster General.",
+     "fix": "The Senate passed a motion to fortify Coursmouth.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Citadel Guard is Urizen's"
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Urizen] commissioning a report on the evacuation of Morrow.",
+     "fix": "commissioning a report on the evacuation of Morrow, and the Citadel Guard was among the armies resupplied by the Quartermaster General.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "\"resupplying the Wolves of War, the Citadel Guard, The Towerjacks, and the Black Thorns\""
+    }
+   ],
+   "hash": "cd56bbe43bf8af5a",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/382YE_Autumn_Equinox_Senate_sessions",
+    "https://www.profounddecisions.co.uk/empire-wiki/Citadel_Guard"
+   ],
+   "status": "fixed"
   }
  ],
  "event:382YE Autumn Equinox Synod judgements": [
@@ -2305,6 +2496,46 @@
    "status": "verified"
   }
  ],
+ "event:383YE Winter Solstice Imperial elections": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Navarr] Travid Longest Path for Therunin, and Iron Osric was appointed General of the Green Shield.",
+     "fix": "Travid Longest Path for Therunin.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Green Shield is a Wintermark army"
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Wintermark] and Rykana was appointed General of the Winter Sun.",
+     "fix": "and Iron Osric was appointed General of the Green Shield.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Winter Sun is an Imperial Orc army; the Green Shield is Wintermark's"
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Imperial Orcs] and Zerk was appointed General of the Summer Storm.",
+     "fix": "and Zerk and Rykana were appointed generals of the Summer Storm and the Winter Sun.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "\"General of the Winter Sun - Rykana\""
+    }
+   ],
+   "hash": "f7c72e2d090e20fc",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/383YE_Winter_Solstice_Imperial_elections",
+    "https://www.profounddecisions.co.uk/empire-wiki/Green_Shield",
+    "https://www.profounddecisions.co.uk/empire-wiki/Winter_Sun"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:383YE Winter Solstice Senate sessions": [
   {
    "by": "AI check",
@@ -3002,6 +3233,29 @@
    "status": "minor_only"
   }
  ],
+ "event:384YE Summer Solstice winds of fortune": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Highguard] The Citadel Guard and the Highborn crusade drove the Zenith invasion forward,",
+     "fix": "The Highborn crusade helped drive the invasion of Zenith forward,",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "\"spearheaded by the Citadel Guard and given wings by the Highborn crusade\"; the Citadel Guard is Urizen's"
+    }
+   ],
+   "hash": "089cd6f335b72f95",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/384YE_Summer_Solstice_winds_of_fortune",
+    "https://www.profounddecisions.co.uk/empire-wiki/Citadel_Guard"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:384YE Winter Solstice Conclave sessions": [
   {
    "by": "AI check",
@@ -3169,6 +3423,29 @@
     "wiki/in-character/winds-of-fortune/Ten_travellers_tales.md"
    ],
    "status": "minor_only"
+  }
+ ],
+ "event:384YE Winter Solstice winds of war": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Imperial Orcs] The Tusks stood guard in Kallavesa.",
+     "fix": "The Summer Storm stood guard in Kallavesa.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Tusks are a Marcher army; the Summer Storm was among the four armies in Kallavesa"
+    }
+   ],
+   "hash": "ac3e8061ae7b232d",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/384YE_Winter_Solstice_winds_of_war",
+    "https://www.profounddecisions.co.uk/empire-wiki/Tusks"
+   ],
+   "status": "fixed"
   }
  ],
  "event:385YE Autumn Equinox Conclave sessions": [
@@ -5655,6 +5932,29 @@
    "status": "verified"
   }
  ],
+ "event:388YE Autumn Equinox interlude": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Highguard] to labour on the Grand Inspiration, and units supporting the Citadel Guard in the Salt Flats of Sanath shared the Guerdon.",
+     "fix": "to labour on the Grand Inspiration.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Citadel Guard is Urizen's"
+    }
+   ],
+   "hash": "208e937f0c58bc64",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/388YE_Autumn_Equinox_interlude",
+    "https://www.profounddecisions.co.uk/empire-wiki/Citadel_Guard"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:388YE Autumn Equinox winds of fortune": [
   {
    "by": "session, by hand",
@@ -6590,6 +6890,29 @@
    "status": "verified"
   }
  ],
+ "event:A wandering fire": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Imperial Orcs] The Tusks fought in the conquest of Sermersuaq, expecting Wintermark to repay them in Bregasland. Jarl Snekmar also demanded",
+     "fix": "The Summer Storm withdrew east to Skarsind as the campaign began. Jarl Snekmar later demanded",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Tusks are a Marcher army; \"the Summer Storm withdraw east to Skarsind\""
+    }
+   ],
+   "hash": "89f2d57bcd65b1f8",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/A_wandering_fire",
+    "https://www.profounddecisions.co.uk/empire-wiki/Tusks"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:A yellow star hung": [
   {
    "by": "session, by hand",
@@ -6754,6 +7077,66 @@
    ],
    "sources": [
     "map/data.json"
+   ],
+   "status": "fixed"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[d] to command Navarr's League of the Quiet Step.",
+     "fix": "to command Navarr's army of the Quiet Step.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "\"General Lisabetta Giacomi von Holberg of the League of the Quiet Step\": she is of the League; the army is the Quiet Step"
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Navarr] took command of the League of the Quiet Step",
+     "fix": "took command of the Quiet Step",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "as above"
+    }
+   ],
+   "hash": "d09daa80f9c4ed90",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Archive:382YE_Spring_Equinox_Imperial_titles",
+    "https://www.profounddecisions.co.uk/empire-wiki/Quiet_Step"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Archive:382YE Summer Solstice Imperial titles": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[d] commanded the League of the Quiet Step",
+     "fix": "commanded Navarr's army of the Quiet Step",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "as for Spring 382YE"
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Navarr] while the League of the Quiet Step was commanded",
+     "fix": "while the Quiet Step was commanded",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "as for Spring 382YE"
+    }
+   ],
+   "hash": "668bb4853faeed47",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Archive:382YE_Summer_Solstice_Imperial_titles",
+    "https://www.profounddecisions.co.uk/empire-wiki/Quiet_Step"
    ],
    "status": "fixed"
   }
@@ -7005,6 +7388,19 @@
    "status": "fixed"
   }
  ],
+ "event:Domain expansion": [
+  {
+   "by": "session, by hand",
+   "commit": "701803f",
+   "date": "2026-12-23",
+   "findings": [],
+   "hash": "85e5de12de11a805",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Domain_expansion"
+   ],
+   "status": "verified"
+  }
+ ],
  "event:Draw strength from vulnerability": [
   {
    "by": "session, by hand",
@@ -7037,6 +7433,45 @@
     "(its request)"
    ],
    "status": "verified"
+  }
+ ],
+ "event:Everything has rhythm": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Highguard] The Citadel Guard's camp in Spiral was also threatened by frenzied soldiers.",
+     "fix": "",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Citadel Guard is Urizen's"
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Urizen] The Winter Sun's camp in Ossuary was among those threatened by the frenzied Iron Helms.",
+     "fix": "The Citadel Guard's camp in Ossuary was among those threatened by the frenzied Iron Helms.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "\"closing in on the camps of the Winter Sun, Towerjacks, and the Citadel Guard\""
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:The Marches] and the Towerjacks' camp in Spiral was threatened by frenzied soldiers.",
+     "fix": "(removed)",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Towerjacks are a League army"
+    }
+   ],
+   "hash": "a1eac4824cc92241",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Citadel_Guard",
+    "https://www.profounddecisions.co.uk/empire-wiki/Everything_has_rhythm"
+   ],
+   "status": "fixed"
   }
  ],
  "event:Everything is trying to kill us": [
@@ -7447,6 +7882,69 @@
    "status": "verified"
   }
  ],
+ "event:Laid low": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Imperial Orcs] The Tusks' disciplined scouts helped time the attack, and their supernatural clarity let them head off foes with a balanced attack.",
+     "fix": "The Summer Storm helped take Fisher's Rock, and supernatural clarity let its soldiers head off their foes with a balanced attack.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Tusks are a Marcher army; the Imperial Orcs' army here is the Summer Storm: \"the Imperial Orcs are empowered with supernatural clarity\""
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Wintermark] The Fist of the Mountains fought in the vanguard against the yegarra and the Summer Storm helped take Fisher's Rock.",
+     "fix": "The Fist of the Mountains fought in the vanguard against the yegarra, and its seers helped time the attack.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Summer Storm is an Imperial Orc army; \"the farsighted seers of the Fist of the Mountain, the timing is nearly perfect\""
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:The Marches] The Strong Reeds, the Drakes, House Greywater,",
+     "fix": "The Strong Reeds, the Drakes, the Tusks, House Greywater,",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Tusks are a Marcher army and fought here"
+    }
+   ],
+   "hash": "e4209fb2dff9ae6e",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Laid_low",
+    "https://www.profounddecisions.co.uk/empire-wiki/Summer_Storm",
+    "https://www.profounddecisions.co.uk/empire-wiki/Tusks"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Lethal and elusive": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Imperial Orcs] Mentioned in passing: the Tusks are named as one of the armies that fought the vallorn's expansion in Liathaven in Spring 382YE.",
+     "fix": "Mentioned in passing: the nation is not named, but Kalpaheim in Skarsind, which the Imperial Orcs held, is one end of the Old Ranging trade route menaced by Feni bandits.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Tusks are a Marcher army; the page's only link to the Imperial Orcs is Skarsind"
+    }
+   ],
+   "hash": "53047fa50df9f4d1",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Lethal_and_elusive",
+    "https://www.profounddecisions.co.uk/empire-wiki/Tusks"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:Light upon the water": [
   {
    "by": "session, by hand",
@@ -7468,6 +7966,29 @@
    "status": "fixed"
   }
  ],
+ "event:Long grass and stormclouds": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Highguard] while the Shamal lay anchored offshore, and the General of the Citadel Guard was charged with defeating the Courath of Icarion in Mareave.",
+     "fix": "while the Shamal lay anchored offshore.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Citadel Guard is Urizen's"
+    }
+   ],
+   "hash": "e26d22349cde5669",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Citadel_Guard",
+    "https://www.profounddecisions.co.uk/empire-wiki/Long_grass_and_stormclouds"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:Love and War": [
   {
    "by": "session, by hand",
@@ -7485,6 +8006,38 @@
    ],
    "sources": [
     "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Mistaken for strangers": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Imperial Orcs] Generals of the Granite Pillar and Tusks could each nominate a captain to receive a boon from the Lion of Summer's herald Rikkan.",
+     "fix": "",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "Neither army is Imperial Orc: the Granite Pillar is Highguard's and the Tusks are Marcher"
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:The Marches] The Drakes, who fought the Jotun in the Mournwold beside the Knights of Glory, could nominate a captain for a boon.",
+     "fix": "The Drakes and the Tusks, who fought the Jotun in the Mournwold beside the Knights of Glory, could each nominate a captain for a boon.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "\"Drakes, Granite Pillar, and Tusks who fought the Jotun in Mournwold\""
+    }
+   ],
+   "hash": "f8d8863429e04fe9",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Granite_Pillar",
+    "https://www.profounddecisions.co.uk/empire-wiki/Mistaken_for_strangers",
+    "https://www.profounddecisions.co.uk/empire-wiki/Tusks"
    ],
    "status": "fixed"
   }
@@ -7579,6 +8132,19 @@
     "map/data.json"
    ],
    "status": "fixed"
+  }
+ ],
+ "event:Pride in the Marches": [
+  {
+   "by": "session, by hand",
+   "commit": "701803f",
+   "date": "2026-12-23",
+   "findings": [],
+   "hash": "284006d0ccaf5899",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Pride_in_the_Marches"
+   ],
+   "status": "verified"
   }
  ],
  "event:Promising light": [
@@ -7772,6 +8338,69 @@
    ],
    "sources": [
     "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Root and branch": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Highguard] The Citadel Guard wove the Glass Labyrinth that trapped the Druj armies, but they are among the four southern armies now cut off from supply.",
+     "fix": "",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Citadel Guard is Urizen's"
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:Urizen] Vigilance encouraged by",
+     "fix": "The Citadel Guard wove the Glass Labyrinth that trapped the Druj armies, but is among the four southern armies now cut off from supply. Vigilance encouraged by",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "\"They wield the Technique of the Coiling Chain ... The inescapable curse of the Glass Labyrinth has them\"; \"The four armies in the south are now cut off from the rest of the Empire\""
+    }
+   ],
+   "hash": "e47d47d155a520fe",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Citadel_Guard",
+    "https://www.profounddecisions.co.uk/empire-wiki/Root_and_branch"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Sea-wood fed with copper": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:The Brass Coast] The Brass Coast's Towerjacks fought through Clisearn and then held it against attack from the west, while the presence of Catella Cerularios offers",
+     "fix": "The presence in Mareave of Catella Cerularios, an Asavean mercenary captain, offers",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Towerjacks are a League army"
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[n:The League] The League's Seventh Wave stormed the Gate of Storms using captured intelligence and carried the general's invitation to parley that drew Ehsan's offer of neutrality.",
+     "fix": "The League's Towerjacks helped take Clisearn, then secured it with the Winter Sun against an attack from the west that never came.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Seventh Wave is Highguard's; \"the Winter Sun and the Towerjacks secure Clisearn and guard against a surprise attack from the west. No such attack comes\""
+    }
+   ],
+   "hash": "ec8b0d7721c54644",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Sea-wood_fed_with_copper",
+    "https://www.profounddecisions.co.uk/empire-wiki/Seventh_Wave",
+    "https://www.profounddecisions.co.uk/empire-wiki/Towerjacks"
    ],
    "status": "fixed"
   }
@@ -9266,6 +9895,26 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[w] the Winterfolk of the Winter Sun",
+     "fix": "the Imperial Orcs of the Winter Sun",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Winter Sun is an Imperial Orc army"
+    }
+   ],
+   "hash": "9ea8494300fb6b1c",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Winter_Sun"
+   ],
+   "status": "fixed"
   }
  ],
  "fight:c|378YE Spring|Segura": [
@@ -16063,6 +16712,34 @@
     "(the end of its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[o] joined by Urizen's Granite Pillar",
+     "fix": "joined by Highguard's Granite Pillar",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Granite Pillar is Highguard's (Urizen's magicians sped its march)"
+    },
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[w] the Urizeni Granite Pillar",
+     "fix": "the Highborn Granite Pillar",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Granite Pillar is Highguard's"
+    }
+   ],
+   "hash": "756f6a51ba13e736",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Granite_Pillar"
+   ],
+   "status": "fixed"
   }
  ],
  "fight:c|385YE Summer|Kahraman": [
@@ -18450,6 +19127,27 @@
     "(the end of its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[w] The Empire sent the Imperial Orc Seventh Wave under General Wildfyre and Winter Sun under Skywise Rykana, with the League's Towerjacks under Gabriel Barossa.",
+     "fix": "The Empire sent Highguard's Seventh Wave under General Wildfyre, the Imperial Orcs' Winter Sun under Skywise Rykana, and the League's Towerjacks under Gabriel Barossa.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Seventh Wave is Highguard's"
+    }
+   ],
+   "hash": "a535dd481602d9d4",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/387YE_Winter_Solstice_Military_Council_orders",
+    "https://www.profounddecisions.co.uk/empire-wiki/Seventh_Wave"
+   ],
+   "status": "fixed"
   }
  ],
  "fight:c|387YE Winter|Mitwold": [
@@ -18697,6 +19395,26 @@
     "Other monstrous geographies"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[w] The Dawnish army the Granite Pillar,",
+     "fix": "The Highborn army the Granite Pillar,",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Granite Pillar is Highguard's"
+    }
+   ],
+   "hash": "f499f9627e40db3c",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Granite_Pillar"
+   ],
+   "status": "fixed"
   }
  ],
  "fight:c|388YE Spring|Bregasland": [
@@ -18979,6 +19697,26 @@
     "Other monstrous geographies"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "the writer wasn't told which nation each army belongs to",
+     "claim": "[w] The Golden Axe, a Dawnish army,",
+     "fix": "The Golden Axe, a Varushkan army,",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "The Golden Axe is Varushka's"
+    }
+   ],
+   "hash": "378ac1756f5bf3d2",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/Golden_Axe"
+   ],
+   "status": "fixed"
   }
  ],
  "fight:c|388YE Spring|Spiral": [

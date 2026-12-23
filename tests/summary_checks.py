@@ -13,6 +13,8 @@ Layout tests can't see a summary that reads wrongly, so this catches the kinds o
   Bleaks, ceded to the Karass in 388YE Autumn);
 - holders: an event's line that says a power held a whole territory when it held less than half of its regions that
   season ("elected Senator for Feroz while the territory was held by Grendel", when the Brass Coast held most of it);
+- armies: a text that gives an Imperial army to a nation other than its own ("the League's Seventh Wave", which is
+  Highguard's), from the wiki's army pages;
 - corrections: a fact pinned in map/summary_corrections.json (with an "expect" phrase) that its record doesn't say;
 - out of date: records whose sources have changed since they were written (listed by type, not as problems: the
   next summary run rewrites them).
@@ -209,6 +211,36 @@ def holders_check():
     return problems
 
 
+PEOPLE = {"Dawn": r"Dawn(?:'s|ish)", "Highguard": r"Highguard's|Highborn", "Imperial Orcs": r"Imperial [Oo]rcs?'?",
+          "Navarr": r"Navarr(?:'s|i)?", "The Brass Coast": r"Brass Coast(?:'s)?|Freeborn", "The League": r"League(?:'s)?",
+          "The Marches": r"Marcher|Marches'", "Urizen": r"Urizen(?:'s|i)?", "Varushka": r"Varushka(?:'s|n)",
+          "Wintermark": r"Wintermark(?:'s)?|Winterfolk"}
+
+
+def armies_check(recs):
+    """An army given to the wrong nation, where the text says so outright: "the League's Seventh Wave", "the Winterfolk
+    of the Winter Sun", "the Dawnish army the Granite Pillar", "the Golden Axe, a Dawnish army"."""
+    from mapbuilder.sources import armies, army_rx
+    own = armies()
+    arm = "|".join(f"(?P<a{i}>{army_rx(a)})" for i, a in enumerate(own))
+    names = list(own)
+    whose = "|".join(f"(?P<n{i}>{p})" for i, p in enumerate(PEOPLE.values()))
+    nations = list(PEOPLE)
+    before = re.compile(rf"\b(?:{whose})(?: (?:army|armies|legion|of|the|under))* (?:{arm})")
+    after = re.compile(rf"(?:{arm})(?:,? (?:is |are |was )?an? | \(an? )(?:{whose}) (?:army|legion|force)\b")
+    problems = []
+    for r in recs:
+        text = r["text"].replace("’", "'")
+        for rx in (before, after):
+            for m in rx.finditer(text):
+                got = {k: int(k[1:]) for k, v in m.groupdict().items() if v}
+                army = next(names[i] for k, i in got.items() if k[0] == "a")
+                said = next(nations[i] for k, i in got.items() if k[0] == "n")
+                if own[army] != said:
+                    problems.append(f"{r['id']}: \"{m.group(0)}\", but the {army} belongs to {own[army]}")
+    return problems
+
+
 def corrections_check(recs):
     p = MAP / "summary_corrections.json"
     pinned = json.loads(p.read_text()) if p.exists() else {}
@@ -230,7 +262,7 @@ def main(argv):
     stale = collections.Counter(r["id"].split(":", 1)[0] for r in recs
                                 if r["id"] in inputs and inputs[r["id"]][1] != inputs[r["id"]][2])
     found = {"names": names_check(recs, inputs), "scope": scope_check(), "motions": motions_check(), "holders": holders_check(),
-             "corrections": corrections_check(recs)}
+             "armies": armies_check(recs), "corrections": corrections_check(recs)}
     lines = ["# Summary checks", "", "Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.", "",
              "Out of date (sources changed since written; the next summary run rewrites them): "
              + (", ".join(f"{k} {v}" for k, v in sorted(stale.items())) or "none"), ""]
