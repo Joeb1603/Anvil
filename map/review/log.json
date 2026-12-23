@@ -11660,6 +11660,17 @@
     "(its request)"
    ],
    "status": "fixed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [],
+   "hash": "6bbdbc6d0e170084",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|381YE Spring|Skarsind": [
@@ -12703,6 +12714,34 @@
     "382YE Spring winds of war: Liathaven"
    ],
    "status": "fixed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Nearly fifteen hundred Imperial soldiers died, most of them Marchers.",
+     "fix": "Leave out casualty numbers entirely.",
+     "problem": "unsupported",
+     "severity": "major",
+     "wiki_says": "Absent: the report gives no casualty figures and does not say which nation's soldiers died."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Husks withered before blades coated in Oil of Blackthorn and venom",
+     "fix": "Husks withered before weapons coated in Oil of Blackthorn and before venom delivered with rod and shield.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"slathering their weapons in Oil of Blackthorn, or wielding rod and shield to deliver deadly venom\""
+    }
+   ],
+   "hash": "ddecfe2b9f87056f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "correction_needed"
   }
  ],
  "fight:c|382YE Spring|Semmerholm": [
@@ -13640,6 +13679,26 @@
     "(the end of its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Tusks (General Tomothy Crowle), the Bounders (General Ciaphas Dekar) and the Strong Reeds (General Jack Flint) held the line, backed by more than five thousand soldiers under independent captains and five brass and bronze constructs",
+     "fix": "The Tusks and the Strong Reeds were backed by more than five thousand soldiers under independent captains, and five brass and bronze constructs fought alongside the Bounders.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Tusks and the Reeds are supported by more than five thousand soldiers loyal to independent captains... Five great constructs of brass and bronze... fight alongside the Bounders\""
+    }
+   ],
+   "hash": "0540257e98835339",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|383YE Autumn|Sermersuaq": [
@@ -13700,6 +13759,58 @@
     "383YE Autumn Equinox winds of war: Ikka's Tears"
    ],
    "status": "fixed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The fighting raged across the camp and into the mine for three hours (also 'stormed it in three hours' in the overview)",
+     "fix": "The raiders stormed the camp and mine, with no duration given.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material gives no duration for the assault; the account of the fighting is cut off ('the more damage that can be done before the Jotun realise what […]')."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "most of the Winterfolk thralls took up arms against the Jotun",
+     "fix": "Two hundred thralls of several nations were freed.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "Absent. The material only says 'Two hundred thralls - not only Winterfolk but miners of several nations - have been liberated from the Jotun.'"
+    },
+    {
+     "cause": "unchecked",
+     "claim": "The raiders shared out the mithril ore",
+     "fix": "The raiders carried off the mithril ore, which went to the Warden for refining and storage.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "'The mithril recovered from the mine has been placed in the inventory of the Warden'; 'regrouping once again at Atalaq, where the civil service can arrange for the captured mithril ore to be refined and transported safely south for storage.'"
+    },
+    {
+     "cause": "unchecked",
+     "claim": "scattered for Atalaq and Skarsind, with the Jotun hunting them",
+     "fix": "The raiders withdrew and regrouped at Atalaq.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "Only Atalaq is named: 'The last part of the plan involves regrouping once again at Atalaq'. Skarsind and a Jotun pursuit are not mentioned."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "which would help the armies when they returned",
+     "fix": "which may prove invaluable when the Imperial armies return.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "'details of the Jotun disposition across the northern tundra which may prove invaluable when the Imperial armies return.'"
+    }
+   ],
+   "hash": "b16852278d11f17a",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|383YE Autumn|Spiral": [
@@ -14888,6 +14999,42 @@
     "383YE Winter Solstice winds of war: Zenith"
    ],
    "status": "fixed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "But the Empire could not hold the ground it had claimed.",
+     "fix": "But the two sides were evenly matched and the Empire made no headway.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"Imperial and Druj forces in Zenith were almost perfectly matched, but this meant that the Empire was unable to make any headway in their invasion.\" Nothing says ground was claimed and then lost."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "The armies made a measured retreat up the passes into Morrow, and at the last moment, when the Druj could have cut off the rearguard, they simply stopped attacking for four days.",
+     "fix": "The armies withdrew to Morrow to regroup and resupply.",
+     "problem": "unsupported",
+     "severity": "major",
+     "wiki_says": "Only \"The armies that launched the attack have withdrawn to Morrow to regroup and resupply and consider their next action.\" There is nothing about a rearguard, the Druj halting their attacks, or four days."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "As the last of them left, a messenger brought word that the pillars holding the miasma over Clypion stood at the ruined Halls of Lutum, where several hundred captured Urizeni warriors were being held.",
+     "fix": "Captured Urizeni sentinels forced to labour for the Druj were planning a rebellion, and a conjunction to the Halls of Lutum was identified for the Winter Solstice.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material mentions captured sentinels labouring for the Druj, and a conjunction to the Halls of Lutum. It names no messenger, no number of captives, and does not describe the Halls as ruined."
+    }
+   ],
+   "hash": "0c54f2d863715378",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "correction_needed"
   }
  ],
  "fight:c|384YE Autumn|Bregasland": [
@@ -16145,6 +16292,26 @@
     "385YE Winter winds of war: Bregasland (the Ending Tide)"
    ],
    "status": "fixed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Two weeks after the Autumn Equinox the four armies arrived and threw a ring around the scions. For a month they let the Ending Tide break against them, then closed in step by step.",
+     "fix": "After a fortnight in which the Bregas seemed in real trouble, the four armies fought the Ending Tide, with no invented timings or manoeuvres.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "Absent: the material gives no arrival date, ring or month-long defence. It says only 'For a fortnight or so it begins to look as if the Bregas might be in real trouble', then the account breaks off and resumes at '[…] of the Still Rock, ends with the grand archon pierced by arrows'."
+    }
+   ],
+   "hash": "9d9d7940249f8213",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|385YE Winter|Madruga": [
@@ -16720,6 +16887,34 @@
     "Eclipse: Exigent Span"
    ],
    "status": "fixed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Bloodcloaks, the Green Shield and their allies, who had been gaining on the scions for a week, charged down the ridge behind them.",
+     "fix": "The Bloodcloaks, the Green Shield and their allies crashed into the Exigent Span in a charge that annihilated the first line of scions.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "The material says only that \"[…] their allies crash into the Exigent Span like a smith's hammer smashes down on an egg. The first line of scions is annihilated in that charge\". It says nothing of a week-long pursuit, a ridge, or a charge from behind."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "There the Bloodcloaks and the Green Shield caught up with the scions from behind and wiped them out.",
+     "fix": "There the Bloodcloaks and the Green Shield crashed into the scions and wiped them out.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "Nothing in the material says the armies caught up with the scions or attacked from behind; it says only that \"their allies crash into the Exigent Span\" and that the Exigent Span \"have been annihilated by the warriors of Wintermark and their allies\"."
+    }
+   ],
+   "hash": "cb57215fbfc2fdd0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "fight:c|386YE Spring|Karov": [
@@ -19092,6 +19287,17 @@
     "Who can you trust?"
    ],
    "status": "fixed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [],
+   "hash": "0ed9ade860e2d7cb",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|388YE Summer|Ossium": [
@@ -35872,6 +36078,141 @@
    "date": "2026-12-21",
    "findings": [],
    "hash": "f536e6d7b7e05449",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Ayereed/Skillahg Hills/Stormlord's Rise": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [],
+   "hash": "44835ff3db034af4",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Ayereed/Skillahg Hills/Whispers": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "the Grendel who oversee it prefer to call the \"Quarry of a Thousand Voices\"",
+     "fix": "the Grendel who oversees it prefers to call it the \"Quarry of a Thousand Voices\"",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "\"the name preferred by the Grendel who oversees it\" (singular: one Grendel oversees the quarry)"
+    }
+   ],
+   "hash": "7c258ea8ca7735d6",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Bastion/Bastion Rounds/Bastion": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Berechiah's Basilica was awarded weirwood for completion in Summer 388YE",
+     "fix": "In Summer 388YE the Synod upheld a judgement awarding Cyrus of Athaliah's Handiwork 4 wains of weirwood to allow the completion of Berechiah's Basilica, though a later judgement says that reward failed. It should not say the basilica itself received the weirwood.",
+     "problem": "contradicted",
+     "severity": "major",
+     "wiki_says": "Judgement 79 (Upheld): \"We award Cyrus of Athaliah's Handiwork, 4 wains of weirwood to allow the completion of Berechiah's Basilica in Bastion.\" The Autumn 388YE judgement says the remaining 4 wains were provided by Ehud \"after the rewarding for wains failed last summit\" (that judgement was Not upheld)."
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Through 388YE pilgrims have gathered there to help complete the Grand Inspiration of the Way",
+     "fix": "From Autumn 388YE, congregations preaching the Second Age of Virtue could send pilgrims to Bastion to help complete the Grand Inspiration.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Autumn and Winter 388YE interludes: \"Virtuous citizens would make a pilgrimage to Bastion, to volunteer to help with the work of completing the Grand Inspiration\". The more congregations took part, the greater the benefits would be."
+    }
+   ],
+   "hash": "7df7e2cbd3d684f5",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "correction_needed"
+  }
+ ],
+ "town:Bastion/Bastion Rounds/Couros": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The crossing was long used by traders and pilgrims travelling to Bastion city from Reikos and Urizen",
+     "fix": "In more peaceful times the Ravensfell chapterhouse above the valley was a staging post for traders and travellers on pilgrimage to Bastion city from Reikos and Urizen.",
+     "problem": "unsupported",
+     "severity": "minor",
+     "wiki_says": "\"in more peaceful times the chapterhouse was a staging post for traders and travellers on pilgrimage to Bastion city from Reikos and Urizen\": the material describes the Ravensfell chapterhouse as the staging post, not the crossing, and says nothing about how long it was used."
+    }
+   ],
+   "hash": "e09f6e57ef2a2a99",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Bastion/Bastion Rounds/Ravensfell": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [],
+   "hash": "1a2b3961e48b1ea2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "town:Bastion/Stoneside/Burden of Inga Tarn": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "a park-like woodland region of Bastion",
+     "fix": "a woodland region of Bastion, much of which has the feel of a great park",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"much of the region has the feel of a great park or even orchard, rather than a wild wood\""
+    }
+   ],
+   "hash": "dcfb3bd13b55de7f",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
+ "town:Bastion/Sybella Cross/Sybela": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [],
+   "hash": "a1bb31a64020702a",
    "sources": [
     "(its request)"
    ],

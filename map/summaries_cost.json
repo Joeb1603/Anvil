@@ -7,7 +7,7 @@
 "from": "start"
 }
 ],
-"dollars": 165.6278,
+"dollars": 166.2228,
 "runs": [
 {
 "direct": true,
@@ -283,6 +283,12 @@
 "checked": 15,
 "direct": true,
 "dollars": 0.5948,
+"what": "verify"
+},
+{
+"checked": 15,
+"direct": true,
+"dollars": 0.595,
 "what": "verify"
 }
 ]

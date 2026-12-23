@@ -13562,10 +13562,10 @@
 },
 "fight:c|381YE Spring|Redoubt": {
 "claims": 17,
-"date": "2026-12-12",
-"hash": "12a0f36c87c96f85",
+"date": "2026-12-23",
+"hash": "6bbdbc6d0e170084",
 "problems": [],
-"src": "2fd6d381073e7f13",
+"src": "452dd1557cff0d52",
 "verdict": "ok"
 },
 "fight:c|381YE Spring|Skarsind": {
@@ -13835,27 +13835,27 @@
 "verdict": "unchecked"
 },
 "fight:c|382YE Spring|Liathaven": {
-"claims": 20,
-"date": "2026-12-14",
-"hash": "f7a84ecf4ccd86e2",
+"claims": 24,
+"date": "2026-12-23",
+"hash": "ddecfe2b9f87056f",
 "problems": [
 {
-"claim": "the Tusks came because their Navarr neighbours and Bregasland needed them",
+"claim": "Nearly fifteen hundred Imperial soldiers died, most of them Marchers.",
 "kind": "unsupported",
-"material": "\"Our neighbours need us. Bregasland needs us.\" The Tusks' general never says which neighbours are meant.",
-"severity": "minor",
-"should_say": "the Tusks came because, in their general's words, their neighbours and Bregasland needed them"
+"material": "Absent: the report gives no casualty figures and does not say which nation's soldiers died.",
+"severity": "major",
+"should_say": "Leave out casualty numbers entirely."
 },
 {
 "claim": "Husks withered before blades coated in Oil of Blackthorn and venom",
-"kind": "overstated",
-"material": "\"slathering their weapons in Oil of Blackthorn, or wielding rod and shield to deliver deadly venom\". The venom came through rod and shield, not coated blades.",
+"kind": "unsupported",
+"material": "\"slathering their weapons in Oil of Blackthorn, or wielding rod and shield to deliver deadly venom\"",
 "severity": "minor",
-"should_say": "Husks withered before weapons coated in Oil of Blackthorn and venom delivered by rod and shield"
+"should_say": "Husks withered before weapons coated in Oil of Blackthorn and before venom delivered with rod and shield."
 }
 ],
-"src": "032194984a9ddc10",
-"verdict": "minor"
+"src": "95a6bc912e501a61",
+"verdict": "major"
 },
 "fight:c|382YE Spring|Madruga": {
 "date": "2026-12-12",
@@ -14114,35 +14114,63 @@
 "verdict": "unchecked"
 },
 "fight:c|383YE Autumn|Segura": {
-"claims": 22,
-"date": "2026-12-12",
-"hash": "30485a227757df09",
+"claims": 20,
+"date": "2026-12-23",
+"hash": "0540257e98835339",
 "problems": [
 {
-"claim": "Facing them were the Lasambrian Jotun holding Anduzjasse and western Anozeseri.",
+"claim": "The Tusks (General Tomothy Crowle), the Bounders (General Ciaphas Dekar) and the Strong Reeds (General Jack Flint) held the line, backed by more than five thousand soldiers under independent captains and five brass and bronze constructs",
 "kind": "overstated",
-"material": "\"The Lasambrian Jotun are content to remain in Anduzjasse, and in the scattered settlements of western Anozeseri that they have managed to claim.\"",
+"material": "\"The Tusks and the Reeds are supported by more than five thousand soldiers loyal to independent captains... Five great constructs of brass and bronze... fight alongside the Bounders\"",
 "severity": "minor",
-"should_say": "Facing them were the Lasambrian Jotun holding Anduzjasse and scattered settlements in western Anozeseri."
+"should_say": "The Tusks and the Strong Reeds were backed by more than five thousand soldiers under independent captains, and five brass and bronze constructs fought alongside the Bounders."
 }
 ],
-"src": "3d3da16743635142",
+"src": "c0efaf32e2851bcb",
 "verdict": "minor"
 },
 "fight:c|383YE Autumn|Sermersuaq": {
-"claims": 24,
-"date": "2026-12-12",
-"hash": "a04a1ac569d94d86",
+"claims": 32,
+"date": "2026-12-23",
+"hash": "b16852278d11f17a",
 "problems": [
 {
-"claim": "The raiders reached the mine undetected",
-"kind": "overstated",
-"material": "\"the Imperial raiders are able to make it to the rendezvous point without major incident\"; \"Crouched in the shadow of Nujalik Ridge... one last council of war\"",
+"claim": "The fighting raged across the camp and into the mine for three hours (also 'stormed it in three hours' in the overview)",
+"kind": "unsupported",
+"material": "The material gives no duration for the assault; the account of the fighting is cut off ('the more damage that can be done before the Jotun realise what […]').",
 "severity": "minor",
-"should_say": "The raiders reached their rendezvous below Nujalik Ridge, near the mine, without alerting the Jotun."
+"should_say": "The raiders stormed the camp and mine, with no duration given."
+},
+{
+"claim": "most of the Winterfolk thralls took up arms against the Jotun",
+"kind": "unsupported",
+"material": "Absent. The material only says 'Two hundred thralls - not only Winterfolk but miners of several nations - have been liberated from the Jotun.'",
+"severity": "minor",
+"should_say": "Two hundred thralls of several nations were freed."
+},
+{
+"claim": "The raiders shared out the mithril ore",
+"kind": "contradicted",
+"material": "'The mithril recovered from the mine has been placed in the inventory of the Warden'; 'regrouping once again at Atalaq, where the civil service can arrange for the captured mithril ore to be refined and transported safely south for storage.'",
+"severity": "minor",
+"should_say": "The raiders carried off the mithril ore, which went to the Warden for refining and storage."
+},
+{
+"claim": "scattered for Atalaq and Skarsind, with the Jotun hunting them",
+"kind": "unsupported",
+"material": "Only Atalaq is named: 'The last part of the plan involves regrouping once again at Atalaq'. Skarsind and a Jotun pursuit are not mentioned.",
+"severity": "minor",
+"should_say": "The raiders withdrew and regrouped at Atalaq."
+},
+{
+"claim": "which would help the armies when they returned",
+"kind": "overstated",
+"material": "'details of the Jotun disposition across the northern tundra which may prove invaluable when the Imperial armies return.'",
+"severity": "minor",
+"should_say": "which may prove invaluable when the Imperial armies return."
 }
 ],
-"src": "d30ee0fd24f4981c",
+"src": "b2bbc2ffbe378d52",
 "verdict": "minor"
 },
 "fight:c|383YE Autumn|Spiral": {
@@ -14405,11 +14433,33 @@
 },
 "fight:c|383YE Winter|Zenith": {
 "claims": 24,
-"date": "2026-12-12",
-"hash": "238700e28f493fdf",
-"problems": [],
-"src": "2583a1cc3d97879e",
-"verdict": "ok"
+"date": "2026-12-23",
+"hash": "0c54f2d863715378",
+"problems": [
+{
+"claim": "But the Empire could not hold the ground it had claimed.",
+"kind": "unsupported",
+"material": "\"Imperial and Druj forces in Zenith were almost perfectly matched, but this meant that the Empire was unable to make any headway in their invasion.\" Nothing says ground was claimed and then lost.",
+"severity": "minor",
+"should_say": "But the two sides were evenly matched and the Empire made no headway."
+},
+{
+"claim": "The armies made a measured retreat up the passes into Morrow, and at the last moment, when the Druj could have cut off the rearguard, they simply stopped attacking for four days.",
+"kind": "unsupported",
+"material": "Only \"The armies that launched the attack have withdrawn to Morrow to regroup and resupply and consider their next action.\" There is nothing about a rearguard, the Druj halting their attacks, or four days.",
+"severity": "major",
+"should_say": "The armies withdrew to Morrow to regroup and resupply."
+},
+{
+"claim": "As the last of them left, a messenger brought word that the pillars holding the miasma over Clypion stood at the ruined Halls of Lutum, where several hundred captured Urizeni warriors were being held.",
+"kind": "unsupported",
+"material": "The material mentions captured sentinels labouring for the Druj, and a conjunction to the Halls of Lutum. It names no messenger, no number of captives, and does not describe the Halls as ruined.",
+"severity": "minor",
+"should_say": "Captured Urizeni sentinels forced to labour for the Druj were planning a rebellion, and a conjunction to the Halls of Lutum was identified for the Winter Solstice."
+}
+],
+"src": "42c7e883f088f25f",
+"verdict": "major"
 },
 "fight:c|384YE Autumn|Bregasland": {
 "claims": 20,
@@ -14759,19 +14809,19 @@
 "verdict": "ok"
 },
 "fight:c|385YE Winter|Bregasland": {
-"claims": 16,
-"date": "2026-12-12",
-"hash": "a1b0c4d2dd58cfb7",
+"claims": 22,
+"date": "2026-12-23",
+"hash": "9d9d7940249f8213",
 "problems": [
 {
-"claim": "the Marches faced a host that could overrun Gravenmarch, Graven and Sallow and threaten the Dour Fens, Mitwold and Mournwold.",
-"kind": "overstated",
-"material": "\"continue to despoil not only the southern Dour Fens, but assault southern Mitwold and northern Mournwold as well.\"",
+"claim": "Two weeks after the Autumn Equinox the four armies arrived and threw a ring around the scions. For a month they let the Ending Tide break against them, then closed in step by step.",
+"kind": "unsupported",
+"material": "Absent: the material gives no arrival date, ring or month-long defence. It says only 'For a fortnight or so it begins to look as if the Bregas might be in real trouble', then the account breaks off and resumes at '[…] of the Still Rock, ends with the grand archon pierced by arrows'.",
 "severity": "minor",
-"should_say": "threaten the southern Dour Fens, southern Mitwold and northern Mournwold."
+"should_say": "After a fortnight in which the Bregas seemed in real trouble, the four armies fought the Ending Tide, with no invented timings or manoeuvres."
 }
 ],
-"src": "16fcc965c6d472b8",
+"src": "bf68b042d4be941c",
 "verdict": "minor"
 },
 "fight:c|385YE Winter|Madruga": {
@@ -14916,19 +14966,26 @@
 "verdict": "minor"
 },
 "fight:c|386YE Spring|Kallavesa": {
-"claims": 16,
-"date": "2026-12-12",
-"hash": "9c9b1b6674b40ca1",
+"claims": 20,
+"date": "2026-12-23",
+"hash": "cb57215fbfc2fdd0",
 "problems": [
 {
-"claim": "as Wintermark armies marched to meet them",
+"claim": "The Bloodcloaks, the Green Shield and their allies, who had been gaining on the scions for a week, charged down the ridge behind them.",
 "kind": "unsupported",
-"material": "The material names the Bloodcloaks (\"Kallavesa awaits\") and the Green Shield army as marching. It never says which nation these armies belong to.",
+"material": "The material says only that \"[…] their allies crash into the Exigent Span like a smith's hammer smashes down on an egg. The first line of scions is annihilated in that charge\". It says nothing of a week-long pursuit, a ridge, or a charge from behind.",
 "severity": "minor",
-"should_say": "as Imperial armies marched to meet them"
+"should_say": "The Bloodcloaks, the Green Shield and their allies crashed into the Exigent Span in a charge that annihilated the first line of scions."
+},
+{
+"claim": "There the Bloodcloaks and the Green Shield caught up with the scions from behind and wiped them out.",
+"kind": "unsupported",
+"material": "Nothing in the material says the armies caught up with the scions or attacked from behind; it says only that \"their allies crash into the Exigent Span\" and that the Exigent Span \"have been annihilated by the warriors of Wintermark and their allies\".",
+"severity": "minor",
+"should_say": "There the Bloodcloaks and the Green Shield crashed into the scions and wiped them out."
 }
 ],
-"src": "b05dfb04ab005a4d",
+"src": "454247523c98532b",
 "verdict": "minor"
 },
 "fight:c|386YE Spring|Karov": {
@@ -15629,20 +15686,12 @@
 "verdict": "unchecked"
 },
 "fight:c|388YE Summer|Mournwold": {
-"claims": 11,
-"date": "2026-12-12",
-"hash": "a8ffc09d3bb39468",
-"problems": [
-{
-"claim": "By the following season the Bounders had left for Bregasland under General Fitzwilliam Thorn",
-"kind": "overstated",
-"material": "Fitzwilliam Thorn, General of the Bounders: \"We go back to Bregasland with our Imperial cousins with us.\" This is a statement of the army's orders and intent for the next season, not a report that the move had happened.",
-"severity": "minor",
-"should_say": "The following season General Fitzwilliam Thorn led the Bounders back to Bregasland, joining the wider Imperial push to reclaim it from the Jotun."
-}
-],
-"src": "ad86d09694471ab9",
-"verdict": "minor"
+"claims": 6,
+"date": "2026-12-23",
+"hash": "0ed9ade860e2d7cb",
+"problems": [],
+"src": "e974caf953a4ee3a",
+"verdict": "ok"
 },
 "fight:c|388YE Summer|Ossium": {
 "claims": 11,
@@ -25779,39 +25828,99 @@
 "verdict": "ok"
 },
 "town:Ayereed/Skillahg Hills/Stormlord's Rise": {
-"date": "2026-12-12",
-"hash": "45fc594b1540fe61",
-"verdict": "unchecked"
+"claims": 7,
+"date": "2026-12-23",
+"hash": "44835ff3db034af4",
+"problems": [],
+"src": "a397b5f47b819d62",
+"verdict": "ok"
 },
 "town:Ayereed/Skillahg Hills/Whispers": {
-"date": "2026-12-12",
-"hash": "f93b4da4b48dc8f5",
-"verdict": "unchecked"
+"claims": 7,
+"date": "2026-12-23",
+"hash": "7c258ea8ca7735d6",
+"problems": [
+{
+"claim": "the Grendel who oversee it prefer to call the \"Quarry of a Thousand Voices\"",
+"kind": "contradicted",
+"material": "\"the name preferred by the Grendel who oversees it\" (singular: one Grendel oversees the quarry)",
+"severity": "minor",
+"should_say": "the Grendel who oversees it prefers to call it the \"Quarry of a Thousand Voices\""
+}
+],
+"src": "e48c1d80a0679e2b",
+"verdict": "minor"
 },
 "town:Bastion/Bastion Rounds/Bastion": {
-"date": "2026-12-12",
-"hash": "8b08e470dd167b21",
-"verdict": "unchecked"
+"claims": 9,
+"date": "2026-12-23",
+"hash": "7df7e2cbd3d684f5",
+"problems": [
+{
+"claim": "Berechiah's Basilica was awarded weirwood for completion in Summer 388YE",
+"kind": "contradicted",
+"material": "Judgement 79 (Upheld): \"We award Cyrus of Athaliah's Handiwork, 4 wains of weirwood to allow the completion of Berechiah's Basilica in Bastion.\" The Autumn 388YE judgement says the remaining 4 wains were provided by Ehud \"after the rewarding for wains failed last summit\" (that judgement was Not upheld).",
+"severity": "major",
+"should_say": "In Summer 388YE the Synod upheld a judgement awarding Cyrus of Athaliah's Handiwork 4 wains of weirwood to allow the completion of Berechiah's Basilica, though a later judgement says that reward failed. It should not say the basilica itself received the weirwood."
+},
+{
+"claim": "Through 388YE pilgrims have gathered there to help complete the Grand Inspiration of the Way",
+"kind": "overstated",
+"material": "Autumn and Winter 388YE interludes: \"Virtuous citizens would make a pilgrimage to Bastion, to volunteer to help with the work of completing the Grand Inspiration\". The more congregations took part, the greater the benefits would be.",
+"severity": "minor",
+"should_say": "From Autumn 388YE, congregations preaching the Second Age of Virtue could send pilgrims to Bastion to help complete the Grand Inspiration."
+}
+],
+"src": "5866360cd71aa17d",
+"verdict": "major"
 },
 "town:Bastion/Bastion Rounds/Couros": {
-"date": "2026-12-12",
-"hash": "1813099363599af6",
-"verdict": "unchecked"
+"claims": 6,
+"date": "2026-12-23",
+"hash": "e09f6e57ef2a2a99",
+"problems": [
+{
+"claim": "The crossing was long used by traders and pilgrims travelling to Bastion city from Reikos and Urizen",
+"kind": "unsupported",
+"material": "\"in more peaceful times the chapterhouse was a staging post for traders and travellers on pilgrimage to Bastion city from Reikos and Urizen\": the material describes the Ravensfell chapterhouse as the staging post, not the crossing, and says nothing about how long it was used.",
+"severity": "minor",
+"should_say": "In more peaceful times the Ravensfell chapterhouse above the valley was a staging post for traders and travellers on pilgrimage to Bastion city from Reikos and Urizen."
+}
+],
+"src": "9f8acb2f4637fcf4",
+"verdict": "minor"
 },
 "town:Bastion/Bastion Rounds/Ravensfell": {
-"date": "2026-12-12",
-"hash": "edadbf393067d296",
-"verdict": "unchecked"
+"claims": 6,
+"date": "2026-12-23",
+"hash": "1a2b3961e48b1ea2",
+"problems": [],
+"src": "2087cb8575abe31e",
+"verdict": "ok"
 },
 "town:Bastion/Stoneside/Burden of Inga Tarn": {
-"date": "2026-12-12",
-"hash": "f2f98d2f44d572ec",
-"verdict": "unchecked"
+"claims": 7,
+"date": "2026-12-23",
+"hash": "dcfb3bd13b55de7f",
+"problems": [
+{
+"claim": "a park-like woodland region of Bastion",
+"kind": "overstated",
+"material": "\"much of the region has the feel of a great park or even orchard, rather than a wild wood\"",
+"severity": "minor",
+"should_say": "a woodland region of Bastion, much of which has the feel of a great park"
+}
+],
+"src": "ba3428826cda35af",
+"verdict": "minor"
 },
 "town:Bastion/Sybella Cross/Sybela": {
-"date": "2026-12-12",
-"hash": "93ef6e30500719c9",
-"verdict": "unchecked"
+"claims": 9,
+"date": "2026-12-23",
+"hash": "a1bb31a64020702a",
+"problems": [],
+"src": "7e72ff68949115ad",
+"verdict": "ok"
 },
 "town:Bastion/Sybella Cross/Sybella Cross Physician's Hall": {
 "claims": 7,
