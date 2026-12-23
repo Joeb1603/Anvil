@@ -77,7 +77,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   - Imperial nations, territories and regions are named first. Other regions' names are a touch smaller and
     lighter, and only use the room left over. Names never touch: there is always a little gap.
   - Event counts sit beside their name: below it, or else to its right, above it or to its left, wherever there
-    is room (over the name's own land if possible). A picked region's own count goes in its middle, or beside
+    is room with nearly all of the circle over the name's own land; if there is none, a slightly smaller circle there,
+    then anywhere near on that land, then on another block of the same nation's land, and only then on someone else's
+    (five times in all 49 seasons on a phone's whole map). They are larger on a computer than on a phone. A picked region's own count goes in its middle, or beside
     whatever is already there (its territory's name or count). No count is ever drawn over another: one with no room
     at this zoom waits until there is. To a finger each count is a target up to 32px across, stopping halfway to the
     next count.
@@ -204,11 +206,13 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
       styles are read off the live map and drawn again, in slices of about 8 ms that stop at once for a finger. The old
       drawing stays, and moves, until the new one is swapped in. Stepping quickly through seasons, a drawing already
       under way is finished and shown before the next begins, so the map keeps up instead of waiting for you to stop.
+    - After a zoom the old picture is stretched until the new one is ready, so what's on screen is drawn first, by
+      itself (`painter.quick`), and shown; then the picture that reaches past the edges, then the soft one.
     - The canvas draws everything the live map uses, in a few hundred lines. **Anything new put on the map (a new kind
       of shape, pattern, mask or filter) must be drawn there too**: `node tests/ui/canvas_match.js <dir>` compares
       the two and fails if anything is missing. Line shadows are drawn as wider, fainter lines, as blurring is very slow.
     - If the drawing ever fails, the page goes back to showing the live map, redrawn as it moves.
-  After zooming, names, counts and line widths are laid out again a tenth of a second after motion stops, and never while fingers are still on it (on a slow phone a single
+  After zooming, names, counts and line widths are laid out again a tenth of a second after motion stops (sooner on a phone once the fingers lift), and never while fingers are still on it (on a slow phone a single
   frame can outlast the tenth of a second). A pinch follows the midpoint of your fingers as well as their distance.
   Small movements add up to a drag, and releasing a drag or pinch leaves the selected place alone.
   Where the map sits on screen is measured once per gesture, and river ribbons are rebuilt only when the zoom
@@ -614,7 +618,13 @@ python3 -m mapbuilder.regions     # region lists from territory pages
 python3 -m mapbuilder.partition   # region cells from map/region_labels.json
 python3 -m mapbuilder.events      # dated pages tied to places
 python3 -m mapbuilder.build       # data.json and index.html
+python3 -m mapbuilder.build --summaries  # straight after a build, when only summaries.json changed: a second or two
 ```
+
+`--summaries` rewrites only `map/summaries/` and the summaries' checks, and does a whole build instead if a rewritten
+summary changes where an event counts. The daily update uses it; `python3 tests/repack.py` checks it leaves exactly
+what a whole build would. On a phone, the info sheet's contents are built when it opens, not while it is closed
+(`freshPanel`), and the contents of long folds when they are opened (`fillOnOpen`).
 
 Requires the archive in `wiki/` and `data/`, plus `numpy` and `opencv-python-headless`.
 Rivers and lakes are rebuilt only when needed, from the illustrated map: `python3 -m mapbuilder.water IMAGE`

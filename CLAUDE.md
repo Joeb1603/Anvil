@@ -46,8 +46,8 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
   - A name may spill over a border if it's obviously its own.
   - Names never move while panning: they scroll off with the map.
 - **Nations key:** stays translucent, and names show through it.
-- **Event counts:** sit anywhere beside their name, never on another name, and stay visible whatever is
-  selected.
+- **Event counts:** sit beside their name and on that nation's own land wherever there's room (another nation's land
+  only as a last resort), never on another name, and stay visible whatever is selected.
 - **Phones:**
   - tapping the map selects without opening the info panel;
   - no year chart;

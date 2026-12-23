@@ -38,6 +38,65 @@ def _season_range(first, last):
             y, s = y + 1, 0
 
 
+WRITTEN = {"season-summary-missing", "place-summary-missing", "summary-missing", "summary-stale"}  # what written() reports
+
+
+def written(data, warn):
+    """The checks of the written summaries, which `build --summaries` runs again by themselves (recheck)."""
+    # 8a0. Season summaries (once they have been written): every season with events should have one.
+    sp_ = MAP_DIR / "season_summaries.json"
+    if sp_.exists():
+        ss = json.loads(sp_.read_text())
+        busy = {e["s"] for e in data["events"]}
+        gone = [data["seasons"][i] for i in sorted(busy) if data["seasons"][i] not in ss]
+        if gone:
+            warn("season-summary-missing", "count", f"{len(gone)} seasons have no summary yet (e.g. {', '.join(gone[:3])}); "
+                 "run the 'Summarise events' workflow with what=seasons, or wait for the monthly check.")
+
+    # 8a. Place summaries (once they have been written): every territory and region should have one.
+    pp = MAP_DIR / "place_summaries.json"
+    if pp.exists():
+        places = json.loads(pp.read_text())
+        want = [f"t:{t['name']}" for t in data["territories"] if not t.get("sea")] + \
+               [f"r:{t['name']}/{r['name']}" for t in data["territories"] for r in t["regions"]]
+        gone = [k for k in want if k not in places]
+        if gone:
+            warn("place-summary-missing", "count", f"{len(gone)} of {len(want)} territories and regions have no place summary "
+                 f"yet (e.g. {', '.join(k[2:] for k in gone[:3])}); run the 'Summarise events' workflow with what=places.")
+
+    # 8b. Written summaries: every event should have one, naming only the places the atlas gives it.
+    sp = MAP_DIR / "summaries.json"
+    summ = json.loads(sp.read_text()) if sp.exists() else {}
+    missing = [e["ti"] for e in data["events"] if e["ti"] not in summ]
+    if missing:
+        warn("summary-missing", "count", f"{len(missing)} of {len(data['events'])} events have no written summary yet "
+             f"(e.g. {', '.join(missing[:3])}); run the 'Summarise events' workflow.")
+    for e in data["events"]:
+        x = summ.get(e["ti"])
+        if not x:
+            continue
+        extra = set(x.get("t", {})) - set(e["pl"])
+        if extra:
+            warn("summary-stale", e["ti"], f"{e['ti']}: summary covers {', '.join(sorted(extra))}, which the atlas no "
+                 "longer attaches to it; it will be rewritten on the next run.")
+
+
+def recheck(data):
+    """The last build's results with only the written summaries' checks run again."""
+    accepted = json.loads(ACCEPTED.read_text()) if ACCEPTED.exists() else {}
+    out = {k: [x for x in v if x["check"] not in WRITTEN] for k, v in json.loads((MAP_DIR / "checks.json").read_text()).items()}
+
+    def warn(check, key, msg):
+        reason = accepted.get(check, {}).get(key)
+        item = {"check": check, "key": key, "msg": msg}
+        out["accepted" if reason else "warnings"].append({**item, "reason": reason} if reason else item)
+
+    written(data, warn)
+    for k in ("warnings", "accepted"):
+        out[k].sort(key=lambda x: (x["check"], x["key"]))
+    return out
+
+
 def run(data, ctl, pages=None):
     """{"failures": [...], "warnings": [...], "accepted": [...]}, each item {check, key, msg}."""
     from .build import IMPERIAL, RENAMED, canon  # here, so build can import this module
@@ -199,42 +258,8 @@ def run(data, ctl, pages=None):
             if e["from"] not in idx:
                 fail("nation-history", f"{t}@{e['from']}", f"nation_history.json: {t} uses unknown season {e['from']}.")
 
-    # 8a0. Season summaries (once they have been written): every season with events should have one.
-    sp_ = MAP_DIR / "season_summaries.json"
-    if sp_.exists():
-        ss = json.loads(sp_.read_text())
-        busy = {e["s"] for e in data["events"]}
-        gone = [data["seasons"][i] for i in sorted(busy) if data["seasons"][i] not in ss]
-        if gone:
-            warn("season-summary-missing", "count", f"{len(gone)} seasons have no summary yet (e.g. {', '.join(gone[:3])}); "
-                 "run the 'Summarise events' workflow with what=seasons, or wait for the monthly check.")
-
-    # 8a. Place summaries (once they have been written): every territory and region should have one.
-    pp = MAP_DIR / "place_summaries.json"
-    if pp.exists():
-        places = json.loads(pp.read_text())
-        want = [f"t:{t['name']}" for t in data["territories"] if not t.get("sea")] + \
-               [f"r:{t['name']}/{r['name']}" for t in data["territories"] for r in t["regions"]]
-        gone = [k for k in want if k not in places]
-        if gone:
-            warn("place-summary-missing", "count", f"{len(gone)} of {len(want)} territories and regions have no place summary "
-                 f"yet (e.g. {', '.join(k[2:] for k in gone[:3])}); run the 'Summarise events' workflow with what=places.")
-
-    # 8b. Written summaries: every event should have one, naming only the places the atlas gives it.
-    sp = MAP_DIR / "summaries.json"
-    summ = json.loads(sp.read_text()) if sp.exists() else {}
-    missing = [e["ti"] for e in data["events"] if e["ti"] not in summ]
-    if missing:
-        warn("summary-missing", "count", f"{len(missing)} of {len(data['events'])} events have no written summary yet "
-             f"(e.g. {', '.join(missing[:3])}); run the 'Summarise events' workflow.")
-    for e in data["events"]:
-        x = summ.get(e["ti"])
-        if not x:
-            continue
-        extra = set(x.get("t", {})) - set(e["pl"])
-        if extra:
-            warn("summary-stale", e["ti"], f"{e['ti']}: summary covers {', '.join(sorted(extra))}, which the atlas no "
-                 "longer attaches to it; it will be rewritten on the next run.")
+    # 8a0-8b. The written summaries.
+    written(data, warn)
 
     # 9. Archive pages with no classification.
     for title, p in pages.items():
