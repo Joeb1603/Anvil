@@ -77,7 +77,10 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   - Imperial nations, territories and regions are named first. Other regions' names are a touch smaller and
     lighter, and only use the room left over. Names never touch: there is always a little gap.
   - Event counts sit beside their name: below it, or else to its right, above it or to its left, wherever there
-    is room (over the name's own land if possible).
+    is room (over the name's own land if possible). A picked region's own count goes in its middle, or beside
+    whatever is already there (its territory's name or count). No count is ever drawn over another: one with no room
+    at this zoom waits until there is. To a finger each count is a target up to 32px across, stopping halfway to the
+    next count.
   - Names are placed for the whole map, so they never move while you pan: a name scrolls off the edge with its
     land. Only zooming, the season, a selection or the label mode changes where names go.
 - **Event counts** stay on for every place whatever is selected; only during a Nations-tab journey, when the
@@ -131,8 +134,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   not stored or shown): `python3 -m mapbuilder.coast IMAGE` separates its cyan sea from its white land, lines it
   up with our outlines by where it writes 34 territory names (`map/coast_labels.json`; median error about 12
   miles), and writes `map/world.json`, clipped to the community map's square. Names of outer lands are upright, each placed on its own land or sea and never on ours (one with no room, like the Eastern Sea, is left out). Where its coasts run further out than our Tactical outlines, the strip in between is just our own land drawn in more detail, so it becomes sea: the sea meets our borders, and only real landmasses are drawn as lands beyond. Where it joins an outer land to ours across a narrow gap (Fjorknae to the land north of it), the join is kept. Coasts are simplified to straight runs of a few miles, like the Tactical outlines, and then our own outlines are cut out of the lands and the Sea of Snow exactly, so every shared border is one line and no hairline of sea or land can open between them; sea narrower than about 4 miles beside land becomes land, land that thin becomes sea, needle-thin corners are removed, and the lands run out to the square's edge. Inside the square anything that isn't land is drawn as sea, and a sea territory's edge against open sea has no line. Where the trace gets a stretch wrong, a correction in `map/coast_labels.json` ("sea") marks it as not land beyond: west of Hordalant, its own land runs to the sea and the lands beyond start at its straight south border. `tests/coast.py` checks for slivers, spikes, Fjorknae being joined to the land beyond, and how long each territory's border with the lands beyond is (a border that grows means outer land drawn over ours); `python3 tests/coast.py --compare IMAGE OUT.png` draws our outlines over the community map to check by eye (a scratch file, never committed or shown); `tests/ui/coast_zoom.js` takes zoomed-in close-ups all round the coasts, light and dark. The lands beyond are drawn as land: a tan fill with a faint speckle (`#wgrain`), a firm coastline and two ripple lines off each coast, like an old map. Rough borders between the named lands are guessed by `mapbuilder/coast.py` (halfway between each pair of names, `borders` in `map/world.json`) and drawn dashed, fading out away from the Empire. The map fades into its background in the shape of what is known rather than as a square: `mapbuilder/coast.py` writes a small greyscale picture (`fade` in `map/world.json`), following an edge drawn by hand round the known world (`map/fade_line.json`, traced from a sketch on the atlas): solid inside it and softening over its last ~17 miles to nothing at the line (without that file, it falls back to fading out by distance from the places we know), which masks the outer map, the land, the borders and nation names (not territory names, counts or the selection). The north-west fades far sooner, since it is mostly guesswork: the Sea of Snow's far shores fade out; Fjorknae shows only the side the captains saw from the Blood Straits and the Sea of Snow, so whether it is an island ("what looks to be a huge island", the wiki says) can't be told; Tsirku's north fades and nothing at all is drawn north of it; and Tsirku's border with Urdur is kept short. `tests/coast.py` checks each of these. The fade has no hard frame (in dark mode that background is a soft charcoal, #34333a, so the land doesn't glare against black); `tests/colours.py` therefore no longer checks the sea or land against that background, only against each other and what they touch. Seas carry a scatter of small ~ waves (an SVG pattern, `#waves`), drawn only on the seas themselves so they never show through faded land. Names follow the wiki's spellings (Kabanja, Thronaskoni, Tujahan), and where the wiki says who holds a land its name has a small line beneath: Faraden (Menendram, Tujahan, Tebukan), Axos (Kabanja, Thronaskoni, Visokuma), Jotun of Narkyst (Ankashun). Fjorknae is an island, as the wiki's Sea of Snow page describes it (across the Blood Straits from Bryadvik), with sea all round it; `tests/coast.py` checks no land beyond touches it. A sea name with no room across may run up the page (the Eastern Sea). The Sea of Snow runs right up to Tsirku (our outline of Tsirku is an estimate, and the wiki believes they border; `tests/coast.py` checks they meet). The Sea of Snow is reshaped from this map too (`seaterr` in `map/world.json`, read by the build): its sea within reach of the wiki's wedge, so land closes it on the north and west and it opens to the south. Before that, `python3 -m mapbuilder.world` traces the wiki's Tactical
-  Master Map seas, which stay in `world.json` as a fallback. Lands beyond are near-white in light mode and a
-  dark slate in dark mode; anything not charted is the plain background. Uncontrolled places on our map, like
+  Master Map seas, which stay in `world.json` as a fallback. Lands beyond are tan in light mode and
+  taupe in dark mode; anything not charted is the plain background. Uncontrolled places on our map, like
   Tsirku, keep their ordinary colour. The key lists Sea, Lands beyond the Empire and Beyond the map, and
   `tests/colours.py` checks them against each other and against what they touch.
 - **Theme:** Auto (follows the device), Light or Dark, in the options row (under ☰ on phones), remembered on this
@@ -180,12 +183,35 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   goes darker in light mode as well as dark; the seas (the Bay of Catazar, the Sea of Snow) and the lands beyond
   darken with it. A town's card lights only its own region.
 - **Keys:** ← and → step the timeline (as do [ and ]); once you've clicked the map, the arrows pan it instead.
-- **Smooth panning:** finger movements share one map update per frame. Panning reuses the existing labels and borders.
+- **Smooth panning:** while fingers (or the mouse) move the map, the browser slides and stretches the map it has
+  already drawn, as a picture on its own layer (only while it moves: a layer kept for good left the names soft after
+  opening one place and then another), and draws it properly only when they lift. Nothing is redrawn
+  mid-gesture: on a slow phone, redrawing thousands of shapes, patterns and shadows every frame was what made
+  dragging stutter. Land just off screen is drawn too, so a drag shows it rather than an empty edge. Mid-pinch,
+  names and lines stretch with the picture until the fingers lift. Finger movements share one update per frame.
+  Panning reuses the existing labels and borders.
+  - **Phones show the page's own drawing of the map.** On a touch screen the browser's drawing of the live map was too
+    slow to have on screen at all: it was drawn again after every gesture, and a finger landing meanwhile waited for it
+    (up to two seconds on a slow phone). So there the page draws the map itself onto a canvas (`painter` in
+    `template.html`), sharp, for the view and up to a third of a screen past each edge, and, once zoomed in, a softer
+    canvas of the whole map under it for long drags and pinching out. Those canvases are all you ever see. Gestures and
+    camera moves only slide and stretch them, which phones' graphics chips do without drawing anything.
+    - The live map stays under them, see-through (which browsers skip drawing), and still takes the taps, holds the
+      names and is what screen readers get.
+    - When the map changes (season, selection, theme, a new zoom) or has been dragged far, the shapes and their
+      styles are read off the live map and drawn again, in slices of about 8 ms that stop at once for a finger. The old
+      drawing stays, and moves, until the new one is swapped in. Stepping quickly through seasons, a drawing already
+      under way is finished and shown before the next begins, so the map keeps up instead of waiting for you to stop.
+    - The canvas draws everything the live map uses, in a few hundred lines. **Anything new put on the map (a new kind
+      of shape, pattern, mask or filter) must be drawn there too**: `node tests/ui/canvas_match.js <dir>` compares
+      the two and fails if anything is missing. Line shadows are drawn as wider, fainter lines, as blurring is very slow.
+    - If the drawing ever fails, the page goes back to showing the live map, redrawn as it moves.
   After zooming, names, counts and line widths are laid out again a tenth of a second after motion stops, and never while fingers are still on it (on a slow phone a single
   frame can outlast the tenth of a second). A pinch follows the midpoint of your fingers as well as their distance.
   Small movements add up to a drag, and releasing a drag or pinch leaves the selected place alone.
   Where the map sits on screen is measured once per gesture, and river ribbons are rebuilt only when the zoom
-  has changed their width by a tenth. `tests/ui/gestures.js` checks it.
+  has changed their width by a tenth. `tests/ui/gestures.js` checks it, including that the map is drawn only a few
+  times per gesture.
 - **Event loading:** event lists and their season summaries load when their fold opens. Incoming summaries
   update the open info panel in one batch and wait until you lift your fingers off the map.
   Open Events before using the browser’s Find on Page to search its text. Until the first opening,
@@ -201,7 +227,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   nation's Lands, under its region count), and a card's overview (and a town card's summary) shows its first sentence (or first words, ending on a
   whole word) with "More" at the end of the line. Short or narrow screens show fewer words to keep "More"
   above the fade. The full text ends with "Less". The armies-sent and
-  fighting dashes stay at full strength whatever is selected.
+  fighting dashes stay at full strength whatever is selected (the armies-sent dots fade with land that fades).
 - **Earlier history tab:** dated entries from before play began; each place name opens its card.
 - **Season summaries:** the season overview (Info tab, nothing selected) opens with a headline and two short
   parts, written by Claude (`map/season_summaries.json`, `mapbuilder/summarise_seasons.py`) and marked as an AI
@@ -252,6 +278,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     sections about that territory, given as its result (scored by mentions of the territory and its regions, since
     reports often name only the regions), the armies sent there, the changes of control, and the next season's Winds
     of War on the territory as later text, with the last report on the territory as background while none is out.
+    A long section keeps its first 1,000 words and its ending (`fit`): the wiki gives the result last, under "Game
+    Information", and cutting the end off lost it (five accounts said a reported result wasn't known until December 2026).
     Armies sent in a past season with no reported fighting are "No fighting reported" (the map key, fold and callout
     say "Armies sent, no fighting reported"); only the newest season says "not yet reported". Each fight's key is a hash of that text, so its account is written
     again when its result is reported, when later pages mention it, or when its pages are edited: the daily update
@@ -262,7 +290,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     never as fought, since the Military Council may have chosen another; such a card's headings are The sides and Result
     (What happened, if not taken) rather than Who fought and How it went.
   - `python3 tests/fight_accounts.py` checks the accounts against their sources with no AI: no-outcome fights told
-    as fought, "Not reported yet" long after the report, reported campaigns written as unreported, accounts talking
+    as fought, "Not reported yet" long after the report, reported campaigns written as unreported, "No fighting
+    reported" where the map marks fighting, results said to be unknown that the report gives, accounts talking
     about their sources, and missing accounts. A problem means rewriting that account, which costs money.
 - **Towns and places:** each region has a folded "Towns and places" box (tap to open, one place per line) of its named cities,
   towns, villages and landmarks, in the region panel and card; a territory's regions list shows each region's
@@ -284,7 +313,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     first; round-ups such as election results and judgement lists come after.
   - A place named in any text links to its card. Names aren't linked when they are also a territory, region or
     nation (that link wins), belong to two places, are ordinary words the wiki also writes in lower case (Exile,
-    Sanctuary, Rest), or are Anvil (named everywhere as the event). The build prints how many are linked.
+    Sanctuary, Rest), or are Anvil (named everywhere as the event). A name people share with a place ("Abigail
+    Ashill", "Gancio di Sarvos", marked `sh` by the build) or a hall named like one ("Reumah's Redoubt") isn't linked,
+    and doesn't count as the place being named. The build prints how many are linked.
 - **Place summaries:** a nation, territory or region opened in the Info panel starts with an **Overview** (what
   the place is, from its wiki page) and a **Key history** (who holds it and the few most important events so far),
   written by Claude (`map/place_summaries.json`, `mapbuilder/summarise_places.py`), marked as an AI summary, with
@@ -296,7 +327,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
 - **Place names in text are links:** in event summaries and control notes, territory, region and nation
   names open a card on the map, beside the panel (across the top of the map on phones, with the info sheet folded down until you close it), with who holds
   it, any fighting and that season's events there; the map moves to it, outlines it with a dashed
-  line and fades everything else. The panel is untouched. Close the card (×, Esc or empty map) and the view goes back to where
+  line and fades everything else. A name that starts "The" links in the middle of a sentence too ("the Barrens"), and
+  another spelling on the wiki ("Graven March", "Glade of Shadows": `SPELT` in `mapbuilder/events.py` and in the page) links to the place, and puts the event there. The panel is untouched. Close the card (×, Esc or empty map) and the view goes back to where
   it was; "Open in Info" selects it instead (from an event's page, the panel then offers "← Back to" the event).
   A card doesn't link its own name, and a card with more below fades at its foot. Following a place name inside the card opens that place in the card,
   with "← Back to …" at the top to step back through the places you opened, each scrolled to where you left it
@@ -304,7 +336,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   middle of the part you can see beside the card (or below it on phones), sliding past its edges if needed. The card always describes the season on the timeline:
   step or play the timeline and it updates in place.
 - **Armies sent and fighting reported:** two marks, intent and results, region by region where the sources say.
-  - **Armies sent** (white dashed outline with a thin dark edge, and solid white dots with a thin black edge, kept about 5px across at every zoom; thin at the home view, heavier zoomed in): where the Military
+  - **Armies sent** (white dashed outline with a thin dark edge, and solid white dots with a thin black edge, about 5px across zoomed in and smaller and closer on the whole map; thin at the home view, heavier zoomed in): where the Military
     Council sent fighting armies at the last Anvil (from the archived orders pages, `army_orders` in
     `mapbuilder/build.py`; billeting, tending the fallen, forced marches and the like are left out). An order that
     names a region ("Secure Beladrarsh") marks just that region when every army sent to the territory names one;
@@ -320,7 +352,10 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     by itself when it names an Imperial army, is about fighting (at least four words such as battle, attack or siege),
     and is about the territory: named in its heading, or named (with its regions) more than any other territory and
     at least six times (`report_fighting`; Hahnmark 386YE Spring and Summer, with no change of hands). Sections read
-    by hand and found not to be fighting are listed in `control_raw/not_fighting.json`. A change a territory page
+    by hand and found not to be fighting are listed in `control_raw/not_fighting.json`, one season and place each (with `"regions"`, only those regions), and a
+    result told in another kind of page (a Wind of Fortune) is pointed to by `control_raw/fought_elsewhere.json`. An
+    entry with `"listed": true` is from before the archived orders: armies were there, so the place stays in the
+    "Military action" list as "On the move, no fighting reported" (`quiet` in data.json), without a mark on the map. A change a territory page
     dates only by year is listed but never marks a season's fighting. From 384YE each
     season's "<season> winds of war" page is an index of rules and tables beside the reports, so a territory named
     only there isn't counted (`war_reports`). Peaceful changes
@@ -332,29 +367,52 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
     while none of the season's Winds of War are out.
 - **Nations:** picking a nation in the Nations tab or the key moves the map to show all its land as
   large as fits.
-- **Search** for a nation, territory, region, town, landmark, river or lake, or event title (places and nations first, an
-  exact name before the rest). A town or landmark (named rivers and lakes are among them) is listed with its region and
+- **Loading:** the map says "Loading the map…" until it is ready, and offers "Try again" if its data can't be fetched.
+  Summaries and accounts that fail to download are asked for again by themselves, up to six times with longer and
+  longer waits and as soon as a lost connection returns (`download` in `template.html`).
+- **Wheel and trackpad:** one notch of a wheel is one zoom step; a trackpad's small movements zoom in proportion, a
+  pinch on it zooms, and scrolling sideways does nothing.
+- **Search** for a nation, territory, region, town, landmark, river or lake, a season ("385YE Autumn" or "autumn 385"), a
+  battle, skirmish or campaign (by its account's name or the objective in the season's list), or an event title: places
+  and nations first, an exact name before the rest. Words can come in any order, and when nothing matches, names a
+  letter or two away are offered ("Did you mean"). A town or landmark (named rivers and lakes are among them) is listed with its region and
   territory, once for each region that has one of that name, and opens as if picked from the region's Towns and
   places. ↑ and ↓ pick a result, Enter opens it (or the first one), Esc closes the list. An event opens on its own in the Info tab (its season,
   summary and full article), with every territory and region it touches listed with what happened there;
   the map frames them all and fades the rest, and picking one opens its card.
 - **On phones** the map fills the screen. The season bar is one slim row, ◀ season ▶: tap the season's name for
   a list of every season to jump to (Play and the slider are left to bigger screens). ⌕ opens search and ☰ the map options (with the credits);
-  the Key button shows the keys. Tapping a place or nation selects and outlines it and names it in the
+  the Key button shows the keys, ending above the info sheet (sideways, side by side); by touch their rows are at least
+  24px tall. Tapping a place or nation selects and outlines it and names it in the
   info sheet's title, without opening the sheet; tap the handle for its information (half height, so the map
   stays in view); a search result opens the sheet straight away; drag or tap the handle for full height or to put
   it away, and tap empty sea to clear. On a phone held sideways (any touch screen under 500 px tall, however wide)
   the phone layout stays, with a one-row season bar (phones leave out the year chart); the closed panel is just its handle and title, and it opens
   down the right-hand side instead. On phones the buttons, tabs and handle are at least 44px, and each event count
   has a tap area at least 32px across. Double-tap zooms in one step. Search opens the keyboard on the same tap,
-  and results scroll within the space above it. Tablets and computers keep the side-by-side layout.
+  and results scroll within the space above it. Tablets held upright (up to 860px wide) use the phone's layout too, so
+  the map isn't squeezed beside the panel; sideways, and on computers, map and panel sit side by side. When the sheet
+  opens over the place picked, the map moves it into what's left of the view (`bringBack`). Everything else works on that
+  part too: + and − zoom on its middle, ⌂ fits the whole map into it, a nation or an event's places are framed in it, and
+  turning the phone keeps what was in its middle there.
+- **Tabs:** the Info tab keeps its place, Back trail and scroll while you look at Nations or Earlier history, until you
+  pick something there. Stepping through seasons keeps the Nations list where it was. ← and → move between tabs.
 
 - **Keyboard:** Tab reaches the map; with the map focused (click it, or Tab to it) the arrow keys pan.
   Anywhere except while typing, + and − zoom, 0 resets the view, [ and ] step through the seasons and /
   jumps to search. Opening a place from a link moves focus into its card, and closing the card (Esc or ×)
-  puts focus back where it was. Screen readers hear the season once the timeline settles, the number of
+  puts focus back where it was; the panel keeps focus on the same button when it is redrawn. Screen readers hear the season once the timeline settles, the number of
   search results, and what a search result opened; the Play button is named Pause while the timeline plays.
-- **Nations key counts:** each nation in the key shows how many regions it holds that season.
+- **Nations key counts:** each nation in the key shows how many regions it holds that season. Above it, the key explains
+  the fighting mark, and the armies-sent mark only in seasons that have some.
+- **A nation's events** are those on its lands, as counted on the map, and those elsewhere that tell of it: the
+  heading gives both numbers ("26 on its lands, 7 elsewhere"), the same in the panel and the card.
+- **An event's places** leave out any its page never names, and any that is only part of a person's or building's name
+  ("Richard of Holberg"), as its own line there says ("Mentioned in passing: Morrow is not named"). The build works
+  them out (`un` on the event, `unnamed()` in `build.py`), and they're off the event, its lit map and the counts.
+- **Whose land:** a territory's page and card say whose it is as of the season shown: "Imperial territory", "Today an
+  Imperial territory" when the Empire holds less than half of it that season, or for a nation's land the Empire has
+  lost, whether it is all, partly or not in Imperial hands.
 - **Shareable links:** the address keeps the season, what is open (a place, and a town, landmark, river or lake
   in it; a nation; the Great Sinkhole; or an event), the tab (Nations or Earlier history, with the event, feature or
   nation still behind it), the label mode and the view, e.g.
@@ -525,8 +583,8 @@ rewritten), 146 false alarms and 370 trivial; the working files are in `review/t
   phrase the text must then contain.
 - **Free checks** (`python3 tests/summary_checks.py`, writing `summary_checks.md`, run after every summary run): name
   words a text uses that its sources never do ("the Pipe" for "the Piper"), recap headlines that take a whole
-  territory when only some regions changed hands, passed motions ceding land with no change of control, and pinned
-  corrections a text has lost. It also counts records written from older sources. `tests/fight_accounts.py` does the
+  territory when only some regions changed hands, passed motions ceding land with no change of control, lines that
+  give a territory to someone who held little of it that season, and pinned corrections a text has lost. It also counts records written from older sources. `tests/fight_accounts.py` does the
   same for fight accounts.
 
 ## Rebuilding

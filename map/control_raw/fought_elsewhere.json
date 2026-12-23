@@ -1,0 +1,20 @@
+[
+ {
+  "event": "387YE Autumn",
+  "territory": "Sermersuaq",
+  "source": "Stand amid the roar",
+  "note": "The Narwhal's Spear attacks the strongholds of the Cult of the Falconer across the territory (\"Aimed Spear\").",
+  "section": "Aimed Spear"
+ },
+ {
+  "event": "388YE Autumn",
+  "territory": "Madruga",
+  "regions": [
+   "Siroc Bayou",
+   "Crucible"
+  ],
+  "source": "When something is lost",
+  "note": "The Drakes and the Star Forged fight phantasmal soldiers in the marshes and claim both regions (\"Into Crucible\").",
+  "section": "Into Crucible"
+ }
+]

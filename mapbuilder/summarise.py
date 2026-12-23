@@ -16,6 +16,7 @@ take the current allowance's spending past BUDGET is refused, and submission sto
 from __future__ import annotations
 
 import argparse
+import collections
 import hashlib
 import json
 import os
@@ -102,21 +103,48 @@ def jobs() -> list[dict]:
                 h = x
         return h
 
+    regions = {t["name"]: [r["name"] for r in t["regions"]] for t in data["territories"]}
+    done = load(OUT, {})
+
+    def whole(t, s):
+        """Who holds a territory: whoever holds each of its regions, not only the last change recorded for all of it.
+        (Feroz was still "Grendel" two years after the Brass Coast won most of it back, and lines said so.)"""
+        return {holder(t, r, s) for r in regions.get(t) or [""]}
+
     out = []
     for e in data["events"]:
         info = pages.get(e["ti"])
         if not info:
             continue
         text = page_text(info)
-        places, nations = [], set()
-        for t, rs in sorted(e["pl"].items()):
-            hs = sorted({holder(t, r, e["s"]) for r in (rs or [""])} | {holder(t, "", e["s"])})
-            places.append({"territory": t, "regions": rs, "held_by": [names.get(h, h) for h in hs if h != "unknown"]})
-            nations |= {h for h in hs if h in IMPERIAL or h in BARBARIAN}
-        nations |= {n for n in IMPERIAL + BARBARIAN if re.search(r"(?<![\w'-])" + re.escape(n) + r"(?![\w'-])", text)}
         fixed = corrections_block("event:" + e["ti"])
-        key = hashlib.sha1(json.dumps([info.get("revision"), places, sorted(nations), PROMPT_VERSION]
-                                      + ([fixed] if fixed else []), sort_keys=True).encode()).hexdigest()[:16]
+
+        def told(every):
+            """The places with their holders, the nations to cover, and the key of the lot."""
+            places, nations = [], set()
+            for t, rs in sorted(e["pl"].items()):
+                near = {holder(t, r, e["s"]) for r in rs}  # who holds the regions the page names
+                hs = sorted(near or whole(t, e["s"])) if every else sorted({holder(t, r, e["s"]) for r in (rs or [""])} | {holder(t, "", e["s"])})
+                by = [names.get(h, h) for h in hs if h != "unknown"]
+                if every and len(whole(t, e["s"])) > 1:  # held by more than one: who holds how much of it, and which of those named
+                    of = collections.defaultdict(list)
+                    for r in regions[t]:
+                        of[holder(t, r, e["s"])].append(r)
+                    by = [f"{names.get(h, h)}: {len(x)} of {len(regions[t])} regions" + (f", {', '.join(r for r in x if r in rs)} among them" if set(x) & set(rs) else "")
+                          for h, x in sorted(of.items(), key=lambda k: -len(k[1])) if h != "unknown"]
+                places.append({"territory": t, "regions": rs, "held_by": by})
+                nations |= {h for h in hs if h in IMPERIAL or h in BARBARIAN}
+            nations |= {n for n in IMPERIAL + BARBARIAN if re.search(r"(?<![\w'-])" + re.escape(n) + r"(?![\w'-])", text)}
+            key = hashlib.sha1(json.dumps([info.get("revision"), places, sorted(nations), PROMPT_VERSION]
+                                          + ([fixed] if fixed else []), sort_keys=True).encode()).hexdigest()[:16]
+            return places, nations, key
+
+        places, nations, key = told(True)
+        # one written when a whole territory's holder was told as above isn't written again only for that: the lines
+        # that repeated it were corrected by hand (December 2026)
+        was = told(False)
+        if (done.get(e["ti"]) or {}).get("key") == was[2]:
+            key = was[2]
         out.append({"title": e["ti"], "season": S[e["s"]], "type": e["ty"], "text": text, "places": places,
                     "nations": sorted(nations), "key": key, "fixed": fixed})
     return out
@@ -127,7 +155,7 @@ def request(job: dict) -> dict:
     user = (f"Page title: {job['title']}\nSeason: {job['season']}\nKind: {job['type']}\n\n"
             "Nations to cover: " + (", ".join(job["nations"]) or "none") + "\n"
             "Territories to cover (with who held them that season):\n" +
-            ("\n".join(f"- {p['territory']} (held by {', '.join(p['held_by']) or 'unknown'})" for p in job["places"]) or "none") +
+            ("\n".join(f"- {p['territory']} (held by {'; '.join(p['held_by']) or 'unknown'})" for p in job["places"]) or "none") +
             "\nRegions to cover (Territory/Region):\n" + ("\n".join(f"- {r}" for r in regions) or "none") +
             "\n\n<page>\n" + job["text"] + "\n</page>" + job.get("fixed", ""))
     return {

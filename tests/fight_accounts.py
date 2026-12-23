@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from mapbuilder.fights import build  # noqa: E402
+from mapbuilder.fights import build, fit  # noqa: E402
 from mapbuilder.summarise_fights import RESULTS  # noqa: E402
 
 MAP = ROOT / "map"
@@ -30,12 +30,22 @@ NO_RESULT = ("Not reported yet", "No result recorded")
 NOT_FOUGHT = re.compile(r"\b(?:fought at all|not fought|never fought|was fought|had been fought|would (?:have )?\w+)\b", re.I)
 
 
+def shortened() -> list[tuple[str, str]]:
+    """A long report is shortened: its first words, its last words and its "Game Information" must all survive."""
+    body = "first " + "march " * 3000 + "ending\n\n### Game Information : Zenith\n\nThe Empire withdrew.\n\n### Participation : Zenith\n\n" \
+           + "roleplay " * 900
+    cut = fit(body, 1000)
+    bad = [w for w in ("first", "ending", "The Empire withdrew.") if w not in cut]
+    return [("shortening a report", f"loses {w!r}") for w in bad] + (
+        [("shortening a report", f"leaves {len(cut.split())} words")] if len(cut.split()) > 1450 else [])
+
+
 def main():
     seasons = json.loads((MAP / "data.json").read_text())["seasons"]
     events = [seasons.index(s) for s in json.loads((MAP / "battles.json").read_text()) if s in seasons]
     last_event, last = max(events), len(seasons) - 1
     accounts = json.loads((MAP / "fight_summaries.json").read_text())
-    problems = []
+    problems = shortened()
     for f in build():
         i, s = f["id"], seasons.index(f["season"]) if f["season"] in seasons else -1
         a = accounts.get(i)
@@ -49,6 +59,12 @@ def main():
             problems.append((i, "says 'Not reported yet', but its report came out long ago"))
         if f["kind"] == "c" and f.get("reported") and a["r"] in ("Not reported yet", "Under way"):
             problems.append((i, f"says {a['r']!r}, but that season's Winds of War report the fighting"))
+        if f["kind"] == "c" and f.get("reported") and a["r"] == "No fighting reported":
+            problems.append((i, "says no fighting was reported, but the map marks fighting there (if the map is wrong, "
+                                "list the season in map/control_raw/not_fighting.json)"))
+        # the wiki says how a campaign went under "Game Information", so an account of one can't say it isn't known
+        if f["kind"] == "c" and a["r"] in NO_RESULT and re.search(r"(?m)^#+ Game Information.*" + re.escape(f["where"]), f["result"]):
+            problems.append((i, f"says {a['r']!r}, but its report has \"Game Information\" on {f['where']}"))
         if f["kind"] != "c" and not f.get("out") and a["r"] in NO_RESULT:
             m = FOUGHT.search(NOT_FOUGHT.sub("", " ".join((a["o"], a["w"], a["h"]))))
             if m:

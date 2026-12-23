@@ -882,17 +882,26 @@
     "note": "Confederacy forces destroy the Wreckers, helped by Freeborn corsairs."
    },
    {
-    "when": "388YE Summer",
+    "when": "388YE Autumn",
     "region": "Siroc Bayou",
     "holder": "The Brass Coast",
     "previous_holder": "nobody",
     "kind": "conquered",
-    "confidence": "medium",
-    "note": "Red Wind Corsairs begin retaking it; listed as Freeborn by the Summer Solstice."
+    "confidence": "high",
+    "note": "The Drakes and the Star Forged finish the conquest the Red Wind Corsairs began in 388YE Summer."
+   },
+   {
+    "when": "388YE Autumn",
+    "region": "Crucible",
+    "holder": "The Brass Coast",
+    "previous_holder": "nobody",
+    "kind": "conquered",
+    "confidence": "high",
+    "note": "The Drakes and the Star Forged map and garrison enough of it to make it truly Imperial, though the Drakes vanish there."
    }
   ],
   "confidence": "medium",
-  "notes": "The Autumn 386YE flood reshaped the south into Siroc Bayou (old Siroc Plains), Crucible (new) and Quiet Grasses (old Great Grasses). Free Landing's 386YE date is approximate. Crucible is uncontrolled."
+  "notes": "The Autumn 386YE flood reshaped the south into Siroc Bayou (old Siroc Plains), Crucible (new) and Quiet Grasses (old Great Grasses). Free Landing's 386YE date is approximate. Crucible was uncontrolled until 388YE Autumn."
  },
  {
   "territory": "Mareave",
@@ -1085,9 +1094,9 @@
     "region": "Meade March",
     "holder": "The Marches",
     "previous_holder": "Jotun",
-    "kind": "liberated",
+    "kind": "abandoned",
     "confidence": "high",
-    "note": "Jotun driven out after Spring Equinox 388YE; Marches hold everything."
+    "note": "The Jotun withdrew after the Spring Equinox, giving up their gains without a fight; the Marches hold everything."
    }
   ],
   "confidence": "medium",

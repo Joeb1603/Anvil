@@ -12,13 +12,25 @@ misses. Serve the map first, then run a check:
   the card shows the place clicked, that a town names its region, that the place is
   outlined, sits inside the visible part of the map (not under the card or sheet), is roughly centred and big
   enough to see, and that the card's Back button returns to the card before. It reports event links separately so a loss of coverage is visible.
+  The whole run is about 17,000 checks and takes most of an hour. `card_links.js 8767 1/3`, `2/3` and `3/3` split it between three
+  runs that can go at the same time and together check the same things.
 
 - `gestures.js <outdir>` pinches and drags the map on a phone with real touch events, on a CPU slowed four times
   (a mid-range phone). It fails if the map stutters while fingers are on it (one frame in ten over 70 ms, or any
-  over 400 ms), if the map doesn't zoom or move with the fingers, or if names disappear, reflow on a pure pan or fail to update within a
-  second after zooming. It also checks that moving two fingers together pans at the same zoom, a slow
+  over 400 ms), if the browser repaints the page while fingers move the map (more than 4 times a gesture; 1 or 2 now,
+  about 48 before the map moved as a picture), if the map doesn't zoom or move with the fingers, or if names disappear,
+  reflow on a pure pan or fail to update within a second after zooming. Then, zoomed in, it drags and pinches the
+  phone's own drawing of the map: it fails if that isn't what moves under the fingers, leaves an empty edge mid-gesture,
+  isn't sharp again after they lift, or stutters (one frame in ten over 50 ms). Last, it makes gestures about a second
+  apart and fails if any finger waits over 800 ms for the page to notice it: testing single gestures with long rests
+  between them missed that for a long time, though it was the lag people felt. It also checks that moving two fingers together pans at the same zoom, a slow
   drag keeps the selected place, and Search focuses the input inside the tap handler. Saves a screenshot after
   each gesture; read them. About a minute.
+
+- `canvas_match.js <outdir>` compares the phone's own drawing of the map with the live map under it, pixel by pixel, in
+  seven states (home, zoomed in, a selection, a faded nation, another season, colour-blind colours), light, dark, sideways
+  and as an older Safari would draw it. It fails if over 0.12% of the map differs or a hairline crosses the empty background, and saves the two and their difference
+  side by side. Run it after any change to what the map draws or how it's styled. About half a minute.
 
 - `tour.js <outdir>` is a fixed tour of every kind of screen, with real clicks, on a desktop, a phone and in dark
   mode: the season overview from the top and with each fold open, the latest season, a nation (Key history
@@ -34,7 +46,8 @@ misses. Serve the map first, then run a check:
   Back returns from the place to the fight. When opening a place from the nation history or an event on a
   phone, the tour checks that More clears the fade at the bottom of the card.
 
-- `explore.js <outdir> [steps] [seed]` is a wandering session: real taps, clicks, drags, searches, season
+- `explore.js <outdir> [steps] [seed]` is a wandering session (on the phone, drags are real finger drags, started on
+  a part of the map no card or panel covers, so they move the phone's drawing of it): real taps, clicks, drags, searches, season
   changes, rotations, cards, tabs and the key, in a random (seeded) order on a phone and a desktop, the way
   someone uses the atlas for a while. After every step it saves a screenshot and flags what a user would notice:
   page errors, sideways scrolling, text cut off, controls overlapping or too small to tap, the panel naming
@@ -61,6 +74,17 @@ misses. Serve the map first, then run a check:
   the Great Sinkhole picked after an event on a phone, and the Play button's name as screen readers hear it (read
   from the accessibility tree). Give issue numbers (`1,8`) to run only those. Each section failed on the page before
   its fix. Writes `<outdir>/report.json` and a screenshot per step; about three minutes.
+  Sections 101 to 111 come from a top-to-bottom check of the atlas in December 2026: search with typos, seasons and
+  battles; upright tablets; downloads that fail; the season arrows at the ends; quick season steps on a slow phone;
+  names staying sharp; trackpads; the tabs keeping their place; the key's armies-sent row; the sheet opening over a
+  place; and the pointer's label during a drag. Sections 112 to 126 come from reading its screenshots and texts: one
+  outline round a nation; names for lands without regions; places an event's page never names; "the Barrens" as a
+  link, and halls that aren't places; the full sheet on a sideways phone; rivers with two names;
+  a fight's result wrapping onto its own line; the part of the map beside a phone's half-open sheet (a nation from the
+  search, an event's places, the home button, + and turning the phone); a search from the Nations tab; dots on a
+  territory partly faded; who holds a region; small enclaves inside a nation's outline; the key's rows by touch,
+  all in reach; what land no one holds is called, a picked region's event count beside its territory's, and the space
+  between a card's lines; and taps on event counts that sit side by side. Sections can run at the same time in separate folders.
 
 `python3 tests/scraper_strict.py` (no browser, no network) runs the wiki update (`scraper/run.py --strict`) against a
 stub wiki in a throwaway folder: a page whose new revision fails to download must fail the run and leave the
@@ -92,6 +116,16 @@ Why problems got past testing, and what changed:
   regressions.js now copies the address bar into a fresh tab after each journey, drives filters with Tab and Space,
   fails a download once, and reads the accessibility tree.
 
+- Only what had been reported was checked, on two window sizes: names left soft on the map after opening two places
+  showed at 1366 × 800 and not at 1400 × 900, where every check ran; nobody held a tablet upright, misspelt a name,
+  used a trackpad, or opened the sheet over a nation picked from the key. And a picture of one name alone makes the
+  browser draw it afresh, and sharp: measure how things look on a picture of the whole page. Sections 101 to 111 of
+  regressions.js do these.
+- Every layout check passed while about 90 lines said a territory "held by Grendel" that the Brass Coast mostly held:
+  the summariser had been told so. Read what a text is told, not only the text, and check a claim the map can answer
+  (who held it that season) against the map: `tests/summary_checks.py` now does. A list of 600 false alarms hides the
+  real ones too: its name check now lists about 150.
+
 How to test a change (what these were built from): drive the page the way a person does (real clicks and taps,
 not the `__atlas` helpers); test the moments around the change, not just the change (a card or event open, a
 phone turned sideways, a panel open); look at every screen after every action, not only the ones you expect to
@@ -104,7 +138,7 @@ an offered battle told as if fought. Also read a few cards of each result agains
 **What the summaries say.** Every AI-written text can look perfect and still be wrong. After a change to what a
 summariser is given or told, and after a summary run, run `python3 tests/summary_checks.py` (no browser needed; it
 writes `map/summary_checks.md`): names its sources never use, recap headlines claiming a whole territory, passed
-motions with no change of control, pinned corrections lost. Then read a few new texts of each kind against the wiki
+motions with no change of control, territories given to the wrong holder, pinned corrections lost. Then read a few new texts of each kind against the wiki
 page they came from, and log what you checked (`python3 -m mapbuilder.review`, `map/review/log.json`).
 
 **Water.** After any change to rivers or lakes run `python3 tests/water_places.py` (no browser needed): every lake,
@@ -121,7 +155,12 @@ the whole-map shots in the tour never catch them.
 
 `tests/colours.py` (no browser needed) checks the nation colours in all four sets (normal and colour-blind mode,
 light and dark) stay distinct for neighbours and, in colour-blind mode, for any two nations, under simulated
-colour blindness. Run it after any colour change.
+colour blindness. It also fails if a colour sits outside any rule (the browser then drops the whole rule, silently) or
+if the dark colours for a dark device differ from those for the Theme button's Dark. Run it after any colour change.
 
 The page exposes `window.__atlas` for these scripts: `view(k, cx, cy)`, `setSeason(i)`, `select(t, r)`,
 `pickNation(id, from)`, `peek(target)`, `closePeek()` and `labels()` (a report of the last name placement).
+- A picked region's event count was drawn on top of its territory's, reading "1 6", and on a phone a tap on one count
+  could open the nation whose count sat beside it. Screenshots showed the first at one place in a dozen, and every
+  tap test aimed at the middle of a count on its own. explore.js now fails when two counts overlap, and section 126
+  taps the near side of counts that sit together.

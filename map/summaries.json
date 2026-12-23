@@ -116,7 +116,7 @@
 "t": {
 "Liathaven": {
 "p": false,
-"t": "The Senate passed a motion to construct a spy network in Liathaven, then held by the Jotun."
+"t": "The Senate passed a motion to construct a spy network in Liathaven, part of which the Jotun then held."
 },
 "Skarsind": {
 "p": false,
@@ -947,7 +947,7 @@
 },
 "Thule": {
 "p": true,
-"t": "Mentioned in passing: Thule is not named, but the Senate passed a motion on the assignment of Karsk, a territory Thule held that season."
+"t": "Mentioned in passing: Thule is not named, but the Senate passed a motion on the assignment of Karsk, a territory Thule still held part of."
 },
 "Urizen": {
 "p": true,
@@ -968,7 +968,7 @@
 },
 "Karsk": {
 "p": false,
-"t": "The Senate passed a motion concerning the assignment of Karsk, which was held by Thule that season."
+"t": "The Senate passed a motion concerning the assignment of Karsk, part of which Thule still held."
 },
 "Morrow": {
 "p": false,
@@ -11354,7 +11354,7 @@
 "n": {
 "Druj": {
 "p": true,
-"t": "Mentioned in passing: the Senate passed a motion titled Assignment of Ossium, a territory then held by the Druj, though the page gives no further detail."
+"t": "Mentioned in passing: the Senate passed a motion titled Assignment of Ossium, a territory the Druj still held part of, though the page gives no further detail."
 },
 "Grendel": {
 "p": true,
@@ -16360,7 +16360,7 @@
 },
 "Druj": {
 "p": false,
-"t": "Cadeus was named Senator for Zenith, a territory then held by the Druj."
+"t": "Cadeus was named Senator for Zenith, a territory the Druj then held part of."
 },
 "Highguard": {
 "p": false,
@@ -16444,7 +16444,7 @@
 },
 "Zenith": {
 "p": false,
-"t": "Cadeus was listed as Senator for Zenith, though the territory was then held by the Druj."
+"t": "Cadeus was listed as Senator for Zenith, though the Druj then held part of the territory."
 }
 }
 },
@@ -17004,7 +17004,7 @@
 },
 "Druj": {
 "p": false,
-"t": "Zenith, held by the Druj, remained under the Great Drought and its herb gardens were cursed by the Feast of Want."
+"t": "Zenith, part of it held by the Druj, remained under the Great Drought and its herb gardens were cursed by the Feast of Want."
 },
 "Grendel": {
 "p": false,
@@ -21505,7 +21505,7 @@
 },
 "Druj": {
 "p": true,
-"t": "Mentioned in passing: armed Dreamers of the Dark Forest would fight to drive the remaining Druj out of the depths of the forest in Echofell, and the Druj-held Barrens was among the territories infused with Summer magic."
+"t": "Mentioned in passing: armed Dreamers of the Dark Forest would fight to drive the remaining Druj out of the depths of the forest in Echofell, and the Barrens, where the Druj still held two regions, was among the territories infused with Summer magic."
 },
 "Grendel": {
 "p": false,
@@ -21582,7 +21582,7 @@
 },
 "The Barrens": {
 "p": false,
-"t": "The Barrens, held by the Druj, was among the four Dawnish territories infused with Summer magic, and Tharim pledged to support a Dawnish army fighting there."
+"t": "The Barrens, part of it still held by the Druj, was among the four Dawnish territories infused with Summer magic, and Tharim pledged to support a Dawnish army fighting there."
 },
 "The Semmerlak": {
 "p": false,
@@ -22193,7 +22193,7 @@
 },
 "Jotun": {
 "p": false,
-"t": "Lizzie Stamp of Bildewold was returned as senator for Bregasland, a territory then held by the Jotun."
+"t": "Lizzie Stamp of Bildewold was returned as senator for Bregasland, a territory the Jotun still held part of."
 },
 "The Brass Coast": {
 "p": false,
@@ -22221,7 +22221,7 @@
 },
 "Bregasland": {
 "p": false,
-"t": "Lizzie Stamp of Bildewold was elected Senator for Bregasland, while the territory was held by the Jotun."
+"t": "Lizzie Stamp of Bildewold was elected Senator for Bregasland, while the Jotun still held part of the territory."
 },
 "Holberg": {
 "p": false,
@@ -22275,7 +22275,7 @@
 },
 "Jotun": {
 "p": true,
-"t": "Mentioned in passing: the Smokehouse of Atalaq motion refers to Sermersuaq's recovery from Jotun invasion. Bregasland, held by the Jotun that season, was assigned to the Marches."
+"t": "Mentioned in passing: the Smokehouse of Atalaq motion refers to Sermersuaq's recovery from Jotun invasion. Bregasland, much of it just won back from the Jotun, was assigned to the Marches."
 },
 "Navarr": {
 "p": false,
@@ -23548,7 +23548,7 @@
 },
 "The Barrens": {
 "p": false,
-"t": "A senator for the Barrens, Aramis du Froste, was elected, even though the territory was held by the Druj at the time."
+"t": "A senator for the Barrens, Aramis du Froste, was elected, even though the Druj still held part of the territory."
 },
 "Weirwater": {
 "p": false,
@@ -24220,7 +24220,7 @@
 },
 "Jotun": {
 "p": true,
-"t": "Mentioned in passing: the Kahraman problems might become moot if the Jotun conquered Jade Range, and Jotun-held Bregasland and Liathaven were excluded from the diversification waiver."
+"t": "Mentioned in passing: the Kahraman problems might become moot if the Jotun conquered Jade Range; Jotun-held Liathaven was left out of the diversification waiver."
 },
 "Navarr": {
 "p": false,
@@ -25013,7 +25013,7 @@
 },
 "Bregasland": {
 "p": false,
-"t": "Lizzie Stamp of Bildewold was elected Senator for Bregasland, though the territory was held by the Jotun at the time."
+"t": "Lizzie Stamp of Bildewold was elected Senator for Bregasland."
 },
 "Hercynia": {
 "p": false,
@@ -26625,7 +26625,7 @@
 },
 "Grendel": {
 "p": false,
-"t": "Grendel-held Feroz was assigned to the Brass Coast, an appraisal on disrupting relations between each Grendel Salt Lord and their allies was approved, and an Ambassador to the Grendel is to be appointed at the Winter Solstice."
+"t": "Feroz, most of it won back from the Grendel, was assigned to the Brass Coast, an appraisal on disrupting relations between each Grendel Salt Lord and their allies was approved, and an Ambassador to the Grendel is to be appointed at the Winter Solstice."
 },
 "Highguard": {
 "p": false,
@@ -26766,7 +26766,7 @@
 },
 "Feroz": {
 "p": false,
-"t": "Feroz, held by the Grendel, was assigned by the Senate to the Brass Coast."
+"t": "Feroz, most of it won back from the Grendel, was assigned by the Senate to the Brass Coast."
 },
 "Hahnmark": {
 "p": false,
@@ -29452,7 +29452,7 @@
 "n": {
 "Grendel": {
 "p": false,
-"t": "The Conclave asked the Golden Pyramid to continue exploring Grendel-held Mareave for the next year, at a calculated cost of 20 crystal mana."
+"t": "The Conclave asked the Golden Pyramid to continue exploring Mareave, part of which the Grendel still held, for the next year, at a calculated cost of 20 crystal mana."
 },
 "Imperial Orcs": {
 "p": true,
@@ -31185,7 +31185,7 @@
 },
 "Grendel": {
 "p": false,
-"t": "Garviel i Abrira i Erigo was elected Senator for Feroz, a territory Grendel held that season, and the Senate appointed Finna as Ambassador to the Grendel."
+"t": "Garviel i Abrira i Erigo was elected Senator for Feroz, a territory the Grendel held part of that season, and the Senate appointed Finna as Ambassador to the Grendel."
 },
 "Highguard": {
 "p": false,
@@ -31197,7 +31197,7 @@
 },
 "Jotun": {
 "p": false,
-"t": "Willem Tarne was elected Senator for Bregasland, a territory the Jotun held that season."
+"t": "Willem Tarne was elected Senator for Bregasland, a territory the Jotun held part of that season."
 },
 "Navarr": {
 "p": false,
@@ -31238,11 +31238,11 @@
 },
 "Bregasland": {
 "p": false,
-"t": "Willem Tarne was elected Senator for Bregasland while the territory was held by the Jotun."
+"t": "Willem Tarne was elected Senator for Bregasland while the Jotun held part of the territory."
 },
 "Feroz": {
 "p": false,
-"t": "Garviel i Abrira i Erigo was elected Senator for Feroz while the territory was held by Grendel."
+"t": "Garviel i Abrira i Erigo was elected Senator for Feroz while the Grendel held part of the territory."
 },
 "Hercynia": {
 "p": false,
@@ -32161,10 +32161,6 @@
 "p": true,
 "t": "Mentioned in passing: the attack on the Rahvin was expected to damage future chances of the Empire cooperating with the slaves of the Druj."
 },
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel is not named, though Feroz and Mareave, listed here as Grendel-held, are treated on the page as Imperial lands receiving magic and aid."
-},
 "Highguard": {
 "p": false,
 "t": "The consecrated basilica of Berechiah in Bastion still gave Vigilance preachers extra liao and votes. The Penumbral Veil covered Bastion, Necropolis and Reikos but conspicuously not Casinea."
@@ -32952,7 +32948,7 @@
 },
 "Druj": {
 "p": true,
-"t": "Mentioned in passing: the Druj are not named, but the Conclave permitted further castings of Knights of Glory on armies in the Sarangrave, which the Druj held, while it watched the Summer realm's lingering effects."
+"t": "Mentioned in passing: the Druj are not named, but the Conclave permitted further castings of Knights of Glory on armies in the Sarangrave, part of which the Druj held, while it watched the Summer realm's lingering effects."
 },
 "Highguard": {
 "p": false,
@@ -33944,7 +33940,7 @@
 },
 "Druj": {
 "p": true,
-"t": "Mentioned in passing: two Imperial armies in Druj-held Sarangrave, the Boyar's Hasta and the Citadel Guard, were named to receive shares of the Guerdon."
+"t": "Mentioned in passing: two Imperial armies in the Sarangrave, part of which the Druj held, the Boyar's Hasta and the Citadel Guard, were named to receive shares of the Guerdon."
 },
 "Grendel": {
 "p": true,
@@ -34678,10 +34674,6 @@
 "Druj": {
 "p": false,
 "t": "The Conclave endorsed the Horned Hare coven's casting of Forge the Wooden Fastness on the Sarangrave, a territory then held by the Druj."
-},
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: the page does not name Grendel, but the Cathan Canae declaration concerns Eoradal in Mareave, which Grendel held jointly with the Imperial Orcs."
 },
 "Imperial Orcs": {
 "p": false,
@@ -36698,7 +36690,7 @@
 },
 "Feroz": {
 "p": false,
-"t": "Garviel i Abrira i Erigo was elected Senator for Feroz, although the territory was then held by Grendel."
+"t": "Garviel i Abrira i Erigo was elected Senator for Feroz, although the Grendel still held part of the territory."
 },
 "Karov": {
 "p": false,
@@ -37493,7 +37485,7 @@
 },
 "Grendel": {
 "p": false,
-"t": "A Summer-magic display of dancing light creatures, featuring an Urizen changeling and a Navarr man, repeats in the night sky over Grendel-held Feroz, and fortification rituals were cast on Mareave regions the Grendel share with the Imperial Orcs."
+"t": "A Summer-magic display of dancing light creatures, featuring an Urizen changeling and a Navarr man, repeats in the night sky over Feroz, part of which the Grendel held, and fortification rituals were cast on regions of Mareave, where the Grendel and the Imperial Orcs both held land."
 },
 "Highguard": {
 "p": false,
@@ -38266,7 +38258,7 @@
 "n": {
 "Druj": {
 "p": false,
-"t": "A Rod and Shield motion declaring that the Druj were collapsing and committing Conclave to averting the doom of the Dying Scorpion failed. A separate endorsement to cast Regrow the Land's Heart on the Druj-held Sarangrave also failed."
+"t": "A Rod and Shield motion declaring that the Druj were collapsing and committing Conclave to averting the doom of the Dying Scorpion failed. A separate endorsement to cast Regrow the Land's Heart on the Sarangrave, part of which the Druj held, also failed."
 },
 "Grendel": {
 "p": true,
@@ -38398,7 +38390,7 @@
 },
 "Sarangrave": {
 "p": false,
-"t": "Bartimaeus was elected Senator for Sarangrave, despite the territory being held by the Druj that season."
+"t": "Bartimaeus was elected Senator for Sarangrave, although the Druj held part of the territory that season."
 },
 "Skarsind": {
 "p": false,
@@ -39161,7 +39153,7 @@
 },
 "Druj": {
 "p": true,
-"t": "Mentioned in passing: a discussion on peace with the Druj was booked in the Senate Chamber on Saturday at 1pm, and the Druj-held Sarangrave appeared in Urizen's senatorial election."
+"t": "Mentioned in passing: a discussion on peace with the Druj was booked in the Senate Chamber on Saturday at 1pm, and the Sarangrave, part of which the Druj held, appeared in Urizen's senatorial election."
 },
 "Highguard": {
 "p": false,
@@ -39233,7 +39225,7 @@
 },
 "Sarangrave": {
 "p": false,
-"t": "Although held by the Druj, Sarangrave's senatorial title was among those elected by the Urizen demos at 1pm; the next regular election for it falls at the Spring Equinox 388YE."
+"t": "Although the Druj held part of the territory, Sarangrave's senatorial title was among those elected by the Urizen demos at 1pm; the next regular election for it falls at the Spring Equinox 388YE."
 },
 "Sarvos": {
 "p": true,
@@ -39267,7 +39259,7 @@
 },
 "Grendel": {
 "p": false,
-"t": "Grendel-held Feroz was battered by Spring storms unleashed by the Children of Wrecks, and Imperial fortification rituals were laid across contested regions of Mareave and Redoubt."
+"t": "Feroz, part of which the Grendel held, was battered by Spring storms unleashed by the Children of Wrecks, and Imperial fortification rituals were laid across contested regions of Mareave and Redoubt."
 },
 "Highguard": {
 "p": true,
@@ -40156,10 +40148,6 @@
 "p": false,
 "t": "The Conclave endorsed casting The Crimson Conjunction on Dawn's territory of Semmerholm, which will leave it cursed, and agreed to help recover the damage."
 },
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: Sarangrave, held by the Druj, appears only in the names of Vossk and Grandmaster Terentia of Sarangrave Reforged."
-},
 "Grendel": {
 "p": true,
 "t": "Mentioned in passing: the Black Sand Circle coven the Conclave sought to trade Streams of Silver with is of Beoraidh, a region Grendel held."
@@ -40482,7 +40470,7 @@
 },
 "Jotun": {
 "p": false,
-"t": "The Iron Confederacy treaty committed five Imperial armies to aiding the Suranni's conquest at Reinos, and Jotun-held Bregasland was assigned to the Marches."
+"t": "The Iron Confederacy treaty committed five Imperial armies to aiding the Suranni's conquest at Reinos, and Bregasland, most of it just won back from the Jotun, was assigned to the Marches."
 },
 "Navarr": {
 "p": false,
@@ -41325,7 +41313,7 @@
 },
 "388YE Autumn Equinox winds of fortune": {
 "d": "Emperor Vesna addressed the Empire, and several assemblies pursued their highest callings. The Marches expanded the Imperial Breadbasket into the Mournwold. The League reached out to the Sand Fishers. The Brass Coast turned to defending its lands. Dawn and Navarr prepared for the final war against the vallorn. An Imperial army vanished in Madruga, while husks, Druj and the Kroll troubled Sarangrave. Night magic washed over Ossium, and a new star appeared above Anvil's regio. Professor Gelberg was kidnapped by Grendel at Couros Field. The Silver Flame abandoned its fane plans and sought farm rituals. Tsark invited Imperials to speak on Prosperity in Zenith. The Blades of the Semmerlak commission was reappraised.",
-"key": "86a238dd68ce3b22",
+"key": "519788ef761432cc",
 "n": {
 "Dawn": {
 "p": false,
@@ -41349,7 +41337,7 @@
 },
 "Jotun": {
 "p": true,
-"t": "Mentioned in passing: Marcher interest in Imperial steel sweeping into Jotun-held Bregasland is noted, as is a mildly irritating development concerning Liathaven/Ashvale."
+"t": "Mentioned in passing: Imperial steel is said to have swept through Mitwold and into Bregasland, both of which the Jotun had held, as is a mildly irritating development concerning Liathaven/Ashvale."
 },
 "Navarr": {
 "p": false,
@@ -42333,13 +42321,9 @@
 "p": false,
 "t": "The Barrens, held by Dawn, returned Lady Gwendoloena de Ordraig as its senator."
 },
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: Sarangrave, held by the Druj at the time, still saw an Imperial senator, Bartimaeus, elected for it."
-},
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: Mareave, held by the Grendel at the time, still saw an Imperial senator, Pathfinder Gaddak, elected for it."
+"t": "Mentioned in passing: Mareave, part of which the Grendel held at the time, still saw an Imperial senator, Pathfinder Gaddak, elected for it."
 },
 "Highguard": {
 "p": false,
@@ -42375,7 +42359,7 @@
 },
 "Mareave": {
 "p": false,
-"t": "Pathfinder Gaddak was elected Senator for Mareave, though the territory was held by the Grendel at the time."
+"t": "Pathfinder Gaddak was elected Senator for Mareave, though the Grendel still held part of the territory."
 },
 "Mournwold": {
 "p": false,
@@ -42387,7 +42371,7 @@
 },
 "Sarangrave": {
 "p": false,
-"t": "Bartimaeus was elected Senator for Sarangrave, though the territory was held by the Druj at the time."
+"t": "Bartimaeus was elected Senator for Sarangrave."
 },
 "Segura": {
 "p": false,
@@ -43282,7 +43266,7 @@
 },
 "Mareave": {
 "p": false,
-"t": "Although Mareave was held by the Grendel, the Imperial Orcs elected its senator, with candidates presenting items of worth from 2:15pm."
+"t": "Although the Grendel still held part of Mareave, the Imperial Orcs elected its senator, with candidates presenting items of worth from 2:15pm."
 },
 "Mournwold": {
 "p": false,
@@ -43294,7 +43278,7 @@
 },
 "Sarangrave": {
 "p": false,
-"t": "Although Sarangrave was held by the Druj, Urizen elected its senator through a demos held from 1:00pm to 1:30pm."
+"t": "Urizen elected Sarangrave's senator through a demos held from 1:00pm to 1:30pm."
 },
 "Segura": {
 "p": false,
@@ -43324,7 +43308,7 @@
 },
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: Grendel luxuries were among the rewards of the Exploit the Espionage venture, and Grendel-held Feroz and Mareave were listed among enchanted lands."
+"t": "Mentioned in passing: Grendel luxuries were among the rewards of the Exploit the Espionage venture, and Mareave, part of which the Grendel held, was listed among enchanted lands."
 },
 "Highguard": {
 "p": false,
@@ -44185,7 +44169,7 @@
 "n": {
 "Druj": {
 "p": true,
-"t": "Mentioned in passing: the Druj are not named; the page only addresses the miasma pillar in Nesustak Forest, in Druj-held Sarangrave."
+"t": "Mentioned in passing: the Druj are not named; the page only addresses the miasma pillar in Nesustak Forest, in the Sarangrave."
 },
 "Navarr": {
 "p": false,
@@ -44241,10 +44225,6 @@
 "Dawn": {
 "p": false,
 "t": "Dawn's senate seat for Weirwater went to Tristan duLac at this summit."
-},
-"Grendel": {
-"p": false,
-"t": "Garviel i Abrira i Erigo was returned as Senator for Feroz, the territory Grendel held at the time."
 },
 "Highguard": {
 "p": false,
@@ -44709,7 +44689,7 @@
 },
 "388YE Summer Solstice Synod judgements": {
 "d": "The General Assembly consecrated Elos Harbour for the fallen Fist of the Mountains, but without a greater majority. It also consecrated the Great Chain of Sarvos and closed most nations' access to Druj fear-craft. Navarr and the Imperial Orcs named Ioan Longshadow and Skywise Rykana to lead the rescue of the Great Forest Orcs. Mandates opened vallorn ventures to League units, sent choristers to the Grand Inspiration and focused the Suaq Wastes hunt on Treachers Dagger. Bids to remove the Doctrine of the Howling Abyss and to proscribe preaching orc reincarnation failed. Barabbas was recognised as an exemplar of Ambition, new cardinals of Courage, Wisdom and Pride were appointed, and the Virtue Fund was emptied of materials.",
-"key": "ed51998ba85a1223",
+"key": "13822084e6c76cf1",
 "n": {
 "Dawn": {
 "p": false,
@@ -45931,7 +45911,7 @@
 },
 "388YE Winter Solstice interlude": {
 "d": "The Quartermaster General limited the 350-throne Imperial Guerdon to units supporting the Golden Axe in the Salt Flats of Sanath, the Seventh Wave in Mareave, and the search for the Drakes lost in Crucible. Military units were offered ventures to ward Kroll, aid the Commonwealth and Jarm against Cold Sun, support the Suranni Black Eagle Banner in Reinos, scout or sabotage the scouting of Tsirku, and fight in Spiral. Navarri could treasonously join Agramant's heralds in Therunin. Jakhalsmarkt closed to Imperial fleets after its 70-throne investment went unpaid. The Calvos docks were completed, and enchantments and curses touched Segura, Ossium, Weirwater, Semmerholm, Upwold, Casinea, Spiral and Mareave.",
-"key": "b1b7957aa5609c49",
+"key": "db58301a69ab3d59",
 "n": {
 "Dawn": {
 "p": false,
@@ -48206,10 +48186,6 @@
 "Druj": {
 "p": true,
 "t": "Mentioned in passing: Agramant offered to animate the rakshasa's corpse with a winter spirit to run amok in the Salt Flats eating Druj. The offer is illegal while he remains under enmity."
-},
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: drakes from Mareave, held by the Grendel, are among the newer Menagerie attractions that eclipsed the rakshasa."
 },
 "Jotun": {
 "p": true,
@@ -50900,7 +50876,7 @@
 },
 "Druj": {
 "p": false,
-"t": "Veils still shroud the Druj-held Barrens and Zenith, but the Barrens were battered by storms. The Zenith herb curse hurt the orcs most, and their hold in Iteri and western Clypion was described as weakened."
+"t": "Veils still shroud the Barrens and Zenith, where the Druj held land, but the Barrens were battered by storms. The Zenith herb curse hurt the orcs most, and their hold in Iteri and western Clypion was described as weakened."
 },
 "Grendel": {
 "p": false,
@@ -56191,7 +56167,7 @@
 },
 "Karsk": {
 "p": true,
-"t": "Mentioned in passing: Machek Winterborn is listed as senator for Karsk among Varushka's senators, although Karsk was held by Thule."
+"t": "Mentioned in passing: Machek Winterborn is listed as senator for Karsk among Varushka's senators, although Thule still held part of Karsk."
 },
 "Madruga": {
 "p": true,
@@ -59108,7 +59084,7 @@
 },
 "Spiral": {
 "p": false,
-"t": "Although Spiral was held by Grendel, Tanwyn Ankarien was still listed as its senator among Urizen's. Maryc was recorded as Castellan of Spiral Castle."
+"t": "Although the Grendel still held part of Spiral, Tanwyn Ankarien was still listed as its senator among Urizen's. Maryc was recorded as Castellan of Spiral Castle."
 },
 "Tassato": {
 "p": false,
@@ -60183,7 +60159,7 @@
 "t": {
 "Spiral": {
 "p": false,
-"t": "Spiral was assigned to Urizen by the Senate and elected a senator, restoring its representation in the Senate even though the map records it as held by Grendel that season."
+"t": "Spiral was assigned to Urizen by the Senate and elected a senator, restoring its representation in the Senate though the Grendel still held part of it."
 }
 }
 },
@@ -61851,7 +61827,7 @@
 "n": {
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: Grendel is not named; the page refers only to the Iron Helms' strike on the Black Plateau in Spiral, which Grendel held that season."
+"t": "Mentioned in passing: Grendel is not named; the page refers only to the Iron Helms' strike on the Black Plateau in Spiral, part of which the Grendel held that season."
 },
 "Highguard": {
 "p": false,
@@ -64482,7 +64458,7 @@
 },
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: Grendel is not named, but Skathe's parley concerns cursing those responsible for despoiling Spiral, which Grendel held at the time."
+"t": "Mentioned in passing: Grendel is not named, but Skathe's parley concerns cursing those responsible for despoiling Spiral, which the Grendel had held."
 },
 "Urizen": {
 "p": false,
@@ -65702,7 +65678,7 @@
 },
 "Jotun": {
 "p": true,
-"t": "Mentioned in passing: Bregasland and Liathaven, which the Jotun held, were excluded from the enchantment, and the winter fighting with the Jotun in Liathaven is recalled."
+"t": "Mentioned in passing: Bregasland and Liathaven, which were not in Imperial hands at the end of the Winter Solstice, were excluded from the enchantment, and the winter fighting with the Jotun in Liathaven is recalled."
 },
 "Navarr": {
 "p": false,
@@ -65759,7 +65735,7 @@
 },
 "Bregasland": {
 "p": true,
-"t": "Mentioned in passing: as a Jotun-held territory, Bregasland's resources gained none of the enchantment's benefits."
+"t": "Mentioned in passing: as Bregasland was not Imperial at the end of the Winter Solstice 384YE, its resources gained none of the enchantment's benefits."
 },
 "Brocéliande": {
 "p": false,
@@ -67264,10 +67240,6 @@
 "d": "Firesong Arachas, the Legion Engineer, commissioned the dam described in the Million miles of water and Damming the Doubt winds of fortune. The work required 30 wains of white granite and the labour of an Imperial army. It also cost 5 thrones to carve the names of the dead into the stones and 5 thrones to relocate the books of Solen's Doubt. The Towerjacks supported the motion after the Winter Solstice. Bloodcrow Rasp supplied the granite, and Raine Tealeaf, Halkyon of the Myriad Stream, Callista and Rhys Nighthaven contributed money. Once complete, the dam made Icarion an oasis and raised the territory's taxation by 6 thrones a season.",
 "key": "610e896928209895",
 "n": {
-"Grendel": {
-"p": false,
-"t": "Grendel held Mareave during this season, so it was among the holders of the territory whose region of Icarion received the dam's diverted water."
-},
 "Imperial Orcs": {
 "p": false,
 "t": "For the Imperial Orcs, who held Mareave, the dam turned Icarion into an oasis and increased the taxation the territory produces by 6 thrones a season."
@@ -71449,7 +71421,7 @@
 "n": {
 "Jotun": {
 "p": false,
-"t": "Because Liathaven was held by the Jotun at the time, the network was set up to uncover their settlements, armies, naval routes, trading partners and fortifications in the territory."
+"t": "The Jotun held part of Liathaven at the time, and the network was set up to uncover their settlements, armies, naval routes, trading partners and fortifications in the territory."
 }
 },
 "o": "In Autumn 377YE the Senate passed a motion to build a spy network in Liathaven, with an upkeep of 2 Thrones per season from the Senate budget, so that Imperial citizens could gather intelligence on the territory.",
@@ -71457,7 +71429,7 @@
 "t": {
 "Liathaven": {
 "p": false,
-"t": "The Empire commissioned a spy network in Jotun-held Liathaven. Once units were committed to it, it could map the territory's settlements, armies, sea routes, trading partners and fortifications."
+"t": "The Empire commissioned a spy network in Liathaven, part of which the Jotun held. Once units were committed to it, it could map the territory's settlements, armies, sea routes, trading partners and fortifications."
 }
 }
 },
@@ -72584,10 +72556,6 @@
 "d": "The edifice was built as set out in the Sound and Vision opportunity. The announcement gave the cost as 15 weirwood, 5 rings of ilium and 45 crowns in labour, self-funded by the Dean of the Lyceum. The recorded costs list 15 wains of weirwood, 5 rings of ilium and 15 crowns in labour, reduced because of the impoverished nature of Fontargenta, with three months to build. After the Spring Equinox, Syl supplied the ilium and weirwood. Lula and Bernhard Kleist von Ennerlund each gave 5 crowns 10 rings, and Bakar i Riqueza gave 4 crowns. The completed Path to the Lyceum restored the connection between Oranseri and the Lyceum.",
 "key": "022844c769c8237d",
 "n": {
-"Grendel": {
-"p": false,
-"t": "The Path was raised in Oranseri, part of Feroz, which Grendel held at the time, though the page does not name Grendel or give it any role in the work."
-},
 "The Brass Coast": {
 "p": false,
 "t": "The new edifice restored Oranseri's link to the Lyceum in Feroz, a territory the Brass Coast held at the time, though the page does not name the nation directly."
@@ -75057,7 +75025,7 @@
 "n": {
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: Feroz, then held by Grendel, is one of the territories where Imperial armies would suffer a tenth fewer casualties once the Well of Life is complete."
+"t": "Mentioned in passing: Feroz, part of which the Grendel then held, is one of the territories where Imperial armies would suffer a tenth fewer casualties once the Well of Life is complete."
 },
 "The Brass Coast": {
 "p": false,
@@ -75074,7 +75042,7 @@
 "t": {
 "Feroz": {
 "p": false,
-"t": "Imperial armies fighting in Feroz, then in Grendel hands, would suffer a tenth fewer casualties once the Well of Life is complete."
+"t": "Imperial armies fighting in Feroz, part of which was then in Grendel hands, would suffer a tenth fewer casualties once the Well of Life is complete."
 },
 "Kahraman": {
 "p": false,
@@ -75837,7 +75805,7 @@
 "n": {
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: Grendel is not named, but the commission covers the central heliopticon tower in Spiral, which Grendel held at the time."
+"t": "Mentioned in passing: Grendel is not named, but the commission covers the central heliopticon tower in Spiral, part of which the Grendel still held."
 },
 "Urizen": {
 "p": false,
@@ -75853,7 +75821,7 @@
 },
 "Spiral": {
 "p": false,
-"t": "The commission includes repairing the central heliopticon tower in Spiral, although the territory was in Grendel hands at the time."
+"t": "The commission includes repairing the central heliopticon tower in Spiral, although the Grendel still held part of the territory."
 }
 }
 },
@@ -81203,7 +81171,7 @@
 },
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: Grendel is not named, but the weavers of Spiral Castle, in Grendel-held Spiral, created the Troubadour's Ring for Dawn's Champion of Love."
+"t": "Mentioned in passing: Grendel is not named, but the weavers of Spiral Castle, in Spiral, part of which the Grendel still held, created the Troubadour's Ring for Dawn's Champion of Love."
 }
 },
 "o": "After the Dawn National Assembly sent the Earl of Fools to preach that true Love and true Glory arise from the seven Virtues, Dawn saw a resurgence of interest in True Love. The wind also brought new laurels for the Champions of Love and Glory, a proposed statement of Love and Glory, and plans for a monument called the Arbor of the Twin Roses.",
@@ -83813,10 +83781,6 @@
 "p": false,
 "t": "The Druj were still campaigning to retake the Sarangrave. Their hidden miasma pillars, lifelong propaganda, walled-up vallornheart and the fed monster of Kroll were all burdens left for the Empire."
 },
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel-held Mareave is referred to in the opening dialogue as an arid land."
-},
 "Imperial Orcs": {
 "p": true,
 "t": "Mentioned in passing: their sept-by-sept approach to settling Mareave is held up as the model Urizen should follow."
@@ -86414,10 +86378,6 @@
 "d": "After Quickening Cold Meat raised Tassato's entombed dead to join the Fist of the Mountains, five armies gathered at Burnish: the Fist, the Bloodcloaks, the Autumn Hammers, the Summer Storm and the Bounders. They made a careful, Day-enhanced steady advance into Reinos. Ribeira fell, and the Autumn Hammers plundered it with Callidus's heralds. Bastasor was four-fifths taken, but Grismont Township and the Arena of Virtue held, and casualties were light. Some Fist soldiers grew unusually bloodthirsty. Opportunities followed: killing Carmo Stoneblade, rescuing Faraden traders, joining the Balankas Rush, and a battle at Grismont against Jarl Vafri, with the chance to capture Pastor Ximena.",
 "key": "61cc7e2f38d40d73",
 "n": {
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel-held Feroz appears in a list of lands the Lasambrians say were stolen from them."
-},
 "Highguard": {
 "p": true,
 "t": "Mentioned in passing: Corazón and Jotun from northern Reikos are said to have reinforced the Arena of Virtue's defence."
@@ -89105,7 +89065,7 @@
 },
 "Navarr": {
 "p": true,
-"t": "Mentioned in passing: Navarr-held Therunin marked one end of the stretch of the Couros the appraisal was asked to consider."
+"t": "Mentioned in passing: Therunin, a Navarr territory, marked one end of the stretch of the Couros the appraisal was asked to consider."
 },
 "Urizen": {
 "p": false,
@@ -90093,10 +90053,6 @@
 "Dawn": {
 "p": true,
 "t": "Mentioned in passing: the late Archmage Maurice de Gauvain died fighting unliving horrors invading Dawn, and one offered item, the Marching Banner, was made by the Dawnish weaver Yvelle Silver-Eyes."
-},
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Mareave, then held by Grendel, is named only briefly before being corrected to Spiral."
 },
 "Imperial Orcs": {
 "p": false,
@@ -91096,10 +91052,6 @@
 "Druj": {
 "p": false,
 "t": "Surut vowed never to withdraw support from the Druj, while Llofir offered a Hallow of the Green World over the Mallum to bring sickness and ruin and speed their collapse. Sinokenon noted that their wards make black lotus almost impossible to locate."
-},
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Mareave, which the Grendel held, was named as a place Sinokenon would send ministers to help the Imperial Orcs if the Conclave chose that option."
 },
 "Imperial Orcs": {
 "p": false,
@@ -94031,7 +93983,7 @@
 },
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: Grendel is not named directly; Grendel-held Feroz is cited as still in poverty after Governor Rahab's rule, and roughly a thousand people were rescued from Leen."
+"t": "Mentioned in passing: Grendel is not named directly; Feroz is cited as still in poverty after Governor Rahab's rule, and roughly a thousand people were rescued from Leen."
 },
 "Thule": {
 "p": true,
@@ -95609,7 +95561,7 @@
 },
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: the Winter Sun, who could otherwise break the chains in Ghul'Thak, is currently in Grendel-held Mareave."
+"t": "Mentioned in passing: the Winter Sun, who could otherwise break the chains in Ghul'Thak, is currently in Mareave, part of which the Grendel hold."
 },
 "Highguard": {
 "p": false,
@@ -97595,7 +97547,7 @@
 },
 "Druj": {
 "p": false,
-"t": "The Barrens and Druj-held Zenith escaped the rituals' direct effects but still face the higher labour costs on marsh commissions. Sarangrave's Nesustak Forest became swampier near the lake."
+"t": "The Barrens and Zenith, where the Druj held land, escaped the rituals' direct effects but still face the higher labour costs on marsh commissions. Sarangrave's Nesustak Forest became swampier near the lake."
 },
 "Highguard": {
 "p": false,
@@ -98934,7 +98886,7 @@
 },
 "Navarr": {
 "p": true,
-"t": "Mentioned in passing: Navarr is not named, though Therunin, a Navarr-held territory, is where Sir Elegar fell fighting with the Golden Sun."
+"t": "Mentioned in passing: Navarr is not named, though Therunin, a Navarr territory lost to the Druj and the vallorn, is where Sir Elegar fell fighting with the Golden Sun."
 },
 "The League": {
 "p": true,
@@ -102247,10 +102199,6 @@
 "p": false,
 "t": "Unconquered from Syrene suspect the blight's Aldea di Tutamen family descends from the Tutamen, a pre-revelation Highborn patrician family. They asked the Champion of Loyalty to recover a living survivor dressed as a Highborn magister."
 },
-"Jotun": {
-"p": true,
-"t": "Mentioned in passing: the Jotun-held Bregasland is home to the Landskeeper tradition of the Marcher scholar Barti Dourfen."
-},
 "Navarr": {
 "p": false,
 "t": "The Navarri vate Merry Songbird's Passing wished to study the blight as a possible Winter-fuelled vallorn and sought fellow Navarr to escort her. She hoped Navarr understanding of the Dance of Navarr and Thorn might be turned against it."
@@ -105378,7 +105326,7 @@
 },
 "Grendel": {
 "p": false,
-"t": "Gentle rains in Grendel-held Feroz help wash away scars of Governor Rahab's occupation, Feroz is named as a suitable site for a Silver Chalice lodge, and developments in Mareave had halted earlier lodge plans."
+"t": "Gentle rains in Feroz, part of which the Grendel still held, help wash away scars of Governor Rahab's occupation, Feroz is named as a suitable site for a Silver Chalice lodge, and developments in Mareave had halted earlier lodge plans."
 },
 "Highguard": {
 "p": true,
@@ -105390,7 +105338,7 @@
 },
 "Jotun": {
 "p": false,
-"t": "The Silver Woods herald walked out of Jotun lands, Jotun-held Tromsa, Skallahn, Hordalant and Bregasland border all three candidate Meeting Place sites, and the City of Locks has accepted a contract on the life of Jarl Haakon in the Mournwold."
+"t": "The Silver Woods herald walked out of Jotun lands, Jotun-held Tromsa, Skallahn and Hordalant border all three candidate Meeting Place sites, and the City of Locks has accepted a contract on the life of Jarl Haakon in the Mournwold."
 },
 "Navarr": {
 "p": true,
@@ -105779,10 +105727,6 @@
 "Dawn": {
 "p": true,
 "t": "Mentioned in passing: Dawnish soldiers, used to wild and dangerous places, marched with the Red Wind Corsairs into the bayou."
-},
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: the Druj-held marshes of Sarangrave are contrasted with the Bayou, which does not actively try to kill intruders."
 },
 "Grendel": {
 "p": true,
@@ -106813,7 +106757,7 @@
 },
 "Grendel": {
 "p": false,
-"t": "Grendel-held Spiral stayed starless and shrouded against divination, and former gladiators of Mareave were helped by the orc dreams to settle into Imperial Orc society."
+"t": "Spiral, part of it held by the Grendel, stayed starless and shrouded against divination, and former gladiators of Mareave were helped by the orc dreams to settle into Imperial Orc society."
 },
 "Highguard": {
 "p": false,
@@ -108731,7 +108675,7 @@
 "n": {
 "Jotun": {
 "p": true,
-"t": "Mentioned in passing: the Jotun are not named; the page notes only that the new army was engaged in Bregasland, which the Jotun held when the motion passed."
+"t": "Mentioned in passing: the Jotun are not named; the page notes only that the new army was engaged in Bregasland, part of which the Jotun held when the motion passed."
 },
 "The League": {
 "p": false,
@@ -108993,7 +108937,7 @@
 },
 "Sarangrave": {
 "p": false,
-"t": "The Druj-held Sarangrave became the target of a joint campaign, with Axos committing the Shield of Ipotavo to its conquest and promising free passage to Imperial forces and safety for the Bloodwater Spears, Waterwalkers and Free People there."
+"t": "The Sarangrave, part of it still held by the Druj, became the target of a joint campaign, with Axos committing the Shield of Ipotavo to its conquest and promising free passage to Imperial forces and safety for the Bloodwater Spears, Waterwalkers and Free People there."
 }
 }
 },
@@ -111254,7 +111198,7 @@
 },
 "Jotun": {
 "p": true,
-"t": "Mentioned in passing: the Granite Pillar helped the Marches secure the borders of Bregasland, a territory the Jotun held."
+"t": "Mentioned in passing: the Granite Pillar helped the Marches secure the borders of Bregasland, a territory the Jotun had held."
 },
 "Navarr": {
 "p": true,
@@ -111814,7 +111758,7 @@
 },
 "Jotun": {
 "p": true,
-"t": "Mentioned in passing: a carter in the fiction grumbles about constant Jotun invasions of the Marches, and Jotun-held Bregasland featured in the since-superseded marshways proposal."
+"t": "Mentioned in passing: a carter in the fiction grumbles about constant Jotun invasions of the Marches."
 },
 "Navarr": {
 "p": false,
@@ -116912,13 +116856,9 @@
 "p": false,
 "t": "Dawnish military units may take the Adventure in Tsirku venture, but they suffer the same three-rank penalty that applies to scouting."
 },
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: Sarangrave, which the Druj hold, is named as a past challenge that Tsirku will dwarf."
-},
 "Grendel": {
 "p": true,
-"t": "Mentioned in passing: Mareave, held by the Grendel, is named as a past challenge that Tsirku will dwarf."
+"t": "Mentioned in passing: Mareave, part of which the Grendel hold, is named as a past challenge that Tsirku will dwarf."
 },
 "Jotun": {
 "p": false,
@@ -118753,7 +118693,7 @@
 },
 "Stand proud, you're strong": {
 "d": "The Assembly's statement, upheld with a greater majority of 216-0 in Summer 388YE, gave it a year to direct Freeborn efforts. Each season it may choose one option by statement of principle. The options cover four areas: fortifying Kahraman, Feroz, Segura or Madruga; approaching eternals such as Adamant, Cathan Canae, Janon (who is under enmity), Sorin or Ephisis; seeking closer ties with the Suranni, Faraden, Morajasse or Marracossans; or building spy networks against the Lasambrians, Jotun or Suranni. For a year, Freeborn armies may also Burn Brightly when defending Freeborn territory. This greatly boosts their defence and the casualties they inflict, but doubles their own losses.",
-"key": "55897532e4499bdb",
+"key": "34d5c656066595c3",
 "n": {
 "Grendel": {
 "p": false,
@@ -119106,10 +119046,6 @@
 "Dawn": {
 "p": false,
 "t": "Dawn saw unexplained animal attacks in the wild places of Astolat and Weirwater. All four of its territories lay under the shroud, and Sir Gaeris's use of the Twisted Torc brought prosperity to the Barrens."
-},
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Feroz, which Grendel held, is listed among the shrouded territories, where it is described as the Brass Coast's reclaimed land."
 },
 "Highguard": {
 "p": false,
@@ -122490,10 +122426,6 @@
 "d": "A shipment for the Golden Fleet Salvagemaster caused a commotion when unloaded at Crown's Quay in Necropolis. Irate stewards of the dead from Oreb's Vault harassed and delayed it, so a courier arranged to meet the Salvagemaster on Saturday morning to resolve the dispute. The Magistrates confirmed the goods were his. A letter to an unknown \"Marisol i Erigo\" from the Sovereign Lords of the City of Bar and Bond was found at the regio and published. Landskeeper Shem announced a rock, paper, scissors tournament in the Hall of Worlds, with proceeds split between the winner, the Academy and Upwold. Wayblade Skana planned to visit the Imperial Orc camp to learn about the executed heretic Bloodcrow Knott, who was later added to the Annals of the Ancestors.",
 "key": "dbe88edb5dfc6b28",
 "n": {
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel is not named; its only link is that Wayblade Skana comes from Mareave, which Grendel held at the time."
-},
 "Highguard": {
 "p": false,
 "t": "Stewards of the dead from the chapter house at Oreb's Vault in Necropolis were angered by the Salvagemaster's shipment and harassed and delayed it. The Salvagemaster was asked to placate them, although the Magistrates confirmed the goods were his."
@@ -125491,10 +125423,6 @@
 "p": false,
 "t": "Many Dawnish captains, including Captain Gawain de Licorne and Sir Dragon, finished the race, most of them Straight on for Glory, and their enchanted vessels earn them a place at the eternal's celebration near Woodwych."
 },
-"Grendel": {
-"p": true,
-"t": "Mentioned in passing: Grendel is not named, but one pearl was guarded by an immature kraken released into the waters off Feroz, which Grendel then held."
-},
 "Highguard": {
 "p": false,
 "t": "Highborn captains Creed (Straight on for Glory), Miriam Daughter of Esther and Raoul (both Widdershins by Riches) gained Summer boons for their vessels. The Glory captains' celebration was set in the Highborn-held territory of Casinea."
@@ -128057,10 +127985,6 @@
 "d": "The Ambition Assembly upheld a greater-majority call to consecrate Elos harbour, comparing General Umarth's sacrifice to Tian's. A General Assembly mandate to consecrate the site with true liao was proposed. If enacted, it would allow a Fist's Memorial sinecure with a Custodian drawn from Urizen or Wintermark. With a greater majority, it would also aid natural resupply for Urizen and Wintermark forces at Elos. Urizen would gift the Dissipating Silks schema to Runesmith's Law, and Kallavesi mystics would add Hero's Journey to Urizen Lore. Incommodus, then Mael of the Shattered Tower, offered a rival mandate that also celebrated Grendel Ambition, with unknown diplomatic effects. Eli of the Cenotaph's alternative would forgo the memorial and the exchanges.",
 "key": "ce31e99a685e1f87",
 "n": {
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: Wintermark's offer to share swamp-craft with Urizeni stargazers is meant to further Urizen's aims in the Druj-held Sarangrave."
-},
 "Grendel": {
 "p": false,
 "t": "The Grendel were driven from Elos and their Maelstrom plot foiled. Rival mandates propose celebrating their audacious Ambition, though any effect on Grendel diplomacy or their view of Elos is unknown."
@@ -128126,7 +128050,7 @@
 "n": {
 "Grendel": {
 "p": false,
-"t": "Grendel held Feroz and Mareave that season; if built, the lodge would cut casualties for Imperial armies fighting in Feroz by a tenth. Mareave is named as the site of the Golden Pyramid's grand lodge."
+"t": "The Grendel held parts of Feroz and Mareave that season; if built, the lodge would cut casualties for Imperial armies fighting in Feroz by a tenth. Mareave is named as the site of the Golden Pyramid's grand lodge."
 },
 "The Brass Coast": {
 "p": false,
@@ -130900,17 +130824,9 @@
 "d": "Feroz was left financially ruined by Governor Rahab, and recovery had already begun, aided by an appraisal proposed by Lizzie Stamp of Bildewold. Last season the Prosperity Assembly sent Katya Vasillova Reznikov to aid the territory. Ivan Veralova Esskvich proposed a Prosperity Assembly mandate that would remove the abandoned quality from Oranseri and Afarjasse. It would also raise labour costs in Feroz to four crowns a wain until no region there is impoverished. Inspired by Mabel's statement, Marcelo i Porfirio i Guerra proposed a General Assembly mandate that would permanently raise labour costs for all commissions to four crowns a wain and lift the Senate's available commissions to fourteen. That mandate would not apply in Feroz. If both were enacted, the Feroz increase would also become permanent.",
 "key": "f80805eeaf670789",
 "n": {
-"Grendel": {
-"p": false,
-"t": "Grendel held part of Feroz that season, so any increase in labour costs for commissions in the territory under the Prosperity Assembly mandate would bear on works there."
-},
 "Highguard": {
 "p": true,
 "t": "Mentioned in passing: Mabel's statement of principle cites Casinea, a Highborn-held territory, as a place where the same work should earn the same pay as in Feroz."
-},
-"Jotun": {
-"p": true,
-"t": "Mentioned in passing: Lizzie Stamp of Bildewold's appraisal of Feroz is credited from her time as Senator for Bregasland, a territory then held by the Jotun."
 },
 "The Brass Coast": {
 "p": false,
@@ -132391,11 +132307,11 @@
 },
 "Druj": {
 "p": true,
-"t": "Mentioned in passing: the Druj are recalled as having once tried to destroy the sword scholars at the Fall of the Four Winds, and the fleeing Ten Echoes coven may be heading for Druj-held Sarangrave."
+"t": "Mentioned in passing: the Druj are recalled as having once tried to destroy the sword scholars at the Fall of the Four Winds, and the fleeing Ten Echoes coven may be heading for the Sarangrave, part of which the Druj held."
 },
 "Grendel": {
 "p": false,
-"t": "The Temple of the Stinging Blade fled south to seek Grendel protection, hoping to trade a powerful blade-oil schema for safe passage. Another group tried to slip into Grendel-held Mareave."
+"t": "The Temple of the Stinging Blade fled south to seek Grendel protection, hoping to trade a powerful blade-oil schema for safe passage. Another group tried to flee from Spiral into Mareave."
 },
 "The League": {
 "p": false,
@@ -136973,10 +136889,6 @@
 "p": false,
 "t": "The Imperial Orc National Assembly could raise a statement of principle calling on citizens to design a monument to their art and culture in a named territory."
 },
-"Jotun": {
-"p": true,
-"t": "Mentioned in passing: Imperial armies destroyed Cold Sun's Ending Tide in Bregasland, then held by the Jotun."
-},
 "Navarr": {
 "p": false,
 "t": "Navarr thorns fought to defend the Brilliant Star. Imperial armies are credited with protecting the Great Library of Hacynian in Hercynia."
@@ -137885,7 +137797,7 @@
 },
 "Navarr": {
 "p": true,
-"t": "Mentioned in passing: Therunin, held by Navarr, is named among the territories now covered by the new magnitude 30 shroud."
+"t": "Mentioned in passing: Therunin, a Navarr territory largely lost to the Druj and the vallorn, is named among the territories now covered by the new magnitude 30 shroud."
 },
 "The League": {
 "p": true,
@@ -138610,7 +138522,7 @@
 },
 "When something is lost": {
 "d": "The Night magic brought dreams of a phantasmal forest and friendlier encounters with heralds of Sung, Sadogua and Azoth, along with a mooted idea of following it with Spring and Winter enchantments. The Star Forged, enchanted with Find the Best Path, completed the work in Siroc Bayou and helped claim Crucible. The Drakes, carrying Clarity of the Master Strategist, seem to be still exploring it. Only four units escaped. Hakima advise going to look for them. Military units may take the Find the Drakes venture, with Freeborn, Navarr and Marcher units most effective, and any Marcher may support the effort. Eternal plenipotentiaries or a Conclave Order could also help.",
-"key": "8700dda84cc47d73",
+"key": "795ecce18bfab27f",
 "n": {
 "Dawn": {
 "p": true,

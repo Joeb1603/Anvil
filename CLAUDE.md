@@ -5,11 +5,16 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
 `tests/ui/README.md` describe how everything works; read them first.
 
 ## Workflow
-- Commit and push straight to `main`; no pull requests.
+- Work on a branch and open a pull request into `main`.
+  - Codex reviews each new pull request by itself. Wait for its review, then fix what it finds and reply on each
+    comment.
+  - Codex doesn't always review new commits by itself. After pushing fixes, if it hasn't reviewed the latest
+    commit, comment `@codex review` to ask again. Repeat until it raises nothing new.
+  - Merge once it has nothing outstanding and the tests pass (see Testing).
 - Never name AI models in commits, code or docs.
 - After changing the atlas:
   - run `python3 -m mapbuilder.build`, which must report 0 failures;
-  - push, and check the "Publish atlas" Pages run succeeds;
+  - once it is merged, check the "Publish atlas" Pages run succeeds;
   - republish the private artifact https://claude.ai/artifact/8hmWmMBvVJ2qV6tb2Jq6rM from
     `python3 -m mapbuilder.build --artifact <dir>`, sending `data.json`, plus `place_summaries.json` and
     `summaries/*` when they change, as extra files.
@@ -73,6 +78,8 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
 - After any change to rivers or lakes, run `python3 tests/water_places.py`, and sweep the whole illustrated map in tiles
   (not just the blue: some water is drawn in black ink, or hidden under names and trees).
 - After any change to how the map pans or zooms, run `node tests/ui/gestures.js <dir>` (a slow phone).
+- After any change to what the map draws or how it's styled, run `node tests/ui/canvas_match.js <dir>`: phones show a
+  canvas drawing of the map, which must draw the new thing too.
 - After any coastline change, run `python3 tests/coast.py` and read zoomed close-ups all round the coasts
   (`tests/ui/coast_zoom.js`), light and dark; slivers only show zoomed in.
 - When the user finds a problem, fix it, then work out why testing missed it and improve the tests to match.

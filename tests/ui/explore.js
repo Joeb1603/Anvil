@@ -21,6 +21,9 @@ function invariants(phone) {  // runs in the page
       if (o === 'auto' || o === 'scroll' || o === 'hidden') { const c = a.getBoundingClientRect(); if (r.bottom < c.top + 2 || r.top > c.bottom - 2) return false; } }
     return true; };
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`page scrolls sideways (${document.documentElement.scrollWidth}px)`);
+  // event counts drawn over one another ("1" on "16" reads as "1 6")
+  const M = [...document.querySelectorAll('#map .mark')].filter(e => e.style.display !== 'none').map(e => { const r = e.querySelector('circle:not(.hit)').getBoundingClientRect(); return { n: e.querySelector('text').textContent, x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 }; });
+  M.forEach((a, i) => M.slice(i + 1).forEach(c => { if (Math.hypot(a.x - c.x, a.y - c.y) < a.r + c.r - 1.5) out.push(`event counts ${a.n} and ${c.n} overlap`); }));
   // text cut off: elements in the UI whose content is wider than they are (ellipsis on purpose excepted)
   for (const e of document.querySelectorAll('#pbody *, #peek *, .top *, .rail *, .tabs button, #htitle')) {
     if (!vis(e) || !e.childElementCount && !e.textContent.trim()) continue;
@@ -162,6 +165,7 @@ async function uncoverMapControls(p, phone) {
     await p.tap('#handle');
 }
 
+const touchers = new WeakMap();  // a touch-event channel per phone page
 const ACTIONS = {
   // a town picked from a region's list opens as a page in the panel; a card is only for names in running text
   'open a town from Towns and places': async (p, ph) => {
@@ -203,8 +207,18 @@ const ACTIONS = {
   'pick a season from the list (phone)': async (p, ph) => { if (!ph) return null; await p.tap('#now'); await p.waitForTimeout(150); const n = await p.locator('#spick button').count(); const i = Math.floor(rnd() * n); await p.locator('#spick button').nth(i).scrollIntoViewIfNeeded(); await p.locator('#spick button').nth(i).tap(); return `#${i}`; },
   'zoom in': async (p, ph) => { await uncoverMapControls(p, ph); await p.click('#zin'); await p.click('#zin'); return ''; },
   'zoom out': async (p, ph) => { await uncoverMapControls(p, ph); await p.click('#zout'); return ''; },
-  'drag the map': async (p, ph) => { const r = await p.evaluate(() => { const b = document.getElementById('map').getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; });
-    const dx = (rnd() - 0.5) * 300, dy = (rnd() - 0.5) * 250; await p.mouse.move(r[0], r[1]); await p.mouse.down(); await p.mouse.move(r[0] + dx, r[1] + dy, { steps: 6 }); await p.mouse.up(); return `by ${Math.round(dx)},${Math.round(dy)}`; },
+  'drag the map': async (p, ph) => { const r = await p.evaluate(() => { const m = document.getElementById('map'), b = m.getBoundingClientRect();
+      // start where the map itself is under the finger, not a card or the sideways panel covering its middle
+      for (let fx = 0.5; fx > 0.1; fx -= 0.05) for (const fy of [0.5, 0.35, 0.65]) {
+        const x = b.left + b.width * fx, y = b.top + b.height * fy; if (m.contains(document.elementFromPoint(x, y))) return [x, y]; }
+      return [b.left + b.width / 2, b.top + b.height / 2]; });
+    const dx = (rnd() - 0.5) * 300, dy = (rnd() - 0.5) * 250;
+    if (ph) { // a finger on a phone, which moves the phone's own drawing of the map
+      const c = touchers.get(p) || touchers.set(p, await p.context().newCDPSession(p)).get(p);
+      const t = (type, pts) => c.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
+      await t('touchStart', [r]); for (let i = 1; i <= 12; i++) await t('touchMove', [[r[0] + dx * i / 12, r[1] + dy * i / 12]]); await t('touchEnd', []);
+    } else { await p.mouse.move(r[0], r[1]); await p.mouse.down(); await p.mouse.move(r[0] + dx, r[1] + dy, { steps: 6 }); await p.mouse.up(); }
+    return `by ${Math.round(dx)},${Math.round(dy)}`; },
   'Nations tab': async (p, ph) => { if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) await p.tap('#handle'); await p.click('#tab-holders'); return ''; },
   'pick a nation in the Nations tab': async p => { const n = await p.locator('#pbody .row:visible, #pbody button.nrow:visible').count(); if (!n) return null; const l = p.locator('#pbody .row:visible, #pbody button.nrow:visible').nth(Math.floor(rnd() * Math.min(n, 10))); await l.click(); return ''; },
   'Earlier history tab': async (p, ph) => { if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) await p.tap('#handle'); await p.click('#tab-history'); return ''; },

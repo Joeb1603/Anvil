@@ -9,6 +9,35 @@
 //   #9  switching an event type with the keyboard leaves focus on that switch
 //   #10 the Great Sinkhole, picked after an event, is what the phone's sheet and the link name
 //   #11 the Play button is announced as Pause while playing
+// and from the top-to-bottom check of December 2026:
+//   #101 search forgives a typo and word order, finds seasons and battles, and Enter opens the likeliest place
+//   #102 an upright tablet gets the phone's layout, with room for the map
+//   #103 a map that can't download says so and offers another try; a summary that failed is fetched again by itself
+//   #104 ◀ and ▶ are off at the first and last season
+//   #105 on a slow phone, stepping quickly through seasons still redraws the map as it goes, and settles
+//   #106 names on the map stay sharp after opening one place, then another
+//   #107 a trackpad's small movements zoom a little, a wheel's notch zooms one step, sideways scrolling does nothing
+//   #108 the tabs keep their place, and the arrow keys move between them
+//   #109 the key only explains marks the season has
+//   #110 a place picked with the sheet closed isn't left behind it when the sheet opens
+//   #111 nothing follows the mouse while the map is dragged, and the pointer's label comes back after
+//   #112 a nation picked, in the panel or on a card, has one outline round its lands, not one round each region
+//   #113 lands the wiki gives no regions keep their name and event count among region names
+//   #114 an event isn't listed, lit or counted at a place its page never names
+//   #115 "the Barrens" in a sentence links to The Barrens; a hall that shares a territory's name doesn't link to it
+//   #116 a phone turned sideways: opening the sheet to its fullest leaves the place picked in view
+//   #117 a river with two names shows each on its own stretch, and each opens its own page
+//   #118 a fight card's result keeps its whole outline when it wraps onto a line of its own
+//   #119 on a phone with the sheet half open: a nation found by search, an event's places, and the whole map (the home
+//        button) sit in the part of the map that shows; + zooms on its middle; turning the phone keeps the view
+//   #120 a place found by search from the Nations tab opens on the bright map, not the nation's faded one
+//   #121 with one region picked, the armies-sent dots fade on the rest of its territory
+//   #122 a region's card doesn't call it outside the Empire when the Empire holds it; no "0 regions in 0 territories"
+//   #123 a small enclave inside a nation's outline keeps its colour
+//   #125 land no one holds isn't called a power; a picked region's event count isn't drawn over its territory's; the
+//        lines in a card aren't hard against what's above them
+//   #126 on a phone, a tap on an event count opens its own nation, not the one whose count sits beside it
+//   #124 the Nations key by touch: rows at least 24px tall, and on a phone its last row scrolls clear of the info sheet
 //   cd map && python3 -m http.server 8767 &      then      node tests/ui/regressions.js <outdir> [port] [issues, e.g. 1,4]
 // Writes <outdir>/<issue>_<NN>_<name>.png and <outdir>/report.json (each issue's problems and screenshots); a run that
 // stops early has no report. Exits non-zero if anything fails. Read the screenshots: the checks can't see everything.
@@ -27,7 +56,7 @@ const report = {};
     if (ONLY.length && !ONLY.includes(String(issue))) return;
     const r = report['#' + issue] = { title, problems: [], shots: [] }; let n = 0; const ctxs = [];
     const fail = m => r.problems.push(m);
-    const open = async (opts, url = URL0, init) => { const ctx = await b.newContext({ ...opts, reducedMotion: 'reduce' }); ctxs.push(ctx);
+    const open = async (opts, url = URL0, init) => { const ctx = await b.newContext({ reducedMotion: 'reduce', ...opts }); ctxs.push(ctx);
       if (init) await ctx.addInitScript(init);
       const p = await ctx.newPage(); watch(p); await go(p, url); return p; };
     const watch = p => p.on('pageerror', e => fail(`page error: ${e.message}`));
@@ -40,7 +69,7 @@ const report = {};
     console.log(`#${issue} ${title}: ${r.problems.length ? r.problems.length + ' problem(s)\n' + r.problems.map(x => '    ' + x).join('\n') : 'ok'}`);
   };
   // what a person sees
-  const isPhone = p => p.viewportSize().width < 700;
+  const isPhone = p => p.viewportSize().width < 700 || p.viewportSize().height < 500;  // (sideways too)
   const tap = (p, l) => isPhone(p) ? l.tap() : l.click();
   const h2 = p => p.locator('#pbody h2').first().textContent().then(x => x.trim()).catch(() => '');
   const crumbs = p => p.locator('#pbody .crumb').allInnerTexts().then(x => x.join(' | '));
@@ -160,12 +189,12 @@ const report = {};
     for (const opts of [DESKTOP, PHONE]) {
       const p = await open(opts), where = opts === PHONE ? 'phone' : 'desktop';
       await sheetTo(p, 'full');
-      const s = await season(p), total = +(/(\d+) located event/.exec(await p.locator('#now small').textContent()) || [])[1];
+      const s = await season(p), total = +(/(\d+) events? on the map/.exec(await p.locator('#now small').textContent()) || [])[1];
       await fold(p, 'Events (');
       const chips = p.locator('#pbody .chips button');
       for (let i = 0; i < await chips.count(); i++) { const c = chips.nth(i); if (await c.getAttribute('aria-pressed') === 'true') { await c.scrollIntoViewIfNeeded(); await tap(p, c); await p.waitForTimeout(250); } }
       const body = await p.locator('#pbody').innerText();
-      if (!new RegExp(`\\b${total} located events? this season`).test(body)) fail(`${where}: with every type off the overview no longer says ${s} has ${total} located events (${(/\d+ located events?[^.]*/.exec(body) || [''])[0]})`);
+      if (!new RegExp(`\\b${total} events? on the map this season`).test(body)) fail(`${where}: with every type off the overview no longer says ${s} has ${total} located events (${(/\d+ located events?[^.]*/.exec(body) || [''])[0]})`);
       if (/No events recorded this season/.test(body)) fail(`${where}: with every type off it says "No events recorded this season", though ${s} has ${total}`);
       if (!/No events match these filters/.test(body)) fail(`${where}: with every type off it doesn't say no events match the filters`);
       const reset = p.locator('#pbody button', { hasText: 'Reset filters' });
@@ -185,7 +214,7 @@ const report = {};
     const body = await p.locator('#pbody').innerText();
     if (!/No events recorded this season/.test(body)) fail('a season with no events doesn\'t say "No events recorded this season"');
     if (/No events match these filters/.test(body) || await p.locator('#pbody button', { hasText: 'Reset filters' }).count()) fail('a season with no events offers to reset the filters, as if they hid some');
-    if (!/\b0 located events this season/.test(body)) fail('a season with no events doesn\'t say it has 0 located events');
+    if (!/\b0 events on the map this season/.test(body)) fail('a season with no events doesn\'t say it has 0 events');
     await shot(p, 'empty_season');
   });
 
@@ -198,7 +227,7 @@ const report = {};
         await search(p, ev); await sheetTo(p, 'half');
         if (await h2(p) !== ev) fail(`${where}: searching opened "${await h2(p)}"`);
         await tap(p, p.locator('.tabs button', { hasText: tab })); await p.waitForTimeout(600);
-        const want = async (x, when) => { const got = await h2(x);
+        const want = async (x, when) => { const got = where === 'phone' && tab === 'Nations' ? await handle(x) : await h2(x);  // (on a phone the sheet's own title says it)
           if (!(title instanceof RegExp ? title.test(got) : got === title)) fail(`${where}: ${when} the panel shows "${got}", not the ${tab} tab`);
           if (await selected(x) !== tab) fail(`${where}: ${when} the selected tab is "${await selected(x)}", not ${tab}`); };
         await want(p, `after clicking ${tab}`);
@@ -378,6 +407,290 @@ const report = {};
     await p.waitForTimeout(2600);
     if (await season(p) !== S[S.length - 1]) fail(`playing from the last season but one ended on ${await season(p)}`);
     await check('stopped at the last season', 'Play'); await shot(p, 'stopped_at_end');
+  });
+
+  await section(101, 'search forgives, and finds seasons and battles', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP);
+    const results = async q => { await p.locator('#q').fill(q); await p.waitForTimeout(400); return p.locator('#results button').allInnerTexts(); };
+    for (const [q, want] of [['Mourwold', 'Mournwold'], ['spring 384', '384YE Spring'], ['Autumn 385', '385YE Autumn'], ['Sinkhole Great', 'The Great Sinkhole'],
+                             ['Jarl Idunn', 'Defeat Jarl Idunn'], ['bregas', 'Bregasland']]) {
+      const got = await results(q); if (!got.slice(0, 5).some(x => x.includes(want))) fail(`searching "${q}" doesn't offer ${want}: ${got.slice(0, 5).join(' / ').replace(/\n/g, ', ') || 'nothing'}`); }
+    await shot(p, 'search');
+    for (const [q, want] of [['hol', 'Holberg'], ['navarr', 'Navarr'], ['the league', 'The League']]) {
+      await results(q); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
+      if (await h2(p) !== want) fail(`"${q}" and Enter opened "${await h2(p)}", not ${want}`); }
+    const none = await results('xyzzy'); const says = await p.locator('#results').innerText();
+    if (none.length || !/no|nothing/i.test(says)) fail(`a search with no matches says "${says}"`);
+  });
+
+  await section(102, 'an upright tablet has room for the map', async ({ open, shot, fail }) => {
+    for (const [w, h] of [[768, 1024], [820, 1180]]) {
+      const p = await open({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true });
+      const m = await p.locator('#map').boundingBox(); await shot(p, `tablet_${w}`);
+      if (m.width < w * 0.9 || m.height < h * 0.6) fail(`${w}×${h}: the map is only ${Math.round(m.width)}×${Math.round(m.height)}`);
+      const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 0) fail(`${w}×${h}: the page scrolls ${over}px sideways`);
+    }
+  });
+
+  await section(103, 'failed downloads are explained and tried again', async ({ open, shot, fail }) => {
+    const p = await open(PHONE);
+    // the page carries its own data on the site and fetches it in the private copy: this is the second, with no data to fetch
+    await p.context().route(/index\.html/, async r => { const a = await r.fetch(); r.fulfill({ response: a, body: (await a.text()).replace('window.__ATLAS__ ? Promise', 'false ? Promise') }); });
+    await p.context().route(/data\.json/, r => r.abort()); await p.reload(); await p.waitForTimeout(1500);
+    const says = await p.locator('#loading').innerText().catch(() => '(nothing)'); await shot(p, 'no_data');
+    if (!/could not be loaded/.test(says)) fail(`with no data the page says "${says}"`);
+    await p.context().unroute(/data\.json/); await p.getByRole('button', { name: 'Try again' }).tap(); await p.waitForTimeout(2500);
+    if (await p.locator('#loading').count()) fail('Try again didn\'t bring the map back');
+    // every written summary fails the first time only
+    const seen = {}; const q = await open(DESKTOP);
+    await q.context().route(/summaries|battles\.json/, r => { const u = r.request().url().split('/').pop().split('?')[0]; seen[u] = (seen[u] || 0) + 1; return seen[u] === 1 ? r.abort() : r.continue(); });
+    await q.goto(URL0 + '#s=388YE%20Summer&t=Mournwold'); await q.reload(); await q.waitForTimeout(4500);
+    const once = Object.entries(seen).filter(([u, n]) => n < 2 && !/^\d/.test(u)).map(([u]) => u); if (once.length) fail(`not asked for again after failing: ${once.join(', ')}`);
+    if (!(await q.locator('#pbody .psum, #pbody .overview, #pbody p').first().innerText()).trim()) fail('the summary didn\'t appear once it downloaded');
+    await shot(q, 'recovered');
+  });
+
+  await section(104, 'the season arrows stop at the ends', async ({ open, shot, fail }) => {
+    for (const [opts, where] of [[DESKTOP, 'desktop'], [PHONE, 'phone']]) {
+      const p = await open(opts), S = await p.evaluate(() => window.__ATLAS__.seasons);
+      if (await season(p) === S[S.length - 1] && !(await p.locator('#next').isDisabled())) fail(`${where}: ▶ can be pressed at the last season`);
+      const q = await open(opts, URL0 + `#s=${encodeURIComponent(S[0])}`); await shot(q, `${where}_first`);
+      if (!(await q.locator('#prev').isDisabled())) fail(`${where}: ◀ can be pressed at the first season`);
+      await tap(q, q.locator('#next')); await q.waitForTimeout(500);
+      if (await q.locator('#prev').isDisabled()) fail(`${where}: ◀ stays off after moving on from the first season`);
+    }
+  });
+
+  await section(105, 'quick season steps on a slow phone redraw the map', async ({ open, shot, fail }) => {
+    const p = await open(PHONE), cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); await p.waitForTimeout(2500);
+    for (const zoomed of [false, true]) {
+      if (zoomed) { for (let i = 0; i < 4; i++) await p.tap('#zin'); await p.waitForTimeout(5000); }
+      await p.evaluate(() => { window.__n = 0; (window.__mo = new MutationObserver(r => { for (const x of r) for (const a of x.addedNodes) if (a.tagName === 'CANVAS') window.__n++; })).observe(document.querySelector('.bake'), { childList: true }); });
+      const t0 = Date.now(); for (let i = 0; i < 10; i++) { await p.tap('#prev'); await p.waitForTimeout(Math.max(0, (i + 1) * 500 - (Date.now() - t0))); }
+      const n = await p.evaluate(() => { window.__mo.disconnect(); return window.__n; });
+      if (n < 3) fail(`${zoomed ? 'zoomed in' : 'whole map'}: ten steps, half a second apart, drew ${n} new picture(s) of the map`);
+      const settled = await p.waitForFunction(() => document.querySelector('.bake').dataset.ready === '1', null, { timeout: 15000 }).then(() => true, () => false);
+      if (!settled) fail(`${zoomed ? 'zoomed in' : 'whole map'}: the map hadn't finished drawing 15 seconds after the last step`);
+      await shot(p, zoomed ? 'steps_zoomed' : 'steps_home');
+    }
+  });
+
+  await section(106, 'names stay sharp', async ({ open, freshTab, shot, fail }) => {
+    // how hard the edges of a name are, from the screenshot itself: the browser can leave text soft without a word
+    const p = await open(DESKTOP), u = await freshTab(p, 'about:blank');
+    // the hardest-edged of the place names in the middle of the map (small or slanted names measure lower)
+    const sharp = async page => { const boxes = await page.evaluate(() => [...document.querySelectorAll('#map text')].filter(e => e.checkVisibility() && +getComputedStyle(e).opacity > 0.5).map(e => e.getBoundingClientRect())
+        .filter(r => r.width > 30 && r.left > 260 && r.right < 860 && r.top > 160 && r.bottom < 760).sort((a, b) => b.height - a.height).slice(0, 6)
+        .map(r => ({ x: Math.round(r.x - 4), y: Math.round(r.y - 2), width: Math.round(r.width + 8), height: Math.round(r.height + 4) })));
+      // cut from one picture of the whole page: a picture of the name alone makes the browser draw it afresh, and sharp
+      const page64 = (await page.screenshot()).toString('base64');
+      let best = -1; for (const box of boxes) best = Math.max(best, await u.evaluate(async ([d, B]) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const c = document.createElement('canvas'); c.width = B.width; c.height = B.height; const x = c.getContext('2d'); x.drawImage(i, -B.x, -B.y);
+        const D = x.getImageData(0, 0, c.width, c.height).data, g = []; for (let y = 0; y < c.height; y++) for (let k = 1; k < c.width; k++) { const a = (y * c.width + k) * 4; g.push(Math.abs(D[a] - D[a - 4])); }
+        g.sort((a, b) => b - a); return Math.round(g.slice(0, 200).reduce((a, b) => a + b) / 200); }, [page64, box]));
+      return best; };
+    // with the map's usual movements and a slower computer: that, in a window this size, is when the browser kept a soft picture of the names
+    const q = await open({ viewport: { width: 1366, height: 800 }, reducedMotion: 'no-preference' }), cdp = await q.context().newCDPSession(q); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 3 });
+    for (const [first, then] of [['Mitwold', 'Mournwold'], ['Holberg', 'Mitwold']]) {
+      for (const [name, wait] of [[first, 700], [then, 4000]]) { await q.goto('about:blank'); await q.goto(URL0 + `#s=388YE%20Summer&t=${name}`); await q.waitForTimeout(wait); }
+      const v = await sharp(q); await shot(q, `sharp_${then}`); if (v < 0) fail(`${then}: no name to measure`); else if (v < 120) fail(`names near ${then}, opened after ${first}, are drawn soft (${v}; sharp text measures about 168)`);
+      await q.mouse.move(420, 420); await q.mouse.down(); await q.mouse.move(520, 470, { steps: 8 }); await q.mouse.up(); await q.waitForTimeout(1800);
+      const w = await sharp(q); if (w >= 0 && w < 120) fail(`names near ${then} are soft after a drag (${w})`);
+    }
+  });
+
+  await section(107, 'a trackpad zooms gently, a wheel a step at a time', async ({ open, fail }) => {
+    const p = await open(DESKTOP), k = () => p.evaluate(() => +((/scale\(([\d.]+)/.exec(document.querySelector('#map > g').getAttribute('transform')) || [])[1] || 1));
+    await p.mouse.move(500, 400); const a = await k(); for (let i = 0; i < 12; i++) await p.mouse.wheel(0, -4); await p.waitForTimeout(500); const c = await k();
+    if (!(c > a && c < a * 1.4)) fail(`twelve small trackpad movements zoom from ${a} to ${c}`);
+    await p.mouse.wheel(60, 0); await p.waitForTimeout(400); if (await k() !== c) fail('scrolling sideways zooms the map');
+    await p.mouse.wheel(0, -100); await p.waitForTimeout(500); const d = (await k()) / c; if (d < 1.15 || d > 1.35) fail(`one notch of a mouse wheel zooms by ${d.toFixed(2)}, not about 1.25`);
+  });
+
+  await section(108, 'the tabs keep their place', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP, URL0 + '#s=388YE%20Autumn&t=Mournwold');
+    await p.click('#tab-place'); await p.keyboard.press('ArrowRight'); const other = await selected(p);
+    if (await p.locator('#tab-place').getAttribute('aria-selected') === 'true') fail('the right arrow key doesn\'t move to the next tab');
+    await p.keyboard.press('ArrowLeft'); if (await h2(p) !== 'Mournwold') fail(`after a look at "${other}", the first tab shows "${await h2(p)}", not Mournwold`);
+    await p.click('#tab-holders'); await p.waitForTimeout(300); await p.click('#tab-place'); await p.waitForTimeout(300);
+    if (await h2(p) !== 'Mournwold') fail(`back from the Nations tab, Info shows "${await h2(p)}"`); await shot(p, 'back_on_info');
+    await p.click('#tab-holders'); await p.locator('#pbody .row', { hasText: 'Varushka' }).click(); await p.waitForTimeout(600);
+    for (let i = 0; i < 3; i++) { await p.click('#prev'); await p.waitForTimeout(250); }
+    const seen = await p.evaluate(() => { const r = document.querySelector('#pbody .row[aria-pressed="true"]'); if (!r) return 'no row is picked'; const a = r.getBoundingClientRect(), c = document.getElementById('pbody').getBoundingClientRect(); return a.top >= c.top - 1 && a.bottom <= c.bottom + 1 ? '' : 'the picked row has scrolled away'; });
+    if (seen) fail(`stepping through seasons on the Nations tab: ${seen}`);
+  });
+
+  await section(109, 'the key explains only the marks there are', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP), D = await p.evaluate(() => ({ S: window.__ATLAS__.seasons, sent: Object.keys(window.__ATLAS__.sent || {}).filter(k => Object.keys(window.__ATLAS__.sent[k]).length).map(Number) }));
+    const without = D.S.findIndex((_, i) => i > 8 && !D.sent.includes(i)), withs = D.sent[D.sent.length - 1];
+    for (const [i, want] of [[without, false], [withs, true]]) { if (i === undefined || i < 0) continue;
+      const q = await open(DESKTOP, URL0 + `#s=${encodeURIComponent(D.S[i])}`), shown = await q.locator('.skey').isVisible(), marks = await q.evaluate(() => [...document.querySelectorAll('#map path')].some(x => /sentpat/.test(getComputedStyle(x).fill) && x.getBoundingClientRect().width > 0));
+      await shot(q, `key_${want ? 'with' : 'without'}`); if (shown !== want) fail(`${D.S[i]}: the key ${shown ? 'explains' : "doesn't explain"} the armies-sent mark, but the season has ${want ? 'some' : 'none'}`);
+      if (marks !== want) fail(`${D.S[i]}: armies-sent marks are ${marks ? '' : 'not '}on the map`); }
+  });
+
+  await section(110, 'the sheet doesn\'t open over the place picked', async ({ open, shot, fail }) => {
+    for (const nation of ['Urizen', 'The Brass Coast']) {
+      const p = await open(PHONE); await p.tap('#ph-key'); await p.waitForTimeout(300); await p.locator('#nk button', { hasText: nation }).tap(); await p.waitForTimeout(1200);
+      await p.tap('#handle'); await p.waitForTimeout(1500); await shot(p, `sheet_${nation.replace(/ /g, '_')}`);
+      const hid = await p.evaluate(() => { const a = document.querySelector('.selline').getBoundingClientRect(), s = document.getElementById('panel').getBoundingClientRect(); return a.height ? Math.max(0, a.bottom - s.top) / a.height : 1; });
+      if (hid > 0.12) fail(`${nation}: ${Math.round(hid * 100)}% of it is behind the sheet once the sheet opens`); }
+  });
+
+  await section(111, 'dragging the map drags only the map', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP), tip = () => p.locator('#tip').isVisible();
+    await p.mouse.move(520, 420); await p.waitForTimeout(400); if (!(await tip())) fail('pointing at the map shows no label');
+    await p.mouse.down(); await p.mouse.move(640, 480, { steps: 8 }); await shot(p, 'mid_drag'); if (await tip()) fail('the pointer\'s label stays up during a drag');
+    await p.mouse.up(); await p.waitForTimeout(900); await p.mouse.move(642, 482); await p.waitForTimeout(400); if (!(await tip())) fail('the pointer\'s label doesn\'t come back after a drag');
+  });
+
+  await section(112, 'one outline round a nation', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP), loops = c => p.evaluate(x => (document.querySelector(x).getAttribute('d') || '').split('M').length - 1, c);
+    await search(p, 'Highguard', 'Highguard'); await shot(p, 'nation'); const a = await loops('.selline'); if (!a || a > 4) fail(`Highguard's lands are outlined in ${a} pieces`);
+    await p.locator('#pbody .plink', { hasText: /^Urizen$/ }).first().click(); await p.waitForTimeout(900); await shot(p, 'nation_card'); const c = await loops('.peekline'); if (!c || c > 6) fail(`Urizen's card outlines its lands in ${c} pieces`);
+    if (!/^Events in .* \(\d+( on its lands, \d+ elsewhere)?\)$/.test(await p.locator('#peek summary', { hasText: 'Events in' }).innerText())) fail('the card doesn\'t say how many events are on the nation\'s lands');
+  });
+
+  await section(113, 'lands without regions keep their names', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP); await p.click('#lab-regions'); await search(p, 'Shayeel'); await shot(p, 'grendel_isles');
+    const seen = await p.evaluate(() => [...document.querySelectorAll('#map text')].filter(e => e.checkVisibility()).map(e => e.textContent));
+    for (const n of ['Shayeel', 'Tathar', 'Raineach']) if (!seen.some(x => x.includes(n))) fail(`${n} has no name on the map with the Regions labels on`);
+  });
+
+  await section(114, 'places an event\'s page never names', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP), D = await p.evaluate(() => window.__ATLAS__.events.filter(e => (e.un || []).some(x => x.length === 1)).slice(0, 3).map(e => ({ ti: e.ti, not: e.un.filter(x => x.length === 1).map(x => x[0]) })));
+    if (!D.length) fail('no such event to look at');
+    for (const e of D) { await search(p, e.ti); await shot(p, e.ti.replace(/\W+/g, '_').slice(0, 40)); const t = await p.locator('#pbody').innerText();
+      for (const n of e.not) if (new RegExp(`(^|\\W)${n}(\\W|$)`).test(t)) fail(`"${e.ti}" still lists ${n}, which its page never names`); }
+  });
+
+  await section(115, 'names in sentences link to the right place', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP); await search(p, 'Accept Barrens peace treaty');
+    const l = p.locator('#pbody .plink', { hasText: /^the Barrens$/ }).first(); if (!(await l.count())) fail('"the Barrens" isn\'t a link');
+    else { await l.click(); await p.waitForTimeout(800); await shot(p, 'the_barrens'); if (await p.locator('#peek h3').first().innerText() !== 'The Barrens') fail(`"the Barrens" opens ${await p.locator('#peek h3').first().innerText()}`); }
+    await search(p, 'Construct The Unbound Steel Hall'); await shot(p, 'redoubt');
+    const bad = await p.evaluate(() => [...document.querySelectorAll('#pbody .plink')].filter(e => e.textContent === 'Redoubt' && /['’]s $/.test((e.closest('.nowrap') || e).previousSibling?.textContent || '')).length); if (bad) fail('"Reumah\'s Redoubt" links to the territory Redoubt');
+  });
+
+  await section(116, 'the full sheet on a phone turned sideways', async ({ open, shot, fail }) => {
+    const p = await open({ ...devices['iPhone 13 landscape'] });
+    const want = async v => { for (let i = 0; i < 3 && await p.locator('#panel').evaluate(e => e.dataset.sheet) !== v; i++) { await p.tap('#handle'); await p.waitForTimeout(900); } };
+    for (const n of ['Weirwater', 'Skarsind']) { await p.tap('#ph-search'); await p.fill('#q', n); await p.waitForTimeout(500); await p.locator('#results button').first().tap(); await p.waitForTimeout(1100);
+      await want('full'); await shot(p, `full_${n}`);
+      const hid = await p.evaluate(() => { const a = document.querySelector('.selline').getBoundingClientRect(), s = document.getElementById('panel').getBoundingClientRect(); return a.width ? Math.max(0, a.right - s.left) / a.width : 1; });
+      if (hid > 0.15) fail(`${n}: ${Math.round(hid * 100)}% of it is behind the full sheet`);
+      await want('half'); }
+  });
+
+  await section(117, 'a river with two names', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP);
+    for (const [near, name, land] of [['Withy', 'River of Sighs', 'Astolat'], ['Holtford', 'Gancio', 'Miaren']]) {
+      await search(p, near); const l = p.locator('#map .wname', { hasText: name }).first();
+      if (!(await l.isVisible())) { await p.locator('#zout, [aria-label="Zoom out"]').first().click(); await p.waitForTimeout(600); }
+      if (!(await l.isVisible())) { await shot(p, `${name}_not_shown`.replace(/ /g, '_')); continue; }  // no room for it at this zoom
+      await l.click(); await p.waitForTimeout(1000); await shot(p, name.replace(/ /g, '_')); if (await h2(p) !== name) fail(`clicking "${name}" on the map opens "${await h2(p)}"`);
+      const t = await p.locator('#pbody').innerText(); if (!t.includes(`River in `) || !t.includes(land)) fail(`${name}'s page doesn't call it a river in ${land}`); if (t.length < 250) fail(`${name}'s page is all but empty`); }
+  });
+
+  await section(118, 'a result on a line of its own', async ({ open, shot, fail }) => {
+    for (const [dev, opt] of [['desktop', DESKTOP], ['phone', PHONE]]) {
+      const p = await open(opt); await search(p, 'Harvester of Graves'); await shot(p, dev);
+      const cut = await p.evaluate(() => { const t = document.querySelector('#peek .facts .fres'); return t && Math.round(t.closest('.facts').getBoundingClientRect().left - t.getBoundingClientRect().left); });
+      if (cut === null) fail(`${dev}: the card has no result`); else if (cut > 0) fail(`${dev}: ${cut} px of the result's outline is cut off on the left`); }
+  });
+
+  await section(119, 'the map beside a phone\'s half-open sheet', async ({ open, shot, fail }) => {
+    // how much of a box on the map shows above (or beside) the sheet, and where its middle is in that part (0 to 1)
+    const clearOf = (p, sel) => p.evaluate(q => { const a = document.querySelector(q).getBoundingClientRect(), m = document.getElementById('map').getBoundingClientRect(), s = document.getElementById('panel').getBoundingClientRect();
+      const side = s.left > m.left + m.width * .25, R = side ? s.left : m.right, B = side ? m.bottom : s.top;
+      const w = Math.max(0, Math.min(a.right, R) - Math.max(a.left, m.left)), hh = Math.max(0, Math.min(a.bottom, B) - Math.max(a.top, m.top));
+      return Math.round(100 * w * hh / (a.width * a.height)); }, sel);
+    for (const [dev, name] of [['iPhone 13', 'upright'], ['iPhone 13 landscape', 'sideways']]) {
+      const p = await open({ ...devices[dev] });
+      for (const n of ['Dawn', 'Vallorn', 'Jotun']) { await search(p, n, n); await shot(p, `${name}_${n}`); const k = await clearOf(p, '.selline'); if (k < 90) fail(`${name}: only ${k}% of ${n}'s lands show beside the sheet`); }
+      await p.tap('#zreset'); await p.waitForTimeout(900); await shot(p, `${name}_home`);
+      await search(p, 'The Synod speaks'); await shot(p, `${name}_event`);
+      const hid = await p.evaluate(() => { const s = document.getElementById('panel').getBoundingClientRect(), m = document.getElementById('map').getBoundingClientRect(), side = s.left > m.left + m.width * .25, e = window.__ATLAS__.events.find(x => x.ti === 'The Synod speaks');
+        return [...document.querySelectorAll('#map .mark')].length ? [...document.querySelectorAll('#map text')].filter(x => x.checkVisibility() && Object.keys(e.pl).includes(x.textContent)).filter(x => { const r = x.getBoundingClientRect(); return side ? r.left > s.left : r.top > s.top; }).map(x => x.textContent) : []; });
+      if (hid.length) fail(`${name}: ${hid.join(', ')} of the event ${hid.length > 1 ? 'are' : 'is'} behind the sheet`);
+      // + keeps what's in the middle of the part you can see in the middle
+      await search(p, 'Upwold'); const mid = () => p.evaluate(() => { const a = document.querySelector('.selline').getBoundingClientRect(); return [a.left + a.width / 2, a.top + a.height / 2]; });
+      const a = await mid(); await p.tap('#zin'); await p.waitForTimeout(900); await shot(p, `${name}_plus`); const c = await mid();
+      if (Math.hypot(a[0] - c[0], a[1] - c[1]) > 30) fail(`${name}: + slid Upwold ${Math.round(Math.hypot(a[0] - c[0], a[1] - c[1]))} px`);
+    }
+    // turned with nothing picked: what was in the middle still is
+    const p = await open({ ...devices['iPhone 13'] }); await p.tap('#handle'); await p.waitForTimeout(900); await shot(p, 'home_half_open');
+    const whole = await clearOf(p, '#map #world, #map .outline'); if (whole < 50) fail('the sheet hides the middle of the map');
+    await p.setViewportSize({ width: 844, height: 390 }); await p.waitForTimeout(1200); await shot(p, 'turned');
+    // and zoomed in, with the sheet closed, open, and opened then closed again
+    const spot = q => q.evaluate(() => { const s = document.getElementById('panel').getBoundingClientRect(), m = document.getElementById('map').getBoundingClientRect(), side = s.left > m.left + m.width * .25, M = document.querySelector('#map .cell').getScreenCTM().inverse();
+      const x = (m.left + (side ? s.left : m.right)) / 2, y = (m.top + (side ? m.bottom : Math.min(m.bottom, s.top))) / 2; return [M.a * x + M.e, M.d * y + M.f]; });
+    for (const how of ['closed', 'open', 'opened_then_closed']) {
+      const q = await open({ ...devices['iPhone 13'] }, URL0 + '#s=388YE%20Summer&v=5,560,420');
+      if (how !== 'closed') { await q.tap('#handle'); await q.waitForTimeout(700); }
+      if (how === 'opened_then_closed') { const hb = await q.locator('#handle').boundingBox(), x = hb.x + hb.width / 2; await q.mouse.move(x, hb.y + 10); await q.mouse.down(); await q.mouse.move(x, hb.y + 300, { steps: 5 }); await q.mouse.up(); await q.waitForTimeout(600); }
+      const a = await spot(q); await q.setViewportSize({ width: 844, height: 390 }); await q.waitForTimeout(1200); await shot(q, `turned_${how}`); const c = await spot(q);
+      const off = Math.round(Math.hypot(a[0] - c[0], a[1] - c[1])); if (off > 20) fail(`turned with the sheet ${how.replace(/_/g, ' ')}: the middle of the view moved ${off} map units`);
+    }
+  });
+
+  await section(120, 'a search from the Nations tab', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP); await p.click('#tab-holders'); await p.locator('#pbody .row', { hasText: 'Navarr' }).first().click(); await p.waitForTimeout(900);
+    await search(p, 'Woodbury'); await shot(p, 'woodbury');
+    if (await p.locator('#map .cell.dim').count()) fail('the map is still faded round Navarr\'s lands');
+  });
+
+  await section(121, 'dots on a territory partly faded', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP), D = await p.evaluate(() => { const d = window.__ATLAS__, s = d.seasons.length - 1, t = Object.keys(d.sent[s] || {}).find(x => d.sent[s][x].some(a => !a.r)); return t && [t, d.territories.find(x => x.name === t).regions[0].name]; });
+    if (!D) return; while (await p.locator('#next').isEnabled()) { await p.click('#next'); await p.waitForTimeout(300); }
+    await p.evaluate(([t, r]) => window.__atlas.peek({ kind: 'r', name: r, t, r }), D); await p.waitForTimeout(900); await shot(p, 'one_region');
+    const n = await p.evaluate(() => [...document.querySelectorAll('#map .sent')].filter(e => e.checkVisibility() && !e.classList.contains('back')).length); if (n !== 1) fail(`${n} areas keep bright dots, not just ${D[1]}`);
+  });
+
+  await section(122, 'who holds a region', async ({ open, shot, fail }) => {
+    const p = await open(DESKTOP); await search(p, 'Lower Saarnath'); await shot(p, 'lower_saarnath');
+    const t = await p.locator('#pbody').innerText(); if (/Outside the Empire/.test(t) && /Held by The Empire/.test(t)) fail('Lower Saarnath is held by the Empire and "Outside the Empire"');
+    for (let i = 0; i < 12; i++) await p.click('#prev'); await search(p, 'Karass').catch(() => {}); await shot(p, 'no_lands'); if (/\b0 regions/.test(await p.locator('#pbody').innerText())) fail('"0 regions in 0 territories"');
+  });
+
+  await section(123, 'an enclave inside a nation', async ({ open, shot, fail }) => {
+    const p = await open(PHONE, URL0 + '#s=377YE%20Spring'); await search(p, 'Druj', 'Druj'); await shot(p, 'druj');
+  });
+
+  await section(124, "the Nations key on a touch tablet", async ({ open, shot, fail }) => {
+    const p = await open({ ...devices['iPad (gen 7) landscape'] }); await shot(p, 'tablet');
+    const low = await p.locator('#nkey button').evaluateAll(x => Math.min(...x.filter(e => e.checkVisibility()).map(e => e.getBoundingClientRect().height))); if (low < 24) fail(`the key's rows are ${Math.round(low)}px tall`);
+    await p.locator('#nkey button', { hasText: 'Urizen' }).tap(); await p.waitForTimeout(900); await shot(p, 'urizen'); if (await h2(p) !== 'Urizen') fail('tapping Urizen in the key didn\'t open Urizen');
+    for (const [dev, name] of [['iPhone 13', 'phone'], ['iPhone SE', 'small_phone'], ['iPhone 13 landscape', 'sideways'], ['iPhone SE landscape', 'small_sideways']]) {
+      const q = await open({ ...devices[dev] }, URL0 + '#s=388YE%20Winter'); await q.tap('#ph-key'); await q.waitForTimeout(500); await shot(q, name);
+      const r = await q.evaluate(() => { const nk = document.getElementById('nk'); nk.scrollTop = 1e5; const x = nk.lastElementChild.getBoundingClientRect(); return [nk.contains(document.elementFromPoint(x.left + 20, x.top + x.height / 2)), nk.clientHeight]; });
+      await shot(q, name + '_end'); if (!r[0]) fail(`${name}: the key's last row stays behind the info sheet`); if (r[1] < 80) fail(`${name}: only ${r[1]}px of the key's list shows`);
+    }
+  });
+
+  await section(125, 'land no one holds, and the lines in a card', async ({ open, shot, fail }) => {
+    const clash = async (q, what) => { const n = await q.evaluate(() => { const b = [...document.querySelectorAll('#map .mark')].filter(e => e.checkVisibility()).map(e => e.querySelector('circle:not(.hit)').getBoundingClientRect());
+      return b.flatMap((x, i) => b.slice(i + 1).filter(y => Math.hypot(x.left + x.width / 2 - y.left - y.width / 2, x.top + x.height / 2 - y.top - y.height / 2) < (x.width + y.width) / 2 - 1.5)).length; }); if (n) fail(`${what}: ${n} event count(s) drawn over another`); };
+    const p = await open(DESKTOP); await search(p, 'Tsirku'); await p.click('#tab-holders'); await p.waitForTimeout(500);
+    await p.locator('#pbody .row', { hasText: 'Uncontrolled' }).first().click(); await p.waitForTimeout(900); await p.locator('#nkey button', { hasText: 'Uncontrolled' }).click(); await p.waitForTimeout(900); await shot(p, 'uncontrolled');
+    const t = await p.locator('#pbody').innerText(); if (/Other power/.test(t) || !/Held by no one/.test(t)) fail('land no one holds is called a power');
+    const q = await open(DESKTOP); await search(q, 'Quzar'); await shot(q, 'town'); await clash(q, 'Lightsea'); const w = await q.locator('#pbody .holder').first().innerText(); if (!/^Lightsea: held by/.test(w)) fail(`a town's holder reads "${w}"`);
+    await search(q, 'Siroc Bayou'); await q.locator('#pbody .plink', { hasText: 'Madruga' }).first().click(); await q.waitForTimeout(1200); await shot(q, 'card');
+    const tight = await q.evaluate(() => [...document.querySelectorAll('#peek > .sub, #peek > .empty')].filter(e => { const x = e.previousElementSibling; return x && (x.matches('.psum, details')) && e.getBoundingClientRect().top - x.getBoundingClientRect().bottom < 8; }).map(e => e.textContent.slice(0, 40)));
+    if (tight.length) fail(`hard against what's above: ${tight.join('; ')}`);
+  });
+
+  await section(126, 'tapping an event count beside another', async ({ open, shot, fail }) => {
+    for (const dev of ['iPhone 13', 'iPhone SE']) {
+      const p = await open({ ...devices[dev] }), pairs = await p.evaluate(() => { const at = e => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2, n: e.parentNode.querySelector('text').textContent }; };
+        const M = [...document.querySelectorAll('#map .mark')].filter(e => e.style.display !== 'none').map(e => at(e.querySelector('circle:not(.hit)'))), out = [];
+        M.forEach(a => M.forEach(c => { const d = Math.hypot(a.x - c.x, a.y - c.y); if (a !== c && d < 32) out.push([a, c, d]); })); return out; });
+      await shot(p, dev.replace(' ', '_')); if (!pairs.length) fail(`${dev}: no counts close together to test`);
+      for (const [a, c, d] of pairs) {  // the side of a nearest c, well inside its circle
+        const q = [a.x + (c.x - a.x) / d * a.r * 0.6, a.y + (c.y - a.y) / d * a.r * 0.6], got = await p.evaluate(([x, y]) => { const e = document.elementsFromPoint(x, y).find(e => e.closest('.mark')); return e && e.closest('.mark').querySelector('text').textContent; }, q);
+        if (got !== a.n) fail(`${dev}: a tap on ${a.n}, beside ${c.n}, lands on ${got}`);
+      }
+      const [a, c, d] = pairs[0]; await p.touchscreen.tap(a.x + (c.x - a.x) / d * a.r * 0.6, a.y + (c.y - a.y) / d * a.r * 0.6); await p.waitForTimeout(900); await shot(p, 'tapped');
+    }
   });
 
   await b.close();

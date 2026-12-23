@@ -33,12 +33,13 @@
 :root[data-theme="dark"] { --cbl: #e9eef4; --cbd: #05080b; --cbo: .5; }
 /* colour-blind mode: nation colours tuned so that any two nations stay apart for colour-blind eyes too */
 :root[data-cb] { --thule: #6070d2; --druj: #253a19; --grendel: #ac62af; --jotun: #a94452; --vallorn: #cfe65c; --dawn: #e75076; --highguard: #fbf1df; --orcs: #5f2d1f; --navarr: #316418; --brass: #e98521; --league: #094552; --marches: #9a7233; --urizen: #cca7f5; --varushka: #a34557; --wintermark: #91bdb4; }
-@media (prefers-color-scheme: dark) { --thule: #338edf; --druj: #4b7f28; --grendel: #ce64bf; --jotun: #bd2e0f; :root[data-cb]:not([data-theme="light"]) { --vallorn: #a8e85b; --dawn: #fb4672; --highguard: #d1cbb6; --orcs: #724440; --navarr: #4e6900; --brass: #e98521; --league: #628b99; --marches: #99763a; --urizen: #c8a2e9; --varushka: #a44c70; --wintermark: #8fb8b1; } }
+@media (prefers-color-scheme: dark) { :root[data-cb]:not([data-theme="light"]) { --thule: #338edf; --druj: #4b7f28; --grendel: #ce64bf; --jotun: #bd2e0f; --vallorn: #a8e85b; --dawn: #fb4672; --highguard: #d1cbb6; --orcs: #724440; --navarr: #4e6900; --brass: #e98521; --league: #628b99; --marches: #99763a; --urizen: #c8a2e9; --varushka: #a44c70; --wintermark: #8fb8b1; } }
 :root[data-cb][data-theme="dark"] { --thule: #338edf; --druj: #4b7f28; --grendel: #ce64bf; --jotun: #bd2e0f; --vallorn: #a8e85b; --dawn: #fb4672; --highguard: #d1cbb6; --orcs: #724440; --navarr: #4e6900; --brass: #e98521; --league: #628b99; --marches: #99763a; --urizen: #c8a2e9; --varushka: #a44c70; --wintermark: #8fb8b1; }
 
 html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.4; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }  /* whatever a rule of its own says about how it's shown */
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 a { color: var(--accent); }
@@ -62,10 +63,19 @@ a { color: var(--accent); }
 .results button.act { outline: 2px solid var(--accent); outline-offset: -2px; }
 .results small { color: var(--muted); display: block; }
 
+.loading { position: absolute; inset: 0 0 20%; display: grid; place-content: center; justify-items: center; gap: 10px; color: var(--muted); pointer-events: none; }
+.loading button { pointer-events: auto; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; }
 .main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 10px; min-height: 0; }
 .mapwrap { position: relative; background: var(--void); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-height: 300px; display: flex; flex-direction: column; }
-#map { width: 100%; flex: 1; min-height: 0; display: block; touch-action: none; cursor: grab; user-select: none; }
+#map { width: 100%; flex: 1; min-height: 0; display: block; touch-action: none; cursor: grab; user-select: none;
+  overflow: visible; }  /* land just off screen is drawn too, so a drag shows it rather than an empty edge (the frame
+  around the map still clips it) */
 #map.drag { cursor: grabbing; }
+/* on a touch screen, the pictures of the map that show instead of it (see `painter`). The live map lies under them,
+   see-through, and still takes the taps. */
+.bake { position: absolute; overflow: hidden; pointer-events: none; }
+.bake canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+@media (pointer: coarse) { #map { overflow: hidden; } #map:focus-visible ~ .bake { outline: 2px solid var(--accent); outline-offset: -2px; } }
 #map:focus { outline: none; }
 #map:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -114,6 +124,7 @@ a { color: var(--accent); }
 .fedge { pointer-events: none; fill: none; stroke: #fff; stroke-width: calc(var(--sentw, 1.2px) * 1.6); stroke-dasharray: var(--sentdash, 4 3); vector-effect: non-scaling-stroke; stroke-linejoin: round;
   filter: drop-shadow(0 0 .7px #000) drop-shadow(0 0 .5px #000); }
 .fedge.dim { opacity: .25; }
+.sent.back { fill-opacity: .3; }
 #sentpat circle { opacity: var(--sentdot, .6); }
 .sent { filter: drop-shadow(0 0 .7px #000) drop-shadow(0 0 .5px #000); }  /* shows on dark land too */  /* armies sent at the last Anvil, their fighting not yet reported */
 /* rivers and lakes */
@@ -171,12 +182,15 @@ a { color: var(--accent); }
   .nkgrip::after { content: ""; position: absolute; left: 50%; top: 4px; width: 28px; height: 3px; margin-left: -14px; border-radius: 2px; background: var(--line); }
   .nkgrip:hover::after, .nkgrip:focus-visible::after, .nkgrip.on::after { background: var(--accent); }
 }
+.nkey .nkg { display: flex; justify-content: space-between; gap: 8px; }
+.nkey .nkc { width: 13px; height: 13px; border-radius: 50%; background: var(--ink); color: var(--surface); font-size: .56rem; font-weight: 700; display: grid; place-content: center; flex: none; }
 .nkey .nkg { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; margin-top: 5px; }
 .nkey button { display: flex; align-items: center; gap: 5px; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; font-size: .76rem; width: 100%; white-space: nowrap; }
 .nkey button:hover span:not(.sw) { text-decoration: underline; }
 .nkey button .nkn { margin-left: auto; padding-left: 8px; color: var(--muted); font-size: .7rem; font-variant-numeric: tabular-nums; }
 .nkey .sw { width: 12px; height: 12px; }
 .nkey .nkrow { display: flex; align-items: center; gap: 5px; font-size: .76rem; white-space: nowrap; }
+@media (pointer: coarse) { .nkey button, .nkey summary { min-height: 24px; } .nkey .nk { max-height: min(306px, var(--room, 42vh)); } }  /* room for a fingertip, and still every Imperial nation at once */
 .sw.sea { background: var(--sea); } .sw.void { background: var(--void); } .sw.far { background: var(--far); }
 .flegend span { display: flex; align-items: center; gap: 7px; }
 .flegend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; }
@@ -210,11 +224,17 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
   text-align: right; min-width: 0; }  /* beside a Back button it wraps rather than losing its end */
 .peek .x { border: 1px solid var(--line); background: var(--sunk); border-radius: 6px; width: 28px; height: 28px; cursor: pointer; flex: none; }
 .peek .sub { color: var(--muted); font-size: .82rem; }
+.peek .psum + .sub, .peek .psum + .empty, .peek details + .sub, .peek .sub + .empty { margin-top: 10px; }
 .peek .pev { border-top: 1px solid var(--line); padding: 6px 0; }
 .peek .pev b { display: block; font-size: .85rem; }
 .peek .pev p { margin: 2px 0 0; }
 .peek .open { margin-top: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
 .nowrap { white-space: nowrap; }
+.facts { overflow: hidden; }  /* "·" between the facts: one that would start a line falls outside and is cut off */
+.facts > div { display: flex; flex-wrap: wrap; align-items: center; row-gap: 2px; margin-left: -14px; }
+.facts span:not(.tag) { position: relative; padding-left: 14px; white-space: nowrap; }
+.facts span:not(.tag)::before { content: "·"; position: absolute; left: 5px; }
+#peek .facts .fres { margin-left: 14px; }  /* its own left edge, whole, when it wraps onto a line of its own */
 .plink { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-decoration-color: var(--accent); text-underline-offset: 2px; }
 .evplace { border-top: 1px solid var(--line); padding: 7px 0; }
 .evprow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-weight: 600; }
@@ -224,7 +244,7 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
 .mapwrap.peek-other .outline.sel { stroke: var(--bline); stroke-width: 1.3; }  /* nor the selected territory's heavy border */
 .peekline { fill: none; stroke: var(--hl); stroke-width: 3px; stroke-dasharray: 7 4; vector-effect: non-scaling-stroke; pointer-events: none; }
 .zoom button { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; font-size: 1.1rem; line-height: 1; }
-.note { padding: 4px 10px; font-size: .8rem; color: var(--muted); background: var(--surface); border-top: 1px solid var(--line); }
+.note { position: relative; /* above the land the map draws past its own edge */ padding: 4px 10px; font-size: .8rem; color: var(--muted); background: var(--surface); border-top: 1px solid var(--line); }
 .tip { position: absolute; z-index: 11; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
   padding: 6px 9px; box-shadow: 0 6px 18px rgb(0 0 0 / .18); font-size: .88rem; max-width: 260px; }
 .tip b { font-family: var(--display); letter-spacing: .03em; }
@@ -235,6 +255,7 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
 .tabs button { flex: 1; border: 0; background: none; padding: 8px 6px; cursor: pointer; border-bottom: 2px solid transparent; color: var(--muted); }
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; }
 .pbody { overflow: auto; padding: 12px 14px 16px; min-height: 0; flex: 1; }
+.pbody:focus { outline: none; }
 .pbody h2 { font-family: var(--display); font-size: 1.35rem; margin: 0; letter-spacing: .03em; text-wrap: balance; }
 .pbody h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); margin: 16px 0 6px; font-weight: 700; }
 .crumb { color: var(--muted); font-size: .88rem; }
@@ -244,7 +265,7 @@ body.dragging, body.dragging * { user-select: none !important; -webkit-user-sele
 .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .list li { display: flex; gap: 8px; align-items: baseline; }
 .row { display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; border: 0; background: none; padding: 3px 4px; border-radius: 4px; cursor: pointer; }
-.row:hover { background: var(--sunk); }
+@media (hover: hover) { .row:hover { background: var(--sunk); } }
 .row .grow { flex: 1; min-width: 0; }
 .num { font-variant-numeric: tabular-nums; color: var(--muted); }
 .ev { border-top: 1px solid var(--line); padding: 8px 0; }
@@ -273,10 +294,11 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .empty { color: var(--muted); }
 
 .rail { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px 6px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; }
-.now { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: .04em; min-width: 9.5ch; }
+.now { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: .04em; min-width: 14.5rem; }  /* the longest caption: the chart beside it stays put from season to season */
 .now small { display: block; font-family: var(--body); font-weight: 400; font-size: .8rem; color: var(--muted); letter-spacing: 0; }
 .transport { display: flex; gap: 4px; grid-column: 1; }
 .transport button { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+.transport button:disabled { color: var(--muted); opacity: .45; cursor: default; }
 .track { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
 #hist { position: relative; }
 .brk { position: absolute; top: -4px; bottom: 0; width: 0; border-left: 2px dashed var(--muted); pointer-events: auto; }
@@ -313,6 +335,7 @@ details.hist.part { margin-top: 10px; }
 .mil .msub .plink { color: var(--ink); }
 .callout .fbtn { display: inline; margin-left: 4px; font-weight: 600; }
 .callout .flist { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.callout .flist > .fbtn { margin-left: 0; }
 #peek .fres, .fres { margin-left: 6px; font-weight: 600; }
 .fres.win { border-color: #3d8b4f; color: #2f7a40; }
 .fres.loss { border-color: #b04a3c; color: #a13d30; }
@@ -345,23 +368,9 @@ details.hist.part { margin-top: 10px; }
 #years span { white-space: nowrap; overflow: visible; border-left: 1px solid var(--line); padding-left: 3px; min-width: 0; }
 #season { width: 100%; margin: 0; accent-color: var(--accent); }
 
-@media (max-width: 860px) {
-  html, body { height: auto; }
-  .app { height: auto; }
-  .main { grid-template-columns: minmax(0, 1fr); }
-  .mapwrap { height: auto; }
-  #map { flex: none; aspect-ratio: 1.12; }
-  .panel { max-height: none; }
-  .pbody { overflow: visible; }
-  .controls { margin-left: 0; }
-  .rail { position: sticky; bottom: env(safe-area-inset-bottom, 0px); z-index: 5; grid-template-columns: minmax(0, 1fr) auto; }
-  .now { grid-column: 1; grid-row: 1; min-width: 0; }
-  .transport { grid-column: 2; grid-row: 1; align-self: center; }
-  .track { grid-column: 1 / -1; grid-row: 2; }
-}
 .ph { display: none; }
-/* ---- phones: the map fills the screen; options, keys and the info panel slide over it ---- */
-@media (max-width: 760px), (max-height: 500px) and (pointer: coarse) {
+/* ---- phones and upright tablets: the map fills the screen; options, keys and the info panel slide over it ---- */
+@media (max-width: 860px), (max-height: 500px) and (pointer: coarse) {
   .ph { display: revert; }
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; margin: 0; }
   .app { height: 100dvh; height: 100svh; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding-block: 6px max(6px, env(safe-area-inset-bottom, 0px)); }
@@ -369,7 +378,7 @@ details.hist.part { margin-top: 10px; }
   .brand { font-size: 1.2rem; white-space: nowrap; }
   .brand small { display: none; }
   .phbtns { display: flex; gap: 6px; margin-left: auto; }
-  .phbtns button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 1.15rem; cursor: pointer; }
+  .phbtns button { display: grid; place-content: center; padding: 0; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 1.15rem; cursor: pointer; }
   .phbtns button[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); }
   /* options sheet and search drop down from the header */
   .controls { display: none; position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; right: 0; margin: 0;
@@ -442,7 +451,7 @@ details.hist.part { margin-top: 10px; }
   #hist, #years { display: none; }  /* the year chart is left to bigger screens */
 }
 /* phones on their side (also wide ones, e.g. 844×390, by the short touch screen): a single-row season bar and a slimmer header, so the map keeps its height */
-@media (max-width: 760px) and (max-height: 500px), (max-height: 500px) and (pointer: coarse) {
+@media (max-width: 860px) and (max-height: 500px), (max-height: 500px) and (pointer: coarse) {
   .app { gap: 4px; padding-block: 4px max(4px, env(safe-area-inset-bottom, 0px)); }
   .brand { font-size: 1rem; }
   .phbtns button { height: 30px; width: 36px; font-size: 1rem; }
@@ -459,6 +468,7 @@ details.hist.part { margin-top: 10px; }
   .panel[data-sheet="half"], .panel[data-sheet="full"] { top: 0; left: auto; width: 50%; height: 100%; border-radius: 12px 0 0 12px; box-shadow: -6px 0 24px rgb(0 0 0 / .22); }
   .panel[data-sheet="full"] { width: 72%; }
   .mapwrap.side-open .zoom { right: auto; left: 8px; top: 52px; }
+  .keys { flex-direction: row-reverse; justify-content: flex-end; align-items: flex-start; }  /* side by side, so the list keeps some height; the list over the empty margin */
   .mapwrap.peeking .zoom { bottom: auto; top: 52px; right: auto; left: 8px; flex-direction: column; }
   .peek { top: 8px; bottom: 52px; left: auto; right: 8px; width: 46%; max-height: none; }
 }
@@ -469,7 +479,7 @@ details.hist.part { margin-top: 10px; }
   <header class="top">
     <h1 class="brand">Empire Atlas <small id="snap"></small></h1>
     <div class="phbtns ph">
-      <button id="ph-search" aria-label="Find a place or event" aria-expanded="false">⌕</button>
+      <button id="ph-search" aria-label="Find a place, event or battle" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
       <button id="ph-opts" aria-label="Map options" aria-expanded="false">☰</button>
     </div>
     <div class="controls" id="controls">
@@ -492,19 +502,20 @@ details.hist.part { margin-top: 10px; }
       <label class="check"><input type="checkbox" id="show-fight" checked> Fighting</label>
       <label class="check"><input type="checkbox" id="show-marks" checked> Event counts</label>
       <div class="search">
-        <input id="q" type="search" placeholder="Find a place or event" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Find a place or event">
+        <input id="q" type="search" placeholder="Find a place, event or battle" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Find a place, event or battle">
         <div class="results" id="results" hidden></div>
       </div>
       <div class="phnote ph">Territory outlines are from the wiki's own map; region borders are approximate. Event text © Profound Decisions, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, from the <a href="https://www.profounddecisions.co.uk/empire-wiki/Main_Page" target="_blank" rel="noopener">Empire wiki</a>.</div>
     </div>
   </header>
 
-  <div class="main">
+  <main class="main">
     <div class="mapwrap" id="mapwrap">
       <svg id="map" role="img" tabindex="0" aria-label="Map of the Empire and neighbouring territories. Keys: arrows pan, plus and minus zoom, 0 resets, [ and ] change season, / searches."></svg>
       <button class="keybtn ph" id="ph-key" aria-expanded="false">Key</button>
       <div class="keys"><div class="flegend" id="flegend"><span class="xkey"><i class="fightkey"></i>Fighting reported</span><span class="xkey skey" hidden><i class="sentkey"></i><span id="skeyt">Armies sent, not yet reported</span></span></div>
-        <details class="nkey" id="nkey"><summary>Nations</summary><div class="nk" id="nk"></div><div class="nkgrip" id="nkgrip" role="separator" aria-orientation="horizontal" aria-label="Drag to make the Nations key taller or shorter" tabindex="0" title="Drag to resize · double-click to reset"></div></details></div>
+        <details class="nkey" id="nkey"><summary>Nations</summary><div class="nk" id="nk"></div><div class="nkgrip" id="nkgrip" role="separator" aria-orientation="horizontal" aria-label="Height of the Nations key: up and down arrows change it" aria-valuemin="90" aria-valuenow="250" tabindex="0" title="Drag to resize · double-click to reset"></div></details></div>
+      <div class="loading" id="loading" role="status">Loading the map…</div>
       <div class="zoom">
         <button id="zin" aria-label="Zoom in">+</button>
         <button id="zout" aria-label="Zoom out">−</button>
@@ -512,25 +523,25 @@ details.hist.part { margin-top: 10px; }
       </div>
       <div class="note">Territory outlines are from the wiki's own map. Region borders are approximate: each region is placed by its label on the wiki's picture maps. Event text © Profound Decisions, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, from the <a href="https://www.profounddecisions.co.uk/empire-wiki/Main_Page" target="_blank" rel="noopener">Empire wiki</a>. <span class="keyhint">Keys: ← → or [ ] change season, arrows pan once you've clicked the map, + − zoom, 0 resets, / searches.</span></div>
       <div class="tip" id="tip" hidden></div>
-      <aside class="peek" id="peek" hidden role="dialog" aria-labelledby="peek-h"></aside>
+      <div class="peek" id="peek" hidden role="dialog" aria-labelledby="peek-h"></div>
       <div class="sr" id="announce" aria-live="polite"></div>
     </div>
     <aside class="panel" id="panel" data-sheet="closed">
       <div class="handle ph" id="handle" role="button" tabindex="0" aria-label="Show or hide the information panel"><span class="grip"></span><span id="htitle"></span></div>
-      <div class="tabs" role="tablist">
-        <button role="tab" id="tab-place" aria-selected="true">Info</button>
-        <button role="tab" id="tab-holders" aria-selected="false">Nations</button>
-        <button role="tab" id="tab-history" aria-selected="false">Earlier history</button>
+      <div class="tabs" role="tablist" aria-label="What the panel shows">
+        <button role="tab" id="tab-place" aria-controls="pbody" aria-selected="true">Info</button>
+        <button role="tab" id="tab-holders" aria-controls="pbody" aria-selected="false">Nations</button>
+        <button role="tab" id="tab-history" aria-controls="pbody" aria-selected="false">Earlier history</button>
       </div>
-      <div class="pbody" id="pbody"></div>
+      <div class="pbody" id="pbody" role="tabpanel" aria-labelledby="tab-place" tabindex="-1"></div>
     </aside>
-  </div>
+  </main>
 
   <footer class="rail">
     <div class="now" id="now"></div>
     <div class="spick" id="spick" role="listbox" aria-label="Choose a season" hidden></div>
     <div class="track">
-      <div id="hist" aria-label="Located events per season"></div>
+      <div id="hist" aria-label="Events on the map in each season"></div>
       <div id="years" aria-hidden="true"></div>
       <input id="season" type="range" min="0" step="1" aria-label="Season">
     </div>
@@ -553,7 +564,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const pathOf = polys => polys.map(p => "M" + p.map(q => q[0] + " " + q[1]).join("L") + "Z").join("");
 
 const load = window.__ATLAS__ ? Promise.resolve(window.__ATLAS__) : fetch("data.json").then(r => r.json());
-load.then(init).catch(err => { $("pbody").textContent = "The map data could not be loaded: " + err.message; });
+load.then(init).then(() => $("loading").remove()).catch(err => { console.error(err);
+  $("loading").replaceChildren("The map could not be loaded. ", h("button", { textContent: "Try again", onclick: () => location.reload() })); });
 
 function init(D) {
   const S = D.seasons, last = S.length - 1;
@@ -562,7 +574,8 @@ function init(D) {
   const types = [...new Set(D.events.map(e => e.ty))].sort((a, b) => (a === "Other") - (b === "Other"));  // "Other" last
   const busy = S.map((_, i) => D.events.filter(e => e.s === i).length);
   let open = last; while (open > 0 && busy[open] < 10) open--;
-  const phoneMQ = matchMedia("(max-width: 760px), (max-height: 500px) and (pointer: coarse)"), phone = () => phoneMQ.matches;
+  const phoneMQ = matchMedia("(max-width: 860px), (max-height: 500px) and (pointer: coarse)"), phone = () => phoneMQ.matches;
+  const CLICK = matchMedia("(pointer: coarse)").matches ? "Tap" : "Click";
   let lastTip = null, overMap = false;  // where the mouse last hovered, so the tooltip can follow zooming
   const cellOf = new Map();        // map shape -> cell
   const st = { s: open, mode: "holder", sel: null, tab: "place", types: new Set(types), iso: null, k: 1, x: 0, y: 0, regions: true, marks: true, playing: null, lab: "auto", names: true, front: false, sheet: "closed", labOverride: null, ev: null, fromList: false, isoFrom: "list", fight: true, back: [] };
@@ -583,6 +596,8 @@ function init(D) {
     return Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; };
 
   // ---- events indexed by season and place
+  for (const e of D.events) for (const [t, r] of e.un || []) {  // filed there, but its page never names it (see build.py unnamed)
+    if (!r) delete e.pl[t]; else if (e.pl[t]) e.pl[t] = e.pl[t].filter(x => x !== r); }
   const evBySeason = S.map(() => []);
   D.events.forEach(e => evBySeason[e.s].push(e));
   const evByTerr = {}; D.events.forEach(e => { for (const t in e.pl) (evByTerr[t] = evByTerr[t] || []).push(e); });
@@ -612,6 +627,8 @@ function init(D) {
   const fightAt = (t, r, s) => { const x = ((D.contested || {})[t] || {})[r]; return x && x[s]; };
   // armies the Military Council sent at the last Anvil, for a season whose Winds of War aren't out yet
   const sentAt = (t, s) => ((D.sent || {})[s] || {})[t];
+  // seasons before the archived orders where armies or lands moved in a territory without a fight
+  const quietAt = (t, s) => ((D.quiet || {})[s] || []).includes(t), QUIET = "On the move, no fighting reported";
   // the regions the armies were sent to, when every army sent into the territory names one; otherwise null (the whole territory)
   const sentRegions = (t, s) => { const a = sentAt(t, s); return a && a.every(x => x.r) ? new Set(a.map(x => x.r)) : null; };
   // before the latest season the Winds of War are out, so armies with no reported fighting met none worth reporting
@@ -625,13 +642,13 @@ function init(D) {
     const moved = D.control.changes.some(c => c.t === t && c.s === s && /^(conquered|liberated|lost)$/.test(c.kind) && !c.nf && (!c.r || rs.includes(c.r)));
     // reads on from "Fighting reported in <season>, ": "from “A” and “B”, about the armies sent here at the last Anvil."
     const from = src.length ? `from ${andList(src)}` : "";
-    return moved ? (from ? from + ". " : "") + "It changed hands through the fighting." : (from ? from + ", a" : "a") + "bout the armies sent here at the last Anvil."; };
+    return moved ? (from ? from + ". " : "") + (rs.length > 1 ? "They" : "It") + " changed hands through the fighting." : (from ? from + ", a" : "a") + "bout the armies sent here at the last Anvil."; };
   const cap1 = x => x.charAt(0).toUpperCase() + x.slice(1);
   // a fight named the way its card is titled, with the wiki's objective beside it when that's different
   const fightNamed = (id, what, kind) => { const t = fightTitle(id, what || kind);
     return [fightBtn(id, t, true), what && t !== what ? h("span", { className: "fobjn", textContent: ` (${what.replace(/\.$/, "")})` }) : ""]; };
   const sentText = (t, s) => { const a = sentAt(t, s); if (!a) return "";
-    return `${a.length} arm${a.length === 1 ? "y" : "ies"} sent here at Anvil in ${S[s - 1]}: ` + a.map(x => `${x.a} (${x.x})`).join(", ")
+    return `${a.length} arm${a.length === 1 ? "y" : "ies"} sent to ${t} at Anvil in ${S[s - 1]}: ` + a.map(x => `${x.a} (${x.x})`).join(", ")
       + (s < S.length - 1 ? ". The Winds of War reported no fighting here between events." : ". The fighting isn't reported until the Winds of War before the next event."); };
 
   // ---- map
@@ -645,8 +662,8 @@ function init(D) {
   mkPat("hatch", '<line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--surface);stroke-width:3;opacity:.72"/>');
   { const p = el("pattern", { id: "fightpat", width: 8, height: 8, patternUnits: "userSpaceOnUse" }, defs);
     p.innerHTML = '<path d="M0 0L8 8M8 0L0 8" style="stroke:var(--ink);stroke-width:1.3;opacity:.75"/>'; }
-  { const p = el("pattern", { id: "sentpat", width: 9, height: 9, patternUnits: "userSpaceOnUse", patternTransform: "rotate(135)" }, defs);
-    p.innerHTML = '<circle cx="4.5" cy="4.5" r="2.4" style="fill:#fff;stroke:#000;stroke-width:.7"/>'; }
+  { const p = el("pattern", { id: "sentpat", width: 12, height: 12, patternUnits: "userSpaceOnUse", patternTransform: "rotate(135)" }, defs);
+    p.innerHTML = '<circle cx="6" cy="6" r="2.4" style="fill:#fff;stroke:#000;stroke-width:.7"/>'; }
   mkPat("dots", '<circle cx="3.5" cy="3.5" r="1.5" style="fill:var(--surface);opacity:.8"/>');
   // colour-blind mode: a texture of its own for each Imperial nation, so no two can be confused whatever colours
   // the eye sees (barbarians keep their diagonal stripes, so stripes still mean "outside the Empire"). Each mark is
@@ -742,8 +759,17 @@ function init(D) {
   const wNames = [];
   for (const r of WT.rivers) for (const [n, f] of r.names || []) wNames.push({ n, river: r, f, places: r.places || [] });
   for (const lk of WT.lakes) if (lk.label) wNames.push({ n: lk.n, lake: lk, places: lk.places || [] });
-  for (const w of wNames) { w.el = el("text", { class: "wname" }, gLab); w.el.textContent = w.n; w.el.style.display = "none";
-    el("title", {}, w.el).textContent = w.n + (w.river ? " (river)" : " (lake)") + (w.places.length ? ": click to read about it" : "");
+  for (const w of wNames) {
+    // the pages under this very name (a river with two names has a page for each), and what they are
+    const own = w.places.map(([t, r]) => [t, r, (((byName[t] || { regions: [] }).regions.find(x => x.name === r) || {}).towns || []).find(x => x.n === w.n)]).filter(x => x[2]);
+    if (own.length) w.places = own.map(([t, r]) => [t, r]);
+    for (const [, , x] of own) if (x.k === "landmark") x.k = w.river ? "river" : "lake";
+    // a river with two names: each keeps to its own stretch
+    const other = w.river && w.river.names.filter(([n]) => n !== w.n).map(([, f]) => f);
+    w.lo = other && other.some(f => f < w.f) ? Math.max(...other.filter(f => f < w.f).map(f => (f + w.f) / 2)) : 0.1;
+    w.hi = other && other.some(f => f > w.f) ? Math.min(...other.filter(f => f > w.f).map(f => (f + w.f) / 2)) - 0.1 : 0.9;
+    w.el = el("text", { class: "wname" }, gLab); w.el.textContent = w.n; w.el.style.display = "none";
+    el("title", {}, w.el).textContent = w.n + (w.river ? " (river)" : " (lake)") + (w.places.length ? `: ${CLICK.toLowerCase()} to read about it` : "");
     if (w.places.length) { w.el.classList.add("linked");
       w.el.addEventListener("click", e => { e.stopPropagation(); leaveList();
         const at = w.at || [0, 0], best = w.places.map(([t, r]) => { const T_ = byName[t], R_ = T_ && T_.regions.find(x => x.name === r);
@@ -811,7 +837,7 @@ function init(D) {
       if (st.feat === f && !st.sel && !st.iso) { st.feat = null; st.ev = null; if (phone()) st.sheet = "closed"; render(); } else selectFeature(f, true); });
     g.addEventListener("pointermove", ev => { if (ev.pointerType === "touch") return; const box = $("mapwrap").getBoundingClientRect(), tp = $("tip");
       tp.innerHTML = `<b>${esc(f.name)}</b><div>${esc(f.aka)}</div><div>Opened ${esc(S[f.s])}</div>`; tp.hidden = false;
-      tp.style.left = Math.min(ev.clientX - box.left + 14, box.width - tp.offsetWidth - 6) + "px"; tp.style.top = Math.min(ev.clientY - box.top + 14, box.height - tp.offsetHeight - 6) + "px"; });
+      tp.style.left = Math.min(ev.clientX - box.left + 14, tipRoom(box) - tp.offsetWidth - 6) + "px"; tp.style.top = Math.min(ev.clientY - box.top + 14, box.height - tp.offsetHeight - 6) + "px"; });
     g.addEventListener("pointerleave", () => { $("tip").hidden = true; });
     return x; });
   // selection outline: stroke the selected area's outline, masked so only the half outside it shows;
@@ -824,13 +850,13 @@ function init(D) {
   const peekLine = el("path", { class: "peekline" }, gSel);
   // one event-count marker for a region, shown when a territory or region is selected
   const rmark = el("g", { class: "mark" }, gMark), rmc = el("circle", {}, rmark), rmt = el("text", {}, rmark);
-  rmark.style.display = "none";
+  rmark.style.display = "none"; let regPick = null;
 
   // ---- frontiers: each outline is clipped to its own side, so gold and crimson sit on either side of a shared border
   // one clip and one line per power: the line is twice the visible width and clipped to the power's own
   // land, so a border between two powers shows two slim lines, each inside its own side
   const frPool = [];
-  const kindOf = id => { const g = (H[id] || {}).group || ""; return g === "Others" ? "Other power" : g.replace(/s$/, ""); };  // "Imperial nation", not the key's heading "Imperial nations"
+  const kindOf = id => { const g = (H[id] || {}).group || ""; return id === "Uncontrolled" ? "Held by no one" : id === "unknown" ? "Holder not recorded" : g === "Others" ? "Other power" : g.replace(/s$/, ""); };  // "Imperial nation", not the key's heading "Imperial nations"
   const sideOf = id => { const g = (H[id] || {}).group; return g === "Imperial nations" ? "imp" : g === "Barbarian powers" ? "barb" : "neu"; };
   let frShown = -1;
   function frontiers() {
@@ -840,13 +866,14 @@ function init(D) {
     document.getElementById("skeyt").textContent = sentLabel(st.s);
     $("flegend").hidden = !st.front && !st.fight;
     gFront.classList.toggle("faded", !!(st.sel || st.iso));
-    if (!st.front || !D.frontiers) return;
     // armies-sent outlines: thin at the home view, like a border line, heavier as you zoom in
     { const sw = Math.min(2.4, 1.1 + 0.3 * (st.k - 1)); svg.style.setProperty("--sentw", sw + "px");
       svg.style.setProperty("--sentdash", `${(sw * 3.2).toFixed(1)} ${(sw * 2).toFixed(1)}`); svg.style.setProperty("--sentdot", 1);
-      // the dots keep one size on screen at every zoom (about 5px across, 9px apart), so they show on busy land too
-      const ppu = svg.getBoundingClientRect().width / vw * st.k, sp = $("sentpat");
-      if (ppu > 0) sp.setAttribute("patternTransform", `rotate(135) scale(${(9 / (9 * ppu)).toFixed(4)})`); }
+      // the dots are sized on the screen, not the land: about 5px across and 12px apart zoomed in, so the land shows
+      // between them, and closer and smaller on the whole map, where a few big dots in a small region look like markers
+      const b = svgRect || (svgRect = svg.getBoundingClientRect()), ppu = Math.min(b.width / vw, b.height / vh) * st.k, sp = $("sentpat");
+      if (ppu > 0) { const turn = `rotate(135) scale(${(Math.min(1, 0.4 + 0.15 * st.k) / ppu).toFixed(4)})`; if (sp.getAttribute("patternTransform") !== turn) sp.setAttribute("patternTransform", turn); } }
+    if (!st.front || !D.frontiers) return;
     const w = 2 * Math.min(2.2, 1.3 + 0.08 * (st.k - 1));  // visible width 1.3-2.2px
     for (const x of frPool) x.line.style.strokeWidth = w + "px";
     const k = D.frontiers.season[st.s]; if (k === frShown) return; frShown = k;
@@ -1062,7 +1089,7 @@ function init(D) {
   let paintedZoom = null;
   function paint() {
     paintedZoom = st.k;
-    const pu = unit(), pmu = pu * (Math.min(layout().cw, layout().ch) < 520 ? 0.7 : 1); px1 = pu;  // read the layout once, before any writes (reading it between writes forces a relayout each time)
+    const pu = unit(), pmu = pu * (Math.min(layout().cw, layout().ch) < 520 ? 0.7 : 1); px1 = pu; if (phone()) viewArea();  // read the layout once, before any writes (reading it between writes forces a relayout each time)
     applyEra();
     for (const c of cells) {
       if (c.t.sea) continue;
@@ -1092,7 +1119,7 @@ function init(D) {
       if (st.mode === "holder") c.base.style.fillOpacity = 1;
       c.fight.style.display = st.fight && fightAt(c.t.name, c.r, st.s) ? "" : "none";
       { const rs = sentRegions(c.t.name, st.s);  // armies sent to named regions: just those regions
-        c.sentEl.style.display = st.fight && rs && rs.has(c.r) ? "" : "none"; }
+        c.sentEl.style.display = st.fight && rs && rs.has(c.r) ? "" : "none"; c.sentEl.classList.toggle("back", out); }
     }
     fEdge.setAttribute("d", st.fight ? pathOf((D.fightEdge || {})[st.s] || []) : "");
     { const dim = cells.some(c => !c.t.sea && c.base.classList.contains("dim")); dimBack.style.display = dimWorld.style.display = dim ? "" : "none";
@@ -1103,10 +1130,12 @@ function init(D) {
     // the dashes (armies sent, the fighting's border) stay at full strength when a place is selected: they're the
     // season's military picture, not part of the selection
     for (const t of T) {
-      if (t.sentEl) { t.sentEl.style.display = st.fight && sentAt(t.name, st.s) && !sentRegions(t.name, st.s) ? "" : "none";
-      }
+      if (t.sentEl) { const all = st.fight && sentAt(t.name, st.s) && !sentRegions(t.name, st.s), cs = all ? cells.filter(c => c.t === t) : [], faded = cs.filter(c => c.base.classList.contains("dim")).length;
+        const part = faded && faded < cs.length;  // some regions faded, some not: the dots are drawn region by region
+        if (part) for (const c of cs) c.sentEl.style.display = "";
+        t.sentEl.style.display = all && !part ? "" : "none"; t.sentEl.classList.toggle("back", !!faded); }
       t.outline.classList.toggle("sel", !!st.sel && st.sel.t === t.name && !st.sel.r);
-      if (t.mark) { const m = lab(), n = st.marks && (m === "territories" || m === "none") && markFor(t) ? countAt(t.name, st.s) : 0;
+      if (t.mark) { const m = lab(), n = st.marks && (m === "territories" || m === "none" || (m === "regions" && !t.regions.length)) && markFor(t) ? countAt(t.name, st.s) : 0;
         t.mark.style.display = n ? "" : "none"; t.markN = n;
         if (n) showMark({ g: t.mark, c: t.mc, t: t.mt }, t.centre[0], t.centre[1], n, pmu); }
     }
@@ -1121,14 +1150,16 @@ function init(D) {
       natLine.dataset.k = D.frontiers.season[st.s]; natLine.setAttribute("d", Object.values(D.frontiers.states[D.frontiers.season[st.s]].by || {}).join("")); }
     // the selected nation, territory or region, outlined
     let sd = "";
-    if (st.iso) sd = cells.filter(c => !c.t.sea && c.hid === st.iso).map(c => c.base.getAttribute("d")).join("");
+    if (st.iso) sd = landsLine(st.iso);
     else if (st.sel) { const t = byName[st.sel.t], sr = st.sel.r && t.regions.find(r => r.name === st.sel.r); sd = sr ? pathOf(sr.curPolys || sr.polys) : pathOf(t.curPolys || t.polys); }
     for (const x of [selHole, selHalo, selLine]) x.setAttribute("d", sd);
+    if (peekState && peekState.target.kind === "n") peekLine.setAttribute("d", landsLine(peekState.target.name));  // (which of its gaps need a line changes with the zoom)
     // a selected region gets its own event count
     const sr = st.sel && st.sel.r && byName[st.sel.t].regions.find(r => r.name === st.sel.r);
-    const rn = sr && st.marks && lab() === "territories" ? regionCount(st.sel.t, st.sel.r, st.s) : 0;
+    const pt = peekState && peekState.target, other = pt && (pt.t !== st.sel?.t || (pt.r || "") !== st.sel?.r);  // a card on another place: only it is marked
+    const rn = sr && !other && st.marks && lab() === "territories" ? regionCount(st.sel.t, st.sel.r, st.s) : 0;
     rmark.style.display = rn ? "" : "none";
-    if (rn) showMark({ g: rmark, c: rmc, t: rmt }, sr.centre[0], sr.centre[1], rn, pmu);
+    regPick = rn ? { r: sr, n: rn } : null;  // (labels() finds it a spot)
     frontiers();
     labels();
     refreshTip();
@@ -1302,7 +1333,8 @@ function init(D) {
     for (const t of order) {
       let got = null;
       const unheld = mode === "nations" && !t.sea && /^(Uncontrolled|unknown|Unknown)$/.test(majority(t.name, st.s));  // no nation to name it: its own name
-      if (mode === "territories" || unheld || (t.sea && mode !== "none" && st.lab !== "nations")) {
+      const whole = mode === "regions" && !t.sea && !t.regions.length;  // the wiki gives it no regions: named as a territory
+      if (mode === "territories" || whole || unheld || (t.sea && mode !== "none" && st.lab !== "nations")) {
         const imp = !!t.imperial, sel = mode === "territories" && selT === t.name, rings = t.curPolys || t.polys;
         let cands = terrFits(t);
         if (unheld) {  // named like a land in its own right: larger, and in the middle of the part on screen if it fits there
@@ -1314,13 +1346,17 @@ function init(D) {
         if (got) { placed.push(got.bb); setName(t.label, got.c.lines, got.c.x, got.c.y);
           t.label.style.fontSize = got.f * u + "px"; t.label.style.strokeWidth = unheld ? "0px" : Math.min(3, got.f * 0.25) * u + "px"; }
         t.label.classList.toggle("soft", !!got && unheld);  // over faded land: a soft shadow, not a hard halo
-        if (t.markN && mode === "territories") tCounts.push([t, got ? got.bb : { x: t.centre[0] * scale, y: t.centre[1] * scale, w: 0, h: 0 }]);
+        if (t.markN && (mode === "territories" || whole)) tCounts.push([t, got ? got.bb : { x: t.centre[0] * scale, y: t.centre[1] * scale, w: 0, h: 0 }]);
       }
       t.label.style.display = got ? "" : "none";
       if (mode !== "regions") for (const x of t.rlabels) x.style.display = "none";
     }
     placeMarks(tCounts.map(([t, bb]) => ({ bb, n: t.markN, k: mu, rings: t.curPolys || t.polys, g: () => ({ g: t.mark, c: t.mc, t: t.mt }), undo: () => {},
       done: (g, where) => { t.mark.style.display = g ? "" : "none"; } })));
+    // the picked region's own count: in its middle, or beside whatever is already there (its territory's name or
+    // count); with no room at this zoom it waits, like any count, until there is
+    if (regPick) { const { r, n } = regPick, g = { g: rmark, c: rmc, t: rmt }, bb = { x: r.centre[0] * scale, y: r.centre[1] * scale, w: 0, h: 0 };
+      rmark.style.display = placeMark(g, bb, n, mu, r.curPolys || r.polys) ? "" : "none"; }
     // region names. Each goes where it can be largest inside its region (one line, or two for long names), up
     // to the usual size for the zoom, shrinking to fit down to 8px. Imperial regions are named first (after the
     // selected territory's); other names are a touch smaller and lighter and only use room left over. A name
@@ -1343,8 +1379,15 @@ function init(D) {
         done: g => { if (g) { g.t0 = a.t.name; g.r0 = a.r.name; } } })));
       for (let i = k; i < regMarks.length; i++) regMarks[i].g.style.display = "none";
     } else for (const g of regMarks) g.g.style.display = "none";
+    if (coarse.matches) tapRoom();
     drawWater(u);
     waterNames(u, scale, placed, free, mode);
+  }
+  // a count's finger-sized ring stops halfway to the next count, so a tap on one never opens its neighbour
+  function tapRoom() {
+    const all = [...gMark.children].filter(g => g.style.display !== "none").map(g => g.querySelector(".hit")).filter(Boolean).map(h => ({ h, x: +h.getAttribute("cx"), y: +h.getAttribute("cy"), r: +h.getAttribute("r"), own: +h.nextElementSibling.getAttribute("r") }));
+    for (const a of all) { let near = Infinity; for (const b of all) if (b !== a) near = Math.min(near, Math.hypot(a.x - b.x, a.y - b.y));
+      a.h.setAttribute("r", Math.max(a.own, Math.min(a.r, near / 2))); }
   }
   // river and lake names, from the territory zoom on, in whatever room the other names and counts leave
   function waterNames(u, scale, placed, free, mode) {
@@ -1354,7 +1397,7 @@ function init(D) {
       if (on && w.river) {
         const P = w.river.pts, L = w.river.cum[w.river.cum.length - 1], len = w.n.length * fpx * 0.52 + 6;
         if (len * u < L * 0.9) for (const df of [0, 0.08, -0.08, 0.16, -0.16, 0.24, -0.24]) {
-          const f = Math.max(0.1, Math.min(0.9, w.f + df)), target = f * L;
+          const f = Math.max(w.lo, Math.min(w.hi, w.f + df)), target = f * L;
           let i = w.river.cum.findIndex(c => c >= target); if (i < 1) i = 1;
           // the direction over the name's own length, so it follows the river's general line
           const half = len * u / 2, cum = w.river.cum, j0 = cum.findIndex(c => c >= target - half), j1 = cum.findIndex(c => c >= target + half);
@@ -1380,6 +1423,15 @@ function init(D) {
     }
   }
   // "Held by X", or for a split territory "Mostly held by X (5 of 7 regions)"
+  // the edge of a power's lands this season, without the borders inside them
+  const landsEdge = id => (D.frontiers && (D.frontiers.states[D.frontiers.season[st.s]].by || {})[id])
+    || cells.filter(c => !c.t.sea && c.hid === id).map(c => c.base.getAttribute("d")).join("");
+  // someone else's land inside it, too small at this zoom for a line round it, keeps its colour and goes without one
+  const landsLine = id => { const rings = landsEdge(id).match(/M[^M]+/g) || [], least = 44 * px1; if (rings.length < 2) return rings.join("");
+    const pts = rings.map(r => { const n = r.match(/-?[\d.]+/g).map(Number), out = []; for (let i = 0; i + 1 < n.length; i += 2) out.push([n[i], n[i + 1]]); return out; });
+    const inside = ([x, y], q) => { let hit = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) if ((q[i][1] > y) !== (q[j][1] > y) && x < (q[j][0] - q[i][0]) * (y - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) hit = !hit; return hit; };
+    const mid = q => [(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2];
+    return rings.filter((r, i) => { const [, , bw, bh] = bboxOf([pts[i]]); return Math.max(bw, bh) >= least || !(pts.filter((q, j) => j !== i && inside(mid(pts[i]), q)).length % 2); }).join(""); };
   function nationHoldings(id) { let regions = 0, territories = 0;
     for (const t of T) { if (t.sea) continue; const parts = t.regions.length ? t.regions.map(r => r.name) : [""];
       const k = parts.filter(r => holderAt(t.name, r, st.s) === id).length; if (k) { regions += k; territories++; } }
@@ -1393,18 +1445,21 @@ function init(D) {
   }
   svg.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") overMap = true; });
   svg.addEventListener("pointerleave", () => { overMap = false; $("tip").hidden = true; });
+  // how far right the pointer's label may reach: the map's edge, or an open card's
+  const tipRoom = box => { const pk = $("peek"); return pk.hidden || phone() ? box.width : pk.getBoundingClientRect().left - box.left; };
   function refreshTip() {
     if (!lastTip || !overMap) return;
     const e = document.elementFromPoint(lastTip.clientX, lastTip.clientY), c = e && cellOf.get(e);
     if (c) tip(lastTip, c); else $("tip").hidden = true;
   }
   function tip(ev, c) {
+    if (svg.classList.contains("drag")) { $("tip").hidden = true; return; }  // it would lag behind the land; it's back when the drag ends
     lastTip = { clientX: ev.clientX, clientY: ev.clientY };
     if (c.t.sea) { const box = $("mapwrap").getBoundingClientRect(), tp = $("tip");
       tp.innerHTML = `<b>${esc(c.t.name)}</b><div>Sea</div>`; tp.hidden = false;
-      tp.style.left = Math.min(ev.clientX - box.left + 14, box.width - tp.offsetWidth - 6) + "px"; tp.style.top = Math.min(ev.clientY - box.top + 14, box.height - tp.offsetHeight - 6) + "px"; return; }
+      tp.style.left = Math.min(ev.clientX - box.left + 14, tipRoom(box) - tp.offsetWidth - 6) + "px"; tp.style.top = Math.min(ev.clientY - box.top + 14, box.height - tp.offsetHeight - 6) + "px"; return; }
     const box = $("mapwrap").getBoundingClientRect(), tp = $("tip"), m = act();
-    const place = (x, y) => { tp.hidden = false; tp.style.left = Math.min(x, box.width - tp.offsetWidth - 6) + "px"; tp.style.top = Math.min(y, box.height - tp.offsetHeight - 6) + "px"; };
+    const place = (x, y) => { tp.hidden = false; tp.style.left = Math.min(x, tipRoom(box) - tp.offsetWidth - 6) + "px"; tp.style.top = Math.min(y, box.height - tp.offsetHeight - 6) + "px"; };
     if (m === "nations") {  // the nation holding this spot, nothing about the territory
       const id = c.hid, hold = nationHoldings(id), k = natCount(id, st.s);
       tp.innerHTML = `<b>${esc(hname(id))}</b><div>${esc(kindOf(id))}</div>` +
@@ -1416,10 +1471,10 @@ function init(D) {
     const n = r ? regionCount(c.t.name, r, st.s) : countAt(c.t.name, st.s);
     const who = r ? heldBy(holderAt(c.t.name, r, st.s)) : territoryHolder(c.t);
     const fought = st.fight && (r ? fightAt(c.t.name, r, st.s) : c.t.regions.some(x => fightAt(c.t.name, x.name, st.s)));
-    tp.innerHTML = `<b>${esc(r || c.t.name)}</b>${r ? `<div>${esc(c.t.name)}</div>` : ""}<div>${esc(who)}</div>${fought ? "<div>⚔ Fighting reported this season</div>" : ""}${st.fight && sentAt(c.t.name, st.s) ? `<div>⚔ ${sentAt(c.t.name, st.s).length} arm${sentAt(c.t.name, st.s).length === 1 ? "y" : "ies"} sent here, not yet reported</div>` : ""}<div>${n} event${n === 1 ? "" : "s"} in ${esc(S[st.s])}</div>`;
+    tp.innerHTML = `<b>${esc(r || c.t.name)}</b>${r ? `<div>${esc(c.t.name)}</div>` : ""}<div>${esc(who)}</div>${fought ? "<div>⚔ Fighting reported this season</div>" : ""}${st.fight && sentAt(c.t.name, st.s) ? `<div>⚔ ${sentAt(c.t.name, st.s).length} arm${sentAt(c.t.name, st.s).length === 1 ? "y" : "ies"} sent here, ${st.s < last ? "no fighting reported" : "not yet reported"}</div>` : ""}<div>${n} event${n === 1 ? "" : "s"} in ${esc(S[st.s])}</div>`;
     tp.hidden = false;
     const x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 14;
-    tp.style.left = Math.min(x, box.width - tp.offsetWidth - 6) + "px"; tp.style.top = Math.min(y, box.height - tp.offsetHeight - 6) + "px";
+    tp.style.left = Math.min(x, tipRoom(box) - tp.offsetWidth - 6) + "px"; tp.style.top = Math.min(y, box.height - tp.offsetHeight - 6) + "px";
   }
 
   // ---- shareable links: the season, what is open, the label mode and the camera live in the address
@@ -1468,11 +1523,11 @@ function init(D) {
       }
       // the camera: as saved, or else framed on what the link opens (an event frames itself)
       const v = (q.get("v") || "").split(",").map(Number);
-      if (v.length === 3 && v.every(Number.isFinite)) { cancelAnimationFrame(anim);
+      if (v.length === 3 && v.every(Number.isFinite)) { stopGlide();
         st.k = Math.max(1, Math.min(14, v[0])); st.x = vx + vw / 2 - v[1] * st.k; st.y = vy + vh / 2 - v[2] * st.k; clamp(); apply(); }
       else if (t && !t.sea) focusOn(t);
       else if (n && H[n] && !ev) frameNation(n);
-      else if (!ev) { cancelAnimationFrame(anim); st.k = 1; st.x = 0; st.y = 0; apply(); }
+      else if (!ev) { stopGlide(); st.k = 1; st.x = 0; st.y = 0; apply(); }
     } finally { restoring = false; }
   }
 
@@ -1485,7 +1540,9 @@ function init(D) {
   // are redrawn would make the browser lay the whole page out again, on every finger move
   let svgRect = null; const forgetRect = () => { svgRect = null; };
   addEventListener("scroll", forgetRect, { capture: true, passive: true }); addEventListener("resize", forgetRect);
-  try { const ro = new ResizeObserver(() => { forgetRect(); relayout(); labelsSoon(); });  // the map or a control over it changed size, appeared or went
+  // the map or a control over it changed size, appeared or went. Only the map's own size moves names, so the sheet
+  // sliding open doesn't lay them out (and draw the map) again.
+  try { const ro = new ResizeObserver(es => { forgetRect(); relayout(); if (es.some(e => e.target === svg)) labelsSoon(); });
     for (const e of [svg, ...controlsOver()]) if (e) ro.observe(e); } catch (e) {}
   // the map moves at once; the names, counts and line widths are laid out again once it stops moving (a tenth of a
   // second), so panning and pinching stay smooth on a phone. Names live in the map, so they move with it meanwhile.
@@ -1502,19 +1559,264 @@ function init(D) {
     }, 90);
   };
   let moveFrame = 0;
-  const transformMap = () => {
+  // While fingers move the map, the browser slides and stretches the map it has already drawn, as a picture, and
+  // nothing is drawn again until they lift: redrawing thousands of shapes, patterns and shadows every frame is what
+  // makes a phone stutter. `layer` is the view the gesture started from and where the map sat on screen then.
+  let layer = null, gliding = false;
+  // On a touch screen even that isn't enough: the browser draws the map again when the fingers reach land it hasn't
+  // drawn, and again when they lift, and the next touch waits for it. So there the map on screen is always a picture
+  // the page draws itself, on a canvas: the view and some way past every edge, sharp, over a softer one of the whole
+  // map. The live map stays on the page, see-through (so the browser skips drawing it), and still takes the taps.
+  // Fingers and camera moves only slide and stretch the canvases. Whenever the map changes, or has moved far, new
+  // ones are drawn from the live map's shapes and styles in slices of a few milliseconds that stop for a finger, and
+  // swapped in when finished. Until the first is ready, or if anything goes wrong, the live map shows as usual.
+  const painter = { on: false, dead: !matchMedia("(pointer: coarse)").matches, gen: 1, listGen: 0, list: null, job: null, timer: 0, front: null, under: null, spare: null, wrap: null, fade: null };
+  const SLICE = 8, chan = new MessageChannel(); chan.port1.onmessage = () => paintSlice();
+  const startLayer = () => { if (layer) return;
+    const b = svgRect || (svgRect = svg.getBoundingClientRect());
+    if (!painter.dead && !painter.on) return;  // a phone with no picture yet: the map is redrawn as it moves (Safari only partly draws a moved live map)
+    layer = { rect: b, k: st.k, x: st.x, y: st.y, m: Math.min(b.width / vw, b.height / vh) };
+    // its own layer only while it moves: kept at rest, some browsers draw the names on it soft for good
+    if (!painter.on) { svg.style.willChange = "transform"; svg.style.transformOrigin = `${(b.width - vw * layer.m) / 2}px ${(b.height - vh * layer.m) / 2}px`; } };
+  const endLayer = () => { layer = null; svg.style.willChange = ""; if (!painter.on) svg.style.transform = ""; transformMap(); };
+  // `gliding`: a camera move still under way, which a phone shows by moving its canvases alone
+  const transformMap = gliding => {
+    if (painter.on) { slideCanvases(); if (layer || gliding) return; drawSoon(); }
+    else if (layer) {
+      // the same move as the map's own transform below, expressed in screen pixels from where the gesture began
+      const m = layer.m, s = st.k / layer.k;
+      svg.style.transform = `translate(${m * (s * (vx - layer.x) + st.x - vx)}px, ${m * (s * (vy - layer.y) + st.y - vy)}px) scale(${s})`;
+      return;
+    }
     const next = `translate(${st.x} ${st.y}) scale(${st.k})`;
     if (vp.getAttribute("transform") !== next) vp.setAttribute("transform", next);
   };
+  // where the map sits: pixels per map unit, and the margins around it, in a frame of this size
+  const frameOf = b => { const m = Math.min(b.width / vw, b.height / vh); return { m, ox: (b.width - vw * m) / 2, oy: (b.height - vh * m) / 2 }; };
+  function slideCanvases() {
+    const b = svgRect || (svgRect = svg.getBoundingClientRect()), f = frameOf(b), dpr = devicePixelRatio || 1;
+    for (const c of [painter.under, painter.front]) { if (!c) continue;
+      const v = c.view, z = st.k / v.k, s = z * f.m / v.m;
+      let x = f.m * (z * (vx - v.x) + st.x - vx) + f.ox + s * (v.left - v.ox), y = f.m * (z * (vy - v.y) + st.y - vy) + f.oy + s * (v.top - v.oy);
+      if (Math.abs(s - 1) < 1e-6) { x = Math.round(x * dpr) / dpr; y = Math.round(y * dpr) / dpr; }  // whole pixels, so it stays sharp
+      c.style.transform = `translate(${x}px,${y}px) scale(${s})`; }
+  }
+  // ---- reading the live map into a list of things to draw
+  const shapeOf = new WeakMap(), caseOf = new Map();  // caseOf: a river's pale casing -> the river
+  const pathFor = e => { const d = e.getAttribute("d") || ""; let p = shapeOf.get(e);
+    if (!p || p.d !== d) { p = { d, path: d ? new Path2D(d) : null, box: p && p.fixed ? p.box : d ? boxOf(d) : null, fixed: p && p.fixed }; shapeOf.set(e, p); }
+    return p; };
+  const boxOf = d => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, i = 0; for (const n of d.match(/-?[\d.]+(?:e-?\d+)?/g) || []) { const v = +n; if (i++ % 2) { if (v < y0) y0 = v; if (v > y1) y1 = v; } else { if (v < x0) x0 = v; if (v > x1) x1 = v; } } return [x0, y0, x1, y1]; };
+  for (const r of WT.rivers) { const xs = r.pts.map(p => p[0]), ys = r.pts.map(p => p[1]), box = [Math.min(...xs) - 4, Math.min(...ys) - 4, Math.max(...xs) + 4, Math.max(...ys) + 4];
+    caseOf.set(r.caseEl, r.el); for (const e of [r.el, r.caseEl]) shapeOf.set(e, { d: "", path: null, box, fixed: true }); }
+  const idOf = v => { const u = /url\(["']?#([^"')]+)/.exec(v || ""); return u && u[1]; };
+  const clear = v => !v || v === "none" || v === "transparent" || /^rgba\(.*, 0\)$/.test(v);
+  const shadowsOf = f => [...(f || "").matchAll(/drop-shadow\(((?:rgb|rgba|color)\([^)]*\))\s+\S+\s+\S+\s+([\d.]+)px\)/g)].map(m => ({ colour: m[1], blur: +m[2] }));
+  // (a see-through group's opacity goes to each shape in it; everything that fades with the edge of the known world comes
+  // first, so `out.faded` is where to draw that fade once, over all of it)
+  function* readMap(root, out, alpha = 1) {
+    for (const e of root.children) {
+      yield;
+      const tag = e.tagName; if (tag === "title" || tag === "defs") continue;
+      const cs = getComputedStyle(e); if (cs.display === "none") continue;
+      const op = +cs.opacity; if (!op) continue;
+      const mask = idOf(e.getAttribute("mask"));
+      if (tag === "g") {
+        if (!e.childElementCount) continue;
+        yield* readMap(e, out, alpha * op); if (mask === "wfade") out.faded = out.length;
+        continue;
+      }
+      const o = { alpha: alpha * op, fill: clear(cs.fill) ? null : cs.fill, fo: +cs.fillOpacity, stroke: clear(cs.stroke) || !parseFloat(cs.strokeWidth) || !+cs.strokeOpacity ? null : cs.stroke, so: +cs.strokeOpacity,
+        w: parseFloat(cs.strokeWidth), fixed: cs.vectorEffect === "non-scaling-stroke", join: cs.strokeLinejoin, cap: cs.strokeLinecap, dash: cs.strokeDasharray === "none" ? null : cs.strokeDasharray.split(/[ ,]+/).map(parseFloat), shadows: cs.filter === "none" ? [] : shadowsOf(cs.filter) };
+      if (!o.fill && !o.stroke) continue;
+      if (tag === "text") {
+        const runs = e.querySelectorAll("tspan"), size = parseFloat(cs.fontSize); let y = +e.getAttribute("y") || 0; const move = e.getAttribute("transform") || "", turn = /rotate\(([-\d.]+)/.exec(move), by = /translate\(([-\d.]+)[ ,]+([-\d.]+)/.exec(move) || [0, 0, 0];
+        const own = x => { const s = [...x.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join(""); return cs.textTransform === "uppercase" ? s.toUpperCase() : s; };
+        o.t = "text"; o.size = size; o.x = (+e.getAttribute("x") || 0) + +by[1]; o.y = y += +by[2]; o.turn = turn ? turn[1] * Math.PI / 180 : 0;
+        o.font = [cs.fontStyle, cs.fontWeight]; o.family = cs.fontFamily; o.space = parseFloat(cs.letterSpacing) || 0;
+        o.runs = runs.length ? [...runs].map(r => { y += (parseFloat(r.getAttribute("dy")) || 0) * size; return { s: own(r), dy: y - o.y }; }) : [{ s: own(e), dy: 0 }];
+        out.push(o); continue;
+      }
+      if (tag === "circle") { const r = +e.getAttribute("r"), x = +e.getAttribute("cx"), y = +e.getAttribute("cy"); if (!r) continue;
+        o.path = new Path2D(); o.path.arc(x, y, r, 0, 2 * Math.PI); o.box = [x - r, y - r, x + r, y + r]; }
+      else if (tag === "rect") { const [x, y, w, h] = ["x", "y", "width", "height"].map(a => +e.getAttribute(a) || 0); o.path = new Path2D(); o.path.rect(x, y, w, h); o.box = [x, y, x + w, y + h]; }
+      else if (tag === "path") { const p = pathFor(e); if (!p.path) continue; o.path = p.path; o.box = p.box; o.rule = cs.fillRule; }
+      else throw new Error("can't draw " + tag);
+      const cid = idOf(e.getAttribute("clip-path")), ce = cid && document.getElementById(cid)?.firstElementChild;
+      if (ce) { if (ce.tagName === "path") { const p = pathFor(ce).path; if (!p) continue; o.clip = p; } else { o.clip = new Path2D(); o.clip.rect(...["x", "y", "width", "height"].map(a => +ce.getAttribute(a))); } }
+      if (alpha < 1 && caseOf.has(e)) { o.clip = new Path2D(caseOf.get(e).getAttribute("d") || ""); o.clip.rect(-1e4, -1e4, 3e4, 3e4); }  // a faded river's casing doesn't show through it
+      if (mask === "selmask") { const hole = selHole.getAttribute("d"); if (hole) { o.clip = new Path2D(hole); o.clip.rect(-1e4, -1e4, 3e4, 3e4); } }  // only outside what's selected
+      if (mask === "wbm") o.radial = document.getElementById("wbg");  // guessed borders, fading out from the middle
+      o.t = "path"; if (e === dimWorld) out.dim = o; out.push(o); if (mask === "wfade") out.faded = out.length;
+    }
+  }
+  // the pattern's tile, drawn at the size it will show so it stays crisp
+  const HALO = [[2, 0.3], [1, 0.6]];
+  const DOT_HALO = [[1.7, 0.1], [1.2, 0.25], [0.75, 0.75]];  // small round dots need a closer, darker one to look the same
+  function* tileFor(id, S, tiles, shadow) {
+    if (tiles.has(id)) return tiles.get(id);
+    const p = document.getElementById(id), w = +p.getAttribute("width"), h = +p.getAttribute("height"), tr = p.getAttribute("patternTransform") || "";
+    const ps = +(/scale\(([\d.]+)/.exec(tr) || [0, 1])[1], c = document.createElement("canvas");
+    c.width = Math.max(1, Math.min(1024, Math.round(w * S * ps))); c.height = Math.max(1, Math.min(1024, Math.round(h * S * ps)));
+    const g = c.getContext("2d"), sx = c.width / w, sy = c.height / h;
+    for (const e of p.querySelectorAll("rect,path,line,circle")) { yield; const cs = getComputedStyle(e); let a = 1; for (let q = e; q !== p; q = q.parentNode) a *= +getComputedStyle(q).opacity;
+      const n = x => +e.getAttribute(x) || 0; let q;
+      if (e.tagName === "path") q = new Path2D(e.getAttribute("d")); else { q = new Path2D(); if (e.tagName === "rect") q.rect(n("x"), n("y"), n("width"), n("height")); else if (e.tagName === "line") { q.moveTo(n("x1"), n("y1")); q.lineTo(n("x2"), n("y2")); } else q.arc(n("cx"), n("cy"), n("r"), 0, 2 * Math.PI); }
+      g.setTransform(sx, 0, 0, sy, 0, 0); g.globalAlpha = a; g.lineCap = cs.strokeLinecap;
+      if (shadow) { g.strokeStyle = g.fillStyle = shadow.colour; g.globalAlpha = a * 0.8; g.fill(q); for (const [d, k] of DOT_HALO) { g.lineWidth = (parseFloat(cs.strokeWidth) || 0) + 2 * d * shadow.blur / ps; g.globalAlpha = a * k; g.stroke(q); } g.globalAlpha = a; }
+      if (!clear(cs.fill) && e.tagName !== "line") { g.fillStyle = cs.fill; g.fill(q); }
+      if (!clear(cs.stroke)) { g.strokeStyle = cs.stroke; g.lineWidth = parseFloat(cs.strokeWidth); g.stroke(q); } }
+    const pat = g.createPattern(c, "repeat"), m = new DOMMatrix(), turn = /rotate\(([-\d.]+)/.exec(tr);
+    if (turn) m.rotateSelf(+turn[1]); m.scaleSelf(ps / sx, ps / sy); pat.setTransform(m); tiles.set(id, pat); return pat;
+  }
+  const midline = new Map();  // how far a font's middle sits above its baseline, per pixel of size
+  // Draw the list for `view` onto `c`. S: canvas pixels per map unit; the map's origin lands at (X, Y).
+  function* drawMap(list, c, view, fine) {
+    const S = view.m * view.k * fine, X = fine * (view.m * (view.x - vx) + view.ox - view.left), Y = fine * (view.m * (view.y - vy) + view.oy - view.top), W = c.width, H = c.height, g = c.getContext("2d", { alpha: false }), voidColour = getComputedStyle(document.getElementById("mapwrap")).backgroundColor;
+    const seen = [-X / S, -Y / S, (W - X) / S, (H - Y) / S], tiles = new Map();
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = voidColour; g.fillRect(0, 0, W, H);
+    // the unknown beyond the edge: the background's colour laid over the land, thicker the less is known
+    const fadeOut = (colour, alpha) => { const F = painter.fade, [x0, y0, x1, y1] = [X + S * F.x, Y + S * F.y, X + S * (F.x + F.w), Y + S * (F.y + F.h)].map(Math.round) /* whole pixels, or a hairline shows at the join */, l = Math.max(0, x0), r = Math.min(W, x1);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = alpha; g.fillStyle = colour; g.drawImage(F.tint(colour), x0, y0, x1 - x0, y1 - y0);
+      if (y0 > 0) g.fillRect(0, 0, W, y0); if (y1 < H) g.fillRect(0, y1, W, H - y1);
+      const t = Math.max(0, y0), h = Math.min(H, y1) - t; if (h > 0) { if (l > 0) g.fillRect(0, t, l, h); if (r < W) g.fillRect(r, t, W - r, h); } };
+    const fading = painter.fade && !painter.fade.solid(seen), px = fine / S;  // px: one screen pixel in map units
+    for (let i = 0; i <= list.length; i++) { const o = list[i];
+      yield;
+      if (i === list.faded && fading) { fadeOut(voidColour, 1); if (list.dim) fadeOut(list.dim.fill, list.dim.alpha); }
+      if (!o) break;
+      if (o.t === "text") {
+        const x = o.x * S + X, y = o.y * S + Y, size = o.size * S, reach = size * 14; if (x < -reach || y < -reach || x > W + reach || y > H + reach || size < 1) continue;
+        const key = o.font.join(" ") + o.family; let mid = midline.get(key);
+        if (mid === undefined) { mctx.font = `${o.font.join(" ")} 100px ${o.family}`; const t = mctx.measureText("x"); mid = ((t.fontBoundingBoxAscent ?? 80) - (t.fontBoundingBoxDescent ?? 20)) / 200; midline.set(key, mid); }
+        g.setTransform(1, 0, 0, 1, x, y); if (o.turn) g.rotate(o.turn);
+        g.font = `${o.font.join(" ")} ${size}px ${o.family}`; g.textBaseline = "alphabetic"; g.lineJoin = "round"; const sp = o.space * S, native = "letterSpacing" in g; if (native) g.letterSpacing = sp + "px";
+        const each = (how, dy, s) => { const by = dy * S + mid * size; if (native || !sp) { g.textAlign = "center"; g[how](s, 0, by); return; }
+          g.textAlign = "left"; const x0 = -(g.measureText(s).width + sp * s.length) / 2; for (let i = 0; i < s.length; i++) g[how](s[i], x0 + g.measureText(s.slice(0, i)).width + sp * i, by); };
+        for (const sh of o.shadows) { g.shadowColor = sh.colour; g.shadowBlur = 2 * sh.blur * S; g.fillStyle = o.fill; for (const r of o.runs) each("fillText", r.dy, r.s); }
+        g.shadowColor = "transparent"; g.shadowBlur = 0;
+        for (const r of o.runs) { if (o.stroke) { g.globalAlpha = o.alpha * o.so; g.strokeStyle = o.stroke; g.lineWidth = o.w * S; each("strokeText", r.dy, r.s); } }
+        for (const r of o.runs) if (o.fill) { g.globalAlpha = o.alpha * o.fo; g.fillStyle = o.fill; each("fillText", r.dy, r.s); }
+        continue;
+      }
+      const lw = o.fixed ? o.w * px : o.w, pad = (o.stroke ? lw : 0) + 4 * px, b = o.box;
+      if (b && (b[2] < seen[0] - pad || b[0] > seen[2] + pad || b[3] < seen[1] - pad || b[1] > seen[3] + pad)) continue;
+      const pid = idOf(o.fill), fill = o.fill && (pid ? yield* tileFor(pid, S, tiles, o.shadows[0]) : o.fill); let stroke = o.stroke;
+      g.save(); g.setTransform(S, 0, 0, S, X, Y); if (o.clip) g.clip(o.clip, "evenodd");
+      if (o.radial) { const n = a => +o.radial.getAttribute(a), r = g.createRadialGradient(n("cx"), n("cy"), 0, n("cx"), n("cy"), n("r")); r.addColorStop(0.45, stroke); r.addColorStop(1, `color-mix(in srgb, ${stroke} 1%, transparent)`); stroke = r; }
+      if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.lineJoin = o.join; g.lineCap = o.cap; g.setLineDash(o.dash ? o.dash.map(v => o.fixed ? v * px : v) : []); }
+      // a line's shadow as two wider, fainter lines under it: blurring is by far the slowest thing a canvas does
+      if (stroke && o.shadows.length) { const sh = o.shadows[0]; g.strokeStyle = sh.colour; for (const [d, a] of HALO) { g.lineWidth = lw + 2 * d * sh.blur; g.globalAlpha = o.alpha * a; g.stroke(o.path); } g.strokeStyle = stroke; g.lineWidth = lw; }
+      if (fill) { g.globalAlpha = o.alpha * o.fo; g.fillStyle = fill; g.fill(o.path, o.rule || "nonzero"); }
+      if (stroke) { g.globalAlpha = o.alpha * o.so; g.stroke(o.path); }
+      g.restore();
+    }
+  }
+  // ---- deciding what to draw, and when
+  const MAXPX = 11e6;  // canvas pixels at most, to keep well inside a phone's memory
+  const canvasFor = (old, w, h) => { const c = old || document.createElement("canvas"); if (c.width !== w) c.width = w; if (c.height !== h) c.height = h; return c; };
+  function* paintJob() {
+    const gen = painter.gen, b = svg.getBoundingClientRect(); if (!b.width || !b.height) return;
+    if (painter.listGen !== gen) { const list = []; painter.reading = true; yield* readMap(vp, list);
+      painter.list = list; painter.listGen = gen; painter.reading = false; }
+    const f = frameOf(b), dpr = Math.min(3, devicePixelRatio || 1), pan = { k: st.k, x: st.x, y: st.y };
+    if (needs() & 1) {
+      // as much past each edge as fits in memory at full sharpness, up to a third of a screen
+      const pad = Math.max(0.08, Math.min(0.34, (Math.sqrt(MAXPX / (b.width * b.height)) / dpr - 1) / 2)), fine = Math.min(dpr, Math.sqrt(MAXPX / (b.width * b.height)) / (1 + 2 * pad));
+      const w = Math.round(b.width * (1 + 2 * pad) * fine), h = Math.round(b.height * (1 + 2 * pad) * fine), c = canvasFor(painter.spare, w, h); painter.spare = null;
+      c.view = { ...pan, ...f, bw: b.width, bh: b.height, gen, left: -Math.round(b.width * pad * fine) / fine, top: -Math.round(b.height * pad * fine) / fine, w: w / fine, h: h / fine };
+      let whole = false; try { yield* drawMap(painter.list, c, c.view, fine); whole = true; } finally { if (!whole) painter.spare = c; }  // given up part-way: keep the canvas for the next one
+      const old = painter.front; painter.front = c; show(c); if (old) { old.remove(); painter.spare = old; }
+    }
+    if (gen !== painter.gen) return;  // the map has changed since: the sharp picture of it comes first
+    if (needs() & 2) {
+      const cw = b.width * st.k, ch = b.height * st.k, fine = Math.min(dpr, 2048 / cw, 2048 / ch), w = Math.round(cw * fine), h = Math.round(ch * fine), c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.view = { ...pan, ...f, bw: b.width, bh: b.height, gen, left: f.m * (st.k * (vx - f.ox / f.m) + st.x - vx) + f.ox, top: f.m * (st.k * (vy - f.oy / f.m) + st.y - vy) + f.oy, w: cw, h: ch };
+      let whole = false; try { yield* drawMap(painter.list, c, c.view, fine); whole = true; } finally { if (!whole) c.width = 0; }  // (frees its memory at once)
+      const old = painter.under; painter.under = c; show(c); if (old) { old.remove(); old.width = 0; }
+    }
+  }
+  function show(c) {
+    const p = painter; if (!p.wrap) { p.wrap = document.createElement("div"); p.wrap.className = "bake"; p.wrap.setAttribute("aria-hidden", "true"); svg.after(p.wrap); }
+    const b = svgRect = svg.getBoundingClientRect(), q = document.getElementById("mapwrap"), r = q.getBoundingClientRect();
+    Object.assign(p.wrap.style, { left: b.left - r.left - q.clientLeft + "px", top: b.top - r.top - q.clientTop + "px", width: b.width + "px", height: b.height + "px" });
+    c.style.width = c.view.w + "px"; c.style.height = c.view.h + "px"; if (c === p.under) p.wrap.prepend(c); else p.wrap.append(c);
+    if (!p.on && c === p.front) { p.on = true; svg.style.transform = ""; svg.style.opacity = "0"; }
+    slideCanvases();
+  }
+  // what's out of date: 1 the sharp picture, 2 the soft one of the whole map (only once zoomed in, as only then does the map move)
+  function needs() {
+    const b = svgRect || (svgRect = svg.getBoundingClientRect()), f = frameOf(b), stale = c => !c || c.view.gen !== painter.gen || c.view.k !== st.k || c.view.bw !== b.width || c.view.bh !== b.height; let n = 0;
+    if (stale(painter.front)) n |= 1; else { const v = painter.front.view, dx = f.m * (st.x - v.x), dy = f.m * (st.y - v.y); if (Math.abs(dx) > -v.left * 0.6 || Math.abs(dy) > -v.top * 0.6) n |= 1; }
+    if (st.k > 1 && stale(painter.under)) n |= 2;
+    return n;
+  }
+  function drawSoon(changed) {
+    if (painter.dead || !painter.fade) return;
+    if (changed) painter.gen++;
+    if (painter.wrap && needs()) delete painter.wrap.dataset.ready;  // for the tests
+    if (painter.timer) return;
+    painter.timer = setTimeout(() => { painter.timer = 0; if (!painter.job) paintSlice(); }, 30);
+  }
+  // one slice of drawing. It stops for a finger, a camera move or a hidden page, each of which starts it again after.
+  // A picture is given up if the map moves to where it won't fit. If what the map shows changes part-way (someone
+  // stepping quickly through the seasons), it is still finished, and then a new one drawn: giving it up each time
+  // would leave the map on the old season until they stopped.
+  let jobView = "", jobGen = 0;
+  const dropJob = () => { const j = painter.job; painter.job = null; painter.reading = false; if (j) j.return(); };
+  function paintSlice() {
+    const p = painter; if (p.dead) return;
+    if (ptrs.size || gliding || document.hidden) { p.paused = true; return; }
+    if (p.timer) { clearTimeout(p.timer); p.timer = 0; }
+    // the names are about to be laid out for a new zoom: wait for that rather than draw twice
+    if (paintedZoom !== st.k) { dropJob(); drawSoon(); return; }
+    try {
+      const view = [st.k, st.x, st.y].join();
+      if (p.job && (jobView !== view || (p.reading && jobGen !== p.gen))) dropJob();
+      if (!p.job) { if (!needs()) return; p.job = paintJob(); jobView = view; jobGen = p.gen; }
+      const end = performance.now() + SLICE; let r;
+      do { r = p.job.next(); } while (!r.done && performance.now() < end);
+      if (r.done) { p.job = null; if (needs()) drawSoon(); else if (p.wrap) p.wrap.dataset.ready = "1"; } else { chan.port2.postMessage(0); }
+    } catch (e) { p.dead = true; p.on = false; p.job = null; p.error = e; svg.style.opacity = ""; if (p.wrap) p.wrap.remove(); for (const c of [p.front, p.under, p.spare]) if (c) c.width = 0; console.warn("The map's fast drawing stopped; using the ordinary one.", e); transformMap(); }
+  }
+  const drawAgain = () => { if (painter.paused && !ptrs.size && !gliding) { painter.paused = false; painter.job ? chan.port2.postMessage(0) : drawSoon(); } };
+  if (!painter.dead) {
+    // any change to what the map shows, other than where it sits, makes the pictures out of date
+    new MutationObserver(recs => { if (recs.some(r => !(r.target === vp && r.attributeName === "transform") && !(r.target === svg && (r.attributeName === "class" || r.attributeName === "style")))) drawSoon(true); })
+      .observe(svg, { subtree: true, attributes: true, childList: true, characterData: true });
+    const changed = () => drawSoon(true);
+    new MutationObserver(changed).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-cb"] });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", changed);
+    // (only peek-other changes how the map looks; the frame's other classes move buttons)
+    const otherPeek = () => document.getElementById("mapwrap").classList.contains("peek-other");
+    let frame = otherPeek();
+    new MutationObserver(() => { if (otherPeek() !== frame) { frame = otherPeek(); changed(); } }).observe(document.getElementById("mapwrap"), { attributes: true, attributeFilter: ["class"] });
+    addEventListener("resize", changed);
+    document.fonts?.addEventListener?.("loadingdone", () => { midline.clear(); changed(); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { painter.paused = false; dropJob(); changed(); } });  // the phone may have thrown the pictures away meanwhile
+    // the picture that fades the edge of the known world, as see-through-ness, and where it is fully solid
+    const im = document.querySelector("#wfade image"), ready = f => { painter.fade = f; drawSoon(true); };
+    if (!im) ready({ solid: () => true });
+    else { const pic = new Image(); pic.onerror = () => { painter.dead = true; };
+      pic.onload = () => { const c = document.createElement("canvas"); c.width = pic.naturalWidth; c.height = pic.naturalHeight; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(pic, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height), a = d.data, N = 64, low = new Uint8Array(N * N).fill(255);
+        for (let y = 0, i = 0; y < c.height; y++) for (let x = 0; x < c.width; x++, i += 4) { const v = a[i] * a[i + 3] / 255; a[i + 3] = 255 - v; const q = (y * N / c.height | 0) * N + (x * N / c.width | 0); if (v < low[q]) low[q] = v; }
+        g.putImageData(d, 0, 0);
+        const [x, y, w, h] = ["x", "y", "width", "height"].map(n => +im.getAttribute(n)), cell = (v, o, s) => Math.floor((v - o) / s * N);
+        const tinted = new Map(), tint = colour => { let t = tinted.get(colour); if (!t) { t = document.createElement("canvas"); t.width = c.width; t.height = c.height; const q = t.getContext("2d"); q.drawImage(c, 0, 0); q.globalCompositeOperation = "source-in"; q.fillStyle = colour; q.fillRect(0, 0, t.width, t.height); if (tinted.size > 3) tinted.clear(); tinted.set(colour, t); } return t; };
+        ready({ tint, x, y, w, h, solid: b => { const i0 = cell(b[0], x, w), i1 = cell(b[2], x, w), j0 = cell(b[1], y, h), j1 = cell(b[3], y, h); if (i0 < 0 || j0 < 0 || i1 >= N || j1 >= N) return false;
+          for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) if (low[j * N + i] < 254) return false; return true; } }); };
+      pic.src = im.getAttribute("href"); }
+  }
   // Both fingers can move before the next frame. Draw only their combined position.
   const moveSoon = () => {
     if (!moveFrame) moveFrame = requestAnimationFrame(() => { moveFrame = 0; transformMap(); });
   };
-  const apply = () => { transformMap(); paintSoon(); };
-  const toMap = ev => { const b = svgRect || (svgRect = svg.getBoundingClientRect()), m = Math.min(b.width / vw, b.height / vh);
+  const apply = () => { transformMap(gliding); paintSoon(); };
+  const toMap = ev => { const b = layer ? layer.rect : svgRect || (svgRect = svg.getBoundingClientRect()), m = Math.min(b.width / vw, b.height / vh);
     return [(ev.clientX - b.left - (b.width - vw * m) / 2) / m + vx, (ev.clientY - b.top - (b.height - vh * m) / 2) / m + vy]; };
   function zoomAt(px, py, f) {
-    cancelAnimationFrame(anim);
+    stopGlide();
     const k = Math.max(1, Math.min(14, st.k * f));
     f = k / st.k;
     st.x = px - (px - st.x) * f;
@@ -1534,7 +1836,10 @@ function init(D) {
     st.x = Math.min(vx * (1 - st.k) + sl, Math.max(st.x, vx * (1 - st.k) - mx - sr));
     st.y = Math.min(vy * (1 - st.k) + stp, Math.max(st.y, vy * (1 - st.k) - my - sb)); }
   let wheelAt = 0;
-  svg.addEventListener("wheel", ev => { ev.preventDefault(); if (ev.timeStamp - wheelAt > 500) forgetRect(); wheelAt = ev.timeStamp; const [px, py] = toMap(ev); zoomAt(px, py, ev.deltaY < 0 ? 1.25 : 0.8); }, { passive: false });
+  svg.addEventListener("wheel", ev => { ev.preventDefault(); if (ev.timeStamp - wheelAt > 500) forgetRect(); wheelAt = ev.timeStamp; const [px, py] = toMap(ev);
+    // a mouse's notch is one step; a trackpad sends many small moves, each a small part of one (a pinch on it, ctrlKey, counts for more)
+    const notch = ev.deltaMode ? Math.sign(ev.deltaY) : ev.deltaY / (ev.ctrlKey ? 12 : 100);
+    if (notch) zoomAt(px, py, 1.25 ** Math.max(-1, Math.min(1, -notch))); }, { passive: false });
   // capture the pointer only once a drag starts: capturing on press would send every click to the map background
   const grab = ev => { if (!svg.hasPointerCapture(ev.pointerId)) try { svg.setPointerCapture(ev.pointerId); } catch (e) {} };
   const pinchAt = () => {
@@ -1548,18 +1853,21 @@ function init(D) {
   };
   svg.addEventListener("pointerdown", ev => {
     if (ev.button !== 0) return;
-    cancelAnimationFrame(anim);
+    stopGlide();
+    if (ev.isPrimary && ptrs.size) { for (const [id, p] of ptrs) if (p.pointerType === ev.pointerType) ptrs.delete(id); }  // the first finger down: any still listed left without telling us
     if (!ptrs.size) { forgetRect(); moved = false; dragStart = ev; }
     ptrs.set(ev.pointerId, ev);
     if (ptrs.size > 1) {
       moved = true;
       lastTap = null;
+      startLayer();
       pinch = ptrs.size === 2 ? startPinch() : null;
       for (const p of ptrs.values()) grab(p);
     }
   });
   svg.addEventListener("pointermove", ev => {
     if (!ptrs.has(ev.pointerId)) return;
+    if (ev.pointerType !== "touch") lastTip = { clientX: ev.clientX, clientY: ev.clientY };  // the tooltip comes back where the drag ends
     const prev = ptrs.get(ev.pointerId);
     ptrs.set(ev.pointerId, ev);
     if (ptrs.size === 1) {
@@ -1569,6 +1877,7 @@ function init(D) {
         if (Math.hypot(ev.clientX - start.clientX, ev.clientY - start.clientY) < slop) return;
         moved = true;
         lastTap = null;
+        startLayer(); $("tip").hidden = true;
         svg.classList.add("drag");
         document.body.classList.add("dragging");
         grab(ev);
@@ -1595,7 +1904,8 @@ function init(D) {
     if (!ptrs.delete(ev.pointerId)) return;
     pinch = ptrs.size === 2 ? startPinch() : null;
     if (ptrs.size) return;
-    if (moveFrame) { cancelAnimationFrame(moveFrame); moveFrame = 0; transformMap(); }
+    if (moveFrame) { cancelAnimationFrame(moveFrame); moveFrame = 0; }
+    endLayer();  // draw the map properly where the fingers left it
     svg.classList.remove("drag");
     document.body.classList.remove("dragging");
     if (ev.type !== "pointerup") lastTap = null;
@@ -1609,6 +1919,7 @@ function init(D) {
       } else lastTap = ev;
     }
     paintSoon();
+    drawAgain();
   };
   addEventListener("pointerup", finishPointer);
   addEventListener("pointercancel", finishPointer);
@@ -1619,25 +1930,38 @@ function init(D) {
   svg.addEventListener("click", ev => {
     if (moved && ev.detail > 0) ev.stopImmediatePropagation();
   }, true);
-  $("zin").onclick = () => zoomAt(vx + vw / 2, vy + vh / 2, 1.25);  // same step as one wheel notch
-  $("zout").onclick = () => zoomAt(vx + vw / 2, vy + vh / 2, 1 / 1.25);
-  $("zreset").onclick = () => { cancelAnimationFrame(anim); st.k = 1; st.x = 0; st.y = 0; apply(); };
+  // on the middle of the part of the map you can see, not of the whole map (part of it can be behind the sheet or a card)
+  const zoomMid = f => { const [ax, ay, aw, ah] = viewArea(); zoomAt(ax + aw / 2, ay + ah / 2, f); };
+  $("zin").onclick = () => zoomMid(1.25);  // same step as one wheel notch
+  $("zout").onclick = () => zoomMid(1 / 1.25);
+  // the whole map, clear of a phone's half-open sheet as far as it fits
+  const goHome = () => { if (phone() && st.sheet === "half") { const [ax, ay, aw, ah] = viewArea();
+      stopGlide(); st.k = 1; st.x = ax + aw / 2 - vx - vw / 2; st.y = ay + ah / 2 - vy - vh / 2; clamp(); apply(); }
+    else { stopGlide(); st.k = 1; st.x = 0; st.y = 0; apply(); } };
+  $("zreset").onclick = goHome;
   // camera moves: animated, and framed inside the part of the map the peek card doesn't cover
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   let anim = 0;
+  function stopGlide() { cancelAnimationFrame(anim); if (gliding) { gliding = false; transformMap(); drawAgain(); } }
   function moveTo(k, x, y) {
-    cancelAnimationFrame(anim);
+    stopGlide();
     const a = { k: st.k, x: st.x, y: st.y }, t0 = performance.now(), dur = still.matches ? 0 : 320;
     const step = now => { const f = dur ? Math.min(1, (now - t0) / dur) : 1, e = f < .5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2;
-      st.k = a.k + (k - a.k) * e; st.x = a.x + (x - a.x) * e; st.y = a.y + (y - a.y) * e; apply(); if (f < 1) anim = requestAnimationFrame(step); };
+      st.k = a.k + (k - a.k) * e; st.x = a.x + (x - a.x) * e; st.y = a.y + (y - a.y) * e; gliding = f < 1; apply(); if (f < 1) anim = requestAnimationFrame(step); else drawAgain(); };
     anim = requestAnimationFrame(step);
   }
   // the visible map area in map units (minus the peek card, when open)
+  // where a sliding element will come to rest: the sheet takes a moment to open, and measured on its way up it
+  // seemed to leave more of the map showing than it does, so the place just opened ended up behind it
+  const restingRect = e => { const slides = (e.getAnimations ? e.getAnimations() : []).filter(a => a.currentTime !== null).map(a => [a, a.currentTime]);
+    for (const [a] of slides) a.currentTime = Math.max(0, a.effect.getComputedTiming().endTime - 0.01);
+    const b = e.getBoundingClientRect(); for (const [a, t] of slides) a.currentTime = t; return b; };
+  const lastArea = {};  // the last answer upright and sideways, measured whenever the map settles or the sheet moves: turning a phone changes it
   function viewArea() {
     const b = svg.getBoundingClientRect(), m = Math.min(b.width / vw, b.height / vh);
     let l = 0, r = 0, tp = 0, bt = 0;
     const pn = $("panel");  // on phones the info sheet covers the bottom of the map
-    if (phone() && !pn.hidden) { const pr = pn.getBoundingClientRect();  // a closed sheet still covers the map's foot with its title and tabs
+    if (phone() && !pn.hidden) { const pr = restingRect(pn);  // a closed sheet still covers the map's foot with its title and tabs
       // upright it covers the bottom of the map; turned sideways it sits down the right-hand side
       if (pr.top <= b.top + 10 && pr.left > b.left + b.width * 0.25) r = Math.max(0, b.right - pr.left + 6);
       else bt = Math.max(0, b.bottom - pr.top + 6); }
@@ -1645,13 +1969,11 @@ function init(D) {
     if (!pk.hidden) { const pr = pk.getBoundingClientRect();
       if (pr.width < b.width * 0.7) r = Math.max(0, b.right - pr.left + 6); else tp = Math.max(0, pr.bottom - b.top + 6); }
     const ox = (b.width - vw * m) / 2, oy = (b.height - vh * m) / 2;
-    let x0 = vx + Math.max(0, l - ox) / m, x1 = vx + vw - Math.max(0, r - ox) / m, y0 = vy + Math.max(0, tp - oy) / m;
-    let y1 = vy + vh - Math.max(0, bt - oy) / m;
-    // a sideways phone with its panel open: the map is letterboxed and the strip beside the panel lies mostly
-    // past the picture's edge, so cut off there it would be nothing; use the strip as it is on screen
-    if (x1 - x0 < vw * 0.1) { x0 = vx + (l - ox) / m; x1 = vx + vw - (r - ox) / m; }
-    if (y1 - y0 < vh * 0.1) { y0 = vy + (tp - oy) / m; y1 = vy + vh - (bt - oy) / m; }
-    return [x0, y0, Math.max(10, x1 - x0), Math.max(10, y1 - y0)];
+    // On a phone the map is letterboxed, and the strip left beside or above the sheet lies partly past the picture's
+    // edge. It's still room for the map, so it counts: cut off at the picture's edge, places ended up half behind the sheet.
+    const cut = v => phone() ? v : Math.max(0, v);
+    const x0 = vx + cut(l - ox) / m, x1 = vx + vw - cut(r - ox) / m, y0 = vy + cut(tp - oy) / m, y1 = vy + vh - cut(bt - oy) / m;
+    return (lastArea[innerWidth > innerHeight] = [x0, y0, Math.max(10, x1 - x0), Math.max(10, y1 - y0)]);
   }
   // Move the camera so the box sits in the middle of the part of the map you can see (not behind the card or
   // the phone's sheet), as large as `fill` of it allows. The map can't pan beyond its edges, so when the box
@@ -1693,19 +2015,36 @@ function init(D) {
     const pad = 0.08; frameBox([x0 - (x1 - x0) * pad / 2, y0 - (y1 - y0) * pad / 2, (x1 - x0) * (1 + pad), (y1 - y0) * (1 + pad)], 7, 1);  // a tiny power: still show its surroundings
   }
   addEventListener("resize", paint);
-  // after turning a phone (or resizing the window), bring the selected place back into view if it slipped out
-  { let t = 0; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { relayout();
-      // what's in view: a card's place, else the selected place, else the nation picked
-      const pt = peekState && peekState.target, nat = pt ? (pt.kind === "n" ? pt.name : null) : !st.sel && st.iso;
-      // how much of a box shows in the part of the map not under the sheet or card (a box bigger than that part only needs to fill it)
-      const shown = bx => { const [ax, ay, aw, ah] = viewArea(), x0 = bx[0] * st.k + st.x, y0 = bx[1] * st.k + st.y, w = bx[2] * st.k, hh = bx[3] * st.k;
-        const ix = Math.max(0, Math.min(ax + aw, x0 + w) - Math.max(ax, x0)), iy = Math.max(0, Math.min(ay + ah, y0 + hh) - Math.max(ay, y0));
-        return ix * iy / Math.max(1e-9, Math.min(w, aw) * Math.min(hh, ah)); };
-      if (nat) { const nb = nationBox(nat); if (nb && shown(nb) < 0.8) frameNation(nat); return; }
-      const sel = pt && pt.t ? { t: pt.t, r: pt.r } : st.sel;
-      const r = sel && byName[sel.t] && (sel.r ? byName[sel.t].regions.find(x => x.name === sel.r) : null);
-      const box = sel && byName[sel.t] ? bboxOf(r ? (r.curPolys || r.polys) : (byName[sel.t].curPolys || byName[sel.t].polys)) : null;
-      if (box && shown(box) < 0.8) frameBox(box, Math.max(st.k, 8), 0.5); }, 250); }); }  // may zoom in: at the home zoom nothing can pan
+  // bring what's picked back into view if it has slipped out: after turning a phone or resizing the window, and when
+  // the phone's sheet opens over it
+  // what's in view: a card's place, else the selected place, else the nation picked
+  function inView() {
+    const pt = peekState && peekState.target, nat = pt ? (pt.kind === "n" ? pt.name : null) : !st.sel && st.iso;
+    if (nat) return { nat, box: nationBox(nat) };
+    const sel = pt && pt.t ? { t: pt.t, r: pt.r } : st.sel; if (!sel || !byName[sel.t]) return {};
+    const r = sel.r ? byName[sel.t].regions.find(x => x.name === sel.r) : null;
+    return { box: bboxOf(r ? (r.curPolys || r.polys) : (byName[sel.t].curPolys || byName[sel.t].polys)) };
+  }
+  // how much of it shows in the part of the map not under the sheet or card
+  const showing = (bx, whole) => { if (!bx) return 0; const [ax, ay, aw, ah] = viewArea(), x0 = bx[0] * st.k + st.x, y0 = bx[1] * st.k + st.y, w = bx[2] * st.k, hh = bx[3] * st.k;
+    const ix = Math.max(0, Math.min(ax + aw, x0 + w) - Math.max(ax, x0)), iy = Math.max(0, Math.min(ay + ah, y0 + hh) - Math.max(ay, y0));
+    return ix * iy / Math.max(1e-9, whole ? w * hh : Math.min(w, aw) * Math.min(hh, ah)); };
+  // was: how much of it showed before (when the sheet opens). Zoomed in close, a place bigger than the map's window
+  // only needs to fill it; but one that all showed before the sheet opened should all show after
+  // turned: what could be seen of the map before the phone was turned; with nothing picked, its middle stays the middle
+  function bringBack(was = 0, turned) {
+    relayout();
+    const { nat, box } = inView();
+    if (!box && phone() && !st.ev) {
+      if (st.k < 1.01) goHome();
+      else if (turned) { const [ax, ay, aw, ah] = viewArea(); moveMid(ax + aw / 2 - turned[0] - turned[2] / 2, ay + ah / 2 - turned[1] - turned[3] / 2); }
+      return; }
+    if (!box || (showing(box) >= 0.8 && !(was >= 0.8 && showing(box, true) < 0.8))) return;
+    if (nat) frameNation(nat); else frameBox(box, Math.max(st.k, 8), 0.5);  // may zoom in: at the home zoom nothing can pan
+  }
+  const moveMid = (dx, dy) => { stopGlide(); st.x += dx; st.y += dy; clamp(); apply(); };
+  { let t = 0, wide = innerWidth > innerHeight; addEventListener("resize", () => { clearTimeout(t);
+      t = setTimeout(() => { const now = innerWidth > innerHeight; bringBack(0, now !== wide && lastArea[wide]); wide = now; }, 250); }); }
 
   // ---- selection and panel
   // fromMap: picked by tapping the map, which on phones leaves the info sheet as it is (its title names the pick)
@@ -1720,7 +2059,7 @@ function init(D) {
       if (!next) { st.back = []; leaveList(); } }
     if (st.back.length > 30) st.back.shift();
     endPeek(false);
-    st.sel = next; st.iso = null; st.feat = null; st.ev = null; st.tab = "place";
+    st.sel = next; st.iso = null; st.feat = null; st.ev = null; st.left = null; st.tab = "place";
     if (phone()) st.sheet = !next ? "closed" : fromMap ? st.sheet : (st.sheet === "full" ? "full" : "half");
     render(); }
   const goBack = () => { const prev = st.back.pop();
@@ -1732,13 +2071,22 @@ function init(D) {
   svg.addEventListener("click", e => {
     if (peekState && !e.target.closest(".cell, .mark, .pit")) { closePeek(); return; }
     if (e.target.closest(".cell, .mark")) return;
-    if (st.sel || st.iso || st.feat || st.ev) { leaveList(); st.back = []; st.sel = null; st.iso = null; st.feat = null; st.ev = null; if (phone()) st.sheet = "closed"; render(); } });
+    if (st.sel || st.iso || st.feat || st.ev) { leaveList(); st.back = []; st.left = null; st.sel = null; st.iso = null; st.feat = null; st.ev = null; if (phone()) st.sheet = "closed"; render(); } });
+  // whose land it is, as of the season on the timeline: the Empire may hold all of it, some of it or none
+  const belongs = (t, r) => {
+    const mine = r && (H[holderAt(t.name, r, st.s)] || {}).group === "Imperial nations";
+    if (!t.imperial && (H[t.nation] || {}).group !== "Imperial nations") return mine ? `${t.nation} territory, this region in Imperial hands` : "Outside the Empire, " + t.nation;
+    if (!t.imperial && r) return `${t.nation} territory, this region ${mine ? "" : "not "}in Imperial hands`;
+    const hs = (t.regions.length ? t.regions.map(r => r.name) : [""]).map(r => (H[holderAt(t.name, r, st.s)] || {}).group === "Imperial nations"), n = hs.filter(Boolean).length;
+    if (t.imperial) return n * 2 > hs.length ? "Imperial territory, " + t.nation : `Today an Imperial territory, ${t.nation}`;
+    return t.nation + " territory, " + (n === hs.length ? "in Imperial hands" : n ? "only partly in Imperial hands" : "not in Imperial hands"); };
   const swatch = id => { const x = H[id] || H.unknown; const s = h("span", { className: "sw" }); s.style.background = `var(--${x.slot})`;
     if (cbOn && CB[id]) { s.style.backgroundImage = cbSwatch(id); s.style.backgroundSize = "9px 9px"; return s; }
     if (x.pattern === "hatch") s.style.backgroundImage = "repeating-linear-gradient(45deg, transparent 0 3px, var(--surface) 3px 5px)";
     if (x.pattern === "dots") s.style.backgroundImage = "radial-gradient(var(--surface) 1.5px, transparent 2px)", s.style.backgroundSize = "5px 5px"; return s; };
   const hname = id => (H[id] || H.unknown).name;
   const heldBy = id => id === "Uncontrolled" ? "Uncontrolled: no nation or army holds it" : id === "unknown" ? "Holder not recorded" : "Held by " + hname(id);
+  const heldIn = (r, id) => `${r}: ${heldBy(id).replace("Uncontrolled: ", "").replace(/^[HN]/, c => c.toLowerCase())}`;  // a town's or landmark's line: "Lightsea: held by The Brass Coast"
   // ---- written summaries (summaries/ beside the page): overview, detail, and a line per nation, territory
   // and region. summaries/index.json has every event's overview and which lines it has (and whether each is a
   // passing mention); each season's detail and line texts are in summaries/s<season>.json, fetched the first
@@ -1775,10 +2123,23 @@ function init(D) {
   }
   const sumEntry = ti => SUM[ti] || (SUM[ti] = {});
   const sumLine = (x, k, nm) => { const g = x[k] || (x[k] = {}); return g[nm] || (g[nm] = { p: false }); };
-  if (canFetch) fetch("summaries/index.json").then(r => r.ok ? r.json() : {}).then(ix => {
+  // a file beside the page. A download that fails is tried again after 2 s, then 4 s and so on up to a minute (six times
+  // in all), and as soon as the connection is back; a file that isn't there at all counts as empty
+  const waiting = new Set();  // failed downloads, to try again when the connection returns
+  function download(path, got, failed) {
+    let tries = 0, timer = 0;
+    const go = () => { clearTimeout(timer); waiting.delete(retry);
+      fetch(path).then(r => { if (r.ok) return r.json(); if (r.status === 404) return {}; throw new Error("HTTP " + r.status); })
+        .then(x => () => got(x || {}), () => () => { if (failed) failed(); waiting.add(retry); if (++tries < 6) timer = setTimeout(go, Math.min(60000, 1000 * 2 ** tries)); })
+        .then(f => f()); };
+    const retry = () => { tries = 0; go(); };
+    if (canFetch) go();
+  }
+  addEventListener("online", () => { for (const f of [...waiting]) f(); for (const s in sumRetry) delete sumRetry[s]; refreshContent(); });
+  download("summaries/index.json", ix => {
     for (const [ti, v] of Object.entries(ix || {})) { const x = sumEntry(ti); x.o = v.o;
       for (const k of ["n", "t", "r"]) for (const [nm, pass] of Object.entries(v[k] || {})) sumLine(x, k, nm).p = !!pass; }
-    refreshContent(); }).catch(() => {});
+    refreshContent(); });
   function need(s) {
     if (!canFetch || sumHave.has(s) || sumBusy.has(s) || sumWant.has(s) || (sumRetry[s] && Date.now() < sumRetry[s].at)) return;
     sumWant.add(s); clearTimeout(sumTimer); sumTimer = setTimeout(fetchSeasons, 0);  // one batch per render
@@ -1796,7 +2157,7 @@ function init(D) {
   const moreOpen = new Set();  // "Read more" sections the reader has opened
   // a short summary of each nation, territory and region (place_summaries.json, written by summarise_places.py)
   let PLACE = {};
-  if (canFetch) fetch("place_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { PLACE = x || {}; refreshContent(); }).catch(() => {});
+  download("place_summaries.json", x => { PLACE = x; refreshContent(); });
   // a summary of each season's major events (season_summaries.json, written by summarise_seasons.py)
   // When a season's event is held, from the wiki's published dates: {text: "23–25 April 2027", state, rel}.
   function eventWhen(re) {
@@ -1811,12 +2172,14 @@ function init(D) {
   }
   // the battles and skirmishes on offer each season, and how they went (battles.json, from mapbuilder/battles.py)
   let BATTLES = {};
-  if (canFetch) fetch("battles.json").then(r => r.ok ? r.json() : {}).then(x => { BATTLES = x || {}; refreshContent(); }).catch(() => {});
+  download("battles.json", x => { BATTLES = x; refreshContent(); });
   // the written account of each battle, skirmish and campaign (fight_summaries.json, from summarise_fights.py): who
   // fought, why, how it went and what it changed; fetched the first time a list of them or a fight card is shown
-  let FIGHTSUM = null, fightsAsked = false;
+  let FIGHTSUM = null, fightsAsked = false, fightsFailed = false;  // failed: being tried again (see `download`)
   function needFights() { if (fightsAsked || !canFetch) return; fightsAsked = true;
-    fetch("fight_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { FIGHTSUM = x || {}; refreshContent(); }).catch(() => { FIGHTSUM = {}; }); }
+    download("fight_summaries.json", x => { FIGHTSUM = x; refreshContent(); if (!res.hidden && resAt < 0) q.dispatchEvent(new Event("input")); },
+      () => { if (!fightsFailed) { fightsFailed = true; refreshContent(); } }); }
+  const dayOf = d => /either|or sunday/i.test(d) ? "Saturday or Sunday" : d;
   const KINDNAME = { b: "Battle", k: "Skirmish", c: "Campaign" };
   const campId = (s, t) => `c|${S[s]}|${t}`;
   // a fight from its id: "b|<season>|..." and "k|<season>|..." are in battles.json, "c|<season>|<territory>" is the
@@ -1854,7 +2217,7 @@ function init(D) {
   function militaryFold(b) {
     const sent = (D.sent || {})[st.s] || {}, fought = {};
     for (const [t, rs] of Object.entries(D.contested || {})) for (const [r, v] of Object.entries(rs)) if (v[st.s]) (fought[t] = fought[t] || []).push(r);
-    const n = Object.keys(sent).length + Object.keys(fought).length;
+    const quiet = (D.quiet || {})[st.s] || [], n = Object.keys(sent).length + Object.keys(fought).length + quiet.length;
     const f = h("details", { className: "hist sub" }), o = ps().open; f.open = !!o.ovMil; if (f.open) needFights();
     f.addEventListener("toggle", () => { o.ovMil = f.open; if (f.open) needFights(); }); f.append(h("summary", { textContent: `Military action (${n})` })); b.append(f);
     if (!n) { f.append(h("div", { className: "empty", textContent: "None on the map this season." })); return; }
@@ -1873,6 +2236,10 @@ function init(D) {
           h("div", { className: "msub" }, card(t), all ? " · the whole territory" : ` · ${rs.join(", ")}`)));
       }
     }
+    if (quiet.length) {
+      f.append(h("div", { className: "psh", textContent: QUIET }));
+      for (const t of quiet) f.append(h("div", { className: "mil" }, fightBtn(campId(st.s, t), `What happened in ${t}`), h("div", { className: "msub" }, card(t))));
+    }
   }
   function battleFolds(b) {
     const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }), o = ps().open; d.open = !!o[key];
@@ -1887,10 +2254,12 @@ function init(D) {
     const outLine = o => { if (!o) return h("div", { className: "bout none", textContent: x.after || resultDue(st.s) ? "No result reported." : "Result not reported yet." });
       const taken = !/^not taken/i.test(o);
       return h("div", { className: "bout" + (taken ? "" : " none") }, h("b", { textContent: "Outcome: " }), sentences(o)); };  // a battle not taken still says what it is
-    fold("ovBt", "Battles", x.b.length, d => {
+    const passed = x.b.filter(t => /^not taken/i.test(t.out || "")).length;  // offered, but the Military Council chose others
+    fold("ovBt", "Battles", passed && passed < x.b.length ? `${x.b.length - passed} fought, ${passed} not taken up` : x.b.length, d => {
       for (const t of x.b) { const r = h("div", { className: "chg batt" });
         r.append(h("div", {}, fightBtn(t.id, (x.early && t.name ? t.name + ": " : "") + (t.what || "Battle"), true),
-          t.foe ? h("span", { className: "tag", textContent: t.foe }) : "", t.day ? h("small", { textContent: " " + t.day }) : ""));
+          t.foe ? h("span", { className: "tag", textContent: t.foe }) : "", t.day ? h("small", { textContent: " " + dayOf(t.day) }) : "",
+          /^not taken/i.test(t.out || "") ? h("span", { className: "tag", textContent: "Not taken up", title: "Offered to the Military Council, which chose other battles" }) : ""));
         r.append(para("", t.where, { pl: {} }), outLine(t.out)); d.append(r); }
       if (!x.b.length) d.append(h("div", { className: "empty", textContent: "None listed this season." }));
       src(d); });
@@ -1907,7 +2276,7 @@ function init(D) {
       src(d); });
   }
   let SEASONSUM = {};
-  if (canFetch) fetch("season_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { SEASONSUM = x || {}; refreshContent(); }).catch(() => {});
+  download("season_summaries.json", x => { SEASONSUM = x; refreshContent(); });
   const WIKI = "https://www.profounddecisions.co.uk/empire-wiki/";
   // the summary block for "n:<id>", "t:<territory>" or "r:<territory>/<region>"; nothing if there is none yet
   // in a card (compact), the key history is folded away to keep the card short
@@ -1985,7 +2354,7 @@ function init(D) {
   // a summary of each town and landmark (town_summaries.json, written by summarise_towns.py), fetched when first needed
   let TOWNSUM = null, townsAsked = false;
   function needTowns() { if (townsAsked || !canFetch) return; townsAsked = true;
-    fetch("town_summaries.json").then(r => r.ok ? r.json() : {}).then(x => { TOWNSUM = x || {}; if (st.sel && st.sel.town) { st.keep = true; render(); st.keep = false; } else if (peekState && peekState.target && peekState.target.kind === "p") peek(peekState.target, true); }).catch(() => { TOWNSUM = {}; }); }
+    download("town_summaries.json", x => { TOWNSUM = x; if (st.sel && st.sel.town) { st.keep = true; render(); st.keep = false; } else if (peekState && peekState.target && peekState.target.kind === "p") peek(peekState.target, true); }); }
   const nationUrl = id => WIKI + hname(id).replace(/ /g, "_");
   const placeUrl = (t, r) => (t.u || WIKI + t.name.replace(/ /g, "_")) + (r ? "#" + r.replace(/ /g, "_") : "");
   const sumOf = e => { need(e.s); return SUM[e.ti]; };  // the summary, asking for its season's texts if not here yet
@@ -1997,31 +2366,42 @@ function init(D) {
     const add = (name, kind, t, r) => PL.push({ name, kind, t, r });
     for (const t of T) if (!t.sea) { add(t.name, "t", t.name);
       for (const r of t.regions) { add(r.name, "r", t.name, r.name);
-        for (const x of r.towns || []) if (!x.nl) PL.push({ name: x.n, kind: "p", t: t.name, r: r.name, town: x.n }); } }
+        for (const x of r.towns || []) if (!x.nl) PL.push({ name: x.n, kind: "p", t: t.name, r: r.name, town: x.n, sh: x.sh }); } }
     for (const x of D.holders) if (x.group === "Imperial nations" && x.id !== "The Empire" || ["Jotun", "Druj", "Grendel", "Thule"].includes(x.id)) add(x.id, "n", x.id);
   }
   const regionCount_ = {}; for (const x of PL) if (x.kind === "r") regionCount_[x.name] = (regionCount_[x.name] || 0) + 1;
   const AMBIG = new Set(["Terunael", "Crucible", "Caeli", "Dawnguard"]);
+  const SPELT = { "Graven March": "Gravenmarch", "Glade of Shadows": "The Glen of Shadows" };  // the wiki's other spellings of a place's name (as in build.py)
   const esc_ = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/['’]/g, "['’]");
-  const PLRX = new RegExp("(?<![\\w'’-])(" + [...new Set(PL.map(x => x.name))].sort((a, b) => b.length - a.length).map(esc_).join("|") + ")(?![\\w'’-])", "g");
+  // (the character before is matched, not looked behind for: Safari before 16.4 can't, and the page wouldn't start)
+  // a land or people whose name starts "The" is mostly "the Barrens", "the Marches" in a sentence
+  const PLRX = new RegExp("(^|[^\\w'’-])(" + [...new Set(PL.map(x => x.name)), ...Object.keys(SPELT)].sort((a, b) => b.length - a.length)
+    .map(n => /^The /.test(n) && PL.some(x => x.name === n && x.kind !== "p") ? "[Tt]he " + esc_(n.slice(4)) : esc_(n)).join("|") + ")(?![\\w'’-])", "g");
+  // a person ("Abigail Ashill", "Gancio di Sarvos"), or a hall or house ("Butterfly Holt", "Reumah's Redoubt")
+  const LITTLE = /^(?:A|An|And|As|At|But|By|For|From|If|In|Into|Near|Of|On|Or|Over|Since|The|To|When|While|With|passing:)$/;
+  const elsewhere = (nm, cands, before, after) => {
+    const w = (/(\S+) $/.exec(before) || [])[1] || "";
+    if (cands.some(x => x.sh)) return /^(?:d[aei]|du|van|von|de)$/i.test(w) || (/^[A-Z][\w'’-]*$/.test(w) && !LITTLE.test(w)) || /^ (?:d[aei]|du|van|von|de) /.test(after);
+    return nm === "Redoubt" && (/^(?:Reeds|Rezia)$/.test(w) || (/^[A-Z].*['’]s$/.test(w) && !H[w.slice(0, -2)])); };
   const norm_ = s => s.replace(/’/g, "'");
   function linkify(text, e) {
     const out = document.createDocumentFragment(); if (!text) return out;
     const evT = new Set(Object.keys((e && e.pl) || {}));
     let last = 0;
     for (const m of text.matchAll(PLRX)) {
-      const nm = norm_(m[1]), cands = PL.filter(x => norm_(x.name) === nm);
+      const at = m.index + m[1].length, nm = norm_(SPELT[m[2]] || m[2]).replace(/^the /, "The "), cands = PL.filter(x => norm_(x.name) === nm);
+      if (elsewhere(nm, cands, text.slice(0, at), text.slice(at + m[2].length))) continue;
       let pick = cands.find(x => x.kind === "t") || cands.find(x => x.kind === "n")
         || cands.find(x => x.kind === "r" && evT.has(x.t)) || cands.find(x => x.kind === "p")
         || (cands.length === 1 && cands[0].kind === "r" && regionCount_[cands[0].name] === 1 && !AMBIG.has(cands[0].name) ? cands[0] : null);
       const selfName = cardSelf && (cardSelf.kind === "p" ? cardSelf.town : cardSelf.kind === "r" ? cardSelf.r : cardSelf.name);
-      if (selfName && norm_(selfName) === nm) continue;  // its own name, even where it would pick a namesake (Beoraidh the power, Beoraidh the region)
+      if (selfName && (norm_(selfName) === nm || (pick && pick.kind === "p" && norm_(selfName).startsWith(nm + " ")))) continue;  // its own name, even where it would pick a namesake (Beoraidh the power, Beoraidh the region)
       if (!pick || (cardSelf && cardSelf.kind === pick.kind && (pick.kind === "p" ? pick.town === cardSelf.town
         : pick.kind === "r" ? pick.r === cardSelf.r && pick.t === cardSelf.t : pick.name === cardSelf.name))) continue;
-      out.append(text.slice(last, m.index));
-      const b = h("button", { className: "plink", textContent: m[1], title: pick.kind === "n" ? "Show " + pick.name : pick.kind === "p" ? `${pick.town}, in ${pick.r}` : "Show " + pick.name + " on the map" });
+      out.append(text.slice(last, at));
+      const b = h("button", { className: "plink", textContent: m[2], title: pick.kind === "n" ? "Show " + pick.name : pick.kind === "p" ? `${pick.town}, in ${pick.r}` : "Show " + pick.name + " on the map" });
       b.addEventListener("click", ev => { ev.stopPropagation(); ev.preventDefault(); peek(pick); });
-      last = m.index + m[1].length;
+      last = at + m[2].length;
       const pn = /^[.,;:!?)’'"]+/.exec(text.slice(last));  // a full stop after a link never starts a line of its own
       if (pn) { out.append(h("span", { className: "nowrap" }, b, pn[0])); last += pn[0].length; } else out.append(b);
     }
@@ -2063,19 +2443,18 @@ function init(D) {
     if (target.kind === "f") fightCard(pk, target, refresh);
     else if (target.kind === "n") {
       const id = target.name, hold = nationHoldings(id);
-      pk.append(h("div", { className: "holder" }, swatch(id), h("span", { textContent: `${kindOf(id)} · ${hold.regions} region${hold.regions === 1 ? "" : "s"} in ${hold.territories} territor${hold.territories === 1 ? "y" : "ies"} in ${S[st.s]}` })));
+      pk.append(h("div", { className: "holder" }, swatch(id), h("span", { textContent: `${kindOf(id)} · ${hold.regions ? `${hold.regions} region${hold.regions === 1 ? "" : "s"} in ${hold.territories} territor${hold.territories === 1 ? "y" : "ies"}` : "No lands"} in ${S[st.s]}` })));
       pk.append(placeSummary("n:" + id, nationUrl(id), true));
       const ch = D.control.changes.filter(c => c.kind !== "status" && c.s <= st.s && (c.h === id || c.ph === id)).sort((a, c) => c.s - a.s).slice(0, 3);
       if (ch.length) { const d = cardFold(pk, "ch", `Latest gains and losses (${ch.length})`); ch.forEach(c => d.append(changeItem(c, true))); }
-      const mine = evs.filter(e => SUM[e.ti] && (SUM[e.ti].n || {})[hname(id)]);
-      cardEvents(pk, `Events in ${S[st.s]}`, mine, false, () => ({ k: "n", id: hname(id) }));
-      if (!refresh) frameNation(id); peekLine.setAttribute("d", cells.filter(c => !c.t.sea && c.hid === id).map(c => c.base.getAttribute("d")).join(""));
+      cardEvents(pk, `Events in ${S[st.s]}`, evs.filter(e => onLands(e, id) || naming(e, id)), false, () => ({ k: "n", id: hname(id) }), landsNote(id), landsCount(id));
+      if (!refresh) frameNation(id); peekLine.setAttribute("d", landsLine(id));
     } else if (target.kind === "p") {
       const t = byName[target.t], r = target.r, x = placeOf(t, r, target.town);
       pk.append(h("div", { className: "sub" }, `${KIND[x.k]} in `, h("button", { className: "plink", textContent: r, title: `Show ${r} on the map`,
         onclick: () => peek({ kind: "r", name: r, t: t.name, r }) }), `, ${t.name}`));
       const hid = holderAt(t.name, r, st.s);
-      pk.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r}: ${heldBy(hid)} in ${S[st.s]}` })));
+      pk.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${heldIn(r, hid)} in ${S[st.s]}` })));
       pk.append(townSummary(t, r, target.town, x, true));
       const evs = townEvents(x).filter(e => e.s <= st.s).sort((a, c) => c.s - a.s), later = (x.ev || []).length - evs.length;
       cardEvents(pk, `Events naming it up to ${S[st.s]}`, evs, true, () => ({ k: "r", id: t.name + "/" + r }));
@@ -2087,7 +2466,7 @@ function init(D) {
       if (r) pk.append(h("div", { className: "sub", textContent: "Region of " + t.name }));
       const hid = r ? holderAt(t.name, r, st.s) : majority(t.name, st.s);
       pk.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r ? heldBy(hid) : territoryHolder(t)} in ${S[st.s]}` })));
-      if (t.nation) pk.append(h("div", { className: "sub", textContent: (t.imperial ? "Imperial territory, " : "Outside the Empire, ") + t.nation }));
+      if (t.nation) pk.append(h("div", { className: "sub", textContent: belongs(t, r) }));
       pk.append(placeSummary(r ? `r:${t.name}/${r}` : "t:" + t.name, placeUrl(t, r), true));
       if (r) pk.append(townsOf(t, r, null, true));
       const fl = r ? fightAt(t.name, r, st.s) : t.regions.some(x => fightAt(t.name, x.name, st.s));
@@ -2095,7 +2474,8 @@ function init(D) {
         pk.append(h("div", { className: "sub", textContent: `⚔ Fighting reported in ${S[st.s]}` + (r ? "" : (fr.length === t.regions.length ? " across the territory" : " in " + andList(fr)))
           + ", " + fightFrom(t.name, fr, st.s) })); }
       if (sentAt(t.name, st.s)) pk.append(h("div", { className: "sub", textContent: "⚔ " + sentText(t.name, st.s) }));
-      if (fl || sentAt(t.name, st.s)) { needFights(); pk.append(h("div", { className: "sub" }, fightBtn(campId(st.s, t.name), fl ? `The fighting in ${t.name}` : `Why armies went to ${t.name}`))); }
+      if (quietAt(t.name, st.s)) pk.append(h("div", { className: "sub", textContent: "⚔ " + QUIET }));
+      if (fl || sentAt(t.name, st.s) || quietAt(t.name, st.s)) { needFights(); pk.append(h("div", { className: "sub" }, fightBtn(campId(st.s, t.name), fl ? `The fighting in ${t.name}` : quietAt(t.name, st.s) ? `What happened in ${t.name}` : `Why armies went to ${t.name}`))); }
       for (const { kind, x } of fightsIn(t.name, st.s, r)) pk.append(h("div", { className: "sub" }, `⚔ ${KINDNAME[kind]} here at Anvil: `, ...fightNamed(x.id, x.what, KINDNAME[kind])));
       const ctx = r ? { k: "r", id: t.name + "/" + r } : { k: "t", id: t.name };
       const here = evs.filter(e => e.pl[t.name] && (!r || e.pl[t.name].includes(r)));
@@ -2116,7 +2496,7 @@ function init(D) {
     if (!refresh || hadFocus) try { ph.focus({ preventScroll: true }); } catch (e) {}
     cardSelf = null; peekBelow();
   }
-  const peekBelow = () => { const pk = $("peek"); pk.classList.toggle("below", !pk.hidden && pk.scrollTop + pk.clientHeight < pk.scrollHeight - 40); };  // a few pixels more isn't worth a fade over the last button
+  const peekBelow = () => { const pk = $("peek"); pk.classList.toggle("below", !pk.hidden && pk.scrollTop + pk.clientHeight < pk.scrollHeight - 12); };  // a few pixels more isn't worth a fade over the last button
   $("peek").addEventListener("scroll", peekBelow, { passive: true }); $("peek").addEventListener("toggle", peekBelow, true); addEventListener("resize", peekBelow);
   const cardName = tg => tg.kind === "p" ? tg.town : tg.kind === "r" ? tg.r : tg.kind === "f" ? fightTitle(tg.name, tg.label || "Fighting") : tg.name;
   // a battle's, skirmish's or campaign's card: what it was, who fought, why, how it went and what it changed (written by
@@ -2126,10 +2506,10 @@ function init(D) {
     const id = target.name, f = fightOf(id), sum = FIGHTSUM && FIGHTSUM[id];
     if (!f) { pk.append(h("div", { className: "empty", textContent: BATTLES[id.split("|")[1]] ? "This isn't listed any more." : "Loading…" })); peekLine.setAttribute("d", ""); return; }
     const meta = [KINDNAME[f.kind], f.season];
-    if (f.kind === "b" && f.day) meta.push(f.day);
+    if (f.kind === "b" && f.day) meta.push(dayOf(f.day));
     if (f.kind === "k") { if (f.day) meta.push(f.day + (f.time ? " " + f.time : "")); if (f.n) meta.push(f.n + " people"); }
-    pk.append(h("div", { className: "sub" }, ...meta.flatMap((m, i) => [i ? " " : "", h("span", { className: "nowrap", textContent: (i ? "· " : "") + m })]),  // a wrapped line starts with its "·", none left dangling
-      sum && sum.r ? h("span", { className: "tag fres" + resultClass(sum.r), textContent: fightResult(sum.r, f.s, f.kind) }) : ""));
+    pk.append(h("div", { className: "sub facts" }, h("div", {}, ...meta.flatMap(m => [h("span", { textContent: m }), " "]),
+      sum && sum.r ? h("span", { className: "tag fres" + resultClass(sum.r), textContent: fightResult(sum.r, f.s, f.kind) }) : "")));
     // the name it has in the season's list (the account's title is often the Wind of War's own heading), so the card
     // plainly answers the row that was picked
     if (f.kind !== "c" && f.what) pk.append(h("div", { className: "sub fobj" }, h("b", { textContent: "Objective: " }), f.what.replace(/([^.!?])$/, "$1.")));
@@ -2148,7 +2528,7 @@ function init(D) {
       for (const [title, text] of [[offer ? "The sides" : open ? "Who's fighting" : quiet ? "Who was sent" : "Who fought", sum.w], ["Why", sum.y],
         [offer ? (r === "Not taken" ? "What happened" : "Result") : open ? "How it's going" : "How it went", sum.h], ["Aftermath", sum.a]])
         if (text) d.append(h("div", { className: "psh", textContent: title }), para("", text, { pl: {} }));
-    } else d.append(h("p", { className: "empty", textContent: FIGHTSUM ? "There's no written account of this yet; the wiki's own record is below." : "Loading the account…" }));
+    } else d.append(h("p", { className: "empty", textContent: FIGHTSUM ? "There's no written account of this yet; the wiki's own record is below." : fightsFailed ? "The written account couldn't be loaded. Trying again…" : "Loading the account…" }));
     pk.append(d);
     // the wiki's own record, under the written account
     const facts = h("div", { className: "ffacts" });
@@ -2192,10 +2572,18 @@ function init(D) {
     d.open = !!o[key]; d.addEventListener("toggle", () => { o[key] = d.open; });
     d.append(h("summary", { textContent: title })); pk.append(d); return d;
   }
-  function cardEvents(pk, title, evs, showSeason, ctxOf) {
-    const d = cardFold(pk, "ev", `${title} (${evs.length})`);
+  // an event on a nation's lands (what the map counts), or one that is about the nation wherever it happened
+  const onLands = (e, id) => Object.entries(e.pl).some(([t, rs]) => byName[t] && (rs.length ? rs.some(r => holderAt(t, r, e.s) === id) : majority(t, e.s) === id));
+  const naming = (e, id) => !!(SUM[e.ti] && (SUM[e.ti].n || {})[hname(id)]);
+  const landsCount = id => { const n = evBySeason[st.s].filter(e => onLands(e, id)).length, more = evBySeason[st.s].filter(e => !onLands(e, id) && naming(e, id)).length;
+    return more ? `${n} on its lands, ${more} elsewhere` : ""; };
+  const landsNote = id => { const a = evBySeason[st.s].filter(e => onLands(e, id)).length, all = evBySeason[st.s].filter(e => onLands(e, id) || naming(e, id)).length;
+    return all > a ? `${a} on its lands, as on the map; ${all - a} more elsewhere that ${all - a === 1 ? "tells" : "tell"} of ${hname(id)}.` : ""; };
+  function cardEvents(pk, title, evs, showSeason, ctxOf, note, count) {
+    if (!evs.length) { pk.append(h("div", { className: "empty", textContent: `No ${title.replace(/^E/, "e")}.` })); return; }
+    const d = cardFold(pk, "ev", `${title}${count ? " " : "\u00a0"}(${count || evs.length})`);
     fillOnOpen(d, () => {
-      if (!evs.length) d.append(h("div", { className: "empty", textContent: "None recorded." }));
+      if (note) d.append(h("div", { className: "crumb", textContent: note }));
       evList(d, evs.slice(0, 40), showSeason, ctxOf);
       if (evs.length > 40) d.append(h("div", { className: "empty", textContent: `${evs.length - 40} more; open it in Info for the full list.` }));
       peekBelow();
@@ -2210,12 +2598,12 @@ function init(D) {
     const tg = e.target, typing = tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName));
     if (typing) return;
     const pan = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
-    if (pan && tg === svg) { e.preventDefault(); st.x += pan[0] * vw / 5; st.y += pan[1] * vh / 5; clamp(); apply(); return; }
+    if (pan && tg === svg) { e.preventDefault(); stopGlide(); st.x += pan[0] * vw / 5; st.y += pan[1] * vh / 5; clamp(); apply(); return; }
     if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !(tg && tg.closest && tg.closest("input, select, textarea, [role=tablist], #season"))) {
       e.preventDefault(); setSeason(st.s + (e.key === "ArrowRight" ? 1 : -1)); return; }
-    if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomAt(vx + vw / 2, vy + vh / 2, 1.25); }
-    else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomAt(vx + vw / 2, vy + vh / 2, 1 / 1.25); }
-    else if (e.key === "0") { e.preventDefault(); st.k = 1; st.x = 0; st.y = 0; apply(); }
+    if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomMid(1.25); }
+    else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomMid(1 / 1.25); }
+    else if (e.key === "0") { e.preventDefault(); goHome(); }
     else if (e.key === "[" || e.key === "]") { e.preventDefault(); setSeason(st.s + (e.key === "]" ? 1 : -1)); }
     else if (e.key === "/") { e.preventDefault(); if (phone()) { closeMenus(); top.classList.add("find"); $("ph-search").setAttribute("aria-expanded", true); } q.focus(); }
   });
@@ -2270,7 +2658,7 @@ function init(D) {
 
   // a feature such as the Great Sinkhole: it replaces whatever was open (an event, a card), so the sheet's title, the
   // panel and the address all name it
-  function selectFeature(f, fromMap) { fresh("f:" + f.name); endPeek(false); st.feat = f; st.sel = null; st.iso = null; st.ev = null; st.back = []; st.tab = "place";
+  function selectFeature(f, fromMap) { fresh("f:" + f.name); endPeek(false); st.feat = f; st.sel = null; st.iso = null; st.ev = null; st.back = []; st.left = null; st.tab = "place";
     if (phone() && !fromMap) st.sheet = st.sheet === "full" ? "full" : "half"; render(); }
   function panelFeature(b, f) {
     b.append(h("div", { className: "crumb" }, h("button", { textContent: "Season overview", onclick: () => { st.feat = null; st.ev = null; render(); } })),
@@ -2288,7 +2676,7 @@ function init(D) {
   function openEvent(e, keepSeason) { fresh("e:" + e.ti);
     endPeek(false); leaveList();
     if (!keepSeason) { st.s = e.s; range.value = e.s; }
-    st.sel = null; st.iso = null; st.feat = null; st.back = []; st.ev = e; st.tab = "place";
+    st.sel = null; st.iso = null; st.feat = null; st.back = []; st.left = null; st.ev = e; st.tab = "place";
     if (phone()) st.sheet = st.sheet === "full" ? "full" : "half";
     render();
     const bs = Object.keys(e.pl).map(t => byName[t] && byName[t].bbox).filter(Boolean);
@@ -2340,7 +2728,7 @@ function init(D) {
           battleFolds(at);  // the battles and skirmishes on offer at this Anvil, and how they went
         } else d.append(para("", ssum.s, { pl: {} }));
         d.append(h("div", { className: "src", textContent: "Pre-Anvil and At Anvil written by AI from the season's events; battles and skirmishes from the wiki's own lists." })); b.append(d); }
-      b.append(h("div", { className: "crumb", textContent: `${all.length} located event${all.length === 1 ? "" : "s"} this season. Click a territory or region for its story.` }));
+      b.append(h("div", { className: "crumb", textContent: `${all.length} event${all.length === 1 ? "" : "s"} on the map this season. ${CLICK} a territory or region for its story.` }));
       for (const br of D.breaks || []) if (br.i === st.s) b.append(h("div", { className: "callout" }, h("b", { textContent: "Covid break" }), br.note));
       const ch = D.control.changes.filter(c => c.s === st.s && c.kind !== "status");
       const fold = (key, title, n, fill) => { const d = h("details", { className: "hist" }), o = ps().open; d.open = !!o[key];
@@ -2369,11 +2757,9 @@ function init(D) {
         h("h2", { textContent: hname(st.iso) }), h("div", { className: "holder" }, swatch(st.iso), h("span", { textContent: kindOf(st.iso) })));
       b.append(placeSummary("n:" + st.iso, nationUrl(st.iso)));
       const ch = D.control.changes.filter(c => c.kind !== "status" && (c.h === st.iso || c.ph === st.iso)).sort((a, c) => c.s - a.s);
-      const id = st.iso, mine = e => Object.entries(e.pl).some(([t, rs]) => byName[t] && (rs.length ? rs.some(r => holderAt(t, r, e.s) === id) : majority(t, e.s) === id));
-      const named = e => !!(SUM[e.ti] && (SUM[e.ti].n || {})[hname(id)]);
-      const evs = D.events.filter(e => e.s <= st.s && (mine(e) || named(e)));
+      const id = st.iso, evs = D.events.filter(e => e.s <= st.s && (onLands(e, id) || naming(e, id)));
       seasonAndHistory(b, ch.filter(c => c.s === st.s), evs.filter(e => e.s === st.s), ch.filter(c => c.s < st.s),
-        evs.filter(e => e.s < st.s).sort((a, c) => c.s - a.s), ch.filter(c => c.s > st.s).length, true, () => ({ k: "n", id: hname(id) }), () => nationDetail(b, true), true);
+        evs.filter(e => e.s < st.s).sort((a, c) => c.s - a.s), ch.filter(c => c.s > st.s).length, true, () => ({ k: "n", id: hname(id) }), () => nationDetail(b, true), true, null, landsNote(id), landsCount(id));
       return;
     }
     const t = byName[st.sel.t], r = st.sel.r;
@@ -2385,7 +2771,7 @@ function init(D) {
     b.append(crumb, h("h2", { textContent: r || t.name }));
     const hid = r ? holderAt(t.name, r, st.s) : majority(t.name, st.s);
     b.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r ? heldBy(hid) : territoryHolder(t)} in ${S[st.s]}` })));
-    if (t.nation) b.append(h("div", { className: "crumb", textContent: (t.imperial ? "Imperial territory, " : "Outside the Empire, ") + t.nation }));
+    if (t.nation) b.append(h("div", { className: "crumb", textContent: belongs(t, r) }));
     if (t.approx) b.append(h("div", { className: "callout" }, h("b", { textContent: "Approximate outline" }), t.note || ""));
     if (r && !t.approx) { const rr = t.regions.find(x => x.name === r); if (rr && rr.placed !== "label") b.append(h("div", { className: "unsure", textContent: "Position on the map is a rough guess: no label was found for this region on the wiki's map." })); }
     // laid out like a nation's page: summary (with its wiki link), In <season>, then its lands (regions, towns,
@@ -2396,7 +2782,8 @@ function init(D) {
     const lead = () => {  // this season's fighting and armies, at the top of In <season>
       const fr = r ? [[r, fightAt(t.name, r, st.s)]] : t.regions.map(x => [x.name, fightAt(t.name, x.name, st.s)]);
       const fl = fr.filter(x => x[1]);
-      if (fl.length || sentAt(t.name, st.s)) needFights();
+      if (fl.length || sentAt(t.name, st.s) || quietAt(t.name, st.s)) needFights();
+      if (quietAt(t.name, st.s)) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ " + QUIET }), h("div", { className: "flist" }, fightBtn(campId(st.s, t.name), "What happened"))));
       if (fl.length) b.append(h("div", { className: "callout" }, h("b", { textContent: "⚔ Fighting reported in " + S[st.s] }),
         (r ? "" : (fl.length === t.regions.length ? "Across the territory" : "In " + andList(fl.map(x => x[0]))) + ", ") + (r ? cap1 : x => x)(fightFrom(t.name, fl.map(x => x[0]), st.s)),
         h("div", { className: "flist" }, fightBtn(campId(st.s, t.name), "What happened"))));
@@ -2440,7 +2827,7 @@ function init(D) {
       h("button", { textContent: t.name, onclick: () => select(t.name, "") }), " › ", h("button", { textContent: r, onclick: () => select(t.name, r) })));
     b.append(h("h2", { textContent: n }), h("div", { className: "crumb", textContent: `${KIND[x.k]} in ${r}, ${t.name}` }));
     const hid = holderAt(t.name, r, st.s);
-    b.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${r}: ${heldBy(hid)} in ${S[st.s]}` })));
+    b.append(h("div", { className: "holder" }, swatch(hid), h("span", { textContent: `${heldIn(r, hid)} in ${S[st.s]}` })));
     b.append(townSummary(t, r, n, x));
     const all = townEvents(x);
     seasonAndHistory(b, [], all.filter(e => e.s === st.s), [], all.filter(e => e.s < st.s).sort((a, c) => c.s - a.s),
@@ -2452,7 +2839,7 @@ function init(D) {
   // what happened in the chosen season, then everything before it in a fold-out box
   // what happened in the chosen season (its own filter), then everything before it (another filter) in a fold
   // between: what goes after the season's part (a nation's lands)
-  function seasonAndHistory(b, chNow, evNowAll, chBefore, evBeforeAll, later, withPlace, ctxOf = () => null, between = null, gains = false, lead = null) {
+  function seasonAndHistory(b, chNow, evNowAll, chBefore, evBeforeAll, later, withPlace, ctxOf = () => null, between = null, gains = false, lead = null, note = "", count = "") {
     const P = ps(), evNow = evNowAll.filter(e => P.types.has(e.ty)), evBefore = evBeforeAll.filter(e => P.htypes.has(e.ty));
     const chips = (set, tag, label) => h("div", { className: "evtypes" }, h("div", { className: "psh", textContent: label }), typeChips(set, tag));
     const fold = (box, key, title, cls = "hist") => { const d = h("details", { className: cls }); d.open = !!P.open[key];  // closed until opened, then as you left it
@@ -2460,10 +2847,11 @@ function init(D) {
     b.append(h("h3", { textContent: `In ${S[st.s]}` })); if (lead) lead();
     // with no events at all there is nothing to fold or filter: one line says so
     if (!evNowAll.length) b.append(h("div", { className: "empty", textContent: chNow.length ? "No events this season." : "No events or changes of control this season." }));
-    else { const ef = fold(b, "ev", `Events (${evNow.length < evNowAll.length ? `${evNow.length} of ${evNowAll.length}` : evNow.length})`);
+    else { const ef = fold(b, "ev", `Events (${evNow.length < evNowAll.length ? `${evNow.length} of ${evNowAll.length}` : count || evNow.length})`);
       fillOnOpen(ef, () => {
         // filters only where there is a choice: events of more than one type (or a type already switched off)
         if (new Set(evNowAll.map(e => e.ty)).size > 1 || P.types.size < types.length) ef.append(chips(P.types, "now", "Show event types"));
+        if (note) ef.append(h("div", { className: "crumb", textContent: note }));
         if (!evNow.length) noMatch(ef, P.types, "now");
         evList(ef, evNow, false, ctxOf);
       });
@@ -2489,7 +2877,8 @@ function init(D) {
     const d = h("div", { className: "chg" });
     const where = c.r ? `${c.r}${withPlace ? ", " + c.t : ""}` : (withPlace ? c.t : "Whole territory");
     const head = h("div", {}, c.s === st.s ? S[c.s] : h("button", { className: "linkish", textContent: S[c.s], onclick: () => setSeason(c.s) }), ` · ${where} → `, h("b", { textContent: hname(c.h) }));
-    if (c.note) { const nd = h("div", { className: c.conf === "low" ? "unsure" : "" }); nd.append(linkify(c.note + (c.conf === "low" ? " (uncertain)" : ""), { pl: { [c.t]: c.r ? [c.r] : [] } })); d.append(head, nd); }
+    const note = (c.note || "").replace(/^Territory-level only: (.)/, (_, a) => a.toUpperCase());  // (a label for whoever keeps the records)
+    if (note) { const nd = h("div", { className: c.conf === "low" ? "unsure" : "" }); nd.append(linkify(note + (c.conf === "low" ? " (uncertain)" : ""), { pl: { [c.t]: c.r ? [c.r] : [] } })); d.append(head, nd); }
     else d.append(head);
     if (c.u) d.append(h("a", { href: c.u, target: "_blank", rel: "noopener", textContent: c.src, style: "font-size:.85rem" }));
     return d;
@@ -2501,6 +2890,7 @@ function init(D) {
         const held = parts.filter(r => holderAt(t.name, r, st.s) === st.iso); if (held.length) mine.push([t, held, parts.length]); }
       const b = h("div", { className: own ? "natlands" : "natdetail" });
       const total = mine.reduce((k, m) => k + m[1].length, 0);
+      if (!total) { box.append(...(own ? [h("h3", { textContent: `Lands in ${S[st.s]}` })] : []), h("div", { className: "empty", textContent: `No lands in ${S[st.s]}.` })); return; }
       const line = `${total} region${total === 1 ? "" : "s"} in ${mine.length} territor${mine.length === 1 ? "y" : "ies"} in ${S[st.s]}`;
       if (own && phone()) {  // on a phone: the count stays in view, the list folds
         box.append(h("h3", { textContent: `Lands in ${S[st.s]}` }), h("div", { className: "crumb", textContent: line.replace(` in ${S[st.s]}`, "") }));
@@ -2510,7 +2900,6 @@ function init(D) {
         box.append(b);
         b.append(h("div", { className: "crumb", textContent: own ? line.replace(` in ${S[st.s]}`, "") : line }));
       }
-      if (!mine.length) b.append(h("div", { className: "empty", textContent: "Holds nothing in " + S[st.s] + "." }));
       for (const [t, held, of] of mine.sort((a, c) => c[1].length - a[1].length || a[0].name.localeCompare(c[0].name))) {
         const row = h("button", { className: "row", onclick: () => { if (st.fromList) st.labOverride = "regions"; select(t.name, ""); focusOn(t); } },
           h("span", { className: "grow", textContent: t.name }),
@@ -2521,7 +2910,8 @@ function init(D) {
     }
   }
   function panelHolders(b) {
-    b.append(h("h2", { textContent: "Nations in " + S[st.s] }), h("div", { className: "crumb", textContent: "Click a nation, or with Labels set to Nations click the map, to outline its lands and see what it holds. Solid colours are Imperial nations; hatched colours are powers outside the Empire. The map moves to show all of a nation's land." }));
+    if (!phone()) b.append(h("h2", { textContent: "Nations in " + S[st.s] }));  // (the sheet's own title says it on a phone)
+    b.append(h("div", { className: "crumb", textContent: CLICK + " a nation to see its lands. " + (cbOn ? "Colours and patterns tell them apart." : "Solid colours are Imperial; hatched are not.") }));
     const n = {}; for (const t of T) { if (t.sea) continue; const parts = t.regions.length ? t.regions.map(r => r.name) : [""]; for (const r of parts) { const x = holderAt(t.name, r, st.s); n[x] = (n[x] || 0) + 1; } }
     for (const g of ["Imperial nations", "Barbarian powers", "Others"]) {
       const hs = D.holders.filter(x => x.group === g && n[x.id]); if (!hs.length) continue;
@@ -2532,7 +2922,7 @@ function init(D) {
       b.append(box); }
   }
   function panelHistory(b) {
-    b.append(h("h2", { textContent: "Before " + S[0] }), h("div", { className: "crumb", textContent: "Dated statements from territory pages and recorded changes of control before play began." }));
+    b.append(h("h2", { textContent: "Before " + S[0] }), h("div", { className: "crumb", style: "margin-bottom: 8px", textContent: "Dated statements from territory pages and recorded changes of control before play began." }));
     if (!D.history.length) b.append(h("div", { className: "empty", textContent: "No dated entries." }));
     for (const x of D.history) { const d = h("div", { className: "ev" });
       d.append(h("div", { className: "meta" }, h("span", { className: "tag", textContent: x.y < 0 ? `${-x.y} BE` : `${x.y}YE` }), h("button", { className: "plink", textContent: x.t, onclick: ev => { ev.stopPropagation(); peek({ kind: "t", name: x.t, t: x.t }); } })));
@@ -2543,7 +2933,7 @@ function init(D) {
   const hist = $("hist"); const counts = S.map((_, i) => evBySeason[i].length), max = Math.max(...counts, 1);
   const bars = [], years = $("years");
   hist.style.gridTemplateColumns = years.style.gridTemplateColumns = `repeat(${S.length}, minmax(0, 1fr))`;
-  S.forEach((s, i) => { const b = h("button", { title: `${s}: ${counts[i]} located event${counts[i] === 1 ? "" : "s"}`, onclick: () => setSeason(i) }); b.setAttribute("aria-label", b.title);
+  S.forEach((s, i) => { const b = h("button", { title: `${s}: ${counts[i]} event${counts[i] === 1 ? "" : "s"} on the map`, onclick: () => setSeason(i) }); b.setAttribute("aria-label", b.title);
     b.style.height = Math.max(7, counts[i] / max * 100) + "%"; hist.append(b); bars.push(b);
     if (i === 0 || S[i - 1].slice(0, 3) !== s.slice(0, 3)) { let n = 1; while (i + n < S.length && S[i + n].slice(0, 3) === s.slice(0, 3)) n++;
       const y = h("span"); y.dataset.full = n > 1 ? s.slice(0, 5) : ""; y.dataset.short = n > 1 ? s.slice(0, 3) : ""; y.dataset.k = years.children.length;
@@ -2583,11 +2973,11 @@ function init(D) {
   document.addEventListener("click", e => { if (!spick.hidden && !spick.contains(e.target) && !nowEl.contains(e.target)) seasonPicker(false); }, true);
   const phoneNow = () => { if (phone()) { nowEl.setAttribute("role", "button"); nowEl.tabIndex = 0; nowEl.setAttribute("aria-haspopup", "listbox"); nowEl.setAttribute("aria-label", "Season: " + S[st.s] + ". Choose another"); }
     else { nowEl.removeAttribute("role"); nowEl.removeAttribute("tabindex"); nowEl.removeAttribute("aria-haspopup"); nowEl.removeAttribute("aria-label"); if (!spick.hidden) seasonPicker(false); } };
-  function setSeason(i) { st.s = Math.max(0, Math.min(last, i)); range.value = st.s; render(); announceSeason(); }
+  function setSeason(i) { st.s = Math.max(0, Math.min(last, i)); range.value = st.s; const keep = st.keep; st.keep = keep || st.tab === "holders"; render(); st.keep = keep; if (st.tab === "holders") scrollToNation(); announceSeason(); }
   // screen readers hear the season once the timeline settles (not on every step of a drag, nor while playing)
   let annT = 0;
   const announce = (text, wait = 0) => { clearTimeout(annT); annT = setTimeout(() => { $("announce").textContent = text; }, wait); };
-  const announceSeason = () => { if (!st.playing) announce(`${S[st.s]}: ${evBySeason[st.s].length} located event${evBySeason[st.s].length === 1 ? "" : "s"}`, 700); };
+  const announceSeason = () => { if (!st.playing) announce(`${S[st.s]}: ${evBySeason[st.s].length} event${evBySeason[st.s].length === 1 ? "" : "s"} on the map`, 700); };
   $("prev").onclick = () => setSeason(st.s - 1); $("next").onclick = () => setSeason(st.s + 1);
   // the button says what it does next, to the eye and to screen readers alike (its symbol is hidden from them)
   const playLabel = () => { $("play").innerHTML = st.playing ? '<span aria-hidden="true">❚❚ </span>Pause' : '<span aria-hidden="true">▶ </span>Play'; };
@@ -2603,7 +2993,7 @@ function init(D) {
     if (!id || id === "unknown") return;
     if (from === "list") { st.fromList = true; st.labOverride = "territories"; } else leaveList();
     if (st.iso !== id) fresh("n:" + id);
-    st.iso = st.iso === id && st.isoFrom === from ? null : id; st.isoFrom = from; st.sel = null; st.feat = null; st.ev = null; st.back = [];
+    st.iso = st.iso === id && st.isoFrom === from ? null : id; st.isoFrom = from; st.sel = null; st.feat = null; st.ev = null; st.back = []; st.left = null;
     if (!st.iso) leaveList();
     if (from === "map" || from === "key") { st.tab = "place"; }  // the map opens things in the Info tab
     else { st.keep = st.keep || st.tab === "holders"; st.tab = "holders"; }  // the list never jumps: same order, same scroll
@@ -2625,13 +3015,23 @@ function init(D) {
   themeBtns();
   $("show-cb").onchange = e => { cbOn = e.target.checked; document.documentElement.toggleAttribute("data-cb", cbOn); try { localStorage.setItem("atlas.cb", cbOn ? "1" : "0"); } catch (x) {} nkSeason = -1; st.keep = true; render(); st.keep = false; };  // the panel stays where it was
   $("show-fight").onchange = e => { st.fight = e.target.checked; frontiers(); paint(); };
-  for (const [id, tab] of [["tab-place", "place"], ["tab-holders", "holders"], ["tab-history", "history"]]) $(id).onclick = () => { if (phone() && st.sheet === "closed") st.sheet = "half"; if (tab !== st.tab) { st.iso = null; if (tab !== "place") st.sel = null; st.back = []; leaveList(); } st.tab = tab; render(); };
+  // Info keeps its place while you look at another tab (st.left), until you pick something there
+  for (const [id, tab] of [["tab-place", "place"], ["tab-holders", "holders"], ["tab-history", "history"]]) $(id).onclick = () => {
+    const up = phone() && st.sheet === "closed", was = up ? showing(inView().box, true) : 0; if (up) st.sheet = "half";
+    let top = 0;
+    if (tab !== st.tab) {
+      if (st.tab === "place") st.left = { sel: st.sel, iso: st.iso, back: st.back, top: $("pbody").scrollTop };
+      st.iso = null; if (tab !== "place") st.sel = null; st.back = []; leaveList();
+      if (tab === "place" && st.left) { st.sel = st.left.sel; st.iso = st.left.iso; st.isoFrom = "map"; st.back = st.left.back; top = st.left.top; st.left = null; } }
+    st.tab = tab; render(); if (top) $("pbody").scrollTop = top; if (up) bringBack(was); };
+  document.querySelector(".tabs").addEventListener("keydown", e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault();
+    const ts = [...e.currentTarget.children], t = ts[(ts.indexOf(document.activeElement) + d + ts.length) % ts.length]; t.focus(); t.click(); });
   const q = $("q"), res = $("results");
-  const index = []; for (const t of T) { if (t.sea) continue; index.push({ label: t.name, sub: "Territory", place: true, go: () => { select(t.name, ""); focusOn(t); } });
+  const index = []; for (const t of T) { if (t.sea) continue; index.push({ label: t.name, sub: "Territory", place: true, big: true, go: () => { select(t.name, ""); focusOn(t); } });
     for (const r of t.regions) index.push({ label: r.name, sub: "Region of " + t.name, place: true, go: () => { select(t.name, r.name); focusOn(t); } }); }
   for (const x of D.holders) if (!/^(Unknown|Uncontrolled)$/i.test(x.id) && cells.some(c => !c.t.sea))
-    index.push({ label: x.name, sub: x.group === "Imperial nations" ? "Imperial nation" : x.group === "Barbarian powers" ? "Barbarian power" : "Power", place: true,
-      go: () => { st.iso = null; pickNation(x.id, "key"); if (phone()) { st.sheet = st.sheet === "full" ? "full" : "half"; render(); } } });
+    index.push({ label: x.name, sub: x.group === "Imperial nations" ? "Imperial nation" : x.group === "Barbarian powers" ? "Barbarian power" : "Power", place: true, big: true,
+      go: () => { st.iso = null; if (phone() && st.sheet !== "full") setSheet("half"); pickNation(x.id, "key"); } });
   // towns and landmarks, each with its region and territory (one name can be in several places). Named rivers and lakes
   // are among the landmarks (mapbuilder/water.py takes their places from them), so they're found here too; pairing a
   // river's names with all of its places instead would put the Gancio in Withy, where the River of Sighs runs. Each opens
@@ -2643,6 +3043,39 @@ function init(D) {
       index.push({ label: x.n, sub: `${KIND[x.k] || "Place"} in ${r.name}, ${t.name}`, place: true,
         go: () => { select(t.name, r.name, false, false, x.n); focusOn(t); } }); } }
   D.events.forEach(e => index.push({ label: e.ti, sub: `${e.ty}, ${S[e.s]}`, go: () => openEvent(e) }));
+  // each season, and each battle, skirmish and campaign (their names and details arrive after the page, so they're
+  // gathered when someone starts a search)
+  const toSeason = i => { endPeek(false); leaveList(); st.sel = null; st.iso = null; st.feat = null; st.ev = null; st.back = []; st.tab = "place"; setSeason(i); };
+  S.forEach((x, i) => index.push({ label: x, sub: "Season", place: true, big: true, go: () => { toSeason(i); if (phone()) setSheet("half"); } }));
+  let fightIndex = [], fightsFrom = null;
+  const fights = () => { needFights(); if (fightsFrom && fightsFrom[0] === BATTLES && fightsFrom[1] === FIGHTSUM) return fightIndex; fightsFrom = [BATTLES, FIGHTSUM]; fightIndex = [];
+    // what: the objective, as the season's list names a battle; shown, and searched, when its account has another name
+    const add = (id, s, name, where, what) => fightIndex.push({ label: name, sub: `${KINDNAME[id[0]]}${where ? " in " + where : ""}, ${S[s]}${what && what !== name ? ". " + what : ""}`, also: what && what !== name ? plain(what) : "", go: () => { toSeason(s); peek({ kind: "f", name: id, label: name }); } });
+    S.forEach((x, s) => { for (const k of ["b", "k"]) for (const f of (BATTLES[x] || {})[k] || []) add(f.id, s, fightTitle(f.id, f.what || KINDNAME[k]), f.where, f.what); });
+    for (const id in FIGHTSUM || {}) if (id[0] === "c") { const [, x, t] = id.split("|"), s = S.indexOf(x); if (s >= 0 && byName[t]) add(id, s, FIGHTSUM[id].t || "Fighting in " + t, t); }
+    return fightIndex; };
+  // how well a row answers what was typed: 0 its whole name, 1 the start of one of its words, 2 inside a word,
+  // 3 every word typed is somewhere in its name or details ("Madruga battle", "autumn 385"); null, not at all
+  const plain = x => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’]/g, "");
+  const rank = (x, v, words) => { const l = x.pl ||= plain(x.label), i = l.indexOf(v);
+    if (l === v || l === "the " + v) return 0;
+    if (i >= 0) { for (let j = i; j >= 0; j = l.indexOf(v, j + 1)) if (!j || !/[a-z0-9]/.test(l[j - 1])) return 1; return 2; }
+    if (x.also && (" " + x.also).includes(" " + v)) return 3;
+    const all = x.pa ||= " " + l + " " + plain(x.sub); return words.length > 1 && words.every(w => all.includes(" " + w) || (/^\d/.test(w) && all.includes(w))) ? 3 : null; };
+  // letters to change to turn one word into the other (swapped neighbours count once), giving up past `most`
+  const apart = (a, b, most) => { if (Math.abs(a.length - b.length) > most) return most + 1; let p2, p1 = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) { const row = [i]; for (let j = 1; j <= b.length; j++) { row[j] = Math.min(p1[j] + 1, row[j - 1] + 1, p1[j - 1] + (a[i - 1] !== b[j - 1]));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], p2[j - 2] + 1); }
+      if (Math.min(...row) > most) return most + 1; p2 = p1; p1 = row; } return p1[b.length]; };
+  function find(typed) { const v = plain(typed.trim()), words = v.split(/\s+/), hits = [];
+    for (const x of [...index, ...fights()]) { const k = rank(x, v, words); if (k !== null) hits.push([k, x]); }
+    // names that start with it before names that only contain it; places and nations before events and fights
+    const by = ([k, x]) => [k > 1, !x.place, k, !x.big, k < 3 ? x.pl.indexOf(v) : 0, x.label.length];
+    if (hits.length) return { hits: hits.map(q => [by(q), q[1]]).sort((a, b) => { for (let i = 0; i < 6; i++) if (a[0][i] !== b[0][i]) return a[0][i] - b[0][i]; return 0; }).slice(0, 14).map(q => q[1]) };
+    if (v.length < 4) return { hits: [] };
+    const most = v.length < 7 ? 1 : 2, near = [];  // nothing: a slip of the keys, perhaps
+    for (const x of index) if (x.place) { const k = Math.min(...[x.pl, ...x.pl.split(" ").filter(w => w.length > 3)].map(w => apart(v, w, most))); if (k <= most) near.push([k, x]); }
+    return { near: true, hits: near.sort((a, b) => a[0] - b[0] || !a[1].big - !b[1].big || a[1].label.length - b[1].label.length).slice(0, 5).map(q => q[1]) }; }
   // results: places before events, best match first; ↑/↓ move, Enter opens (the first result if none is picked), Esc closes
   res.setAttribute("role", "listbox"); q.setAttribute("aria-controls", "results"); q.setAttribute("aria-autocomplete", "list");
   let resAt = -1;
@@ -2650,13 +3083,13 @@ function init(D) {
   const markRes = i => { const xs = resItems(); resAt = xs.length ? (i + xs.length) % xs.length : -1;
     xs.forEach((b, j) => { b.classList.toggle("act", j === resAt); b.setAttribute("aria-selected", j === resAt); });
     if (resAt >= 0) { xs[resAt].scrollIntoView({ block: "nearest" }); q.setAttribute("aria-activedescendant", xs[resAt].id); } else q.removeAttribute("aria-activedescendant"); };
+  q.addEventListener("focus", needFights);
   q.addEventListener("input", () => { const v = q.value.trim().toLowerCase(); res.innerHTML = ""; resAt = -1; q.removeAttribute("aria-activedescendant"); if (v.length < 2) { res.hidden = true; return; }
-    const hits = index.filter(x => x.label.toLowerCase().includes(v)).sort((a, b) => (!a.place - !b.place) || (b.label.toLowerCase() === v) - (a.label.toLowerCase() === v)
-      || a.label.toLowerCase().indexOf(v) - b.label.toLowerCase().indexOf(v) || a.label.length - b.label.length).slice(0, 14);
-    if (!hits.length) res.append(h("div", { className: "empty", textContent: "No place or event matches.", style: "padding:6px 8px" }));
-    hits.forEach((x, i) => { const b = h("button", { id: "res" + i, onclick: () => { res.hidden = true; q.value = ""; closeMenus(); x.go(); announce(`Opened ${x.label}, ${x.sub}`); } }, x.label, h("small", { textContent: x.sub }));
+    const { hits, near } = find(v);
+    if (!hits.length || near) res.append(h("div", { className: "empty", textContent: hits.length ? "Nothing by that name. Did you mean:" : "No place, event or battle matches.", style: "padding:6px 8px" }));
+    hits.forEach((x, i) => { const b = h("button", { id: "res" + i, onclick: () => { res.hidden = true; q.value = ""; closeMenus(); leaveList(); x.go(); announce(`Opened ${x.label}, ${x.sub}`); } }, x.label, h("small", { textContent: x.sub }));
       b.setAttribute("role", "option"); b.setAttribute("aria-selected", false); b.tabIndex = -1; res.append(b); });
-    announce(hits.length ? `${hits.length} result${hits.length === 1 ? "" : "s"}` : "No place or event matches", 500);
+    announce(near && hits.length ? `Nothing by that name. ${hits.length} similar` : hits.length ? `${hits.length} result${hits.length === 1 ? "" : "s"}` : "No place, event or battle matches", 500);
     res.hidden = false; });
   q.addEventListener("keydown", e => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (res.hidden) return; e.preventDefault(); markRes(resAt < 0 && e.key === "ArrowUp" ? -1 : resAt + (e.key === "ArrowDown" ? 1 : -1)); }
@@ -2667,12 +3100,18 @@ function init(D) {
   // the nation colour key: every power holding land this season, by group; click one to open it
   const nk = $("nk"); let nkSeason = -1;
   const nkBelow = () => nk.classList.toggle("below", nk.scrollTop + nk.clientHeight < nk.scrollHeight - 4);
-  nk.addEventListener("scroll", nkBelow, { passive: true }); addEventListener("resize", nkBelow); $("nkey").addEventListener("toggle", nkBelow);
-  try { $("nkey").open = innerWidth > 700; } catch (e) {}
+  // on a phone the list ends above the info sheet, so its last rows can be scrolled to
+  const nkFit = () => { const wrap = $("mapwrap");
+    if (phone() && wrap.classList.contains("keys-open")) { const m = wrap.getBoundingClientRect(), s = restingRect($("panel")), side = s.left > m.left + m.width / 4;
+      nk.style.setProperty("--room", Math.max(72, Math.round((side ? m.bottom : Math.min(m.bottom, s.top)) - nk.getBoundingClientRect().top - 14)) + "px"); }
+    else nk.style.removeProperty("--room");
+    nkBelow(); };
+  nk.addEventListener("scroll", nkBelow, { passive: true }); addEventListener("resize", nkFit); $("nkey").addEventListener("toggle", nkFit);
+  try { $("nkey").open = innerWidth > 860; } catch (e) {}
   // the key's list height: dragged with the grip (desktop), remembered in this browser, double-click resets
   { const grip = $("nkgrip"), keyEl = document.querySelector(".keys");
     const room = () => keyEl.getBoundingClientRect().bottom - nk.getBoundingClientRect().top - 16;  // down to the map's foot
-    const setH = hh => { hh = Math.max(90, Math.min(room(), hh)); nk.style.maxHeight = hh + "px"; nkBelow(); try { localStorage.setItem("atlas.keyH", Math.round(hh)); } catch (e) {} };
+    const setH = hh => { hh = Math.max(90, Math.min(room(), hh)); nk.style.maxHeight = hh + "px"; grip.setAttribute("aria-valuenow", Math.round(hh)); nkBelow(); try { localStorage.setItem("atlas.keyH", Math.round(hh)); } catch (e) {} };
     try { const saved = +localStorage.getItem("atlas.keyH"); if (saved > 0) nk.style.maxHeight = saved + "px"; } catch (e) {}
     let y0 = null, h0 = 0;
     grip.addEventListener("pointerdown", e => { e.preventDefault(); y0 = e.clientY; h0 = nk.getBoundingClientRect().height; grip.classList.add("on"); grip.setPointerCapture(e.pointerId); });
@@ -2686,16 +3125,17 @@ function init(D) {
     const n = {}; for (const t of T) { if (t.sea) continue; for (const r of (t.regions.length ? t.regions.map(x => x.name) : [""])) { const x = holderAt(t.name, r, st.s); n[x] = (n[x] || 0) + 1; } }
     for (const g of ["Imperial nations", "Barbarian powers", "Others"]) {
       const hs = D.holders.filter(x => x.group === g && n[x.id]).sort((a, c) => n[c.id] - n[a.id]); if (!hs.length) continue;
-      nk.append(h("div", { className: "nkg", textContent: g === "Others" ? "Neutral and others" : g }));
+      nk.append(h("div", { className: "nkg" }, h("span", { textContent: g === "Others" ? "Neutral and others" : g }), nk.firstChild ? "" : h("span", { textContent: "Regions" })));
       for (const x of hs) nk.append(h("button", { title: `${x.name}: ${n[x.id]} region${n[x.id] === 1 ? "" : "s"}`, onclick: () => { leaveList(); pickNation(x.id, "key");
         if (phone()) { $("mapwrap").classList.remove("keys-open"); $("ph-key").setAttribute("aria-expanded", false); } } },
         swatch(x.id), h("span", { textContent: x.name }), h("small", { className: "nkn", textContent: n[x.id], ariaHidden: "true" })));
     }
     // the map itself: known waters, and what lies beyond the wiki's map
     nk.append(h("div", { className: "nkg", textContent: "The map" }));
+    nk.append(h("div", { className: "nkrow" }, h("span", { className: "nkc", textContent: "3" }), h("span", { textContent: "Events there this season" })));
     for (const [cls, name, tip] of [["sea", "Sea", "The seas and lakes the wiki maps"], ["far", "Lands beyond the Empire", "Coastlines traced from a community map; approximate"], ["void", "Beyond the map", "Not charted"]])
       nk.append(h("div", { className: "nkrow", title: tip }, h("span", { className: "sw " + cls }), h("span", { textContent: name })));
-    requestAnimationFrame(nkBelow);
+    requestAnimationFrame(nkFit);
   }
   // ---- phones: header menus, the key button and the info sheet
   const top = document.querySelector(".top"), panel = $("panel");
@@ -2723,15 +3163,19 @@ function init(D) {
     }
   };
   $("ph-key").onclick = () => { const on = !$("mapwrap").classList.contains("keys-open"); $("mapwrap").classList.toggle("keys-open", on); $("ph-key").setAttribute("aria-expanded", on);
-    if (on) try { $("nkey").open = true; } catch (e) {} };
+    if (on) try { $("nkey").open = true; } catch (e) {}
+    nkFit(); };
   svg.addEventListener("pointerdown", () => { if (!phone()) return; closeMenus(); $("mapwrap").classList.remove("keys-open"); $("ph-key").setAttribute("aria-expanded", false); });
   const LEVELS = ["closed", "half", "full"];
-  const setSheet = v => { if (v !== "closed" && peekState) yieldPeek(); st.sheet = v; panel.dataset.sheet = v; $("mapwrap").classList.toggle("side-open", phone() && v !== "closed"); relayout(); };
+  const setSheet = v => { const up = (st.sheet === "closed" && v === "half") || (v === "full" && st.sheet !== "full" && matchMedia("(orientation: landscape)").matches), was = up ? showing(inView().box, true) : 0; if (v !== "closed" && peekState) yieldPeek(); st.sheet = v; panel.dataset.sheet = v; $("mapwrap").classList.toggle("side-open", phone() && v !== "closed"); relayout(); if (phone()) { viewArea(); nkFit(); }
+    if (up || (v === "closed" && st.k < 1.01 && !inView().box && !st.ev)) bringBack(was); };
   { let y0 = null;
     $("handle").addEventListener("pointerdown", e => { y0 = e.clientY; try { $("handle").setPointerCapture(e.pointerId); } catch (x) {} });
     $("handle").addEventListener("pointerup", e => { if (y0 === null) return; const dy = e.clientY - y0, i = LEVELS.indexOf(st.sheet); y0 = null;
       moved = true;  // the sheet moves at once: block its tap if the click lands on the map now under it
       lastTap = null;
+      const eat = ev => { if (!$("handle").contains(ev.target)) { ev.stopPropagation(); ev.preventDefault(); } };
+      addEventListener("click", eat, { capture: true, once: true }); setTimeout(() => removeEventListener("click", eat, true), 350);
       if (dy < -30) setSheet(LEVELS[Math.min(2, i + 1)]); else if (dy > 30) setSheet(LEVELS[Math.max(0, i - 1)]);
       else setSheet(LEVELS[(i + 1) % 3]); });
     $("handle").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSheet(LEVELS[(LEVELS.indexOf(st.sheet) + 1) % 3]); } }); }
@@ -2745,22 +3189,25 @@ function init(D) {
       : (st.tab === "holders" ? "Nations in " : st.tab === "history" ? "Earlier history" : "") + (st.tab === "history" ? "" : S[st.s]);
     const re = (D.real || [])[st.s];
     phoneNow();
-    $("now").innerHTML = `${esc(S[st.s])}<small>${re ? esc(re.n) + " · " : ""}${evBySeason[st.s].length} located event${evBySeason[st.s].length === 1 ? "" : "s"}</small>`;
+    $("now").innerHTML = `${esc(S[st.s])}<small>${re ? esc(re.n) + " · " : ""}${evBySeason[st.s].length} event${evBySeason[st.s].length === 1 ? "" : "s"} on the map</small>`;
+    $("prev").disabled = st.s === 0; $("next").disabled = st.s === last;
     bars.forEach((r, i) => r.classList.toggle("on", i === st.s));
     $("tab-place").textContent = st.sel ? (st.sel.town || st.sel.r || st.sel.t) : st.feat && !st.iso ? st.feat.name.replace(/^The /, "") : st.ev && !st.iso ? "Event" : st.iso && st.tab === "place" ? hname(st.iso).replace(/\s*\(.*\)$/, "") : "Info";
-    for (const [id, tab] of [["tab-place", "place"], ["tab-holders", "holders"], ["tab-history", "history"]]) $(id).setAttribute("aria-selected", st.tab === tab);
+    for (const [id, tab] of [["tab-place", "place"], ["tab-holders", "holders"], ["tab-history", "history"]]) $(id).setAttribute("aria-selected", st.tab === tab), $(id).tabIndex = st.tab === tab ? 0 : -1, st.tab === tab && $("pbody").setAttribute("aria-labelledby", id);
     renderPanel(st.keep);
     paint();
     if (peekState) peek(peekState.target, true);
   }
   function renderPanel(keepScroll) {
-    const b = $("pbody"), top = b.scrollTop; b.innerHTML = "";
+    const b = $("pbody"), top = b.scrollTop, had = b.contains(document.activeElement) && document.activeElement, was = had && had !== b && [had.tagName, had.textContent, had.className].join("|"); b.innerHTML = "";
     // the page's own name isn't a link on its page (it would only open a card of the same place)
     cardSelf = st.tab !== "place" ? null : st.sel ? (st.sel.town ? { kind: "p", town: st.sel.town } : st.sel.r ? { kind: "r", t: st.sel.t, r: st.sel.r } : { kind: "t", name: st.sel.t })
       : st.iso ? { kind: "n", name: st.iso } : null;
     (st.tab === "holders" ? panelHolders : st.tab === "history" ? panelHistory : panelPlace)(b);
     cardSelf = null;
     b.scrollTop = keepScroll ? top : 0;
+    // the button in use is gone with the old contents: keep the keyboard on its like, or at the start of the new ones
+    if (had && !b.contains(document.activeElement)) { const like = was && keepScroll && [...b.querySelectorAll(had.tagName)].find(x => [x.tagName, x.textContent, x.className].join("|") === was); (like || b).focus({ preventScroll: true }); }
   }
   render();
   fromHash();
@@ -2775,7 +3222,7 @@ function init(D) {
       if (bi.length || todo.length) idle(step); };
     idle(step); }
   addEventListener("hashchange", fromHash);  // a link pasted into this tab
-  window.__atlas = { st, setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek, viewArea,
+  window.__atlas = { st, painter, setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek, viewArea,
     view: (k, cx, cy) => { st.k = k; st.x = vx + vw / 2 - cx * k; st.y = vy + vh / 2 - cy * k; clamp(); apply(); } };
 }
 })();

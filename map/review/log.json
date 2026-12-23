@@ -23,6 +23,25 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "The Senate passed a motion to construct a spy network in Liathaven, then held by the Jotun.",
+     "fix": "The Senate passed a motion to construct a spy network in Liathaven, part of which the Jotun then held.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:377YE Spring Equinox Senate sessions": [
@@ -207,6 +226,33 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Thule is not named, but the Senate passed a motion on the assignment of Karsk, a territory Thule held that season.",
+     "fix": "Mentioned in passing: Thule is not named, but the Senate passed a motion on the assignment of Karsk, a territory Thule still held part of.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "The Senate passed a motion concerning the assignment of Karsk, which was held by Thule that season.",
+     "fix": "The Senate passed a motion concerning the assignment of Karsk, part of which Thule still held.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:378YE Spring Equinox Synod judgements": [
@@ -1724,6 +1770,25 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: the Senate passed a motion titled Assignment of Ossium, a territory then held by the Druj, though the page gives no further detail.",
+     "fix": "Mentioned in passing: the Senate passed a motion titled Assignment of Ossium, a territory the Druj still held part of, though the page gives no further detail.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:382YE Winter Solstice Synod judgements": [
@@ -2427,6 +2492,35 @@
    "status": "verified"
   }
  ],
+ "event:384YE Autumn Equinox Imperial elections": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Cadeus was named Senator for Zenith, a territory then held by the Druj.",
+     "fix": "Cadeus was named Senator for Zenith, a territory the Druj then held part of.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Cadeus was listed as Senator for Zenith, though the territory was then held by the Druj.",
+     "fix": "Cadeus was listed as Senator for Zenith, though the Druj then held part of the territory.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:384YE Autumn Equinox Senate sessions": [
   {
    "by": "AI check",
@@ -2513,6 +2607,27 @@
     "wiki/in-character/synod-judgements/384YE_Autumn_Equinox_Synod_judgements.md"
    ],
    "status": "verified"
+  }
+ ],
+ "event:384YE Autumn Equinox interlude": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Zenith, held by the Druj, remained under the Great Drought and its herb gardens were cursed by the Feast of Want.",
+     "fix": "Zenith, part of it held by the Druj, remained under the Great Drought and its herb gardens were cursed by the Feast of Want.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:384YE Spring Equinox Conclave sessions": [
@@ -3175,6 +3290,35 @@
    "status": "verified"
   }
  ],
+ "event:385YE Autumn Equinox interlude": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "The Barrens, held by the Druj, was among the four Dawnish territories infused with Summer magic, and Tharim pledged to support a Dawnish army fighting there.",
+     "fix": "The Barrens, part of it still held by the Druj, was among the four Dawnish territories infused with Summer magic, and Tharim pledged to support a Dawnish army fighting there.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: armed Dreamers of the Dark Forest would fight to drive the remaining Druj out of the depths of the forest in Echofell, and the Druj-held Barrens was among the territories infused with Summer magic.",
+     "fix": "Mentioned in passing: armed Dreamers of the Dark Forest would fight to drive the remaining Druj out of the depths of the forest in Echofell, and the Barrens, where the Druj still held two regions, was among the territories infused with Summer magic.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:385YE Spring Equinox Conclave sessions": [
   {
    "by": "AI check",
@@ -3219,6 +3363,35 @@
    "status": "verified"
   }
  ],
+ "event:385YE Spring Equinox Imperial elections": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Lizzie Stamp of Bildewold was returned as senator for Bregasland, a territory then held by the Jotun.",
+     "fix": "Lizzie Stamp of Bildewold was returned as senator for Bregasland, a territory the Jotun still held part of.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Lizzie Stamp of Bildewold was elected Senator for Bregasland, while the territory was held by the Jotun.",
+     "fix": "Lizzie Stamp of Bildewold was elected Senator for Bregasland, while the Jotun still held part of the territory.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:385YE Spring Equinox Senate sessions": [
   {
    "by": "AI check",
@@ -3261,6 +3434,25 @@
     "wiki/in-character/senate-sessions/385YE_Spring_Equinox_Senate_sessions.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: the Smokehouse of Atalaq motion refers to Sermersuaq's recovery from Jotun invasion. Bregasland, held by the Jotun that season, was assigned to the Marches.",
+     "fix": "Mentioned in passing: the Smokehouse of Atalaq motion refers to Sermersuaq's recovery from Jotun invasion. Bregasland, much of it just won back from the Jotun, was assigned to the Marches.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:385YE Spring Equinox Synod judgements": [
@@ -3458,6 +3650,27 @@
     "wiki/in-character/nations/urizen/Zenith.md"
    ],
    "status": "minor_only"
+  }
+ ],
+ "event:385YE Summer Solstice Imperial elections": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "A senator for the Barrens, Aramis du Froste, was elected, even though the territory was held by the Druj at the time.",
+     "fix": "A senator for the Barrens, Aramis du Froste, was elected, even though the Druj still held part of the territory.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:385YE Summer Solstice Senate sessions": [
@@ -3658,6 +3871,27 @@
    "status": "minor_only"
   }
  ],
+ "event:385YE Summer Solstice interlude": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: the Kahraman problems might become moot if the Jotun conquered Jade Range, and Jotun-held Bregasland and Liathaven were excluded from the diversification waiver.",
+     "fix": "Mentioned in passing: the Kahraman problems might become moot if the Jotun conquered Jade Range; Jotun-held Liathaven was left out of the diversification waiver.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:385YE Winter Solstice Conclave sessions": [
   {
    "by": "AI check",
@@ -3700,6 +3934,27 @@
     "wiki/in-character/conclave-sessions/385YE_Winter_Solstice_Conclave_sessions.md"
    ],
    "status": "minor_only"
+  }
+ ],
+ "event:385YE Winter Solstice Imperial elections": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Lizzie Stamp of Bildewold was elected Senator for Bregasland, though the territory was held by the Jotun at the time.",
+     "fix": "Lizzie Stamp of Bildewold was elected Senator for Bregasland.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:385YE Winter Solstice Senate sessions": [
@@ -3855,6 +4110,33 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Grendel-held Feroz was assigned to the Brass Coast, an appraisal on disrupting relations between each Grendel Salt Lord and their allies was approved, and an Ambassador to the Grendel is to be appointed at the Winter Solstice.",
+     "fix": "Feroz, most of it won back from the Grendel, was assigned to the Brass Coast, an appraisal on disrupting relations between each Grendel Salt Lord and their allies was approved, and an Ambassador to the Grendel is to be appointed at the Winter Solstice.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Feroz, held by the Grendel, was assigned by the Senate to the Brass Coast.",
+     "fix": "Feroz, most of it won back from the Grendel, was assigned by the Senate to the Brass Coast.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:386YE Autumn Equinox Synod judgements": [
@@ -4134,6 +4416,25 @@
     "wiki/in-character/eternals/Alignment.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "The Conclave asked the Golden Pyramid to continue exploring Grendel-held Mareave for the next year, at a calculated cost of 20 crystal mana.",
+     "fix": "The Conclave asked the Golden Pyramid to continue exploring Mareave, part of which the Grendel still held, for the next year, at a calculated cost of 20 crystal mana.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:386YE Summer Solstice Senate sessions": [
@@ -4255,6 +4556,51 @@
    "status": "verified"
   }
  ],
+ "event:386YE Winter Solstice Imperial elections": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Willem Tarne was elected Senator for Bregasland, a territory the Jotun held that season.",
+     "fix": "Willem Tarne was elected Senator for Bregasland, a territory the Jotun held part of that season.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Willem Tarne was elected Senator for Bregasland while the territory was held by the Jotun.",
+     "fix": "Willem Tarne was elected Senator for Bregasland while the Jotun held part of the territory.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Garviel i Abrira i Erigo was elected Senator for Feroz, a territory Grendel held that season, and the Senate appointed Finna as Ambassador to the Grendel.",
+     "fix": "Garviel i Abrira i Erigo was elected Senator for Feroz, a territory the Grendel held part of that season, and the Senate appointed Finna as Ambassador to the Grendel.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Garviel i Abrira i Erigo was elected Senator for Feroz while the territory was held by Grendel.",
+     "fix": "Garviel i Abrira i Erigo was elected Senator for Feroz while the Grendel held part of the territory.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:386YE Winter Solstice Senate sessions": [
   {
    "by": "AI check",
@@ -4312,6 +4658,27 @@
    "status": "verified"
   }
  ],
+ "event:386YE Winter Solstice interlude": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Grendel is not named, though Feroz and Mareave, listed here as Grendel-held, are treated on the page as Imperial lands receiving magic and aid.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:387YE Autumn Equinox Conclave sessions": [
   {
    "by": "AI check",
@@ -4323,6 +4690,25 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: the Druj are not named, but the Conclave permitted further castings of Knights of Glory on armies in the Sarangrave, which the Druj held, while it watched the Summer realm's lingering effects.",
+     "fix": "Mentioned in passing: the Druj are not named, but the Conclave permitted further castings of Knights of Glory on armies in the Sarangrave, part of which the Druj held, while it watched the Summer realm's lingering effects.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:387YE Autumn Equinox Senate sessions": [
@@ -4432,6 +4818,27 @@
    "status": "verified"
   }
  ],
+ "event:387YE Autumn Equinox interlude": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: two Imperial armies in Druj-held Sarangrave, the Boyar's Hasta and the Citadel Guard, were named to receive shares of the Guerdon.",
+     "fix": "Mentioned in passing: two Imperial armies in the Sarangrave, part of which the Druj held, the Boyar's Hasta and the Citadel Guard, were named to receive shares of the Guerdon.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:387YE Spring Equinox Conclave sessions": [
   {
    "by": "AI check",
@@ -4474,6 +4881,25 @@
     "wiki/in-character/winds-of-fortune/Bring_you_jewels.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: the page does not name Grendel, but the Cathan Canae declaration concerns Eoradal in Mareave, which Grendel held jointly with the Imperial Orcs.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:387YE Spring Equinox Senate sessions": [
@@ -4684,6 +5110,27 @@
    "status": "verified"
   }
  ],
+ "event:387YE Summer Solstice Imperial elections": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Garviel i Abrira i Erigo was elected Senator for Feroz, although the territory was then held by Grendel.",
+     "fix": "Garviel i Abrira i Erigo was elected Senator for Feroz, although the Grendel still held part of the territory.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:387YE Summer Solstice Senate sessions": [
   {
    "by": "AI check",
@@ -4790,6 +5237,27 @@
    "status": "minor_only"
   }
  ],
+ "event:387YE Summer Solstice interlude": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "A Summer-magic display of dancing light creatures, featuring an Urizen changeling and a Navarr man, repeats in the night sky over Grendel-held Feroz, and fortification rituals were cast on Mareave regions the Grendel share with the Imperial Orcs.",
+     "fix": "A Summer-magic display of dancing light creatures, featuring an Urizen changeling and a Navarr man, repeats in the night sky over Feroz, part of which the Grendel held, and fortification rituals were cast on regions of Mareave, where the Grendel and the Imperial Orcs both held land.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:387YE Winter Solstice Conclave sessions": [
   {
    "by": "AI check",
@@ -4850,6 +5318,46 @@
     "wiki/in-character/conclave-sessions/387YE_Winter_Solstice_Conclave_sessions.md"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "A Rod and Shield motion declaring that the Druj were collapsing and committing Conclave to averting the doom of the Dying Scorpion failed. A separate endorsement to cast Regrow the Land's Heart on the Druj-held Sarangrave also failed.",
+     "fix": "A Rod and Shield motion declaring that the Druj were collapsing and committing Conclave to averting the doom of the Dying Scorpion failed. A separate endorsement to cast Regrow the Land's Heart on the Sarangrave, part of which the Druj held, also failed.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:387YE Winter Solstice Imperial elections": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Bartimaeus was elected Senator for Sarangrave, despite the territory being held by the Druj that season.",
+     "fix": "Bartimaeus was elected Senator for Sarangrave, although the Druj held part of the territory that season.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:387YE Winter Solstice Senate sessions": [
@@ -4940,6 +5448,56 @@
    "status": "verified"
   }
  ],
+ "event:387YE Winter Solstice event schedule": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: a discussion on peace with the Druj was booked in the Senate Chamber on Saturday at 1pm, and the Druj-held Sarangrave appeared in Urizen's senatorial election.",
+     "fix": "Mentioned in passing: a discussion on peace with the Druj was booked in the Senate Chamber on Saturday at 1pm, and the Sarangrave, part of which the Druj held, appeared in Urizen's senatorial election.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Although held by the Druj, Sarangrave's senatorial title was among those elected by the Urizen demos at 1pm; the next regular election for it falls at the Spring Equinox 388YE.",
+     "fix": "Although the Druj held part of the territory, Sarangrave's senatorial title was among those elected by the Urizen demos at 1pm; the next regular election for it falls at the Spring Equinox 388YE.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:387YE Winter Solstice interlude": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Grendel-held Feroz was battered by Spring storms unleashed by the Children of Wrecks, and Imperial fortification rituals were laid across contested regions of Mareave and Redoubt.",
+     "fix": "Feroz, part of which the Grendel held, was battered by Spring storms unleashed by the Children of Wrecks, and Imperial fortification rituals were laid across contested regions of Mareave and Redoubt.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:388YE Autumn Equinox Conclave sessions": [
   {
    "by": "AI check",
@@ -5000,6 +5558,25 @@
     "wiki/in-character/conclave-sessions/388YE_Autumn_Equinox_Conclave_sessions.md"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Sarangrave, held by the Druj, appears only in the names of Vossk and Grandmaster Terentia of Sarangrave Reforged.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:388YE Autumn Equinox Senate sessions": [
@@ -5013,6 +5590,25 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "The Iron Confederacy treaty committed five Imperial armies to aiding the Suranni's conquest at Reinos, and Jotun-held Bregasland was assigned to the Marches.",
+     "fix": "The Iron Confederacy treaty committed five Imperial armies to aiding the Suranni's conquest at Reinos, and Bregasland, most of it just won back from the Jotun, was assigned to the Marches.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:388YE Autumn Equinox Synod judgements": [
@@ -5059,6 +5655,27 @@
    "status": "verified"
   }
  ],
+ "event:388YE Autumn Equinox winds of fortune": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Marcher interest in Imperial steel sweeping into Jotun-held Bregasland is noted, as is a mildly irritating development concerning Liathaven/Ashvale.",
+     "fix": "Mentioned in passing: Imperial steel is said to have swept through Mitwold and into Bregasland, both of which the Jotun had held, as is a mildly irritating development concerning Liathaven/Ashvale.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:388YE Spring Equinox Conclave sessions": [
   {
    "by": "AI check",
@@ -5070,6 +5687,51 @@
     "(its request)"
    ],
    "status": "verified"
+  }
+ ],
+ "event:388YE Spring Equinox Imperial elections": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Mareave, held by the Grendel at the time, still saw an Imperial senator, Pathfinder Gaddak, elected for it.",
+     "fix": "Mentioned in passing: Mareave, part of which the Grendel held at the time, still saw an Imperial senator, Pathfinder Gaddak, elected for it.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Pathfinder Gaddak was elected Senator for Mareave, though the territory was held by the Grendel at the time.",
+     "fix": "Pathfinder Gaddak was elected Senator for Mareave, though the Grendel still held part of the territory.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Sarangrave, held by the Druj at the time, still saw an Imperial senator, Bartimaeus, elected for it.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Bartimaeus was elected Senator for Sarangrave, though the territory was held by the Druj at the time.",
+     "fix": "Bartimaeus was elected Senator for Sarangrave.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:388YE Spring Equinox Senate sessions": [
@@ -5232,6 +5894,56 @@
    "status": "minor_only"
   }
  ],
+ "event:388YE Spring Equinox event schedule": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Although Mareave was held by the Grendel, the Imperial Orcs elected its senator, with candidates presenting items of worth from 2:15pm.",
+     "fix": "Although the Grendel still held part of Mareave, the Imperial Orcs elected its senator, with candidates presenting items of worth from 2:15pm.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Although Sarangrave was held by the Druj, Urizen elected its senator through a demos held from 1:00pm to 1:30pm.",
+     "fix": "Urizen elected Sarangrave's senator through a demos held from 1:00pm to 1:30pm.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:388YE Spring Equinox interlude": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Grendel luxuries were among the rewards of the Exploit the Espionage venture, and Grendel-held Feroz and Mareave were listed among enchanted lands.",
+     "fix": "Mentioned in passing: Grendel luxuries were among the rewards of the Exploit the Espionage venture, and Mareave, part of which the Grendel held, was listed among enchanted lands.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:388YE Summer Solstice Conclave sessions": [
   {
    "by": "AI check",
@@ -5274,6 +5986,46 @@
     "wiki/in-character/conclave-sessions/388YE_Summer_Solstice_Conclave_sessions.md"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: the Druj are not named; the page only addresses the miasma pillar in Nesustak Forest, in Druj-held Sarangrave.",
+     "fix": "Mentioned in passing: the Druj are not named; the page only addresses the miasma pillar in Nesustak Forest, in the Sarangrave.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:388YE Summer Solstice Imperial elections": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Garviel i Abrira i Erigo was returned as Senator for Feroz, the territory Grendel held at the time.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:388YE Summer Solstice Senate sessions": [
@@ -5538,6 +6290,27 @@
     "wiki/in-character/winds-of-war/A_greater_darkness.md"
    ],
    "status": "verified"
+  }
+ ],
+ "event:A habit I can't break": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: drakes from Mareave, held by the Grendel, are among the newer Menagerie attractions that eclipsed the rakshasa.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:A lasting commitment": [
@@ -5817,6 +6590,27 @@
    "status": "verified"
   }
  ],
+ "event:A yellow star hung": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Veils still shroud the Druj-held Barrens and Zenith, but the Barrens were battered by storms. The Zenith herb curse hurt the orcs most, and their hold in Iteri and western Clypion was described as weakened.",
+     "fix": "Veils still shroud the Barrens and Zenith, where the Druj held land, but the Barrens were battered by storms. The Zenith herb curse hurt the orcs most, and their hold in Iteri and western Clypion was described as weakened.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:An unexpected alignment": [
   {
    "by": "manual sample, seed 28",
@@ -5922,6 +6716,90 @@
    "status": "minor_only"
   }
  ],
+ "event:Archive:378YE Spring Equinox Imperial titles": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Machek Winterborn is listed as senator for Karsk among Varushka's senators, although Karsk was held by Thule.",
+     "fix": "Mentioned in passing: Machek Winterborn is listed as senator for Karsk among Varushka's senators, although Thule still held part of Karsk.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Archive:382YE Spring Equinox Imperial titles": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Although Spiral was held by Grendel, Tanwyn Ankarien was still listed as its senator among Urizen's. Maryc was recorded as Castellan of Spiral Castle.",
+     "fix": "Although the Grendel still held part of Spiral, Tanwyn Ankarien was still listed as its senator among Urizen's. Maryc was recorded as Castellan of Spiral Castle.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Assignment of Spiral Spring 382YE": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Spiral was assigned to Urizen by the Senate and elected a senator, restoring its representation in the Senate even though the map records it as held by Grendel that season.",
+     "fix": "Spiral was assigned to Urizen by the Senate and elected a senator, restoring its representation in the Senate though the Grendel still held part of it.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Benevolence, inspiration, and legacy": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Grendel is not named; the page refers only to the Iron Helms' strike on the Black Plateau in Spiral, which Grendel held that season.",
+     "fix": "Mentioned in passing: Grendel is not named; the page refers only to the Iron Helms' strike on the Black Plateau in Spiral, part of which the Grendel held that season.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:Birds": [
   {
    "by": "manual sample, seed 28",
@@ -5948,6 +6826,206 @@
    "status": "verified"
   }
  ],
+ "event:Bury the hatchet": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Grendel is not named, but Skathe's parley concerns cursing those responsible for despoiling Spiral, which Grendel held at the time.",
+     "fix": "Mentioned in passing: Grendel is not named, but Skathe's parley concerns cursing those responsible for despoiling Spiral, which the Grendel had held.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Children in bloom": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Bregasland and Liathaven, which the Jotun held, were excluded from the enchantment, and the winter fighting with the Jotun in Liathaven is recalled.",
+     "fix": "Mentioned in passing: Bregasland and Liathaven, which were not in Imperial hands at the end of the Winter Solstice, were excluded from the enchantment, and the winter fighting with the Jotun in Liathaven is recalled.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: as a Jotun-held territory, Bregasland's resources gained none of the enchantment's benefits.",
+     "fix": "Mentioned in passing: as Bregasland was not Imperial at the end of the Winter Solstice 384YE, its resources gained none of the enchantment's benefits.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Construct Apstrus Dam": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Grendel held Mareave during this season, so it was among the holders of the territory whose region of Icarion received the dam's diverted water.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Construct Liathaven spy network": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Because Liathaven was held by the Jotun at the time, the network was set up to uncover their settlements, armies, naval routes, trading partners and fortifications in the territory.",
+     "fix": "The Jotun held part of Liathaven at the time, and the network was set up to uncover their settlements, armies, naval routes, trading partners and fortifications in the territory.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "The Empire commissioned a spy network in Jotun-held Liathaven. Once units were committed to it, it could map the territory's settlements, armies, sea routes, trading partners and fortifications.",
+     "fix": "The Empire commissioned a spy network in Liathaven, part of which the Jotun held. Once units were committed to it, it could map the territory's settlements, armies, sea routes, trading partners and fortifications.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Construct Path to the Lyceum": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "The Path was raised in Oranseri, part of Feroz, which Grendel held at the time, though the page does not name Grendel or give it any role in the work.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Construct Well of Life": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Feroz, then held by Grendel, is one of the territories where Imperial armies would suffer a tenth fewer casualties once the Well of Life is complete.",
+     "fix": "Mentioned in passing: Feroz, part of which the Grendel then held, is one of the territories where Imperial armies would suffer a tenth fewer casualties once the Well of Life is complete.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Imperial armies fighting in Feroz, then in Grendel hands, would suffer a tenth fewer casualties once the Well of Life is complete.",
+     "fix": "Imperial armies fighting in Feroz, part of which was then in Grendel hands, would suffer a tenth fewer casualties once the Well of Life is complete.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Construct repairs to Heliopticon": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Grendel is not named, but the commission covers the central heliopticon tower in Spiral, which Grendel held at the time.",
+     "fix": "Mentioned in passing: Grendel is not named, but the commission covers the central heliopticon tower in Spiral, part of which the Grendel still held.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "The commission includes repairing the central heliopticon tower in Spiral, although the territory was in Grendel hands at the time.",
+     "fix": "The commission includes repairing the central heliopticon tower in Spiral, although the Grendel still held part of the territory.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Draw strength from vulnerability": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Grendel is not named, but the weavers of Spiral Castle, in Grendel-held Spiral, created the Troubadour's Ring for Dawn's Champion of Love.",
+     "fix": "Mentioned in passing: Grendel is not named, but the weavers of Spiral Castle, in Spiral, part of which the Grendel still held, created the Troubadour's Ring for Dawn's Champion of Love.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:Dream on": [
   {
    "by": "AI check",
@@ -5959,6 +7037,27 @@
     "(its request)"
    ],
    "status": "verified"
+  }
+ ],
+ "event:Everything is trying to kill us": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Grendel-held Mareave is referred to in the opening dialogue as an arid land.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:Faded from the winter": [
@@ -6089,6 +7188,69 @@
    "status": "minor_only"
   }
  ],
+ "event:Follow me my friend": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Grendel-held Feroz appears in a list of lands the Lasambrians say were stolen from them.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Good as gold": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Navarr-held Therunin marked one end of the stretch of the Couros the appraisal was asked to consider.",
+     "fix": "Mentioned in passing: Therunin, a Navarr territory, marked one end of the stretch of the Couros the appraisal was asked to consider.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Hammers and boxes": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Mareave, then held by Grendel, is named only briefly before being corrected to Spiral.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:Hard times come again no more": [
   {
    "by": "manual sample, seed 28",
@@ -6143,6 +7305,69 @@
     "wiki/in-character/winds-of-fortune/Hard_times_come_again_no_more.md"
    ],
    "status": "verified"
+  }
+ ],
+ "event:Here you come again": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Mareave, which the Grendel held, was named as a place Sinokenon would send ministers to help the Imperial Orcs if the Conclave chose that option.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:In the charnel pit": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Grendel is not named directly; Grendel-held Feroz is cited as still in poverty after Governor Rahab's rule, and roughly a thousand people were rescued from Leen.",
+     "fix": "Mentioned in passing: Grendel is not named directly; Feroz is cited as still in poverty after Governor Rahab's rule, and roughly a thousand people were rescued from Leen.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Islands in the dream": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: the Winter Sun, who could otherwise break the chains in Ghul'Thak, is currently in Grendel-held Mareave.",
+     "fix": "Mentioned in passing: the Winter Sun, who could otherwise break the chains in Ghul'Thak, is currently in Mareave, part of which the Grendel hold.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:It's all wrong, but it's all right": [
@@ -6220,6 +7445,140 @@
     "wiki/mixed/titles/Ambassador_to_the_Iron_Confederacy.md"
    ],
    "status": "verified"
+  }
+ ],
+ "event:Light upon the water": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "The Barrens and Druj-held Zenith escaped the rituals' direct effects but still face the higher labour costs on marsh commissions. Sarangrave's Nesustak Forest became swampier near the lake.",
+     "fix": "The Barrens and Zenith, where the Druj held land, escaped the rituals' direct effects but still face the higher labour costs on marsh commissions. Sarangrave's Nesustak Forest became swampier near the lake.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Love and War": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Navarr is not named, though Therunin, a Navarr-held territory, is where Sir Elegar fell fighting with the Golden Sun.",
+     "fix": "Mentioned in passing: Navarr is not named, though Therunin, a Navarr territory lost to the Druj and the vallorn, is where Sir Elegar fell fighting with the Golden Sun.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Not a drop to drink": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: the Jotun-held Bregasland is home to the Landskeeper tradition of the Marcher scholar Barti Dourfen.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Patterns of fairytales": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "The Silver Woods herald walked out of Jotun lands, Jotun-held Tromsa, Skallahn, Hordalant and Bregasland border all three candidate Meeting Place sites, and the City of Locks has accepted a contract on the life of Jarl Haakon in the Mournwold.",
+     "fix": "The Silver Woods herald walked out of Jotun lands, Jotun-held Tromsa, Skallahn and Hordalant border all three candidate Meeting Place sites, and the City of Locks has accepted a contract on the life of Jarl Haakon in the Mournwold.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Gentle rains in Grendel-held Feroz help wash away scars of Governor Rahab's occupation, Feroz is named as a suitable site for a Silver Chalice lodge, and developments in Mareave had halted earlier lodge plans.",
+     "fix": "Gentle rains in Feroz, part of which the Grendel still held, help wash away scars of Governor Rahab's occupation, Feroz is named as a suitable site for a Silver Chalice lodge, and developments in Mareave had halted earlier lodge plans.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Phantasms and foam": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: the Druj-held marshes of Sarangrave are contrasted with the Bayou, which does not actively try to kill intruders.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Power, corruption, and lies": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Grendel-held Spiral stayed starless and shrouded against divination, and former gladiators of Mareave were helped by the orc dreams to settle into Imperial Orc society.",
+     "fix": "Spiral, part of it held by the Grendel, stayed starless and shrouded against divination, and former gladiators of Mareave were helped by the orc dreams to settle into Imperial Orc society.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:Promising light": [
@@ -6307,6 +7666,48 @@
    "status": "verified"
   }
  ],
+ "event:Raise Third League Army": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: the Jotun are not named; the page notes only that the new army was engaged in Bregasland, which the Jotun held when the motion passed.",
+     "fix": "Mentioned in passing: the Jotun are not named; the page notes only that the new army was engaged in Bregasland, part of which the Jotun held when the motion passed.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Ratify Axos Treaty Autumn 387YE": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "The Druj-held Sarangrave became the target of a joint campaign, with Axos committing the Shield of Ipotavo to its conquest and promising free passage to Imperial forces and safety for the Bloodwater Spears, Waterwalkers and Free People there.",
+     "fix": "The Sarangrave, part of it still held by the Druj, became the target of a joint campaign, with Axos committing the Shield of Ipotavo to its conquest and promising free passage to Imperial forces and safety for the Bloodwater Spears, Waterwalkers and Free People there.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
  "event:Rebuild the roads of Karsk": [
   {
    "by": "manual sample, seed 28",
@@ -6331,6 +7732,119 @@
     "(its request)"
    ],
    "status": "verified"
+  }
+ ],
+ "event:Rings and crowns": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: the Granite Pillar helped the Marches secure the borders of Bregasland, a territory the Jotun held.",
+     "fix": "Mentioned in passing: the Granite Pillar helped the Marches secure the borders of Bregasland, a territory the Jotun had held.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Road out of nowhere": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: a carter in the fiction grumbles about constant Jotun invasions of the Marches, and Jotun-held Bregasland featured in the since-superseded marshways proposal.",
+     "fix": "Mentioned in passing: a carter in the fiction grumbles about constant Jotun invasions of the Marches.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Snap rope and pass foil": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Mareave, held by the Grendel, is named as a past challenge that Tsirku will dwarf.",
+     "fix": "Mentioned in passing: Mareave, part of which the Grendel hold, is named as a past challenge that Tsirku will dwarf.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Sarangrave, which the Druj hold, is named as a past challenge that Tsirku will dwarf.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Stars and sigils": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Feroz, which Grendel held, is listed among the shrouded territories, where it is described as the Brass Coast's reclaimed land.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:The Visitation": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Grendel is not named; its only link is that Wayblade Skana comes from Mareave, which Grendel held at the time.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "event:The dose makes the poison": [
@@ -6465,6 +7979,169 @@
     "wiki/in-character/winds-of-war/The_dose_makes_the_poison.md"
    ],
    "status": "minor_only"
+  }
+ ],
+ "event:The last leg": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Grendel is not named, but one pearl was guarded by an immature kraken released into the waters off Feroz, which Grendel then held.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:The shadows fall behind you": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Wintermark's offer to share swamp-craft with Urizeni stargazers is meant to further Urizen's aims in the Druj-held Sarangrave.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:The shape of things to come": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Grendel held Feroz and Mareave that season; if built, the lodge would cut casualties for Imperial armies fighting in Feroz by a tenth. Mareave is named as the site of the Golden Pyramid's grand lodge.",
+     "fix": "The Grendel held parts of Feroz and Mareave that season; if built, the lodge would cut casualties for Imperial armies fighting in Feroz by a tenth. Mareave is named as the site of the Golden Pyramid's grand lodge.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:This old house": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Lizzie Stamp of Bildewold's appraisal of Feroz is credited from her time as Senator for Bregasland, a territory then held by the Jotun.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Grendel held part of Feroz that season, so any increase in labour costs for commissions in the territory under the Prosperity Assembly mandate would bear on works there.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:To fight aloud": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "The Temple of the Stinging Blade fled south to seek Grendel protection, hoping to trade a powerful blade-oil schema for safe passage. Another group tried to slip into Grendel-held Mareave.",
+     "fix": "The Temple of the Stinging Blade fled south to seek Grendel protection, hoping to trade a powerful blade-oil schema for safe passage. Another group tried to flee from Spiral into Mareave.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    },
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: the Druj are recalled as having once tried to destroy the sword scholars at the Fall of the Four Winds, and the fleeing Ten Echoes coven may be heading for Druj-held Sarangrave.",
+     "fix": "Mentioned in passing: the Druj are recalled as having once tried to destroy the sword scholars at the Fall of the Four Winds, and the fleeing Ten Echoes coven may be heading for the Sarangrave, part of which the Druj held.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:Watercolours in the rain": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Imperial armies destroyed Cold Sun's Ending Tide in Bregasland, then held by the Jotun.",
+     "fix": "line removed",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "event:What regulates the wheel?": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told that whoever last took the whole territory held it, not who held each region",
+     "claim": "Mentioned in passing: Therunin, held by Navarr, is named among the territories now covered by the new magnitude 30 shroud.",
+     "fix": "Mentioned in passing: Therunin, a Navarr territory largely lost to the Druj and the vallorn, is named among the territories now covered by the new magnitude 30 shroud.",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the map's record of who held each region that season"
+    }
+   ],
+   "sources": [
+    "map/data.json"
+   ],
+   "status": "fixed"
   }
  ],
  "fight:b|378YE Autumn|thesiegeofholberg": [
@@ -7460,6 +9137,17 @@
     "wiki/in-character/winds-of-war/378YE_Spring_Equinox_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "2f47ce5696d3567b",
+   "sources": [
+    "377YE Winter Solstice winds of war"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|377YE Winter|Skarsind": [
@@ -7552,6 +9240,17 @@
    "sources": [
     "wiki/in-character/nations/the-league/Holberg.md",
     "wiki/in-character/winds-of-war/378YE_Autumn_Equinox_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "2d1cfd7b64ae1ba5",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -7934,6 +9633,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "93421cef8a9c02a6",
+   "sources": [
+    "379YE Autumn Equinox winds of war"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|379YE Autumn|Reikos": [
@@ -7945,6 +9655,17 @@
    "hash": "074705863e3858be",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "074705863e3858be",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -8124,6 +9845,17 @@
     "wiki/in-character/winds-of-war/379YE_Winter_Solstice_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "5f76e66ff616b60b",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|379YE Spring|Holberg": [
@@ -8166,6 +9898,17 @@
    "hash": "a2ceaa110fdc9bad",
    "sources": [
     "wiki/in-character/nations/the-league/Holberg.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "a2ceaa110fdc9bad",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -8268,6 +10011,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "450edfba7c0ae128",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|379YE Summer|Holberg": [
@@ -8348,6 +10102,17 @@
     "wiki/in-character/winds-of-war/379YE_Summer_Solstice_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "64b71c14f7abff43",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|379YE Summer|Sermersuaq": [
@@ -8390,6 +10155,17 @@
    "hash": "9f66ef409b50d340",
    "sources": [
     "wiki/in-character/winds-of-war/379YE_Autumn_Equinox_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "9f66ef409b50d340",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -8536,6 +10312,30 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "9114de03a454e897",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|379YE Winter|Mournwold": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "d7a8a66a65f7b8ff",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|379YE Winter|Reikos": [
@@ -8547,6 +10347,17 @@
    "hash": "dcc3c29b8bc79066",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "dcc3c29b8bc79066",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -8631,6 +10442,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "85a827fde2406543",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|380YE Autumn|Kahraman": [
@@ -8642,6 +10464,43 @@
    "hash": "2fac57a65324a808",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "2fac57a65324a808",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|380YE Autumn|Liathaven": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "87af097b72158f26",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|380YE Autumn|Mournwold": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "42fe8a24d51c021f",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -8707,6 +10566,17 @@
     "wiki/in-character/winds-of-war/380YE_Winter_Solstice_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "1577f7d9a3dbe731",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|380YE Autumn|Spiral": [
@@ -8718,6 +10588,30 @@
    "hash": "2608efbbdcb1e43d",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "2608efbbdcb1e43d",
+   "sources": [
+    "380YE Autumn Equinox winds of war"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|380YE Autumn|The Barrens": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "f7834b5d021b24b6",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -8788,6 +10682,17 @@
    "hash": "994501f2f56be682",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "994501f2f56be682",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -8863,6 +10768,17 @@
    "hash": "a7a8ef551a503248",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "a7a8ef551a503248",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -8955,6 +10871,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "375eee119e0b9fc7",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|380YE Summer|Madruga": [
@@ -9018,6 +10945,17 @@
     "wiki/mixed/government/military/Red_Wind_Corsairs.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "49327318fff750f8",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|380YE Summer|Mournwold": [
@@ -9075,6 +11013,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "d0526b6b645d8919",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|380YE Summer|Reikos": [
@@ -9119,6 +11068,28 @@
     "wiki/in-character/winds-of-war/380YE_Autumn_Equinox_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "3d8bd65f058c4a9c",
+   "sources": [
+    "380YE Summer Solstice winds of war"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "3d8bd65f058c4a9c",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|380YE Summer|Sarvos": [
@@ -9161,6 +11132,17 @@
    "hash": "dfd95b284d572957",
    "sources": [
     "wiki/mixed/government/military/Wolves_of_War.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "dfd95b284d572957",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -9209,6 +11191,19 @@
    "status": "verified"
   }
  ],
+ "fight:c|380YE Winter|Kahraman": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "bdaac692d661002d",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
  "fight:c|380YE Winter|Liathaven": [
   {
    "by": "AI check",
@@ -9218,6 +11213,43 @@
    "hash": "e11b459868faecee",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "e11b459868faecee",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|381YE Autumn|Mournwold": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "2e601698dd4020ca",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|381YE Autumn|Semmerholm": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "18b1364480a13c33",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -9293,6 +11325,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "9a892e399ea136af",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|381YE Autumn|Weirwater": [
@@ -9353,6 +11396,17 @@
    "hash": "a69dc26f8d406176",
    "sources": [
     "wiki/in-character/winds-of-war/381YE_Autumn_Equinox_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "a69dc26f8d406176",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -9438,6 +11492,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "edf90620b4f1e845",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|381YE Spring|Liathaven": [
@@ -9480,6 +11545,17 @@
    "hash": "37b8b161ac17f3fe",
    "sources": [
     "wiki/in-character/winds-of-war/381YE_Summer_Solstice_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "37b8b161ac17f3fe",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -9544,6 +11620,17 @@
     "wiki/in-character/winds-of-war/381YE_Spring_Equinox_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "fbb01530d9994dd2",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|381YE Spring|Redoubt": [
@@ -9557,6 +11644,22 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "claim": "result was 'No fighting reported', but heroes turned aside a raid on Elos",
+     "verdict": "real"
+    }
+   ],
+   "hash": "6bbdbc6d0e170084",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "fixed"
   }
  ],
  "fight:c|381YE Spring|Skarsind": [
@@ -9568,6 +11671,17 @@
    "hash": "3e9291ad5e6a5987",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "3e9291ad5e6a5987",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -9634,6 +11748,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "dd7821b99e02490d",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|381YE Summer|Liathaven": [
@@ -9676,6 +11801,43 @@
    "hash": "c868b575374ca8a8",
    "sources": [
     "wiki/in-character/winds-of-war/381YE_Summer_Solstice_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "c868b575374ca8a8",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|381YE Summer|Mournwold": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "e6ac64c6464a3235",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|381YE Summer|Redoubt": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "8099a6f7591c4f14",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -9741,6 +11903,30 @@
     "wiki/in-character/winds-of-war/381YE_Summer_Solstice_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "6a067a0492f379b4",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|381YE Summer|The Barrens": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "c6752972fb63d8b3",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|381YE Summer|Weirwater": [
@@ -9801,6 +11987,30 @@
    "hash": "b84a6338c82a04f3",
    "sources": [
     "wiki/in-character/winds-of-war/381YE_Summer_Solstice_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "b84a6338c82a04f3",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|381YE Summer|Zenith": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "c5ebd2865706b134",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -9904,6 +12114,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "b89c0a95f2a5a1a3",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|381YE Winter|Mournwold": [
@@ -9966,6 +12187,17 @@
     "wiki/in-character/winds-of-war/381YE_Winter_Solstice_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "7ea180e85a4720f1",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|381YE Winter|Segura": [
@@ -9977,6 +12209,17 @@
    "hash": "9b789fd9b5ca73ff",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "9b789fd9b5ca73ff",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -10021,6 +12264,17 @@
    "hash": "84b58ec7c3bfc2b3",
    "sources": [
     "wiki/in-character/winds-of-war/381YE_Winter_Solstice_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "84b58ec7c3bfc2b3",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -10095,6 +12349,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "c8e02e1d09746680",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|381YE Winter|Zenith": [
@@ -10108,6 +12373,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "56455eb04d8c4d9f",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|382YE Autumn|Kahraman": [
@@ -10119,6 +12395,17 @@
    "hash": "0fd4bec933227765",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "0fd4bec933227765",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -10165,6 +12452,17 @@
     "wiki/in-character/winds-of-war/382YE_Autumn_Equinox_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "e11b341fd1f461b7",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|382YE Autumn|Ossium": [
@@ -10209,6 +12507,17 @@
     "wiki/in-character/winds-of-war/382YE_Autumn_Equinox_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "017723800a002ed5",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|382YE Autumn|Sarvos": [
@@ -10251,6 +12560,41 @@
    "hash": "62dba5f4fb58551f",
    "sources": [
     "wiki/in-character/winds-of-war/382YE_Autumn_Equinox_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "62dba5f4fb58551f",
+   "sources": [
+    "382YE Autumn Equinox winds of war"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "62dba5f4fb58551f",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|382YE Autumn|Sermersuaq": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "85ea6b16009c1d4c",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -10343,6 +12687,22 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "claim": "said no decisive outcome was reported; the vallorn was turned back",
+     "verdict": "real"
+    }
+   ],
+   "hash": "ddecfe2b9f87056f",
+   "sources": [
+    "382YE Spring winds of war: Liathaven"
+   ],
+   "status": "fixed"
   }
  ],
  "fight:c|382YE Spring|Semmerholm": [
@@ -10387,6 +12747,30 @@
     "wiki/in-character/winds-of-war/382YE_Spring_Equinox_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "fec7658afe2012b8",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|382YE Spring|Spiral": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "c0a342b248b99a78",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|382YE Spring|Zenith": [
@@ -10398,6 +12782,17 @@
    "hash": "91e2b4ae2f7dce08",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "91e2b4ae2f7dce08",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -10442,6 +12837,30 @@
    "hash": "74397da94bdee415",
    "sources": [
     "wiki/in-character/winds-of-war/382YE_Summer_Solstice_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "74397da94bdee415",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|382YE Summer|Madruga": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "cff4f3055ad43363",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -10516,6 +12935,30 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "1611507f5ffff783",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|382YE Summer|Spiral": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "ed364d49d3ae6f00",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|382YE Winter|Morrow": [
@@ -10577,6 +13020,17 @@
    "sources": [
     "wiki/in-character/nations/urizen/Morrow.md",
     "wiki/in-character/winds-of-war/382YE_Winter_Solstice_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "94a4ba3764636465",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -10641,6 +13095,17 @@
     "wiki/in-character/winds-of-war/382YE_Winter_Solstice_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "cf2c2309efe1fc23",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|382YE Winter|Ossium": [
@@ -10701,6 +13166,17 @@
    "hash": "dfd4b7d30540aa11",
    "sources": [
     "wiki/in-character/winds-of-war/382YE_Winter_Solstice_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "dfd4b7d30540aa11",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -10820,6 +13296,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "550728f93d0e2d3d",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|382YE Winter|Sermersuaq": [
@@ -10901,6 +13388,17 @@
     "wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "ffeb145762e0cd50",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Autumn|Bregasland": [
@@ -10943,6 +13441,17 @@
    "hash": "2e892b5ab4e904ee",
    "sources": [
     "wiki/in-character/winds-of-war/383YE_Autumn_Equinox_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "2e892b5ab4e904ee",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -11036,6 +13545,30 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "6643cd16cbea6b43",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|383YE Autumn|Feroz": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "4d8f14ad25ff785c",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Autumn|Segura": [
@@ -11078,6 +13611,33 @@
    "hash": "30485a227757df09",
    "sources": [
     "wiki/in-character/winds-of-war/383YE_Autumn_Equinox_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "claim": "result was 'No fighting reported', but the report has minor skirmishes along the edges",
+     "verdict": "real"
+    }
+   ],
+   "hash": "0540257e98835339",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "fixed"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "0540257e98835339",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -11124,6 +13684,48 @@
     "wiki/in-character/winds-of-war/383YE_Autumn_Equinox_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "claim": "said the attack's outcome was unrecorded; it was a full success",
+     "verdict": "real"
+    }
+   ],
+   "hash": "b16852278d11f17a",
+   "sources": [
+    "383YE Autumn Equinox winds of war: Ikka's Tears"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "fight:c|383YE Autumn|Spiral": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "bbd4fec0c760ea86",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|383YE Spring|Feroz": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "0bbd6d02d6f5f24d",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Spring|Mareave": [
@@ -11135,6 +13737,17 @@
    "hash": "5106bb739d35cfc4",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "5106bb739d35cfc4",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -11199,6 +13812,30 @@
     "wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "4baf7f7c2a6471fd",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|383YE Spring|Ossium": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "3270b74d75ff6292",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Spring|Segura": [
@@ -11241,6 +13878,43 @@
    "hash": "b1cdb912ec1188c8",
    "sources": [
     "wiki/in-character/winds-of-war/383YE_Spring_Equinox_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "b1cdb912ec1188c8",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|383YE Spring|Sermersuaq": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "7a30c07030c6d3b2",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|383YE Spring|Spiral": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "6c560513befedea5",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -11325,6 +13999,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "e8247b57a165d61a",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Summer|Feroz": [
@@ -11405,6 +14090,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "db943bd58e04ed00",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Summer|Liathaven": [
@@ -11497,6 +14193,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "a4097e1ad1ea61f5",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Summer|Reikos": [
@@ -11508,6 +14215,17 @@
    "hash": "9d9376a459d703a2",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "9d9376a459d703a2",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -11552,6 +14270,17 @@
    "hash": "b4552d7ac4135d78",
    "sources": [
     "wiki/in-character/winds-of-war/383YE_Summer_Solstice_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "b4552d7ac4135d78",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -11609,6 +14338,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "5b2721a251164f3e",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Winter|Bregasland": [
@@ -11620,6 +14360,17 @@
    "hash": "01f729e03f49d691",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "01f729e03f49d691",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -11682,6 +14433,28 @@
    "hash": "bc5edc7ac2d982e2",
    "sources": [
     "wiki/in-character/winds-of-war/383YE_Winter_Solstice_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "bc5edc7ac2d982e2",
+   "sources": [
+    "383YE Winter Solstice winds of war"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "bc5edc7ac2d982e2",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -11781,6 +14554,17 @@
    "sources": [
     "wiki/in-character/winds-of-war/383YE_Winter_Solstice_winds_of_war.md",
     "wiki/in-character/winds-of-war/384YE_Spring_Equinox_winds_of_war.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "fa175fb60a974701",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -11911,6 +14695,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "2c4d1160c60bb715",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Winter|Skarsind": [
@@ -11922,6 +14717,17 @@
    "hash": "4853921c65ffd3d2",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "4853921c65ffd3d2",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -12042,6 +14848,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "26db2344a0d48c61",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|383YE Winter|Zenith": [
@@ -12055,6 +14872,22 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "claim": "gave no result; the armies withdrew to Morrow with nothing gained",
+     "verdict": "real"
+    }
+   ],
+   "hash": "0c54f2d863715378",
+   "sources": [
+    "383YE Winter Solstice winds of war: Zenith"
+   ],
+   "status": "fixed"
   }
  ],
  "fight:c|384YE Autumn|Bregasland": [
@@ -12066,6 +14899,30 @@
    "hash": "ebf85556520cb186",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "ebf85556520cb186",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|384YE Autumn|Kahraman": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "ceab8e977b64419c",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -12213,6 +15070,30 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "570224ae2f9f9a7c",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|384YE Autumn|Zenith": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "b21698853f3c25e1",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|384YE Spring|Bregasland": [
@@ -12224,6 +15105,17 @@
    "hash": "76f477c03a9d5cee",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "76f477c03a9d5cee",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -12296,6 +15188,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "490043ac4f87edfa",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|384YE Spring|Zenith": [
@@ -12338,6 +15241,17 @@
    "hash": "af03a3a5ee104589",
    "sources": [
     "wiki/in-character/winds-of-war/Carnival_of_rust.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "af03a3a5ee104589",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -12393,6 +15307,32 @@
    "status": "verified"
   }
  ],
+ "fight:c|384YE Summer|Kahraman": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "ff25ac86017eb354",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|384YE Summer|Ossium": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "616b222244c90852",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
  "fight:c|384YE Summer|Sermersuaq": [
   {
    "by": "manual sample, seed 28",
@@ -12415,6 +15355,30 @@
    "hash": "cafd131df198ed86",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "cafd131df198ed86",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|384YE Summer|The Barrens": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "8230a0aa7eecf1f5",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -12480,6 +15444,17 @@
     "wiki/in-character/winds-of-war/This_little_light_of_mine.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "b20a263f834819d8",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|384YE Winter|Bregasland": [
@@ -12493,6 +15468,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "87740bafc5d395f9",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|384YE Winter|Kahraman": [
@@ -12504,6 +15490,17 @@
    "hash": "e26b3d304076a7cb",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "e26b3d304076a7cb",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -12566,6 +15563,17 @@
    "hash": "e00193507e92e41b",
    "sources": [
     "wiki/in-character/winds-of-war/No_Peace.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "e00193507e92e41b",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -12640,6 +15648,28 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "54080e5045880676",
+   "sources": [
+    "In each line lies another line"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "54080e5045880676",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|385YE Autumn|Salt Flats of Sanath": [
@@ -12686,6 +15716,19 @@
    "status": "verified"
   }
  ],
+ "fight:c|385YE Autumn|Tromsa": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "490934978d44230f",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
  "fight:c|385YE Autumn|Zenith": [
   {
    "by": "AI check",
@@ -12695,6 +15738,30 @@
    "hash": "b32959f8e20c6e4b",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "b32959f8e20c6e4b",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|385YE Spring|Bregasland": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "08d1d1a1cc05b3f8",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -12759,6 +15826,17 @@
     "wiki/in-character/winds-of-war/Grind.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "418cae9ef4f35ba8",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|385YE Spring|The Barrens": [
@@ -12803,6 +15881,17 @@
     "wiki/in-character/winds-of-war/Taken_at_the_flood.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "a663d3b7ff8c1835",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|385YE Summer|Bregasland": [
@@ -12814,6 +15903,43 @@
    "hash": "6400b542c5b30c35",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "6400b542c5b30c35",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|385YE Summer|Kahraman": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "60f842339aea2d84",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|385YE Summer|Skallahn": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "eb05e4d0d6ca52a5",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -12882,6 +16008,19 @@
    "status": "minor_only"
   }
  ],
+ "fight:c|385YE Summer|The Barrens": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "bff2083b54299825",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
  "fight:c|385YE Winter|Bastion": [
   {
    "by": "AI check",
@@ -12935,6 +16074,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "130a3bf6d4a9af0e",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|385YE Winter|Bregasland": [
@@ -12979,6 +16129,35 @@
     "wiki/in-character/winds-of-war/Things_that_burn.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "claim": "said the close wasn't reported; the Ending Tide was destroyed",
+     "verdict": "real"
+    }
+   ],
+   "hash": "9d9d7940249f8213",
+   "sources": [
+    "385YE Winter winds of war: Bregasland (the Ending Tide)"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "fight:c|385YE Winter|Madruga": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "fce0163641a30ed3",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|385YE Winter|Mareave": [
@@ -13021,6 +16200,17 @@
    "hash": "dd1f33ad877b6dba",
    "sources": [
     "wiki/in-character/winds-of-war/Sea-wood_fed_with_copper.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "dd1f33ad877b6dba",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -13083,6 +16273,17 @@
    "hash": "42f7b2eff5752f18",
    "sources": [
     "wiki/in-character/winds-of-war/Things_that_burn.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "42f7b2eff5752f18",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -13149,6 +16350,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "1a83d925f5755955",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|385YE Winter|Skallahn": [
@@ -13222,6 +16434,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "2f9c79583a43afb1",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|385YE Winter|Spiral": [
@@ -13233,6 +16456,41 @@
    "hash": "f2d128de98555392",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "f2d128de98555392",
+   "sources": [
+    "Between stone and salt"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "f2d128de98555392",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|385YE Winter|The Barrens": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "81dad897a73c9f37",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -13248,6 +16506,30 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "888a3dd64547c1e2",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|386YE Autumn|Mournwold": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "d6483cf7515bf1a5",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|386YE Spring|Bastion": [
@@ -13259,6 +16541,17 @@
    "hash": "f25575d537593d29",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "f25575d537593d29",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -13323,6 +16616,17 @@
     "wiki/in-character/winds-of-war/Last_rays_of_the_sun.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "cb90acfd1af5019a",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|386YE Spring|Kahraman": [
@@ -13367,6 +16671,17 @@
     "wiki/in-character/winds-of-war/Below_the_red_rock.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "33b72a56c846670d",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|386YE Spring|Kallavesa": [
@@ -13389,6 +16704,22 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "claim": "ended with \"not been reported yet\"; the scions were wiped out",
+     "verdict": "real"
+    }
+   ],
+   "hash": "cb57215fbfc2fdd0",
+   "sources": [
+    "Eclipse: Exigent Span"
+   ],
+   "status": "fixed"
   }
  ],
  "fight:c|386YE Spring|Karov": [
@@ -13400,6 +16731,43 @@
    "hash": "5b8a6b8da3866ea0",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "5b8a6b8da3866ea0",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|386YE Spring|Madruga": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "f8e5c65207ed268a",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|386YE Spring|Mareave": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "cfe98afffc66c9ba",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -13465,6 +16833,17 @@
     "wiki/in-character/winds-of-war/Last_rays_of_the_sun.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "3070be6633b1d50f",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|386YE Spring|Segura": [
@@ -13478,6 +16857,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "b4597954cd1d6d70",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|386YE Spring|Skarsind": [
@@ -13489,6 +16879,30 @@
    "hash": "9c18b38cb33a846a",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "9c18b38cb33a846a",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|386YE Summer|Bregasland": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "3081a22b6996f409",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -13555,6 +16969,17 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "db20d881abc42d8f",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|386YE Summer|Kahraman": [
@@ -13643,6 +17068,30 @@
     "wiki/in-character/winds-of-war/Below_the_thunders.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "50c54ad28e8fdf7c",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|386YE Summer|Mareave": [
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "ea51beabc95a2d88",
+   "sources": [
+    "386YE Summer Solstice winds of war"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|386YE Summer|Miaren": [
@@ -13698,6 +17147,56 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "d8db47426511bce2",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|386YE Summer|Therunin": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "15eb0979383d8fd2",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|386YE Winter|Astolat": [
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "1efe27d15da76e37",
+   "sources": [
+    "Under eastern skies"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|386YE Winter|Mareave": [
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "118ed2f55ff22aeb",
+   "sources": [
+    "On southern sands"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|386YE Winter|Miaren": [
@@ -13740,6 +17239,32 @@
    "hash": "a66b24ffbb1f79c7",
    "sources": [
     "wiki/in-character/military-council-orders/386YE_Autumn_Equinox_Military_Council_orders.md"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|386YE Winter|Mournwold": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "ef715b4f55b10d3c",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|386YE Winter|Redoubt": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "13369690c5227fa6",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -13825,6 +17350,32 @@
     "(its request)"
    ],
    "status": "minor_only"
+  }
+ ],
+ "fight:c|386YE Winter|Therunin": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "831a470bae32f2e0",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|387YE Autumn|Astolat": [
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "d9f93f45a3e1e9f7",
+   "sources": [
+    "Songs like trees"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|387YE Autumn|Casinea": [
@@ -13992,6 +17543,50 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "3bba00a9770be7b4",
+   "sources": [
+    "To ruin",
+    "So our path is laid"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "the fighting is told in a Wind of Fortune, which the sources left out",
+     "claim": "No battles involving the Narwhal's Spear were reported",
+     "fix": "rewritten by hand and pinned",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the army attacked the cult's strongholds and shattered its forces"
+    }
+   ],
+   "sources": [
+    "Stand amid the roar"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "fight:c|387YE Autumn|Therunin": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "c4d33eecb10b8f97",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|387YE Autumn|Zenith": [
@@ -14102,6 +17697,19 @@
    "status": "verified"
   }
  ],
+ "fight:c|387YE Spring|Bregasland": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "3dd59e49dcfd6047",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
  "fight:c|387YE Spring|Reikos": [
   {
    "by": "AI check",
@@ -14111,6 +17719,45 @@
    "hash": "eaa0acb2a79f8392",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "eaa0acb2a79f8392",
+   "sources": [
+    "To hold death's hand in mine",
+    "Follow me my friend",
+    "Unlock thy hidden gate"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|387YE Spring|Reinos": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "23c478880f2a11a8",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|387YE Spring|Sarangrave": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "1f56e3731a5394a2",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -14186,6 +17833,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "1ec7859eedb20658",
+   "sources": [
+    "Follow me my friend"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|387YE Summer|Astolat": [
@@ -14197,6 +17855,17 @@
    "hash": "632c872c4d971053",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "632c872c4d971053",
+   "sources": [
+    "Root and branch"
    ],
    "status": "verified"
   }
@@ -14261,6 +17930,30 @@
     "wiki/in-character/winds-of-war/Shovels_and_spades.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "fd8037983eac727f",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|387YE Summer|Liathaven": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "1b03a125a3214e27",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|387YE Summer|Madruga": [
@@ -14272,6 +17965,17 @@
    "hash": "a7f1596141d8a926",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "a7f1596141d8a926",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -14318,6 +18022,17 @@
     "wiki/in-character/winds-of-war/Even_darkness_must_pass.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "852726f453ce38f8",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|387YE Summer|Tassato": [
@@ -14360,6 +18075,56 @@
    "hash": "481fa0e96b1cf95c",
    "sources": [
     "wiki/in-character/winds-of-war/Those_that_break_a_thing.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "481fa0e96b1cf95c",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|387YE Summer|Zenith": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "a78f7726071afd8f",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|387YE Winter|Astolat": [
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "e34d2a6f3dc3ad37",
+   "sources": [
+    "Blood-red blooms",
+    "Crimson and green",
+    "Fire and the flood"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "e34d2a6f3dc3ad37",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -14406,6 +18171,17 @@
     "wiki/in-character/winds-of-war/Rose_grow_the_rushes_o.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "ae549ae8b1f393a7",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|387YE Winter|Feroz": [
@@ -14417,6 +18193,17 @@
    "hash": "fc669abef84daece",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "fc669abef84daece",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -14432,6 +18219,42 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "c8bc014ba30800fc",
+   "sources": [
+    "Fire and the flood",
+    "Scarlet sands"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "c8bc014ba30800fc",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|387YE Winter|Mareave": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "d1c981f206804764",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|387YE Winter|Mitwold": [
@@ -14443,6 +18266,152 @@
    "hash": "cccfa1c5e00c9fc2",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "cccfa1c5e00c9fc2",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|387YE Winter|Sarangrave": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "c0abe73e37d02113",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|387YE Winter|Skallahn": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "6d5bfe565041aad8",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|387YE Winter|Therunin": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "dbe9bef727af317b",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Autumn|Bregasland": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "29ab52fd5a7b1bd4",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Autumn|Madruga": [
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "525174c87c7ecc04",
+   "sources": [
+    "Salt lions"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "525174c87c7ecc04",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "the fighting is told in a Wind of Fortune, which the sources left out",
+     "claim": "No fighting reported in Madruga",
+     "fix": "rewritten by hand and pinned",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the two armies fought phantoms, completed Siroc Bayou and claimed Crucible; the Drakes vanished"
+    }
+   ],
+   "sources": [
+    "When something is lost",
+    "Phantasms and foam"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "fight:c|388YE Autumn|Mareave": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "e1d603f927b610f2",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Autumn|Salt Flats of Sanath": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "8fd98e1327418fc1",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Autumn|Therunin": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "5d2a9e8feb55bdd6",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -14509,6 +18478,30 @@
     "(its request)"
    ],
    "status": "minor_only"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "978276440f5cf638",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Spring|Astolat": [
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "755bea3cadc0bd75",
+   "sources": [
+    "Other monstrous geographies"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|388YE Spring|Bregasland": [
@@ -14619,6 +18612,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "33a6c33e67fbfa7b",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|388YE Spring|Forest of Ulnak": [
@@ -14630,6 +18634,30 @@
    "hash": "22d99e00a4026ba0",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Spring|Mitwold": [
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "c54cfb3e2687531e",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "c54cfb3e2687531e",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -14692,6 +18720,114 @@
    "hash": "93f5f6c2d3692530",
    "sources": [
     "wiki/in-character/winds-of-war/Deep_blue_sea.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "93f5f6c2d3692530",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Spring|Salt Flats of Sanath": [
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "de9c25accc7e3f15",
+   "sources": [
+    "A bright cerulean flame",
+    "Other monstrous geographies"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "de9c25accc7e3f15",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Spring|Sarangrave": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "f5a11ec3882c00ae",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Spring|Semmerholm": [
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "ab1c905dbc4f7059",
+   "sources": [
+    "Other monstrous geographies"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Spring|Spiral": [
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "c0ca016517085255",
+   "sources": [
+    "Deep blue sea",
+    "Wide azure skies"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "told in a Wind of Fortune, which the sources left out",
+     "claim": "The Towerjacks held their positions",
+     "fix": "rewritten by hand and pinned",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "they spent the season damming the River Doubt in Apstrus"
+    }
+   ],
+   "sources": [
+    "Grace that comes with healing"
+   ],
+   "status": "fixed"
+  }
+ ],
+ "fight:c|388YE Spring|Therunin": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "af4a362e28b116fa",
+   "sources": [
+    "(the end of its request)"
    ],
    "status": "verified"
   }
@@ -14848,6 +18984,54 @@
     "wiki/in-character/winds-of-war/Salt_lions.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "19a4bce6914a5e18",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "19a4bce6914a5e18",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Summer|Mareave": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "1494de7bf422f34f",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Summer|Mitwold": [
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "b1176ad20b48c6c2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "fight:c|388YE Summer|Mournwold": [
@@ -14892,6 +19076,22 @@
     "wiki/in-character/winds-of-war/Mud-_blood-_and_manacles.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "claim": "said fighting was recorded in seven regions; the report only names a unit called the Mournwold Sappers",
+     "verdict": "real"
+    }
+   ],
+   "hash": "0ed9ade860e2d7cb",
+   "sources": [
+    "Who can you trust?"
+   ],
+   "status": "fixed"
   }
  ],
  "fight:c|388YE Summer|Ossium": [
@@ -14977,6 +19177,32 @@
    "status": "minor_only"
   }
  ],
+ "fight:c|388YE Summer|Salt Flats of Sanath": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "0925e3067e0f6dd3",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:c|388YE Summer|Sarangrave": [
+  {
+   "by": "manual QA: the account's ending against its report's",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "d991dd416c182cd4",
+   "sources": [
+    "(the end of its request)"
+   ],
+   "status": "verified"
+  }
+ ],
  "fight:c|388YE Summer|Zenith": [
   {
    "by": "AI check",
@@ -15055,6 +19281,17 @@
     "wiki/in-character/winds-of-war/388YE_Summer_Solstice_winds_of_war.md",
     "wiki/in-character/winds-of-war/Forward_into_depthless_dark.md",
     "wiki/in-character/winds-of-war/Mithril_and_rope.md"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [],
+   "hash": "ffa58bf7e0cae568",
+   "sources": [
+    "Mithril and rope"
    ],
    "status": "verified"
   }
@@ -16117,6 +20354,22 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "claim": "the Fist of the Mountains was destroyed in 387YE Autumn, not 388YE Summer",
+     "verdict": "real"
+    }
+   ],
+   "hash": "0dcd0ef52e42ed35",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "fixed"
   }
  ],
  "place_history:r:Astolat/Coombe": [
@@ -19083,6 +23336,22 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "claim": "Jyll Longleys was killed at the 388YE Summer Solstice, not in Autumn",
+     "verdict": "real"
+    }
+   ],
+   "hash": "dc43a25349245b46",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "fixed"
   }
  ],
  "place_history:r:Mitwold/Meade March": [
@@ -31017,6 +35286,42 @@
     "wiki/in-character/winds-of-war/Mud-_blood-_and_manacles.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "claim": "gave the Mitwold withdrawal to this season; it was the season before",
+     "verdict": "real"
+    }
+   ],
+   "hash": "4fcb5a2739c7bf24",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "fixed"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "the writer took an army's name for a rebel group",
+     "claim": "Aided by Strong Reeds rebels",
+     "fix": "rewritten by hand and pinned",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "the Strong Reeds are an Imperial army lying low in Bregasland"
+    }
+   ],
+   "sources": [
+    "Mud, blood, and manacles",
+    "When something is lost"
+   ],
+   "status": "fixed"
   }
  ],
  "recap:388YE Spring": [
@@ -31162,6 +35467,22 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "manual QA against the wiki",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "claim": "said Siroc Bayou \"was listed as Freeborn\"; the Red Wind Corsairs began its slow conquest. The Jotun withdrawal from Mitwold is this season, and left the Marches holding all of it",
+     "verdict": "real"
+    }
+   ],
+   "hash": "dbf9b52814581ce0",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "fixed"
   }
  ],
  "recap:388YE Winter": [
@@ -31175,6 +35496,25 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-22",
+   "findings": [
+    {
+     "cause": "the writer counted only the fighting armies",
+     "claim": "four armies to Bregasland",
+     "fix": "rewritten by hand and pinned",
+     "problem": "wrong",
+     "severity": "major",
+     "wiki_says": "six armies are ordered there, two of them to tend the fallen"
+    }
+   ],
+   "sources": [
+    "388YE Autumn Equinox Military Council orders"
+   ],
+   "status": "fixed"
   }
  ],
  "town:Astolat/Coombe/Caer Faucon": [

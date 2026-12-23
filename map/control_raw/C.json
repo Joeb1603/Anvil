@@ -1762,15 +1762,15 @@
   "note": "Claimed by Imperial forces; no nation named as holder."
  },
  {
-  "event": "388YE Autumn",
+  "event": "388YE Summer",
   "territory": "Mitwold",
-  "region": null,
+  "region": "Oddmire",
   "holder": "The Marches",
   "previous_holder": "Jotun",
   "kind": "abandoned",
   "source": "Mud, blood, and manacles",
   "confidence": "high",
-  "note": "Jotun withdrew the previous season, surrendering their gains unfought. Regions unnamed."
+  "note": "The Jotun withdrew after the Spring Equinox, giving up their gains without a fight."
  },
  {
   "event": "388YE Autumn",
@@ -1836,7 +1836,7 @@
   "kind": "other",
   "source": "Mud, blood, and manacles",
   "confidence": "high",
-  "note": "Territory-level only: Imperial again with three regions; Senate assignment pending."
+  "note": "Territory-level only: Imperial again with three regions; the Senate assigned it to the Marches at the event."
  },
  {
   "event": "388YE Autumn",

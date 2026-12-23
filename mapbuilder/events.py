@@ -110,9 +110,15 @@ def name_body(name: str) -> str:
     return "".join("['’]" if ch in "'’" else re.escape(ch) for ch in name)
 
 
+# Other spellings of a region's name in the wiki's pages (the page's SPELT has them too, for its links).
+SPELT = {"Graven March": "Gravenmarch", "Glade of Shadows": "The Glen of Shadows"}
+
+
 def name_rx(name: str):
-    """A place name as a whole word, with either kind of apostrophe ("Crow's Ridge" = "Crow’s Ridge")."""
-    return re.compile(r"(?<![\w'’-])" + name_body(name) + r"(?![\w'’-])")
+    """A place name as a whole word, with either kind of apostrophe ("Crow's Ridge" = "Crow’s Ridge"), or another
+    spelling of it."""
+    names = [name] + [other for other, n in SPELT.items() if n == name]
+    return re.compile(r"(?<![\w'’-])(?:" + "|".join(name_body(n) for n in names) + r")(?![\w'’-])")
 
 
 # Pages that are lists of decisions, one "### heading" per motion, judgement or declaration. Their places come from
