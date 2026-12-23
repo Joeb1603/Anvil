@@ -6370,6 +6370,27 @@
     "wiki/in-character/senate-sessions/388YE_Summer_Solstice_Senate_sessions.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session review",
+   "commit": "eb455dd",
+   "date": "2026-12-23",
+   "findings": [
+    {
+     "claim": "Weirwater's senator saw his motion fail",
+     "fix": "",
+     "page": "wiki/in-character/senate-sessions/388YE_Summer_Solstice_Senate_sessions.md",
+     "problem": "unsupported",
+     "severity": "minor",
+     "verdict": "trivial",
+     "wiki_says": "names Tristan duLac without a pronoun"
+    }
+   ],
+   "hash": "d52e905a575d01fb",
+   "sources": [
+    "wiki/in-character/senate-sessions/388YE_Summer_Solstice_Senate_sessions.md"
+   ],
+   "status": "verified"
   }
  ],
  "event:388YE Summer Solstice Synod judgements": [

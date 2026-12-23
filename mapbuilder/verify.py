@@ -4,6 +4,7 @@
     python3 -m mapbuilder.verify --types recap,town --batch --wait
     python3 -m mapbuilder.verify --ids map/review/samples/seed28.json --batch --wait   # a fixed list of records
     python3 -m mapbuilder.verify --sample 0.25 --types event --batch --wait          # a seeded share of one type
+    python3 -m mapbuilder.verify --scope event:newest:6 --batch --wait   # events, newest season first, up to about $6
 
 For each record (see mapbuilder/review.py: an event summary, fight account, town, place overview or key history, or
 season recap) the model gets the text a reader sees and the request its summariser sends today (the record's sources),
@@ -14,7 +15,8 @@ log (map/review/log.json, "by": "AI check"). A plain run (the daily and monthly 
 when it's rewritten, not when only its sources or its summariser's instructions change, which would queue hundreds at
 once. Texts no pass has checked can be marked "unchecked" (--mark-unchecked), and plain runs then leave them alone
 until they're rewritten; do this after rewriting many at once, or the daily run works through them at full price.
-A sampled pass (--sample, with 1 for all, or --ids) still picks both.
+A sampled pass (--sample, with 1 for all, or --ids) still picks both. A pass by season (--newest) picks the texts left
+unchecked but never one already checked, so running it again carries on from where the last one stopped.
 
 Records written from older sources (their summariser would now send something different) aren't checked: they're
 rewritten first. Every problem it finds is read against the wiki before anything is fixed (a rewrite with better
@@ -77,7 +79,24 @@ def src_hash(req: dict) -> str:
     return hashlib.sha1(json.dumps([req["user"], req["system"], VERSION]).encode()).hexdigest()[:16]
 
 
-def jobs(types: list[str], ids: list[str] | None = None, share: float = 0.0, seed: int = 28) -> tuple[list, dict]:
+def seasons_of() -> dict:
+    """The season (its place on the timeline) of each event record."""
+    return {"event:" + e["ti"]: e["s"] for e in load(MAP_DIR / "data.json", {}).get("events", [])}
+
+
+def within(js: list[dict], dollars: float, batch: bool) -> list[dict]:
+    """The first of the jobs that together are estimated to cost no more than this."""
+    out, total = [], 0.0
+    for j in js:
+        total += estimate([j], batch)
+        if total > dollars:
+            break
+        out.append(j)
+    return out
+
+
+def jobs(types: list[str], ids: list[str] | None = None, share: float = 0.0, seed: int = 28,
+         newest: bool = False) -> tuple[list, dict]:
     """(records to check, how many were skipped and why)."""
     done = load(OUT, {})
     recs = [r for r in records() if r["type"] in types and r["text"].strip()]
@@ -101,13 +120,16 @@ def jobs(types: list[str], ids: list[str] | None = None, share: float = 0.0, see
         h, s = text_hash(r["text"]), src_hash(q)
         prev = done.get(r["id"]) or {}
         if prev.get("hash") == h:
-            if prev.get("verdict") == "unchecked" and ids is None and not share:
+            if prev.get("verdict") == "unchecked" and ids is None and not share and not newest:
                 skipped["left unchecked"] += 1  # see --mark-unchecked
                 continue
             if prev.get("verdict") != "unchecked" and (prev.get("src") == s or (ids is None and not share)):
                 skipped["already checked"] += 1
                 continue
         out.append({"id": r["id"], "type": r["type"], "text": r["text"], "req": q, "hash": h, "src": s})
+    if newest:
+        when = seasons_of()
+        out.sort(key=lambda j: (-when.get(j["id"], -1), j["id"]))  # records with no season last
     return out, skipped
 
 
@@ -153,6 +175,8 @@ def main(argv=None):
     ap.add_argument("--ids", help="a JSON file: a list of record ids, or a sample.json from mapbuilder.review")
     ap.add_argument("--sample", type=float, default=0.0, help="a seeded share of the records, e.g. 0.25")
     ap.add_argument("--seed", type=int, default=28)
+    ap.add_argument("--newest", action="store_true", help="newest season first, texts left unchecked included (events)")
+    ap.add_argument("--dollars", type=float, default=0.0, help="check only as many as are estimated to cost this much")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--batch", action="store_true")
     ap.add_argument("--collect", action="store_true")
@@ -163,14 +187,17 @@ def main(argv=None):
                          "unchecked, so the daily run only checks texts written or rewritten from now on (a sampled pass "
                          "can still pick them)")
     ap.add_argument("--scope", default="", help="for the workflow: 'sample' (the reviewed sample), or types with an "
-                    "optional share, e.g. 'recap,fight' or 'event:0.25'")
+                    "optional share, e.g. 'recap,fight' or 'event:0.25', or the newest up to a cost: 'event:newest:6'")
     a = ap.parse_args(argv)
     if a.scope == "sample":
         a.ids = str(MAP_DIR / "review" / "samples" / "seed28.json")
     elif a.scope:
         kinds, _, share = a.scope.partition(":")
         a.types = kinds
-        a.sample = float(share or 0)
+        if share.startswith("newest"):
+            a.newest, a.dollars = True, float(share.partition(":")[2] or 0)
+        else:
+            a.sample = float(share or 0)
 
     spent = load(COST, {"dollars": 0.0, "runs": []})
     done = load(OUT, {})
@@ -199,9 +226,11 @@ def main(argv=None):
         else:  # map/review/samples/*.json
             ids = x.get("random", []) + x.get("flagged", [])
     types = [t for t in a.types.split(",") if t in WHAT]
-    todo, skipped = jobs(types, ids, a.sample, a.seed)
+    todo, skipped = jobs(types, ids, a.sample, a.seed, a.newest)
     if a.limit:
         todo = todo[: a.limit]
+    if a.dollars:
+        todo = within(todo, a.dollars, a.batch)
     est = estimate(todo, a.batch)
     by = {}
     for j in todo:

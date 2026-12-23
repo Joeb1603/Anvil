@@ -592,7 +592,8 @@ rewritten), 146 false alarms and 370 trivial; the working files are in `review/t
   written from go to Claude, which lists every claim that is overstated, unsupported, contradicted (including by a
   later item) or misspelt. A text is checked once, and again only when it's rewritten. Run from the "Summarise
   events" workflow with `what: verify` (`scope: sample` for the reviewed records, or types and a share, such as
-  `recap,fight` or `event:0.25`). Every problem it finds is read against the wiki before anything is fixed.
+  `recap,fight` or `event:0.25`, or the newest seasons' unchecked events up to a cost in dollars, `event:newest:6`;
+  run it again to carry on from there; `tests/verify_newest.py`). Every problem it finds is read against the wiki before anything is fixed.
   The daily update checks up to 15 new or rewritten fight accounts, towns, places and recaps; the monthly check
   verifies what it rewrote. Texts no pass has checked as they now stand are marked "unchecked"
   (`python3 -m mapbuilder.verify --mark-unchecked`, free), so the daily run never works through that backlog at full
