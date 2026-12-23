@@ -340,7 +340,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   another spelling on the wiki ("Graven March", "Glade of Shadows": `SPELT` in `mapbuilder/events.py` and in the page) links to the place, and puts the event there. The panel is untouched. Close the card (×, Esc or empty map) and the view goes back to where
   it was; "Open in Info" selects it instead (from an event's page, the panel then offers "← Back to" the event).
   A card doesn't link its own name, and a card with more below fades at its foot. Following a place name inside the card opens that place in the card,
-  with "← Back to …" at the top to step back through the places you opened, each scrolled to where you left it
+  with "← Back to …" at the top to step back through the places you opened, each scrolled to where you left it (the map comes back to a place too, if it had moved off it)
   with its folds as you left them. A nation's card has its latest gains and losses in a fold, like its events. The map moves each place into the
   middle of the part you can see beside the card (or below it on phones), sliding past its edges if needed. The card always describes the season on the timeline:
   step or play the timeline and it updates in place.

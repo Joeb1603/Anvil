@@ -2106,7 +2106,8 @@ function init(D) {
     if (prev && prev.ev) { st.sel = null; st.iso = null; st.feat = null; st.ev = prev.ev; st.s = prev.ev.s; range.value = st.s; st.tab = "place"; render(); if (prev.top) panelTop(prev.top); return; }
     if (prev && prev.iso) { st.sel = null; st.iso = prev.iso; st.isoFrom = prev.from; if (st.fromList) st.labOverride = "territories"; st.tab = prev.from === "list" ? "holders" : "place"; render(); if (prev.top) panelTop(prev.top); else scrollToNation(); frameNation(prev.iso); return; }
     select(prev ? prev.t : null, prev ? prev.r : "", true, false, prev ? prev.town : "");
-    if (prev && prev.top) panelTop(prev.top); };
+    if (prev && prev.top) panelTop(prev.top);
+    if (prev) bringBack(); };  // the map had gone to the place just left
   const scrollToNation = () => { const row = $("pbody").querySelector('.row[aria-pressed="true"]'); if (row) row.scrollIntoView({ block: "nearest" }); };
   svg.addEventListener("click", e => {
     if (peekState && !e.target.closest(".cell, .mark, .pit")) { closePeek(); return; }

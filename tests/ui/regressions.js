@@ -50,6 +50,7 @@
 //        in use is never left as that first one
 //   #133 each nation's event count is on its own land, every season, on a phone and a computer
 //   #134 on a computer, the key's rows and the count numbers are big enough to read
+//   #135 going Back to a place whose page was left for one far off brings the map back to it too
 //   #12  the quick repack of the summaries is tests/repack.py
 //   #13  a phone's closed sheet isn't built until it opens, and then says the same as one built at once
 //   #14  summaries that arrive late change the text, not the map, and leave the reader's place
@@ -854,6 +855,16 @@ const report = {};
     await p.goto('about:blank'); await p.goto(URL0 + '#s=388YE%20Autumn&t=Reikos'); await p.waitForTimeout(2500); const before = await p.evaluate(() => { window.__muts = 0; new MutationObserver(x => { window.__muts += x.length; }).observe(document.getElementById('map'), { subtree: true, childList: true, attributes: true, characterData: true }); const b = document.getElementById('pbody'); b.scrollTop = 40; return [b.scrollTop, b.textContent.length]; });
     await shot(p, 'before'); go(); await p.waitForTimeout(1500); await shot(p, 'after'); const after = await p.evaluate(() => [document.getElementById('pbody').scrollTop, document.getElementById('pbody').textContent.length, window.__muts]);
     if (after[1] <= before[1]) fail(`no text arrived (${before[1]} characters, then ${after[1]})`); if (after[2]) fail(`the map changed ${after[2]} times`); if (after[0] !== before[0]) fail(`the reader was moved from ${before[0]} to ${after[0]}`);
+  });
+
+  await section(135, 'Back brings the map too', async ({ open, shot, fail }) => {
+    // how much of the picked place shows in the open part of the map
+    const seen = p => p.evaluate(() => { const A = window.__atlas, [ax, ay, aw, ah] = A.viewArea();
+      const t = A.st.sel, r = window.__ATLAS__.territories.find(x => x.name === t.t).regions.find(x => x.name === t.r), [cx, cy] = r.centre, x = cx * A.st.k + A.st.x, y = cy * A.st.k + A.st.y; return [t.r, x > ax && x < ax + aw && y > ay && y < ay + ah]; });
+    for (const [name, dev] of [['phone', PHONE], ['desktop', DESKTOP]]) for (const how of ['link', 'gesture']) { if (how === 'gesture' && dev !== PHONE) continue;
+      const p = await open(dev); await search(p, 'The Chase', 'Region'); await search(p, 'Woodbury', 'Region'); await shot(p, `${name}_${how}_away`);
+      if (how === 'link') await tap(p, p.locator('#pbody .back')); else await p.goBack(); await p.waitForTimeout(1300); await shot(p, `${name}_${how}_back`);
+      const [r, ok] = await seen(p); if (r !== 'The Chase' || !ok) fail(`${name}, ${how}: back at ${r}, ${ok ? 'in' : 'out of'} view`); }
   });
 
   await b.close();
