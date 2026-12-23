@@ -814,6 +814,13 @@ const report = {};
     await touch('touchStart', [[cx - 40, cy], [cx + 40, cy]]); for (let i = 1; i <= 20; i++) await touch('touchMove', [[cx - 40 - 4 * i, cy], [cx + 40 + 4 * i, cy]]); await touch('touchEnd', []);
     await p.waitForFunction(() => window.__atlas.painter.front.view.k === window.__atlas.st.k, null, { timeout: 15000 }); await shot(p, 'first_sharp');
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await p.waitForFunction(() => document.querySelector('.bake[data-ready]'), null, { timeout: 15000 }); await p.waitForTimeout(400); await shot(p, 'finished');
+    // pinched again while that first picture is the one on screen: the next must be drawn out of sight, not over it
+    await p.evaluate(() => { const { painter } = window.__atlas; window.__over = 0; let c = null, v = null; const f = () => { if (painter.front === c && c.view !== v) window.__over++; c = painter.front; v = c.view; requestAnimationFrame(f); }; f(); });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    for (const [d0, d1] of [[120, 60], [60, 110], [110, 70]]) { await touch('touchStart', [[cx - d0, cy], [cx + d0, cy]]); for (let i = 1; i <= 12; i++) { const d = d0 + (d1 - d0) * i / 12; await touch('touchMove', [[cx - d, cy], [cx + d, cy]]); } await touch('touchEnd', []);
+      await p.waitForFunction(() => { const { painter, st } = window.__atlas; return painter.front.view.quick && painter.front.view.k === st.k; }, null, { timeout: 15000, polling: 'raf' }).catch(() => fail('no quick picture after pinching again')); }
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await p.waitForFunction(() => document.querySelector('.bake[data-ready]'), null, { timeout: 15000 }); await p.waitForTimeout(400); await shot(p, 'again');
+    const over = await p.evaluate(() => window.__over); if (over) fail(`the picture on screen was drawn over ${over} time(s) after pinching again`);
     const seen = await p.evaluate(() => window.__seen), end = await p.evaluate(() => !!window.__atlas.painter.front.view.quick);
     if (!seen.some(([sharp, quick]) => sharp && quick)) fail(`what's on screen wasn't drawn first: ${JSON.stringify(seen)}`); if (end) fail('the map is left as the picture that stops at the edges of the screen');
   });

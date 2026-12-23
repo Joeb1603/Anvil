@@ -1748,9 +1748,9 @@ function init(D) {
       // as much past each edge as fits in memory at full sharpness, up to a third of a screen
       const pad = Math.max(0.08, Math.min(0.34, (Math.sqrt(MAXPX / (b.width * b.height)) / dpr - 1) / 2)), fine = Math.min(dpr, Math.sqrt(MAXPX / (b.width * b.height)) / (1 + 2 * pad));
       // after a zoom the picture on screen is stretched: first just what's on screen, at up to double density, which is
-      // far quicker to draw
+      // far quicker to draw (never onto the picture being looked at, which after another pinch can be the last of these)
       if (stretched()) {
-        const q = Math.min(fine, 2), c = canvasFor(painter.quick, Math.round(b.width * q), Math.round(b.height * q)); c.view = { ...pan, ...f, bw: b.width, bh: b.height, gen, left: 0, top: 0, w: c.width / q, h: c.height / q, quick: true };
+        const q = Math.min(fine, 2), c = canvasFor(painter.quick === painter.front ? null : painter.quick, Math.round(b.width * q), Math.round(b.height * q)); c.view = { ...pan, ...f, bw: b.width, bh: b.height, gen, left: 0, top: 0, w: c.width / q, h: c.height / q, quick: true };
         painter.quick = c; yield* drawMap(painter.list, c, c.view, q);
         const old = painter.front; painter.front = c; show(c); if (old && old !== c) { old.remove(); painter.spare = old; }
         if (gen !== painter.gen) return;
