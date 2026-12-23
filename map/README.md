@@ -400,9 +400,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   opens over the place picked, the map moves it into what's left of the view (`bringBack`). Everything else works on that
   part too: + and − zoom on its middle, ⌂ fits the whole map into it, a nation or an event's places are framed in it, and
   turning the phone keeps what was in its middle there, also when a card was open during the turn (`camera`, `returnTo`).
-- **The phone's Back** (gesture or button, on any touch screen) closes the last thing opened, one press each: the options
-  or search, the season list, the key, a card (back through the cards before it, then to where it was opened from), a page
-  opened from the sheet, the sheet itself, then the place picked. With nothing left open it leaves the page as usual. Each
+- **The phone's Back** (gesture or button, on any touch screen) closes the last thing opened, one press each, in the
+  order they were opened: the options or search, the season list, the key, a card (back through the cards before it, then to
+  where it was opened from), a page opened from the sheet, the sheet, the place picked. With nothing left open it leaves the page as usual. Each
   tap that opens something adds an entry to the browser's history, and closing something on the page takes its entry
   away again, so no press does nothing. A link someone sent counts as already open: Back from it goes straight back to
   where the link was, unless you've opened something since. A second link pasted into the same tab can be stepped back

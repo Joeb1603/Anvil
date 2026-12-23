@@ -3253,36 +3253,39 @@ function init(D) {
   // adds by itself. Closing something on the page takes its entry away again, so Back never seems to do nothing.
   const picked = () => !!(st.sel || st.iso || st.feat || st.ev), sheetNow = () => peekState ? peekState.sheet : st.sheet;
   const keyOpen = () => $("mapwrap").classList.contains("keys-open"), menuOpen = () => top.classList.contains("opts") || top.classList.contains("find");
-  const layers = () => ({ page: phone() || coarse.matches ? (phone() ? (sheetNow() !== "closed" ? 1 + st.back.length : 0) : st.back.length) + (peekState ? peekState.trail.length + 1 : 0) + picked() : 0,
-    key: +(phone() && keyOpen()), seasons: +(phone() && !spick.hidden), menu: +(phone() && menuOpen()) });
+  // how many of each are open. trail: the pages opened from one another since the sheet was opened (its "Back to…" list)
+  let trailFrom = 0;
+  const layers = () => { const ph = phone(), touch = ph || coarse.matches, sheet = ph && sheetNow() !== "closed";
+    return { pick: +(touch && picked()), sheet: +sheet, trail: sheet ? Math.max(0, st.back.length - trailFrom) : touch && !ph ? st.back.length : 0, card: touch && peekState ? peekState.trail.length + 1 : 0,
+      key: +(ph && keyOpen()), seasons: +(ph && !spick.hidden), menu: +(ph && menuOpen()) }; };
   const openNow = () => Object.values(layers()).reduce((a, n) => a + n, 0);
-  // what's open, in the order it was opened: the options, the key and the sheet can all be open at once
-  const order = [], inOrder = () => { for (const [l, n] of Object.entries(layers())) { let have = order.filter(x => x === l).length;
-    for (; have < n; have++) order.push(l); for (; have > n; have--) order.splice(order.lastIndexOf(l), 1); } };
-  let overviewTop = 0, had = false, sheetWas = false, fromSheet = false;  // fromSheet: what's picked was opened from the sheet, so Back returns to the sheet
+  // what's open, in the order it was opened: the options, the key, the sheet and a place can all be open at once
+  const order = [], inOrder = () => { trailFrom = phone() && sheetNow() !== "closed" && !order.includes("sheet") ? st.back.length : Math.min(trailFrom, st.back.length);
+    for (const [l, n] of Object.entries(layers())) { let have = order.filter(x => x === l).length;
+      for (; have < n; have++) order.push(l); for (; have > n; have--) order.splice(order.lastIndexOf(l), 1); } };
+  let overviewTop = 0;
   $("pbody").addEventListener("scroll", () => { if (!picked()) overviewTop = $("pbody").scrollTop; }, { passive: true });
   function stepBack() {
     inOrder(); const last = order[order.length - 1];
-    if (last === "menu") { closeMenus(); return; }
-    if (last === "seasons") { seasonPicker(false); return; }
-    if (last === "key") { $("ph-key").click(); return; }
-    if (peekState) { if (peekState.trail.length) peek(peekState.trail.pop(), false, true); else closePeek(); return; }
-    const sheet = !phone() || st.sheet !== "closed";
-    if (sheet && st.back.length) { goBack(); return; }
-    if (phone() && sheet && !(picked() && fromSheet)) { setSheet("closed"); return; }
-    if (!picked()) return;
+    if (last === "menu") closeMenus();
+    else if (last === "seasons") seasonPicker(false);
+    else if (last === "key") $("ph-key").click();
+    else if (last === "card") { if (peekState.trail.length) peek(peekState.trail.pop(), false, true); else closePeek(); }
+    else if (last === "trail") goBack();
+    else if (last === "sheet") setSheet("closed");
+    if (last !== "pick") return;
     const list = st.tab === "holders";  // a nation picked in the list: the list stays where it is
-    st.sel = st.iso = st.feat = st.ev = st.left = null; st.back = []; leaveList(); st.keep = list; render(); st.keep = false; if (sheet && !list) $("pbody").scrollTop = overviewTop;
+    st.sel = st.iso = st.feat = st.ev = st.left = null; st.back = []; leaveList(); st.keep = list; render(); st.keep = false; if (!list && (!phone() || st.sheet !== "closed")) $("pbody").scrollTop = overviewTop;
   }
   // depth: how many entries of ours are behind this one; what a link opened by itself (unasked) isn't counted, so Back from
   // a link someone sent goes back to where it was sent. visit: a link pasted into this tab starts a new count, and Back
   // from it returns to what was on the page before
   const entry = () => history.state && typeof history.state.atlas === "number" ? history.state.atlas : null, visitNow = () => (history.state && history.state.visit) || 0;
-  const what = () => picked() ? JSON.stringify([st.sel, st.iso, st.feat && st.feat.name, st.ev && [st.ev.s, st.ev.ti]]) : "", mark = () => { wasWhat = what(); wasOpen = openNow(); inOrder(); };
+  const what = () => picked() ? JSON.stringify([st.sel, st.iso, st.feat && st.feat.name, st.ev && [st.ev.s, st.ev.ti]]) : "", mark = () => { inOrder(); wasWhat = what(); wasOpen = openNow(); };
   let depth = entry() || 0, visit = visitNow(), unasked = Math.max(0, openNow() - depth), backT = 0, wasWhat = "", wasOpen = 0;
   const settleBack = () => {
     if (leaving) return;
-    const open = openNow(), up = sheetWas; sheetWas = sheetNow() !== "closed"; if (picked() && !had) fromSheet = up; had = picked();
+    inOrder(); const open = openNow();
     if (picked() && what() !== wasWhat && open <= wasOpen) unasked = Math.max(0, Math.min(unasked, open - 1));  // another place picked instead of the link's: that one was asked for
     mark(); unasked = Math.min(unasked, open); const want = open - unasked;
     try {
@@ -3292,10 +3295,10 @@ function init(D) {
   };
   const settleSoon = () => { clearTimeout(backT); backT = setTimeout(settleBack, 60); };
   try { history.replaceState({ atlas: depth, visit }, ""); } catch (e) {}
-  had = picked(); mark(); settleSoon();
+  mark(); settleSoon();
   for (const t of ["click", "pointerup", "keyup", "change"]) addEventListener(t, settleSoon, true);
   phoneMQ.addEventListener("change", settleSoon);
-  const arrive = n => { fromHash(); depth = n; unasked = Math.max(0, openNow() - depth); had = picked(); sheetWas = sheetNow() !== "closed"; mark(); };  // on the page at another address
+  const arrive = n => { fromHash(); depth = n; unasked = Math.max(0, openNow() - depth); mark(); };  // on the page at another address
   addEventListener("popstate", () => {
     const n = entry(); if (n === null) return;  // a link pasted into this tab: hashchange opens it
     if (visitNow() !== visit) { visit = visitNow(); arrive(n); settleSoon(); return; }
