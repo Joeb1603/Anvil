@@ -571,12 +571,14 @@ rewritten), 146 false alarms and 370 trivial; the working files are in `review/t
   `python3 -m mapbuilder.review stats` sums it up.
 - **AI checking pass** (`mapbuilder/verify.py`, results in `review/verify.json`): each record and the request it was
   written from go to Claude, which lists every claim that is overstated, unsupported, contradicted (including by a
-  later item) or misspelt. A record is checked again only when its text or sources change. Run from the "Summarise
+  later item) or misspelt. A text is checked once, and again only when it's rewritten. Run from the "Summarise
   events" workflow with `what: verify` (`scope: sample` for the reviewed records, or types and a share, such as
   `recap,fight` or `event:0.25`). Every problem it finds is read against the wiki before anything is fixed.
   The daily update checks up to 15 new or rewritten fight accounts, towns, places and recaps; the monthly check
-  verifies what it rewrote. Records no pass has checked are marked "unchecked", so the daily run never works through
-  that backlog at full price; sampled passes pick from them. On the hand-reviewed sample the checker flagged 15 of the
+  verifies what it rewrote. Texts no pass has checked as they now stand are marked "unchecked"
+  (`python3 -m mapbuilder.verify --mark-unchecked`, free), so the daily run never works through that backlog at full
+  price; sampled passes pick from them. Mark them again after any run that rewrites many at once: the December 2026
+  rewrite wasn't, and the daily run spent about $0.60 a day on it, with 1,060 texts ($50) still queued. On the hand-reviewed sample the checker flagged 15 of the
   16 records with a major error, and found real errors the hand review had missed, mostly in recaps.
 - **Pinned corrections** (`summary_corrections.json`): `{record id: [{fact, source, expect}]}`. A checked fact goes
   into that record's prompt and its key, so it's rewritten with it and keeps it on every later rewrite; `expect` is a
