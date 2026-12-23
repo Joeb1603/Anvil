@@ -9066,6 +9066,34 @@
     "wiki/in-character/winds-of-war/381YE_Autumn_Equinox_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [],
+   "hash": "53447950908d57b2",
+   "note": "its later reports came from a neighbouring territory; read again against its own, and nothing it says changes",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/381YE_Autumn_Equinox_winds_of_war",
+    "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war"
+   ],
+   "status": "verified"
+  }
+ ],
+ "fight:b|381YE Autumn|thecrowroad": [
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [],
+   "hash": "8e625d6a14c78375",
+   "note": "its later reports came from a neighbouring territory; read again against its own, and nothing it says changes",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/381YE_Autumn_Equinox_winds_of_war",
+    "https://www.profounddecisions.co.uk/empire-wiki/381YE_Winter_Solstice_winds_of_war"
+   ],
+   "status": "verified"
   }
  ],
  "fight:b|381YE Spring|westrangingconjunction": [
@@ -9304,6 +9332,19 @@
    "hash": "a6d7c9902b8780af",
    "sources": [
     "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "session, by hand",
+   "commit": "",
+   "date": "2026-12-23",
+   "findings": [],
+   "hash": "a6d7c9902b8780af",
+   "note": "its later reports came from a neighbouring territory; read again against its own, and nothing it says changes",
+   "sources": [
+    "https://www.profounddecisions.co.uk/empire-wiki/All_the_way",
+    "https://www.profounddecisions.co.uk/empire-wiki/384YE_Spring_Equinox_winds_of_war"
    ],
    "status": "verified"
   }

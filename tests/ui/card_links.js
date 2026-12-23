@@ -78,7 +78,7 @@ function cardLinks(text) {
   for (const [name, opts] of SCREENS) {
     const p = await b.newPage({ ...opts, reducedMotion: 'reduce' }); const errs = [];
     p.on('pageerror', e => errs.push(e.message));
-    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle');
+    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
     // With reduced motion the camera settles on its next frame, even on a busy runner.
     const cameraFrame = () => p.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
     const starts = (await p.evaluate(() => [

@@ -84,7 +84,9 @@ misses. Serve the map first, then run a check:
   search, an event's places, the home button, + and turning the phone); a search from the Nations tab; dots on a
   territory partly faded; who holds a region; small enclaves inside a nation's outline; the key's rows by touch,
   all in reach; what land no one holds is called, a picked region's event count beside its territory's, and the space
-  between a card's lines; and taps on event counts that sit side by side. Sections can run at the same time in separate folders.
+  between a card's lines; and taps on event counts that sit side by side. Sections 127 to 131 cover the phone's Back
+  (menus, cards, places, the sheet, a sent link, a reload), a phone turned with a card open, which territory a fight was in,
+  names in the dark theme, and Imperial land with no nation. Sections can run at the same time in separate folders.
 
 `python3 tests/scraper_strict.py` (no browser, no network) runs the wiki update (`scraper/run.py --strict`) against a
 stub wiki in a throwaway folder: a page whose new revision fails to download must fail the run and leave the
@@ -159,8 +161,15 @@ colour blindness. It also fails if a colour sits outside any rule (the browser t
 if the dark colours for a dark device differ from those for the Theme button's Dark. Run it after any colour change.
 
 The page exposes `window.__atlas` for these scripts: `view(k, cx, cy)`, `setSeason(i)`, `select(t, r)`,
-`pickNation(id, from)`, `peek(target)`, `closePeek()` and `labels()` (a report of the last name placement).
+`pickNation(id, from)`, `peek(target)`, `closePeek()`, `labels()` (a report of the last name placement) and `back()`
+(how many things are open, and how many presses of the phone's Back they would take: explore.js fails if they differ).
 - A picked region's event count was drawn on top of its territory's, reading "1 6", and on a phone a tap on one count
   could open the nation whose count sat beside it. Screenshots showed the first at one place in a dozen, and every
   tap test aimed at the middle of a count on its own. explore.js now fails when two counts overlap, and section 126
   taps the near side of counts that sit together.
+- Every script closed things with the page's own buttons and none pressed the phone's Back, so nobody saw that it left the
+  page. explore.js now presses it often, and fails if it closes anything but the last thing opened. Turns were only tried
+  with a card open, never followed by closing the card; section 128 does both. Fights were checked for having an outline, not
+  for which territory it was round: section 129 checks six whose place text names a second territory.
+- Some loads never reach the test tool's "network idle", though the page has fetched everything within three seconds. The
+  scripts wait for it for six seconds at most, then carry on: a section that "stopped" there said nothing about the page.
