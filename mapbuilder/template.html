@@ -3255,8 +3255,7 @@ function init(D) {
     const top = heldTop; renderPanel(false); $("pbody").scrollTop = top; if (st.tab === "holders" && !top) scrollToNation(); }
   function renderPanel(keepScroll) {
     if (phone() && st.sheet === "closed" && !$("pbody").contains(document.activeElement)) {
-      heldTop = keepScroll ? panelTop() : 0; panelStale = true; $("pbody").inert = true;
-      need(st.ev ? st.ev.s : st.s); return; }  // its text can be on its way meanwhile
+      heldTop = keepScroll ? panelTop() : 0; panelStale = true; $("pbody").inert = true; return; }
     panelStale = false; $("pbody").inert = false;
     const b = $("pbody"), top = b.scrollTop, had = b.contains(document.activeElement) && document.activeElement, was = had && had !== b && [had.tagName, had.textContent, had.className].join("|"); b.innerHTML = "";
     // the page's own name isn't a link on its page (it would only open a card of the same place)
