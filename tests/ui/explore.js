@@ -146,7 +146,7 @@ async function stillSeen(p, how) {
   if (r && r.frac < 0.8) turnMiss = `turned ${how}, ${r.what} is only ${Math.round(r.frac * 100)}% in the part of the map that shows`;
 }
 let turnMiss = null;
-const STILL = 30; let anchor = null, townMiss = null, closeMiss = null, fightMiss = null;
+const STILL = 30; let anchor = null, townMiss = null, closeMiss = null, fightMiss = null, backMiss = null;
 async function tapInPlace(p, ph, sel) {
   if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) { await p.tap('#handle'); await p.waitForTimeout(200); }
   const n = await p.locator(sel).count(); if (!n) return null;
@@ -219,6 +219,12 @@ const ACTIONS = {
       await t('touchStart', [r]); for (let i = 1; i <= 12; i++) await t('touchMove', [[r[0] + dx * i / 12, r[1] + dy * i / 12]]); await t('touchEnd', []);
     } else { await p.mouse.move(r[0], r[1]); await p.mouse.down(); await p.mouse.move(r[0] + dx, r[1] + dy, { steps: 6 }); await p.mouse.up(); }
     return `by ${Math.round(dx)},${Math.round(dy)}`; },
+  // the phone's own Back: closes the last thing opened, and never leaves the page while something is still open
+  'the phone\'s Back': async (p, ph) => { if (!ph) return null; await p.waitForTimeout(150); const was = await p.evaluate(() => window.__atlas.back()); if (!was.open) return null;
+    await p.goBack({ waitUntil: 'commit', timeout: 3000 }).catch(() => {}); await p.waitForTimeout(500);
+    const now = await p.evaluate(() => window.__atlas && window.__atlas.back()).catch(() => null);
+    if (!now) backMiss = 'Back left the page with something still open'; else if (now.open !== was.open - 1) backMiss = `Back closed ${was.open - now.open} things, not one`;
+    return `${was.open} open`; },
   'Nations tab': async (p, ph) => { if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) await p.tap('#handle'); await p.click('#tab-holders'); return ''; },
   'pick a nation in the Nations tab': async p => { const n = await p.locator('#pbody .row:visible, #pbody button.nrow:visible').count(); if (!n) return null; const l = p.locator('#pbody .row:visible, #pbody button.nrow:visible').nth(Math.floor(rnd() * Math.min(n, 10))); await l.click(); return ''; },
   'Earlier history tab': async (p, ph) => { if (ph && await p.evaluate(() => window.__atlas.st.sheet === 'closed')) await p.tap('#handle'); await p.click('#tab-history'); return ''; },
@@ -246,7 +252,7 @@ const ACTIONS = {
     for (let i = 1; i <= STEPS; i++) {
       let name, did = null;
       // half the time, carry on from what just opened (a link in the card or panel), so long chains of links happen
-      const chain = ['follow a link in the card', 'follow a link in the panel', 'card: Back', 'open a town from Towns and places'];
+      const chain = ['follow a link in the card', 'follow a link in the panel', 'card: Back', 'the phone\'s Back', 'open a town from Towns and places'];
       const pageBefore = await p.evaluate(() => (document.querySelector('#pbody h2') || {}).textContent || '');
       for (let tries = 0; tries < 6 && did === null; tries++) { name = rnd() < 0.5 ? pick(chain) : pick(names); try { did = await ACTIONS[name](p, ph, opts); } catch (e) { did = `FAILED: ${e.message.split('\n')[0]}`; } }
       await p.waitForTimeout(450);
@@ -257,6 +263,8 @@ const ACTIONS = {
       if (turnMiss) { probs.push(turnMiss); turnMiss = null; }
       if (closeMiss) { probs.push(closeMiss); closeMiss = null; }
       if (fightMiss) { probs.push(fightMiss); fightMiss = null; }
+      if (backMiss) { probs.push(backMiss); backMiss = null; }
+      if (ph) { const k = await p.evaluate(() => window.__atlas.back()); if (!k.leaving && k.depth !== k.open) probs.push(`${k.open} thing(s) open, but Back would take ${k.depth} press(es) to close them`); }
       // a page reached anew by a link starts fresh: every event type shown, in both of its filters
       // (a name in running text opens a card instead, and the page under it keeps its filters)
       const pageNow = await p.evaluate(() => (document.querySelector('#pbody h2') || {}).textContent || '');

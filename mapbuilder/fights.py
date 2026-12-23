@@ -202,6 +202,15 @@ def territory_sections(ar: Archive, pages, terr: str, tpath: str, regions=()):
     return [x[2:] for x in sorted(out)]
 
 
+def fought_in(where: str, territories) -> str | None:
+    """The territory a battle or skirmish was in, from the wiki's words for the place. It is a part of its own between
+    commas ("Northern Proceris, not far from the border with Morrow, Zenith": Zenith), so a neighbour named in passing
+    is only taken when no part is a territory. The page reads places the same way (foughtIn in template.html)."""
+    parts = [p.strip().lower() for p in where.split(",")]
+    return next((t for t in territories if t.lower() in parts), None) \
+        or next((t for t in territories if re.search(r"\b" + re.escape(t) + r"\b", where)), None)
+
+
 def build(data=None) -> list[dict]:
     data = data or json.loads((MAP_DIR / "data.json").read_text(encoding="utf-8"))
     from .battles import build as battle_lists
@@ -266,7 +275,7 @@ def build(data=None) -> list[dict]:
                         for q, para in paragraphs_linking(ar, p["path"], anchor, later_pages(i), p["path"])[:8]:
                             later.append(f"[From \"{q['title']}\" ({q.get('event')})]\n{para}")
                 if kind == "b" and i + 1 < len(S):
-                    terr = next((t for t in terr_path if re.search(r"\b" + re.escape(t) + r"\b", x.get("where", ""))), None)
+                    terr = fought_in(x.get("where", ""), terr_path)
                     if terr:
                         for q, hd, body in territory_sections(ar, wars(i + 1), terr, terr_path[terr])[:3]:
                             later.append(f"[From the next season's Wind of War \"{q['title']}\", the section \"{hd}\"]\n" + fit(body, 900))

@@ -139,7 +139,9 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   Tsirku, keep their ordinary colour. The key lists Sea, Lands beyond the Empire and Beyond the map, and
   `tests/colours.py` checks them against each other and against what they touch.
 - **Theme:** Auto (follows the device), Light or Dark, in the options row (under ☰ on phones), remembered on this
-  device. The colours have their own light and dark sets, so this is how to compare them.
+  device. The colours have their own light and dark sets, so this is how to compare them. Names on the lands and seas
+  beyond the Empire, and region names outside it (the vallorn's, for one), have inks of their own in the dark
+  (`--farink`, `--seaink`, `--minorink`): at least 4:1 against what they sit on.
 - **Panel:** the Info tab shows the season (its changes of control and its events, each in a
   fold-out box, plus the territory table), or the selected place or nation: who holds it (a nation's panel has
   its own "Lands in <season>" section after its summary) and what happened there in the chosen season, with
@@ -264,11 +266,14 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   their cards) and against whom, then an account written by AI: an overview and **Who fought** (or Who's
   fighting), **Why**, **How it went** (or How it's going) and **Aftermath**, then the wiki's own record (the
   objective and reported outcome, or for a campaign the armies sent and the reports naming it) with links to the
-  wiki. The map frames and outlines where it was fought, and keeps those regions in colour while the rest fades. A
+  wiki. The map frames and outlines where it was fought, and keeps those regions in colour while the rest fades. The
+  territory is the one its place names in full ("Chalcis Mount, Reikos, Nikal's Redoubt" is Reikos, not Redoubt:
+  `foughtIn` in the page, `fought_in` in `mapbuilder/fights.py`), which also decides the pages that list the fight and
+  the later reports its account is written from. A
   place's card and page name a battle or skirmish by its card's title, with the wiki's objective beside it in grey.
   A card's title row (with its close button) stays at the top as the card scrolls. Turning a phone or resizing the window brings the card's place, the selected place or the picked nation back
   into the part of the map that shows. A territory split with no majority reads "Divided: 3 of 7 regions held by X"
-  ("Mostly held" needs more than half). A page or card never links its own name, even to a namesake elsewhere. A card has no "Open in Info"; Back and place links work as
+  ("Mostly held" needs more than half). A page or card never links its own name, even to a namesake elsewhere. A fight's card has no "Open in Info"; Back and place links work as
   in other cards.
   - The accounts (`map/fight_summaries.json`, `mapbuilder/summarise_fights.py`, fetched the first time a fight list
     or card is shown) are written from text `mapbuilder/fights.py` gathers with no AI: the Wind of War section that
@@ -394,7 +399,13 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   the map isn't squeezed beside the panel; sideways, and on computers, map and panel sit side by side. When the sheet
   opens over the place picked, the map moves it into what's left of the view (`bringBack`). Everything else works on that
   part too: + and − zoom on its middle, ⌂ fits the whole map into it, a nation or an event's places are framed in it, and
-  turning the phone keeps what was in its middle there.
+  turning the phone keeps what was in its middle there, also when a card was open during the turn (`camera`, `returnTo`).
+- **The phone's Back** (gesture or button, on any touch screen) closes the last thing opened, one press each: the options
+  or search, the season list, the key, a card (back through the cards before it, then to where it was opened from), a page
+  opened from the sheet, the sheet itself, then the place picked. With nothing left open it leaves the page as usual. Each
+  tap that opens something adds an entry to the browser's history, and closing something on the page takes its entry
+  away again, so no press does nothing. A link someone sent counts as already open: Back from it goes straight back to
+  where the link was. Forward does nothing. With a mouse, Back leaves the page as before.
 - **Tabs:** the Info tab keeps its place, Back trail and scroll while you look at Nations or Earlier history, until you
   pick something there. Stepping through seasons keeps the Nations list where it was. ← and → move between tabs.
 

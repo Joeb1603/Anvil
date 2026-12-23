@@ -114,9 +114,14 @@ a { color: var(--accent); }
 .wrip.sea { stroke: var(--sea); }
 .wborder { fill: none; stroke: color-mix(in srgb, var(--ink) 45%, var(--far)); stroke-width: 1.2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; pointer-events: none; }
 #map[data-lines="none"] .wborder { display: none; }
-.farname { font-family: var(--display); font-style: italic; font-size: 17px; letter-spacing: .1em; fill: color-mix(in srgb, var(--ink) 45%, var(--far)); text-anchor: middle; dominant-baseline: central; pointer-events: none; text-transform: uppercase; }
+/* names on the quieter lands: in the light theme a softer ink does; in the dark one, pale names were lost on the grey
+   lands beyond and on the vallorn's bright green, so the first are dark and the second as bright as the rest */
+:root { --farink: color-mix(in srgb, var(--ink) 45%, var(--far)); --seaink: color-mix(in srgb, var(--ink) 40%, var(--sea)); --minorink: color-mix(in srgb, var(--ink) 78%, var(--surface)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --farink: color-mix(in srgb, var(--surface) 90%, var(--far)); --seaink: color-mix(in srgb, var(--ink) 60%, var(--sea)); --minorink: var(--ink); } }
+:root[data-theme="dark"] { --farink: color-mix(in srgb, var(--surface) 90%, var(--far)); --seaink: color-mix(in srgb, var(--ink) 60%, var(--sea)); --minorink: var(--ink); }
+.farname { font-family: var(--display); font-style: italic; font-size: 17px; letter-spacing: .1em; fill: var(--farink); text-anchor: middle; dominant-baseline: central; pointer-events: none; text-transform: uppercase; }
 .farname.farholder { font-size: 11px; text-transform: none; letter-spacing: .04em; pointer-events: auto; }
-.farname.seaname { fill: color-mix(in srgb, var(--ink) 40%, var(--sea)); }
+.farname.seaname { fill: var(--seaink); }
 #map[data-lines="none"] .farnames { display: none; }
 .wsea { pointer-events: none; }
 .outline { fill: none; stroke: var(--bline); stroke-width: 1.3; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
@@ -157,7 +162,7 @@ a { color: var(--accent); }
   paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; letter-spacing: .03em; }
 .rlabel { font-family: var(--body); font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none;
   paint-order: stroke; stroke: var(--surface); stroke-width: 2.5px; stroke-linejoin: round; }
-.rlabel.minor { font-weight: 400; fill: color-mix(in srgb, var(--ink) 78%, var(--surface)); }
+.rlabel.minor { font-weight: 400; fill: var(--minorink); }
 .mark .hit { fill: transparent; stroke: none; cursor: pointer; }
 .mark circle:not(.hit) { fill: var(--ink); stroke: var(--surface); stroke-width: 2; vector-effect: non-scaling-stroke; cursor: pointer; }
 .mark text { fill: var(--surface); font-family: var(--body); font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; font-variant-numeric: tabular-nums; }
@@ -863,7 +868,7 @@ function init(D) {
   // one clip and one line per power: the line is twice the visible width and clipped to the power's own
   // land, so a border between two powers shows two slim lines, each inside its own side
   const frPool = [];
-  const kindOf = id => { const g = (H[id] || {}).group || ""; return id === "Uncontrolled" ? "Held by no one" : id === "unknown" ? "Holder not recorded" : g === "Others" ? "Other power" : g.replace(/s$/, ""); };  // "Imperial nation", not the key's heading "Imperial nations"
+  const kindOf = id => { const g = (H[id] || {}).group || ""; return id === "Uncontrolled" ? "Held by no one" : id === "The Empire" ? "Imperial land" : id === "unknown" ? "Holder not recorded" : g === "Others" ? "Other power" : g.replace(/s$/, ""); };  // "Imperial nation", not the key's heading "Imperial nations"
   const sideOf = id => { const g = (H[id] || {}).group; return g === "Imperial nations" ? "imp" : g === "Barbarian powers" ? "barb" : "neu"; };
   let frShown = -1;
   function frontiers() {
@@ -1489,7 +1494,7 @@ function init(D) {
   // place (t, r, and p for a town, landmark, river or lake in that region), a nation (n), a feature such as the Great
   // Sinkhole (f) or an event (e); tab names the Nations or Earlier history tab when that is the one showing (an event
   // or feature can sit behind it, in the Info tab)
-  let hashTimer = 0, restoring = false;
+  let hashTimer = 0, restoring = false, leaving = 0;  // leaving: stepping back over history entries of ours that are no longer needed
   function toHash() {
     if (restoring) return; clearTimeout(hashTimer);
     hashTimer = setTimeout(() => {
@@ -1502,7 +1507,7 @@ function init(D) {
       if (st.tab !== "place") q.set("tab", st.tab);
       if (st.k > 1.01) q.set("v", [st.k.toFixed(2), ((vx + vw / 2 - st.x) / st.k).toFixed(0), ((vy + vh / 2 - st.y) / st.k).toFixed(0)].join(","));
       const hs = "#" + q.toString().replace(/\+/g, "%20").replace(/%2C/g, ",");
-      if (hs !== location.hash) try { history.replaceState(null, "", hs); } catch (e) {}
+      if (hs !== location.hash && !leaving) try { history.replaceState(history.state, "", hs); } catch (e) {}
     }, 300);
   }
   // a place named in a link (p), if it really is in that region: one of its towns and landmarks, or a river or lake
@@ -2204,11 +2209,16 @@ function init(D) {
   const fightBtn = (id, fallback, fixed) => h("button", { className: "fbtn", textContent: fixed ? fallback : fightTitle(id, fallback),
     title: "Who fought, why, and how it went", onclick: ev => { ev.stopPropagation(); peek({ kind: "f", name: id, label: fixed ? fallback : fightTitle(id, fallback) }); } });
   const placeRx = name => new RegExp("(^|[^\\w'’-])" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^\\w'’-])");
+  // the territory a fight was in, from the wiki's words for the place. It's always a part of its own between commas
+  // ("Reikos, Chalcis Mount, Nikal's Redoubt"), so a neighbour named in passing ("near the border with Morrow") isn't it
+  const fightPlaces = {};
+  const foughtIn = where => fightPlaces[where] || (fightPlaces[where] = (() => { const parts = where.toLowerCase().split(",").map(x => x.trim()), land = T.filter(t => !t.sea), whole = land.filter(t => parts.includes(t.name.toLowerCase()));
+    return (whole.length ? whole : land.filter(t => placeRx(t.name).test(where))).map(t => t.name); })());
   // the battles and skirmishes at this season's event that were fought in a territory (or one of its regions)
   function fightsIn(t, s, r) {
     const rec = BATTLES[S[s]]; if (!rec) return [];
-    const rx = placeRx(t), rrx = r && placeRx(r);
-    return ["b", "k"].flatMap(k => (rec[k] || []).filter(x => rx.test(x.where || "") && (!r || rrx.test(x.where || "") || !byName[t].regions.some(y => placeRx(y.name).test(x.where || "")))).map(x => ({ kind: k, x })));
+    const rrx = r && placeRx(r);
+    return ["b", "k"].flatMap(k => (rec[k] || []).filter(x => foughtIn(x.where || "").includes(t) && (!r || rrx.test(x.where || "") || !byName[t].regions.some(y => placeRx(y.name).test(x.where || "")))).map(x => ({ kind: k, x })));
   }
   // the wiki's outcome cells run sentences together with semicolons ("Not taken; the Fishers have…")
   const sentences = o => o.split(/;\s*/).map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(". ").replace(/([^.!?])$/, "$1.");
@@ -2417,12 +2427,22 @@ function init(D) {
   }
   const para = (cls, text, e) => { const x = document.createElement("p"); if (cls) x.className = cls; x.append(linkify(text, e)); return x; };
   let peekState = null, cardSelf = null;  // {target, cam: {k,x,y}, sheet}; the card being built
+  // the map as it was before the card opened, and what was in the middle of the part you could see: if the phone is
+  // turned while the card is open, the numbers belong to the other shape of screen, but the middle still holds
+  const camera = () => { const [ax, ay, aw, ah] = viewArea(); return { k: st.k, x: st.x, y: st.y, wide: innerWidth > innerHeight, mid: [(ax + aw / 2 - st.x) / st.k, (ay + ah / 2 - st.y) / st.k] }; };
+  function returnTo(c) {
+    if (!phone() || (innerWidth > innerHeight) === c.wide) { moveTo(c.k, c.x, c.y); return; }
+    if (c.k < 1.01) { goHome(); return; }
+    const [ax, ay, aw, ah] = viewArea(), now = { k: st.k, x: st.x, y: st.y };
+    Object.assign(st, { k: c.k, x: ax + aw / 2 - c.mid[0] * c.k, y: ay + ah / 2 - c.mid[1] * c.k }); clamp();
+    const to = { k: st.k, x: st.x, y: st.y }; Object.assign(st, now); moveTo(to.k, to.x, to.y);
+  }
   // the card always describes the season on the timeline: render() calls peek(target, true) after a season
   // change, which rebuilds it for that season and leaves the camera where it is
   // back: opened by the card's own Back button (so it isn't added to the trail again)
   function peek(target, refresh, back) {
     const pk = $("peek");
-    if (!peekState) peekState = { cam: { k: st.k, x: st.x, y: st.y }, sheet: st.sheet, trail: [] };
+    if (!peekState) peekState = { cam: camera(), sheet: st.sheet, trail: [] };
     // a link followed from inside an open card: remember where we were, for the Back button
     else if (!refresh && !back && peekState.target && (peekState.target.kind !== target.kind || peekState.target.name !== target.name || peekState.target.t !== target.t || peekState.target.r !== target.r || peekState.target.town !== target.town))
       { peekState.target.top = pk.scrollTop; peekState.trail.push(peekState.target); }
@@ -2558,7 +2578,7 @@ function init(D) {
     const take = (t, rs) => { if (rs.length && rs.length < t.regions.length) { rs.forEach(r => lit.add(t.name + "|" + r.name)); return rs.flatMap(r => r.curPolys || r.polys); }
       lit.add(t.name + "|"); return t.curPolys || t.polys; };
     if (tt) polys = take(tt, tt.regions.filter(r => f.regions.includes(r.name)));
-    else for (const t of T) if (!t.sea && placeRx(t.name).test(f.where || "")) polys = polys.concat(take(t, t.regions.filter(r => placeRx(r.name).test(f.where))));
+    else for (const n of foughtIn(f.where || "")) polys = polys.concat(take(byName[n], byName[n].regions.filter(r => placeRx(r.name).test(f.where))));
     target.lit = lit; paint();
     peekLine.setAttribute("d", polys.length ? pathOf(polys) : ""); if (polys.length && !refresh) frameBox(bboxOf(polys));
   }
@@ -2569,7 +2589,7 @@ function init(D) {
     $("peek").hidden = true; $("mapwrap").classList.remove("peeking", "peek-other"); relayout(); peekLine.setAttribute("d", ""); paint();
     if (inCard) { const back = ps.from && ps.from.isConnected && ps.from !== document.body ? ps.from : svg; try { back.focus({ preventScroll: true }); } catch (e) {} }
     if (phone() && restore) { st.sheet = ps.sheet; $("panel").dataset.sheet = ps.sheet; }
-    if (restore) moveTo(ps.cam.k, ps.cam.x, ps.cam.y);
+    if (restore) returnTo(ps.cam);
   }
   const closePeek = () => endPeek(true);
   // a card's events: folded like everywhere else, each with its Read more and Read full article
@@ -2597,7 +2617,7 @@ function init(D) {
     });
   }
   // the panel opening over a card closes it: the map goes back to where it was, with the selection in view
-  const yieldPeek = () => { if (!peekState) return; const c = peekState.cam; endPeek(false); moveTo(c.k, c.x, c.y); };
+  const yieldPeek = () => { if (!peekState) return; const c = peekState.cam; endPeek(false); returnTo(c); };
   addEventListener("keydown", e => { if (e.key === "Escape" && peekState) closePeek(); });
   // keyboard: arrows pan while the map has focus; + − 0 [ ] / work anywhere except while typing
   addEventListener("keydown", e => {
@@ -3037,7 +3057,7 @@ function init(D) {
   const index = []; for (const t of T) { if (t.sea) continue; index.push({ label: t.name, sub: "Territory", place: true, big: true, go: () => { select(t.name, ""); focusOn(t); } });
     for (const r of t.regions) index.push({ label: r.name, sub: "Region of " + t.name, place: true, go: () => { select(t.name, r.name); focusOn(t); } }); }
   for (const x of D.holders) if (!/^(Unknown|Uncontrolled)$/i.test(x.id) && cells.some(c => !c.t.sea))
-    index.push({ label: x.name, sub: x.group === "Imperial nations" ? "Imperial nation" : x.group === "Barbarian powers" ? "Barbarian power" : "Power", place: true, big: true,
+    index.push({ label: x.name, sub: x.id === "The Empire" ? "Imperial land" : x.group === "Imperial nations" ? "Imperial nation" : x.group === "Barbarian powers" ? "Barbarian power" : "Power", place: true, big: true,
       go: () => { st.iso = null; if (phone() && st.sheet !== "full") setSheet("half"); pickNation(x.id, "key"); } });
   // towns and landmarks, each with its region and territory (one name can be in several places). Named rivers and lakes
   // are among the landmarks (mapbuilder/water.py takes their places from them), so they're found here too; pairing a
@@ -3228,8 +3248,56 @@ function init(D) {
     const step = dl => { while (!ptrs.size && dl.timeRemaining() > 2 && (bi.length || todo.length)) { if (!bi.length) bi = natBlocks(todo.shift()).slice(); else natFits(bi.shift()); }
       if (bi.length || todo.length) idle(step); };
     idle(step); }
-  addEventListener("hashchange", fromHash);  // a link pasted into this tab
-  window.__atlas = { st, painter, setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek, viewArea,
+  // ---- Back on a phone (the gesture or the button) closes what's open, the last thing first, before it leaves the page.
+  // Everything a tap opens gets an entry of its own in the browser's history, added at the tap: Chrome skips entries a page
+  // adds by itself. Closing something on the page takes its entry away again, so Back never seems to do nothing.
+  const picked = () => !!(st.sel || st.iso || st.feat || st.ev), sheetNow = () => peekState ? peekState.sheet : st.sheet;
+  const keyOpen = () => $("mapwrap").classList.contains("keys-open"), menuOpen = () => top.classList.contains("opts") || top.classList.contains("find");
+  const openNow = () => !(phone() || coarse.matches) ? 0 : (phone() ? menuOpen() + !spick.hidden + keyOpen() + (sheetNow() !== "closed" ? 1 + st.back.length : 0) : st.back.length) + (peekState ? peekState.trail.length + 1 : 0) + picked();
+  let overviewTop = 0, had = false, sheetWas = false, fromSheet = false;  // fromSheet: what's picked was opened from the sheet, so Back returns to the sheet
+  $("pbody").addEventListener("scroll", () => { if (!picked()) overviewTop = $("pbody").scrollTop; }, { passive: true });
+  function stepBack() {
+    if (phone()) {
+      if (menuOpen()) { closeMenus(); return; }
+      if (!spick.hidden) { seasonPicker(false); return; }
+      if (keyOpen()) { $("ph-key").click(); return; }
+    }
+    if (peekState) { if (peekState.trail.length) peek(peekState.trail.pop(), false, true); else closePeek(); return; }
+    const sheet = !phone() || st.sheet !== "closed";
+    if (sheet && st.back.length) { goBack(); return; }
+    if (phone() && sheet && !(picked() && fromSheet)) { setSheet("closed"); return; }
+    if (!picked()) return;
+    const list = st.tab === "holders";  // a nation picked in the list: the list stays where it is
+    st.sel = st.iso = st.feat = st.ev = st.left = null; st.back = []; leaveList(); st.keep = list; render(); st.keep = false; if (sheet && !list) $("pbody").scrollTop = overviewTop;
+  }
+  // depth: how many entries of ours are behind this one; what a link opened by itself (unasked) isn't counted, so Back from
+  // a link someone sent goes back to where it was sent
+  const entry = () => history.state && typeof history.state.atlas === "number" ? history.state.atlas : null;
+  let depth = entry() || 0, unasked = Math.max(0, openNow() - depth), backT = 0;
+  const settleBack = () => {
+    if (leaving) return;
+    const open = openNow(), up = sheetWas; sheetWas = sheetNow() !== "closed"; if (picked() && !had) fromSheet = up; had = picked();
+    unasked = Math.min(unasked, open); const want = open - unasked;
+    try {
+      while (depth < want) { history.pushState({ atlas: depth + 1 }, ""); depth++; }
+      if (depth > want && entry() === depth) { leaving = setTimeout(() => { leaving = 0; toHash(); }, 1000); history.go(want - depth); }
+    } catch (e) {}  // a frame that may not touch the history: Back does what it always did there
+  };
+  const settleSoon = () => { clearTimeout(backT); backT = setTimeout(settleBack, 60); };
+  try { history.replaceState({ atlas: depth }, ""); } catch (e) {}
+  had = picked(); settleSoon();
+  for (const t of ["click", "pointerup", "keyup", "change"]) addEventListener(t, settleSoon, true);
+  phoneMQ.addEventListener("change", settleSoon);
+  addEventListener("popstate", () => {
+    const n = entry(); if (n === null) return;  // a link pasted into this tab: hashchange opens it
+    if (leaving) { clearTimeout(leaving); leaving = 0; } else for (let i = depth - n; i > 0; i--) stepBack();
+    depth = n; toHash(); settleSoon();
+  });
+  addEventListener("hashchange", () => {
+    if (entry() !== null) return;  // one of our own entries, whose address is from before
+    fromHash(); depth = 0; unasked = openNow(); had = picked(); sheetWas = sheetNow() !== "closed";
+    try { history.replaceState({ atlas: 0 }, ""); } catch (e) {} });
+  window.__atlas = { st, painter, back: () => ({ depth, open: openNow() - unasked, leaving: !!leaving }), setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek, viewArea,
     view: (k, cx, cy) => { st.k = k; st.x = vx + vw / 2 - cx * k; st.y = vy + vh / 2 - cy * k; clamp(); apply(); } };
 }
 })();
