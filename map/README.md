@@ -405,7 +405,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   opened from the sheet, the sheet itself, then the place picked. With nothing left open it leaves the page as usual. Each
   tap that opens something adds an entry to the browser's history, and closing something on the page takes its entry
   away again, so no press does nothing. A link someone sent counts as already open: Back from it goes straight back to
-  where the link was. Forward does nothing. With a mouse, Back leaves the page as before.
+  where the link was, unless you've opened something since. A second link pasted into the same tab can be stepped back
+  from, to the first one's view, on a computer too. Forward doesn't reopen what Back closed. With a mouse, Back leaves the page as before.
 - **Tabs:** the Info tab keeps its place, Back trail and scroll while you look at Nations or Earlier history, until you
   pick something there. Stepping through seasons keeps the Nations list where it was. ← and → move between tabs.
 

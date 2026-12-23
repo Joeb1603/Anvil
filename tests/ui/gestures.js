@@ -20,7 +20,7 @@ fs.mkdirSync(OUT, { recursive: true });
   const p = await ctx.newPage(), errors = [];
   p.on('pageerror', e => errors.push(e.message));
   const cdp = await ctx.newCDPSession(p);
-  await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1500);
+  await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(1500);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const box = await p.locator('#map').boundingBox(), cx = box.x + box.width / 2, cy = box.y + box.height / 2;
   await p.evaluate(() => { window.__f = []; window.__down = 0;

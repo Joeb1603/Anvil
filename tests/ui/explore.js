@@ -247,7 +247,7 @@ const ACTIONS = {
   for (const [dev, opts] of [['phone', { ...devices['iPhone 13'] }], ['desktop', { viewport: { width: 1366, height: 768 } }]]) {
     const ph = dev === 'phone', p = await b.newPage(opts); const errs = [];
     p.on('pageerror', e => errs.push(e.message));
-    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle');
+    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
     const names = Object.keys(ACTIONS);
     for (let i = 1; i <= STEPS; i++) {
       let name, did = null;

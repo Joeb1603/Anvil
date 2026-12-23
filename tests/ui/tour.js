@@ -39,7 +39,7 @@ fs.mkdirSync(OUT, { recursive: true });
       if (!(await s.count())) return; if (!(await s.evaluate(e => e.parentElement.open))) { await s.scrollIntoViewIfNeeded(); await s.click(); await p.waitForTimeout(300); } };
     const fold = async (title) => { const s = p.locator(`#pbody details > summary:has-text("${title}")`).first(); if (!(await s.count())) return false; await s.scrollIntoViewIfNeeded(); await s.click(); await p.waitForTimeout(300); return true; };
 
-    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
+    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(1200);
     if (await p.locator('#pbody .ev').count() || summaryRequests.length) {
       errors.push(`${name}: the closed Events fold loaded event cards or season summaries`);
     }
@@ -171,7 +171,7 @@ fs.mkdirSync(OUT, { recursive: true });
       const b = l.nth(Math.min(k - 1, 2)); const t = (await b.textContent()).trim(); await b.scrollIntoViewIfNeeded();
       lastTop = await p.locator(scope.split(' ')[0]).evaluate(e => e.scrollTop); phone ? await b.tap() : await b.click(); return t; };
     let lastTop = 0;
-    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
+    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(1200);
     // 1: a nation picked on the map, then links from card to card, Back, close
     if (phone) { await p.tap('#ph-opts'); await p.waitForTimeout(150); } await p.click('#lab-nations'); if (phone) await p.tap('#ph-opts'); await p.waitForTimeout(400);
     // the season after an Anvil whose Winds of War aren't out shows where the armies were sent, with its key line
@@ -225,7 +225,7 @@ fs.mkdirSync(OUT, { recursive: true });
       await sheet(); await hop('9_open_in_info'); }
     // 3: rivers and lakes. Zoomed out (nation names) they carry no names; zoomed in, their names sit only where
     // no other name is, and a river's name opens its place
-    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
+    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(1200);
     const wnames = () => p.evaluate(() => [...document.querySelectorAll('#map text.wname')].filter(t => getComputedStyle(t).display !== 'none').map(t => t.firstChild.textContent));
     if ((await wnames()).length) errors.push(`${name}: water is named at the nations zoom: ${(await wnames()).join(', ')}`);
     if (!(await p.locator('#map .river path').count())) errors.push(`${name}: no rivers drawn`);

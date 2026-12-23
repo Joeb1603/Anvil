@@ -67,7 +67,7 @@ const report = {};
       if (init) await ctx.addInitScript(init);
       const p = await ctx.newPage(); watch(p); await go(p, url); return p; };
     const watch = p => p.on('pageerror', e => fail(`page error: ${e.message}`));
-    const go = async (p, url) => { await p.goto(url); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200); };
+    const go = async (p, url) => { await p.goto(url); await p.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(1200); };
     // a fresh tab in the same browser, opened on an address copied from another
     const freshTab = async (from, url) => { const p = await from.context().newPage(); watch(p); await go(p, url); return p; };
     const shot = async (p, what) => { const f = `${OUT}/${issue}_${String(++n).padStart(2, '0')}_${what}.png`; await p.screenshot({ path: f }); r.shots.push(f); };
@@ -178,7 +178,7 @@ const report = {};
     const p = await open(ctxOpts, 'about:blank');
     await p.route('**/summaries/s*.json', route => { const u = route.request().url().split('/').pop(); asked[u] = (asked[u] || 0) + 1;
       return asked[u] === 1 ? route.abort('internetdisconnected') : route.continue(); });
-    await p.goto(URL0); await p.waitForLoadState('networkidle');
+    await p.goto(URL0); await p.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
     const S = await p.evaluate(() => window.__ATLAS__.seasons), at = S.indexOf(await season(p)), file = `s${at}.json`;
     if (asked[file]) fail('season details requested with Events closed');
     await fold(p, 'Events (');
@@ -241,7 +241,7 @@ const report = {};
           if (!(title instanceof RegExp ? title.test(got) : got === title)) fail(`${where}: ${when} the panel shows "${got}", not the ${tab} tab`);
           if (await selected(x) !== tab) fail(`${where}: ${when} the selected tab is "${await selected(x)}", not ${tab}`); };
         await want(p, `after clicking ${tab}`);
-        const url = await address(p); await p.reload(); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
+        const url = await address(p); await p.reload(); await p.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(1200);
         if (where === 'phone') { if (!(await handle(p)).startsWith(tab === 'Nations' ? 'Nations in' : 'Earlier history')) fail(`phone: after reloading the sheet is titled "${await handle(p)}"`); await sheetTo(p, 'half'); }
         await want(p, `after reloading ${url.split('#')[1]}`);
         await shot(p, `${where}_${tab.split(' ')[0].toLowerCase()}_reloaded`);
@@ -254,7 +254,7 @@ const report = {};
     const p = await open(DESKTOP);
     await p.click('#tab-holders'); await p.waitForTimeout(400);
     await p.locator('#pbody .legend button.row', { hasText: 'Wintermark' }).click(); await p.waitForTimeout(900);
-    await address(p); await p.reload(); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1200);
+    await address(p); await p.reload(); await p.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(1200);
     if (await selected(p) !== 'Nations') fail(`after reloading a nation picked in the Nations tab, the selected tab is "${await selected(p)}"`);
     if (!(await p.locator('#pbody .legend button.row[aria-pressed="true"]', { hasText: 'Wintermark' }).count())) fail('after reloading, Wintermark is no longer picked in the Nations tab');
     await shot(p, 'nations_tab_pick_reloaded');
@@ -713,6 +713,10 @@ const report = {};
     const home = '388YE Autumn';
     await Promise.all([
       (async () => { const p = await begin(PHONE); for (const [id, w] of [['#ph-opts', 'options'], ['#ph-search', 'search'], ['#ph-key', 'key'], ['#now', 'seasons']]) { await p.tap(id); await is(p, `${w}, ${home}`, `tapping ${id}`); await back(p, home, w); } await shot(p, 'menus'); await back(p, 'left', 'nothing open'); })(),
+      (async () => { // several open at once: the last one opened goes first
+        const p = await begin(PHONE); await p.tap('#ph-key'); await p.waitForTimeout(300); await p.tap('#ph-opts'); await is(p, `options, key, ${home}`, 'the key, then the options'); await back(p, `key, ${home}`, 'the options opened after the key'); await back(p, home, 'the key');
+        await p.tap('#ph-key'); await p.waitForTimeout(300); await p.tap('#handle'); await is(p, `key, sheet, ${home}`, 'the key, then the sheet'); await back(p, `key, ${home}`, 'the sheet opened after the key'); await back(p, home, 'the key');
+        await p.tap('#ph-key'); await p.waitForTimeout(300); await p.tap('#now'); await is(p, `seasons, key, ${home}`, 'the key, then the season list'); await back(p, `key, ${home}`, 'the season list opened after the key'); await back(p, home, 'the key again'); await back(p, 'left', 'nothing open'); })(),
       (async () => { // a place from search, a card from its page, a second card from the first; then all the way back
         const p = await begin(PHONE); await search(p, 'Mournwold', 'Territory'); await p.locator('#pbody .plink', { hasText: 'Sarcombe' }).first().tap(); await is(p, 'card Sarcombe, Mournwold', 'a card');
         await p.locator('#peek .plink', { hasText: 'Southmoor' }).first().tap(); await is(p, 'card Southmoor, Mournwold', 'a second card'); await shot(p, 'two_cards');
@@ -725,6 +729,13 @@ const report = {};
         const p = await begin(PHONE); await sheetTo(p, 'full'); await fold(p, 'Pre-Anvil'); const l = p.locator('#pbody .plink:visible').first(); await l.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); const top = await p.locator('#pbody').evaluate(e => e.scrollTop); await l.tap(); await p.waitForTimeout(700);
         await p.locator('#peek button', { hasText: 'Open in Info' }).tap(); await p.waitForTimeout(700); await back(p, `sheet, ${home}`, 'a place opened from the season'); const now = await p.locator('#pbody').evaluate(e => e.scrollTop); if (Math.abs(now - top) > 40) fail(`Back to the season's page left it at ${now}, not ${top}`); await shot(p, 'season_again'); })(),
       (async () => { const p = await begin(PHONE, '#s=388YE%20Autumn&t=Bregasland'); await back(p, 'left', 'a link someone sent'); })(),
+      (async () => { // a link someone sent, then another place tapped on the map: that tap is what Back undoes first
+        const p = await begin(PHONE, '#s=388YE%20Autumn&t=Bregasland'); await sheetTo(p, 'closed'); await p.waitForTimeout(400); const spot = await p.locator('#map .tlabel', { hasText: 'Mournwold' }).first().boundingBox(); await p.touchscreen.tap(spot.x + spot.width / 2, spot.y + spot.height / 2); await is(p, 'Mournwold', 'another place tapped');
+        await back(p, home, 'the place tapped after a sent link'); await back(p, 'left', 'nothing left after a sent link'); })(),
+      ...[DESKTOP, PHONE].map(dev => (async () => { // a second link pasted into the same tab: Back brings the first one's view again, Forward the second's
+        const p = await begin(dev, '#s=388YE%20Autumn&t=Bregasland'), title = async (want, w) => { await p.waitForTimeout(900); const got = await h2(p); if (got !== want) fail(`${w}: showed "${got}", not "${want}"`); };
+        await p.evaluate(() => { location.hash = '#s=388YE%20Autumn&t=Mournwold'; }); await title('Mournwold', 'a pasted link'); await p.goBack({ waitUntil: 'commit', timeout: 4000 }).catch(() => {}); await title('Bregasland', 'Back from a pasted link'); await p.goForward({ waitUntil: 'commit', timeout: 4000 }).catch(() => {}); await title('Mournwold', 'Forward to it');
+        await p.goBack({ waitUntil: 'commit', timeout: 4000 }).catch(() => {}); await p.waitForTimeout(700); await back(p, 'left', 'the first link'); })()),
       (async () => { const p = await begin(PHONE); await search(p, 'Mournwold', 'Territory'); await p.waitForTimeout(500); await p.reload(); await p.waitForTimeout(2000); let n = 0; while (await seen(p).catch(() => 'left') !== 'left' && n < 5) { const was = await seen(p); await p.goBack({ waitUntil: 'commit', timeout: 4000 }).catch(() => {}); await p.waitForTimeout(700); n++; if (await seen(p).catch(() => 'left') === was) fail(`after a reload, Back did nothing at "${was}"`); } if (n > 3) fail(`after a reload it took ${n} presses to leave`); })(),
       (async () => { const p = await begin(DESKTOP); await search(p, 'Mournwold', 'Territory'); await p.locator('#pbody .plink').first().click(); await p.waitForTimeout(500); await back(p, 'left', 'on a computer, as before'); })(),
     ]);

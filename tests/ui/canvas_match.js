@@ -16,7 +16,7 @@ const LIMIT = 0.12;  // per cent of the map's pixels that may differ clearly
     // an older Safari can't space out letters on a canvas, so the page does it itself
     if (old) await p.addInitScript(() => { delete CanvasRenderingContext2D.prototype.letterSpacing; });
     p.on('pageerror', e => problems.push(`${tag}: page error ${e.message}`)); p.on('console', m => { if (m.type() === 'warning' && !/readback/.test(m.text())) problems.push(`${tag}: ${m.text()}`); });
-    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle');
+    await p.goto(`http://localhost:${PORT}/index.html`); await p.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
     const settle = async () => { await p.waitForTimeout(500); await p.waitForFunction(() => document.querySelector('.bake[data-ready]'), null, { timeout: 15000 }).catch(() => problems.push(`${tag}: the canvas was never finished`)); await p.waitForTimeout(150); };
     const compare = async name => {
       await settle(); const clip = await p.locator('#map').boundingBox();

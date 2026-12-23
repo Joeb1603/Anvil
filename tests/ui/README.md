@@ -171,3 +171,5 @@ The page exposes `window.__atlas` for these scripts: `view(k, cx, cy)`, `setSeas
   page. explore.js now presses it often, and fails if it closes anything but the last thing opened. Turns were only tried
   with a card open, never followed by closing the card; section 128 does both. Fights were checked for having an outline, not
   for which territory it was round: section 129 checks six whose place text names a second territory.
+- Some loads never reach the test tool's "network idle", though the page has fetched everything within three seconds. The
+  scripts wait for it for six seconds at most, then carry on: a section that "stopped" there said nothing about the page.
