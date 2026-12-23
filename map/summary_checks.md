@@ -2,7 +2,7 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): recap 7
+Out of date (sources changed since written; the next summary run rewrites them): recap 9
 
 ## names (152)
 
@@ -173,6 +173,9 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - 385YE Summer The fate of the many (t:Redoubt): "If the Senate created Sung's title, a mithril sculpture would be placed in its peaks above the Brilliant Star, and Caela predicted that a Grendel-held Spiral would threaten it.", but Grendel held 0 of Spiral's 7 regions
 - 387YE Winter 387YE Winter Solstice winds of war (n:Navarr): "Navarr brought a force weight of 61 while Therunin, held by the Navarr for centuries, remained under Druj occupation with the vallorn spreading.", but Navarr held 0 of Therunin's 7 regions
 - 388YE Autumn 388YE Autumn Equinox interlude (n:Druj): "They also faced a Navarri attempt, aided by Agramant, to retake nominally Druj-held Therunin.", but Druj held 3 of Therunin's 7 regions
+
+## armies (0)
+
 
 ## corrections (61)
 

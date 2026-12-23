@@ -27,7 +27,7 @@ import time
 from scraper.common import DATA, ROOT, read_json
 
 from .geometry import MAP_DIR
-from .sources import corrections_block
+from .sources import armies_block, corrections_block
 
 MODEL = "claude-opus-5-5"
 EFFORT = os.environ.get("SUMMARY_EFFORT", "high")
@@ -157,7 +157,7 @@ def request(job: dict) -> dict:
             "Territories to cover (with who held them that season):\n" +
             ("\n".join(f"- {p['territory']} (held by {'; '.join(p['held_by']) or 'unknown'})" for p in job["places"]) or "none") +
             "\nRegions to cover (Territory/Region):\n" + ("\n".join(f"- {r}" for r in regions) or "none") +
-            "\n\n<page>\n" + job["text"] + "\n</page>" + job.get("fixed", ""))
+            "\n\n<page>\n" + job["text"] + "\n</page>" + armies_block(job["text"]) + job.get("fixed", ""))
     return {
         "model": MODEL,
         "max_tokens": 32000,

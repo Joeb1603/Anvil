@@ -8,6 +8,7 @@ the Karass). These helpers hand each summary the decisions themselves.
   (heading, text) with who proposed, seconded or raised them left out.
 - decisions_naming(...): every decision naming a territory, region or town, dated, oldest first, from map/events.json
   ("sections": which decisions name which territory) and the decisions' own text.
+- armies_block(text): whose each Imperial army named in a text is, which its page seldom says.
 """
 from __future__ import annotations
 
@@ -118,6 +119,39 @@ def mentions(name: str, titles: list[str], limit: int = 600) -> list[tuple[str, 
                 out.append((t, para if len(para) <= limit else para[:limit].rsplit(" ", 1)[0] + " …"))
                 break
     return out
+
+
+@functools.lru_cache(maxsize=1)
+def armies() -> dict:
+    """{army: the Imperial nation it belongs to}, from the categories of the wiki's army pages."""
+    nations = {"Dawn", "Highguard", "Imperial Orcs", "Navarr", "The Brass Coast", "The League", "The Marches", "Urizen",
+               "Varushka", "Wintermark"}
+    out = {}
+    for title, info in _pages().items():
+        cats = info.get("categories") or []
+        own = [c for c in cats if c in nations]
+        if "Imperial Army" in cats and len(own) == 1:
+            out[title] = own[0]
+    return out
+
+
+def army_rx(name: str) -> str:
+    """A pattern for an army's name as pages write it: either apostrophe, and "Fist of the Mountain" as well as
+    "Mountains". One-word names must match whole ("Tom Drake" isn't the Drakes), and the Diamant Drakes are a band of
+    gladiators."""
+    short = " " in name and name.endswith("s")
+    return (r"(?<!Diamant )\b" + re.escape(name[:-1] if short else name).replace("'", "['’]") + ("s?" if short else "") + r"\b")
+
+
+def armies_block(text: str) -> str:
+    """The Imperial armies a page names and the nation each belongs to, for a summary's prompt ("" if it names none).
+    A page rarely says whose an army is, and the writer guessed: "the League's Seventh Wave", which is Highguard's.
+    Not part of a record's key: adding this to the prompts was no reason to write every record again."""
+    named = {a: n for a, n in sorted(armies().items()) if re.search(army_rx(a), text)}
+    if not named:
+        return ""
+    return ("\n\n<armies note=\"From the wiki's army pages. Never give an army to another nation: what it did "
+            "belongs in its own nation's line, if that nation is listed.\">\n" + "\n".join(f"- {a}: {n}" for a, n in named.items()) + "\n</armies>")
 
 
 CORRECTIONS = MAP_DIR / "summary_corrections.json"
