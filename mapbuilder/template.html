@@ -2069,7 +2069,7 @@ function init(D) {
     render(); }
   const goBack = () => { const prev = st.back.pop();
     if (prev && prev.ev) { st.sel = null; st.iso = null; st.feat = null; st.ev = prev.ev; st.s = prev.ev.s; range.value = st.s; st.tab = "place"; render(); if (prev.top) $("pbody").scrollTop = prev.top; return; }
-    if (prev && prev.iso) { st.sel = null; st.iso = prev.iso; st.isoFrom = prev.from; if (st.fromList) st.labOverride = "territories"; st.tab = prev.from === "map" ? "place" : "holders"; render(); if (prev.top) $("pbody").scrollTop = prev.top; else scrollToNation(); frameNation(prev.iso); return; }
+    if (prev && prev.iso) { st.sel = null; st.iso = prev.iso; st.isoFrom = prev.from; if (st.fromList) st.labOverride = "territories"; st.tab = prev.from === "list" ? "holders" : "place"; render(); if (prev.top) $("pbody").scrollTop = prev.top; else scrollToNation(); frameNation(prev.iso); return; }
     select(prev ? prev.t : null, prev ? prev.r : "", true, false, prev ? prev.town : "");
     if (prev && prev.top) $("pbody").scrollTop = prev.top; };
   const scrollToNation = () => { const row = $("pbody").querySelector('.row[aria-pressed="true"]'); if (row) row.scrollIntoView({ block: "nearest" }); };
@@ -3251,16 +3251,19 @@ function init(D) {
   const layers = () => { const ph = phone(), touch = ph || coarse.matches, sheet = ph && sheetNow() !== "closed";
     return { pick: +(touch && picked()), sheet: +sheet, trail: sheet ? Math.max(0, st.back.length - trailFrom) : touch && !ph ? st.back.length : 0, card: touch && peekState ? peekState.trail.length + 1 : 0,
       key: +(ph && keyOpen()), seasons: +(ph && !spick.hidden), menu: +(ph && menuOpen()) }; };
-  const openNow = () => Object.values(layers()).reduce((a, n) => a + n, 0);
-  // what's open, in the order it was opened: the options, the key, the sheet and a place can all be open at once
-  const order = [], inOrder = () => { trailFrom = phone() && sheetNow() !== "closed" && !order.includes("sheet") ? st.back.length : Math.min(trailFrom, st.back.length);
-    for (const [l, n] of Object.entries(layers())) { let have = order.filter(x => x === l).length;
-      for (; have < n; have++) order.push(l); for (; have > n; have--) order.splice(order.lastIndexOf(l), 1); } };
+  // what's open, in the order it was opened: the options, the key, the sheet and a place can all be open at once. Each has
+  // an entry in the browser's history (own), except what a link opened by itself: Back from a link someone sent goes back
+  // to where it was sent. idle: an entry whose thing was closed, passed again with Forward
+  const order = [], own = () => order.filter(x => x.own);
+  const inOrder = () => { trailFrom = phone() && sheetNow() !== "closed" && !order.some(x => x.is === "sheet") ? st.back.length : Math.min(trailFrom, st.back.length);
+    for (const [is, n] of Object.entries(layers())) { let have = order.filter(x => x.is === is).length;
+      for (; have < n; have++) order.push({ is, own: true }); for (; have > n; have--) order.splice(order.map(x => x.is).lastIndexOf(is), 1); } };
   let overviewTop = 0;
   $("pbody").addEventListener("scroll", () => { if (!picked()) overviewTop = $("pbody").scrollTop; }, { passive: true });
   function stepBack() {
-    inOrder(); const last = order[order.length - 1];
-    if (last === "menu") closeMenus();
+    inOrder(); const item = own().pop(), last = item && item.is;
+    if (last === "idle") order.splice(order.indexOf(item), 1);
+    else if (last === "menu") closeMenus();
     else if (last === "seasons") seasonPicker(false);
     else if (last === "key") $("ph-key").click();
     else if (last === "card") { if (peekState.trail.length) peek(peekState.trail.pop(), false, true); else closePeek(); }
@@ -3270,38 +3273,39 @@ function init(D) {
     const list = st.tab === "holders";  // a nation picked in the list: the list stays where it is
     st.sel = st.iso = st.feat = st.ev = st.left = null; st.back = []; leaveList(); st.keep = list; render(); st.keep = false; if (!list && (!phone() || st.sheet !== "closed")) $("pbody").scrollTop = overviewTop;
   }
-  // depth: how many entries of ours are behind this one; what a link opened by itself (unasked) isn't counted, so Back from
-  // a link someone sent goes back to where it was sent. visit: a link pasted into this tab starts a new count, and Back
+  // depth: how many entries of ours are behind this one. visit: a link pasted into this tab starts a new count, and Back
   // from it returns to what was on the page before
   const entry = () => history.state && typeof history.state.atlas === "number" ? history.state.atlas : null, visitNow = () => (history.state && history.state.visit) || 0;
-  const what = () => picked() ? JSON.stringify([st.sel, st.iso, st.feat && st.feat.name, st.ev && [st.ev.s, st.ev.ti]]) : "", mark = () => { inOrder(); wasWhat = what(); wasOpen = openNow(); };
-  let depth = entry() || 0, visit = visitNow(), unasked = Math.max(0, openNow() - depth), backT = 0, wasWhat = "", wasOpen = 0;
+  const what = () => picked() ? JSON.stringify([st.sel, st.iso, st.feat && st.feat.name, st.ev && [st.ev.s, st.ev.ti]]) : "";
+  let depth = 0, visit = visitNow(), backT = 0, wasWhat = "";
   const settleBack = () => {
     if (leaving) return;
-    inOrder(); const open = openNow();
-    if (picked() && what() !== wasWhat && open <= wasOpen) unasked = Math.max(0, Math.min(unasked, open - 1));  // another place picked instead of the link's: that one was asked for
-    mark(); unasked = Math.min(unasked, open); const want = open - unasked;
+    const were = order.length; inOrder();
+    const place = order.find(x => x.is === "pick"); if (place && what() !== wasWhat && order.length <= were) place.own = true;  // another place picked instead of the link's: that one was asked for
+    wasWhat = what(); const want = own().length;
     try {
       while (depth < want) { history.pushState({ atlas: depth + 1, visit }, ""); depth++; }
       if (depth > want && entry() === depth) { leaving = setTimeout(() => { leaving = 0; toHash(); }, 1000); history.go(want - depth); }
     } catch (e) {}  // a frame that may not touch the history: Back does what it always did there
   };
   const settleSoon = () => { clearTimeout(backT); backT = setTimeout(settleBack, 60); };
-  try { history.replaceState({ atlas: depth, visit }, ""); } catch (e) {}
-  mark(); settleSoon();
+  // on the page at an address: n of what it opened was opened here, before a reload; the rest came with the link
+  const arrive = n => { depth = n; order.length = 0; inOrder(); order.forEach((x, i) => { x.own = i >= order.length - n; }); wasWhat = what(); };
+  arrive(entry() || 0); try { history.replaceState({ atlas: depth, visit }, ""); } catch (e) {}
+  settleSoon();
   for (const t of ["click", "pointerup", "keyup", "change"]) addEventListener(t, settleSoon, true);
   phoneMQ.addEventListener("change", settleSoon);
-  const arrive = n => { fromHash(); depth = n; unasked = Math.max(0, openNow() - depth); mark(); };  // on the page at another address
   addEventListener("popstate", () => {
     const n = entry(); if (n === null) return;  // a link pasted into this tab: hashchange opens it
-    if (visitNow() !== visit) { visit = visitNow(); arrive(n); settleSoon(); return; }
-    if (leaving) { clearTimeout(leaving); leaving = 0; } else for (let i = depth - n; i > 0; i--) stepBack();
-    depth = n; mark(); toHash(); settleSoon();
+    if (visitNow() !== visit) { visit = visitNow(); fromHash(); arrive(n); settleSoon(); return; }
+    const was = leaving; if (leaving) { clearTimeout(leaving); leaving = 0; } else for (let i = depth - n; i > 0; i--) stepBack();
+    if (!was) for (let i = n - depth; i > 0; i--) order.push({ is: "idle", own: true });  // Forward: nothing opens again, but it can go on to a site visited after this one
+    depth = n; inOrder(); wasWhat = what(); toHash(); settleSoon();
   });
   addEventListener("hashchange", () => {
     if (entry() !== null) return;  // one of our own entries, whose address is from before
-    visit++; arrive(0); try { history.replaceState({ atlas: 0, visit }, ""); } catch (e) {} });
-  window.__atlas = { st, painter, back: () => ({ depth, open: openNow() - unasked, leaving: !!leaving }), setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek, viewArea,
+    visit++; fromHash(); arrive(0); try { history.replaceState({ atlas: 0, visit }, ""); } catch (e) {} });
+  window.__atlas = { st, painter, back: () => ({ depth, open: own().length, leaving: !!leaving }), setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek, viewArea,
     view: (k, cx, cy) => { st.k = k; st.x = vx + vw / 2 - cx * k; st.y = vy + vh / 2 - cy * k; clamp(); apply(); } };
 }
 })();
