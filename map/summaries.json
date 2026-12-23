@@ -1040,119 +1040,123 @@
 }
 },
 "378YE Spring Equinox winds of war": {
-"d": "In the east, Imperial forces took Kopevnost, Moresvah and Nitrost in Karsk but suffered heavy casualties. In Holberg, a Druj army under the Scorpion's Sting held Rebeshof and the Ennerlund mines, and only risen dead fighting beside the Winter Sun prevented disaster. The Druj fought each other in the Barrens. In Therunin, nearly a thousand Navarr fell as ten thousand orcs closed on Peakedge Stand. In Spiral, defenders held the Ossuary against orcs under no known Grendel banner. In the west, the Hounds of Glory struck Segura, and the Summer Storm freed Treji, though Harak the Red escaped. Lasambrians raided Liathaven, and Jotun raiders wore down the Greensward.",
-"key": "ded8d978dce7f2e9",
+"d": "On the eastern front, Imperial forces took Kopevnost, Moresvah and Nitrost from the Thule at heavy cost. In Holberg a Druj army under the Scorpion's Sting held Rebeshof and Ennerlund, and only walking dead fighting under the Winter Sun orcs kept the stalemate. Orcs fought each other in the Barrens. Two Druj armies drove the Black Thorns back in Therunin, with ten thousand orcs closing on Peakedge Stand. In Spiral the Ossuary was held. In the west the Hounds of Glory relieved Anozel and cleared the Sobral Grasses and Anozeseri. The Summer Storm liberated Treji, while Lasambrians raided Liathaven and the Jotun treaty held.",
+"key": "2e5183f1df28a0ca",
 "n": {
 "Dawn": {
 "p": false,
-"t": "Dawnish knights and war-witches marched with the Hounds of Glory to relieve Segura, and Dawn's scouts reported Druj banners burning in the Barrens."
+"t": "Dawnish knights and war-witches marched with the Hounds of Glory to relieve Segura, and the scouts of Dawn reported Druj banners burning in the Barrens."
 },
 "Druj": {
 "p": false,
-"t": "The Druj held Holberg to a stalemate and pushed into Therunin, yet their armies fought one another in the Barrens, and orcs left Brocéliande to answer some call there."
+"t": "A Druj army under the Scorpion's Sting held Holberg to a stalemate and two Druj armies drove into Therunin from Reikos. In the Barrens, orcs were reported fighting each other and Druj banners burning."
 },
 "Grendel": {
 "p": false,
-"t": "The orcs fighting in Spiral bore no known Grendel banner, and they were denied the Ossuary despite holding the advantage."
+"t": "Orcs were turned back from the Ossuary in Spiral, and reports whispered that they fought beneath no known banner of the Grendel."
 },
 "Highguard": {
 "p": false,
-"t": "Highborn forces helped turn back the orc assault on the Ossuary in Spiral, and Necropolis lay on the route of the army marching to Segura."
+"t": "Highborn courage helped turn back the orcs at the Ossuary in Spiral, and the western campaign began its march from Necropolis."
 },
 "Jotun": {
 "p": false,
-"t": "The Jotun treaty in the Mournwold still held, but Jotun raiders were grinding down the Greensward, and their campaign of capture in the Mourn was reported complete."
+"t": "The Jotun treaty still held, but raiders were grinding down the Greensward, and their campaign of capture in Mournwold was reported complete and entering a new phase."
 },
 "Navarr": {
 "p": false,
-"t": "The Black Thorns were slowly driven back in Therunin with nearly a thousand Navarri dead, and Navarr in Liathaven were isolated against Lasambrian raiders. Navarr from three Hercynian regions helped liberate Treji."
+"t": "Nearly a thousand Navarr died as the Black Thorns were slowly driven back in Therunin. Elsewhere Navarr fought at Spiral and Hercynia, while the Navarr of Liathaven were isolated from the Empire."
 },
 "The Brass Coast": {
 "p": false,
-"t": "An Imperial army came to the defence of the Brass Coast, relieving Anozel, burning Lasambrian camps and reclaiming farms across Segura."
+"t": "The Red Wind Corsairs held Anozel until the Hounds of Glory arrived, and the Lasambrians were driven from the Sobral Grasses and Anozeseri as farm after farm was reclaimed."
 },
 "The League": {
 "p": false,
-"t": "Two walls of Holberg were united under the Empire again, but the Imperial advance there was fought to a standstill, and Sarvos lay on the route to Segura."
+"t": "Holberg, with two walls united under the Empire again, was fought to a stalemate against a vast Druj army. The western army also marched through Sarvos."
 },
 "The Marches": {
 "p": false,
-"t": "The folk of the Greensward were being slowly ground down by Jotun raiders, though the treaty in the Mournwold still held."
+"t": "The folk of the Greensward were slowly being ground down by Jotun raiders, and no more refugees were coming from the Mourn."
 },
 "Thule": {
 "p": false,
-"t": "The Thule were driven out of Karsk and abandoned their Isember allies. In Hercynia, prisoners forced to make arms for the Thule were freed."
+"t": "The Thule were driven from Kopevnost, Moresvah and Nitrost in Karsk despite dark magical aid, abandoning their allies the traitors of Isember. Prisoners in Treji were freed from forced servitude making weapons for them."
 },
 "Urizen": {
 "p": false,
-"t": "Urizen's Granite Pillar and Quiet Step held Spiral, allowing work on the Fist to resume while Ateri's stone-crafters laboured on the fortress of Mezudan."
+"t": "In Spiral, the Ossuary was held and its mithril claimed, work began again on the Fist, and the stone-crafters guild of Ateri worked feverishly on the fortress of Mezudan."
 },
 "Varushka": {
 "p": false,
-"t": "Imperial armies retook Kopevnost, Moresvah and Nitrost in Karsk with the help of Moresvah's miners, though the cost in casualties was heavy."
+"t": "Imperial armies took Kopevnost, Moresvah and Nitrost in Karsk with the aid of the miners of Moresvah, but suffered many casualties."
 },
 "Wintermark": {
-"p": true,
-"t": "Mentioned in passing: the Summer Storm struck into Hercynia from the hills of Skarsind."
+"p": false,
+"t": "The Imperial orcs of the Summer Storm struck from the hills of Skarsind into Hercynia, liberating Treji and scattering the orcs there."
 }
 },
-"o": "At the Spring Equinox of 378YE, Imperial armies drove the Thule from Karsk, broke the Lasambrian siege of Anozel in Segura and liberated Treji in Hercynia. Meanwhile Holberg was stalemated, Therunin lost ground to the Druj, and Lasambrian raiders moved unopposed through Liathaven.",
+"o": "In Spring 378YE the Empire drove the Thule from three regions of Karsk, was stalemated in Holberg, held the Ossuary in Spiral and retook much of Segura, while Druj armies pushed into Therunin and orcs were reported fighting one another in the Barrens. Treji in Hercynia was liberated, but Lasambrians moved unopposed in Liathaven and the Jotun ground down the Greensward.",
 "r": {
 "Hercynia/Northpines": {
-"p": true,
-"t": "Mentioned in passing: the Navarr of Northpines supported the Imperial orcs in liberating Treji."
+"p": false,
+"t": "The Navarr of Northpines supported the Summer Storm in liberating Treji."
 },
 "Hercynia/Old Ranging": {
-"p": true,
-"t": "Mentioned in passing: the Navarr of Old Ranging supported the Imperial orcs in liberating Treji."
+"p": false,
+"t": "The Navarr of Old Ranging supported the Summer Storm in liberating Treji."
 },
 "Hercynia/Summersend": {
-"p": true,
-"t": "Mentioned in passing: the Navarr of Summersend supported the Imperial orcs in liberating Treji."
+"p": false,
+"t": "The Navarr of Summersend supported the Summer Storm in liberating Treji."
+},
+"Hercynia/The Glen of Shadows": {
+"p": false,
+"t": "The orcs here (called the Glade of Shadows on the page) were caught unprepared and scattered, and Treji was liberated, near to ruins, with many prisoners freed."
 },
 "Holberg/Ennerlund": {
 "p": false,
-"t": "The Druj clung grimly to the Mines at Ennerlund."
+"t": "The Druj clung to the Mines at Ennerlund with grim resolve."
 },
 "Holberg/Holfried": {
 "p": false,
-"t": "A wailing wind swept across the battlefields of Holfried, and the dead rose from their graves to fight beneath the Winter Sun's banner."
+"t": "A wailing wind swept the battlefields of Holfried and the dead rose to join the fight under the Winter Sun orcs."
 },
 "Holberg/Rebeshof": {
 "p": false,
-"t": "Imperial assaults broke again and again against the Scorpion's Sting's fortifications at Rebeshof."
+"t": "Imperial assaults were driven back time and again from the Druj fortifications of Rebeshof."
 },
 "Karsk/Kopevnost": {
 "p": false,
-"t": "Kopevnost came under Imperial control after decisive victories over the Thule."
+"t": "Kopevnost came under Imperial control as the Thule were driven out."
 },
 "Karsk/Moresvah": {
 "p": false,
-"t": "Moresvah's grateful miners aided the Imperial armies, and the region came under Imperial control."
+"t": "Moresvah came under Imperial control, with the aid of its grateful miners."
 },
 "Karsk/Nitrost": {
 "p": false,
-"t": "Nitrost came under Imperial control as the Thule fell back eastward."
+"t": "Nitrost came under Imperial control as the Thule were driven out."
 },
 "Liathaven/Beacon Point": {
 "p": false,
-"t": "Lasambrian hillborn barbarians worked their way northward through the trees of Beacon Point."
+"t": "Lasambrian barbarians worked their way northward through the trees of Beacon Point, seemingly unopposed."
 },
 "Liathaven/Western Scout": {
 "p": false,
-"t": "Lasambrian scouts pushed into Western Scout, where isolated Navarr faced burning steadings and theft."
+"t": "The Lasambrians sent scouts into Western Scout, and its isolated Navarr faced burning and slaughter."
 },
 "Mournwold/Greensward": {
 "p": false,
-"t": "The folk of the Greensward were being slowly ground down by raiding barbarians."
+"t": "The folk of the Greensward were slowly being ground down by raiding Jotun."
 },
 "Segura/Anozeseri": {
 "p": false,
-"t": "The Imperial campaign, joined by freedom fighters from Morajasse, drove the Lasambrians out of Anozeseri and reclaimed farm after farm."
+"t": "The sweep of the campaign drove the Lasambrians from Anozeseri, aided by freedom fighters from Morajasse."
 },
 "Segura/Iron Plains": {
 "p": false,
-"t": "The Lasambrians attempted a desperate retreat across the Iron Plains, where the first engagements went to the Empire."
+"t": "The Lasambrians attempted a desperate retreat across the Iron Plains, and the first engagements there went to the Empire."
 },
 "Segura/Sobral Grasses": {
 "p": false,
@@ -1160,57 +1164,57 @@
 },
 "Spiral/Ateri": {
 "p": false,
-"t": "Ateri's stone-crafters' guild worked feverishly on the fortress of Mezudan, which might yet draw the barbarians' ire."
+"t": "The stone-crafters guild of Ateri worked feverishly on the fortress of Mezudan, racing to finish before the barbarians turned on it."
 },
 "Spiral/Ossuary": {
 "p": false,
-"t": "The Imperial forces turned back the barbarians seeking to conquer the Ossuary and claimed the mithril mined from the Legacy."
+"t": "Imperial forces turned back the orcs seeking to conquer the Ossuary and claimed the mithril mined from the Legacy."
 }
 },
 "t": {
 "Brocéliande": {
 "p": false,
-"t": "Large numbers of orcs left their hideaways in Brocéliande, slipping past patrols to cross east into the Barrens."
+"t": "Large numbers of orcs were reported leaving their hideaways in Brocéliande and crossing east into the Barrens, avoiding patrols."
 },
 "Hercynia": {
 "p": false,
-"t": "The Summer Storm caught the orcs in the Glade of Shadows unprepared and liberated the near-ruined Treji, freeing many prisoners, though Harak the Red escaped."
+"t": "The Summer Storm caught the orcs unprepared, liberated Treji and freed many prisoners. Harak the Red and his surviving children escaped."
 },
 "Holberg": {
 "p": false,
-"t": "Imperial attacks on Druj fortifications were repeatedly repulsed, and only an army of risen dead fighting with the Winter Sun prevented heavy losses, leaving the territory stalemated."
+"t": "Holberg was stalemated as Druj defenders repelled Imperial assaults. The risen dead fought alongside the Winter Sun orcs and averted disaster."
 },
 "Karsk": {
 "p": false,
-"t": "The Thule were decisively defeated and driven east, leaving all three regions in Imperial control and the Isember traitors exposed."
+"t": "The Thule were driven back towards the east, and Kopevnost, Moresvah and Nitrost came under Imperial control at the cost of heavy casualties."
 },
 "Liathaven": {
 "p": false,
-"t": "A Lasambrian army moved northward unopposed, burning steadings and slaughtering stridings among Navarr who were cut off from the Empire."
+"t": "A Lasambrian army worked northward through Beacon Point, burning steadings and slaughtering stridings, seemingly unopposed."
 },
 "Madruga": {
 "p": true,
-"t": "Mentioned in passing: the Imperial army passed through Madruga before crossing the Scorrero into Segura."
+"t": "Mentioned in passing: the western army marched through Madruga on its way to Segura."
 },
 "Mournwold": {
 "p": false,
-"t": "The Jotun treaty still held, but no more refugees were coming out of the Mourn, and the Jotun campaign there had entered a new phase."
+"t": "The last refugees reported the Jotun campaign of capture complete, and whatever the Jotun were doing had entered a new phase while the treaty held."
 },
 "Necropolis": {
 "p": true,
-"t": "Mentioned in passing: the army bound for Segura set out from Necropolis."
+"t": "Mentioned in passing: the western army's march began at Necropolis."
 },
 "Reikos": {
 "p": true,
-"t": "Mentioned in passing: the two Druj armies attacking Therunin fought across the border from Reikos."
+"t": "Mentioned in passing: the Druj armies invading Therunin fought across the border from Reikos."
 },
 "Sarvos": {
 "p": true,
-"t": "Mentioned in passing: Sarvos lay on the army's route from Necropolis to Segura."
+"t": "Mentioned in passing: the western army marched through Sarvos on its way to Segura."
 },
 "Segura": {
 "p": false,
-"t": "The Imperial army relieved Anozel and drove the Lasambrians out of the Sobral Grasses and Anozeseri, leaving them retreating across the Iron Plains."
+"t": "The Lasambrians were smashed from the walls of Anozel and driven from the Sobral Grasses and Anozeseri, and were retreating in disarray across the Iron Plains."
 },
 "Skarsind": {
 "p": true,
@@ -1218,15 +1222,15 @@
 },
 "Spiral": {
 "p": false,
-"t": "The Imperial defenders denied the orcs the Ossuary and claimed its mithril, while work resumed on the Fist and the fortress of Mezudan."
+"t": "Imperial forces turned back the orcs seeking the Ossuary and claimed its mithril. Work resumed on the Fist and on Mezudan amid reports that the orcs bore no known Grendel banner."
 },
 "The Barrens": {
 "p": false,
-"t": "Druj armies fought pitched battles against each other, and watchers from Drycastle and the Towers of the Dawn saw Druj banners burning."
+"t": "Watchers at Drycastle and the Towers of the Dawn reported orcs fighting pitched battles against each other, with Druj banners burning."
 },
 "Therunin": {
 "p": false,
-"t": "Outnumbered two to one, the Black Thorns were slowly driven back with nearly a thousand dead, and ten thousand orcs were closing on the refugee haven of Peakedge Stand."
+"t": "Two Druj armies slowly drove back the outnumbered Black Thorns, nearly a thousand Navarr died, and ten thousand orcs closed on the refugee haven of Peakedge Stand."
 }
 }
 },
@@ -80605,85 +80609,93 @@
 }
 },
 "Domain expansion": {
-"d": "Ursula Smith's Assembly saw the Breadbasket reach Mournwold. Three opportunities followed. A 30-throne Overton Smithy commission would turn the Singing Caves' mithril into a thousand points of resupply for armies in Mournwold. Alternatively, a Senate amendment could merge the Quartermaster General with the Caves' custodian as a Marcher national title. A Synod mandate could stake a Marcher claim to Jotun-held Liathaven, creating an expectation, though not a legal right, of receiving it. Jotun reshaping had made Imperial maps of Liathaven useless for scrying until a new one is made. In Bregasland, the Imperial Orc demand for their dead in Grave Wood inflamed Marchers; an appraisal might find a way to recover them without disturbing Marcher graves.",
-"key": "a985be60983ac528",
+"d": "With the Breadbasket expanded into Mournwold, Ursula Smith and the Assembly looked to what came next. The opportunities were proposals, not outcomes. A 30-throne Overton Smithy commission would turn the Singing Caves' mithril into a thousand points of resupply for armies there. A Senate amendment could merge the Quartermaster General with the Caves as a Marcher national title. A Synod mandate could stake a Marcher claim to Liathaven, though it would not bind the Senate. The Imperial map of Liathaven no longer worked for scrying, after Jotun transformation of the land, and needed a new spy network. The Imperial Orc Assembly's demand for bones from Grave Wood had inflamed tempers, and an appraisal was offered as a possible diplomatic solution.",
+"key": "bdf99a21018bb804",
 "n": {
 "Dawn": {
 "p": true,
-"t": "Mentioned in passing: the Marcher Assembly cited the Dawnish 'fancy magic castle' that resupplies armies as something they meant to outdo."
+"t": "Mentioned in passing: Ursula Smith's Assembly statement held up the Dawnish 'fancy magic castle that can resupply armies' as something the Marches could outdo."
 },
 "Druj": {
 "p": true,
-"t": "Mentioned in passing: the war to eradicate the Druj in the east is described as drawing Imperial attention away from the Marches, and the Sarangrave is joked about as a worse place to live."
+"t": "Mentioned in passing: Marchers felt their lands had borne the brunt in the west while attention was focused in the east on eradicating the Druj."
 },
 "Imperial Orcs": {
 "p": false,
-"t": "Their Assembly's demand for the bones of the Autumn Hammers in Grave Wood angered many Marchers. Orcs caught approaching the wood with axes and shovels were turned back, and only an appraisal seemed likely to find a way to recover their dead without uprooting Marcher graves."
+"t": "The Imperial Orc Assembly's judgement demanding the return of the Autumn Hammers' bones from Grave Wood had inflamed tensions, and bounders turned back two orcs heading to the wood with axes and shovels. An appraisal was offered as a way to recover the orc dead without disturbing Marcher graves."
 },
 "Jotun": {
 "p": false,
-"t": "Their slash-and-burn clearing of Liathaven, which they call Ashvale, had made it fertile and unrecognisable to Imperial maps, and the Marchers eyed it as their next conquest once Bregasland was retaken from them."
+"t": "The Jotun had cleared Liathaven's forests by slash-and-burn, aided by heralds of the City of Fire and Stone, so that Imperial maps no longer matched the land. A proposed Marcher mandate would focus Marcher efforts on taking Liathaven from them once Bregasland was secure."
 },
 "Navarr": {
 "p": true,
-"t": "Mentioned in passing: Liathaven is noted as a former Navarr territory where no Navarr have lived for years."
+"t": "Mentioned in passing: Liathaven was noted as a former Navarr territory where no Navarr had lived for years."
 },
 "The Brass Coast": {
 "p": true,
-"t": "Mentioned in passing: Freeborn dead are among those taken into Grave Wood, and the transfiguration of Madruga is cited as the last time an Imperial map stopped working."
+"t": "Mentioned in passing: the failure of the Liathaven map was likened to that of Freeborn Madruga two years earlier, and Freeborn dead were among those claimed by Grave Wood."
 },
 "The League": {
 "p": true,
-"t": "Mentioned in passing: the prestige of the Spiral Castle is what the Overtonians hoped to rival with their forges."
+"t": "Mentioned in passing: the Overtonians sought to compete with the prestige of the Spiral Castle."
 },
 "The Marches": {
 "p": false,
-"t": "Having completed their highest calling, the Marchers were offered forges at the Singing Caves, control of the Quartermaster General and a Synod claim to Liathaven for a possible sixth army. Their Assembly also faced pressure to defend Grave Wood against Imperial Orc demands."
+"t": "The Marches completed the Breadbasket and faced choices on converting the Singing Caves, claiming the Quartermaster General title, staking a claim to Liathaven for a possible sixth army's home, and answering the Imperial Orc demand over Grave Wood."
+},
+"Urizen": {
+"p": true,
+"t": "Mentioned in passing: Urizen's control of the Warmage title was cited as precedent for making the Quartermaster General a Marcher position."
 },
 "Wintermark": {
 "p": true,
-"t": "Mentioned in passing: Wintermark dead are among the fallen whom Marchers believe were reborn as the trees of Grave Wood."
+"t": "Mentioned in passing: Wintermarkers were among the fallen whose bodies were taken into Grave Wood."
 }
 },
-"o": "With their highest calling complete and the Imperial Breadbasket now covering all four Marcher territories, the Marchers were offered new ways to build on it in Autumn 388YE: forges at the Singing Caves, a Marcher-held Quartermaster General and a Synod claim on Liathaven. A broken scrying map of Liathaven and an Imperial Orc demand over the dead of Grave Wood complicated matters.",
+"o": "In Autumn 388YE the Marcher Assembly completed its highest calling, extending the Imperial Breadbasket across all four Marcher territories. This opened several opportunities: converting the Singing Caves to resupply armies, making the Quartermaster General a Marcher title, staking a claim to Liathaven, and resolving the Imperial Orc demand over Grave Wood.",
 "r": {
+"Bregasland/Gravenmarch": {
+"p": false,
+"t": "Grave Wood stands in the Graven March, where the Autumn Hammers fell. Many Marchers revere its trees as reincarnated souls, while the Imperial Orc Assembly demanded the return of their dead from it."
+},
 "Liathaven/Liath's Heart": {
 "p": true,
-"t": "Mentioned in passing: the Marcher Assembly's statement looked to Liath's Heart next door and the coming final battle with the vallorn."
+"t": "Mentioned in passing: Ursula Smith's statement pointed to Liath's Heart next door and the coming Final Battle with the vallorn, which still remained in Liathaven."
 }
 },
 "t": {
 "Bregasland": {
 "p": false,
-"t": "Grave Wood, which sprang up overnight over nearly three thousand fallen soldiers, became a flashpoint after the Imperial Orc demand. The Marches were noted as taking Bregasland back from the Jotun, with victory in the Dour Fens promised."
+"t": "The Bregas felt good about the future, with victory promised in the Dour Fens, while the Grave Wood that sprang up in Spring became the centre of a dispute with the Imperial Orcs. If Bregasland were assigned to the Marches, the nation could support six armies from Winter 388YE."
 },
 "Liathaven": {
 "p": false,
-"t": "Transformed by Jotun clearing and the heralds of the City of Fire and Stone, it could no longer be scried with existing maps, and a proposed Marcher mandate would stake a claim to conquer it. The vallorn and the Feni remain there."
+"t": "The Marchers could pass a mandate staking a claim to conquer Liathaven, which the Jotun had transformed into farmland. Its Imperial map no longer worked for scrying until scouts could map it anew, and intelligence there was about eighteen months out of date."
 },
 "Madruga": {
 "p": true,
-"t": "Mentioned in passing: its transfiguration two years earlier is cited as the last time an Imperial map ceased to work for scrying."
+"t": "Mentioned in passing: the Imperial map last failed in this way two years earlier, when Freeborn Madruga was transfigured by tumultuous magics."
 },
 "Mitwold": {
 "p": true,
-"t": "Mentioned in passing: a tidal wave of Imperial steel is said to have swept through Mitwold, and it is among the four territories now covered by the Breadbasket."
+"t": "Mentioned in passing: a tidal wave of Imperial steel was said to have swept through Mitwold."
 },
 "Mournwold": {
 "p": false,
-"t": "The Breadbasket was completed here, and the Singing Caves at Overton could become an industrial district of smithies resupplying armies, or be tied to a Marcher Quartermaster General."
+"t": "The Breadbasket was extended into Mournwold. A 30-throne commission was proposed to build smithies around the Singing Caves at Overton to resupply armies there instead of producing mithril, and the Caves could alternatively be merged with the Quartermaster General title."
 },
 "Sarangrave": {
 "p": true,
-"t": "Mentioned in passing: a Marcher jokes that even Ashvale is better than living in the Sarangrave."
+"t": "Mentioned in passing: a Marcher quipped that even Ashvale would be better than living in the Sarangrave."
 },
 "Spiral": {
 "p": true,
-"t": "Mentioned in passing: the Spiral Castle's prestige is the benchmark the Overtonians wanted to compete with."
+"t": "Mentioned in passing: the Overtonians hoped to rival the prestige of the Spiral Castle."
 },
 "Weirwater": {
 "p": true,
-"t": "Mentioned in passing: the territory is not named; the only Dawnish reference is the Assembly's comparison with a Dawnish magic castle that resupplies armies."
+"t": "Mentioned in passing: the page alludes only to a Dawnish magic castle that resupplies armies, without naming where it stands."
 }
 }
 },
@@ -96624,89 +96636,93 @@
 }
 },
 "Laid low": {
-"d": "Before the assault the traitor Old Bushel Sykes helped the Jotun turn the Otterway into a major causeway, now finished, and spread anti-Imperial sentiment with stolen liao. The Jotun held back from invading Mitwold. The Strong Reeds and House Greywater then rose across Bregasland, aided by captains, beaters, Tom of Otterly and summoned Knights of Glory. Allied armies crossed from West Marsh and took Fisher's Rock. North Fens fell quickly and Grey Fens after harder fighting. The Empire also took the Rushes and parts of Ottermire, while the Jotun regrouped near Graven Rock. About four thousand fighters died, mostly Imperial. A Sentinel Gate conjunction offered a chance to defend House Greywater's estate from a Jotun band.",
-"key": "6f0a497eee1d2bfc",
+"d": "Before the assault, Old Bushel Sykes helped the Jotun expand the Otterway and spread Loyalty with stolen liao. The Jotun did not invade Mitwold. The Strong Reeds, House Greywater, loyal beaters, Tom of Otterly's households and knights from the realm of the Lady of the Pennants struck across the territory. Meanwhile allies crossed from West Marsh and besieged Fisher's Rock, which fell to eight Imperial armies. The Empire took both Fens and the Rushes and occupied parts of Ottermire, while the Jotun regrouped near Graven Rock. An estimated four thousand fighters fell, most of them Imperial. Fisher called her supporters to retreat, and a Jotun band now threatens House Greywater's estates.",
+"key": "0d3fcff3deef0a35",
 "n": {
 "Druj": {
 "p": true,
-"t": "Mentioned in passing: the Summer Storm's general notes that their sister legion is fighting the Druj in the Battens."
+"t": "Mentioned in passing: the Summer Storm's general noted that their sister legion was fighting the Druj in the Battens to free slaves."
 },
 "Highguard": {
 "p": true,
-"t": "Mentioned in passing: the Fist of the Mountains' general quotes Highborn siblings saying now is the time of miracles."
+"t": "Mentioned in passing: Kindra Sure-Footed's orders quoted Highguard's claim that now is the time of miracles."
 },
 "Imperial Orcs": {
 "p": false,
-"t": "The Tusks advanced from Graven March with a balanced strategy and supernatural clarity, and their scouts helped time the strike on Fisher's Rock. General Jakkan of the Fell Hammers made a point of seeking out the Imperial Orcs in battle."
+"t": "The Tusks' disciplined scouts helped time the attack, and their supernatural clarity let them head off foes with a balanced attack. General Jakkan of the Fell Hammers took particular pains to engage the Imperial Orcs."
 },
 "Jotun": {
 "p": false,
-"t": "The Jotun completed the Otterway but chose not to invade Mitwold. They were then driven from both Fens, the Rushes and parts of Ottermire, and regrouped near Graven Rock. They fought to preserve their strength, and the Fell Hammers showed open disdain for the alliance with the Fishers."
+"t": "The Jotun armies, the Fell Hammers, Mandowla's Roar, Roaring Thunder and Howling Night, were outmatched and lost the Fens and the Rushes. They fought to preserve their strength and regrouped near Graven Rock, and a band of them now moves to raze House Greywater's holdings."
 },
 "Navarr": {
 "p": false,
-"t": "Isaella's Dance fought with envenomed weapons that killed swiftly, adding to the slaughter of Fishers and Jotun in the fens."
+"t": "The Navarr of Isaella's Dance fought with envenomed weapons that killed or paralysed many Fishers and Jotun."
 },
 "The Brass Coast": {
 "p": false,
-"t": "The Fire of the South marched to oust Mathilda Fisher and hunt Stephen of Sarcombe. The newly raised Burning Falcon blazed across the fens, and the Jotun eagerly sought them out after a century-old grudge."
+"t": "The Fire of the South fought with a balanced strategy backed by healers. The newly formed Burning Falcon seemed to be everywhere, seeking out the Jotun, who in turn relished fighting them."
 },
 "The Marches": {
 "p": false,
-"t": "The Strong Reeds' uprising and the Drakes' assault helped return Bregasland to the Empire, and many wavering households welcomed the Marcher armies. Traitors such as Old Bushel Sykes, however, keep some Free Bregas support alive."
+"t": "The Strong Reeds, the Drakes, House Greywater, independent captains and beaters supplied from nearly every Marcher farm helped retake Bregasland. Many households welcomed the Marcher armies, though Old Bushel Sykes had turned some households against the Empire."
 },
 "Wintermark": {
 "p": false,
-"t": "The Fist of the Mountains fought in the vanguard against the yegarra, and the Summer Storm attacked from Kallavesa via Fisher's Rock. The Winterfolk fought honourably, suffered fewer deaths and claimed more ground."
+"t": "The Fist of the Mountains fought in the vanguard against the yegarra and the Summer Storm helped take Fisher's Rock. The Winterfolk fought heroically and avoided needless slaughter."
 }
 },
-"o": "In spring 385YE eight Imperial armies, alongside the Strong Reeds' uprising inside the territory, drove the Jotun and Mathilda Fisher's 'Free Bregas' forces out of most of Bregasland. The territory became Imperial again, though Fisher refused to surrender and called her supporters to retreat.",
+"o": "In Spring 385YE the Strong Reeds rose up inside Bregasland while seven more Imperial armies attacked from outside. Fisher's Rock fell, Mathilda Fisher's Free Bregas was broken and Bregasland became an Imperial territory once again.",
 "r": {
+"Bregasland/Gravenmarch": {
+"p": false,
+"t": "The Tusks' orders called for a conquest beginning from Graven March. The Jotun extended the Otterway toward Graven Rock and were regrouping near it as the Spring Equinox approached."
+},
 "Bregasland/Grey Fens": {
 "p": false,
-"t": "Grey Fens was liberated after a more drawn-out fight, with the Fishers scattered and the Jotun driven back."
+"t": "The fight for Grey Fens was more drawn out than in North Fens but decisive: the Fishers were scattered and the Jotun driven back."
 },
 "Bregasland/North Fens": {
 "p": false,
-"t": "North Fens fell almost at once, including Fisher's Rock. A Jotun band now threatens House Greywater's estate here, and the Strong Reeds' general has been asked to stop it through the Sentinel Gate."
+"t": "North Fens was liberated almost at once and Fisher's Rock fell. A Jotun band now threatens the Greywater Estates there, where the Sentinel Gate will open for the General of the Strong Reeds."
 },
 "Bregasland/Ottermire": {
 "p": false,
-"t": "The Jotun had focused their work on the Otterway around Ottery and Sallow and fought more comfortably on Ottermire's firmer ground. The Empire occupied only parts of the region."
+"t": "Ottermire, where the Jotun had been expanding the Otterway around Ottery and Sallow, saw the slower fighting. The Empire occupied parts of it."
 },
 "Kallavesa/West Marsh": {
 "p": false,
-"t": "Imperial armies crossed the river from West Marsh to besiege Mathilda Fisher's forces at Fisher's Rock."
+"t": "Imperial armies crossed the river from West Marsh to lay siege to Mathilda's forces at Fishers Rock."
 },
 "Mitwold/Oddmire": {
 "p": false,
-"t": "With the Otterway completed before the Imperial assault, Oddmire is still under threat of Jotun invasion."
+"t": "Work on the Otterway was completed before the Imperial assault, so Oddmire remains under threat of invasion."
 }
 },
 "t": {
 "Bregasland": {
 "p": false,
-"t": "Bregasland was liberated and became an Imperial territory again, with the Senate to decide which nation receives it. Mathilda Fisher still lingers, rallying her remaining supporters to retreat."
+"t": "Bregasland was retaken and is an Imperial territory once again, at the cost of an estimated four thousand dead. The Senate is to decide at the Spring Equinox which nation will be assigned the Dour Fens."
 },
 "Hordalant": {
 "p": true,
-"t": "Mentioned in passing: the Fisher storytellers praise those Fishers who fled to Hordalant as valiant heroes."
+"t": "Mentioned in passing: Fisher storytellers cast the Fishers who fled to Hordalant as valiant heroes."
 },
 "Kahraman": {
 "p": true,
-"t": "Mentioned in passing: the Fire of the South's general vows to hunt Stephen of Sarcombe for fleeing Kahraman."
+"t": "Mentioned in passing: the Fire of the South's orders called for hunting down Stephen of Sarcombe for fleeing Kahraman."
 },
 "Kallavesa": {
 "p": false,
-"t": "Kallavesa served as the launch point for the attack: the Summer Storm moved out from here, and allied armies crossed the river from West Marsh into Bregasland."
+"t": "The Summer Storm marched from Kallavesa into Bregasland by way of Fisher's Rock and the North Fens."
 },
 "Liathaven": {
 "p": true,
-"t": "Mentioned in passing: with Liathaven under Jotun control, the Otterway may be meant to bring white granite into the fens for fortifications."
+"t": "Mentioned in passing: with Liathaven under Jotun control, the Otterway extension was thought to be for bringing white granite into the fens."
 },
 "Mitwold": {
 "p": false,
-"t": "The Jotun did not invade Mitwold this season, but the Otterway is complete and the territory remains under threat."
+"t": "The Jotun concentrated forces on the Mitwold border but did not invade before the Empire struck first."
 }
 }
 },
@@ -107264,73 +107280,73 @@
 }
 },
 "Pride in the Marches": {
-"d": "The Lasambrian Jotun fled Mitwold, probably to defend Reinos against the Iron Confederacy. Meade, looted but jubilant, could repair its walls and raise a statue of Tom Drake to bolster the Drakes. The stolen Beater's cup went as tribute to the Fjorknae, whose fearless orc ships now harass Marcher and Wintermark fleets. Appraisals on the Fjorknae, the Gullet and a foot-the-ball league were proposed. In Bregasland, Grey Walkers released at Ullsmere Rock erode Jotun control of Grey Fens. Marchers want to know William Guildenstern's heroic deeds. Consecrating Rebellion's Ridge could reopen the Mournwold senator debate. Marchers would resist any persecution of Marcher orcs, risking civil war. Two Red Walder scions threaten Mitwold landmarks.",
-"key": "d3b1af9545afe1ce",
+"d": "Four Imperial armies led by the Drakes found the Lasambrians already in retreat, probably to defend Reinos from the Iron Confederacy, and Mitwold was retaken with only skirmishes. Looted Meade offers a commission to repair its walls and raise a statue of Tom Drake. Stolen loot went as tribute to the Fjorknae, whose red-sailed warships now hinder Marcher and Wintermark fleets; appraisals are suggested. Grey Walkers haunt Grey Fens. Marchers want to know what deeds made William Guildenstern a folk hero, and consecrating Rebellion's Ridge could reopen the Mournwold senator dispute. Marchers will defend the Marcher orcs, risking a second Cousin's War; Mournwold priests propose fining them instead.",
+"key": "3f0b649e6ef427e1",
 "n": {
 "Jotun": {
 "p": false,
-"t": "The Lasambrian Jotun withdrew from Mitwold, apparently to defend Reinos, but still hold Bregasland, where Grey Walkers are loosening their grip on Grey Fens. Their Fjorknae kin received Meade's loot and now raid the Gullet by ship."
+"t": "The Lasambrian Jotun abandoned Mitwold and gave its loot as tribute to the Fjorknae, while in Bregasland their hold is being eroded by the Grey Walkers of Grey Fens."
 },
 "The League": {
 "p": true,
-"t": "Mentioned in passing: a Marcher compares any foot-the-ball league unfavourably with the League's great game."
+"t": "Mentioned in passing: a Marcher dismisses the League's 'great game' of politics as neither great nor a game."
 },
 "The Marches": {
 "p": false,
-"t": "Mitwold is freed and Meade can honour Tom Drake, but Marchers face Jotun in Bregasland, Fjorknae raiders at sea, debates over folk heroes and Mournwold's senator, and a near-unanimous resolve to defend Marcher orcs against the Synod."
+"t": "Mitwold is freed and Meade celebrates the Drakes, but the nation faces Fjorknae raiders at sea, Red Walder's scions at home and a resolve to defend the Marcher orcs even against the Empire."
 },
 "Wintermark": {
 "p": false,
-"t": "Wintermark fleets escorting the fisherfolk of Westerhal, raiding Kalsea or trading with Caitun suffer from Fjorknae warships in the Gullet, and akhlut trailing those ships trouble the Winterfolk."
+"t": "Winterfolk escorting the fisherfolk of Westerhal clashed with Fjorknae ships, and Wintermark fleets now suffer a penalty to Gullet raiding, escort and Caitun trade, with akhlut sightings giving them particular pause."
 }
 },
-"o": "In the summer of 388YE the Jotun abandoned Mitwold, leaving a looted Meade to welcome the Drakes, while blood-sailed Fjorknae warships appeared in the Gullet and ghosts haunted the Grey Fens. The Marches also weighed folk heroes, Rebellion's Ridge, defending Marcher orcs against heresy charges, and rowdy scions of Red Walder.",
+"o": "With the Lasambrian Jotun abandoning Mitwold before a concerted Imperial counter-attack, the Marches took stock of a troubled summer: a looted Meade, Fjorknae warships in the Gullet, a haunted Grey Fens in Jotun-held Bregasland, folk heroes and Rebellion's Ridge, the defence of the Marcher orcs against heresy, and Red Walder's scions stirring trouble in Mitwold.",
 "r": {
 "Bregasland/Gravenmarch": {
 "p": false,
-"t": "Recovered by the Empire last season, Gravenmarch was unexpectedly left alone by the Jotun, while the Strong Reeds wait in the fens."
+"t": "After Graven Rock was recovered, the Empire withdrew all but the Strong Reeds, and the expected Jotun move to retake Gravenmarch did not come."
 },
 "Bregasland/Grey Fens": {
 "p": false,
-"t": "Grey Walkers released at Ullsmere Rock haunt the region, harassing Jotun and Marcher households alike and steadily pushing to take the region for themselves."
+"t": "Grey Walkers released in the wake of the dolmen's removal haunt the whole region, driving out Jotun and Marcher households alike and threatening to take control themselves unless armies keep them back."
 },
 "Hordalant/Alsterbo": {
 "p": false,
-"t": "Holding Alsterbo alone no longer guarantees severing the Kongegőr; the Empire would need both ends of the bridge."
+"t": "Now that the Jotun are alert to the threat, holding Alsterbo alone no longer guarantees the Kongegőr can be severed; the Empire would need both ends."
 },
 "Mitwold/Golden Downs": {
 "p": false,
-"t": "Dusty Cobb leads rebels to burn the Golden Fields of Hay, and the Keeper of the Golden Fields, Nicolas Reaper, must stop him or the Silent Giant will suffer."
+"t": "Dusty Cobb leads a gang towards Hay to burn its Golden Fields, and the Keeper of the Golden Fields, Nicolas Reaper, is responsible for stopping him before the Silent Giant is damaged."
 },
 "Mitwold/Maiden Downs": {
 "p": false,
-"t": "Jyll Longleys and her band march to wreck the Maiden Stone, and Champion of Prosperity Tom Appleseed must stop her or Mitwold's farms lose their profits for months."
+"t": "Jyll Longleys and her band are heading to despoil the Maiden Stone, and the Champion of Prosperity, Tom Appleseed, is responsible for stopping her before Mitwold's Breadbasket profits suffer."
 },
 "Mitwold/Meade March": {
 "p": false,
-"t": "Meade was looted but freed and welcomed the Drakes, and may now repair its walls and raise a statue of Tom Drake."
+"t": "The Jotun abandoned Meade after looting it, and an opportunity exists to repair its broken walls and raise a statue of Tom Drake that would enhance the Drakes' Drum Up Support order."
 },
 "Mitwold/Oddmire": {
 "p": false,
-"t": "Seized by the Jotun last year, Oddmire and Odd's End were abandoned as the Lasambrians fled before Imperial armies."
+"t": "Seized by the Jotun last year, Oddmire was among the lands they abandoned as Imperial armies advanced to reclaim Odd's End."
 },
 "Mitwold/The Meadows": {
-"p": false,
-"t": "Reclaimed after the Battle of Wayford, the region lost treasures from Wayford, including the Beater's cup, to the Jotun."
+"p": true,
+"t": "Mentioned in passing: recalled as the region the Jotun pressed into last year before Imperial armies reclaimed it."
 },
 "Mournwold/Ore Hills": {
 "p": false,
-"t": "Rebellion's Ridge, honouring the executed leaders of the Ore Hills Rebellion, is complete, and consecrating it would stir the miners' old demands for a voice."
+"t": "Rebellion's Ridge, the great work honouring the leaders of the Ore Hills Rebellion, has been completed, and a writ of consecration would reopen the dispute over who speaks for the Mournwold."
 },
 "Skallahn/Bjarkey": {
 "p": false,
-"t": "The Empire nearly claimed Bjarkey, but holding the Kongegőr's northern end alone no longer guarantees cutting the bridge."
+"t": "The Empire came within a hair's breadth of claiming Bjarkey, but holding it alone is no longer enough to guarantee severing the Kongegőr."
 }
 },
 "t": {
 "Bregasland": {
 "p": false,
-"t": "The Jotun consolidate their hold while the Strong Reeds lie low, a stone of the Ullsmere Rock dolmen has been carried off, and Grey Walkers now haunt Grey Fens."
+"t": "The Jotun remain and consolidate their hold, the Strong Reeds lie low awaiting a counter-attack, and part of the Ullsmere Rock dolmen has been carried off."
 },
 "Bryadvik": {
 "p": true,
@@ -107338,43 +107354,43 @@
 },
 "Fjorknae": {
 "p": false,
-"t": "Its orcs received Meade's stolen treasure as tribute and now sail blood-red warships into the Gullet, yet the Empire knows almost nothing about the island and has no spies within reach."
+"t": "Its orcs received the stolen loot as tribute and sail fearless warships, yet the Empire knows almost nothing of the island beyond glimpsed settlements, red flags and signs of industry."
 },
 "Hordalant": {
 "p": false,
-"t": "A leg of the Ullsmere Rock dolmen has apparently been dragged here to inspire the Howling Night, and Alsterbo at the Kongegőr's southern end matters to any plan to sever the bridge."
+"t": "The Jotun dragged the left leg of the Ullsmere Rock dolmen back to Hordalant, presumably to be installed in the kirkje of the Howling Night."
 },
 "Liathaven": {
 "p": true,
-"t": "Mentioned in passing: the retreating Lasambrian Jotun withdrew south into Liathaven, where Imperial scouts lost track of them."
+"t": "Mentioned in passing: the retreating Lasambrian armies withdrew south into Liathaven, where Imperial scouts lost track of them."
 },
 "Mitwold": {
 "p": false,
-"t": "The Jotun abandoned the territory after looting Meade and the Beater's cup; Meade may rebuild its walls with a Tom Drake statue, while Red Walder's scions threaten the Maiden Stone and the Golden Fields of Hay."
+"t": "The Jotun abandoned the territory, leaving Meade looted but jubilant, foot-the-ball dispirited by the loss of the Beater's cup, and two of Red Walder's scions leading rowdy mobs against its landmarks."
 },
 "Mournwold": {
 "p": false,
-"t": "Rebellion's Ridge stands complete, and its consecration would revive bitter arguments over who appoints the senator, while Mournwold priests propose fining the Marcher orcs rather than persecuting them."
+"t": "Rebellion's Ridge stands completed, and its possible consecration threatens to revive bitter arguments over how the territory appoints its senator; its priests also proposed fining the Marcher orcs rather than condemning them."
 },
 "Reinos": {
 "p": true,
-"t": "Mentioned in passing: news of the Iron Confederacy invasion of Reinos is the likely reason the Lasambrian Jotun fled Mitwold."
+"t": "Mentioned in passing: the Lasambrians are assumed to have retreated to defend their homes against the Iron Confederacy invasion of Reinos."
 },
 "Sea of Snow": {
 "p": false,
-"t": "Fjorknae warships now prowl the Gullet and northern Sea of Snow, attacking Marcher and Wintermark vessels and possibly stirring the coral husks."
+"t": "Fjorknae ships are active in the Gullet and northern Sea of Snow, though Marcher and Wintermark ships that sail fast and do not stop can outrun them."
 },
 "Skallahn": {
-"p": false,
-"t": "The earlier Imperial attack here came close to taking Bjarkey, and the Jotun are now alert to the threat of their jarldoms being cut apart at the Kongegőr."
+"p": true,
+"t": "Mentioned in passing: Jotun armies had withdrawn north to Skallahn, and the Imperial attack there came close to claiming Bjarkey."
 },
 "Tromsa": {
 "p": true,
-"t": "Mentioned in passing: the hylje's proposal would need the smugglers cove at Tromsa re-established before it could be fully realised."
+"t": "Mentioned in passing: the hylje proposal would require the smugglers cove at Tromsa to be re-established."
 },
 "Upwold": {
 "p": true,
-"t": "Mentioned in passing: the loss of the Beater's cup has dampened foot-the-ball enthusiasm in Upwold as well as Mitwold."
+"t": "Mentioned in passing: the theft of the Beater's cup struck at what foot-the-ball means to Upwold as well as Mitwold."
 }
 }
 },

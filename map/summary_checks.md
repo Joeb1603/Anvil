@@ -2,9 +2,9 @@
 
 Written by `python3 tests/summary_checks.py` (free; no AI). See its docstring.
 
-Out of date (sources changed since written; the next summary run rewrites them): event 4, recap 3
+Out of date (sources changed since written; the next summary run rewrites them): recap 7
 
-## names (150)
+## names (152)
 
 - event:379YE Autumn Equinox winds of fortune: "Ahead" isn't in its sources
 - event:380YE Winter Solstice winds of war: "Retaken" isn't in its sources
@@ -100,6 +100,7 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - event:Our eyes in Spiral: "Ceded" isn't in its sources
 - event:Parts of speech: "Angered" isn't in its sources
 - event:Poets light but lamps: "Ferozi" isn't in its sources
+- event:Pride in the Marches: "Seized" isn't in its sources
 - event:Rain king: "Chosen" isn't in its sources
 - event:Ratify Axos Treaty Autumn 387YE: "Axou" isn't in its sources
 - event:Red skies: "Patroco" isn't in its sources
@@ -156,6 +157,7 @@ Out of date (sources changed since written; the next summary run rewrites them):
 - fight:k|387YE Winter|as-if-the-world-were-fog-madruga: "Patroco" isn't in its sources
 - town:Mountains of the Moon/Temna/Fengari Gate: "Axou" isn't in its sources
 - town:Necropolis/Coursmouth/Couros: "Jarm" isn't in its sources
+- place_history:r:Mitwold/The Meadows: "Beater" isn't in its sources
 
 ## scope (2)
 

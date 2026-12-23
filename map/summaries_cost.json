@@ -7,7 +7,7 @@
 "from": "start"
 }
 ],
-"dollars": 166.2228,
+"dollars": 166.7025,
 "runs": [
 {
 "direct": true,
@@ -290,6 +290,11 @@
 "direct": true,
 "dollars": 0.595,
 "what": "verify"
+},
+{
+"direct": true,
+"dollars": 0.4797,
+"events": 4
 }
 ]
 }
