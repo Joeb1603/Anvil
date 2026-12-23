@@ -156,7 +156,8 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   history holds two folds, "Changes of control" and "Events", the second with a filter of its own. A nation's
   "In <season>" comes before its "Lands in <season>". Filters and folds belong to their page: a page reached anew
   starts with every type shown and its folds closed, and Back returns to a page as you left it, scrolled to where
-  you were. The season's changes of control are a fold too ("Gains and losses" on a nation's page). The map's event
+  you were. If the map had moved off the
+  place, Back brings it into view again. The season's changes of control are a fold too ("Gains and losses" on a nation's page). The map's event
   counts follow the season overview's filter; cards show every type. While a card shows another place, the
   selected place's outline and heavy border are dropped, so only the card's place is lit. A place reached from another place or
   nation (on the map, in the panel or from the Nations tab) gets a Back button that retraces the way. The Nations tab lists every
@@ -340,7 +341,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   another spelling on the wiki ("Graven March", "Glade of Shadows": `SPELT` in `mapbuilder/events.py` and in the page) links to the place, and puts the event there. The panel is untouched. Close the card (×, Esc or empty map) and the view goes back to where
   it was; "Open in Info" selects it instead (from an event's page, the panel then offers "← Back to" the event).
   A card doesn't link its own name, and a card with more below fades at its foot. Following a place name inside the card opens that place in the card,
-  with "← Back to …" at the top to step back through the places you opened, each scrolled to where you left it (the map comes back to a place too, if it had moved off it)
+  with "← Back to …" at the top to step back through the places you opened, each scrolled to where you left it
   with its folds as you left them. A nation's card has its latest gains and losses in a fold, like its events. The map moves each place into the
   middle of the part you can see beside the card (or below it on phones), sliding past its edges if needed. The card always describes the season on the timeline:
   step or play the timeline and it updates in place.
