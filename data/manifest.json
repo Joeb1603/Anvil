@@ -1,17 +1,17 @@
 {
  "site": "Empire",
  "generator": "MediaWiki 1.39.6",
- "snapshot": "2026-12-17T14:23:52Z",
+ "snapshot": "2026-12-23T17:39:00Z",
  "statistics": {
-  "pages": 12370,
-  "articles": 4667,
-  "edits": 146906,
-  "images": 5851,
+  "pages": 12372,
+  "articles": 4668,
+  "edits": 146921,
+  "images": 5852,
   "users": 91,
   "activeusers": 7,
   "admins": 11,
   "jobs": 0,
-  "cirrussearch-article-words": 8233429
+  "cirrussearch-article-words": 8236734
  },
  "pages": [
   {
@@ -5473,6 +5473,11 @@
    "pageid": 8155,
    "ns": 0,
    "title": "Cantina El Burrito"
+  },
+  {
+   "pageid": 14157,
+   "ns": 0,
+   "title": "Cantor"
   },
   {
    "pageid": 2180,

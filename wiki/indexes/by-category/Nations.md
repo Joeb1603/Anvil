@@ -1,16 +1,17 @@
 ---
 title: Category:Nations
 source: https://www.profounddecisions.co.uk/empire-wiki/Category:Nations
-members: 172
+members: 173
 ---
 
 # Category: Nations
 
-## Pages (172)
+## Pages (173)
 
 - [Archetype](../../mixed/nations/general/Archetype.md) (mixed)
 - [Archive:The League costumes](../../out-of-character/costume/Archive-The_League_costumes.md) (out-of-character)
 - [Brass Coast egregore](../../in-character/nations/the-brass-coast/Brass_Coast_egregore.md) (in-character)
+- [Cantor](../../in-character/nations/highguard/Cantor.md) (in-character)
 - [Dawn](../../in-character/nations/dawn/Dawn.md) (in-character)
 - [Dawn children](../../out-of-character/events/Dawn_children.md) (out-of-character)
 - [Dawn costumes](../../out-of-character/costume/Dawn_costumes.md) (out-of-character)

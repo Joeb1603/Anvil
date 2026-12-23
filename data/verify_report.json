@@ -1,11 +1,11 @@
 {
- "manifest_pages": 5588,
- "expected_rendered": 5339,
+ "manifest_pages": 5589,
+ "expected_rendered": 5340,
  "missing_from_cache": [],
  "missing_output_files": [],
  "duplicate_paths": [],
- "markdown_files": 5558,
- "relative_links_checked": 235530,
+ "markdown_files": 5559,
+ "relative_links_checked": 235616,
  "broken_relative_links": [],
  "broken_count": 0
 }

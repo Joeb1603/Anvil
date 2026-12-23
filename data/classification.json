@@ -11725,6 +11725,17 @@
   "rule": "override",
   "categories": []
  },
+ "14157": {
+  "class": "in-character",
+  "topic": "nations/highguard",
+  "event": null,
+  "rule": "category:Highguard",
+  "categories": [
+   "Highguard",
+   "Archetype",
+   "Nations"
+  ]
+ },
  "2180": {
   "class": "mixed",
   "topic": "magic/items",

@@ -7909,11 +7909,11 @@
    "388YE Summer"
   ],
   "rule": "category:Senate Sessions",
-  "revision": 145757,
-  "last_edited": "2026-09-21T22:32:12Z",
+  "revision": 146531,
+  "last_edited": "2026-12-23T17:25:27Z",
   "aliases": [],
   "ic_boxes": 0,
-  "words": 5001,
+  "words": 4992,
   "source": "https://www.profounddecisions.co.uk/empire-wiki/388YE_Summer_Solstice_Senate_sessions",
   "held_back": false
  },
@@ -23958,6 +23958,28 @@
   "ic_boxes": 0,
   "words": 32,
   "source": "https://www.profounddecisions.co.uk/empire-wiki/Cantina_El_Burrito",
+  "held_back": false
+ },
+ "Cantor": {
+  "pageid": 14157,
+  "ns": 0,
+  "title": "Cantor",
+  "path": "in-character/nations/highguard/Cantor.md",
+  "class": "in-character",
+  "topic": "nations/highguard",
+  "event": null,
+  "categories": [
+   "Highguard",
+   "Archetype",
+   "Nations"
+  ],
+  "rule": "category:Highguard",
+  "revision": 146532,
+  "last_edited": "2026-12-23T17:39:00Z",
+  "aliases": [],
+  "ic_boxes": 4,
+  "words": 3389,
+  "source": "https://www.profounddecisions.co.uk/empire-wiki/Cantor",
   "held_back": false
  },
  "Captain's Command": {
@@ -56913,13 +56935,13 @@
    "Nations"
   ],
   "rule": "category:Music",
-  "revision": 116404,
-  "last_edited": "2025-01-23T12:32:07Z",
+  "revision": 146518,
+  "last_edited": "2026-12-23T15:51:26Z",
   "aliases": [
    "Highguard Music"
   ],
   "ic_boxes": 0,
-  "words": 740,
+  "words": 741,
   "source": "https://www.profounddecisions.co.uk/empire-wiki/Highguard_music",
   "held_back": true
  },

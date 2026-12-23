@@ -1,6 +1,6 @@
 # All pages (A–Z)
 
-5138 pages.
+5139 pages.
 
 | Page | Class | Topic | Event |
 |---|---|---|---|
@@ -1192,6 +1192,7 @@
 | [Candidacy](../mixed/government/conclave/Candidacy.md) | mixed | government/conclave |  |
 | [Canterspire Circle](../mixed/titles/Canterspire_Circle.md) | mixed | titles |  |
 | [Cantina El Burrito](../out-of-character/events/Cantina_El_Burrito.md) | out-of-character | events |  |
+| [Cantor](../in-character/nations/highguard/Cantor.md) | in-character | nations/highguard |  |
 | [Captain Decius' Song](../mixed/music/Captain_Decius-_Song.md) | mixed | music |  |
 | [Captain of the Senate Guard](../mixed/titles/Captain_of_the_Senate_Guard.md) | mixed | titles |  |
 | [Captain of the Throne Guard](../mixed/titles/Captain_of_the_Throne_Guard.md) | mixed | titles |  |

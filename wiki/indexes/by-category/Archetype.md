@@ -1,7 +1,7 @@
 ---
 title: Category:Archetype
 source: https://www.profounddecisions.co.uk/empire-wiki/Category:Archetype
-members: 78
+members: 79
 ---
 
 # Category: Archetype
@@ -144,7 +144,7 @@ members: 78
 | [Scop](../../in-character/nations/wintermark/Wintermark_culture_and_customs.md#scops) | The professional entertainers of Wintermark, Scops are known for their mastery of saga and song, and their skill with alliterative poetry. They are responsible for granting an adult name to a child coming to adulthood. |
 | [Grimnir](../../in-character/nations/wintermark/Wintermark_military_concerns.md#grimnir) | The battlefield doctors and healers of Wintermark, Grimnir swear an oath to stay clear of the front lines. |
 
-## Pages (78)
+## Pages (79)
 
 - [Advocate](../../in-character/nations/dawn/Advocate.md) (in-character)
 - [Arbiter](../../in-character/nations/urizen/Arbiter.md) (in-character)
@@ -154,6 +154,7 @@ members: 78
 - [Bishop](../../in-character/religion/Bishop.md) (in-character)
 - [Brand](../../in-character/nations/navarr/Brand.md) (in-character)
 - [Bravo](../../in-character/nations/the-league/Bravo.md) (in-character)
+- [Cantor](../../in-character/nations/highguard/Cantor.md) (in-character)
 - [Corsair](../../in-character/nations/the-brass-coast/Corsair.md) (in-character)
 - [Dawn magical traditions](../../mixed/magic/lore/Dawn_magical_traditions.md) (mixed)
 - [Dreamspeaker](../../in-character/nations/navarr/Dreamspeaker.md) (in-character)

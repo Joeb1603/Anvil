@@ -1,10 +1,10 @@
 # Empire wiki archive
 
-Snapshot of Empire (https://www.profounddecisions.co.uk/empire-wiki/Main_Page) taken 2026-12-17T14:23:52Z.
+Snapshot of Empire (https://www.profounddecisions.co.uk/empire-wiki/Main_Page) taken 2026-12-23T17:39:00Z.
 Text © Profound Decisions, reused under [CC BY-SA 4.0](LICENSE.md). Converted from the wiki's HTML to markdown and re-sorted; wording is unchanged.
 
-- **5138** pages, **201** category pages, **846** redirects
-- **3092** in-character
+- **5139** pages, **201** category pages, **846** redirects
+- **3093** in-character
 - **1699** mixed
 - **345** out-of-character
 - **2** uncategorised
@@ -47,7 +47,7 @@ Text © Profound Decisions, reused under [CC BY-SA 4.0](LICENSE.md). Converted f
 | in-character | [military-council-orders](in-character/military-council-orders/) | 9 |
 | in-character | [nations/dawn](in-character/nations/dawn/) | 30 |
 | in-character | [nations/general](in-character/nations/general/) | 3 |
-| in-character | [nations/highguard](in-character/nations/highguard/) | 23 |
+| in-character | [nations/highguard](in-character/nations/highguard/) | 24 |
 | in-character | [nations/imperial-orcs](in-character/nations/imperial-orcs/) | 28 |
 | in-character | [nations/navarr](in-character/nations/navarr/) | 42 |
 | in-character | [nations/the-brass-coast](in-character/nations/the-brass-coast/) | 29 |

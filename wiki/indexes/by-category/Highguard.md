@@ -1,7 +1,7 @@
 ---
 title: Category:Highguard
 source: https://www.profounddecisions.co.uk/empire-wiki/Category:Highguard
-members: 81
+members: 82
 ---
 
 # Category: Highguard
@@ -10,7 +10,7 @@ This selection of articles can be **[downloaded as a PDF book](https://www.profo
 
 This page collects all the information relevant to [Highguard](../../in-character/nations/highguard/Highguard.md).
 
-## Pages (81)
+## Pages (82)
 
 - [Abbess of Reconciliation](../../mixed/titles/Abbess_of_Reconciliation.md) (mixed)
 - [All Come Listen](../../mixed/music/All_Come_Listen.md) (mixed)
@@ -23,6 +23,7 @@ This page collects all the information relevant to [Highguard](../../in-characte
 - [Benefactor of High Chalcis](../../mixed/titles/Benefactor_of_High_Chalcis.md) (mixed)
 - [Benefactor of Regalia](../../mixed/titles/Benefactor_of_Regalia.md) (mixed)
 - [Bursar of the House of Spirits](../../mixed/titles/Bursar_of_the_House_of_Spirits.md) (mixed)
+- [Cantor](../../in-character/nations/highguard/Cantor.md) (in-character)
 - [Casinea](../../in-character/nations/highguard/Casinea.md) (in-character)
 - [Castellan of the Silent Sentinel](../../mixed/titles/Castellan_of_the_Silent_Sentinel.md) (mixed)
 - [Chaplain of the Roads](../../mixed/titles/Chaplain_of_the_Roads.md) (mixed)

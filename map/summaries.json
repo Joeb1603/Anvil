@@ -44457,75 +44457,75 @@
 }
 },
 "388YE Summer Solstice Senate sessions": {
-"d": "The treasury stood at 748 thrones and two crowns. Passed motions granted Axos military access in Sarangrave, ceded the Laroc Tourney Grounds to Rhianos, amended the Grand Inspiration of the Way twice, and set the Sarcophan Delves and Sumaah Republic tariffs to mercantile. The Spark of Ignition in Bloodwater Marsh was announced then abrogated. Commissions included the Beoraidh Docks, a wayhouse in Murderdale, the Archives of the Advisor, the Red Wind Wharfs, a Tassato theatre, the Wrangler's Market and a Tromsa smugglers' cove. Title-holders announced further works, among them the Palace of Mists upgrade, Sakari's Legacy, Bears Rest, the Nightingale Chorus and the Wyrding Tower. The Consul embargoed Zemelslo.",
-"key": "16eb77a7d7582981",
+"d": "The Senate raised armies in Oakways, Karsk and Upwold. It created Moral Injury as a religious crime and amended the judgement of proscription, both with constitutional majorities. It granted Axos military access in Sarangrave and ceded the Laroc Tourney Grounds to Rhianos. Tariffs with the Sarcophan Delves and the Sumaah Republic became mercantilist, and Zemelslo was embargoed. Commissions included the Beoraidh Docks, the Archives of the Advisor, the Red Wind Wharfs, Sakari's Legacy, Bears Rest, the Nightingale Chorus and the Wyrding Tower. The Spark of Ignition was announced and then abrogated. Watt Lambrook, Herminius and Sławomir Rabovich Bolotstrazh were appointed to Imperial titles.",
+"key": "22ed70547844c612",
 "n": {
 "Dawn": {
 "p": false,
-"t": "The Laroc Tourney Grounds in Withy were ceded to Rhianos, and the Nightingale Chorus wayhouse was announced for Grovesyard, acting as a great work for Astolat, Weirwater and Semmerholm and boosting units against the Vallorn."
-},
-"Druj": {
-"p": true,
-"t": "Mentioned in passing: the Druj are not named, though the Senate granted Axos military access in Sarangrave, a territory they partly held."
+"t": "The Laroc Tourney Grounds in Withy were ceded to Rhianos, earning the Eastern Sky her favour; the Eastern Sky also received the Guerdon, and the Nightingale Chorus wayhouse was built in Grovesyard, Astolat."
 },
 "Grendel": {
-"p": false,
-"t": "An Ambassador to the Grendel is to be appointed at the Autumn Equinox 388YE, and the Senate invested 75 thrones in the docks of Beoraidh in Mareave."
+"p": true,
+"t": "Mentioned in passing: the Senate moved to elect an Ambassador to the Grendel, a title to be appointed at the Autumn Equinox 388YE."
 },
 "Highguard": {
 "p": false,
-"t": "The Grand Inspiration of the Way, drawn from the Highborn Assembly's highest calling, gained seven serene gardens and a Choristers Balcony, making cantors available as a Highborn archetype once complete, and research was commissioned into the Dauntless Light chapter."
+"t": "The Grand Inspiration of the Way was amended twice, adding seven serene gardens and a Choristers Balcony that made Highborn cantors available, and historical research was commissioned into the Dauntless Light chapter."
 },
 "Imperial Orcs": {
 "p": false,
-"t": "The Archives of the Advisor, producing 12 iridescent gloaming a season for the Advisor on Orc Affairs, were commissioned in Solvihill, and the Wrangler's Market spy network will let Imperial orcs spy on Arbonne."
+"t": "The Senate funded the Beoraidh Docks with 75 thrones and built the Archives of the Advisor in Solvihill for the Advisor on Orc Affairs, while the Wrangler's Market spy network will let Imperial orcs spy on Arbonne."
 },
 "Jotun": {
 "p": false,
-"t": "The Senate commissioned a smugglers' cove in Tromsa, a territory held by the Jotun."
+"t": "The Senate commissioned a smugglers' cove in Tromsa, a territory then held by the Jotun."
 },
 "Navarr": {
 "p": false,
-"t": "The fourth Navarr army, intended to fight the vallorn with an eternal's support, was raised to muster in Oakways, a wayhouse for Navarr was commissioned in Murderdale, and the Dancer's Rest in Serenael was refined."
+"t": "The fourth Navarr army was raised in Oakways, Miaren, to fight the vallorn with an eternal's support, and the Senate commissioned a wayhouse for Navarr in Murderdale. The Songbirds were also set to refine the Dancer's Rest."
 },
 "The Brass Coast": {
 "p": false,
-"t": "The Red Wind Wharfs were added to the docks at Calvos, the Wrangler's Market was commissioned at 54 thrones, and Sakari's Legacy, an unbreakable rank two fortification, was announced in Anduzjasse."
+"t": "The Red Wind Wharfs were added to the Calvos docks, the Wrangler's Market was funded at 54 thrones, and Sakari's Legacy was begun in Anduzjasse. The Burning Falcon received the Guerdon."
 },
 "The League": {
 "p": false,
-"t": "League territories gained the Clattering Curtain Theatre and Publishing Clearing House in Tassato Mestra, the Palace of Apulian upgrade, the Northern Way and two Apulus edifices, while the Sarcophan Delves tariffs proposed by Temeschwar's senator passed."
+"t": "Spiral gained the Palace of Mists upgrade, the Northern Way and two edifices in Apulus, and Tassato gained the Clattering Curtain Theatre and the Publishing Clearing House; trade with the Sarcophan Delves became mercantilist."
 },
 "The Marches": {
 "p": false,
-"t": "The fifth Marcher army was raised in Upwold, Watt Lambrook was appointed Minister of Historical Research, and the Mask of the Mourn was assigned to the Keeper of the Study to aid landskeepers on Marcher farms."
+"t": "The fifth Marcher army was raised in Upwold, Watt Lambrook of the Marches became Minister of Historical Research, and the Mask of the Mourn was assigned to the Keeper of the Study to aid landskeepers on Marcher farms."
+},
+"Thule": {
+"p": true,
+"t": "Mentioned in passing: Thule is not named on the page, though motions affected Karsk and Skarsind, where Thule held one region each."
 },
 "Urizen": {
 "p": false,
-"t": "The Spark of Ignition mana sinecure, to be appointed by Urizen senators, was announced in Bloodwater Marsh and then abrogated; Herminius was appointed Ambassador to Asavea and the Northern Way will link Apulian to Zenith."
+"t": "The Spark of Ignition mana sinecure announced for Bloodwater Marsh was abrogated, Herminius of Urizen was appointed Ambassador to Asavea, the Citadel Guard received the Guerdon, and the Northern Way was commissioned to link Apulian with Zenith."
 },
 "Varushka": {
 "p": false,
-"t": "The fourth Varushkan army was raised in Karsk with Senate funding sought, the Wyrding Tower ministry was announced in Livardz, and Sławomir Rabovich Bolotstrazh became Imperial Consul and embargoed Zemelslo, closing Radosmo to Imperial fleets."
+"t": "The fourth Varushkan army was raised in Karsk and the Wyrding Tower was built in Livardz. Sławomir Rabovich Bolotstrazh became Imperial Consul and embargoed Zemelslo, which closed the port of Radosmo to Imperial fleets."
 },
 "Wintermark": {
 "p": false,
-"t": "The motion to raise a fourth Wintermark army in Kallavesa failed, but the Bears Rest mana sinecure was announced in Northspires, Hahnmark."
+"t": "The motion to raise a fourth Wintermark army in Kallavesa failed, but Bears Rest was constructed in Northspires, Hahnmark. Its steward will be chosen by the Wintermark senators."
 }
 },
-"o": "At the Summer Solstice 388YE the Senate passed motions raising fourth Navarr and Varushkan armies and a fifth Marcher army, created the religious crime of Moral Injury, redefined idolatry, and commissioned numerous structures across the Empire. A fourth Wintermark army and several other motions failed.",
+"o": "At the 388YE Summer Solstice the Senate passed motions raising the fourth Navarr, fourth Varushkan and fifth Marcher armies, created the crime of Moral Injury, redefined Idolatry and commissioned numerous structures across the Empire. Motions for a fourth Wintermark army and to amend the Master of Works failed.",
 "r": {
 "Astolat/Grovesyard": {
 "p": false,
-"t": "The Nightingale Chorus wayhouse is to be constructed in Grovesyard, with its Conductor elected by the Cat's Graces."
+"t": "The Nightingale Chorus wayhouse was constructed here; it boosts military units against the Vallorn, and its Conductor is chosen by the Cat's Graces."
 },
 "Astolat/The Chase": {
 "p": true,
-"t": "Mentioned in passing: The Chase is not named; Astolat's changes this season fell in Withy and Grovesyard."
+"t": "Mentioned in passing: The Chase is not named; it is affected only through Astolat-wide changes such as the Rhianos grounds."
 },
 "Astolat/Withy": {
 "p": false,
-"t": "The Laroc Tourney Grounds in Withy were claimed by Rhianos, granting the Eastern Sky their favour."
+"t": "The Laroc Tourney Grounds in Withy were ceded to Rhianos."
 },
 "Feroz/Oranseri": {
 "p": true,
@@ -44533,15 +44533,15 @@
 },
 "Hahnmark/Northspires": {
 "p": false,
-"t": "Bears Rest, a mana sinecure costing ten wains of mithril and 30 crowns of labour, is to be built in Northspires."
+"t": "Bears Rest was constructed here to collect mana flowing down the river from a melting glacier."
 },
 "Madruga/Calvos Sound": {
 "p": false,
-"t": "The Red Wind Wharfs are to be added to the Municipal Docks at Calvos."
+"t": "The Red Wind Wharfs were added to the Municipal Docks at Calvos."
 },
 "Mareave/Beoraidh": {
 "p": false,
-"t": "The Senate disbursed 75 thrones to invest in the docks of Beoraidh, drawing on an offer by Ehsan, Lord of Sand."
+"t": "The docks of Beoraidh received a 75-throne Imperial investment to enable Prosperous trade and raise 10 thrones a season."
 },
 "Miaren/Oakways": {
 "p": false,
@@ -44549,65 +44549,65 @@
 },
 "Miaren/Serenael": {
 "p": false,
-"t": "The Dancer's Rest in Serenael was refined with inspirational art to which visitors may add."
+"t": "The Dancer's Rest was refined with inspirational art that visitors may add to."
 },
 "Morrow/Ravion": {
 "p": true,
-"t": "Mentioned in passing: Ravion is not named; only Morrow's senator appears, proposing a failed motion."
+"t": "Mentioned in passing: Ravion is not named on the page."
 },
 "Sarangrave/Bloodwater Marsh": {
 "p": false,
-"t": "The Spark of Ignition mana sinecure was announced in Bloodwater Marsh, then abrogated by the Senate the following day."
+"t": "The Spark of Ignition mana sinecure was announced here and then abrogated by the Senate."
 },
 "Segura/Anduzjasse": {
 "p": false,
-"t": "Sakari's Legacy, a rank two unbreakable fortification costing 180 white granite, is to be constructed in Anduzjasse."
+"t": "Sakari's Legacy is to be built here as an unbreakable rank-two fortification in four seasons."
 },
 "Skarsind/Solvihill": {
 "p": false,
-"t": "The Archives of the Advisor sinecure is to be built in Solvihill."
+"t": "The Archives of the Advisor are to be built here."
 },
 "Spiral/Apulus": {
 "p": false,
-"t": "An edifice honouring researchers killed by the Whisper Gallery and the Wayward House, apartments for Jarmish pilgrims, are to be built in Apulus."
+"t": "The Statue of Murdered Researchers and the Wayward House were commissioned as edifices in Apulus, and the city of Apulian is the start of the Northern Way."
 },
 "Tassato/Tassato Mestra": {
 "p": false,
-"t": "The Clattering Curtain Theatre and the Great Publishers' Clearing House were commissioned in Mestra, the latter under extended scrutiny over its title's election method."
+"t": "The Clattering Curtain Theatre and the Great Publishers' Clearing House were commissioned in Mestra."
 },
 "The Barrens/Murderdale": {
 "p": false,
-"t": "A wayhouse for Navarr is to be constructed in Murderdale."
+"t": "A wayhouse for Navarr was commissioned in Murderdale."
 },
 "Upwold/Stock March": {
 "p": true,
-"t": "Mentioned in passing: Stock March is not named; the fifth Marcher army is to be raised in Upwold."
+"t": "Mentioned in passing: the fifth Marcher army is to be raised in Upwold, but the page does not name Stock March."
 },
 "Volodmartz/Livardz": {
 "p": false,
-"t": "The Wyrding Tower ministry is to be constructed in Livardz."
+"t": "The Wyrding Tower ministry was constructed in Livardz, funded by the Vale of the Verdant Promise."
 },
 "Zenith/Proceris": {
 "p": true,
-"t": "Mentioned in passing: Proceris is not named; the Northern Way links Apulian with the territory of Zenith."
+"t": "Mentioned in passing: the Northern Way is to reach Zenith, but Proceris is not named."
 }
 },
 "t": {
 "Astolat": {
 "p": false,
-"t": "The Laroc Tourney Grounds were ceded to Rhianos, giving raiding or questing units an extra 36 rings while ending bonus business production, and the Nightingale Chorus wayhouse will raise Astolat's taxes by one throne a season."
+"t": "The Laroc Tourney Grounds were ceded to Rhianos, so military units questing or raiding here gain 36 rings but businesses lose additional production. The Nightingale Chorus wayhouse raises Astolat's tax by one throne a season."
 },
 "Feroz": {
 "p": true,
-"t": "Mentioned in passing: Feroz's senator proposed the passed stipend for the Legate of the Imperial Auxiliaries and seconded the Red Wind Wharfs."
+"t": "Mentioned in passing: Feroz's senator proposed the successful stipend for the Legate of the Imperial Auxiliaries and seconded the Red Wind Wharfs."
 },
 "Hahnmark": {
 "p": false,
-"t": "Bears Rest, a mana sinecure collecting mana from the glacial river, is to be built in Northspires, its Steward chosen unanimously by the Wintermark senators."
+"t": "Bears Rest, a mana sinecure, was constructed in Northspires, Hahnmark."
 },
 "Holberg": {
 "p": true,
-"t": "Mentioned in passing: 28 thrones were donated for upkeep of Holberg's Walls, Holberg's senator proposed an Ambassador to Axos, and the Holberg College of Engineering was invited to build the Publishing Clearing House."
+"t": "Mentioned in passing: Magdalena Teyhard von Holberg donated 28 thrones for upkeep of Holberg's Walls, and Holberg's senator proposed an Ambassador to Axos."
 },
 "Kallavesa": {
 "p": false,
@@ -44615,7 +44615,7 @@
 },
 "Karsk": {
 "p": false,
-"t": "The fourth Varushkan army was approved to be raised in Karsk."
+"t": "The fourth Varushkan army is to be raised in Karsk, and Karsk's senator proposed the crime of Moral Injury, which passed."
 },
 "Madruga": {
 "p": false,
@@ -44623,47 +44623,47 @@
 },
 "Mareave": {
 "p": false,
-"t": "The Senate invested 75 thrones in the Beoraidh docks to enable Prosperous trade raising 10 thrones a season, though an appraisal on investing in the Beoraidh Colosseum failed."
+"t": "The Senate disbursed 75 thrones to invest in the docks of Beoraidh, but the appraisal of Imperial investment in the Beoraidh Colosseum failed."
 },
 "Miaren": {
 "p": false,
-"t": "The fourth Navarr army is to muster in Oakways, and the Dancer's Rest in Serenael was refined with inspirational, Virtuous art."
+"t": "The fourth Navarr army is to muster in Oakways, and the Dancer's Rest in Serenael was refined with inspirational art."
 },
 "Morrow": {
 "p": true,
-"t": "Mentioned in passing: Morrow's senator proposed the failed amendment to the Magpies' manifesto."
+"t": "Mentioned in passing: Morrow's senator proposed the motion to amend the Magpies manifesto, which failed."
 },
 "Sarangrave": {
 "p": false,
-"t": "Axos was granted military access in Sarangrave, and the Spark of Ignition sinecure announced in Bloodwater Marsh was abrogated."
+"t": "Axos was granted military access in Sarangrave, and the Spark of Ignition mana sinecure announced for Bloodwater Marsh was abrogated."
 },
 "Segura": {
 "p": false,
-"t": "Sakari's Legacy, an unbreakable rank two fortification built with Adamant's Aid in four seasons, was announced in Anduzjasse."
+"t": "Sakari's Legacy, an unbreakable rank-two fortification, is to be constructed in Anduzjasse with Adamant's aid."
 },
 "Semmerholm": {
-"p": true,
-"t": "Mentioned in passing: Semmerholm is named as one of three territories for which the Nightingale Chorus acts as a great work, and its senator proposed the Sumaah tariff change."
+"p": false,
+"t": "The Nightingale Chorus wayhouse acts as a great work for Semmerholm, and Semmerholm's senator carried mercantile tariffs with the Sumaah Republic."
 },
 "Skarsind": {
 "p": false,
-"t": "The Archives of the Advisor, producing 12 iridescent gloaming a season, were commissioned in Solvihill."
+"t": "The Archives of the Advisor are to be built in Solvihill, producing 12 iridescent gloaming a season for the Advisor on Orc Affairs."
 },
 "Spiral": {
 "p": false,
-"t": "The Palace of Apulian will be upgraded into the Palace of Mists, hardening it against sea attack and raising taxes by five thrones, while the Northern Way, a statue to murdered researchers and the Wayward House were also commissioned."
+"t": "The Palace of Apulian is to be upgraded into the Palace of Mists, adding five thrones of tax a season. The Northern Way, the Statue of Murdered Researchers and the Wayward House were also commissioned."
 },
 "Tassato": {
 "p": false,
-"t": "Martim de Tassato's Clattering Curtain Theatre and the Great Publishers' Clearing House were both commissioned in Tassato Mestra."
+"t": "Martim de Tassato's Clattering Curtain Theatre and the Great Publishers' Clearing House were commissioned in Mestra; the latter is under extended scrutiny."
 },
 "Temeschwar": {
 "p": true,
-"t": "Mentioned in passing: Temeschwar's senator proposed the passed mercantile tariffs on the Sarcophan Delves."
+"t": "Mentioned in passing: Temeschwar's senator proposed the successful motion setting tariffs with the Sarcophan Delves to mercantile."
 },
 "The Barrens": {
 "p": false,
-"t": "A wayhouse for Navarr was commissioned in Murderdale."
+"t": "The Senate commissioned a wayhouse for Navarr in Murderdale."
 },
 "The Semmerlak": {
 "p": false,
@@ -44675,19 +44675,19 @@
 },
 "Upwold": {
 "p": false,
-"t": "The fifth Marcher army was approved to be raised in Upwold."
+"t": "The fifth Marcher army is to be raised in Upwold."
 },
 "Volodmartz": {
 "p": false,
-"t": "The Wyrding Tower, a volhov ministry funded by the Vale of the Verdant Promise, was announced in Livardz to bring prosperity to the ruins left by the Cold Sun."
+"t": "The Wyrding Tower, a volhov ministry, was commissioned in Livardz to bring prosperity to the ruins left by the Cold Sun."
 },
 "Weirwater": {
-"p": true,
-"t": "Mentioned in passing: Weirwater is named among the territories for which the Nightingale Chorus acts as a great work, and its senator seconded the Varushkan army motion."
+"p": false,
+"t": "The Nightingale Chorus wayhouse acts as a great work for Weirwater, and Weirwater's senator saw his motion criminalising foreigners who aid barbarians fail."
 },
 "Zenith": {
 "p": false,
-"t": "The Northern Way great work will build a safe passage between the city of Apulian and Zenith, funded by the Crimson Reapers."
+"t": "The Northern Way great work was commissioned to build safe passage between Apulian and Zenith."
 }
 }
 },

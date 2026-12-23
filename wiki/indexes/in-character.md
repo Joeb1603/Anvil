@@ -1,6 +1,6 @@
 # in-character pages
 
-3092 pages in 31 topics.
+3093 pages in 31 topics.
 
 - [ambassador-briefings](#ambassador-briefings) (11)
 - [announcements](#announcements) (26)
@@ -16,7 +16,7 @@
 - [military-council-orders](#military-council-orders) (9)
 - [nations/dawn](#nationsdawn) (30)
 - [nations/general](#nationsgeneral) (3)
-- [nations/highguard](#nationshighguard) (23)
+- [nations/highguard](#nationshighguard) (24)
 - [nations/imperial-orcs](#nationsimperial-orcs) (28)
 - [nations/navarr](#nationsnavarr) (42)
 - [nations/the-brass-coast](#nationsthe-brass-coast) (29)
@@ -393,6 +393,7 @@
 
 - [Bastion](../in-character/nations/highguard/Bastion.md)
 - [Benefactor](../in-character/nations/highguard/Benefactor.md)
+- [Cantor](../in-character/nations/highguard/Cantor.md)
 - [Casinea](../in-character/nations/highguard/Casinea.md)
 - [Chapter](../in-character/nations/highguard/Chapter.md)
 - [Grey pilgrim](../in-character/nations/highguard/Grey_pilgrim.md)

@@ -8,8 +8,8 @@ categories:
 - Senate Sessions
 - 388YE Summer
 event: 388YE Summer
-last_edited: '2026-09-21T22:32:12Z'
-revision: 145757
+last_edited: '2026-12-23T17:25:27Z'
+revision: 146531
 ---
 
 # 388YE Summer Solstice Senate sessions
@@ -165,12 +165,12 @@ Many motions (especially the [commissions](../../mixed/commissions/Commission.md
 
 ### Amend Grand Inspiration of the Way II
 
-- **Motion:** Amend the designs for the Grand Inspiration of the Way to incorporate a grand balcony for the choir called the "Choristers Balcony". Costs 20 thrones. Encourages Highborn cantors to attend the Grand Inspiration.
+- **Motion:** Amend the designs for the Grand Inspiration of the Way to incorporate a grand balcony for the choir called the "Choristers Balcony". Costs 20 thrones. Encourages Highborn [cantors](../nations/highguard/Cantor.md) to attend the Grand Inspiration.
 - **Proposed by:** Kish of the Flame Beneath the Earth, Senator for Necropolis at the Sunday afternoon session
 - **Seconded by:** Solomon, Senator for Reikos
 - **Passed**
 - **Outcome:** The [Grand Inspiration of the Way](../senate-motions/Construct_Grand_Inspiration_of_the_Way.md) has been amended.
-- **Notes:** Once the Grand Inspiration of the Way is complete, **cantors** will be available as a Highborn archetype.
+- **Notes:** Cantors are now available as a Highborn archetype.
 
 ### Amend tariffs of Sarcophan Delves
 
