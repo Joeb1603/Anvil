@@ -43,7 +43,8 @@ async function saveNow(page) {  // page: the version of the page asking
     if (got !== print) throw new Error(path + " isn't the version listed");  // the site is being updated: next time
     await cache.put(at(path), new Response(r.body, { headers: { "content-type": r.type } }));
   };
-  try { await Promise.all([...Array(6)].map(async () => { while (todo.length) await one(todo.shift()); })); }
+  // each file gets a second go: one failed download in sixty shouldn't cost the whole copy
+  try { await Promise.all([...Array(6)].map(async () => { while (todo.length) { const x = todo.shift(); await one(x).catch(() => one(x)); } })); }
   catch (e) { return { v: have && have.v, state: "partial" }; }
   await cache.put(at("offline.json"), new Response(JSON.stringify({ ...want, at: Date.now() }), { headers: { "content-type": "application/json" } }));
   await tidy(name, PREFIX + page);
