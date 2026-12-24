@@ -22,7 +22,8 @@ function serve() {
 const fails = [], said = [];
 const check = (ok, what) => { (ok ? said : fails).push(what); console.log((ok ? 'ok    ' : 'FAIL  ') + what); };
 (async () => {
-  const one = publish('one'), two = publish('two', d => { const f = path.join(d, 'season_summaries.json'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8') + ' '); });
+  const one = publish('one'), two = publish('two', d => { const f = path.join(d, 'season_summaries.json'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8') + ' ');
+    const g = path.join(d, 'summaries', 's5.json'); fs.writeFileSync(g, JSON.stringify({ ...JSON.parse(fs.readFileSync(g)), NEWER: {} })); });
   const b = await chromium.launch(), list = JSON.parse(fs.readFileSync(path.join(one, 'offline.json'))).files;
   const errs = [];
   const open = async (device, app, opts = {}) => { const c = await b.newContext({ ...device, ...opts });
@@ -84,11 +85,11 @@ const check = (ok, what) => { (ok ? said : fails).push(what); console.log((ok ? 
     await p.tap('#ph-search'); await p.fill('#q', 'Feroz'); await p.waitForTimeout(500); await p.locator('#results button').first().tap(); await p.waitForTimeout(900); await shot(p, 'offline_place');
     check((await p.locator('#pbody').textContent()).includes('Overview'), 'with no connection a place still has its summary');
     for (let i = 0; i < 6; i++) await p.tap('#prev'); await p.waitForTimeout(800); const seasonFile = await p.evaluate(() => fetch('summaries/s5.json').then(r => r.json()).then(x => Object.keys(x).length)); check(seasonFile > 0, 'and an early season its events');
-    await p.tap('#help-open'); await p.locator('#help-app-h').evaluate(e => e.scrollIntoView()); await p.waitForTimeout(200); await shot(p, 'help_installed'); check(/whole map is saved/.test(await p.locator('#help-app').textContent()), 'the guide says the map is saved'); await p.tap('#help-x');
+    await p.tap('#help-open'); await p.locator('#help-app-h').evaluate(e => e.scrollIntoView()); await p.waitForTimeout(200); await shot(p, 'help_installed'); check(/whole map is saved/.test(await p.locator('#help-app').textContent()), 'the guide says the map is saved'); await p.tap('#help-x'); await p.waitForTimeout(600);  // closing it steps back in the history: let that finish before opening the page again
     // a new version is out
     s.down = false; s.dir = two; s.log.length = 0; await p.goto(s.url); await ready(p); check(await version(p) === v2, 'with a connection the new version opens at once');
     h = await savedAs(p, v2); check(!h['atlas-' + v1] && (h['atlas-' + v2] || []).length === Object.keys(list).length + 1, 'the new version replaces the saved one');
-    const got = s.log.filter(f => /s\d+\.json|fight_/.test(f)); check(!got.length, 'and only what changed is downloaded' + (got.length ? ': ' + got : ''));
+    const got = s.log.filter(f => /s\d+\.json|fight_/.test(f) && f !== 'summaries/s5.json'); check(!got.length, 'and only what changed is downloaded' + (got.length ? ': ' + got : ''));
     // the site mid-update: the list is new, a file is not
     s.dir = one; s.from['season_summaries.json'] = two; await p.goto(s.url); await ready(p); await p.waitForTimeout(3000); h = await holds(p);
     check((h['atlas-' + v2] || []).includes('offline.json') && !(h['atlas-' + v1] || []).includes('offline.json'), 'a half-updated site never becomes the saved copy');
@@ -106,7 +107,10 @@ const check = (ok, what) => { (ok ? said : fails).push(what); console.log((ok ? 
     const s = await serve(); s.dir = one; const p = await open(PHONE, true); await p.goto(s.url); await ready(p); await savedAs(p, v1);
     // an update while the app is open
     s.dir = two; await p.evaluate(() => dispatchEvent(new Event('online'))); await p.waitForSelector('.notice .go', { timeout: 20000 }); await shot(p, 'update_ready');
+    const five = v => p.evaluate(v => fetch('summaries/s5.json?v=' + v).then(r => r.json()).then(x => 'NEWER' in x), v);
+    check(!(await five(v1)) && await five(v2), 'until then, the open page still gets the files of its own version'); s.down = true; check(!(await five(v1)), 'without a connection too'); s.down = false;
     check(await version(p) === v1, 'an update never reloads the page by itself'); await p.tap('.notice .go'); await p.waitForTimeout(1500); await ready(p); check(await version(p) === v2, 'Update shows the new version');
+    await p.waitForTimeout(1500); check(!(await holds(p))['atlas-' + v1], 'and the old one is then removed');
     // a signal too weak for the page: the saved one, soon, then the offer
     s.dir = one; s.slow = f => f === 'index.html' ? 30000 : 0; const t0 = Date.now(); await p.goto(s.url); await ready(p); const took = Date.now() - t0;
     check(took < 12000 && await version(p) === v2, `on a weak signal the saved map opens (${(took / 1000).toFixed(1)} s)`);

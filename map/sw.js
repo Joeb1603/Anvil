@@ -1,8 +1,8 @@
 // Lets the atlas open without signal once it's installed on a Home Screen (the page only starts this there; see `app`
 // in mapbuilder/template.html). It keeps one whole version of the site: offline.json (mapbuilder/webapp.py) lists the
 // files with a fingerprint of each. A new version is downloaded beside the old one, only what changed, checked against
-// its fingerprints, and used once all of it is here; so the saved copy is never half old and half new. With a
-// connection, the page itself always comes from the site when there's a newer one.
+// its fingerprints, and used once all of it is here; so the saved copy is never half old and half new. The old one stays
+// while a page of that version is open. With a connection, the page itself comes from the site when there's a newer one.
 const PREFIX = "atlas-", FONTS = "fonts", HERE = new URL("./", self.location).href;
 const at = path => HERE + path;
 const within = (ms, work) => { const stop = new AbortController(), t = setTimeout(() => stop.abort(), ms); return work(stop.signal).finally(() => clearTimeout(t)); };
@@ -10,25 +10,30 @@ const within = (ms, work) => { const stop = new AbortController(), t = setTimeou
 self.addEventListener("install", e => e.waitUntil(self.skipWaiting()));
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 
-// the saved version, if one is complete: its list is put in last
+// the saved version, if one is complete (its list is put in last): the latest saved, if there are two
 async function saved() {
+  let best = null;
   for (const name of await caches.keys()) if (name.startsWith(PREFIX)) {
     const cache = await caches.open(name), list = await cache.match(at("offline.json"));
-    if (list) return { name, cache, ...(await list.json()) };
+    if (list) { const x = { name, cache, ...(await list.json()) }; if (!best || x.at > best.at) best = x; }
   }
-  return null;
+  return best;
 }
 // what the site has now; null when it can't be reached
 const latest = ms => within(ms, async signal => { const r = await fetch(at("offline.json?t=" + Date.now()), { cache: "no-store", signal }); return r.ok ? await r.json() : null; }).catch(() => null);
 
 let saving = null;
-const save = () => saving || (saving = saveNow().finally(() => { saving = null; }));
-async function saveNow() {
+const save = page => saving || (saving = saveNow(page).finally(() => { saving = null; }));
+// drop the versions nothing needs: not in `keep`, and only when there's no other window that might be reading one
+async function tidy(...keep) {
+  if ((await self.clients.matchAll({ type: "window" })).length > 1) return;
+  for (const name of await caches.keys()) if (name.startsWith(PREFIX) && !keep.includes(name)) await caches.delete(name);
+}
+async function saveNow(page) {  // page: the version of the page asking
   const want = await latest(20000), have = await saved();
   if (!want || !want.v) return { v: have && have.v, state: "offline" };
+  const name = PREFIX + want.v; await tidy(name, PREFIX + page, have && have.name);
   if (have && have.v === want.v) return { v: have.v, state: "saved" };
-  const name = PREFIX + want.v;
-  for (const old of await caches.keys()) if (old.startsWith(PREFIX) && old !== name && !(have && old === have.name)) await caches.delete(old);
   const cache = await caches.open(name), todo = Object.entries(want.files);
   const one = async ([path, print]) => {
     if (await cache.match(at(path))) return;  // from a download that was cut short
@@ -40,8 +45,8 @@ async function saveNow() {
   };
   try { await Promise.all([...Array(6)].map(async () => { while (todo.length) await one(todo.shift()); })); }
   catch (e) { return { v: have && have.v, state: "partial" }; }
-  await cache.put(at("offline.json"), new Response(JSON.stringify(want), { headers: { "content-type": "application/json" } }));
-  if (have) await caches.delete(have.name);
+  await cache.put(at("offline.json"), new Response(JSON.stringify({ ...want, at: Date.now() }), { headers: { "content-type": "application/json" } }));
+  await tidy(name, PREFIX + page);
   return { v: want.v, state: "saved" };
 }
 // the lettering: the sheet the page links to, and its files for western European letters
@@ -54,7 +59,7 @@ async function saveFonts(css) {
 }
 self.addEventListener("message", e => {
   const m = e.data || {}; if (m.do !== "save") return;
-  e.waitUntil(Promise.all([save().catch(() => ({ v: null, state: "partial" })).then(x => e.ports[0] && e.ports[0].postMessage(x)), m.fonts ? saveFonts(m.fonts).catch(() => {}) : null]));
+  e.waitUntil(Promise.all([save(m.page).catch(() => ({ v: null, state: "partial" })).then(x => e.ports[0] && e.ports[0].postMessage(x)), m.fonts ? saveFonts(m.fonts).catch(() => {}) : null]));
 });
 
 // the page: the saved one straight away when the site has nothing newer, or can't be reached in a moment
@@ -67,10 +72,11 @@ async function page(request) {
   } catch (e) {}
   return (await have.cache.match(at("index.html"))) || fetch(request);
 }
-// a file the page asked for, by its version: from the saved copy when that's the version, otherwise from the site
+// a file the page asked for: from the saved copy of the page's own version, otherwise from the site
 async function file(request, url) {
-  const have = await saved(), mine = have && await have.cache.match(at(url.pathname.slice(new URL(HERE).pathname.length)));
-  if (mine && url.searchParams.get("v") === have.v) return mine;
+  const path = at(url.pathname.slice(new URL(HERE).pathname.length)), v = url.searchParams.get("v");
+  const own = v && await caches.match(path, { cacheName: PREFIX + v }); if (own) return own;
+  const have = await saved(), mine = have && await have.cache.match(path);
   try { const r = await within(15000, signal => fetch(request, { signal })); if (r.ok || !mine) return r; } catch (e) { if (!mine) throw e; }
   return mine;
 }

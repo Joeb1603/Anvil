@@ -3312,7 +3312,7 @@ function init(D) {
           if (state !== "saved") checked = 0;  // try again as soon as there's a chance
           if (state === "saved" && v !== VERSION && said !== v) { said = v; notice("A new version is ready.", true); }
           else if (state === "offline" && kept && !said) { said = "offline"; notice("No connection. This is the saved map."); } };
-        reg.active.postMessage({ do: "save", fonts: fonts && fonts.href }, [line.port2]);
+        reg.active.postMessage({ do: "save", page: VERSION, fonts: fonts && fonts.href }, [line.port2]);
       } catch (e) { checked = 0; }
     };
     check();

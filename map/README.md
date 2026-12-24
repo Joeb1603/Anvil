@@ -16,7 +16,7 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   screen, the phone's top bar in the page's colour. Installed, and only then, it saves the whole atlas (about 12 MB, 3.5 MB
   to download) and opens without signal; an ordinary visit saves nothing.
   - `sw.js` keeps one complete version. A new one is downloaded beside it, only the files that changed, each checked
-    against its fingerprint, and takes over once it is whole.
+    against its fingerprint, and takes over once it is whole. The old one stays until the page open from it reloads.
   - Opening the app asks the site for its version first: the newest page opens when it arrives within 5 seconds,
     otherwise the saved one, and a notice offers **Update** once the new version is saved. It never reloads by itself.
   - The "Publish atlas" workflow runs `python3 -m mapbuilder.webapp map _site`, which writes the version into the page
