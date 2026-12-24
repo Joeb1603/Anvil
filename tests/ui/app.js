@@ -17,7 +17,7 @@ function serve() {
   const web = http.createServer((q, r) => { const u = new URL(q.url, 'http://x'), f = u.pathname.slice(1) || 'index.html'; s.log.push(f);
     if (s.down) return q.socket.destroy();
     setTimeout(() => { try { const b = fs.readFileSync(path.join(s.from[f] || s.dir, f)); r.writeHead(200, { 'content-type': KIND[f.split('.').pop()] || 'text/plain' }); r.end(b); } catch (e) { r.writeHead(404); r.end(); } }, s.slow(f)); });
-  return new Promise(ok => web.listen(0, () => { s.url = `http://localhost:${web.address().port}/`; s.close = () => web.closeAllConnections() || web.close(); ok(s); }));
+  return new Promise(ok => web.listen(0, () => { s.url = `http://localhost:${web.address().port}/`; s.drop = () => web.closeAllConnections(); s.close = () => web.closeAllConnections() || web.close(); ok(s); }));
 }
 const fails = [], said = [];
 const check = (ok, what) => { (ok ? said : fails).push(what); console.log((ok ? 'ok    ' : 'FAIL  ') + what); };
@@ -94,6 +94,14 @@ const check = (ok, what) => { (ok ? said : fails).push(what); console.log((ok ? 
     check((h['atlas-' + v2] || []).includes('offline.json') && !(h['atlas-' + v1] || []).includes('offline.json'), 'a half-updated site never becomes the saved copy');
     s.down = true; await p.goto(s.url); await ready(p); check(await version(p) === v2, 'and the last whole version still opens offline');
     s.close(); await p.context().close(); };
+  const cut = async () => {  // the connection goes during the very first save, then comes back
+    const s = await serve(); s.dir = one; s.slow = f => /^summaries\/s4/.test(f) ? 60000 : 0; const p = await open(PHONE, true); await p.goto(s.url); await ready(p); await p.waitForTimeout(1500);
+    const told = async () => { await p.tap('#help-open'); const t = await p.locator('#help-app').textContent(); await p.tap('#help-x'); return t; };
+    s.down = true; s.drop(); await p.waitForTimeout(1500); await p.evaluate(() => dispatchEvent(new Event('online'))); await p.waitForTimeout(1500);
+    check(/isn't fully saved/.test(await told()) && !(await p.locator('.notice').count()), 'a first save cut short is never called saved');
+    s.down = false; s.slow = () => 0; s.log.length = 0; await p.evaluate(() => dispatchEvent(new Event('online'))); await savedAs(p, v1); await p.waitForTimeout(400);
+    check(/whole map is saved/.test(await told()) && !s.log.includes('fight_summaries.json'), 'and carries on from where it stopped');
+    s.close(); await p.context().close(); };
   const weak = async () => {
     const s = await serve(); s.dir = one; const p = await open(PHONE, true); await p.goto(s.url); await ready(p); await savedAs(p, v1);
     // an update while the app is open
@@ -105,7 +113,7 @@ const check = (ok, what) => { (ok ? said : fails).push(what); console.log((ok ? 
     s.slow = f => 60000; const t1 = Date.now(); await p.goto(s.url); await ready(p); check(Date.now() - t1 < 8000, `on a signal that never answers, too (${((Date.now() - t1) / 1000).toFixed(1)} s)`);
     s.close(); await p.context().close(); };
   const run = (n, f) => f().catch(e => check(false, `${n} stopped: ${e.message.split('\n')[0]}`));
-  await Promise.all([run('visitor', visitor), run('others', others), run('app', app), run('weak', weak)]);
+  await Promise.all([run('visitor', visitor), run('others', others), run('app', app), run('weak', weak), run('cut', cut)]);
   // every file the page asks for is on the list
   const page = fs.readFileSync(path.join(ROOT, 'mapbuilder', 'template.html'), 'utf8'), asked = [...page.matchAll(/download\("([^"]+)"/g)].map(m => m[1]);
   check(asked.length >= 6 && asked.every(f => list[f]), `every download of the page is saved for offline use (${asked.length})`);

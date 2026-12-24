@@ -3272,7 +3272,7 @@ function init(D) {
   // ---- the guide (? in the header, or the ? key), with how to install the atlas on the device it's read on
   const help = $("help"), onSite = !!document.querySelector('link[rel="manifest"]');  // the private copy can't be installed
   const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-  let offline = "";  // what the installed app has saved: "saved", "partial" or "offline"
+  let kept = false;  // whether the installed app has a whole version saved
   const steps = xs => { const o = h("ol"); for (const x of xs) o.append(h("li", { innerHTML: x })); return o; };
   const HOW = {
     "iPhone or iPad": ["Open this page in <b>Safari</b>.", "Tap the <b>Share</b> button, a square with an arrow pointing up. If you can't see it, tap <b>⋯</b> first.", "Scroll down and tap <b>Add to Home Screen</b>. If you're offered <b>Open as Web App</b>, leave it on.", "Tap <b>Add</b>."],
@@ -3282,7 +3282,7 @@ function init(D) {
   function installHelp() {
     const b = $("help-app-b"); $("help-app").hidden = !onSite; $("help-hint").hidden = !onSite || installed; b.replaceChildren();
     if (installed) { $("help-app-h").textContent = "Using it without signal";
-      b.append(h("p", { textContent: offline === "saved" || (offline === "offline" && navigator.serviceWorker && navigator.serviceWorker.controller) ? "The whole map is saved on this device, so it opens without signal. It updates by itself when you have a connection. Links to the wiki still need signal."
+      b.append(h("p", { textContent: kept ? "The whole map is saved on this device, so it opens without signal. It updates by itself when you have a connection. Links to the wiki still need signal."
         : "The map isn't fully saved on this device yet. Keep it open for a minute while you have a connection, and it will then open without signal." }));
       return; }
     b.append(h("p", { textContent: (device === "computer" ? "Install the atlas and it opens in a window of its own like any other app." : "Add the atlas to your Home Screen and it opens full screen like any other app.") + " Open it once while you have a connection, and it then works without signal too, which is handy at events." }));
@@ -3308,12 +3308,12 @@ function init(D) {
       try {
         await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
         const reg = await navigator.serviceWorker.ready, line = new MessageChannel(), fonts = document.querySelector('link[rel="stylesheet"][href*="fonts"]');
-        line.port1.onmessage = e => { offline = e.data.state; if (help.open) installHelp();
-          if (offline !== "saved") checked = 0;  // try again as soon as there's a chance
-          if (offline === "saved" && e.data.v !== VERSION && said !== e.data.v) { said = e.data.v; notice("A new version is ready.", true); }
-          else if (offline === "offline" && !said) { said = "offline"; notice("No connection. This is the saved map."); } };
+        line.port1.onmessage = e => { const { state, v } = e.data; kept = !!v; if (help.open) installHelp();
+          if (state !== "saved") checked = 0;  // try again as soon as there's a chance
+          if (state === "saved" && v !== VERSION && said !== v) { said = v; notice("A new version is ready.", true); }
+          else if (state === "offline" && kept && !said) { said = "offline"; notice("No connection. This is the saved map."); } };
         reg.active.postMessage({ do: "save", fonts: fonts && fonts.href }, [line.port2]);
-      } catch (e) { offline = "partial"; }
+      } catch (e) { checked = 0; }
     };
     check();
     addEventListener("online", check);
