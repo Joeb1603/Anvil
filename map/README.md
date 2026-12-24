@@ -9,6 +9,20 @@ An interactive map of the Empire and its neighbours with a timeline from 376YE W
   into its regions with straight lines halfway between the regions' anchor points. The tiling is snapped
   as a whole, merged outlines heal any hairline slit, and every build checks each nation's and
   territory's outline for slits (`seam` in checks.md) so a stray line inside a nation fails the build.
+- **Guide:** the ? button in the header (or the ? key) says what the atlas is, how to use it on this kind of screen, what
+  the map's marks mean, and how to install it on the device it's read on, with other devices under a fold. Back, Esc, ✕
+  or a tap outside closes it.
+- **On a Home Screen:** the site can be installed as an app (`manifest.webmanifest`, `icons/`): its own icon, full
+  screen, the phone's top bar in the page's colour. Installed, and only then, it saves the whole atlas (about 12 MB, 3.5 MB
+  to download) and opens without signal; an ordinary visit saves nothing.
+  - `sw.js` keeps one complete version. A new one is downloaded beside it, only the files that changed, each checked
+    against its fingerprint, and takes over once it is whole.
+  - Opening the app asks the site for its version first: the newest page opens when it arrives within 5 seconds,
+    otherwise the saved one, and a notice offers **Update** once the new version is saved. It never reloads by itself.
+  - The "Publish atlas" workflow runs `python3 -m mapbuilder.webapp map _site`, which writes the version into the page
+    and the list of files with their fingerprints (`offline.json`). A new file the page downloads must be added to
+    `FILES` there (`tests/ui/app.js` checks). `python3 -m mapbuilder.webapp --icons` redraws the icons, from our own
+    shapes and the nations' colours. The private artifact has the guide but can't be installed.
 - **Selecting:** clicking the selected nation, territory, region or the sinkhole again clears it; in
   Regions view only the clicked region is outlined. Seas show their name on hover.
 - **Zoom:** the mouse wheel, pinch, or the + and − buttons, which step exactly one wheel notch.

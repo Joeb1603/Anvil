@@ -27,6 +27,13 @@ misses. Serve the map first, then run a check:
   drag keeps the selected place, and Search focuses the input inside the tap handler. Saves a screenshot after
   each gesture; read them. About a minute.
 
+- `app.js <outdir>` checks the atlas installed on a Home Screen, and the guide behind the ? button. It publishes the
+  built site to a folder of its own and serves it itself, so the site can go down, slow to a crawl, be updated, or be
+  caught half-updated: the app must open each time, never with files from two versions, and an ordinary visit must save
+  nothing. It opens the guide on six screens, light and dark; read the screenshots. Run it after any change to
+  `map/sw.js`, `mapbuilder/webapp.py`, the header or what the page downloads. About 20 seconds. It can only pretend to be
+  installed (`navigator.standalone`), in Chrome: adding it on a real iPhone still needs a person.
+
 - `canvas_match.js <outdir>` compares the phone's own drawing of the map with the live map under it, pixel by pixel, in
   seven states (home, zoomed in, a selection, a faded nation, another season, colour-blind colours), light, dark, sideways
   and as an older Safari would draw it. It fails if over 0.12% of the map differs or a hairline crosses the empty background, and saves the two and their difference

@@ -1,11 +1,11 @@
 # Publishes the Empire Atlas (map/) to GitHub Pages at test.joe-bainbridge.com.
-# Only map/ is uploaded, so the wiki archive and scraper data are not part of the site.
+# Only map/ is uploaded (stamped with its version), so the wiki archive and scraper data are not part of the site.
 name: Publish atlas
 
 on:
   push:
     branches: [main]
-    paths: ["map/**", ".github/workflows/pages.yml"]
+    paths: ["map/**", "mapbuilder/webapp.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
   workflow_call:   # run by the wiki update after it pushes, since its own pushes don't trigger this
 
@@ -28,10 +28,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      # stamp the page with its version and list the files the installed app saves (mapbuilder/webapp.py)
+      - run: python3 -m mapbuilder.webapp map _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: map
+          path: _site
       # GitHub's Pages service occasionally fails to find the just-uploaded site ("Fetching artifact
       # metadata failed"); wait and try once more so a passing blip never leaves the site out of date.
       - id: deploy1

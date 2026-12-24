@@ -1024,12 +1024,28 @@ def reconcile(ctl, regions, seasons, pages):
     return added
 
 
+# what makes the site an app on a Home Screen (not in the artifact copy); mapbuilder/webapp.py fills in the version
+HOME_SCREEN = """<meta name="atlas-version" content="">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Empire Atlas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#e9eef3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f151c" media="(prefers-color-scheme: dark)">
+"""
+
+
 def page_of(blob):
     """The whole page: the template with the atlas's data (as JSON text) inside."""
     template = (ROOT / "mapbuilder" / "template.html").read_text(encoding="utf-8")
     inline = "<script>window.__ATLAS__=" + blob.replace("</", "<\\/") + ";</script>"
     return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n</head>\n<body>\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            + HOME_SCREEN + '</head>\n<body>\n'
             + template.replace("<!--DATA-->", inline) + "\n</body>\n</html>\n")
 
 
