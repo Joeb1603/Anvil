@@ -49,6 +49,7 @@ a { color: var(--accent); }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .brand { font-family: var(--display); font-weight: 700; font-size: 1.5rem; letter-spacing: .04em; margin: 0; }
 .brand small { font-family: var(--body); font-weight: 400; font-size: .85rem; letter-spacing: 0; color: var(--muted); margin-left: 8px; }
+.helpbtn { width: 30px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); font-weight: 700; cursor: pointer; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-left: auto; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
 .seg button { border: 0; background: none; padding: 5px 11px; cursor: pointer; }
@@ -377,16 +378,39 @@ details.hist.part { margin-top: 10px; }
 #years span { white-space: nowrap; overflow: visible; border-left: 1px solid var(--line); padding-left: 3px; min-width: 0; }
 #season { width: 100%; margin: 0; accent-color: var(--accent); }
 
+/* ---- the guide behind the ? button, and the installed app's notices */
+.help { width: min(600px, calc(100vw - 24px)); max-height: min(760px, calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))); padding: 0; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--ink); box-shadow: 0 16px 48px rgb(0 0 0 / .35); overflow: hidden; }
+.help[open] { display: flex; flex-direction: column; }
+.help::backdrop { background: rgb(8 12 18 / .5); }
+.helphead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--line); }
+.helphead h2 { font-family: var(--display); font-size: 1.35rem; margin: 0; outline: 0; }
+.helphead button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunk); cursor: pointer; flex: none; }
+.helpbody { overflow: auto; overscroll-behavior: contain; padding: 4px 18px 16px; font-size: 1rem; line-height: 1.45; }
+.helpbody h3 { font-family: var(--display); font-size: 1.1rem; margin: 18px 0 6px; }
+.helpbody p { margin: 10px 0; }
+.helpbody ul, .helpbody ol { margin: 6px 0; padding-left: 22px; }
+.helpbody li { margin: 5px 0; }
+.helpbody details { margin: 8px 0; }
+.helpbody summary { cursor: pointer; color: var(--accent); padding: 4px 0; }
+.helplink { border: 0; background: none; padding: 4px 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.helpnote { color: var(--muted); font-size: .9rem; }
+.notice { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); top: calc(62px + env(safe-area-inset-top, 0px)); width: max-content; max-width: calc(100vw - 24px); display: flex; align-items: center; gap: 10px;
+  padding: 8px 8px 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 8px 24px rgb(0 0 0 / .3); }
+.notice button { flex: none; min-height: 36px; min-width: 36px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--sunk); cursor: pointer; }
+.notice .go { background: var(--accent); color: var(--accent-ink); }
 .ph { display: none; }
 /* ---- phones and upright tablets: the map fills the screen; options, keys and the info panel slide over it ---- */
 @media (max-width: 860px), (max-height: 500px) and (pointer: coarse) {
   .ph { display: revert; }
+  .noph { display: none; }
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; margin: 0; }
-  .app { height: 100dvh; height: 100svh; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding-block: 6px max(6px, env(safe-area-inset-bottom, 0px)); }
+  .app { height: 100dvh; height: 100svh; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; padding-block: max(6px, env(safe-area-inset-top, 0px)) max(6px, env(safe-area-inset-bottom, 0px)); }
   .top { flex-wrap: nowrap; gap: 8px; position: relative; }
   .brand { font-size: 1.2rem; white-space: nowrap; }
   .brand small { display: none; }
-  .phbtns { display: flex; gap: 6px; margin-left: auto; }
+  .phbtns { display: flex; gap: 8px; margin-left: auto; }
+  .helpbtn { width: 44px; height: 44px; border-radius: 8px; font-size: 1.15rem; flex: none; }
   .phbtns button { display: grid; place-content: center; padding: 0; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 1.15rem; cursor: pointer; }
   .phbtns button[aria-expanded="true"] { background: var(--accent); color: var(--accent-ink); }
   /* options sheet and search drop down from the header */
@@ -463,7 +487,7 @@ details.hist.part { margin-top: 10px; }
 @media (max-width: 860px) and (max-height: 500px), (max-height: 500px) and (pointer: coarse) {
   .app { gap: 4px; padding-block: 4px max(4px, env(safe-area-inset-bottom, 0px)); }
   .brand { font-size: 1rem; }
-  .phbtns button { height: 30px; width: 36px; font-size: 1rem; }
+  .phbtns button, .helpbtn { height: 30px; width: 36px; font-size: 1rem; }
   .rail { padding: 2px 6px; }
   .now { font-size: .95rem; padding: 6px 4px; }
   .transport button { height: 40px; min-width: 42px; }
@@ -491,6 +515,7 @@ details.hist.part { margin-top: 10px; }
       <button id="ph-search" aria-label="Find a place, event or battle" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button>
       <button id="ph-opts" aria-label="Map options" aria-expanded="false">☰</button>
     </div>
+    <button class="helpbtn" id="help-open" aria-label="Help: what this map is and how to use it" title="What this map is and how to use it" aria-haspopup="dialog">?</button>
     <div class="controls" id="controls">
       <div class="labgroup">Labels
         <div class="seg" role="group" aria-label="Map labels">
@@ -562,6 +587,38 @@ details.hist.part { margin-top: 10px; }
   </footer>
 </div>
 
+<dialog class="help" id="help" aria-labelledby="help-h">
+  <div class="helphead"><h2 id="help-h" tabindex="-1">About this map</h2><button id="help-x" aria-label="Close">✕</button></div>
+  <div class="helpbody">
+    <p>The Empire Atlas is an interactive map of the world of <b>Empire</b>, the live roleplaying game run by Profound Decisions.
+      It shows who held each part of the Empire and the lands around it, season by season, with the battles, Winds of Fortune and other events that happened there.</p>
+    <p>It is made by a fan from the <a href="https://www.profounddecisions.co.uk/empire-wiki/Main_Page" target="_blank" rel="noopener">Empire wiki</a>, and isn't an official Profound Decisions site.
+      The summaries are written by AI from the wiki and can contain mistakes, so follow the wiki links for anything important.</p>
+    <p id="help-hint" hidden><button class="helplink" id="help-jump">Install it as an app</button> to open it <span class="ph">from your Home Screen</span><span class="noph">in a window of its own</span>, even without signal.</p>
+    <h3>Finding your way around</h3>
+    <ul>
+      <li><b>Move:</b> <span class="ph">drag the map, and pinch to zoom. ⌂ shows the whole map again.</span><span class="noph">drag the map, and scroll or use + and − to zoom. ⌂ shows the whole map again.</span></li>
+      <li><b>Explore:</b> <span class="ph">tap a nation, territory or region, then pull up the bar at the bottom to read about it. Zoom in to pick smaller places.</span><span class="noph">click a nation, territory or region to read about it beside the map. Zoom in to pick smaller places.</span></li>
+      <li><b>Change the season:</b> <span class="ph">use ◀ and ▶ at the bottom, or tap the season's name for a list.</span><span class="noph">use the timeline at the bottom, or press Play to watch the borders change.</span></li>
+      <li><b>Search:</b> <span class="ph">tap the magnifying glass to find</span><span class="noph">type in the search box to find</span> a place, event, battle or season.</li>
+      <li><b>Names with a dotted line</b> open a card about that place.</li>
+    </ul>
+    <h3>What the map shows</h3>
+    <ul>
+      <li><b>Colours</b> show who holds each region that season. <span class="ph">Tap Key to see whose is whose.</span><span class="noph">The Nations key says whose is whose.</span></li>
+      <li><b>Diagonal stripes</b> mean land held by barbarians or foreign powers.</li>
+      <li><b>Numbers in circles</b> count the events there that season.</li>
+      <li><b>Criss-cross lines</b> mark where fighting was reported.</li>
+    </ul>
+    <p class="helpnote"><span class="ph">Under ☰ you can choose</span><span class="noph">The buttons above the map choose</span> which names show, a light or dark theme, and colours made for colour-blind eyes.</p>
+    <section id="help-app" hidden>
+      <h3 id="help-app-h" tabindex="-1" style="outline:0">Install it as an app</h3>
+      <div id="help-app-b"></div>
+    </section>
+    <p class="helpnote">Event text © Profound Decisions, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <span id="help-snap"></span></p>
+  </div>
+</dialog>
+
 <!--DATA-->
 <script>
 (() => {
@@ -572,6 +629,8 @@ const h = (tag, props = {}, ...kids) => { const e = document.createElement(tag);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pathOf = polys => polys.map(p => "M" + p.map(q => q[0] + " " + q[1]).join("L") + "Z").join("");
 
+// the version of the site this page is from (mapbuilder/webapp.py), asked for with every file so they always match
+const VERSION = (document.querySelector('meta[name="atlas-version"]') || {}).content || "", versioned = path => VERSION ? `${path}?v=${VERSION}` : path;
 const load = window.__ATLAS__ ? Promise.resolve(window.__ATLAS__) : fetch("data.json").then(r => r.json());
 load.then(init).then(() => $("loading").remove()).catch(err => { console.error(err);
   $("loading").replaceChildren("The map could not be loaded. ", h("button", { textContent: "Try again", onclick: () => location.reload() })); });
@@ -2163,7 +2222,7 @@ function init(D) {
   function download(path, got, failed) {
     let tries = 0, timer = 0;
     const go = () => { clearTimeout(timer); waiting.delete(retry);
-      fetch(path).then(r => { if (r.ok) return r.json(); if (r.status === 404) return {}; throw new Error("HTTP " + r.status); })
+      fetch(versioned(path)).then(r => { if (r.ok) return r.json(); if (r.status === 404) return {}; throw new Error("HTTP " + r.status); })
         .then(x => () => got(x || {}), () => () => { if (failed) failed(); waiting.add(retry); if (++tries < 6) timer = setTimeout(go, Math.min(60000, 1000 * 2 ** tries)); })
         .then(f => f()); };
     const retry = () => { tries = 0; go(); };
@@ -2180,7 +2239,7 @@ function init(D) {
   }
   function fetchSeasons() {
     const ss = [...sumWant]; sumWant.clear(); ss.forEach(s => sumBusy.add(s));
-    Promise.all(ss.map(s => fetch(`summaries/s${s}.json`).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(part => {
+    Promise.all(ss.map(s => fetch(versioned(`summaries/s${s}.json`)).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(part => {
       for (const [ti, v] of Object.entries(part || {})) { const x = sumEntry(ti); if (v.d) x.d = v.d;
         for (const k of ["n", "t", "r"]) for (const [nm, t] of Object.entries(v[k] || {})) sumLine(x, k, nm).t = t; }
       sumHave.add(s); delete sumRetry[s]; return true;
@@ -2640,10 +2699,11 @@ function init(D) {
   }
   // the panel opening over a card closes it: the map goes back to where it was, with the selection in view
   const yieldPeek = () => { if (!peekState) return; const c = peekState.cam; endPeek(false); returnTo(c); };
-  addEventListener("keydown", e => { if (e.key === "Escape" && peekState) closePeek(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && peekState && !$("help").open) closePeek(); });
   // keyboard: arrows pan while the map has focus; + − 0 [ ] / work anywhere except while typing
   addEventListener("keydown", e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || $("help").open) return;
+    if (e.key === "?" && !/^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName)) { e.preventDefault(); openHelp(); return; }
     const tg = e.target, typing = tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName));
     if (typing) return;
     const pan = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
@@ -3061,8 +3121,12 @@ function init(D) {
   for (const x of ["auto", "light", "dark"]) $("theme-" + x).onclick = () => {
     if (x === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = x;
     try { localStorage.setItem("atlas.theme", x); } catch (e) {}
-    themeBtns(); nkSeason = -1; st.keep = true; render(); st.keep = false; };
+    themeBtns(); barColour(); nkSeason = -1; st.keep = true; render(); st.keep = false; };
   themeBtns();
+  // the phone's own bar above the page: the page's colour, in the theme chosen here
+  const themeMetas = [...document.querySelectorAll('meta[name="theme-color"]')].map(m => [m, m.content]);
+  const barColour = () => { const t = document.documentElement.dataset.theme; for (const [m, own] of themeMetas) m.content = t ? themeMetas[+(t === "dark")][1] : own; };
+  barColour();
   $("show-cb").onchange = e => { cbOn = e.target.checked; document.documentElement.toggleAttribute("data-cb", cbOn); try { localStorage.setItem("atlas.cb", cbOn ? "1" : "0"); } catch (x) {} nkSeason = -1; st.keep = true; render(); st.keep = false; };  // the panel stays where it was
   $("show-fight").onchange = e => { st.fight = e.target.checked; frontiers(); paint(); };
   // Info keeps its place while you look at another tab (st.left), until you pick something there
@@ -3187,6 +3251,56 @@ function init(D) {
       nk.append(h("div", { className: "nkrow", title: tip }, h("span", { className: "sw " + cls }), h("span", { textContent: name })));
     requestAnimationFrame(nkFit);
   }
+  // ---- the guide (? in the header, or the ? key), with how to install the atlas on the device it's read on
+  const help = $("help"), onSite = !!document.querySelector('link[rel="manifest"]');  // the private copy can't be installed
+  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  let kept = false;  // whether the installed app has a whole version saved
+  const steps = xs => { const o = h("ol"); for (const x of xs) o.append(h("li", { innerHTML: x })); return o; };
+  const HOW = {
+    "iPhone or iPad": ["Open this page in <b>Safari</b>.", "Tap the <b>Share</b> button, a square with an arrow pointing up. If you can't see it, tap <b>⋯</b> first.", "Scroll down and tap <b>Add to Home Screen</b>. If you're offered <b>Open as Web App</b>, leave it on.", "Tap <b>Add</b>."],
+    "Android": ["Open this page in <b>Chrome</b>.", "Tap <b>⋮</b> at the top right.", "Tap <b>Add to Home screen</b> or <b>Install app</b>, and follow the steps."],
+    "computer": ["In <b>Chrome</b> or <b>Edge</b>, open the browser's menu and look for <b>Install</b> (in Chrome it's under <b>Cast, save and share</b>; in Edge, under <b>More tools</b> or <b>Apps</b>).", "In <b>Safari</b> on a Mac, choose <b>File</b>, then <b>Add to Dock</b>."] };
+  const device = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? "iPhone or iPad" : /Android/.test(navigator.userAgent) ? "Android" : "computer";
+  function installHelp() {
+    const b = $("help-app-b"); $("help-app").hidden = !onSite; $("help-hint").hidden = !onSite || installed; b.replaceChildren();
+    if (installed) { $("help-app-h").textContent = "Using it without signal";
+      b.append(h("p", { textContent: kept ? "The whole map is saved on this device, so it opens without signal. It updates by itself when you have a connection. Links to the wiki still need signal."
+        : "The map isn't fully saved on this device yet. Keep it open for a minute while you have a connection, and it will then open without signal." }));
+      return; }
+    b.append(h("p", { textContent: (device === "computer" ? "Install the atlas and it opens in a window of its own like any other app." : "Add the atlas to your Home Screen and it opens full screen like any other app.") + " Open it once while you have a connection, and it then works without signal too, which is handy at events." }));
+    const own = h("div", {}, h("p", {}, h("b", { textContent: device === "computer" ? "On a computer" : `On ${device === "Android" ? "Android" : "an " + device}` })), steps(HOW[device]));
+    const rest = h("details", {}, h("summary", { textContent: "On another device" }));
+    for (const d in HOW) if (d !== device) rest.append(h("p", {}, h("b", { textContent: d === "computer" ? "On a computer" : d === "Android" ? "On Android" : "On an " + d })), steps(HOW[d]));
+    b.append(own, rest);
+  }
+  $("help-snap").textContent = `Taken from the wiki on ${new Date(D.meta.snapshot.slice(0, 10) + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.`;
+  function openHelp() { if (help.open) return; closeMenus(); installHelp(); help.showModal(); help.querySelector(".helpbody").scrollTop = 0; $("help-h").focus({ preventScroll: true }); }
+  $("help-jump").onclick = () => { $("help-app-h").scrollIntoView({ block: "start" }); $("help-app-h").focus({ preventScroll: true }); };
+  $("help-open").onclick = openHelp; $("help-x").onclick = () => help.close();
+  help.addEventListener("click", e => { if (e.target === help) help.close(); });  // the space around it
+
+  // ---- installed on a Home Screen: map/sw.js keeps the site on the device, and says when there's a newer one
+  if (VERSION && installed && navigator.serviceWorker && window.isSecureContext) {
+    const notice = (text, go) => { const old = document.querySelector(".notice"); if (old) old.remove();
+      const n = h("div", { className: "notice" }, h("span", { textContent: text }), go ? h("button", { className: "go", textContent: "Update", onclick: () => location.reload() }) : "", h("button", { textContent: "✕", ariaLabel: "Dismiss", onclick: () => n.remove() }));
+      n.setAttribute("role", "status"); document.body.append(n); if (!go) setTimeout(() => n.remove(), 7000); };
+    let checked = 0, said = "";
+    const check = async () => {
+      checked = Date.now();
+      try {
+        await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" });
+        const reg = await navigator.serviceWorker.ready, line = new MessageChannel(), fonts = document.querySelector('link[rel="stylesheet"][href*="fonts"]');
+        line.port1.onmessage = e => { const { state, v } = e.data; kept = !!v; if (help.open) installHelp();
+          if (state !== "saved") checked = 0;  // try again as soon as there's a chance
+          if (state === "saved" && v !== VERSION && said !== v) { said = v; notice("A new version is ready.", true); }
+          else if (state === "offline" && kept && !said) { said = "offline"; notice("No connection. This is the saved map."); } };
+        reg.active.postMessage({ do: "save", page: VERSION, fonts: fonts && fonts.href }, [line.port2]);
+      } catch (e) { checked = 0; }
+    };
+    check();
+    addEventListener("online", check);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - checked > 600000) check(); });
+  }
   // ---- phones: header menus, the key button and the info sheet
   const top = document.querySelector(".top"), panel = $("panel");
   const searchRoom = () => {
@@ -3289,7 +3403,7 @@ function init(D) {
   let trailFrom = 0;
   const layers = () => { const ph = phone(), touch = ph || coarse.matches, sheet = ph && sheetNow() !== "closed";
     return { pick: +(touch && picked()), sheet: +sheet, trail: sheet ? Math.max(0, st.back.length - trailFrom) : touch && !ph ? st.back.length : 0, card: touch && peekState ? peekState.trail.length + 1 : 0,
-      key: +(ph && keyOpen()), seasons: +(ph && !spick.hidden), menu: +(ph && menuOpen()) }; };
+      key: +(ph && keyOpen()), seasons: +(ph && !spick.hidden), menu: +(ph && menuOpen()), help: +(touch && $("help").open) }; };
   // what's open, in the order it was opened: the options, the key, the sheet and a place can all be open at once. Each has
   // an entry in the browser's history (own), except what a link opened by itself: Back from a link someone sent goes back
   // to where it was sent. idle: an entry whose thing was closed, passed again with Forward
@@ -3303,6 +3417,7 @@ function init(D) {
     inOrder(); const item = own().pop(), last = item && item.is;
     if (last === "idle") order.splice(order.indexOf(item), 1);
     else if (last === "menu") closeMenus();
+    else if (last === "help") $("help").close();
     else if (last === "seasons") seasonPicker(false);
     else if (last === "key") $("ph-key").click();
     else if (last === "card") { if (peekState.trail.length) peek(peekState.trail.pop(), false, true); else closePeek(); }
@@ -3344,6 +3459,7 @@ function init(D) {
   addEventListener("hashchange", () => {
     if (entry() !== null) return;  // one of our own entries, whose address is from before
     visit++; fromHash(); arrive(0); try { history.replaceState({ atlas: 0, visit }, ""); } catch (e) {} });
+  $("help").addEventListener("close", settleSoon);
   window.__atlas = { st, painter, back: () => ({ depth, open: own().length, leaving: !!leaving }), setSeason, select, holderAt, majority, pickNation, lab, labels: () => labelReport, peek, closePeek, viewArea,
     view: (k, cx, cy) => { st.k = k; st.x = vx + vw / 2 - cx * k; st.y = vy + vh / 2 - cy * k; clamp(); apply(); } };
 }

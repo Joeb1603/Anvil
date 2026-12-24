@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Empire Atlas",
+  "short_name": "Empire Atlas",
+  "description": "An interactive map of the Empire and its history, season by season, from the Empire wiki.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9eef3",
+  "theme_color": "#e9eef3",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
