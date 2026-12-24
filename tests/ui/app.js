@@ -90,6 +90,8 @@ const check = (ok, what) => { (ok ? said : fails).push(what); console.log((ok ? 
     s.down = false; s.dir = two; s.log.length = 0; await p.goto(s.url); await ready(p); check(await version(p) === v2, 'with a connection the new version opens at once');
     h = await savedAs(p, v2); check(!h['atlas-' + v1] && (h['atlas-' + v2] || []).length === Object.keys(list).length + 1, 'the new version replaces the saved one');
     const got = s.log.filter(f => /s\d+\.json|fight_/.test(f) && f !== 'summaries/s5.json'); check(!got.length, 'and only what changed is downloaded' + (got.length ? ': ' + got : ''));
+    // a page whose version isn't saved yet, when the connection goes: no file from another version
+    s.down = true; check(await p.evaluate(() => fetch('summaries/s5.json?v=notsaved').then(() => false, () => true)) && await p.evaluate(() => fetch('icons/icon-192.png').then(r => r.ok, () => false)), 'without a connection a page never gets another version\'s file'); s.down = false;
     // the site mid-update: the list is new, a file is not
     s.dir = one; s.from['season_summaries.json'] = two; await p.goto(s.url); await ready(p); await p.waitForTimeout(3000); h = await holds(p);
     check((h['atlas-' + v2] || []).includes('offline.json') && !(h['atlas-' + v1] || []).includes('offline.json'), 'a half-updated site never becomes the saved copy');

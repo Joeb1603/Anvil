@@ -72,11 +72,12 @@ async function page(request) {
   } catch (e) {}
   return (await have.cache.match(at("index.html"))) || fetch(request);
 }
-// a file the page asked for: from the saved copy of the page's own version, otherwise from the site
+// a file the page asked for: from the saved copy of the page's own version, otherwise from the site, and never from
+// another version (the page tries again by itself). Icons and the like are asked for without one: any copy will do
 async function file(request, url) {
   const path = at(url.pathname.slice(new URL(HERE).pathname.length)), v = url.searchParams.get("v");
   const own = v && await caches.match(path, { cacheName: PREFIX + v }); if (own) return own;
-  const have = await saved(), mine = have && await have.cache.match(path);
+  const have = v ? null : await saved(), mine = have && await have.cache.match(path);
   try { const r = await within(15000, signal => fetch(request, { signal })); if (r.ok || !mine) return r; } catch (e) { if (!mine) throw e; }
   return mine;
 }
