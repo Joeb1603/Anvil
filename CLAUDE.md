@@ -10,9 +10,10 @@ An archive of the Empire LARP wiki (`scraper/`, `wiki/`) and the Empire Atlas, a
     comment.
   - Codex doesn't always review new commits by itself. After pushing fixes, if it hasn't reviewed the latest
     commit, comment `@codex review` to ask again. Repeat until it raises nothing new.
-  - If Codex has run out of usage (it says so, or doesn't answer a request), don't wait for it: have a fresh Claude
-    reviewer, one that didn't write the change, review the pull request instead, and handle its findings the same way.
-  - Merge without asking once that review and your own read-through are both clean and the tests pass (see Testing).
+  - If Codex says it has run out of usage, have a fresh Claude reviewer, one that didn't write the change, review the
+    pull request instead, and handle its findings the same way. A slow Codex isn't out of usage: wait for it.
+  - Merge without asking once both reviews are clean and the tests pass (see Testing). The two reviews are Codex's (or
+    the fresh reviewer's) and your own reading of the whole diff.
 - Never name AI models in commits, code or docs.
 - After changing the atlas:
   - run `python3 -m mapbuilder.build`, which must report 0 failures;
