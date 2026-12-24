@@ -13,9 +13,10 @@ const publish = (name, change) => { const src = path.join(OUT, 'sites', name + '
 const versionOf = dir => JSON.parse(fs.readFileSync(path.join(dir, 'offline.json'))).v;
 const KIND = { html: 'text/html; charset=utf-8', json: 'application/json', js: 'text/javascript', png: 'image/png', webmanifest: 'application/manifest+json' };
 function serve() {
-  const s = { dir: '', down: false, slow: () => 0, from: {}, log: [] };
+  const s = { dir: '', down: false, fail: {}, slow: () => 0, from: {}, log: [] };
   const web = http.createServer((q, r) => { const u = new URL(q.url, 'http://x'), f = u.pathname.slice(1) || 'index.html'; s.log.push(f);
     if (s.down) return q.socket.destroy();
+    if (s.fail[f]-- > 0) { r.writeHead(503); return r.end(); }  // (Chrome retries a dropped connection by itself)
     setTimeout(() => { try { const b = fs.readFileSync(path.join(s.from[f] || s.dir, f)); r.writeHead(200, { 'content-type': KIND[f.split('.').pop()] || 'text/plain' }); r.end(b); } catch (e) { r.writeHead(404); r.end(); } }, s.slow(f)); });
   return new Promise(ok => web.listen(0, () => { s.url = `http://localhost:${web.address().port}/`; s.drop = () => web.closeAllConnections(); s.close = () => web.closeAllConnections() || web.close(); ok(s); }));
 }
@@ -74,9 +75,10 @@ const check = (ok, what) => { (ok ? said : fails).push(what); console.log((ok ? 
       await p.context().close(); }
     s.close(); };
   const app = async () => {
-    const s = await serve(); s.dir = one; const p = await open(PHONE, true); await p.goto(s.url); await ready(p);
+    const s = await serve(); s.dir = one; s.fail = { 'icons/icon-32.png': 1, 'summaries/s9.json': 1 };  // two downloads fail once
+    const p = await open(PHONE, true); await p.goto(s.url); await ready(p);
     let h = await savedAs(p, v1); const kept = h['atlas-' + v1] || [];
-    check(Object.keys(list).every(f => kept.includes(f)), `the installed app saves all ${Object.keys(list).length} files`);
+    check(Object.keys(list).every(f => kept.includes(f)), `the installed app saves all ${Object.keys(list).length} files, though two fail the first time`);
     check((h.fonts || []).filter(f => /woff2/.test(f)).sort().join() === 'latin-ext.woff2,latin.woff2' && h.fonts.length === 3, 'and the lettering, for our alphabet: ' + h.fonts);
     p.context().fonts = false;
     s.down = true; s.log.length = 0; const t0 = Date.now(); await p.goto(s.url); await ready(p); check(Date.now() - t0 < 12000, `opens with no connection (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
