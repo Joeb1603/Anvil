@@ -7,7 +7,7 @@
 "from": "start"
 }
 ],
-"dollars": 172.9531,
+"dollars": 174.1385,
 "runs": [
 {
 "direct": true,
@@ -305,6 +305,32 @@
 "batch": "msgbatch_01XHfbZVxvB2nsKETeKWo1Nu",
 "checked": 185,
 "dollars": 6.0205,
+"failed": 0,
+"what": "verify"
+},
+{
+"batch": "msgbatch_01JGX8aXkGnsCKteYmMdG3xF",
+"dollars": 0.556,
+"failed": 0,
+"seasons": 10
+},
+{
+"batch": "msgbatch_01HML5bT5iBXi394Zd7GY3gG",
+"dollars": 0.0768,
+"failed": 0,
+"territories": 3,
+"what": "towns"
+},
+{
+"batch": "msgbatch_016WVsWUJiqynUgyKcs7BZMc",
+"dollars": 0.0135,
+"failed": 0,
+"towns": 3
+},
+{
+"batch": "msgbatch_01XPTDV1mgcEPMVdtq1T8Gvs",
+"checked": 13,
+"dollars": 0.5391,
 "failed": 0,
 "what": "verify"
 }

@@ -2028,8 +2028,8 @@
 "s": "The Spire of Ankarien stands on the slopes of Ankra in Spiral, one of the oldest and most prestigious Urizen spires, once home to perhaps the finest library in the Empire and birthplace of Emperor Nicovar. Damaged by Nicovar's wrath, it was later plundered by barbarians after its librarians carried much of its contents to Endsmeet, and it now lies in ruins. In Autumn 380YE, preliminary assessments of the ruined spire were made in reconquered Spiral."
 },
 "Spiral/Ankra/Spire of Endless Horizen": {
-"key": "c53fd15ed28ffbe5",
-"s": "The Spire of Endless Horizen is a village in the mountains of Ankra, in the Urizen territory of Spiral, a region home to some of the oldest spires in Urizen, including the ruins of the library of Ankarien. It was the best-known settlement in Ankra and the home of the architect Tiborion, one of the ring leaders of the secessionist Urizen."
+"key": "245c282993ceb7d7",
+"s": "The Spire of Endless Horizen is a spire in the mountains of Ankra, in the Spiral territory, a region known for some of the oldest spires in Urizen, including the ruins of the library of Ankarien. It was described as the region's most well known settlement and was home to the architect Tiborion, one of the ring leaders of the secessionist Urizen."
 },
 "Spiral/Apstrus/Solen's Doubt": {
 "key": "75725188b6b975f6",
@@ -2271,6 +2271,10 @@
 "key": "bf81bf87d8c2a799",
 "s": "Walksend is an ancient oak wood in Ashbrook, Upwold, near the Woldstone menhir; some of its trees are over five hundred years old and none have ever been felled. Local legend holds that the first Marchers ended the March out of Dawn here, their walking staves taking root as the oaks. Walking among the trees is said to be restful, and the monks of nearby Oakwood monastery use this to speed their patients' convalescence."
 },
+"Upwold/Ashbrook/Woldstone": {
+"key": "cb425f7b6005ba0d",
+"s": "The Woldstone is a rough white menhir a little over eight feet tall in central Ashbrook, Upwold, said to be the first stone raised by the landskeepers when the Marchers claimed Upwold. It stands near the ancient oak wood of Walksend. In Spring 387YE the Senate commissioned the Stone Smith's Workshop beside it as a gathering place for Marcher smiths. In Winter 387YE a messenger from the court of the King Under the Mountain arrived there bearing a message for the smiths."
+},
 "Upwold/Birchland/Eastern Guard": {
 "key": "3d5f1df2458a8efb",
 "s": "Eastern Guard is an old Marcher fortress in Birchland, Upwold, whose walls and towers overlook the forest of Miaren, once guarding against Dawnish aggression and vallornspawn and now a popular stopping place for merchants. After the Spring 381YE collapse left the sinkhole of Lorenzo's Deep Pockets barely five hundred yards away, it watches the trogoni there. The Senate decommissioned it in Summer 387YE but abrogated this in Winter 387YE, and the garrison returned."
@@ -2286,6 +2290,10 @@
 "Upwold/Stock March/Applewood": {
 "key": "290645f916125567",
 "s": "The Applewood is a sprawling orchard-wood in Stock March, the richest region of Upwold and one of the most prosperous in the Marches, known for the fine, fat apples that bear its name. It shares its name with a village on the road near the border to the Moot, famous for the Applewood Arms and for fine-quality ciders produced since the earliest days of the Marches. A banner called the Applewood Levy is recorded among Upwold's captains in 385YE Winter."
+},
+"Upwold/Stock March/Hepton Bridge": {
+"key": "b89a9b05a43824f7",
+"s": "Hepton Bridge is a landmark in Stock March, Upwold, where a bridge crosses the Meade near Stockland. It was the site of the only major pitched battle of the Marcher civil war, widely regarded as its bloodiest, and the surrounding scrubby heathland is largely avoided except by pilgrims of Loyalty. Each anniversary, monks from the Stockwater Monastery gather there, the abbot preaches from the bridge on Loyalty and Pride, and visitors camp overnight watching for ghosts."
 },
 "Upwold/Stock March/Mumford": {
 "key": "9d1c06996630d5f1",

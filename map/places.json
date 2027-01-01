@@ -3249,48 +3249,42 @@
 ]
 },
 "Spiral": {
-"key": "55265bb0060e8e7b",
+"key": "c2e182ea7cf1aee5",
 "places": [
 {
 "k": "city",
 "n": "Apulian",
-"note": "The \"City of Nets\", fortified League city with docks and palace",
+"note": "City of Nets, fortified League city with docks and granite walls",
 "r": "Apulus"
 },
 {
 "k": "landmark",
 "n": "Lighthouse at Apulian",
-"note": "Former great lighthouse spire, destroyed during the Grendel invasion",
+"note": "Destroyed trade spire and beacon for Urizen fleets",
 "r": "Apulus"
 },
 {
 "k": "landmark",
 "n": "Black Plateau",
-"note": "Great plateau of volcanic glass with a dire, malign reputation",
+"note": "Malign plateau of volcanic glass, now fully roused",
 "r": "Screed"
 },
 {
 "k": "landmark",
 "n": "Onyx Path",
-"note": "Major pass linking Optarion and Ateri",
-"r": "Ateri"
-},
-{
-"k": "landmark",
-"n": "Fort Mezudan",
-"note": "Ruined fortress known as the Fist, destroyed by magical storm",
+"note": "Pass linking Optarion and Ateri",
 "r": "Ateri"
 },
 {
 "k": "landmark",
 "n": "Crow Road",
-"note": "Major pass linking Willstone and Cinion",
+"note": "Pass linking Willstone and Cinion",
 "r": "Cinion"
 },
 {
 "k": "landmark",
 "n": "Damakan's Forge",
-"note": "Former site in the hills at the Crow Road's end",
+"note": "Former site below hills at eastern end of Crow Road",
 "r": "Cinion"
 },
 {
@@ -3301,50 +3295,56 @@
 },
 {
 "k": "landmark",
-"n": "Ballaghadruh",
-"note": "Fortification at the southern end of the Twilight Gate",
-"r": "Ossuary"
-},
-{
-"k": "landmark",
 "n": "Apulian Way",
-"note": "Coastal pass linking southern Apulus with northern Mareave",
+"note": "Coastal pass linking southern Apulus with Mareave",
 "r": "Apulus"
 },
 {
 "k": "landmark",
+"n": "Ballaghadruh",
+"note": "Fortification at southern end of the Twilight Gate",
+"r": "Ossuary"
+},
+{
+"k": "landmark",
 "n": "Ossen's Spire",
-"note": "Spire near which the Block stands",
+"note": "Spire near the Block",
 "r": "Cinion"
 },
 {
 "k": "landmark",
 "n": "The Block",
-"note": "Mithril construction in blasted grove shielding spires from the Plateau",
+"note": "Mithril construct in blasted grove protecting spires from Plateau",
 "r": "Cinion"
 },
 {
 "k": "landmark",
 "n": "The Legacy",
-"note": "Vast, mostly played-out mithril mine complex",
+"note": "Vast mithril mine complex, national Bourse position",
 "r": "Ossuary"
 },
 {
 "k": "landmark",
+"n": "Fort Mezudan",
+"note": "Ruined fortress called the Fist, destroyed by magical storm",
+"r": "Ateri"
+},
+{
+"k": "landmark",
 "n": "Spire of Ankarien",
-"note": "Ruined ancient spire, once home to a famed library",
+"note": "Ruined ancient spire with famed library, Nicovar's birthplace",
 "r": "Ankra"
 },
 {
-"k": "village",
+"k": "landmark",
 "n": "Spire of Endless Horizen",
-"note": "Best known settlement, home to the architect Tiborion",
+"note": "Best known settlement, home of architect Tiborion",
 "r": "Ankra"
 },
 {
 "k": "landmark",
 "n": "Solen's Doubt",
-"note": "Overrun spire dedicated to experimental philosophy; battle site",
+"note": "Overrun spire of experimental philosophy, site of battle",
 "r": "Apstrus"
 }
 ]
@@ -3450,60 +3450,54 @@
 ]
 },
 "The Barrens": {
-"key": "e396a56097f00c1e",
+"key": "d6042d1429ecd503",
 "places": [
 {
 "k": "town",
 "n": "Drycastle",
-"note": "Most prominent Imperial settlement in Dawnguard before Druj invasion",
+"note": "Most prominent Imperial settlement in Dawnguard before the Druj invasion.",
 "r": "Dawnguard"
 },
 {
 "k": "landmark",
 "n": "Towers of the Dawn",
-"note": "Ruined four white granite tower-keeps on western border",
+"note": "Ruined four white granite tower-keeps on the western border.",
 "r": "Dawnguard"
 },
 {
 "k": "landmark",
 "n": "White Bear",
-"note": "Thirty-foot statue of rearing ice bear amid ruined towers",
+"note": "Thirty-foot statue of a rearing ice bear amid ruined towers.",
 "r": "Dawnguard"
 },
 {
 "k": "landmark",
 "n": "Eaves of Peytaht",
-"note": "Massive cultivated weirwood grove on forest's northern borders",
-"r": "Heart of Peytaht"
-},
-{
-"k": "landmark",
-"n": "Great Forest of Peytaht",
-"note": "Great forest possessed of some dark watchful spirit",
+"note": "Massive cultivated grove of weirwood trees producing weirwood.",
 "r": "Heart of Peytaht"
 },
 {
 "k": "landmark",
 "n": "Dourfell Keep",
-"note": "Destroyed hill fortification of briar community around Spring regio",
+"note": "Destroyed briar fortification high in the hills around Spring regio.",
 "r": "Hope's Rest"
 },
 {
 "k": "landmark",
 "n": "The Fangs",
-"note": "Rocky columns in Barren Sea mined for mithril",
+"note": "Dozen massive rocky sea columns mined for mithril.",
 "r": "Bitter Strand"
 },
 {
 "k": "landmark",
 "n": "Last Battle Wayhouse",
-"note": "First grand Navarr wayhouse, on edge of the Mallum",
+"note": "First grand Navarr wayhouse, on the edge of the Mallum.",
 "r": "The Bleaks"
 },
 {
 "k": "landmark",
 "n": "Spires of Dusk",
-"note": "Druj fortress guarding access to Druj lands, now Houndsgate",
+"note": "Druj fortification guarding access east, now Houndsgate.",
 "r": "The Plains of Teeth"
 }
 ]
@@ -3621,126 +3615,132 @@
 ]
 },
 "Upwold": {
-"key": "168bb9e6f60fb485",
+"key": "c84ba7eeea914fa0",
 "places": [
 {
 "k": "town",
 "n": "Stockland",
-"note": "Sprawling market town known for sheep, cattle markets and breweries.",
+"note": "Sprawling town known for sheep and cattle markets, breweries",
+"r": "Stock March"
+},
+{
+"k": "landmark",
+"n": "Hepton Bridge",
+"note": "Bridge over the Meade, site of civil war battle",
 "r": "Stock March"
 },
 {
 "k": "landmark",
 "n": "Eastern Guard",
-"note": "Fortress watching Miaren forest and the sinkhole's trogoni.",
+"note": "Old fortress watching the forest of Miaren",
 "r": "Birchland"
 },
 {
 "k": "landmark",
-"n": "The Woldstone",
-"note": "Ancient menhir, first raised by landskeepers; centre of Autumn regio.",
+"n": "Woldstone",
+"note": "Ancient menhir, first raised by landskeepers; Autumn regio",
 "r": "Ashbrook"
 },
 {
 "k": "village",
 "n": "Mumford",
-"note": "Sleepy village on the Meade, famous for its Spring fair.",
+"note": "Sleepy village on the Meade, famous for Spring fair",
 "r": "Stock March"
 },
 {
 "k": "landmark",
 "n": "the Mummers",
-"note": "Ring of seven monoliths north of Mumford; Night regio.",
+"note": "Ring of seven monoliths north of Mumford, Night regio",
 "r": "Stock March"
 },
 {
 "k": "landmark",
 "n": "Lorenzo's Deep Pockets",
-"note": "Massive sinkhole, the Bloody Great Hole, home to trogoni.",
+"note": "Massive sinkhole, also called the Bloody Great Hole",
 "r": "Birchland"
 },
 {
 "k": "landmark",
 "n": "Sutton Stone Quarries",
-"note": "Bourse resource producing white granite.",
+"note": "Bourse resource producing white granite",
 "r": "The Heath"
 },
 {
 "k": "landmark",
 "n": "Well of Shadows",
-"note": "Magical door in ancient oak east of King's Stoke.",
+"note": "Magical door in ancient oak east of King's Stoke",
 "r": "Tower March"
 },
 {
 "k": "landmark",
 "n": "Moonwater Hall",
-"note": "Ruined Faraden trading enclave near King's Stoke, decommissioned.",
+"note": "Ruined Faraden trading enclave near King's Stoke",
 "r": "Tower March"
 },
 {
 "k": "village",
 "n": "Ashill",
-"note": "Community covered in soot from charcoal burning.",
+"note": "Community covered in soot from charcoal burning",
 "r": "Ashbrook"
 },
 {
 "k": "town",
 "n": "Sweetroot",
-"note": "Prosperous market town cultivating liquorice.",
+"note": "Prosperous market town cultivating liquorice",
 "r": "Ashbrook"
 },
 {
 "k": "landmark",
 "n": "Walksend",
-"note": "Old oak wood where first Marchers ended their march.",
+"note": "Old oak wood where the first Marchers ended marching",
 "r": "Ashbrook"
 },
 {
 "k": "landmark",
 "n": "Oakwood monastery",
-"note": "Monastery whose monks are known for excellent physicks.",
+"note": "Monastery known for excellent physicks",
 "r": "Ashbrook"
 },
 {
 "k": "landmark",
 "n": "Afal on Ash",
-"note": "Stand of beehive-hung silver trees.",
+"note": "Stand of beehive-hung silver trees",
 "r": "Ashbrook"
 },
 {
 "k": "landmark",
 "n": "Good Leaf Gardens",
-"note": "Wayhouse receiving herb donations from Navarr traders.",
+"note": "Wayhouse receiving herbs from Navarr traders",
 "r": "Birchland"
 },
 {
 "k": "village",
 "n": "Redston",
-"note": "Village birthplace of Marcher hero Tom Drake.",
+"note": "Village, birthplace of Marcher hero Tom Drake",
 "r": "The Heath"
 },
 {
 "k": "landmark",
 "n": "Tom's Orchard",
-"note": "Apple woods where Tom Drake is buried; pilgrimage site.",
+"note": "Apple wood where Tom Drake is buried; pilgrimage site",
 "r": "The Heath"
 },
 {
 "k": "landmark",
 "n": "Applewood",
-"note": "Sprawling wood known for fine, fat apples.",
+"note": "Sprawling wood known for fine, fat apples",
 "r": "Stock March"
 },
 {
 "k": "village",
 "n": "King's Stoke",
-"note": "Village in cleared woods, site of battle against Dawn's King.",
+"note": "Village where rebels held back the King of Dawn",
 "r": "Tower March"
 },
 {
 "k": "landmark",
 "n": "Borsdell Hall",
-"note": "Centre of learning for battle magic, founded by Brigit.",
+"note": "Centre of learning for battle magic, west of King's Stoke",
 "r": "Tower March"
 }
 ]

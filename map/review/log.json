@@ -44115,6 +44115,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [],
+   "hash": "ba87021ab391af9b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:378YE Summer": [
@@ -44952,6 +44963,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [],
+   "hash": "e85ab4293b287944",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:382YE Summer": [
@@ -45112,6 +45134,26 @@
     "wiki/in-character/winds-of-war/382YE_Summer_Solstice_winds_of_war.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Headline: Empire loses Sermersuaq to the Jotun",
+     "fix": "Empire loses Sermersuaq as the Jotun take Sealtoq and Tanikipari (the territory is no longer Imperial, but nobody controls it).",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "Changes of control: \"Sermersuaq: taken by Uncontrolled from Wintermark (Territory control only: no longer Imperial; nobody controls it.)\" Only the regions Sealtoq and Tanikipari are listed as taken by the Jotun."
+    }
+   ],
+   "hash": "b1423a8ab96b2da8",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "recap:382YE Winter": [
@@ -45633,6 +45675,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [],
+   "hash": "4a397dfa4696de7b",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:384YE Winter": [
@@ -45690,6 +45743,34 @@
     "wiki/in-character/winds-of-fortune/Watercolours_in_the_rain.md"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "The Salt Lords refused to extend their treaty",
+     "fix": "The Salt Lords showed no interest in extending their treaty",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"The Council of Salt Lords showed no interest in extending the treaty.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "raised a third Imperial Orc army, the Autumn Hammers, in Skarsind",
+     "fix": "began raising a third Imperial Orc army, the Autumn Hammers, in Skarsind",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Outcome: A third Imperial Orcs army will begin to raise in Skarsind from the Ethengraw\""
+    }
+   ],
+   "hash": "92cc688a27ab83e7",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "recap:385YE Spring": [
@@ -45703,6 +45784,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [],
+   "hash": "537748c0651dcd1c",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:385YE Summer": [
@@ -45712,6 +45804,17 @@
    "date": "2026-12-12",
    "findings": [],
    "hash": "40c0532c478ef029",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [],
+   "hash": "cedffa8d0b94db3b",
    "sources": [
     "(its request)"
    ],
@@ -46772,6 +46875,34 @@
     "When something is lost"
    ],
    "status": "fixed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "Grendel armies held Mareave",
+     "fix": "Grendel armies repelled every Imperial probe in Mareave, while Imperial armies defended Clisearn's Imperial quarter.",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Four Day-enchanted Grendel armies... repelled every probe\" while \"the Granite Pillar, Seventh Wave and Winter Sun defended Clisearn's Imperial quarter.\""
+    },
+    {
+     "cause": "unchecked",
+     "claim": "Imperial armies retook the Rushes and Ottermire, making Bregasland Imperial again",
+     "fix": "Imperial armies retook the Rushes and Ottermire, making Bregasland Imperial again with three regions, though North Fens was not yet claimed.",
+     "problem": "misleading_omission",
+     "severity": "minor",
+     "wiki_says": "\"Imperial again with three regions\"; \"the Empire got seven-tenths of the way to claiming North Fens.\""
+    }
+   ],
+   "hash": "ec9ab228e6712bc2",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "recap:388YE Spring": [
@@ -46904,6 +47035,26 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "though they looted Elos",
+     "fix": "though they looted spire libraries and armouries as they left from Elos, which escaped the worst",
+     "problem": "overstated",
+     "severity": "minor",
+     "wiki_says": "\"Elos escaped the worst, and no major Senate repairs were needed. The Grendel instead looted spire libraries and citadel armouries for anything magical\"; \"sailing from Elos after looting spires\""
+    }
+   ],
+   "hash": "bdfd6fe09ba109ed",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
   }
  ],
  "recap:388YE Summer": [
@@ -46933,6 +47084,17 @@
     "(its request)"
    ],
    "status": "fixed"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [],
+   "hash": "ea6b03a7d8120467",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "recap:388YE Winter": [
@@ -51861,6 +52023,17 @@
     "(its request)"
    ],
    "status": "verified"
+  },
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [],
+   "hash": "6b37e88865d91886",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "verified"
   }
  ],
  "town:Spiral/Apulus/Apulian": [
@@ -52281,6 +52454,28 @@
    "status": "verified"
   }
  ],
+ "town:Upwold/Ashbrook/Woldstone": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [
+    {
+     "cause": "unchecked",
+     "claim": "In Winter 387YE a messenger from the court of the King Under the Mountain arrived there",
+     "fix": "A month after the Autumn Equinox of 387YE (as reported in Winter 387YE), a messenger from the court of the King Under the Mountain arrived there.",
+     "problem": "contradicted",
+     "severity": "minor",
+     "wiki_says": "387YE Winter report: \"A month after the Autumn Equinox a visitor arrives at the Woldstone in Upwold; a messenger from the court of the King Under the Mountain.\""
+    }
+   ],
+   "hash": "b76f3f45b71aa874",
+   "sources": [
+    "(its request)"
+   ],
+   "status": "minor_only"
+  }
+ ],
  "town:Upwold/Birchland/Good Leaf Gardens": [
   {
    "by": "AI check",
@@ -52320,6 +52515,19 @@
    ],
    "hash": "81f20c4482b7013e",
    "sources": [],
+   "status": "verified"
+  }
+ ],
+ "town:Upwold/Stock March/Hepton Bridge": [
+  {
+   "by": "AI check",
+   "commit": "",
+   "date": "2027-01-01",
+   "findings": [],
+   "hash": "88053fd49582ec71",
+   "sources": [
+    "(its request)"
+   ],
    "status": "verified"
   }
  ],
